@@ -44,34 +44,26 @@ enum __ClosureCtx_18168 {
 }
 
 class LoreManager implements hxbit.Serializable {
-    public static var __clid: Int = hxbit.Serializer.registerClass(LoreManager);
-
     public var sprites: Array<HSprite>;
     public var emitters: Array<Emitter>;
     public var lights: Array<PointLight>;
-    public var _dataCache: { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<{ var autoExamOnce: Bool; var customItemDrop: String; var events: Array<DynElem>; var examineFrom: Int; var hideToolTip: Bool; var id: String; var knownLabel: String; var label: String; }>; @:optional var fxEmitters: Array<DynElem>; @:optional var levels: Array<DynElem>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<DynElem>; var status: Int; var structMode: Int; };
-    public var cd: tool.Cooldown;
-    public var r: Room;
-    public var level: pr.Level;
-    public var allEvents: haxe.ds.StringMap<Array<Dynamic>>;
+    public var _dataCache: Rows.LoreRoomRow;
+    @:s public var cd: tool.Cooldown;
+    @:s public var r: LoreManagerRoom;
+    @:s public var level: pr.Level;
+    @:s public var allEvents: haxe.ds.StringMap<Array<level.LoreEvent>>;
     public var blinkers: Array<tool.FPoint>;
     public var pulsing: Array<HSprite>;
     public var visible: Bool;
-    public var lastCuveMaster: HSprite;
+    public var lastCuveMaster: HSprite = null;
     public var hero: en.Hero;
     public var gc: GameCinematic;
-    public var oldDebug: Bool;
-    public var __uid: Int;
-
+    public var oldDebug: Bool = false;
     public function new(l: pr.Level, r: Room) {
-        var var19: Int = hxbit.Serializer.SEQ << 24;
-        this.__uid = var19 | (++hxbit.Serializer.UID);
-        this.oldDebug = false;
-        this.lastCuveMaster = null;
         this.r = r;
         this.level = l;
         this.level.loreManagers.push(this);
-        this.allEvents = new haxe.ds.StringMap<Array<Dynamic>>();
+        this.allEvents = new haxe.ds.StringMap();
         this.cd = new tool.Cooldown(60.0, this.onCooldownEnd);
         this.set_visible(false);
         if (Main.GAME_VERSION < 8) {
@@ -115,8 +107,8 @@ class LoreManager implements hxbit.Serializable {
         var eid: Int = 0;
         var rpListeInf: Array<{ var cx:Float; var cy:Float; var wid:Null<Float>; var hei:Null<Float>; var id:String; }> = cast this.get_data().fxEmitters;
         for (eInf in rpListeInf) {
-            var rFlags: hxbit.EnumFlagsProxy.EnumFlagsData = this.r.flags;
-            var value2: Int = rFlags.value;
+            var rFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = this.r.flags;
+            var value2: Int = rFlags.toInt();
             var x: Float = if (value2 & 4 != 0) (this.r.x + this.r.wid - eInf.cx) * 24.0 else (this.r.x + eInf.cx) * 24.0;
             var y: Float = (this.r.y + eInf.cy) * 24.0;
             var fx2: Fx = this.get_fx();
@@ -145,7 +137,7 @@ class LoreManager implements hxbit.Serializable {
                 case "cuveBubble":
                     var width1: Int = 65;
                     var height1: Int = 104;
-                    var offsetX: Null<Float> = if (this.r.flags.value & 4 != 0) -cast(eInf.wid, Float) - width1 else eInf.wid;
+                    var offsetX: Null<Float> = if (this.r.flags.toInt() & 4 != 0) -cast(eInf.wid, Float) - width1 else eInf.wid;
                     var offsetY: Null<Float> = eInf.hei;
                     e.onUpdate = (function(): Void {
                         var cd2: Cooldown = e.cd;
@@ -297,7 +289,7 @@ class LoreManager implements hxbit.Serializable {
         if (var140) {
             var var146: Null<Int> = frame;
             var rpSmooth: Null<Bool> = null;
-            var rpParent: h2d.Object<Dynamic> = null;
+            var rpParent: h2d.Object = null;
             if (frame == null) {
                 var146 = 0;
             }
@@ -317,7 +309,7 @@ class LoreManager implements hxbit.Serializable {
         } else {
             var var153: Null<Int> = frame;
             var rpSmooth: Null<Bool> = null;
-            var rpParent: h2d.Object<Dynamic> = null;
+            var rpParent: h2d.Object = null;
             if (frame == null) {
                 var153 = 0;
             }
@@ -370,19 +362,19 @@ class LoreManager implements hxbit.Serializable {
             case 2:
                 this.level.scroller.addChildAt(var34, Const.DP_ROOM_MAIN_FX);
         }
-        if ((this.r.flags.value & 4) != 0) {
+        if ((this.r.flags.toInt() & 4) != 0) {
             var34.posChanged = true;
             var var12 = this.r.x + this.r.wid;
-            var34.x = (var12 - sInf.cx) * 24.0;
+            @:bypassAccessor var34.x = (var12 - sInf.cx) * 24.0;
             var34.posChanged = true;
-            var34.scaleX = -1.0;
+            @:bypassAccessor var34.scaleX = -1.0;
         } else {
             var34.posChanged = true;
             var var12 = this.r.x;
-            var34.x = (var12 + sInf.cx) * 24.0;
+            @:bypassAccessor var34.x = (var12 + sInf.cx) * 24.0;
         }
         e.posChanged = true;
-        e.y = (this.r.y + sInf.cy) * 24.0;
+        @:bypassAccessor e.y = (this.r.y + sInf.cy) * 24.0;
         switch ((sInf.blendMode : SwitchCases.PartCase)) {
             case 0:
                 var50 = h2d.BlendMode.None;
@@ -411,9 +403,9 @@ class LoreManager implements hxbit.Serializable {
             this.level.scroller.addChildAt(l, Const.DP_ROOM_MAIN_FX);
             this.level.lDisp.applyLightConf(l, sInf.light);
             l.posChanged = true;
-            l.x = var34.x + sInf.offsetX * 24.0 * var34.scaleX;
+            @:bypassAccessor l.x = var34.x + sInf.offsetX * 24.0 * var34.scaleX;
             l.posChanged = true;
-            l.y = var34.y + sInf.offsetY * 24.0;
+            @:bypassAccessor l.y = var34.y + sInf.offsetY * 24.0;
         }
         switch (spriteName) {
             case "archAdd":
@@ -425,7 +417,7 @@ class LoreManager implements hxbit.Serializable {
             case "candleLoreA":
                 this.blinkers.push(new tool.FPoint(var34.x + 12.0 * var34.scaleX, var34.y + 12.0));
                 var var281: Null<Int> = 999999;
-                var rpParent: h2d.Object<Dynamic> = null;
+                var rpParent: h2d.Object = null;
                 if (var281 == null) {
                     var281 = 99999;
                 }
@@ -447,16 +439,16 @@ class LoreManager implements hxbit.Serializable {
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);
                 s.blendMode = h2d.BlendMode.Add;
                 s.posChanged = true;
-                s.scaleX = e.scaleX;
+                @:bypassAccessor s.scaleX = e.scaleX;
                 s.posChanged = true;
-                s.x = e.x;
+                @:bypassAccessor s.x = e.x;
                 s.posChanged = true;
-                s.y = e.y;
+                @:bypassAccessor s.y = e.y;
                 this.sprites.push(s);
             case "candleLoreB":
                 this.blinkers.push(new tool.FPoint(var34.x + 12.0 * var34.scaleX, var34.y + 12.0));
                 var var306: Null<Int> = 999999;
-                var rpParent: h2d.Object<Dynamic> = null;
+                var rpParent: h2d.Object = null;
                 if (var306 == null) {
                     var306 = 99999;
                 }
@@ -478,11 +470,11 @@ class LoreManager implements hxbit.Serializable {
                 this.level.scroller.addChildAt(s, Const.DP_ROOM_MAIN);
                 s.blendMode = h2d.BlendMode.Add;
                 s.posChanged = true;
-                s.scaleX = e.scaleX;
+                @:bypassAccessor s.scaleX = e.scaleX;
                 s.posChanged = true;
-                s.x = e.x;
+                @:bypassAccessor s.x = e.x;
                 s.posChanged = true;
-                s.y = e.y;
+                @:bypassAccessor s.y = e.y;
                 this.sprites.push(s);
             case "cliffLR5Alcove":
                 var spriteBatch = this.get_fx().bgAddSb;
@@ -531,13 +523,13 @@ class LoreManager implements hxbit.Serializable {
                         var90 = new h2d.col.IPoint();
                         var rpPivot = var34.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            var90.x = -Std.int(var34.pivot.coordX + var49);
-                            var90.y = -Std.int(var34.pivot.coordY + realY2);
+                            @:bypassAccessor var90.x = -Std.int(var34.pivot.coordX + var49);
+                            @:bypassAccessor var90.y = -Std.int(var34.pivot.coordY + realY2);
                         } else {
                             var rpPivot = var34.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                var90.x = -Std.int(realWid2 * var34.pivot.centerFactorX + var49);
-                                var90.y = -Std.int(realHei2 * var34.pivot.centerFactorY + realY2);
+                                @:bypassAccessor var90.x = -Std.int(realWid2 * var34.pivot.centerFactorX + var49);
+                                @:bypassAccessor var90.y = -Std.int(realHei2 * var34.pivot.centerFactorY + realY2);
                             }
                         }
                     } else {
@@ -546,19 +538,19 @@ class LoreManager implements hxbit.Serializable {
                         var90 = new h2d.col.IPoint();
                         var rpPivot = var34.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            var90.x = -Std.int(var34.pivot.coordX);
-                            var90.y = -Std.int(var34.pivot.coordY);
+                            @:bypassAccessor var90.x = -Std.int(var34.pivot.coordX);
+                            @:bypassAccessor var90.y = -Std.int(var34.pivot.coordY);
                         } else {
                             var rpPivot = var34.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                var90.x = -Std.int(var49 * var34.pivot.centerFactorX);
-                                var90.y = -Std.int(rawTileHeight * var34.pivot.centerFactorY);
+                                @:bypassAccessor var90.x = -Std.int(var49 * var34.pivot.centerFactorX);
+                                @:bypassAccessor var90.y = -Std.int(rawTileHeight * var34.pivot.centerFactorY);
                             }
                         }
                     }
                     var34.rawTile.dx = var90.x;
                     var34.rawTile.dy = var90.y;
-                    var var49 = var39 + var34.rawTile.width * (this.r.flags.value & 4 != 0 ? -0.5 : 0.5);
+                    var var49 = var39 + var34.rawTile.width * (this.r.flags.toInt() & 4 != 0 ? -0.5 : 0.5);
                     var y2: Float = var34.y;
                     var var427: h2d.col.IPoint;
                     if (!var34.destroyed && var34.lib != null && var34.groupName != null && var34.frameData != null) {
@@ -572,13 +564,13 @@ class LoreManager implements hxbit.Serializable {
                         var427 = new h2d.col.IPoint();
                         var rpPivot = var34.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            var427.x = -Std.int(var34.pivot.coordX + realX2);
-                            var427.y = -Std.int(var34.pivot.coordY + realY3);
+                            @:bypassAccessor var427.x = -Std.int(var34.pivot.coordX + realX2);
+                            @:bypassAccessor var427.y = -Std.int(var34.pivot.coordY + realY3);
                         } else {
                             var rpPivot = var34.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                var427.x = -Std.int(realWid3 * var34.pivot.centerFactorX + realX2);
-                                var427.y = -Std.int(realHei3 * var34.pivot.centerFactorY + realY3);
+                                @:bypassAccessor var427.x = -Std.int(realWid3 * var34.pivot.centerFactorX + realX2);
+                                @:bypassAccessor var427.y = -Std.int(realHei3 * var34.pivot.centerFactorY + realY3);
                             }
                         }
                     } else {
@@ -587,20 +579,20 @@ class LoreManager implements hxbit.Serializable {
                         var427 = new h2d.col.IPoint();
                         var rpPivot = var34.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            var427.x = -Std.int(var34.pivot.coordX);
-                            var427.y = -Std.int(var34.pivot.coordY);
+                            @:bypassAccessor var427.x = -Std.int(var34.pivot.coordX);
+                            @:bypassAccessor var427.y = -Std.int(var34.pivot.coordY);
                         } else {
                             var rpPivot = var34.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                var427.x = -Std.int(rawTileWidth * var34.pivot.centerFactorX);
-                                var427.y = -Std.int(rawTileHeight2 * var34.pivot.centerFactorY);
+                                @:bypassAccessor var427.x = -Std.int(rawTileWidth * var34.pivot.centerFactorX);
+                                @:bypassAccessor var427.y = -Std.int(rawTileHeight2 * var34.pivot.centerFactorY);
                             }
                         }
                     }
                     var34.rawTile.dx = var427.x;
                     var34.rawTile.dy = var427.y;
-                    fx.x = var49;
-                    fx.y = y2 + var34.rawTile.height;
+                    @:bypassAccessor fx.x = var49;
+                    @:bypassAccessor fx.y = y2 + var34.rawTile.height;
                 }
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
@@ -642,11 +634,11 @@ class LoreManager implements hxbit.Serializable {
                     }
                 }
                 fx._animManager.play("fxSwordLoreRoomCandles/fxFlyingSwordCandles", 99999, null);
-                if (this.r.flags.value & 4 != 0) {
-                    fx.scaleX = -1.0;
+                if (this.r.flags.toInt() & 4 != 0) {
+                    @:bypassAccessor fx.scaleX = -1.0;
                 }
-                fx.x = var34.x;
-                fx.y = var34.y;
+                @:bypassAccessor fx.x = var34.x;
+                @:bypassAccessor fx.y = var34.y;
                 if (fx._animManager == null) {
                     fx._animManager = new AnimManager(fx);
                     if (fx.batch != null) {
@@ -661,7 +653,7 @@ class LoreManager implements hxbit.Serializable {
                     var546.stack[var546.stack.length - 1].speed = 0.25;
                 }
                 var offset: Int = 0;
-                if (this.r.flags.value & 4 != 0) {
+                if (this.r.flags.toInt() & 4 != 0) {
                     var var581: h2d.col.IPoint;
                     if (!var34.destroyed && var34.lib != null && var34.groupName != null && var34.frameData != null) {
                         var frameData4: FrameData = var34.frameData;
@@ -674,13 +666,13 @@ class LoreManager implements hxbit.Serializable {
                         var581 = new h2d.col.IPoint();
                         var rpPivot = var34.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            var581.x = -Std.int(var34.pivot.coordX + var39);
-                            var581.y = -Std.int(var34.pivot.coordY + var49);
+                            @:bypassAccessor var581.x = -Std.int(var34.pivot.coordX + var39);
+                            @:bypassAccessor var581.y = -Std.int(var34.pivot.coordY + var49);
                         } else {
                             var rpPivot = var34.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                var581.x = -Std.int(realWid4 * var34.pivot.centerFactorX + var39);
-                                var581.y = -Std.int(realHei4 * var34.pivot.centerFactorY + var49);
+                                @:bypassAccessor var581.x = -Std.int(realWid4 * var34.pivot.centerFactorX + var39);
+                                @:bypassAccessor var581.y = -Std.int(realHei4 * var34.pivot.centerFactorY + var49);
                             }
                         }
                     } else {
@@ -689,13 +681,13 @@ class LoreManager implements hxbit.Serializable {
                         var581 = new h2d.col.IPoint();
                         var rpPivot = var34.pivot;
                         if (!rpPivot.isUndefined && !rpPivot.usingFactor) {
-                            var581.x = -Std.int(var34.pivot.coordX);
-                            var581.y = -Std.int(var34.pivot.coordY);
+                            @:bypassAccessor var581.x = -Std.int(var34.pivot.coordX);
+                            @:bypassAccessor var581.y = -Std.int(var34.pivot.coordY);
                         } else {
                             var rpPivot = var34.pivot;
                             if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                                var581.x = -Std.int(var39 * var34.pivot.centerFactorX);
-                                var581.y = -Std.int(var49 * var34.pivot.centerFactorY);
+                                @:bypassAccessor var581.x = -Std.int(var39 * var34.pivot.centerFactorX);
+                                @:bypassAccessor var581.y = -Std.int(var49 * var34.pivot.centerFactorY);
                             }
                         }
                     }
@@ -724,7 +716,7 @@ class LoreManager implements hxbit.Serializable {
                 glowShader = new GlowKey(colorsData);
                 (cast var34.addShader(glowShader) : GlowKey);
             case "loreDispenser":
-                var info: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get("Hurler");
+                var info: Rows.MobRow = Data.mob.byId.get("Hurler");
                 colorsData = [{ inner: cast(info.glowInnerColor, Int), outer: info.glowOuterColor }];
                 glowShader = new GlowKey(colorsData);
                 (cast var34.addShader(glowShader) : GlowKey);
@@ -788,7 +780,7 @@ class LoreManager implements hxbit.Serializable {
         this.level = null;
     }
 
-    public function get_data(): { @:optional var Intention: String; var arc: Int; @:optional var examinables: Array<{ var autoExamOnce: Bool; var customItemDrop: String; var events: Array<DynElem>; var examineFrom: Int; var hideToolTip: Bool; var id: String; var knownLabel: String; var label: String; }>; @:optional var fxEmitters: Array<DynElem>; @:optional var levels: Array<DynElem>; var onlyUseOnce: Bool; var rarity: Int; @:optional var requiredLore: String; @:optional var requiredMeta: String; @:optional var room: String; @:optional var roomLoot: Null<Int>; @:optional var sprites: Array<DynElem>; var status: Int; var structMode: Int; } {
+    public function get_data(): Rows.LoreRoomRow {
         if (this._dataCache == null) {
             this._dataCache = Cdb.getLoreRoomData(this.r.rTemplate);
         }
@@ -1071,7 +1063,7 @@ class LoreManager implements hxbit.Serializable {
         if (by.onDirChange != null && by.dir != rpDir) {
             by.onDirChange(rpDir);
         }
-        by.dir = rpDir;
+        @:bypassAccessor by.dir = rpDir;
     }, 0, null);
                         } else {
                             if (at == "left") {
@@ -1080,7 +1072,7 @@ class LoreManager implements hxbit.Serializable {
         if (by.onDirChange != null && by.dir != rpDir) {
             by.onDirChange(rpDir);
         }
-        by.dir = rpDir;
+        @:bypassAccessor by.dir = rpDir;
     }, 0, null);
                             } else {
                                 this.gc.cm.__add(() -> {
@@ -1091,7 +1083,7 @@ class LoreManager implements hxbit.Serializable {
         if (by.onDirChange != null && by.dir != lMap2) {
             by.onDirChange(lMap2);
         }
-        by.dir = lMap2;
+        @:bypassAccessor by.dir = lMap2;
         return;
     }, 0, null);
                             }
@@ -1104,7 +1096,7 @@ class LoreManager implements hxbit.Serializable {
         if (by.onDirChange != null && by.dir != lMap2) {
             by.onDirChange(lMap2);
         }
-        by.dir = lMap2;
+        @:bypassAccessor by.dir = lMap2;
         return;
     }, 0, null);
                     }
@@ -1112,8 +1104,8 @@ class LoreManager implements hxbit.Serializable {
                     if (speech) {
                         this.gc.cm.__add(function(): Void { this.get_fx().speech(e); }, 0, null);
                         this.gc.cm.__add(() -> {
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var get4: String = Lang.t.get(s, null);
         var life2: Int = e.life;
         if (life2 > 0 && !e.destroyed) {
@@ -1220,7 +1212,7 @@ class LoreManager implements hxbit.Serializable {
         this.gc.cm.__add(function(): Void { by.cancelVelocities(); }, 0, null);
         this.gc.cm.__add(function(): Void { by.spr.get_anim().stopWithStateAnims(); }, 0, null);
         this.gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         by.cd._setF(538968064, 0.15 * by.cd.baseFps, false);
     }, 0, null);
         this.gc.cm.__add(function(): Void { by.lookAt(e); }, 0, null);
@@ -1274,7 +1266,7 @@ class LoreManager implements hxbit.Serializable {
                 var var316: Null<Float> = 0.5;
                 var var318: Null<Float> = 0.5;
                 var rtSpriteSmooth54: Null<Bool> = null;
-                var rtSpriteParent54: h2d.Object<Dynamic> = null;
+                var rtSpriteParent54: h2d.Object = null;
                 if (var318 == null) {
                     var318 = 0.0;
                 }
@@ -1296,7 +1288,7 @@ class LoreManager implements hxbit.Serializable {
                 var var328: Null<Float> = 0.5;
                 var var51: Null<Float> = 0.5;
                 var rtSpriteSmooth74: Null<Bool> = null;
-                var rtSpriteParent74: h2d.Object<Dynamic> = null;
+                var rtSpriteParent74: h2d.Object = null;
                 if (var51 == null) {
                     var51 = 0.0;
                 }
@@ -1323,9 +1315,7 @@ class LoreManager implements hxbit.Serializable {
                     var347 = e.cx * 24 + 1;
                     var var353: Float;
                     var353 = e.cy * 24 + 1;
-                    glow.posChanged = true;
                     glow.x = var347;
-                    glow.posChanged = true;
                     glow.y = var353;
                 }
                 h._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_collector_drop_potion.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
@@ -1474,7 +1464,7 @@ class LoreManager implements hxbit.Serializable {
                     var882 = Math.ffloor(10.0 * altar.cd.baseFps * 1000.0) / 1000.0;
                     var get2: Dynamic;
                     get2 = altarCd.fastCheck.get(#if deadcells_windows 849346560 #else 847249408 #end);
-                    var var113: tool.Cooldown.CdInst;
+                    var var113: tool.Cooldown.ToolCdInst;
                     var113 = get2;
                     if (var113 != null && var882 < var113.frames && false) {
                         continue;
@@ -1489,8 +1479,8 @@ class LoreManager implements hxbit.Serializable {
                         if (var113 != null) {
                             var113.frames = var882;
                         } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(#if deadcells_windows 849346560 #else 847249408 #end, var882);
+                            var cdInst: tool.Cooldown.ToolCdInst;
+                            cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 849346560 #else 847249408 #end, var882);
                             altarCd.fastCheck.set(#if deadcells_windows 849346560 #else 847249408 #end, cdInst);
                             altarCd.cdList.push(cdInst);
                         }
@@ -1526,13 +1516,13 @@ class LoreManager implements hxbit.Serializable {
                 if (h.onDirChange != null && h.dir != newDir) {
                     h.onDirChange(newDir);
                 }
-                h.dir = newDir;
+                @:bypassAccessor h.dir = newDir;
             case "lookRight":
                 var newDir: Int = 1;
                 if (h.onDirChange != null && h.dir != newDir) {
                     h.onDirChange(newDir);
                 }
-                h.dir = newDir;
+                @:bypassAccessor h.dir = newDir;
             case "saveGame":
                 Main.ME.writeSave();
                 var var1006: Null<Float> = 0.4;
@@ -1803,255 +1793,6 @@ class LoreManager implements hxbit.Serializable {
                 }
             }
         }
-    }
-
-    public function getCLID(): Int {
-        return LoreManager.__clid;
-    }
-
-    public function serialize(__ctx: hxbit.Serializer): Void {
-        __ctx.addKnownRef(this.cd);
-        __ctx.addKnownRef(this.r);
-        __ctx.addKnownRef(this.level);
-        var allEvents2: haxe.ds.StringMap<Array<Dynamic>> = this.allEvents;
-        if (allEvents2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var var13: Array<String> = ([] : Array<String>);
-            var keys2: { function hasNext(): Bool; function next(): String; } = allEvents2.keys();
-            while (keys2.hasNext()) {
-                var sequenceValue = keys2.next();
-                var13.push(sequenceValue);
-            }
-            var var37: Int = var13.length + 1;
-            if (var37 >= 0 && var37 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var37;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var37);
-                @:privateAccess out5.pos += 4;
-            }
-            for (var70 in var13) {
-                if (var70 == null) {
-                    var out6: haxe.io.BytesBuffer;
-                    out6 = __ctx.out;
-                    if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                        (@:privateAccess out6.__expand(0));
-                    }
-                    var b5: hl.Bytes;
-                    b5 = (@:privateAccess out6.b);
-                    var pos5: Int;
-                    pos5 = (@:privateAccess out6.pos);
-                    @:privateAccess out6.pos = pos5 + 1;
-                    b5[pos5] = 0;
-                } else {
-                    var ofString2: haxe.io.Bytes;
-                    ofString2 = haxe.io.Bytes.ofString(var70, null);
-                    var var83: Int;
-                    var83 = ofString2.length + 1;
-                    if (var83 >= 0 && var83 < 128) {
-                        var out7: haxe.io.BytesBuffer;
-                        out7 = __ctx.out;
-                        if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                            (@:privateAccess out7.__expand(0));
-                        }
-                        var b6: hl.Bytes;
-                        b6 = (@:privateAccess out7.b);
-                        var pos6: Int;
-                        pos6 = (@:privateAccess out7.pos);
-                        @:privateAccess out7.pos = pos6 + 1;
-                        b6[pos6] = var83;
-                    } else {
-                        var out8: haxe.io.BytesBuffer;
-                        out8 = __ctx.out;
-                        if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                            (@:privateAccess out8.__expand(0));
-                        }
-                        var b7: hl.Bytes;
-                        b7 = (@:privateAccess out8.b);
-                        var pos7: Int;
-                        pos7 = (@:privateAccess out8.pos);
-                        @:privateAccess out8.pos = pos7 + 1;
-                        b7[pos7] = 128;
-                        var out9: haxe.io.BytesBuffer;
-                        out9 = __ctx.out;
-                        if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                            (@:privateAccess out9.__expand(0));
-                        }
-                        (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), var83);
-                        @:privateAccess out9.pos += 4;
-                    }
-                    (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-                }
-                var get2: Array<LoreEvent>;
-                get2 = (cast allEvents2 : haxe.ds.StringMap<Array<LoreEvent>>).get(var70);
-                if (get2 == null) {
-                    var out10: haxe.io.BytesBuffer;
-                    out10 = __ctx.out;
-                    if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                        (@:privateAccess out10.__expand(0));
-                    }
-                    var b8: hl.Bytes;
-                    b8 = (@:privateAccess out10.b);
-                    var pos8: Int;
-                    pos8 = (@:privateAccess out10.pos);
-                    @:privateAccess out10.pos = pos8 + 1;
-                    b8[pos8] = 0;
-                } else {
-                    var var129: Int;
-                    var129 = get2.length + 1;
-                    if (var129 >= 0 && var129 < 128) {
-                        var out11: haxe.io.BytesBuffer;
-                        out11 = __ctx.out;
-                        if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                            (@:privateAccess out11.__expand(0));
-                        }
-                        var b9: hl.Bytes;
-                        b9 = (@:privateAccess out11.b);
-                        var pos9: Int;
-                        pos9 = (@:privateAccess out11.pos);
-                        @:privateAccess out11.pos = pos9 + 1;
-                        b9[pos9] = var129;
-                    } else {
-                        var out12: haxe.io.BytesBuffer;
-                        out12 = __ctx.out;
-                        if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                            (@:privateAccess out12.__expand(0));
-                        }
-                        var b10: hl.Bytes;
-                        b10 = (@:privateAccess out12.b);
-                        var pos10: Int;
-                        pos10 = (@:privateAccess out12.pos);
-                        @:privateAccess out12.pos = pos10 + 1;
-                        b10[pos10] = 128;
-                        var out13: haxe.io.BytesBuffer;
-                        out13 = __ctx.out;
-                        if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-                            (@:privateAccess out13.__expand(0));
-                        }
-                        (@:privateAccess out13.b).setI32((@:privateAccess out13.pos), var129);
-                        @:privateAccess out13.pos += 4;
-                    }
-                    for (var26 in get2) {
-                        hxbit.enumSer.Macros.Level_LoreEvent.doSerialize(__ctx, var26);
-                    }
-                }
-            }
-        }
-    }
-
-    public function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = new hxbit.Schema();
-        schema.fieldsNames.push("cd");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.Cooldown"));
-        schema.fieldsNames.push("r");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("level.Room"));
-        schema.fieldsNames.push("level");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("pr.Level"));
-        schema.fieldsNames.push("allEvents");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PMap((hxbit.PropTypeDesc.PString : Dynamic), (hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PEnum("level.LoreEvent") : Dynamic)) : Dynamic)));
-        schema.isFinal = hxbit.Serializer.isClassFinal(LoreManager.__clid);
-        return schema;
-    }
-
-    public function unserializeInit(): Void {
-        this.lastCuveMaster = null;
-        this.oldDebug = false;
-    }
-
-    public function unserialize(__ctx: hxbit.Serializer): Void {
-        this.cd = (cast __ctx.getRef(tool.Cooldown, tool.Cooldown.__clid) : tool.Cooldown);
-        this.r = (cast __ctx.getRef(Room, Room.__clid) : Room);
-        this.level = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var var38: Int = input2.get(__ctx.inPos++);
-        if (var38 == 128) {
-            var38 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var45: Int = var38;
-        var var18: haxe.ds.StringMap<Array<LoreEvent>>;
-        if (var38 == 0) {
-            var18 = null;
-        } else {
-            var18 = new haxe.ds.StringMap<Array<LoreEvent>>();
-            while (true) {
-                var45--;
-                if (var45 <= 0) {
-                    break;
-                }
-                var input3: haxe.io.Bytes;
-                input3 = __ctx.input;
-                var var51: Int;
-                var51 = input3.get(__ctx.inPos++);
-                if (var51 == 128) {
-                    var51 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var k0: String;
-                if (var51 == 0) {
-                    k0 = null;
-                } else {
-                    k0 = __ctx.input.getString(__ctx.inPos, var51 - 1, null);
-                    __ctx.inPos += var51 - 1;
-                }
-                var input4: haxe.io.Bytes;
-                input4 = __ctx.input;
-                var var68: Int;
-                var68 = input4.get(__ctx.inPos++);
-                if (var68 == 128) {
-                    var68 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var v0: Array<LoreEvent>;
-                if (var68 == 0) {
-                    v0 = null;
-                } else {
-                    var var76: Int;
-                    var76 = var68 - 1;
-                    v0 = ([] : Array<LoreEvent>);
-                    for (var29 in 0...var76) {
-                        var doUnserialize2: LoreEvent;
-                        doUnserialize2 = hxbit.enumSer.Macros.Level_LoreEvent.doUnserialize(__ctx);
-                        v0[var29] = doUnserialize2;
-                    }
-                }
-                var18.set(k0, v0);
-            }
-        }
-        this.allEvents = var18;
     }
 
     public static function __anon_32460(x: Float, __cx1: Float, __cx2: LoreManager): Void {

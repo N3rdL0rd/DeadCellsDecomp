@@ -9,8 +9,7 @@ import libs.heaps.slib.SpritePivot;
 import shader.NormalMap;
 class SuspendedChest extends en.deco.Pendulum {
     public static var tingleSounds: Array<hxd.res.Sound>;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.SuspendedChest);
-    public static var __eclids: Array<Int> = [9405, 23585, 56110, 38538];
+    @:generated public static var __eclids: Array<Int> = [9405, 23585, 56110, 38538];
 
     public var dc: HSprite;
     public var bottomName: String;
@@ -30,7 +29,7 @@ class SuspendedChest extends en.deco.Pendulum {
         var slib2: SpriteLib = this._level.slib;
         var bottomName2: String = this.bottomName;
         var rtChooser:Int->Int = null;
-        var rtParent:Null<h2d.Object<Dynamic>> = null;
+        var rtParent:Null<h2d.Object> = null;
         var rtFirst = 0;
         if (bottomName2 == null || rtFirst < 0 || !slib2.groups.exists(bottomName2) || (slib2.groups.get(bottomName2) : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + bottomName2;
@@ -61,7 +60,6 @@ class SuspendedChest extends en.deco.Pendulum {
         dcPivot.isUndefined = false;
         if (this.flipX) {
             var dc2: HSprite = this.dc;
-            dc2.posChanged = true;
             dc2.scaleX *= -1.0;
         }
         this.cont.addChild(this.dc);
@@ -91,10 +89,6 @@ class SuspendedChest extends en.deco.Pendulum {
 
     public override function initChain(offset: Int = 0): Void {
         super.initChain(24 + offset);
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.SuspendedChest.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

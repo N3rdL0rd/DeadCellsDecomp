@@ -47,7 +47,7 @@ class SummaryBossRuneEffect extends h2d.Layers {
         }
         var flow: h2d.Flow = new h2d.Flow(null);
         flow.set_isVertical(true);
-        flow.set_horizontalAlign(h2d.FlowAlign.Middle);
+        flow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         flow.set_verticalSpacing(Std.int(10.0 * this.get_pixelScale()));
         if (!this.isInUI) {
             flow.set_padding(Std.int(5.0 * this.get_pixelScale()));
@@ -62,20 +62,18 @@ class SummaryBossRuneEffect extends h2d.Layers {
         if (this.maxWid != null) {
             flowIcons.set_maxWidth(this.maxWid);
             flowIcons.set_multiline(true);
-            flowIcons.set_horizontalAlign(h2d.FlowAlign.Middle);
+            flowIcons.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             flowIcons.set_verticalSpacing(Std.int(15.0 * this.get_pixelScale()));
         }
         if (user.br_getDifficulty() > 0) {
             var b: h2d.Bitmap = new h2d.Bitmap(Assets.getDifficulty(user.br_getDifficulty()), null);
             var pixelScale: Float = this.get_pixelScale();
-            b.posChanged = true;
             b.scaleX = pixelScale;
-            b.posChanged = true;
             b.scaleY = pixelScale;
             flowIcons.addChild(b);
         }
         if (user.br_getCellMultiplier() > 1) {
-            var get: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+            var get: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
             var sub: h2d.Tile;
             switch (user.br_getCellMultiplier()) {
                 case 2:
@@ -89,14 +87,12 @@ class SummaryBossRuneEffect extends h2d.Layers {
             }
             var b: h2d.Bitmap = new h2d.Bitmap(sub, null);
             var pixelScale: Float = this.get_pixelScale();
-            b.posChanged = true;
             b.scaleX = pixelScale;
-            b.posChanged = true;
             b.scaleY = pixelScale;
             flowIcons.addChild(b);
         }
         if (user.br_healFountainLockLevel() > 0) {
-            var get: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+            var get: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
             var sub: h2d.Tile;
             switch (user.br_healFountainLockLevel()) {
                 case 1:
@@ -115,29 +111,23 @@ class SummaryBossRuneEffect extends h2d.Layers {
             }
             var b: h2d.Bitmap = new h2d.Bitmap(sub, null);
             var pixelScale: Float = this.get_pixelScale();
-            b.posChanged = true;
             b.scaleX = pixelScale;
-            b.posChanged = true;
             b.scaleY = pixelScale;
             flowIcons.addChild(b);
         }
         if (user.br_hasAnyActivated()) {
-            var get: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Forge");
+            var get: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Forge");
             var b: h2d.Bitmap = new h2d.Bitmap(Assets.truelleIcons.sub(get.tile.x * get.tile.size, get.tile.y * get.tile.size, get.tile.size, get.tile.size), null);
             var pixelScale: Float = this.get_pixelScale();
-            b.posChanged = true;
             b.scaleX = pixelScale;
-            b.posChanged = true;
             b.scaleY = pixelScale;
             flowIcons.addChild(b);
         }
         if (user.br_hasInfection()) {
-            var get: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Infection");
+            var get: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Infection");
             var b: h2d.Bitmap = new h2d.Bitmap(Assets.truelleIcons.sub(get.tile.x * get.tile.size, get.tile.y * get.tile.size, get.tile.size, get.tile.size), null);
             var pixelScale: Float = this.get_pixelScale();
-            b.posChanged = true;
             b.scaleX = pixelScale;
-            b.posChanged = true;
             b.scaleY = pixelScale;
             flowIcons.addChild(b);
         }

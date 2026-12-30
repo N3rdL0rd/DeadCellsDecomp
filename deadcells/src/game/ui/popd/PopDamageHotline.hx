@@ -16,21 +16,19 @@ class PopDamageHotline extends PopDamage {
         for (i in 0...5) {
             var text2: Text;
             text2 = new Text(null, big, ad.hitResult == HitResult.Critical || ad.dmgType == DamageType.BleedExplosion, (null : Null<Float>), null, customFont);
-            text2.set_textAlign(h2d.Align.Center);
+            text2.set_textAlign(h2d.Text.Align.Center);
             text2.set_text(Std.string(ad.finalDmg) + (!(1.0 < ad.dmgBonusMul) && !(0.0 < ad.dmgScaledAdd) ? "" : "+"));
             var shad: HotlineText;
             shad = (cast text2.addShader(new HotlineText()) : HotlineText);
-            shad.depth__ = i;
+            shad.depth = i;
             text2.canHaveBackground = false;
             this.textLayer.push(text2);
             this.flow.addChildAt(text2, 0);
         }
         (cast this.text.addShader(new HotlineText()) : HotlineText);
         var text3: Text = this.text;
-        text3.posChanged = true;
         text3.x = 0.0;
         var text4: Text = this.text;
-        text4.posChanged = true;
         text4.y = 0.0;
         this.flow.set_needReflow(false);
     }
@@ -55,7 +53,6 @@ class PopDamageHotline extends PopDamage {
             var29 = 0.5 * (i + 1) * Math.sin(this.jiggle);
             var var17: Float;
             var17 = Std.int(this.get_pixelScale() * var29);
-            var11.posChanged = true;
             var11.x = textX + var17;
             var var35: Text;
             var35 = this.textLayer[i];
@@ -65,7 +62,6 @@ class PopDamageHotline extends PopDamage {
             var47 = 0.5 * (i + 1) * Math.sin(this.jiggle);
             var var52: Float;
             var52 = Std.int(this.get_pixelScale() * var47);
-            var35.posChanged = true;
             var35.y = textY + var52;
         }
     }

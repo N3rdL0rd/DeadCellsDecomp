@@ -187,7 +187,7 @@ class Crow extends Critter {
                 var5 = this.dir;
             }
         }
-        this.dir = var5;
+        @:bypassAccessor this.dir = var5;
         this.fleeing = true;
         this.fleeSpd = 0.2;
         var a: Float = 0.15 + Math.random() * 1.05;
@@ -270,7 +270,7 @@ class Crow extends Critter {
                     this.jumps = 0;
                     { var rpCrow356 = this;
                     var var356: Int = rpCrow356.dir * -1;
-                    rpCrow356.dir = var356 > 0 ? 1 : var356 < 0 ? -1 : rpCrow356.dir;
+                    @:bypassAccessor rpCrow356.dir = var356 > 0 ? 1 : var356 < 0 ? -1 : rpCrow356.dir;
                     }
                     var cd9: Cooldown = this.cd;
                     var var374: Float;
@@ -284,7 +284,7 @@ class Crow extends Critter {
                     cd10._setCd(335544320, (3.0 + Math.random() * 5.0) * rpFpscd10.baseFps, false, null);
                     var rpCrow474 = this;
                     var var474: Int = rpCrow474.dir * -1;
-                    rpCrow474.dir = var474 > 0 ? 1 : var474 < 0 ? -1 : rpCrow474.dir;
+                    @:bypassAccessor rpCrow474.dir = var474 > 0 ? 1 : var474 < 0 ? -1 : rpCrow474.dir;
                 }
                 var var501: Bool;
                 if (this.jumps > 0) {

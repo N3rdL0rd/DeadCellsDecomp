@@ -9,7 +9,7 @@ class MultiTileObject_libs_heaps_slib_HSpriteBatch {
     public var spriteLibs: Array<SpriteLib>;
     public var objectsByTextureId: haxe.ds.IntMap<Dynamic>;
 
-    public function new(libs_: Array<SpriteLib>, parent: h2d.Object<Dynamic>) {
+    public function new(libs_: Array<SpriteLib>, parent: h2d.Object) {
         this.spriteLibs = libs_;
         this.objectsByTextureId = new haxe.ds.IntMap<Dynamic>();
         for (spriteLib in this.spriteLibs) {
@@ -49,7 +49,7 @@ class MultiTileObject_libs_heaps_slib_HSpriteBatch {
         }
     }
 
-    public function initObjects(tiles: Array<h2d.Tile>, normalTiles: Array<h2d.Tile>, parent: h2d.Object<Dynamic>): Void {
+    public function initObjects(tiles: Array<h2d.Tile>, normalTiles: Array<h2d.Tile>, parent: h2d.Object): Void {
         var var29: Int;
         var tilesLength: Int;
         var tile: h2d.Tile;
@@ -81,7 +81,7 @@ class MultiTileObject_h2d_TileGroup {
     public var spriteLibs: Array<SpriteLib>;
     public var objectsByTextureId: haxe.ds.IntMap<Dynamic>;
 
-    public function new(libs_: Array<SpriteLib>, parent: h2d.Object<Dynamic>) {
+    public function new(libs_: Array<SpriteLib>, parent: h2d.Object) {
         this.spriteLibs = libs_;
         this.objectsByTextureId = new haxe.ds.IntMap<Dynamic>();
         for (spriteLib in this.spriteLibs) {
@@ -130,7 +130,7 @@ class MultiTileObject_h2d_TileGroup {
         }
     }
 
-    public function initObjects(tiles: Array<h2d.Tile>, normalTiles: Array<h2d.Tile>, parent: h2d.Object<Dynamic>): Void {
+    public function initObjects(tiles: Array<h2d.Tile>, normalTiles: Array<h2d.Tile>, parent: h2d.Object): Void {
         var var29: Int;
         var tilesLength: Int;
         var tile: h2d.Tile;

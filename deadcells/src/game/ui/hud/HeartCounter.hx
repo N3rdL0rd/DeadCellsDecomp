@@ -19,14 +19,14 @@ class HeartCounter extends h2d.Layers {
     public dynamic function get_pixelScale(): Float {
         return Main.ME.pixelScale;
     }
-    public var bg: h2d.TileGroup.ScaleGrid;
+    public var bg: h2d.ScaleGrid;
     public var icon: h2d.Bitmap;
     public var cptTxt: Text;
     public var value: Int;
 
-    public function new(p: h2d.Object<Dynamic>, ctrlBg: Bool = true) {
+    public function new(p: h2d.Object, ctrlBg: Bool = true) {
         super(p);
-        this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxHud"), 2, 2, null);
+        this.bg = new h2d.ScaleGrid(Assets.ui.getTile("boxHud"), 2, 2, null);
         super.addChildAt(this.bg, HeartCounter.DP_BG);
         this.setIcon();
         this.setCount(0);
@@ -76,9 +76,7 @@ class HeartCounter extends h2d.Layers {
         var var32: Int = Std.int(this.get_pixelScale() * var29);
         var arg0CptTxt3: Text = this.cptTxt;
         var var37: Float = (var32 - Std.int(arg0CptTxt3.get_textHeight() * arg0CptTxt3.scaleY)) * 0.5;
-        arg0CptTxt.posChanged = true;
         arg0CptTxt.x = var26;
-        arg0CptTxt.posChanged = true;
         arg0CptTxt.y = var37;
         this.cptTxt.onResize();
     };
@@ -96,9 +94,7 @@ class HeartCounter extends h2d.Layers {
         var var32: Int = Std.int(this.get_pixelScale() * var29);
         var arg0CptTxt3: Text = this.cptTxt;
         var var37: Float = (var32 - Std.int(arg0CptTxt3.get_textHeight() * arg0CptTxt3.scaleY)) * 0.5;
-        arg0CptTxt.posChanged = true;
         arg0CptTxt.x = var26;
-        arg0CptTxt.posChanged = true;
         arg0CptTxt.y = var37;
         this.cptTxt.onResize();
         };
@@ -106,18 +102,16 @@ class HeartCounter extends h2d.Layers {
     }
 
     public function onResize(): Void {
-        var bg2: h2d.TileGroup.ScaleGrid = this.bg;
+        var bg2: h2d.ScaleGrid = this.bg;
         var pixelScale: Float = this.get_pixelScale();
-        bg2.posChanged = true;
         bg2.scaleX = pixelScale;
-        bg2.posChanged = true;
         bg2.scaleY = pixelScale;
-        var bg4: h2d.TileGroup.ScaleGrid = this.bg;
+        var bg4: h2d.ScaleGrid = this.bg;
         var var35: Float = HeartCounter.WIDTH;
         var var38: Int = Std.int(this.get_pixelScale() * var35);
         var pixelScale2: Float = this.get_pixelScale();
         bg4.set_width(Std.int(var38 / pixelScale2));
-        var bg3: h2d.TileGroup.ScaleGrid = this.bg;
+        var bg3: h2d.ScaleGrid = this.bg;
         var var45: Float = HeartCounter.HEIGHT;
         var var48: Int = Std.int(this.get_pixelScale() * var45);
         var pixelScale3: Float = this.get_pixelScale();
@@ -131,17 +125,13 @@ class HeartCounter extends h2d.Layers {
         var var68: Int = Std.int(this.get_pixelScale() * var65);
         var cptTxt4: Text = this.cptTxt;
         var var73: Float = (var68 - Std.int(cptTxt4.get_textHeight() * cptTxt4.scaleY)) * 0.5;
-        cptTxt2.posChanged = true;
         cptTxt2.x = var62;
-        cptTxt2.posChanged = true;
         cptTxt2.y = var73;
         this.cptTxt.get_pixelScale = this.get_pixelScale;
         this.cptTxt.onResize();
         var icon2: h2d.Bitmap = this.icon;
         var var82: Float = 0.5 * this.get_pixelScale();
-        icon2.posChanged = true;
         icon2.scaleX = var82;
-        icon2.posChanged = true;
         icon2.scaleY = var82;
         var icon3: h2d.Bitmap = this.icon;
         var cptTxtX: Float = this.cptTxt.x;
@@ -151,9 +141,7 @@ class HeartCounter extends h2d.Layers {
         var var113: Float = (var100 + Std.int(this.get_pixelScale() * var103) - 12.0) * 0.5;
         var var116: Float = HeartCounter.HEIGHT;
         var var122: Float = Std.int(this.get_pixelScale() * var116) * 0.5;
-        icon3.posChanged = true;
         icon3.x = var113;
-        icon3.posChanged = true;
         icon3.y = var122;
     }
 
@@ -213,7 +201,7 @@ class HeartCounter extends h2d.Layers {
         }
     }
 
-    public override function getBoundsRec(relativeTo: h2d.Object<Dynamic>, out: h2d.col.Bounds, forSize: Bool): Void {
+    public override function getBoundsRec(relativeTo: h2d.Object, out: h2d.col.Bounds, forSize: Bool): Void {
         super.syncPos();
         var var7: Float = HeartCounter.WIDTH;
         var var18: Int = Std.int(this.get_pixelScale() * var7);

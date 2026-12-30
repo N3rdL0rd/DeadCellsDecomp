@@ -4,8 +4,6 @@ package level.lore;
 import level.LoreManager;
 import level.Room;
 class ResearchDiary8 extends LoreManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(level.lore.ResearchDiary8);
-
     public var _pt: tool.CPoint;
 
     public function new(l: pr.Level, r: Room) {
@@ -28,9 +26,5 @@ class ResearchDiary8 extends LoreManager {
             var fx: Fx = this.level.fx;
             fx.flies(((this._pt == null ? this._pt = super.getMarkerPoint("massGrave") : this._pt).cx + 0.5) * 24.0, ((this._pt == null ? this._pt = super.getMarkerPoint("massGrave") : this._pt).cy + 1) * 24 - 72.0, 72, 60.0);
         }
-    }
-
-    public override function getCLID(): Int {
-        return ResearchDiary8.__clid;
     }
 }

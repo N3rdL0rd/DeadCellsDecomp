@@ -20,11 +20,9 @@ class TakeControlCultist extends GameCinematic {
         this.blackScreen = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, cast 1, null), null);
         var blackScreen2: h2d.Bitmap = this.blackScreen;
         var var37: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        blackScreen2.posChanged = true;
         blackScreen2.scaleX = var37;
         var blackScreen3: h2d.Bitmap = this.blackScreen;
         var var44: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        blackScreen3.posChanged = true;
         blackScreen3.scaleY = var44;
         this.blackScreen.alpha = 0.0;
         Main.ME.root.addChildAt(this.blackScreen, Const.ROOT_DP_CINE_BARS);
@@ -71,7 +69,7 @@ class TakeControlCultist extends GameCinematic {
         if (hero.onDirChange != null && hero.dir != var131) {
             hero.onDirChange(var131);
         }
-        hero.dir = var131;
+        @:bypassAccessor hero.dir = var131;
         hero.applySkin("Cultist");
         hom.destroy();
         hero.visible = true;

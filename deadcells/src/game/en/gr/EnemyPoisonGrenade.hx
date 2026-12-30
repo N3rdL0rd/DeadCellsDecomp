@@ -8,15 +8,11 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class EnemyPoisonGrenade extends en.Grenade {
     public static var __eclids: Array<Int> = [21430, 27931, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.gr.EnemyPoisonGrenade);
-
-    public var r: Float;
-    public var rSec: Float;
+    public var r: Float = 0.0;
+    public var rSec: Float = 0.0;
     public var sec: HSprite;
 
     public function new(from: Entity, timerS: Null<Float> = 3.0) {
-        this.rSec = 0.0;
-        this.r = 0.0;
         super(from, timerS);
     }
 
@@ -45,7 +41,7 @@ class EnemyPoisonGrenade extends en.Grenade {
         {
             var assetsGameElements2: SpriteLib = Assets.gameElements;
             var rtSpriteRandom25: ((Int) -> Int) = Std.random;
-            var rtSpriteParent35: h2d.Object<Dynamic> = null;
+            var rtSpriteParent35: h2d.Object = null;
             var rtSpriteZero25: Int = 0;
             if (rtSpriteZero25 < 0 || !assetsGameElements2.groups.exists("bodyPart") || rtSpriteZero25 >= (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length) {
                 throw "Unknown group " + "bodyPart";
@@ -86,9 +82,7 @@ class EnemyPoisonGrenade extends en.Grenade {
         secColor.z = (var10 & 255) / 255.0;
         secColor.w = (var10 >>> 24) / 255.0;
         var sec2: HSprite = this.sec;
-        sec2.posChanged = true;
         sec2.scaleX = 1.8;
-        sec2.posChanged = true;
         sec2.scaleY = 1.8;
         this.sec.alpha = 0.66;
     }
@@ -113,21 +107,15 @@ class EnemyPoisonGrenade extends en.Grenade {
         super.postUpdate();
         this.r += (this.dx + this.bdx) * 0.8 * super.get_tmod();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation = this.r;
         if (!this.cd._hasSetF(1811939328, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.tailPoison((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 6451747);
         }
         this.rSec += (this.dx + this.bdx) * 0.57 * super.get_tmod();
         var sec2: HSprite = this.sec;
-        sec2.posChanged = true;
-        var var79: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        sec2.x = var79;
-        sec2.posChanged = true;
-        var var88: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        sec2.y = var88;
+        sec2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        sec2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var sec3: HSprite = this.sec;
-        sec3.posChanged = true;
         sec3.rotation = this.rSec + 3.0;
     }
 
@@ -140,17 +128,4 @@ class EnemyPoisonGrenade extends en.Grenade {
         return en.gr.EnemyPoisonGrenade.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.gr.EnemyPoisonGrenade.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.r = 0.0;
-        this.rSec = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

@@ -60,7 +60,7 @@ class EntityLight {
             this.setConf(conf);
         } else {
             this.invalidateDebug = true;
-            this.l.shader.intensity__ = 2.0 * this.globalAlpha;
+            this.l.shader.intensity = 2.0 * this.globalAlpha;
             this.intensity = 2.0;
             var hasCol: Bool = col != null;
             if (hasCol) {
@@ -68,16 +68,12 @@ class EntityLight {
             }
             this.l.set_range(radius);
             this.l.depth = 0.2;
-            this.l.shader.decayStart__ = 0.6;
-            this.l.shader.intensity__ = this.intensity;
+            this.l.shader.decayStart = 0.6;
+            this.l.shader.intensity = this.intensity;
         }
         var l2: PointLight = this.l;
-        l2.posChanged = true;
-        var var127: Float = (e.spr != null ? e.spr.x : (e.cx + e.xr) * 24.0);
-        l2.x = var127;
-        l2.posChanged = true;
-        var var136: Float = (e.spr != null ? e.spr.y : (e.cy + e.yr) * 24.0);
-        l2.y = var136 - e.hei * 0.5;
+        l2.x = (e.spr != null ? e.spr.x : (e.cx + e.xr) * 24.0);
+        l2.y = (e.spr != null ? e.spr.y : (e.cy + e.yr) * 24.0) - e.hei * 0.5;
         this.level.scroller.addChildAt(this.l, Const.DP_ROOM_MAIN_FX);
         this.level.entityLights.push(this);
         e.registerLight(this);
@@ -159,16 +155,12 @@ class EntityLight {
         }
         if (var21) {
             var l2: PointLight = this.l;
-            l2.posChanged = true;
             l2.x = tx;
-            l2.posChanged = true;
             l2.y = ty;
         }
         var l3: PointLight = this.l;
-        l3.posChanged = true;
         l3.x += (tx - this.l.x) * recal * dt;
         var l4: PointLight = this.l;
-        l4.posChanged = true;
         l4.y += (ty - this.l.y) * recal * dt;
         var var236: Float = Math.atan2(ty - this.l.y, tx - this.l.x);
         while (var236 < -3.141592653589793) {
@@ -193,9 +185,7 @@ class EntityLight {
         }
         if ((var250 < 0.0 ? -var250 : var250) >= 1.57) {
             var l5: PointLight = this.l;
-            l5.posChanged = true;
             l5.x = tx;
-            l5.posChanged = true;
             l5.y = ty;
         }
         var levelMap: LevelMap = this.level.map;
@@ -246,9 +236,7 @@ class EntityLight {
             }
             if (var55) {
                 var l6: PointLight = this.l;
-                l6.posChanged = true;
                 l6.x = this.lastStable.x;
-                l6.posChanged = true;
                 l6.y = this.l.y;
                 this.lastStable.y = this.l.y;
             } else {
@@ -271,16 +259,12 @@ class EntityLight {
                 }
                 if (var60) {
                     var l7: PointLight = this.l;
-                    l7.posChanged = true;
                     l7.x = this.l.x;
-                    l7.posChanged = true;
                     l7.y = this.lastStable.y;
                     this.lastStable.x = this.l.x;
                 } else {
                     var l8: PointLight = this.l;
-                    l8.posChanged = true;
                     l8.x = this.lastStable.x;
-                    l8.posChanged = true;
                     l8.y = this.lastStable.y;
                 }
             }
@@ -289,7 +273,7 @@ class EntityLight {
             lastStable2.x = this.l.x;
             lastStable2.y = this.l.y;
         }
-        this.l.shader.intensity__ = this.intensity * this.globalAlpha;
+        this.l.shader.intensity = this.intensity * this.globalAlpha;
         if (this.core != null) {
             this.core.a = this.coreAlpha * this.globalAlpha;
             var core2: HSpriteBE = this.core;
@@ -362,7 +346,7 @@ class EntityLight {
                     }
                 }
                 debug4.lineStyle(cast 1, var503 | Std.int(var84 * 255.0 + 0.499) & 16777215, 0.3);
-                this.debug.drawCircle(0.0, 0.0, this.l.range * this.l.shader.decayStart__);
+                this.debug.drawCircle(0.0, 0.0, this.l.range * this.l.shader.decayStart);
                 var debug5: h2d.Graphics = this.debug;
                 var lColor2: h3d.Vector = this.l.color;
                 var w3: Float = lColor2.w;
@@ -520,18 +504,16 @@ class EntityLight {
                 this.debug.endFill();
             }
             var debug7: h2d.Graphics = this.debug;
-            debug7.posChanged = true;
             debug7.x = this.l.x;
-            debug7.posChanged = true;
             debug7.y = this.l.y;
         }
     }
 
     public function setConf(kind: String): Void {
         this.level.lDisp.applyLightConf(this.l, kind);
-        var shaderIntensity__: Float = this.l.shader.intensity__;
+        var shaderIntensity__: Float = this.l.shader.intensity;
         this.invalidateDebug = true;
-        this.l.shader.intensity__ = shaderIntensity__ * this.globalAlpha;
+        this.l.shader.intensity = shaderIntensity__ * this.globalAlpha;
         this.intensity = shaderIntensity__;
     }
 

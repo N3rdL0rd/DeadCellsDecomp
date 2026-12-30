@@ -10,11 +10,9 @@ import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_12672;
 class CastleKnight extends en.Mob {
     public static var __eclids: Array<Int> = [41659, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.CastleKnight);
-
     public var hitArea: tool.Area;
     public var detectArea: tool.Area;
-    public var spin: Float;
+    @:s public var spin: Float;
     public var spinning: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -23,7 +21,7 @@ class CastleKnight extends en.Mob {
         this.radius = 16.32;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.CastleKnight {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.CastleKnight {
         var e: en.mob.CastleKnight = new en.mob.CastleKnight(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -212,7 +210,7 @@ class CastleKnight extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         {
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("spin");
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("spin");
             this.hitArea = new tool.Area(inf.radius * 2.0 * 24.0, cast(inf.props.height, Float) * 24.0);
             this.hitArea.setRelativePos(this, 0.0, -(this.hitArea.heiPx - this.hei) * 0.5);
             this.detectArea = new tool.Area(cast(inf.props.range, Int) * 1.5 * 24.0, cast(inf.props.height, Float) * 24.0);
@@ -275,7 +273,7 @@ class CastleKnight extends en.Mob {
             atk.canUse = () -> this.aTarget != null;
         }
         {
-            var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
+            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("cc");
             var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
             atk1.addFrontCircle(inf1.radius, false, null);
             atk1.dynOnChargeStart = () -> {
@@ -301,7 +299,7 @@ class CastleKnight extends en.Mob {
         super.fixedUpdate();
         if (this.isSpinning() && !super.isUnconscious() && !this._level.game.hasCinematic()) {
             if (this.affects[23].length <= 0 && !this.cd.fastCheck.exists(-2086666240)) {
-                var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                var inf: Rows.MobSkillRow;
                 inf = super.getOldSkillInfos("spin");
                 if (ui.Console.ME.flags.exists("area")) {
                     this._level.fx.debugArea(this.hitArea, null);
@@ -1099,7 +1097,7 @@ class CastleKnight extends en.Mob {
                                                     var44 = this._level.map;
                                                 }
                                                 if (var781 >= 0 && var781 < var44.wid && var794 >= 0 && var794 < var44.hei) {
-                                                    var857 = var44.collisions;
+                                                    var857 = cast var44.collisions;
                                                     var858 = var44.wid;
                                                     var860 = var781 + var794 * var858;
                                                     var862 = var857[var860];
@@ -1132,7 +1130,7 @@ class CastleKnight extends en.Mob {
                                             var44 = this._level.map;
                                         }
                                         if (var781 >= 0 && var781 < var44.wid && var794 >= 0 && var794 < var44.hei) {
-                                            var857 = var44.collisions;
+                                            var857 = cast var44.collisions;
                                             var858 = var44.wid;
                                             var860 = var781 + var794 * var858;
                                             var862 = var857[var860];
@@ -1202,7 +1200,7 @@ class CastleKnight extends en.Mob {
                                                         var57 = this._level.map;
                                                     }
                                                     if (var803 >= 0 && var803 < var57.wid && var816 >= 0 && var816 < var57.hei) {
-                                                        var965 = var57.collisions;
+                                                        var965 = cast var57.collisions;
                                                         var966 = var57.wid;
                                                         var968 = var803 + var816 * var966;
                                                         var970 = var965[var968];
@@ -1235,7 +1233,7 @@ class CastleKnight extends en.Mob {
                                                 var57 = this._level.map;
                                             }
                                             if (var803 >= 0 && var803 < var57.wid && var816 >= 0 && var816 < var57.hei) {
-                                                var965 = var57.collisions;
+                                                var965 = cast var57.collisions;
                                                 var966 = var57.wid;
                                                 var968 = var803 + var816 * var966;
                                                 var970 = var965[var968];
@@ -1355,7 +1353,7 @@ class CastleKnight extends en.Mob {
                                                                 var1090 = this._level.map;
                                                             }
                                                             if (var68 >= 0 && var68 < var1090.wid && var1055 >= 0 && var1055 < var1090.hei) {
-                                                                var1096 = var1090.collisions;
+                                                                var1096 = cast var1090.collisions;
                                                                 var1097 = var1090.wid;
                                                                 var1099 = var68 + var1055 * var1097;
                                                                 var1101 = var1096[var1099];
@@ -1388,7 +1386,7 @@ class CastleKnight extends en.Mob {
                                                         var1090 = this._level.map;
                                                     }
                                                     if (var68 >= 0 && var68 < var1090.wid && var1055 >= 0 && var1055 < var1090.hei) {
-                                                        var1096 = var1090.collisions;
+                                                        var1096 = cast var1090.collisions;
                                                         var1097 = var1090.wid;
                                                         var1099 = var68 + var1055 * var1097;
                                                         var1101 = var1096[var1099];
@@ -1472,7 +1470,7 @@ class CastleKnight extends en.Mob {
                                                                 var1209 = this._level.map;
                                                             }
                                                             if (var1171 >= 0 && var1171 < var1209.wid && var68 >= 0 && var68 < var1209.hei) {
-                                                                var1215 = var1209.collisions;
+                                                                var1215 = cast var1209.collisions;
                                                                 var1216 = var1209.wid;
                                                                 var1218 = var1171 + var68 * var1216;
                                                                 var1220 = var1215[var1218];
@@ -1505,7 +1503,7 @@ class CastleKnight extends en.Mob {
                                                         var1209 = this._level.map;
                                                     }
                                                     if (var1171 >= 0 && var1171 < var1209.wid && var68 >= 0 && var68 < var1209.hei) {
-                                                        var1215 = var1209.collisions;
+                                                        var1215 = cast var1209.collisions;
                                                         var1216 = var1209.wid;
                                                         var1218 = var1171 + var68 * var1216;
                                                         var1220 = var1215[var1218];
@@ -1724,7 +1722,7 @@ class CastleKnight extends en.Mob {
                     var1382 = var1379 - 0.020833333333333332 * this.hei;
                     var var1388: Float;
                     var1388 = Math.sqrt(var1368 * var1368 + (var1375 - var1382) * (var1375 - var1382));
-                    var infProps: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                    var infProps: Rows.MobSkillRowProps;
                     infProps = inf.props;
                     var var1393: Float;
                     var1393 = 1.0 - var1388 / cast(inf.props.range, Int);
@@ -1775,7 +1773,7 @@ class CastleKnight extends en.Mob {
                         var1422 = var1420 - 0.020833333333333332 * this.hei;
                         var var1427: Float;
                         var1427 = Math.sqrt(var1410 * var1410 + (var1416 - var1422) * (var1416 - var1422));
-                        var infProps2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                        var infProps2: Rows.MobSkillRowProps;
                         infProps2 = inf.props;
                         var1432 = var1427 <= cast(inf.props.range, Int);
                     } else {
@@ -1794,7 +1792,7 @@ class CastleKnight extends en.Mob {
                             cd5 = var88.cd;
                             var get2: Dynamic;
                             get2 = var88.cd.fastCheck.get(-1830813696);
-                            var var89: tool.Cooldown.CdInst;
+                            var var89: tool.Cooldown.ToolCdInst;
                             var89 = get2;
                             var var1441: Float = (var89 == null ? 0.0 : var89.frames);
                             var cd6: tool.Cooldown;
@@ -1812,7 +1810,7 @@ class CastleKnight extends en.Mob {
                             cd3 = var88.cd;
                             var get3: Dynamic;
                             get3 = var88.cd.fastCheck.get(-1830813696);
-                            var var1451: tool.Cooldown.CdInst;
+                            var var1451: tool.Cooldown.ToolCdInst;
                             var1451 = get3;
                             var var1452: Float = (var1451 == null ? 0.0 : var1451.frames);
                             var cd8: tool.Cooldown;
@@ -1825,16 +1823,16 @@ class CastleKnight extends en.Mob {
                             var1462 = Math.ffloor(var1457 * cd2.baseFps * 1000.0);
                             var var1464: Float;
                             var1464 = var1462 / 1000.0;
-                            var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
+                            var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                             fastCheck2 = cd7.fastCheck;
                             var get4: Dynamic;
                             get4 = cd7.fastCheck.get(-1830813696);
-                            var var90: tool.Cooldown.CdInst;
+                            var var90: tool.Cooldown.ToolCdInst;
                             var90 = get4;
                             if (var90 == null || !(var1464 < var90.frames) || !false) {
                                 if (var1464 <= 0.0 && var90 != null) {
                                     if (var90 != null) {
-                                        var cdList2: Array<tool.Cooldown.CdInst>;
+                                        var cdList2: Array<tool.Cooldown.ToolCdInst>;
                                         cdList2 = cast cd7.cdList;
                                         cd7.cdList.remove(var90);
                                         var90.frames = 0.0;
@@ -1844,9 +1842,9 @@ class CastleKnight extends en.Mob {
                                     if (var90 != null) {
                                         var90.frames = var1464;
                                     } else {
-                                        var cdInst: tool.Cooldown.CdInst;
-                                        cdInst = new tool.Cooldown.CdInst(-1830813696, var1464);
-                                        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.CdInst>;
+                                        var cdInst: tool.Cooldown.ToolCdInst;
+                                        cdInst = new tool.Cooldown.ToolCdInst(-1830813696, var1464);
+                                        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                                         fastCheck3 = cd7.fastCheck;
                                         cd7.fastCheck.set(-1830813696, cdInst);
                                         cd7.cdList.push(cdInst);
@@ -2530,7 +2528,7 @@ class CastleKnight extends en.Mob {
                     if (var1486) {
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var infProps3: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                        var infProps3: Rows.MobSkillRowProps;
                         infProps3 = inf.props;
                         var propsTick: Float;
                         propsTick = cast(inf.props.tick, Float);
@@ -2540,16 +2538,16 @@ class CastleKnight extends en.Mob {
                         var2123 = Math.ffloor(propsTick * this.cd.baseFps * 1000.0);
                         var var2125: Float;
                         var2125 = var2123 / 1000.0;
-                        var fastCheck4: haxe.ds.IntMap<tool.Cooldown.CdInst>;
+                        var fastCheck4: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                         fastCheck4 = cd9.fastCheck;
                         var get5: Dynamic;
                         get5 = cd9.fastCheck.get(-2086666240);
-                        var var2129: tool.Cooldown.CdInst;
+                        var var2129: tool.Cooldown.ToolCdInst;
                         var2129 = get5;
                         if (var2129 == null || !(var2125 < var2129.frames) || !false) {
                             if (var2125 <= 0.0 && var2129 != null) {
                                 if (var2129 != null) {
-                                    var cdList3: Array<tool.Cooldown.CdInst>;
+                                    var cdList3: Array<tool.Cooldown.ToolCdInst>;
                                     cdList3 = cast cd9.cdList;
                                     cd9.cdList.remove(var2129);
                                     var2129.frames = 0.0;
@@ -2559,9 +2557,9 @@ class CastleKnight extends en.Mob {
                                 if (var2129 != null) {
                                     var2129.frames = var2125;
                                 } else {
-                                    var cdInst2: tool.Cooldown.CdInst;
-                                    cdInst2 = new tool.Cooldown.CdInst(-2086666240, var2125);
-                                    var fastCheck5: haxe.ds.IntMap<tool.Cooldown.CdInst>;
+                                    var cdInst2: tool.Cooldown.ToolCdInst;
+                                    cdInst2 = new tool.Cooldown.ToolCdInst(-2086666240, var2125);
+                                    var fastCheck5: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                                     fastCheck5 = cd9.fastCheck;
                                     cd9.fastCheck.set(-2086666240, cdInst2);
                                     cd9.cdList.push(cdInst2);
@@ -2593,7 +2591,6 @@ class CastleKnight extends en.Mob {
         super.postUpdate();
         if (this.isSpinning()) {
             var spr2: HSprite = this.spr;
-            spr2.posChanged = true;
             spr2.scaleX = -1.0;
             this.spin += super.get_tmod();
             if (!this.cd._hasSetF(-1937768448, 0.03 * this.cd.baseFps, false)) {
@@ -2608,49 +2605,13 @@ class CastleKnight extends en.Mob {
         return en.mob.CastleKnight.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.CastleKnight.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var spin2: Float = this.spin;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), spin2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, spin2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("spin");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.CastleKnight.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.spin = float;
-    }
-
-    public static function __anon_27672(inf: __ClosureCtx_12672, atk: Float): Void {
+    @:generated public static function __anon_27672(inf: __ClosureCtx_12672, atk: Float): Void {
         (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).spr.get_anim().stopWithStateAnims();
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).cd;
         var var7: Float = cast((switch (inf) { case __ClosureCtx_12672.Ctx(__param, _, _): __param; }).props.duration, Float) + 0.01;
         var7 *= (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).cd.baseFps;
         cd2._setF(25165824, var7, false);
-        var get3: tool.Cooldown.CdInst = (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).cd.fastCheck.get(25165824);
+        var get3: tool.Cooldown.ToolCdInst = (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).cd.fastCheck.get(25165824);
         var var51: en.mob.CastleKnight = (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; });
         if (get3 == null) {
             var7 = 0.0;
@@ -2659,7 +2620,7 @@ class CastleKnight extends en.Mob {
         }
         var7 /= (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).cd.baseFps;
         var51.setAffectS(6, var7);
-        var get4: tool.Cooldown.CdInst = (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).cd.fastCheck.get(25165824);
+        var get4: tool.Cooldown.ToolCdInst = (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; }).cd.fastCheck.get(25165824);
         var var61: en.mob.CastleKnight = (switch (inf) { case __ClosureCtx_12672.Ctx(_, _, __param): __param; });
         if (get4 == null) {
             var7 = 0.0;

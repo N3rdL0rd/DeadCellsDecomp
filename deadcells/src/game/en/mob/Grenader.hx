@@ -21,13 +21,11 @@ enum __ClosureCtx_13105 {
 
 class Grenader extends en.Mob {
     public static var __eclids: Array<Int> = [3218, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Grenader);
-
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "Grenader", dmgTier, lifeTier);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Grenader {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Grenader {
         var e: en.mob.Grenader = new en.mob.Grenader(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -40,9 +38,7 @@ class Grenader extends en.Mob {
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/grenadier_n.png", hxd.res.Image) : hxd.res.Image)));
         var spr2: HSprite = this.spr;
         var var33: Float = 0.9 + Math.random() * 0.09999999999999998;
-        spr2.posChanged = true;
         spr2.scaleX = var33;
-        spr2.posChanged = true;
         spr2.scaleY = var33;
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("land", 9, null, function(): Bool {
@@ -196,7 +192,7 @@ class Grenader extends en.Mob {
         var7[0] = -1;
         var4[0] = -1;
         var tLocked:Bool = false;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("grenade");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("grenade");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(maxRange, 3.0, null, null, null);
         atk.addAboveRect(12.0, 8.0, cast 2, true);
@@ -276,7 +272,7 @@ class Grenader extends en.Mob {
         if (this.onDirChange != null && this.dir != var31) {
             this.onDirChange(var31);
         }
-        this.dir = var31;
+        @:bypassAccessor this.dir = var31;
         return;
     };
         atk.dynOnAttackAnim = function(): Void {
@@ -284,7 +280,7 @@ class Grenader extends en.Mob {
             atk.playReleaseSfx(null, null);
         };
         atk.dynOnExecute = (this_) -> {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
         g.init();
         var gCd: tool.Cooldown = g.cd;
@@ -303,7 +299,7 @@ class Grenader extends en.Mob {
         }
         return false;
     };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jump");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("jump");
         var s: OldSkill = super.createOldSkill(inf1.id, null);
         s.setTimers(inf1.charge, inf1.coolDown, null);
         s.useSoundsFromMob(inf1);
@@ -317,7 +313,7 @@ class Grenader extends en.Mob {
     };
         s.dynOnExecute = (inf) -> {
         var var14: Int;
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         s.playReleaseSfx(null, null);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget2: Entity = this.aTarget;
@@ -371,7 +367,7 @@ class Grenader extends en.Mob {
         }
     }
 
-    public function explosion(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, g: en.Grenade, feedBack: Float): Void {
+    public function explosion(inf: Rows.MobSkillRow, g: en.Grenade, feedBack: Float): Void {
         var r: Float = inf.radius * 24.0;
         g._level.fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r, 16711680, 6041984);
         g._level.viewport.shakeS(feedBack, feedBack, 0.5 * feedBack);
@@ -716,11 +712,7 @@ class Grenader extends en.Mob {
         return en.mob.Grenader.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Grenader.__clid;
-    }
-
-    public static function __anon_28002(tLocked: __ClosureCtx_13100, atk: Float): Void {
+    @:generated public static function __anon_28002(tLocked: __ClosureCtx_13100, atk: Float): Void {
         var var6: Bool = (switch (tLocked) { case __ClosureCtx_13100.Ctx(__param, _, _, _, _): __param; })[0];
         if (!var6 && (switch (tLocked) { case __ClosureCtx_13100.Ctx(_, __param, _, _, _): __param; }).getTouchingAreaFor((switch (tLocked) { case __ClosureCtx_13100.Ctx(_, _, __param, _, _): __param; }).aTarget) != null) {
             var aTargetCy: Int = (switch (tLocked) { case __ClosureCtx_13100.Ctx(_, _, __param, _, _): __param; }).aTarget.cy;
@@ -731,7 +723,7 @@ class Grenader extends en.Mob {
         }
     }
 
-    public static function __anon_28004(atk: __ClosureCtx_13105): Void {
+    @:generated public static function __anon_28004(atk: __ClosureCtx_13105): Void {
         (switch (atk) { case __ClosureCtx_13105.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
         (switch (atk) { case __ClosureCtx_13105.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
     }

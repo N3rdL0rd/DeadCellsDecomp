@@ -40,8 +40,8 @@ class MobBecomesElite extends pr.InfectionRule {
         var var41: Bool;
         var mobCd: tool.Cooldown;
         var var170: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var cd2: Cooldown;
         var var191: Float;
         var onCompleteSpawnElite2: (Void -> Void);

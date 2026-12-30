@@ -10,25 +10,18 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class BouncingStoneBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [19422, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.BouncingStoneBullet);
-
     public var pickupWidth: Float;
     public var colCount: Int;
-    public var mainColor: Int;
-    public var itemInf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+    public var mainColor: Int = 16777215;
+    public var itemInf: Rows.ItemRow2;
     public var baseInventItem: tool.InventItem;
-    public var goToTarget: Bool;
-    public var ceilingHitCy: Int;
-    public var splitCount: Int;
-    public var maxSplit: Int;
+    public var goToTarget: Bool = false;
+    public var ceilingHitCy: Int = 99999;
+    public var splitCount: Int = 0;
+    public var maxSplit: Int = 0;
     public var baseAtk: tool.atk.AttackData;
 
     public function new(baseInventItem: tool.InventItem, from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float, dir: Int) {
-        this.maxSplit = 0;
-        this.splitCount = 0;
-        this.ceilingHitCy = 99999;
-        this.goToTarget = false;
-        this.mainColor = 16777215;
         super(from, atk, ang, spd, null);
         var var11: tool.atk.AttackData = tool.atk.AttackData._create(atk.source, atk.baseDmg, atk.sourceTier);
         var11.carrier = atk.carrier;
@@ -60,7 +53,7 @@ class BouncingStoneBullet extends en.Bullet {
         if (this.onDirChange != null && this.dir != var55) {
             this.onDirChange(var55);
         }
-        this.dir = var55;
+        @:bypassAccessor this.dir = var55;
         this.hitFrequency = cast(this.itemInf.props.tick, Float);
         this.collisionMode = CollisionMode.All;
         super.initOrigin(from.get_shootX(), from.get_shootY());
@@ -75,7 +68,7 @@ class BouncingStoneBullet extends en.Bullet {
         this.itemInf = Data.item.byId.get("BouncingStone");
         this.pickupWidth = cast(this.itemInf.props.width, Float) * 24.0;
         super.init();
-        this.maxSplit = Std.int(cast((cast Data.affix.byId.get("Split") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.multiplier, Float));
+        this.maxSplit = Std.int(cast((cast Data.affix.byId.get("Split") : Rows.AffixRow).props.multiplier, Float));
         if (this.atk == null) {
             super.destroy();
         }
@@ -142,7 +135,6 @@ class BouncingStoneBullet extends en.Bullet {
         super.createLight(13369344, 1.2 * cast(var30, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
         var spr3: HSprite = this.spr;
         var var115: Float = Math.atan2(this.dy, this.dx) + this.bulletRotation;
-        spr3.posChanged = true;
         spr3.rotation = var115;
     }
 
@@ -302,7 +294,7 @@ class BouncingStoneBullet extends en.Bullet {
         b.splitCount = this.splitCount + 1;
         var bCd: tool.Cooldown = b.cd;
         var var205: Float = Math.ffloor(0.5 * b.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = bCd.fastCheck.get(-1996488704);
+        var get2: tool.Cooldown.ToolCdInst = bCd.fastCheck.get(-1996488704);
         if (get2 == null || !(var205 < get2.frames) || !false) {
             if (var205 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -314,8 +306,8 @@ class BouncingStoneBullet extends en.Bullet {
                 if (get2 != null) {
                     get2.frames = var205;
                 } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(-1996488704, var205);
+                    var cdInst: tool.Cooldown.ToolCdInst;
+                    cdInst = new tool.Cooldown.ToolCdInst(-1996488704, var205);
                     bCd.fastCheck.set(-1996488704, cdInst);
                     bCd.cdList.push(cdInst);
                 }
@@ -323,7 +315,7 @@ class BouncingStoneBullet extends en.Bullet {
         }
         var bCd2: tool.Cooldown = b.cd;
         var var228: Float = Math.ffloor(b.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = bCd2.fastCheck.get(-1998585856);
+        var get3: tool.Cooldown.ToolCdInst = bCd2.fastCheck.get(-1998585856);
         if (get3 == null || !(var228 < get3.frames) || !false) {
             if (var228 <= 0.0 && get3 != null) {
                 if (get3 != null) {
@@ -335,8 +327,8 @@ class BouncingStoneBullet extends en.Bullet {
                 if (get3 != null) {
                     get3.frames = var228;
                 } else {
-                    var cdInst2: tool.Cooldown.CdInst;
-                    cdInst2 = new tool.Cooldown.CdInst(-1998585856, var228);
+                    var cdInst2: tool.Cooldown.ToolCdInst;
+                    cdInst2 = new tool.Cooldown.ToolCdInst(-1998585856, var228);
                     bCd2.fastCheck.set(-1998585856, cdInst2);
                     bCd2.cdList.push(cdInst2);
                 }
@@ -357,9 +349,7 @@ class BouncingStoneBullet extends en.Bullet {
         b.initOrigin(var249, var257);
         var bSpr: libs.heaps.slib.HSprite = b.spr;
         var var267: Float = 1.0 / b.splitCount;
-        bSpr.posChanged = true;
         bSpr.scaleX = var267;
-        bSpr.posChanged = true;
         bSpr.scaleY = var267;
         if (this.cd.fastCheck.exists(-1994391552)) {
             b.heroTouch();
@@ -552,20 +542,4 @@ class BouncingStoneBullet extends en.Bullet {
         return en.bu.BouncingStoneBullet.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.bu.BouncingStoneBullet.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.mainColor = 16777215;
-        this.goToTarget = false;
-        this.ceilingHitCy = 99999;
-        this.splitCount = 0;
-        this.maxSplit = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

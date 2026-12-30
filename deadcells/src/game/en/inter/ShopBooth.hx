@@ -13,16 +13,13 @@ import tool.Cooldown.Weapon;
 import en.Active;
 class ShopBooth extends en.Interactive {
     public static var __eclids: Array<Int> = [65409, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ShopBooth);
-
-    public var item: tool.InventItem;
-    public var price: Int;
-    public var mimicManager: en.ShopMimicManager;
+    @:s public var item: tool.InventItem;
+    @:s public var price: Int;
+    @:s public var mimicManager: en.ShopMimicManager;
     public var icon: Icon;
-    public var oldMoney: Int;
+    public var oldMoney: Int = -1;
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, price: Int) {
-        this.oldMoney = -1;
         this.item = i;
         this.price = price;
         super(lvl, x, y);
@@ -468,16 +465,13 @@ class ShopBooth extends en.Interactive {
     super.postUpdate();
     var spr2: HSprite = this.spr;
     var var45: Float = spr2.y + (Math.sin(this.__uid + pr.Game.ME.ftime * 0.05) * 3.0 - 4.0);
-    spr2.posChanged = true;
     spr2.y = var45;
     if (this.largeTip != null && this.largeTip.visible) {
         this._level.viewport.vertical = -50.0;
     }
     if (this.item != null) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.x = this.spr.x;
-        icon2.posChanged = true;
         icon2.y = this.spr.y - this.hei * 0.5;
         if (this.oldMoney != this._level.game.data.money) {
             this.oldMoney = this._level.game.data.money;
@@ -651,68 +645,4 @@ class ShopBooth extends en.Interactive {
         return en.inter.ShopBooth.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.ShopBooth.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.item);
-        var price2: Int = this.price;
-        if (price2 >= 0 && price2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = price2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), price2);
-            @:privateAccess out4.pos += 4;
-        }
-        __ctx.addKnownRef(this.mimicManager);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.fieldsNames.push("price");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("mimicManager");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.ShopMimicManager"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ShopBooth.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.oldMoney = -1;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var var16: Int = __ctx.input.get(__ctx.inPos++);
-        if (var16 == 128) {
-            var16 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.price = var16;
-        this.mimicManager = (cast __ctx.getRef(en.ShopMimicManager, en.ShopMimicManager.__clid) : en.ShopMimicManager);
-    }
 }

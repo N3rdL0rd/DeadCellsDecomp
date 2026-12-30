@@ -15,16 +15,14 @@ import shader.GlowKey;
 
 class GardenerSickleBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [5472, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.GardenerSickleBullet);
-
-    public var rotDir: Int;
+    @:s public var rotDir: Int;
     public var retinas: Array<HSprite>;
-    public var itemInf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-    public var otherSickle: en.bu.GardenerSickleBullet;
-    public var deathCount: Int;
-    public var hitCount: Int;
-    public var deathCountAchievementUnlock: Int;
-    public var pickupWidth: Float;
+    public var itemInf: Rows.ItemRow2;
+    @:s public var otherSickle: en.bu.GardenerSickleBullet;
+    @:s public var deathCount: Int;
+    @:s public var hitCount: Int;
+    @:s public var deathCountAchievementUnlock: Int;
+    @:s public var pickupWidth: Float;
     public var baseAtk: tool.atk.AttackData;
 
     public function new(from: en.Hero, atk: tool.atk.AttackData, ang: Float, spd: Float, dir: Int) {
@@ -59,7 +57,7 @@ class GardenerSickleBullet extends en.Bullet {
         if (this.onDirChange != null && this.dir != var53) {
             this.onDirChange(var53);
         }
-        this.dir = var53;
+        @:bypassAccessor this.dir = var53;
         this.hitFrequency = cast(this.itemInf.props.tick, Float);
         this.hitCount = 0;
         this.deathCount = 0;
@@ -298,15 +296,11 @@ class GardenerSickleBullet extends en.Bullet {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation = 0.0;
         var spr3: HSprite = this.spr;
-        spr3.posChanged = true;
         spr3.scaleX = this.dir * ((this.sprScaleX + this.sprScaleY) * 0.5);
         for (retina in this.retinas) {
-            retina.posChanged = true;
             retina.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
-            retina.posChanged = true;
             retina.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
             var anim: AnimManager = retina.get_anim();
             var anim2: AnimManager = this.spr.get_anim();
@@ -314,9 +308,7 @@ class GardenerSickleBullet extends en.Bullet {
                 var inst: AnimInstance = anim.stack[anim.stack.length - 1];
                 inst.speed = anim2.genSpeed * (!anim2.destroyed && anim2.stack.length > 0 ? anim2.stack[anim2.stack.length - 1].speed : 1.0);
             }
-            retina.posChanged = true;
             retina.scaleX = this.dir * ((this.sprScaleX + this.sprScaleY) * 0.5);
-            retina.posChanged = true;
             retina.scaleY = (this.sprScaleX + this.sprScaleY) * 0.5;
         }
     }
@@ -424,179 +416,4 @@ class GardenerSickleBullet extends en.Bullet {
         return en.bu.GardenerSickleBullet.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.bu.GardenerSickleBullet.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var rotDir2: Int = this.rotDir;
-        if (rotDir2 >= 0 && rotDir2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = rotDir2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), rotDir2);
-            @:privateAccess out4.pos += 4;
-        }
-        __ctx.addKnownRef(this.otherSickle);
-        var deathCount2: Int = this.deathCount;
-        if (deathCount2 >= 0 && deathCount2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = deathCount2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), deathCount2);
-            @:privateAccess out7.pos += 4;
-        }
-        var hitCount2: Int = this.hitCount;
-        if (hitCount2 >= 0 && hitCount2 < 128) {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out8.b);
-            var pos6: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos6 + 1;
-            b6[pos6] = hitCount2;
-        } else {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out9.b);
-            var pos7: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos7 + 1;
-            b7[pos7] = 128;
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                (@:privateAccess out10.__expand(0));
-            }
-            (@:privateAccess out10.b).setI32((@:privateAccess out10.pos), hitCount2);
-            @:privateAccess out10.pos += 4;
-        }
-        var deathCountAchievementUnlock2: Int = this.deathCountAchievementUnlock;
-        if (deathCountAchievementUnlock2 >= 0 && deathCountAchievementUnlock2 < 128) {
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                (@:privateAccess out11.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out11.b);
-            var pos8: Int = (@:privateAccess out11.pos);
-            @:privateAccess out11.pos = pos8 + 1;
-            b8[pos8] = deathCountAchievementUnlock2;
-        } else {
-            var out12: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                (@:privateAccess out12.__expand(0));
-            }
-            var b9: hl.Bytes = (@:privateAccess out12.b);
-            var pos9: Int = (@:privateAccess out12.pos);
-            @:privateAccess out12.pos = pos9 + 1;
-            b9[pos9] = 128;
-            var out13: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-                (@:privateAccess out13.__expand(0));
-            }
-            (@:privateAccess out13.b).setI32((@:privateAccess out13.pos), deathCountAchievementUnlock2);
-            @:privateAccess out13.pos += 4;
-        }
-        var pickupWidth2: Float = this.pickupWidth;
-        var out14: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
-            (@:privateAccess out14.__expand(0));
-        }
-        if ((@:privateAccess out14.pos) & 3 == 0) {
-            (@:privateAccess out14.b).setF32((@:privateAccess out14.pos), pickupWidth2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, pickupWidth2);
-            ((@:privateAccess out14.b)).blit((@:privateAccess out14.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out14.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("rotDir");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("otherSickle");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.bu.GardenerSickleBullet"));
-        schema.fieldsNames.push("deathCount");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("hitCount");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("deathCountAchievementUnlock");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("pickupWidth");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.bu.GardenerSickleBullet.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var16: Int = __ctx.input.get(__ctx.inPos++);
-        if (var16 == 128) {
-            var16 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.rotDir = var16;
-        this.otherSickle = (cast __ctx.getRef(en.bu.GardenerSickleBullet, en.bu.GardenerSickleBullet.__clid) : en.bu.GardenerSickleBullet);
-        var var28: Int = __ctx.input.get(__ctx.inPos++);
-        if (var28 == 128) {
-            var28 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.deathCount = var28;
-        var var39: Int = __ctx.input.get(__ctx.inPos++);
-        if (var39 == 128) {
-            var39 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.hitCount = var39;
-        var var50: Int = __ctx.input.get(__ctx.inPos++);
-        if (var50 == 128) {
-            var50 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.deathCountAchievementUnlock = var50;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.pickupWidth = float;
-    }
 }

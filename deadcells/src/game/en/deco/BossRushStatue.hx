@@ -11,8 +11,7 @@ import shader.GlowKey;
 import shader.GradientHiLo;
 
 class BossRushStatue extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.BossRushStatue);
-    public static var __eclids: Array<Int> = [23410, 38538];
+    @:generated public static var __eclids: Array<Int> = [23410, 38538];
 
     public var container: h2d.Layers;
     public var basement: HSprite;
@@ -91,9 +90,7 @@ class BossRushStatue extends Entity {
         anim3.stack[anim3.stack.length - 1].speed = 0.67;
     }
     var skullFire: HSprite = this.skullFire;
-    skullFire.posChanged = true;
     skullFire.scaleX = 0.7;
-    skullFire.posChanged = true;
     skullFire.scaleY = 0.7;
     this.skullFire.alpha = 0.9;
     var glowShader: GlowKey = new GlowKey([{ inner: -4325497, outer: -16746482 }]);
@@ -104,64 +101,44 @@ class BossRushStatue extends Entity {
 
     public function setPositions(): Void {
         var basement2: HSprite = this.basement;
-        basement2.posChanged = true;
         basement2.y = 192.0;
         var basementFireLeft2: HSprite = this.basementFireLeft;
-        basementFireLeft2.posChanged = true;
         basementFireLeft2.y = 144.0;
         var basementFireRight2: HSprite = this.basementFireRight;
-        basementFireRight2.posChanged = true;
         basementFireRight2.y = 144.0;
         var basementFireRight3: HSprite = this.basementFireRight;
-        basementFireRight3.posChanged = true;
         basementFireRight3.x = 158.39999999999998;
         var cap2: HSprite = this.cap;
-        cap2.posChanged = true;
         cap2.x = 24.0;
         var cap3: HSprite = this.cap;
-        cap3.posChanged = true;
         cap3.y = 48.0;
         var capTop2: HSprite = this.capTop;
-        capTop2.posChanged = true;
         capTop2.x = 96.0;
         var capTop3: HSprite = this.capTop;
-        capTop3.posChanged = true;
         capTop3.y = 48.0;
         var pant2: HSprite = this.pant;
-        pant2.posChanged = true;
         pant2.x = 96.0;
         var pant3: HSprite = this.pant;
-        pant3.posChanged = true;
         pant3.y = 96.0;
         var skirt2: HSprite = this.skirt;
-        skirt2.posChanged = true;
         skirt2.x = 72.0;
         var skirt3: HSprite = this.skirt;
-        skirt3.posChanged = true;
         skirt3.y = 120.0;
         var skull2: HSprite = this.skull;
-        skull2.posChanged = true;
         skull2.x = 96.0;
         var skullBack2: HSprite = this.skullBack;
-        skullBack2.posChanged = true;
         skullBack2.x = 96.0;
         var skullFire2: HSprite = this.skullFire;
-        skullFire2.posChanged = true;
         skullFire2.x = 99.60000000000001;
         var skullFire3: HSprite = this.skullFire;
-        skullFire3.posChanged = true;
         skullFire3.y = 0.0;
         var top2: HSprite = this.top;
-        top2.posChanged = true;
         top2.x = 96.0;
         var top3: HSprite = this.top;
-        top3.posChanged = true;
         top3.y = 48.0;
         var weapon2: HSprite = this.weapon;
-        weapon2.posChanged = true;
         weapon2.x = 144.0;
         var weapon3: HSprite = this.weapon;
-        weapon3.posChanged = true;
         weapon3.y = 48.0;
     }
 
@@ -196,10 +173,6 @@ class BossRushStatue extends Entity {
         }
         this.top.set(null, statueState.getTopSpriteName());
         this.weapon.setFrame(statueState.weapon);
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.BossRushStatue.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

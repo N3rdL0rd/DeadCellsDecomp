@@ -11,9 +11,7 @@ import tool.Cooldown.Weapon;
 import en.Active;
 class LockedDoorButton extends en.Interactive {
     public static var __eclids: Array<Int> = [46440, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.door.LockedDoorButton);
-
-    public var door: en.inter.door.LockedDoor;
+    @:s public var door: en.inter.door.LockedDoor;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, door: en.inter.door.LockedDoor) {
         super(lvl, cx, cy);
@@ -113,7 +111,7 @@ class LockedDoorButton extends en.Interactive {
 
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var226: Float;
         var kind2: tool.InventItemKind;
         var var85: Bool;
@@ -463,25 +461,4 @@ class LockedDoorButton extends en.Interactive {
         return en.inter.door.LockedDoorButton.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.door.LockedDoorButton.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.door);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("door");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.door.LockedDoor"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.door.LockedDoorButton.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.door = (cast __ctx.getRef(en.inter.door.LockedDoor, en.inter.door.LockedDoor.__clid) : en.inter.door.LockedDoor);
-    }
 }

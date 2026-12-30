@@ -14,11 +14,10 @@ import shader.GlowKey;
 import shader.NormalMap;
 
 class SideDoor extends en.inter.Exit {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.exit.SideDoor);
-    public static var __eclids: Array<Int> = [24146, 52268, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [24146, 52268, 47977, 38538];
 
     public var fxLockFactor: Float;
-    public var lockFactor: Float;
+    @:s public var lockFactor: Float;
     public var front: HSprite;
     public var grid: HSprite;
     public var gadd: HSpriteBE;
@@ -46,7 +45,7 @@ class SideDoor extends en.inter.Exit {
         var var105: Null<Float> = 0.5;
         var var107: Null<Float> = cast 1;
         var rtSpriteSmooth14: Null<Bool> = null;
-        var rtSpriteParent14: h2d.Object<Dynamic> = null;
+        var rtSpriteParent14: h2d.Object = null;
         if (var107 == null) {
             var107 = 0.0;
         }
@@ -68,7 +67,7 @@ class SideDoor extends en.inter.Exit {
         this.front = hSprite;
         (cast this.front.addShader(new DefLighted(0.85)) : DefLighted);
         var nrmShader: NormalMap = new NormalMap(this._level.norm);
-        var nrmShaderScale__: h3d.Vector = nrmShader.scale__;
+        var nrmShaderScale__: h3d.Vector = nrmShader.scale;
         nrmShaderScale__.x = (this.dir < 0 ? -1.0 : 1.0);
         nrmShaderScale__.y = 1.0;
         nrmShaderScale__.z = 1.0;
@@ -80,7 +79,7 @@ class SideDoor extends en.inter.Exit {
         var var144: Null<Float> = 0.5;
         var var35: Null<Float> = cast 1;
         var rtSpriteSmooth46: Null<Bool> = null;
-        var rtSpriteParent46: h2d.Object<Dynamic> = null;
+        var rtSpriteParent46: h2d.Object = null;
         if (var35 == null) {
             var35 = 0.0;
         }
@@ -101,7 +100,7 @@ class SideDoor extends en.inter.Exit {
         }
         this.grid = hSprite2;
         nrmShader = new NormalMap(this._level.norm);
-        var nrmShaderScale__2: h3d.Vector = nrmShader.scale__;
+        var nrmShaderScale__2: h3d.Vector = nrmShader.scale;
         nrmShaderScale__2.x = (this.dir < 0 ? -1.0 : 1.0);
         nrmShaderScale__2.y = 1.0;
         nrmShaderScale__2.z = 1.0;
@@ -236,15 +235,11 @@ class SideDoor extends en.inter.Exit {
     public override function postUpdate(): Void {
         super.postUpdate();
         var front2: HSprite = this.front;
-        front2.posChanged = true;
         front2.x = this.spr.x;
-        front2.posChanged = true;
         front2.y = this.spr.y;
         if (this.grid != null) {
             var grid2: HSprite = this.grid;
-            grid2.posChanged = true;
             grid2.x = this.spr.x;
-            grid2.posChanged = true;
             grid2.y = this.spr.y;
             this.grid.set_visible(this.fxLockFactor > 0.0);
             var l: Int = this.grid.group.anim.length - 1;
@@ -263,42 +258,6 @@ class SideDoor extends en.inter.Exit {
                 this.grid.setFrame(f);
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.exit.SideDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var lockFactor2: Float = this.lockFactor;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), lockFactor2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, lockFactor2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("lockFactor");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.exit.SideDoor.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.lockFactor = float;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

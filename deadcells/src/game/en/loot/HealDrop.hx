@@ -14,8 +14,8 @@ class HealDrop extends en.Loot {
     }
     public static var __eclids: Array<Int> = [53189, 35645, 38538];
 
-    public var dr: Float;
-    public var healPct: Float;
+    @:s public var dr: Float;
+    @:s public var healPct: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, healPct: Float) {
         super(lvl, x, y);
@@ -29,7 +29,7 @@ class HealDrop extends en.Loot {
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;
         }
-        this.floating = false;
+        @:bypassAccessor this.floating = false;
         this.needSightToMagnet = false;
         this.detectsWater = false;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
@@ -42,8 +42,6 @@ class HealDrop extends en.Loot {
         this.dy = -(0.9 + Math.random() * 0.09999999999999998);
         this.frict = 0.92 + Math.random() * 0.039999999999999925;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.HealDrop);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -66,7 +64,6 @@ class HealDrop extends en.Loot {
         }
         var spr3: HSprite = this.spr;
         var var137: Float = Math.random() * 0.4 * (Std.random(2) * 2 - 1);
-        spr3.posChanged = true;
         spr3.rotation = var137;
         this.dr = (0.4 + Math.random() * 0.19999999999999996) * (Std.random(2) * 2 - 1);
     }
@@ -82,7 +79,6 @@ class HealDrop extends en.Loot {
         super.onLand(floors);
         this.dr *= -0.3;
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation *= 0.75;
         var sprPivot: SpritePivot = this.spr.pivot;
         sprPivot.centerFactorX = 0.5;
@@ -106,7 +102,6 @@ class HealDrop extends en.Loot {
         }
         if (!this.cd.fastCheck.exists(459276288)) {
             var spr2: HSprite = this.spr;
-            spr2.posChanged = true;
             spr2.y -= 8.0;
         } else {
             var e = this;
@@ -144,7 +139,6 @@ class HealDrop extends en.Loot {
         while (var110 > 3.141592653589793) {
             var110 -= 6.283185307179586;
         }
-        spr3.posChanged = true;
         spr3.rotation = var110;
     }
 
@@ -162,57 +156,4 @@ class HealDrop extends en.Loot {
         return en.loot.HealDrop.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.loot.HealDrop.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var dr2: Float = this.dr;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), dr2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, dr2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var healPct2: Float = this.healPct;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), healPct2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, healPct2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("dr");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("healPct");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.loot.HealDrop.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.dr = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.healPct = float2;
-    }
 }

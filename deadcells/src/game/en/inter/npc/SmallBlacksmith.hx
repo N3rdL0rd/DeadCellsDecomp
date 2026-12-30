@@ -10,13 +10,11 @@ import ui.LightTip;
 import libs.RandDeck;
 import libs.data.GetText;
 class SmallBlacksmith extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.SmallBlacksmith);
-    public static var __eclids: Array<Int> = [24690, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [24690, 151, 47977, 38538];
 
-    public var headFlip: Bool;
+    public var headFlip: Bool = false;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.headFlip = false;
         super(lvl, NpcId.SmallBlacksmith);
         super.autoPlace(r, "smallBlacksmith", 1);
         this.xr = 0.5;
@@ -837,19 +835,6 @@ class SmallBlacksmith extends en.inter.Npc {
         if (var846) {
             this.headLookAt(this._level.game.hero, null);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.npc.SmallBlacksmith.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.headFlip = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

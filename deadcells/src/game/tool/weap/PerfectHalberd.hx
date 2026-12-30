@@ -103,7 +103,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
         var ownerCd: tool.Cooldown;
         if (a.isSuccess()) {
             if (this.item.hasAffix("AlmostPerfect")) {
-                propsPrct2 = (cast Data.affix.byId.get("DevilMayComb") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.prct2;
+                propsPrct2 = (cast Data.affix.byId.get("DevilMayComb") : Rows.AffixRow).props.prct2;
                 if (propsPrct2 == null) {
                     var15 = 0.0;
                 } else {
@@ -181,7 +181,7 @@ class PerfectHalberd extends tool.Cooldown.Weapon {
         super.fixedUpdate();
         var var9: Bool;
         if (this.owner.cd.fastCheck.exists(1293942784)) {
-            var get2: tool.Cooldown.CdInst = this.owner.cd.fastCheck.get(1293942784);
+            var get2: tool.Cooldown.ToolCdInst = this.owner.cd.fastCheck.get(1293942784);
             var var10: Float = (get2 == null ? 0.0 : get2.frames);
             var9 = var10 / this.owner.cd.baseFps < 0.5;
         } else {

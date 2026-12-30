@@ -8,13 +8,11 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class RotatingBall extends en.LevelTrap {
     public static var __eclids: Array<Int> = [21092, 41441, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.RotatingBall);
-
-    public var ang: Float;
-    public var angOffset: Float;
-    public var bRadius: Float;
-    public var syncGroup: Int;
-    public var speed: Float;
+    @:s public var ang: Float;
+    @:s public var angOffset: Float;
+    @:s public var bRadius: Float;
+    @:s public var syncGroup: Int;
+    @:s public var speed: Float;
     public var ball: HSprite;
     public var chains: Array<HSprite>;
 
@@ -28,7 +26,7 @@ class RotatingBall extends en.LevelTrap {
         if (this.onDirChange != null && this.dir != var18) {
             this.onDirChange(var18);
         }
-        this.dir = var18;
+        @:bypassAccessor this.dir = var18;
         this.bRadius = 16.799999999999997;
         this.ang = 0.0;
         this.angOffset = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
@@ -68,7 +66,7 @@ class RotatingBall extends en.LevelTrap {
             var var25: Null<Float> = 0.0;
             var var26: Null<Float> = 0.5;
             var __dcNs: Null<Bool> = null;
-            var __dcNp: Null<h2d.Object<Dynamic>> = null;
+            var __dcNp: Null<h2d.Object> = null;
             if (var26 == null) {
                 var26 = 0.0;
             }
@@ -138,9 +136,7 @@ class RotatingBall extends en.LevelTrap {
             e.rawTile.dy = var41.y;
             var var163: Float;
             var163 = var85 / e.rawTile.width;
-            e.posChanged = true;
             e.scaleX = var163;
-            e.posChanged = true;
             e.scaleY = var163;
             this._level.scroller.addChildAt(e, this.curLayer);
             this.chains[i] = e;
@@ -148,7 +144,7 @@ class RotatingBall extends en.LevelTrap {
     }
 
     public function setBallSprite(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         var var2: Null<Int> = 0;
         var var5: Null<Float> = 0.5;
@@ -215,9 +211,7 @@ class RotatingBall extends en.LevelTrap {
         ball2.rawTile.dx = var36.x;
         ball2.rawTile.dy = var36.y;
         var var131: Float = var54 / ball2.rawTile.width;
-        ball3.posChanged = true;
         ball3.scaleX = var131;
-        ball3.posChanged = true;
         ball3.scaleY = var131;
     }
 
@@ -336,9 +330,7 @@ class RotatingBall extends en.LevelTrap {
         var var103: Float;
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.x = (this.cx + this.xr) * 24.0;
-        spr2.posChanged = true;
         spr2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var var59: Float = this.dir * pr.Game.ME.ftime * 0.035 * (this.speed * (Main.ME.options.assistMode.easyTrap ? 0.75 : 1.0)) + this.syncGroup * 1.57 + this.angOffset;
         while (var59 < -3.141592653589793) {
@@ -353,26 +345,20 @@ class RotatingBall extends en.LevelTrap {
             e = this.chains[i];
             var70 = this.cx + this.xr;
             var81 = Math.cos(this.ang) * i * this.radius / this.chains.length;
-            e.posChanged = true;
             e.x = var70 * 24.0 + var81;
             var93 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var103 = Math.sin(this.ang) * i * this.radius / this.chains.length;
-            e.posChanged = true;
             e.y = var93 + var103;
-            e.posChanged = true;
             e.rotation = this.ang;
         }
         var ball2: HSprite = this.ball;
         var var119: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
-        ball2.posChanged = true;
         ball2.x = var119;
         var ball3: HSprite = this.ball;
         var var136: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
-        ball3.posChanged = true;
         ball3.y = var136;
         var ball4: HSprite = this.ball;
         var var149: Float = 1.57 + this.ang + 0.1 * Math.cos(pr.Game.ME.ftime * 0.1);
-        ball4.posChanged = true;
         ball4.rotation = var149;
         this._level.fx.tailBall(this, (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius, 16711680, this.cd.fastCheck.exists(931135488), 0.4, null);
     }
@@ -563,127 +549,4 @@ class RotatingBall extends en.LevelTrap {
         return en.ltrap.RotatingBall.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.ltrap.RotatingBall.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var ang2: Float = this.ang;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), ang2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, ang2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var angOffset2: Float = this.angOffset;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), angOffset2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, angOffset2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var bRadius2: Float = this.bRadius;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), bRadius2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, bRadius2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var syncGroup2: Int = this.syncGroup;
-        if (syncGroup2 >= 0 && syncGroup2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out5.b);
-            var pos2: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos2 + 1;
-            b2[pos2] = syncGroup2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out6.b);
-            var pos3: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), syncGroup2);
-            @:privateAccess out7.pos += 4;
-        }
-        var speed2: Float = this.speed;
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-            (@:privateAccess out8.__expand(0));
-        }
-        if ((@:privateAccess out8.pos) & 3 == 0) {
-            (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), speed2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, speed2);
-            ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out8.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("ang");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("angOffset");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("bRadius");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("syncGroup");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("speed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.RotatingBall.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.ang = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.angOffset = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.bRadius = float3;
-        var var27: Int = __ctx.input.get(__ctx.inPos++);
-        if (var27 == 128) {
-            var27 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.syncGroup = var27;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.speed = float4;
-    }
 }

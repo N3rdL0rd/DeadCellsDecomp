@@ -39,7 +39,7 @@ class State {
     }
 }
 
-class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
+class LifeBar extends h2d.Object {
     public var curState: Pkg_ui_hud_LifeBar_State;
     public var oldState: Pkg_ui_hud_LifeBar_State;
     public var stateFade: Float;
@@ -49,8 +49,8 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         return Main.ME.pixelScale;
     }
     public var lowLife: Bool;
-    public var bg: h2d.TileGroup.ScaleGrid;
-    public var border: h2d.TileGroup.ScaleGrid;
+    public var bg: h2d.ScaleGrid;
+    public var border: h2d.ScaleGrid;
     public var sb: HSpriteBatch;
     public var sbAdd: HSpriteBatch;
     public var beLeft: HSpriteBE;
@@ -70,21 +70,21 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     public var isInit: Bool;
     public var lastHealTime: Float;
 
-    public function new(colorMode: LifeBarColorMode = LifeBarColorMode.Normal, p: h2d.Object<Dynamic>) {
+    public function new(colorMode: LifeBarColorMode = LifeBarColorMode.Normal, p: h2d.Object) {
         this.lastHealTime = 0.0;
         super(p);
         this.stateFade = 1.0;
         this.curState = new Pkg_ui_hud_LifeBar_State();
         this.oldState = new Pkg_ui_hud_LifeBar_State();
         this.colorMode = colorMode;
-        this.bg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxHud"), 2, 2, this);
+        this.bg = new h2d.ScaleGrid(Assets.ui.getTile("boxHud"), 2, 2, this);
         var layoutKey: String = "hud_bgOpacity";
         var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
             throw "Castle - GUI : there is no float value for " + layoutKey;
         }
         this.bg.alpha = cast(v02, Float);
-        this.border = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile(this.getBoxName()), 2, 2, this);
+        this.border = new h2d.ScaleGrid(Assets.ui.getTile(this.getBoxName()), 2, 2, this);
         var assetsUi10: SpriteLib = Assets.ui;
         if (assetsUi10.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -225,8 +225,8 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         this.buffFlow = new h2d.Flow(this);
         this.buffFlow.set_visible(false);
         this.buffFlow.set_isVertical(false);
-        this.buffFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
-        this.buffFlow.set_verticalAlign(h2d.FlowAlign.Bottom);
+        this.buffFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.buffFlow.set_verticalAlign(h2d.Flow.FlowAlign.Bottom);
         this.setSize(512, Std.int(16.0 * this.get_pixelScale()));
         var curStateMaxLife: Float = this.curState.maxLife;
         if (curStateMaxLife != 100.0) {
@@ -744,7 +744,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     this.fInfection.addChild(hSpriteBatch);
                 } else {
                     var zzSmooth0: Null<Bool> = null;
-                    var fInfection2: h2d.Object<Dynamic> = this.fInfection;
+                    var fInfection2: h2d.Object = this.fInfection;
                     var step: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
                     if (fInfection2 != null) {
                         fInfection2.addChild(step);
@@ -791,9 +791,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     w = (Std.int((this.curState.outerWid - var31) * this.stateFade + var31) - 2 * Std.int(3.0 * this.get_pixelScale())) / tierCount - Std.int(this.get_pixelScale());
                     h = Std.int(this.get_pixelScale() * 3.0);
                     for (s in steps) {
-                        s.posChanged = true;
                         s.scaleX = w;
-                        s.posChanged = true;
                         s.scaleY = h;
                     }
                     if (infectionValue != max) {
@@ -814,41 +812,35 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     }
 
     public function updateSize(): Void {
-        var bg2: h2d.TileGroup.ScaleGrid = this.bg;
+        var bg2: h2d.ScaleGrid = this.bg;
         var pixelScale: Float = this.get_pixelScale();
-        bg2.posChanged = true;
         bg2.scaleX = pixelScale;
-        bg2.posChanged = true;
         bg2.scaleY = pixelScale;
-        var border5: h2d.TileGroup.ScaleGrid = this.border;
+        var border5: h2d.ScaleGrid = this.border;
         var pixelScale6: Float = this.get_pixelScale();
-        border5.posChanged = true;
         border5.scaleX = pixelScale6;
-        border5.posChanged = true;
         border5.scaleY = pixelScale6;
         var buffFlow2: h2d.Flow = this.buffFlow;
         var pixelScale7: Float = this.get_pixelScale();
-        buffFlow2.posChanged = true;
         buffFlow2.scaleX = pixelScale7;
-        buffFlow2.posChanged = true;
         buffFlow2.scaleY = pixelScale7;
-        var bg4: h2d.TileGroup.ScaleGrid = this.bg;
+        var bg4: h2d.ScaleGrid = this.bg;
         var oldStateOuterWid: Float = this.oldState.outerWid;
         var var73: Int = Std.int((this.curState.outerWid - oldStateOuterWid) * this.stateFade + oldStateOuterWid);
         var pixelScale2: Float = var73 / this.get_pixelScale();
         bg4.set_width(Std.int(pixelScale2));
-        var bg3: h2d.TileGroup.ScaleGrid = this.bg;
+        var bg3: h2d.ScaleGrid = this.bg;
         var oldStateOuterHei2: Float = this.oldState.outerHei;
         var var87: Int = Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2);
         var outerHeight: Int = this.fInfection.get_outerHeight();
         var pixelScale3: Float = (var87 + outerHeight) / this.get_pixelScale();
         bg3.set_height(Std.int(pixelScale3));
-        var border2: h2d.TileGroup.ScaleGrid = this.border;
+        var border2: h2d.ScaleGrid = this.border;
         var oldStateOuterWid2: Float = this.oldState.outerWid;
         var var108: Int = Std.int((this.curState.outerWid - oldStateOuterWid2) * this.stateFade + oldStateOuterWid2) - 2 * Std.int(3.0 * this.get_pixelScale());
         var pixelScale4: Float = var108 / this.get_pixelScale() + 2.0;
         border2.set_width(Std.int(pixelScale4));
-        var border3: h2d.TileGroup.ScaleGrid = this.border;
+        var border3: h2d.ScaleGrid = this.border;
         var oldStateOuterHei3: Float = this.oldState.outerHei;
         var var130: Int = Std.int((this.curState.outerHei - oldStateOuterHei3) * this.stateFade + oldStateOuterHei3) - 2 * Std.int(2.0 * this.get_pixelScale());
         var pixelScale5: Float = var130 / this.get_pixelScale();
@@ -862,20 +854,14 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         var var166: Int = var152 - (Std.int((this.curState.outerHei - oldStateOuterHei4) * this.stateFade + oldStateOuterHei4) - 2 * Std.int(2.0 * this.get_pixelScale()));
         var var175: Int = (this.fInfection.get_outerHeight() > 0 ? this.fInfection.get_outerHeight() + Std.int(this.get_pixelScale()) : 0);
         var var185: Int = (this.fInfection.get_outerHeight() > 0 ? this.fInfection.get_outerHeight() + Std.int(this.get_pixelScale()) : 0);
-        sb2.posChanged = true;
         sb2.x = var141;
-        sb2.posChanged = true;
         sb2.y = (var166 - var175 >> 1) + var185;
         var sbAdd2: HSpriteBatch = this.sbAdd;
-        sbAdd2.posChanged = true;
         sbAdd2.x = this.sb.x;
-        sbAdd2.posChanged = true;
         sbAdd2.y = this.sb.y;
-        var border4: h2d.TileGroup.ScaleGrid = this.border;
+        var border4: h2d.ScaleGrid = this.border;
         var var206: Float = this.sb.x - Std.int(this.get_pixelScale());
-        border4.posChanged = true;
         border4.x = var206;
-        border4.posChanged = true;
         border4.y = this.sb.y;
         var oldStateOuterHei5: Float = this.oldState.outerHei;
         var sliceScale: Float = (Std.int((this.curState.outerHei - oldStateOuterHei5) * this.stateFade + oldStateOuterHei5) - 2 * Std.int(2.0 * this.get_pixelScale())) / this.beFull.t.height;
@@ -946,12 +932,10 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         if (this.iconTacticLimit != null) {
             var iconTacticLimit2: HSprite = this.iconTacticLimit;
             var pixelScale: Float = this.get_pixelScale();
-            iconTacticLimit2.posChanged = true;
             iconTacticLimit2.scaleX = pixelScale;
             var iconTacticLimit3: HSprite = this.iconTacticLimit;
             var oldStateOuterHei: Float = this.oldState.outerHei;
             var var273: Float = Std.int((this.curState.outerHei - oldStateOuterHei) * this.stateFade + oldStateOuterHei) - 2 * Std.int(2.0 * this.get_pixelScale());
-            iconTacticLimit3.posChanged = true;
             iconTacticLimit3.scaleY = var273;
             var iconTacticLimit4: HSprite = this.iconTacticLimit;
             var var281: Int = Std.int(3.0 * this.get_pixelScale());
@@ -961,22 +945,18 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var totalvar314: Int = Std.int((this.curState.outerWid - oldStateOuterWid6) * this.stateFade + oldStateOuterWid6);
             var padvar314: Float = 3.0 * this.get_pixelScale();
             var var316: Float = var281 + (var298 - (totalvar314 - 2 * Std.int(padvar314)) / 2.0);
-            iconTacticLimit4.posChanged = true;
             iconTacticLimit4.x = var316;
             var iconTacticLimit5: HSprite = this.iconTacticLimit;
             var var323: Float = Std.int(2.0 * this.get_pixelScale());
-            iconTacticLimit5.posChanged = true;
             iconTacticLimit5.y = var323;
         }
         if (this.iconSurvivalLimit != null) {
             var iconSurvivalLimit2: HSprite = this.iconSurvivalLimit;
             var pixelScale2: Float = this.get_pixelScale();
-            iconSurvivalLimit2.posChanged = true;
             iconSurvivalLimit2.scaleX = pixelScale2;
             var iconSurvivalLimit3: HSprite = this.iconSurvivalLimit;
             var oldStateOuterHei2: Float = this.oldState.outerHei;
             var var350: Float = Std.int((this.curState.outerHei - oldStateOuterHei2) * this.stateFade + oldStateOuterHei2) - 2 * Std.int(2.0 * this.get_pixelScale());
-            iconSurvivalLimit3.posChanged = true;
             iconSurvivalLimit3.scaleY = var350;
             var iconSurvivalLimit4: HSprite = this.iconSurvivalLimit;
             var var358: Int = Std.int(3.0 * this.get_pixelScale());
@@ -986,11 +966,9 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var totalvar401: Int = Std.int((this.curState.outerWid - oldStateOuterWid8) * this.stateFade + oldStateOuterWid8);
             var padvar401: Float = 3.0 * this.get_pixelScale();
             var var403: Float = var358 + (var377 - (totalvar401 - 2 * Std.int(padvar401)) / 3.0);
-            iconSurvivalLimit4.posChanged = true;
             iconSurvivalLimit4.x = var403;
             var iconSurvivalLimit5: HSprite = this.iconSurvivalLimit;
             var var410: Float = Std.int(2.0 * this.get_pixelScale());
-            iconSurvivalLimit5.posChanged = true;
             iconSurvivalLimit5.y = var410;
         }
         this.beRight.x = this.beFull.x + this.beFull.scaleX;
@@ -1031,12 +1009,10 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var label5: Text = this.label;
             var oldStateOuterWid9: Float = this.oldState.outerWid;
             var var580: Float = (Std.int((this.curState.outerWid - oldStateOuterWid9) * this.stateFade + oldStateOuterWid9) - 2 * Std.int(3.0 * this.get_pixelScale()) - this.label.get_textWidth() * this.label.scaleX) * 0.5 + this.sb.x;
-            label5.posChanged = true;
             label5.x = var580;
             var label6: Text = this.label;
             var oldStateOuterHei3: Float = this.oldState.outerHei;
             var var614: Float = (Std.int((this.curState.outerHei - oldStateOuterHei3) * this.stateFade + oldStateOuterHei3) - 2 * Std.int(2.0 * this.get_pixelScale()) - this.label.get_textHeight() * this.label.scaleY) * 0.5 + this.sb.y;
-            label6.posChanged = true;
             label6.y = var614;
         }
         this.fInfection.reflow();
@@ -1168,17 +1144,13 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             var oldStateOuterWid4: Float = this.oldState.outerWid;
             var var188: Float = Std.int((this.curState.outerWid - oldStateOuterWid4) * this.stateFade + oldStateOuterWid4) - this.buffFlow.get_outerWidth() * this.buffFlow.scaleX - 4.0 * this.get_pixelScale();
             var var206: Float = this.buffFlow.get_outerHeight() * this.buffFlow.scaleY * -0.5 + 1.5 * this.get_pixelScale() * Math.cos(ctx.time * 8.0);
-            buffFlow2.posChanged = true;
             buffFlow2.x = var188;
-            buffFlow2.posChanged = true;
             buffFlow2.y = var206;
         }
         var fInfection2: h2d.Flow = this.fInfection;
         var sbX: Float = this.sb.x;
         var var221: Float = this.sb.y - this.fInfection.get_outerHeight() - Std.int(this.get_pixelScale());
-        fInfection2.posChanged = true;
         fInfection2.x = sbX;
-        fInfection2.posChanged = true;
         fInfection2.y = var221;
     }
 
@@ -1210,9 +1182,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     }
                     s = (switch (infectionValue) { case __ClosureCtx_24504.Ctx(_, _, _, _, __param, _, _, _, _): __param; })[var56];
                     var56++;
-                    s.posChanged = true;
                     s.scaleX = w;
-                    s.posChanged = true;
                     s.scaleY = h;
                 }
                 if ((switch (infectionValue) { case __ClosureCtx_24504.Ctx(__param, _, _, _, _, _, _, _, _): __param; }) != (switch (infectionValue) { case __ClosureCtx_24504.Ctx(_, __param, _, _, _, _, _, _, _): __param; })) {
@@ -1249,9 +1219,7 @@ class LifeBar extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                 }
                 s = (switch (infectionValue) { case __ClosureCtx_24504.Ctx(_, _, _, _, __param, _, _, _, _): __param; })[var56];
                 var56++;
-                s.posChanged = true;
                 s.scaleX = w;
-                s.posChanged = true;
                 s.scaleY = h;
             }
             if ((switch (infectionValue) { case __ClosureCtx_24504.Ctx(__param, _, _, _, _, _, _, _, _): __param; }) != (switch (infectionValue) { case __ClosureCtx_24504.Ctx(_, __param, _, _, _, _, _, _, _): __param; })) {

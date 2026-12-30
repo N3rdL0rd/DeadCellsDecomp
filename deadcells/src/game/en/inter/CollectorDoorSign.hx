@@ -6,8 +6,6 @@ import libs.data.GetText;
 
 class CollectorDoorSign extends en.Interactive {
     public static var __eclids: Array<Int> = [55827, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.CollectorDoorSign);
-
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.activationPriority = 1.0;
@@ -56,26 +54,22 @@ class CollectorDoorSign extends en.Interactive {
         if (this.onDirChange != null && this.dir != var27) {
             this.onDirChange(var27);
         }
-        this.dir = var27;
+        @:bypassAccessor this.dir = var27;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.CollectorDoorSign.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.CollectorDoorSign.__clid;
+    @:generated public static function __anon_23555(): Void {
     }
 
-    public static function __anon_23555(): Void {
+    @:generated public static function __anon_23556(): Void {
     }
 
-    public static function __anon_23556(): Void {
+    @:generated public static function __anon_23560(): Void {
     }
 
-    public static function __anon_23560(): Void {
-    }
-
-    public static function __anon_23563(): Void {
+    @:generated public static function __anon_23563(): Void {
     }
 }

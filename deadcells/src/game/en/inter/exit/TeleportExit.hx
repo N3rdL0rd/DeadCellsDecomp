@@ -8,10 +8,9 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.RedirectToDisplace;
 class TeleportExit extends en.inter.Exit {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.exit.TeleportExit);
-    public static var __eclids: Array<Int> = [32011, 52268, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [32011, 52268, 47977, 38538];
 
-    public var lightVisible: Bool;
+    @:s public var lightVisible: Bool;
     public var root: h2d.Mask;
     public var bg: HSprite;
     public var ring: HSprite;
@@ -39,7 +38,7 @@ class TeleportExit extends en.inter.Exit {
         super.initGfx();
         super.initSprite(Assets.gameElements, "empty", 0.5, cast 1, Const.DP_ROOM_WALLS, true, 0.85, Assets.common.getNormalMapFromGroup("empty"));
         this.lightTip = null;
-        var cont: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
+        var cont: h2d.Object = new h2d.Object(null);
         var bgLib: SpriteLib = Assets.common;
         var var80: Null<Float> = 0.5;
         var var82: Null<Float> = 0.5;
@@ -72,9 +71,7 @@ class TeleportExit extends en.inter.Exit {
         var hei: Int = this.bg.frameData.hei;
         this.root = new h2d.Mask(wid, hei, null);
         this._level.scroller.addChildAt(this.root, Const.DP_ROOM_BACK);
-        cont.posChanged = true;
         cont.x = wid >> 1;
-        cont.posChanged = true;
         cont.y = hei >> 1;
         this.root.addChild(cont);
         var var115: Null<Float> = 0.5;
@@ -231,9 +228,7 @@ class TeleportExit extends en.inter.Exit {
         this.varDX = ((this.cx + this.xr) * 24.0 - this._level.viewport.x) / 10.0;
         this.varDY = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this._level.viewport.y) / 10.0;
         var bg2: HSprite = this.bg;
-        bg2.posChanged = true;
         bg2.x = -this.varDX;
-        bg2.posChanged = true;
         bg2.y = -this.varDY - this.floatingY;
         var assetsFx: SpriteLib = Assets.fx;
         if (assetsFx.pages.length > 1) {
@@ -246,52 +241,42 @@ class TeleportExit extends en.inter.Exit {
             throw "Cannot access tile when there is multiple pages";
         }
         this.varDY /= assetsFx2.pages[0].height;
-        var alphaMapUvDelta__: h3d.Vector = this.alphaMap.uvDelta__;
+        var alphaMapUvDelta__: h3d.Vector = this.alphaMap.uvDelta;
         alphaMapUvDelta__.x = this.alphaMapDU - this.varDX;
         alphaMapUvDelta__.y = this.alphaMapDV - this.varDY;
         alphaMapUvDelta__.z = 0.0;
         alphaMapUvDelta__.w = 1.0;
-        var alphaMapUvScale__: h3d.Vector = this.alphaMap.uvScale__;
+        var alphaMapUvScale__: h3d.Vector = this.alphaMap.uvScale;
         alphaMapUvScale__.x = this.alphaMapSU;
         alphaMapUvScale__.y = this.alphaMapSV;
         alphaMapUvScale__.z = 0.0;
         alphaMapUvScale__.w = 1.0;
         var root2: h2d.Mask = this.root;
-        root2.posChanged = true;
         root2.x = (this.cx + this.xr) * 24.0 - (this.root.width >> 1);
-        root2.posChanged = true;
         root2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.floatingY - (this.root.height >> 1);
         var ring2: HSprite = this.ring;
         var var217: Float = 1.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 0.03;
-        ring2.posChanged = true;
         ring2.scaleX = var217;
         var ring3: HSprite = this.ring;
         var var231: Float = 1.0 + Math.sin(Std.int(pr.Game.ME.ftime) / 20.0) * 0.03;
-        ring3.posChanged = true;
         ring3.scaleY = var231;
         var displace12: HSprite = this.displace1;
         var var238: Float = displace12.rotation + 0.01 * super.get_tmod();
-        displace12.posChanged = true;
         displace12.rotation = var238;
         var displace13: HSprite = this.displace1;
         var var252: Float = 1.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 0.05;
-        displace13.posChanged = true;
         displace13.scaleX = var252;
         var displace14: HSprite = this.displace1;
         var var266: Float = 1.0 + Math.sin(Std.int(pr.Game.ME.ftime) / 20.0) * 0.05;
-        displace14.posChanged = true;
         displace14.scaleY = var266;
         var displace22: HSprite = this.displace2;
         var var273: Float = displace22.rotation - 0.02 * super.get_tmod();
-        displace22.posChanged = true;
         displace22.rotation = var273;
         var displace23: HSprite = this.displace2;
         var var287: Float = 1.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 50.0) * 0.05;
-        displace23.posChanged = true;
         displace23.scaleX = var287;
         var displace24: HSprite = this.displace2;
         var var301: Float = 1.0 + Math.sin(Std.int(pr.Game.ME.ftime) / 50.0) * 0.05;
-        displace24.posChanged = true;
         displace24.scaleY = var301;
         if (!this.lightVisible && this.visible) {
             this.lightVisible = true;
@@ -301,36 +286,6 @@ class TeleportExit extends en.inter.Exit {
         var var318: Float = ((this.lightVisible ? 1 : 0) - l.globalAlpha) * 0.02;
         l.globalAlpha = lGlobalAlpha + var318;
         l.offY = this.floatingY;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.exit.TeleportExit.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.lightVisible ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("lightVisible");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.exit.TeleportExit.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.lightVisible = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

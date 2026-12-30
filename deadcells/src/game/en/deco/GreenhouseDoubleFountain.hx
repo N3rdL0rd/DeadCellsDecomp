@@ -9,18 +9,15 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 class GreenhouseDoubleFountain extends en.Deco {
     public static var __eclids: Array<Int> = [1779, 56110, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.GreenhouseDoubleFountain);
-
-    public var waterfalls: Array<{ var cont: h2d.Object<Dynamic>; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; }>;
-    public var lines: Array<Array<Int>>;
+    public var waterfalls: Array<{ var cont: h2d.Object; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; }>;
+    public var lines: Array<Array<Int>> = [[20, 189, 109]];
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.lines = [[20, 189, 109]];
         super(lvl, x, y);
         super.setPosCase(x, y, 0.8, 1.0);
         this.hei = 144.0;
         this.radius = 60.0;
-        this.waterfalls = ([] : Array<{ var cont: h2d.Object<Dynamic>; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; }>);
+        this.waterfalls = ([] : Array<{ var cont: h2d.Object; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; }>);
         this.onScreenPadding = 480;
         var la: level.LevelAudio = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -42,7 +39,7 @@ class GreenhouseDoubleFountain extends en.Deco {
     public function initWaterfall(xmin: Float, xmax: Float, ymin: Float, ymax: Float, speed: Float): Void {
         var tileWater: h2d.Tile = (cast hxd.Res.get_loader().loadCache("pipeFrontWater.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
         var wid: Float = xmax - xmin;
-        var cont: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
+        var cont: h2d.Object = new h2d.Object(null);
         var bitmap: h2d.Bitmap = new h2d.Bitmap(tileWater, cont);
         var var19: Null<Float> = 0.5;
         var var20: Null<Float> = 0.0;
@@ -64,7 +61,7 @@ class GreenhouseDoubleFountain extends en.Deco {
         if (null != null) {
             hSprite.smooth = null;
         }
-        var w: { var cont: h2d.Object<Dynamic>; var hei: Float; var spec: libs.heaps.slib.HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = { wid: wid, hei: ymax - ymin, x: xmin, y: ymin, speed: speed, cont: cont, water: bitmap, spec: hSprite };
+        var w: { var cont: h2d.Object; var hei: Float; var spec: libs.heaps.slib.HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = { wid: wid, hei: ymax - ymin, x: xmin, y: ymin, speed: speed, cont: cont, water: bitmap, spec: hSprite };
         var var87: Float;
         if (this.spr != null) {
             var87 = this.spr.x;
@@ -174,16 +171,13 @@ class GreenhouseDoubleFountain extends en.Deco {
         var color: Int = var56.biome.water;
         var posX: Float = baseX + w.x;
         var posY: Float = baseY + w.y;
-        var wCont: h2d.Object<Dynamic> = w.cont;
-        wCont.posChanged = true;
+        var wCont: h2d.Object = w.cont;
         wCont.x = posX;
-        wCont.posChanged = true;
         wCont.y = posY;
         this._level.scroller.addChildAt(w.cont, Const.DP_ROOM_MAIN_BACK);
         tileWater.setSize(tileWater.width, Math.ceil(w.hei));
         w.water.set_tileWrap(true);
         var wWater: h2d.Bitmap = w.water;
-        wWater.posChanged = true;
         wWater.scaleX = w.wid / tileWater.width;
         var var269: Float = 0.5 + Math.random() * 0.19999999999999996;
         w.water.alpha = var269;
@@ -198,9 +192,7 @@ class GreenhouseDoubleFountain extends en.Deco {
         w.spec.get_anim().play("flatWaterSpec").loop(null);
         w.spec.get_anim().genSpeed = 0.2;
         var wSpec2: libs.heaps.slib.HSprite = w.spec;
-        wSpec2.posChanged = true;
         wSpec2.x = w.cont.x + w.wid / 2.0;
-        wSpec2.posChanged = true;
         wSpec2.y = w.cont.y;
         var wSpec3: libs.heaps.slib.HSprite = w.spec;
         var var324: Float = w.wid * 1.1;
@@ -246,7 +238,6 @@ class GreenhouseDoubleFountain extends en.Deco {
         }
         wSpec.rawTile.dx = var342.x;
         wSpec.rawTile.dy = var342.y;
-        wSpec3.posChanged = true;
         wSpec3.scaleX = var324 / wSpec.rawTile.width;
         var specColor: h3d.Vector = w.spec.color;
         var var414: Null<Float> = 1.0;
@@ -366,7 +357,7 @@ class GreenhouseDoubleFountain extends en.Deco {
         spr3.rawTile.dx = var161.x;
         spr3.rawTile.dy = var161.y;
         var baseY: Float = var132 - pivotCenterFactorY * spr3.rawTile.height;
-        var w: { var cont: h2d.Object<Dynamic>; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = null;
+        var w: { var cont: h2d.Object; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = null;
         for (w_it in this.waterfalls) {
             w = w_it;
             var var34: pr.Game;
@@ -396,16 +387,4 @@ class GreenhouseDoubleFountain extends en.Deco {
         return en.deco.GreenhouseDoubleFountain.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.deco.GreenhouseDoubleFountain.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.lines = [[20, 189, 109]];
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

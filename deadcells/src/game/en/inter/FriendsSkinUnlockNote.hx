@@ -8,12 +8,9 @@ import libs.heaps.slib.AnimManager;
 
 class FriendsSkinUnlockNote extends en.Interactive {
     public static var __eclids: Array<Int> = [29426, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.FriendsSkinUnlockNote);
-
-    public var isActive: Bool;
+    @:s public var isActive: Bool = true;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.isActive = true;
         super(lvl, x, y);
     }
 
@@ -201,131 +198,96 @@ class FriendsSkinUnlockNote extends en.Interactive {
         return en.inter.FriendsSkinUnlockNote.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.FriendsSkinUnlockNote.__clid;
+    @:generated public static function __anon_23807(): Void {
     }
 
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isActive ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
+    @:generated public static function __anon_23808(): Void {
     }
 
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isActive");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.FriendsSkinUnlockNote.__clid);
-        return schema;
+    @:generated public static function __anon_23812(): Void {
     }
 
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.isActive = true;
+    @:generated public static function __anon_23815(): Void {
     }
 
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isActive = __ctx.input.get(__ctx.inPos++) != 0;
+    @:generated public static function __anon_23817(): Void {
     }
 
-    public static function __anon_23807(): Void {
+    @:generated public static function __anon_23819(): Void {
     }
 
-    public static function __anon_23808(): Void {
+    @:generated public static function __anon_23823(): Void {
     }
 
-    public static function __anon_23812(): Void {
+    @:generated public static function __anon_23826(): Void {
     }
 
-    public static function __anon_23815(): Void {
+    @:generated public static function __anon_23828(): Void {
     }
 
-    public static function __anon_23817(): Void {
+    @:generated public static function __anon_23831(): Void {
     }
 
-    public static function __anon_23819(): Void {
+    @:generated public static function __anon_23833(): Void {
     }
 
-    public static function __anon_23823(): Void {
+    @:generated public static function __anon_23836(): Void {
     }
 
-    public static function __anon_23826(): Void {
+    @:generated public static function __anon_23838(): Void {
     }
 
-    public static function __anon_23828(): Void {
+    @:generated public static function __anon_23841(): Void {
     }
 
-    public static function __anon_23831(): Void {
+    @:generated public static function __anon_23844(): Void {
     }
 
-    public static function __anon_23833(): Void {
+    @:generated public static function __anon_23847(): Void {
     }
 
-    public static function __anon_23836(): Void {
+    @:generated public static function __anon_23849(): Void {
     }
 
-    public static function __anon_23838(): Void {
+    @:generated public static function __anon_23852(): Void {
     }
 
-    public static function __anon_23841(): Void {
+    @:generated public static function __anon_23855(): Void {
     }
 
-    public static function __anon_23844(): Void {
+    @:generated public static function __anon_23857(): Void {
     }
 
-    public static function __anon_23847(): Void {
+    @:generated public static function __anon_23860(): Void {
     }
 
-    public static function __anon_23849(): Void {
+    @:generated public static function __anon_23864(): Void {
     }
 
-    public static function __anon_23852(): Void {
+    @:generated public static function __anon_23867(): Void {
     }
 
-    public static function __anon_23855(): Void {
+    @:generated public static function __anon_23870(): Void {
     }
 
-    public static function __anon_23857(): Void {
+    @:generated public static function __anon_23873(): Void {
     }
 
-    public static function __anon_23860(): Void {
+    @:generated public static function __anon_23876(): Void {
     }
 
-    public static function __anon_23864(): Void {
+    @:generated public static function __anon_23879(): Void {
     }
 
-    public static function __anon_23867(): Void {
+    @:generated public static function __anon_23882(): Void {
     }
 
-    public static function __anon_23870(): Void {
+    @:generated public static function __anon_23885(): Void {
     }
 
-    public static function __anon_23873(): Void {
+    @:generated public static function __anon_23887(): Void {
     }
 
-    public static function __anon_23876(): Void {
-    }
-
-    public static function __anon_23879(): Void {
-    }
-
-    public static function __anon_23882(): Void {
-    }
-
-    public static function __anon_23885(): Void {
-    }
-
-    public static function __anon_23887(): Void {
-    }
-
-    public static function __anon_23890(): Void {
+    @:generated public static function __anon_23890(): Void {
     }
 }

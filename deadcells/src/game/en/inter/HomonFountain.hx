@@ -8,8 +8,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 class HomonFountain extends en.Interactive {
     public static var __eclids: Array<Int> = [37908, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.HomonFountain);
-
     public var glow: HSprite;
     public var flowers: HSprite;
     public var homonTip: LightTip;
@@ -28,7 +26,7 @@ class HomonFountain extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(this._level.slib, "fountain", 0.5, 1.0, Const.DP_ROOM_FRONT, null, null, null);
@@ -149,7 +147,7 @@ class HomonFountain extends en.Interactive {
         } else {
             var4 = (this.cx + this.xr) * 24.0;
         }
-        glow2.x = var4;
+        @:bypassAccessor glow2.x = var4;
         glow2.posChanged = true;
         var var39: Float;
         if (this.spr != null) {
@@ -157,7 +155,7 @@ class HomonFountain extends en.Interactive {
         } else {
             var39 = (this.cy + this.yr) * 24.0;
         }
-        glow2.y = var39;
+        @:bypassAccessor glow2.y = var39;
         var var50: Float = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.12);
         var var60: Float = Math.random() * 0.02 * (Std.random(2) * 2 - 1);
         this.glow.alpha = var50 + var60;
@@ -169,7 +167,7 @@ class HomonFountain extends en.Interactive {
         } else {
             var67 = (this.cx + this.xr) * 24.0;
         }
-        flowers2.x = var67;
+        @:bypassAccessor flowers2.x = var67;
         flowers2.posChanged = true;
         var var76: Float;
         if (this.spr != null) {
@@ -177,7 +175,7 @@ class HomonFountain extends en.Interactive {
         } else {
             var76 = (this.cy + this.yr) * 24.0;
         }
-        flowers2.y = var76 + 18.0;
+        @:bypassAccessor flowers2.y = var76 + 18.0;
         if (!this.cd._hasSetF(1157627904, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.throneFountainDrips((this.cx + this.xr) * 24.0 - 55.199999999999996, (this.cy + this.yr) * 24.0 - 60.0, 1 + Std.random(3), 7979208);
         }
@@ -221,9 +219,5 @@ class HomonFountain extends en.Interactive {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.HomonFountain.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.HomonFountain.__clid;
     }
 }

@@ -4,13 +4,11 @@ package en.gr;
 import tool.Cooldown.Weapon;
 import en.Active;
 class Magnet extends en.gr.GrenadeSkill {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.gr.Magnet);
-    public static var __eclids: Array<Int> = [48693, 27854, 27931, 38538];
+    @:generated public static var __eclids: Array<Int> = [48693, 27854, 27931, 38538];
 
-    public var prevDir: Int;
+    public var prevDir: Int = 0;
 
     public function new(h: en.Hero, i: tool.InventItem) {
-        this.prevDir = 0;
         super(h, i);
         this.triggerOnTouchOpponent = false;
         this.color = null;
@@ -36,19 +34,6 @@ class Magnet extends en.gr.GrenadeSkill {
         if (!this.cd.fastCheck.exists(364904448)) {
             this._level.fx.tailLine(this, 16593201, 0.75, 2.0, 0.75, this.radius * this.dir, -this.radius);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.gr.Magnet.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.prevDir = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

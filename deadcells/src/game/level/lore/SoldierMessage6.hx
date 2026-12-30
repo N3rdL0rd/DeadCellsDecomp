@@ -4,8 +4,6 @@ package level.lore;
 import level.LoreManager;
 import level.Room;
 class SoldierMessage6 extends LoreManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(level.lore.SoldierMessage6);
-
     public var _pt: tool.CPoint;
 
     public function new(l: pr.Level, r: Room) {
@@ -30,7 +28,7 @@ class SoldierMessage6 extends LoreManager {
             var10 = true;
         } else {
             var var27: Float = Math.ffloor(var24 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(#if deadcells_windows 843055104 #else 849346560 #end);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(#if deadcells_windows 843055104 #else 849346560 #end);
             if (get2 == null || !(var27 < get2.frames) || !false) {
                 if (var27 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -42,8 +40,8 @@ class SoldierMessage6 extends LoreManager {
                     if (get2 != null) {
                         get2.frames = var27;
                     } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(#if deadcells_windows 843055104 #else 849346560 #end, var27);
+                        var cdInst: tool.Cooldown.ToolCdInst;
+                        cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 843055104 #else 849346560 #end, var27);
                         cd2.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst);
                         cd2.cdList.push(cdInst);
                     }
@@ -55,9 +53,5 @@ class SoldierMessage6 extends LoreManager {
             var fx: Fx = this.get_fx();
             fx.flies(((this._pt == null ? this._pt = super.getMarkerPoint("body") : this._pt).cx + 0.5) * 24.0, ((this._pt == null ? this._pt = super.getMarkerPoint("body") : this._pt).cy + 1) * 24 - 24.0, cast 15, cast 20);
         }
-    }
-
-    public override function getCLID(): Int {
-        return SoldierMessage6.__clid;
     }
 }

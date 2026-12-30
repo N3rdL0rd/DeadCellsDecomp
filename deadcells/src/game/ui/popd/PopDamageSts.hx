@@ -20,7 +20,7 @@ class PopDamageSts extends PopDamage {
         super(e, ad, dmgIdx, big, customFont);
         var lerpC:ColorLerpText = (cast this.text.addShader(new ColorLerpText(big ? 16711680 : this.text.textColor, 16777215, null)) : ColorLerpText);
         var tw2:Tweenie = e._level.tw;
-        var _tween:Tween = tw2.create_(function(): Dynamic { return lerpC.lerpPos__; }, function(_setV:Dynamic):Void { lerpC.lerpPos__ = cast(_setV, Float); }, cast 0, 1.0, null, 400.0);
+        var _tween:Tween = tw2.create_(function(): Dynamic { return lerpC.lerpPos; }, function(_setV:Dynamic):Void { lerpC.lerpPos = cast(_setV, Float); }, cast 0, 1.0, null, 400.0);
         this.dy = 2.9 + Math.random() * 0.6000000000000001;
         var dirSourceToTarget2:Int = ad.dirSourceToTarget();
         this.dx = dirSourceToTarget2 * (1.1 + Math.random() * 1.1);
@@ -44,7 +44,6 @@ class PopDamageSts extends PopDamage {
         var scaledDrift = this.get_pixelScale() * drift;
         tw2.create_(function(): Dynamic { return this.flow.x; }, function(value: Dynamic): Void {
             var flow = this.flow;
-            flow.posChanged = true;
             flow.x = cast(value, Float);
         }, null, var29 + Std.int(scaledDrift), TType.TEaseOut, (120 : Float));
     }
@@ -54,11 +53,9 @@ class PopDamageSts extends PopDamage {
         this.dy -= this.dyFallOffSpeed * this.tmod;
         var flow2: h2d.Flow = this.flow;
         var var7: Float = flow2.x + Std.int(this.dx * this.get_pixelScale()) * this.tmod;
-        flow2.posChanged = true;
         flow2.x = var7;
         var flow3: h2d.Flow = this.flow;
         var var29: Float = flow3.y - Std.int(this.dy * this.get_pixelScale()) * this.tmod;
-        flow3.posChanged = true;
         flow3.y = var29;
     }
 }

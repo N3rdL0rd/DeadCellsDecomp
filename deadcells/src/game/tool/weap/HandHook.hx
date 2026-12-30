@@ -154,7 +154,7 @@ item2._itemData.props.power2; }, this.owner.getRelevantTierFor(this.item)) * (1.
                     eCd = e.cd;
                     var var162: Float;
                     var162 = Math.ffloor(0.5 * e.cd.baseFps * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.CdInst;
+                    var get2: tool.Cooldown.ToolCdInst;
                     get2 = eCd.fastCheck.get(593494016);
                     if (get2 != null && var162 < get2.frames && false) {
                         continue;
@@ -169,8 +169,8 @@ item2._itemData.props.power2; }, this.owner.getRelevantTierFor(this.item)) * (1.
                         if (get2 != null) {
                             get2.frames = var162;
                         } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(593494016, var162);
+                            var cdInst: tool.Cooldown.ToolCdInst;
+                            cdInst = new tool.Cooldown.ToolCdInst(593494016, var162);
                             eCd.fastCheck.set(593494016, cdInst);
                             eCd.cdList.push(cdInst);
                         }

@@ -11,24 +11,16 @@ import libs.misc.Tweenie.Tween;
 
 class DancingGhosts extends en.Interactive {
     public static var __eclids: Array<Int> = [4251, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.DancingGhosts);
-
     public var hero: en.Hero;
-    public var yOffsetToRoomCenter: Float;
-    public var yOffset: Float;
-    public var xOffset: Float;
+    public var yOffsetToRoomCenter: Float = 72.0;
+    public var yOffset: Float = 48.0;
+    public var xOffset: Float = 120.0;
     public var baseY: Float;
-    public var mobius: Bool;
-    public var mobiusTime: Float;
-    public var canTrigger: Bool;
+    @:s public var mobius: Bool = false;
+    @:s public var mobiusTime: Float = 0.0;
+    @:s public var canTrigger: Bool = true;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.canTrigger = true;
-        this.mobiusTime = 0.0;
-        this.mobius = false;
-        this.xOffset = 120.0;
-        this.yOffset = 48.0;
-        this.yOffsetToRoomCenter = 72.0;
         super(lvl, x, y);
         this.hasEntityTouchChecks = false;
         super.disableAllPhysics();
@@ -50,9 +42,7 @@ class DancingGhosts extends en.Interactive {
             var newSprX: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.mobiusTime + Math.PI / 2.0) * this.xOffset;
             var newSprY: Float = (this.cy + this.yr) * 24.0 + Math.sin(this.mobiusTime / 2.0) * this.yOffset;
             var spr2: HSprite = this.spr;
-            spr2.posChanged = true;
             spr2.x = newSprX;
-            spr2.posChanged = true;
             spr2.y = newSprY;
             this.mobiusTime += super.get_tmod() / 60.0;
         }
@@ -123,103 +113,33 @@ class DancingGhosts extends en.Interactive {
         return en.inter.DancingGhosts.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.DancingGhosts.__clid;
+    @:generated public static function __anon_23597(): Void {
     }
 
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.mobius ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var mobiusTime2: Float = this.mobiusTime;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), mobiusTime2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, mobiusTime2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var var41: Int = (this.canTrigger ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out4.b);
-        var pos3: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos3 + 1;
-        b3[pos3] = var41;
+    @:generated public static function __anon_23599(): Void {
     }
 
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("mobius");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("mobiusTime");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("canTrigger");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.DancingGhosts.__clid);
-        return schema;
+    @:generated public static function __anon_23601(): Void {
     }
 
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.yOffsetToRoomCenter = 72.0;
-        this.yOffset = 48.0;
-        this.xOffset = 120.0;
-        this.mobius = false;
-        this.mobiusTime = 0.0;
-        this.canTrigger = true;
+    @:generated public static function __anon_23603(): Void {
     }
 
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.mobius = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.mobiusTime = float;
-        this.canTrigger = __ctx.input.get(__ctx.inPos++) != 0;
+    @:generated public static function __anon_23606(): Void {
     }
 
-    public static function __anon_23597(): Void {
+    @:generated public static function __anon_23611(): Void {
     }
 
-    public static function __anon_23599(): Void {
+    @:generated public static function __anon_23613(): Void {
     }
 
-    public static function __anon_23601(): Void {
+    @:generated public static function __anon_23614(): Void {
     }
 
-    public static function __anon_23603(): Void {
+    @:generated public static function __anon_23615(): Void {
     }
 
-    public static function __anon_23606(): Void {
-    }
-
-    public static function __anon_23611(): Void {
-    }
-
-    public static function __anon_23613(): Void {
-    }
-
-    public static function __anon_23614(): Void {
-    }
-
-    public static function __anon_23615(): Void {
-    }
-
-    public static function __anon_23618(): Void {
+    @:generated public static function __anon_23618(): Void {
     }
 }

@@ -2,8 +2,6 @@
 package pow;
 
 class RichterCross extends Power {
-    public static var __clid: Int = hxbit.Serializer.registerClass(pow.RichterCross);
-
     public var throwHeight: Float;
 
     public function new(o: Entity, i: tool.InventItem) {
@@ -69,9 +67,5 @@ class RichterCross extends Power {
     public function get_shootY(): Float {
         var owner2: Entity = this.owner;
         return (owner2.cy + owner2.yr) * 24.0 - this.throwHeight;
-    }
-
-    public override function getCLID(): Int {
-        return pow.RichterCross.__clid;
     }
 }

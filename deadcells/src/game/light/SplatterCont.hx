@@ -6,7 +6,7 @@ import light.LightedLayers.DeferredSprite;
 class SplatterCont extends DeferredSprite {
     public static var GROUP: Int = 32;
 
-    public function new(p: h2d.Object<Dynamic>) {
+    public function new(p: h2d.Object) {
         super(p);
         this.groups = SplatterCont.GROUP;
     }

@@ -21,11 +21,11 @@ import shader.DirLighted;
 import shader.NormalMap;
 
 enum __ClosureCtx_13432 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.Medusa);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Medusa);
 }
 
 enum __ClosureCtx_13441 {
-    Ctx(arg0: en.mob.Medusa, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.atk.AttackData);
+    Ctx(arg0: en.mob.Medusa, arg1: Rows.MobSkillRow, arg2: tool.atk.AttackData);
 }
 
 enum __ClosureCtx_13447 {
@@ -33,18 +33,17 @@ enum __ClosureCtx_13447 {
 }
 
 class Medusa extends en.mob.Boss {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Medusa);
-    public static var __eclids: Array<Int> = [13726, 44161, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [13726, 44161, 32068, 38538];
 
-    public var headSnakesInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var headSnakesInf: Rows.MobSkillRow;
     public var headSnakesArea: tool.Area;
     public var gorgonLookAtk: tool.skill.OldMobSkill;
     public var tailWhipAtk: tool.skill.OldMobSkill;
     public var frenzyAtk: tool.skill.OldMobSkill;
     public var frenzyFollowUpAtk: tool.skill.OldMobSkill;
-    public var frenzyFollowUpAnimSuffixes: Array<String>;
-    public var frenzyFollowUpAnimId: Int;
-    public var frenzyFollowUpCurSuffix: String;
+    public var frenzyFollowUpAnimSuffixes: Array<String> = ["B", "C", "D"];
+    public var frenzyFollowUpAnimId: Int = 0;
+    public var frenzyFollowUpCurSuffix: String = "B";
     public var frenzyMissed: Int;
     public var frenzyMissedMax: Int;
     public var frenzyDirToHero: Int;
@@ -52,16 +51,11 @@ class Medusa extends en.mob.Boss {
     public var lookDarkness: h2d.Graphics;
     public var lookAtkFx: HParticle;
     public var sightCone: h2d.Graphics;
-    public var sightConeHeight: Float;
-    public var isPlayingDeathAnim: Bool;
+    public var sightConeHeight: Float = 0.0;
+    @:s public var isPlayingDeathAnim: Bool = false;
     public var sbFx: HSpriteBatch;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.isPlayingDeathAnim = false;
-        this.sightConeHeight = 0.0;
-        this.frenzyFollowUpCurSuffix = "B";
-        this.frenzyFollowUpAnimId = 0;
-        this.frenzyFollowUpAnimSuffixes = ["B", "C", "D"];
         super(lvl, x, y, "Medusa", dmgTier, lifeTier);
         this.hei = 108.0;
         this.radius = 39.599999999999994;
@@ -91,7 +85,7 @@ class Medusa extends en.mob.Boss {
         super.setAffectResist(15, 1.0);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Medusa {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Medusa {
         var e: en.mob.Medusa = new en.mob.Medusa(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -368,7 +362,7 @@ class Medusa extends en.mob.Boss {
         super.initSkills();
         this.headSnakesInf = super.getOldSkillInfos("headSnakes");
         this.headSnakesArea = new tool.Area(this.headSnakesInf.radius * 2.0 * 24.0, null);
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("gorgonLook");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("gorgonLook");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast(inf.props.width, Float), cast(inf.props.height, Float), inf.props.x, inf.props.y, null);
         atk.canUse = () -> this.aTarget.affects[46].length <= 0;
@@ -462,7 +456,7 @@ class Medusa extends en.mob.Boss {
         }
     };
         this.gorgonLookAtk = atk;
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("frenzy");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("frenzy");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontRect(cast(inf1.props.width, Float), cast(inf1.props.height, Float), inf1.props.x, inf1.props.y, null);
         atk1.dynOnChargeStart = () -> {
@@ -544,7 +538,7 @@ class Medusa extends en.mob.Boss {
         return;
     };
         this.frenzyAtk = atk1;
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("frenzyFollowUp");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("frenzyFollowUp");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast(inf2.props.width, Float), cast(inf2.props.height, Float), inf2.props.x, inf2.props.y, null);
         atk2.dynOnChargeStart = () -> {
@@ -634,7 +628,7 @@ class Medusa extends en.mob.Boss {
     };
         this.frenzyFollowUpAtk = atk2;
         this.frenzyMissedMax = cast(inf2.props.max, Int);
-        var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("tailWhip");
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("tailWhip");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addFrontRect(cast(inf3.props.width, Float), cast(inf3.props.height, Float), inf3.props.x, inf3.props.y, null);
         atk3.dynOnChargeStart = () -> {
@@ -727,9 +721,7 @@ class Medusa extends en.mob.Boss {
             var headSnakes2: HSprite = this.headSnakes;
             var headX: Float = this.get_headX();
             var headY: Float = this.get_headY();
-            headSnakes2.posChanged = true;
             headSnakes2.x = headX;
-            headSnakes2.posChanged = true;
             headSnakes2.y = headY;
         }
     }
@@ -765,7 +757,7 @@ class Medusa extends en.mob.Boss {
             var gameHero: en.Hero = this._level.game.hero;
             var var6: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             if (var6 != this.dir) {
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(1694498816);
                 var var44: Float = (get2 == null ? 0.0 : get2.frames);
                 var15 = var44 / this.cd.baseFps > 0.3;
@@ -782,7 +774,7 @@ class Medusa extends en.mob.Boss {
             return;
         }
         this.updateSightCone();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("gorgonLook");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("gorgonLook");
         var e: tool.Team.TeamIterator;
         if (this._team == null) {
             e = null;
@@ -799,7 +791,7 @@ class Medusa extends en.mob.Boss {
                     e1.setAffectS(46, cast(inf.props.duration, Float));
                     if (Std.is(e1, en.Hero)) {
                         this._level.viewport.shakeS(0.0, 0.3, 0.2);
-                        var get5: tool.Cooldown.CdInst;
+                        var get5: tool.Cooldown.ToolCdInst;
                         get5 = this.cd.fastCheck.get(1694498816);
                         var var130: Float = (get5 == null ? 0.0 : get5.frames);
                         if (var130 / this.cd.baseFps > 0.3) {
@@ -810,7 +802,7 @@ class Medusa extends en.mob.Boss {
                             cd5 = this.cd;
                             var var155: Float;
                             var155 = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-                            var get7: tool.Cooldown.CdInst;
+                            var get7: tool.Cooldown.ToolCdInst;
                             get7 = cd5.fastCheck.get(1694498816);
                             if (get7 != null && var155 < get7.frames && false) {
                                 continue;
@@ -825,8 +817,8 @@ class Medusa extends en.mob.Boss {
                                 if (get7 != null) {
                                     get7.frames = var155;
                                 } else {
-                                    var cdInst2: tool.Cooldown.CdInst;
-                                    cdInst2 = new tool.Cooldown.CdInst(1694498816, var155);
+                                    var cdInst2: tool.Cooldown.ToolCdInst;
+                                    cdInst2 = new tool.Cooldown.ToolCdInst(1694498816, var155);
                                     cd5.fastCheck.set(1694498816, cdInst2);
                                     cd5.cdList.push(cdInst2);
                                 }
@@ -839,7 +831,7 @@ class Medusa extends en.mob.Boss {
     }
 
     public function medusaLookEnd(): Void {
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("gorgonLook");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("gorgonLook");
         this.spr.get_anim().play("PetrificationToIdle", null, null);
         var _tween: Tween;
         if (this.lookDarkness != null) {
@@ -890,7 +882,7 @@ class Medusa extends en.mob.Boss {
         if (this.sightCone == null) {
             return;
         }
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("gorgonLook");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("gorgonLook");
         var startX: Float = this.get_headX();
         var endX: Float = this.get_headX() + cast(inf.props.width, Float) * this.dir * 24.0;
         var headY: Float = this.get_headY();
@@ -1063,50 +1055,11 @@ class Medusa extends en.mob.Boss {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Medusa.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isPlayingDeathAnim ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isPlayingDeathAnim");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Medusa.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.frenzyFollowUpAnimSuffixes = ["B", "C", "D"];
-        this.frenzyFollowUpAnimId = 0;
-        this.frenzyFollowUpCurSuffix = "B";
-        this.sightConeHeight = 0.0;
-        this.isPlayingDeathAnim = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isPlayingDeathAnim = __ctx.input.get(__ctx.inPos++) != 0;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Medusa.__eclids;
     }
 
-    public static function __anon_28247(inf: __ClosureCtx_13432): Void {
+    @:generated public static function __anon_28247(inf: __ClosureCtx_13432): Void {
         (switch (inf) { case __ClosureCtx_13432.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
         var execAnim: AnimManager = (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (inf) { case __ClosureCtx_13432.Ctx(__param, _, _): __param; }).execAnim, null, null);
         if (!execAnim.destroyed && execAnim.stack.length > 0) {
@@ -1125,7 +1078,7 @@ class Medusa extends en.mob.Boss {
         (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; })._level.fx.medusaGorgonLook((switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).get_headX(), (switch (inf) { case __ClosureCtx_13432.Ctx(_, _, __param): __param; }).get_headY(), 240.0, 0.5, 12231073);
     }
 
-    public static function __anon_28255(arg0: __ClosureCtx_13441, inf: Entity, atkData: Entity): Void {
+    @:generated public static function __anon_28255(arg0: __ClosureCtx_13441, inf: Entity, atkData: Entity): Void {
         if (!(switch (arg0) { case __ClosureCtx_13441.Ctx(_, _, __param): __param; }).isSuccess()) {
             return;
         }
@@ -1134,7 +1087,7 @@ class Medusa extends en.mob.Boss {
         (switch (arg0) { case __ClosureCtx_13441.Ctx(__param, _, _): __param; }).delayer.cancelById("stopFrenzyAtkAnim");
     }
 
-    public static function __anon_28260(arg0: __ClosureCtx_13441, inf: Entity, atkData: Entity): Void {
+    @:generated public static function __anon_28260(arg0: __ClosureCtx_13441, inf: Entity, atkData: Entity): Void {
         if (!(switch (arg0) { case __ClosureCtx_13441.Ctx(_, _, __param): __param; }).isSuccess()) {
             return;
         }
@@ -1143,21 +1096,21 @@ class Medusa extends en.mob.Boss {
         (switch (arg0) { case __ClosureCtx_13441.Ctx(__param, _, _): __param; }).delayer.cancelById("stopFrenzyAtkAnim");
     }
 
-    public static function __anon_28271(gc: __ClosureCtx_13447): Void {
+    @:generated public static function __anon_28271(gc: __ClosureCtx_13447): Void {
         (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).spr.get_anim().play("medusaDeath", null, null).stopOnLastFrame().onEnd(() -> (switch (gc) { case __ClosureCtx_13447.Ctx(__param, _): __param; }).cm.persistantSignal("anim"));
     }
 
-    public static function __anon_28274(gc: __ClosureCtx_13447): Void {
+    @:generated public static function __anon_28274(gc: __ClosureCtx_13447): Void {
         (switch (gc) { case __ClosureCtx_13447.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; })._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
     }
 
-    public static function __anon_28276(gc: __ClosureCtx_13447): Void {
+    @:generated public static function __anon_28276(gc: __ClosureCtx_13447): Void {
         (switch (gc) { case __ClosureCtx_13447.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_13447.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
     }
 
-    public static function __anon_28278(): Void {
+    @:generated public static function __anon_28278(): Void {
     }
 
-    public static function __anon_28279(): Void {
+    @:generated public static function __anon_28279(): Void {
     }
 }

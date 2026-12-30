@@ -7,15 +7,12 @@ import libs.RandDeck;
 import libs.data.GetText;
 
 class Fisherfish extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.Fisherfish);
-    public static var __eclids: Array<Int> = [17239, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [17239, 151, 47977, 38538];
 
-    public var greetedOnce: Bool;
-    public var headFlip: Bool;
+    public var greetedOnce: Bool = false;
+    public var headFlip: Bool = false;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.headFlip = false;
-        this.greetedOnce = false;
         super(lvl, NpcId.Fisherfish);
         super.autoPlace(r, "fisher", null);
         this.greetDistance = 8;
@@ -56,13 +53,13 @@ class Fisherfish extends en.inter.Npc {
             if (this.onDirChange != null && this.dir != dir2) {
                 this.onDirChange(dir2);
             }
-            this.dir = dir2;
+            @:bypassAccessor this.dir = dir2;
         } else {
             var dir3: Int = 1;
             if (this.onDirChange != null && this.dir != dir3) {
                 this.onDirChange(dir3);
             }
-            this.dir = dir3;
+            @:bypassAccessor this.dir = dir3;
         }
     }
 
@@ -179,7 +176,7 @@ class Fisherfish extends en.inter.Npc {
         if (hero.onDirChange != null && hero.dir != var24) {
             hero.onDirChange(var24);
         }
-        hero.dir = var24;
+        @:bypassAccessor hero.dir = var24;
         return;
     }, 0, null);
             gc.cm.__add(() -> gc.heroWalkUntil(hero, (hero.cx + hero.xr) * 24.0 + hero.dir * 1.4 * 24.0, hero.dir, (null : Null<Float>), null), 0, null);
@@ -201,7 +198,7 @@ class Fisherfish extends en.inter.Npc {
         if (hero.onDirChange != null && hero.dir != var23) {
             hero.onDirChange(var23);
         }
-        hero.dir = var23;
+        @:bypassAccessor hero.dir = var23;
         return;
     }, 0, null);
             gc.cm.__add(function() {}, 0, "");
@@ -242,108 +239,94 @@ class Fisherfish extends en.inter.Npc {
         this.headFlip = v;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.npc.Fisherfish.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.greetedOnce = false;
-        this.headFlip = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.Fisherfish.__eclids;
     }
 
-    public static function __anon_25583(): Void {
+    @:generated public static function __anon_25583(): Void {
     }
 
-    public static function __anon_25586(): Void {
+    @:generated public static function __anon_25586(): Void {
     }
 
-    public static function __anon_25587(): Void {
+    @:generated public static function __anon_25587(): Void {
     }
 
-    public static function __anon_25589(): Void {
+    @:generated public static function __anon_25589(): Void {
     }
 
-    public static function __anon_25592(): Void {
+    @:generated public static function __anon_25592(): Void {
     }
 
-    public static function __anon_25594(): Void {
+    @:generated public static function __anon_25594(): Void {
     }
 
-    public static function __anon_25596(): Void {
+    @:generated public static function __anon_25596(): Void {
     }
 
-    public static function __anon_25598(): Void {
+    @:generated public static function __anon_25598(): Void {
     }
 
-    public static function __anon_25600(): Void {
+    @:generated public static function __anon_25600(): Void {
     }
 
-    public static function __anon_25602(): Void {
+    @:generated public static function __anon_25602(): Void {
     }
 
-    public static function __anon_25605(): Void {
+    @:generated public static function __anon_25605(): Void {
     }
 
-    public static function __anon_25607(): Void {
+    @:generated public static function __anon_25607(): Void {
     }
 
-    public static function __anon_25609(): Void {
+    @:generated public static function __anon_25609(): Void {
     }
 
-    public static function __anon_25611(): Void {
+    @:generated public static function __anon_25611(): Void {
     }
 
-    public static function __anon_25613(): Void {
+    @:generated public static function __anon_25613(): Void {
     }
 
-    public static function __anon_25615(): Void {
+    @:generated public static function __anon_25615(): Void {
     }
 
-    public static function __anon_25617(): Void {
+    @:generated public static function __anon_25617(): Void {
     }
 
-    public static function __anon_25619(): Void {
+    @:generated public static function __anon_25619(): Void {
     }
 
-    public static function __anon_25621(): Void {
+    @:generated public static function __anon_25621(): Void {
     }
 
-    public static function __anon_25623(): Void {
+    @:generated public static function __anon_25623(): Void {
     }
 
-    public static function __anon_25625(): Void {
+    @:generated public static function __anon_25625(): Void {
     }
 
-    public static function __anon_25628(): Void {
+    @:generated public static function __anon_25628(): Void {
     }
 
-    public static function __anon_25631(): Void {
+    @:generated public static function __anon_25631(): Void {
     }
 
-    public static function __anon_25634(): Void {
+    @:generated public static function __anon_25634(): Void {
     }
 
-    public static function __anon_25636(): Void {
+    @:generated public static function __anon_25636(): Void {
     }
 
-    public static function __anon_25638(): Void {
+    @:generated public static function __anon_25638(): Void {
     }
 
-    public static function __anon_25640(): Void {
+    @:generated public static function __anon_25640(): Void {
     }
 
-    public static function __anon_25642(): Void {
+    @:generated public static function __anon_25642(): Void {
     }
 
-    public static function __anon_25644(): Void {
+    @:generated public static function __anon_25644(): Void {
     }
 }

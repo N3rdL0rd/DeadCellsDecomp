@@ -107,16 +107,12 @@ class PurpleTeleport extends GameCinematic {
     public override function postUpdate(): Void {
         super.postUpdate();
         var mask2: h2d.Bitmap = this.mask;
-        mask2.posChanged = true;
         mask2.scaleX = pr.Game.ME.curLevel.viewport.wid + 10;
         var mask3: h2d.Bitmap = this.mask;
-        mask3.posChanged = true;
         mask3.scaleY = pr.Game.ME.curLevel.viewport.hei + 10;
         var mask4: h2d.Bitmap = this.mask;
-        mask4.posChanged = true;
         mask4.x = pr.Game.ME.curLevel.viewport.x - this.mask.scaleX * 0.5;
         var mask5: h2d.Bitmap = this.mask;
-        mask5.posChanged = true;
         mask5.y = pr.Game.ME.curLevel.viewport.y - this.mask.scaleY * 0.5;
     }
 

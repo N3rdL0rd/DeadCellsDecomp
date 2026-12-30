@@ -13,10 +13,9 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class TriggeredDoor extends en.inter.Door {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.door.TriggeredDoor);
-    public static var __eclids: Array<Int> = [64804, 30924, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [64804, 30924, 47977, 38538];
 
-    public var markerCustomId: String;
+    @:s public var markerCustomId: String;
 
     public function new(lvl: pr.Level, x: Int, y: Int, customId: String, opened: Bool = false) {
         super(lvl, x, y);
@@ -122,7 +121,7 @@ class TriggeredDoor extends en.inter.Door {
                     byCd = by.cd;
                     var byCd2: tool.Cooldown;
                     byCd2 = by.cd;
-                    var get2: tool.Cooldown.CdInst;
+                    var get2: tool.Cooldown.ToolCdInst;
                     get2 = by.cd.fastCheck.get(226492416);
                     byCd._setF(226492416, (get2 == null ? 0.0 : get2.frames) / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
@@ -152,7 +151,7 @@ class TriggeredDoor extends en.inter.Door {
                         byCd3 = by.cd;
                         var byCd4: tool.Cooldown;
                         byCd4 = by.cd;
-                        var get4: tool.Cooldown.CdInst;
+                        var get4: tool.Cooldown.ToolCdInst;
                         get4 = by.cd.fastCheck.get(226492416);
                         byCd3._setF(226492416, (get4 == null ? 0.0 : get4.frames) / by.cd.baseFps * 0.7 * byCd4.baseFps, false);
                         by.lastSay.hideBg();
@@ -182,7 +181,7 @@ class TriggeredDoor extends en.inter.Door {
                             byCd5 = by.cd;
                             var byCd6: tool.Cooldown;
                             byCd6 = by.cd;
-                            var get6: tool.Cooldown.CdInst;
+                            var get6: tool.Cooldown.ToolCdInst;
                             get6 = by.cd.fastCheck.get(226492416);
                             byCd5._setF(226492416, (get6 == null ? 0.0 : get6.frames) / by.cd.baseFps * 0.7 * byCd6.baseFps, false);
                             by.lastSay.hideBg();
@@ -204,7 +203,7 @@ class TriggeredDoor extends en.inter.Door {
                             byCd7 = by.cd;
                             var byCd8: tool.Cooldown;
                             byCd8 = by.cd;
-                            var get8: tool.Cooldown.CdInst;
+                            var get8: tool.Cooldown.ToolCdInst;
                             get8 = by.cd.fastCheck.get(226492416);
                             byCd7._setF(226492416, (get8 == null ? 0.0 : get8.frames) / by.cd.baseFps * 0.7 * byCd8.baseFps, false);
                             by.lastSay.hideBg();
@@ -248,86 +247,6 @@ class TriggeredDoor extends en.inter.Door {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.door.TriggeredDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var markerCustomId2: String = this.markerCustomId;
-        if (markerCustomId2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(markerCustomId2, null);
-            var var18: Int = ofString2.length + 1;
-            if (var18 >= 0 && var18 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var18;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var18);
-                @:privateAccess out5.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("markerCustomId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.door.TriggeredDoor.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var11: Int = __ctx.input.get(__ctx.inPos++);
-        if (var11 == 128) {
-            var11 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var8: String;
-        if (var11 == 0) {
-            var8 = null;
-        } else {
-            var8 = __ctx.input.getString(__ctx.inPos, var11 - 1, null);
-            __ctx.inPos += var11 - 1;
-        }
-        this.markerCustomId = var8;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

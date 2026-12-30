@@ -39,13 +39,11 @@ enum __ClosureCtx_6328 {
 
 class HiddenTrigger extends en.Interactive {
     public static var __eclids: Array<Int> = [60264, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.HiddenTrigger);
-
-    public var used: Bool;
-    public var r: { var h: Float; var w: Float; var x: Float; var y: Float; };
-    public var genericEventId: String;
-    public var levelId: String;
-    public var spotCastleEliteRoom: Marker;
+    @:s public var used: Bool;
+    @:s public var r: { var h: Float; var w: Float; var x: Float; var y: Float; };
+    @:s public var genericEventId: String;
+    @:s public var levelId: String;
+    @:s public var spotCastleEliteRoom: Marker;
 
     public function new(lvl: pr.Level, ox: Float, oy: Int, w: Int, h: Int) {
         super(lvl, 0, 0);
@@ -614,7 +612,7 @@ class HiddenTrigger extends en.Interactive {
                                         if (e1.customId == "hole") {
                                             var e1Cd: tool.Cooldown = e1.cd;
                                             var get2: Dynamic = e1Cd.fastCheck.get(811597824);
-                                            var var94: tool.Cooldown.CdInst = get2;
+                                            var var94: tool.Cooldown.ToolCdInst = get2;
                                             if (var94 != null) {
                                                 e1Cd.cdList.remove(var94);
                                                 var94.frames = 0.0;
@@ -622,7 +620,7 @@ class HiddenTrigger extends en.Interactive {
                                             }
                                             var e1Cd2: tool.Cooldown = e1.cd;
                                             var get3: Dynamic = e1Cd2.fastCheck.get(813694976);
-                                            var var1058: tool.Cooldown.CdInst = get3;
+                                            var var1058: tool.Cooldown.ToolCdInst = get3;
                                             if (var1058 != null) {
                                                 e1Cd2.cdList.remove(var1058);
                                                 var1058.frames = 0.0;
@@ -1762,290 +1760,7 @@ class HiddenTrigger extends en.Interactive {
         return en.inter.HiddenTrigger.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.HiddenTrigger.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.used ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var v: { var h: Float; var w: Float; var x: Float; var y: Float; } = this.r;
-        if (v == null) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 0;
-        } else {
-            var fbits: Int = 0;
-            var var35: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = var35;
-            } else {
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                var b5: hl.Bytes;
-                b5 = (@:privateAccess out5.b);
-                var pos5: Int;
-                pos5 = (@:privateAccess out5.pos);
-                @:privateAccess out5.pos = pos5 + 1;
-                b5[pos5] = 128;
-                var out6: haxe.io.BytesBuffer;
-                out6 = __ctx.out;
-                if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-                    (@:privateAccess out6.__expand(0));
-                }
-                (@:privateAccess out6.b).setI32((@:privateAccess out6.pos), var35);
-                @:privateAccess out6.pos += 4;
-            }
-            var vH: Float = v.h;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            if ((@:privateAccess out7.pos) & 3 == 0) {
-                (@:privateAccess out7.b).setF32((@:privateAccess out7.pos), vH);
-            } else {
-                var bytesAlignBuffer: hl.Bytes;
-                bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer.setF32(0, vH);
-                ((@:privateAccess out7.b)).blit((@:privateAccess out7.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out7.pos += 4;
-            var vW: Float = v.w;
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                (@:privateAccess out8.__expand(0));
-            }
-            if ((@:privateAccess out8.pos) & 3 == 0) {
-                (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), vW);
-            } else {
-                var bytesAlignBuffer2: hl.Bytes;
-                bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer2.setF32(0, vW);
-                ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out8.pos += 4;
-            var vX: Float = v.x;
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                (@:privateAccess out9.__expand(0));
-            }
-            if ((@:privateAccess out9.pos) & 3 == 0) {
-                (@:privateAccess out9.b).setF32((@:privateAccess out9.pos), vX);
-            } else {
-                var bytesAlignBuffer3: hl.Bytes;
-                bytesAlignBuffer3 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer3.setF32(0, vX);
-                ((@:privateAccess out9.b)).blit((@:privateAccess out9.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out9.pos += 4;
-            var vY: Float = v.y;
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                (@:privateAccess out10.__expand(0));
-            }
-            if ((@:privateAccess out10.pos) & 3 == 0) {
-                (@:privateAccess out10.b).setF32((@:privateAccess out10.pos), vY);
-            } else {
-                var bytesAlignBuffer4: hl.Bytes;
-                bytesAlignBuffer4 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer4.setF32(0, vY);
-                ((@:privateAccess out10.b)).blit((@:privateAccess out10.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out10.pos += 4;
-        }
-        var genericEventId2: String = this.genericEventId;
-        if (genericEventId2 == null) {
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                (@:privateAccess out11.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out11.b);
-            var pos6: Int = (@:privateAccess out11.pos);
-            @:privateAccess out11.pos = pos6 + 1;
-            b6[pos6] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(genericEventId2, null);
-            var var179: Int = ofString2.length + 1;
-            if (var179 >= 0 && var179 < 128) {
-                var out12: haxe.io.BytesBuffer;
-                out12 = __ctx.out;
-                if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                    (@:privateAccess out12.__expand(0));
-                }
-                var b7: hl.Bytes;
-                b7 = (@:privateAccess out12.b);
-                var pos7: Int;
-                pos7 = (@:privateAccess out12.pos);
-                @:privateAccess out12.pos = pos7 + 1;
-                b7[pos7] = var179;
-            } else {
-                var out13: haxe.io.BytesBuffer;
-                out13 = __ctx.out;
-                if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                    (@:privateAccess out13.__expand(0));
-                }
-                var b8: hl.Bytes;
-                b8 = (@:privateAccess out13.b);
-                var pos8: Int;
-                pos8 = (@:privateAccess out13.pos);
-                @:privateAccess out13.pos = pos8 + 1;
-                b8[pos8] = 128;
-                var out14: haxe.io.BytesBuffer;
-                out14 = __ctx.out;
-                if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
-                    (@:privateAccess out14.__expand(0));
-                }
-                (@:privateAccess out14.b).setI32((@:privateAccess out14.pos), var179);
-                @:privateAccess out14.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-        var levelId2: String = this.levelId;
-        if (levelId2 == null) {
-            var out15: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
-                (@:privateAccess out15.__expand(0));
-            }
-            var b9: hl.Bytes = (@:privateAccess out15.b);
-            var pos9: Int = (@:privateAccess out15.pos);
-            @:privateAccess out15.pos = pos9 + 1;
-            b9[pos9] = 0;
-        } else {
-            var ofString3: haxe.io.Bytes = haxe.io.Bytes.ofString(levelId2, null);
-            var var228: Int = ofString3.length + 1;
-            if (var228 >= 0 && var228 < 128) {
-                var out16: haxe.io.BytesBuffer;
-                out16 = __ctx.out;
-                if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-                    (@:privateAccess out16.__expand(0));
-                }
-                var b10: hl.Bytes;
-                b10 = (@:privateAccess out16.b);
-                var pos10: Int;
-                pos10 = (@:privateAccess out16.pos);
-                @:privateAccess out16.pos = pos10 + 1;
-                b10[pos10] = var228;
-            } else {
-                var out17: haxe.io.BytesBuffer;
-                out17 = __ctx.out;
-                if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
-                    (@:privateAccess out17.__expand(0));
-                }
-                var b11: hl.Bytes;
-                b11 = (@:privateAccess out17.b);
-                var pos11: Int;
-                pos11 = (@:privateAccess out17.pos);
-                @:privateAccess out17.pos = pos11 + 1;
-                b11[pos11] = 128;
-                var out18: haxe.io.BytesBuffer;
-                out18 = __ctx.out;
-                if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
-                    (@:privateAccess out18.__expand(0));
-                }
-                (@:privateAccess out18.b).setI32((@:privateAccess out18.pos), var228);
-                @:privateAccess out18.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString3.b), 0, ofString3.length));
-        }
-        __ctx.addKnownRef(this.spotCastleEliteRoom);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("used");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("r");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "h", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "w", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "x", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "y", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
-        schema.fieldsNames.push("genericEventId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.fieldsNames.push("levelId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.fieldsNames.push("spotCastleEliteRoom");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("level.Marker"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.HiddenTrigger.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.used = __ctx.input.get(__ctx.inPos++) != 0;
-        var var30: Int = __ctx.input.get(__ctx.inPos++);
-        if (var30 == 128) {
-            var30 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var30;
-        if (var30 == 0) {
-            this.r = null;
-        } else {
-            fbits--;
-            var h: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            var w: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            var x: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            var y: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            this.r = { h: h, w: w, x: x, y: y };
-        }
-        var var62: Int = __ctx.input.get(__ctx.inPos++);
-        if (var62 == 128) {
-            var62 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var14: String;
-        if (var62 == 0) {
-            var14 = null;
-        } else {
-            var14 = __ctx.input.getString(__ctx.inPos, var62 - 1, null);
-            __ctx.inPos += var62 - 1;
-        }
-        this.genericEventId = var14;
-        var var81: Int = __ctx.input.get(__ctx.inPos++);
-        if (var81 == 128) {
-            var81 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var v0: String;
-        if (var81 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var81 - 1, null);
-            __ctx.inPos += var81 - 1;
-        }
-        this.levelId = v0;
-        this.spotCastleEliteRoom = (cast __ctx.getRef(Marker, Marker.__clid) : Marker);
-    }
-
-    public static function __anon_24061(hero: __ClosureCtx_6328): Void {
+    @:generated public static function __anon_24061(hero: __ClosureCtx_6328): Void {
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> (switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; })._level.fx.attackAnnounce((switch (hero) { case __ClosureCtx_6328.Ctx(__param, _): __param; })), 0, null);
@@ -2063,12 +1778,12 @@ class HiddenTrigger extends en.Interactive {
         gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
     }
 
-    public static function __anon_24065(): Void {
+    @:generated public static function __anon_24065(): Void {
     }
 
-    public static function __anon_24067(): Void {
+    @:generated public static function __anon_24067(): Void {
     }
 
-    public static function __anon_24069(): Void {
+    @:generated public static function __anon_24069(): Void {
     }
 }

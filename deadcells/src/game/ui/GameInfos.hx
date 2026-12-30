@@ -51,7 +51,7 @@ class GameInfos extends Process {
         var var33: Null<Float> = 0.5;
         var var34: Null<Float> = 0.5;
         var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         if (var34 == null) {
             var34 = 0.0;
         }
@@ -98,7 +98,7 @@ class GameInfos extends Process {
                 var text: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Modificateurs Gameplay", null), null, true, this.fGameplayMod);
                 this.fGameplayMod.getProperties(text).paddingLeft = (Std.int(this.get_pixelScale() * 2.0));
                 var zzSmooth1: Null<Bool> = null;
-                var arg0FGameplayMod4: h2d.Object<Dynamic> = this.fGameplayMod;
+                var arg0FGameplayMod4: h2d.Object = this.fGameplayMod;
                 var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
                 if (arg0FGameplayMod4 != null) {
                     arg0FGameplayMod4.addChild(line);
@@ -117,10 +117,8 @@ class GameInfos extends Process {
                 }
                 line.alpha = cast(v02, Float);
                 var fGameplayModMinWidth: Float = cast(this.fGameplayMod.minWidth, Int);
-                line.posChanged = true;
                 line.scaleX = fGameplayModMinWidth;
                 var pixelScale: Float = this.get_pixelScale();
-                line.posChanged = true;
                 line.scaleY = pixelScale;
                 if (pr.Game.ME.gameplayMods.length == 0) {
                     var noneText: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Aucun", null), null, true, this.fGameplayMod);
@@ -129,9 +127,7 @@ class GameInfos extends Process {
                     var var136: Float = cast(fGameplayModMaxWidth, Int) - Std.int((noneText.get_textWidth() * noneText.scaleX)) >> 1;
                     var fGameplayModMaxHeight: Null<Int> = this.fGameplayMod.maxHeight;
                     var var142: Float = cast(fGameplayModMaxHeight, Int) - Std.int((noneText.get_textHeight() * noneText.scaleY)) >> 1;
-                    noneText.posChanged = true;
                     noneText.x = var136;
-                    noneText.posChanged = true;
                     noneText.y = var142;
                 }
                 for (gp in pr.Game.ME.gameplayMods) {
@@ -146,12 +142,12 @@ class GameInfos extends Process {
         this.fBlueprint = FlowBox.createBoxMain(null, 5, 0, 0);
         this.fBlueprint.box.alpha = 0.2;
         this.fBlueprint.set_isVertical(true);
-        this.fBlueprint.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.fBlueprint.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.fBlueprint.padTop = cast 5;
         this.mainFlow.addChild(this.fBlueprint);
         var bpText: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Schémas", null), null, true, this.fBlueprint);
         var zzSmooth2: Null<Bool> = null;
-        var fBlueprint2: h2d.Object<Dynamic> = this.fBlueprint;
+        var fBlueprint2: h2d.Object = this.fBlueprint;
         var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fBlueprint2 != null) {
             fBlueprint2.addChild(hSprite2);
@@ -273,9 +269,7 @@ class GameInfos extends Process {
             }
             scroll.rawTile.dx = var292.x;
             scroll.rawTile.dy = var292.y;
-            icon.posChanged = true;
             icon.x = var28;
-            icon.posChanged = true;
             icon.y = scroll.rawTile.height >> 1;
             icon.setCenterRatio(0.5, 0.5);
             icons.push(scroll);
@@ -289,9 +283,7 @@ class GameInfos extends Process {
                 var i: HSprite = icons[var32];
                 var32++;
                 var pixelScale2: Float = this.get_pixelScale();
-                i.posChanged = true;
                 i.scaleX = pixelScale2;
-                i.posChanged = true;
                 i.scaleY = pixelScale2;
             }
             return;
@@ -319,10 +311,8 @@ class GameInfos extends Process {
             fBp.reflow();
             this.fBlueprint.getProperties(bpText).paddingLeft = (Std.int(this.get_pixelScale() * 2.0));
             var fBlueprintMinWidth: Float = cast(this.fBlueprint.minWidth, Int);
-            line.posChanged = true;
             line.scaleX = fBlueprintMinWidth;
             var pixelScale: Float = this.get_pixelScale();
-            line.posChanged = true;
             line.scaleY = pixelScale;
             if (noneText != null) {
                 noneText.onResize();
@@ -333,9 +323,7 @@ class GameInfos extends Process {
                 var textHeight: Int = noneText.get_textHeight();
                 var var122: Float = textHeight * (noneText).scaleY;
                 var var125: Float = cast(fBlueprintMaxHeight, Int) - Std.int(var122) >> 1;
-                noneText.posChanged = true;
                 noneText.x = var116;
-                noneText.posChanged = true;
                 noneText.y = var125;
             }
         };
@@ -346,8 +334,8 @@ class GameInfos extends Process {
             this.fBossCell.padTop = cast 5;
             this.mainFlow.addChild(this.fBossCell);
             this.fBossCell.onBeforeReflow = function() {
-                var get7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-                var get8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+                var get7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+                var get8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
                 this.fBossCell.removeChildren();
                 this.fBossCell.set_verticalSpacing(Std.int(this.get_pixelScale() * 10.0));
                 var arg0FBossCell: FlowBox = this.fBossCell;
@@ -373,9 +361,9 @@ class GameInfos extends Process {
                     var87 = GetText.inlineL113(Lang.t, "::num:: Cellules Souches de Boss activées", { _num: user.br_numActivated() });
                 }
                 var text: Text = Assets.makeText(var87, null, true, this.fBossCell);
-                this.fBossCell.getProperties(text).horizontalAlign = h2d.FlowAlign.Middle;
+                this.fBossCell.getProperties(text).horizontalAlign = h2d.Flow.FlowAlign.Middle;
                 var zzSmooth4: Null<Bool> = null;
-                var arg0FBossCell4: h2d.Object<Dynamic> = this.fBossCell;
+                var arg0FBossCell4: h2d.Object = this.fBossCell;
                 var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
                 if (arg0FBossCell4 != null) {
                     arg0FBossCell4.addChild(line);
@@ -394,23 +382,19 @@ class GameInfos extends Process {
                 }
                 line.alpha = cast(v02, Float);
                 var fBossCellMinWidth: Float = cast(this.fBossCell.minWidth, Int);
-                line.posChanged = true;
                 line.scaleX = fBossCellMinWidth;
                 var pixelScale: Float = this.get_pixelScale();
-                line.posChanged = true;
                 line.scaleY = pixelScale;
                 var t: h2d.Tile = Assets.getDifficulty(user.br_getDifficulty());
                 if (t != null) {
                     var arg0FBossCell5: FlowBox = this.fBossCell;
                     var difficultyName: String = Lang.getDifficultyName(user.br_getDifficulty());
                     var flow: h2d.Flow = new h2d.Flow(null);
-                    flow.set_verticalAlign(h2d.FlowAlign.Middle);
+                    flow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                     flow.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
                     var bitmap: h2d.Bitmap = new h2d.Bitmap(t, flow);
                     var arg0PixelScale: Float = this.get_pixelScale();
-                    bitmap.posChanged = true;
                     bitmap.scaleX = arg0PixelScale;
-                    bitmap.posChanged = true;
                     bitmap.scaleY = arg0PixelScale;
                     var makeText2: Text = Assets.makeText(difficultyName, 16777215, false, flow);
                     var wid:Float = cast(this.fBossCell.maxWidth, Int) - bitmap.tile.width * bitmap.scaleX - flow.horizontalSpacing - Std.int(this.get_pixelScale() * 5.0); makeText2.maxWidthWanted = wid;
@@ -422,17 +406,15 @@ class GameInfos extends Process {
                     case 0:
                     case 1:
                         var arg0FBossCell7: FlowBox = this.fBossCell;
-                        var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain1");
+                        var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain1");
                         var sub3: h2d.Tile = Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size);
                         var var243: String = GetText.inlineL113(Lang.t, "Réduit le nombre de fontaines de soin", null);
                         var flow3: h2d.Flow = new h2d.Flow(null);
-                        flow3.set_verticalAlign(h2d.FlowAlign.Middle);
+                        flow3.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow3.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
                         var bitmap3: h2d.Bitmap = new h2d.Bitmap(sub3, flow3);
                         var arg0PixelScale3: Float = this.get_pixelScale();
-                        bitmap3.posChanged = true;
                         bitmap3.scaleX = arg0PixelScale3;
-                        bitmap3.posChanged = true;
                         bitmap3.scaleY = arg0PixelScale3;
                         var makeText4: Text = Assets.makeText(var243, 16777215, false, flow3);
                         var wid:Float = cast(this.fBossCell.maxWidth, Int) - bitmap3.tile.width * bitmap3.scaleX - flow3.horizontalSpacing - Std.int(this.get_pixelScale() * 5.0); makeText4.maxWidthWanted = wid;
@@ -443,13 +425,11 @@ class GameInfos extends Process {
                         var item: h2d.Tile = Assets.getItem("FlaskRefill");
                         var realHei3: String = GetText.inlineL113(Lang.t, "Retire toutes les fontaines de soin (mais laisse des recharges unitaires de fiole de soin à la place)", null);
                         var flow4: h2d.Flow = new h2d.Flow(null);
-                        flow4.set_verticalAlign(h2d.FlowAlign.Middle);
+                        flow4.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow4.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
                         var bitmap4: h2d.Bitmap = new h2d.Bitmap(item, flow4);
                         var arg0PixelScale4: Float = this.get_pixelScale();
-                        bitmap4.posChanged = true;
                         bitmap4.scaleX = arg0PixelScale4;
-                        bitmap4.posChanged = true;
                         bitmap4.scaleY = arg0PixelScale4;
                         var makeText5: Text = Assets.makeText(realHei3, 16777215, false, flow4);
                         var wid:Float = cast(this.fBossCell.maxWidth, Int) - bitmap4.tile.width * bitmap4.scaleX - flow4.horizontalSpacing - Std.int(this.get_pixelScale() * 5.0); makeText5.maxWidthWanted = wid;
@@ -457,17 +437,15 @@ class GameInfos extends Process {
                         arg0FBossCell8.addChild(flow4);
                     case 3:
                         var arg0FBossCell9: FlowBox = this.fBossCell;
-                        var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
+                        var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
                         var sub4: h2d.Tile = Assets.truelleIcons.sub(get4.tile.x * get4.tile.size, get4.tile.y * get4.tile.size, get4.tile.size, get4.tile.size);
                         var var362: String = GetText.inlineL113(Lang.t, "Retire toutes les fontaines de soin (ne laisse que quelques recharges unitaires de fiole de soin)", null);
                         var flow5: h2d.Flow = new h2d.Flow(null);
-                        flow5.set_verticalAlign(h2d.FlowAlign.Middle);
+                        flow5.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow5.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
                         var bitmap5: h2d.Bitmap = new h2d.Bitmap(sub4, flow5);
                         var arg0PixelScale5: Float = this.get_pixelScale();
-                        bitmap5.posChanged = true;
                         bitmap5.scaleX = arg0PixelScale5;
-                        bitmap5.posChanged = true;
                         bitmap5.scaleY = arg0PixelScale5;
                         var makeText6: Text = Assets.makeText(var362, 16777215, false, flow5);
                         var wid:Float = cast(this.fBossCell.maxWidth, Int) - bitmap5.tile.width * bitmap5.scaleX - flow5.horizontalSpacing - Std.int(this.get_pixelScale() * 5.0); makeText6.maxWidthWanted = wid;
@@ -475,17 +453,15 @@ class GameInfos extends Process {
                         arg0FBossCell9.addChild(flow5);
                     default:
                         var arg0FBossCell6: FlowBox = this.fBossCell;
-                        var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
+                        var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BrokenFountain2");
                         var sub2: h2d.Tile = Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
                         var var173: String = GetText.inlineL113(Lang.t, "Retire tous moyens de remplir votre fiole de soin.", null);
                         var flow2: h2d.Flow = new h2d.Flow(null);
-                        flow2.set_verticalAlign(h2d.FlowAlign.Middle);
+                        flow2.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow2.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
                         var bitmap2: h2d.Bitmap = new h2d.Bitmap(sub2, flow2);
                         var arg0PixelScale2: Float = this.get_pixelScale();
-                        bitmap2.posChanged = true;
                         bitmap2.scaleX = arg0PixelScale2;
-                        bitmap2.posChanged = true;
                         bitmap2.scaleY = arg0PixelScale2;
                         var makeText3: Text = Assets.makeText(var173, 16777215, false, flow2);
                         var wid:Float = cast(this.fBossCell.maxWidth, Int) - bitmap2.tile.width * bitmap2.scaleX - flow2.horizontalSpacing - Std.int(this.get_pixelScale() * 5.0); makeText3.maxWidthWanted = wid;
@@ -497,17 +473,15 @@ class GameInfos extends Process {
                     case 1:
                     case 2:
                         var arg0FBossCell11: FlowBox = this.fBossCell;
-                        var get6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell2");
+                        var get6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell2");
                         var sub6: h2d.Tile = Assets.truelleIcons.sub(get6.tile.x * get6.tile.size, get6.tile.y * get6.tile.size, get6.tile.size, get6.tile.size);
                         var var505: String = GetText.inlineL113(Lang.t, "2x plus de cellules sur les ennemis", null);
                         var flow7: h2d.Flow = new h2d.Flow(null);
-                        flow7.set_verticalAlign(h2d.FlowAlign.Middle);
+                        flow7.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow7.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
                         var bitmap7: h2d.Bitmap = new h2d.Bitmap(sub6, flow7);
                         var arg0PixelScale7: Float = this.get_pixelScale();
-                        bitmap7.posChanged = true;
                         bitmap7.scaleX = arg0PixelScale7;
-                        bitmap7.posChanged = true;
                         bitmap7.scaleY = arg0PixelScale7;
                         var makeText8: Text = Assets.makeText(var505, 16777215, false, flow7);
                         var wid:Float = cast(this.fBossCell.maxWidth, Int) - bitmap7.tile.width * bitmap7.scaleX - flow7.horizontalSpacing - Std.int(this.get_pixelScale() * 5.0); makeText8.maxWidthWanted = wid;
@@ -515,17 +489,15 @@ class GameInfos extends Process {
                         arg0FBossCell11.addChild(flow7);
                     default:
                         var arg0FBossCell10: FlowBox = this.fBossCell;
-                        var get5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell3");
+                        var get5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Cell3");
                         var sub5: h2d.Tile = Assets.truelleIcons.sub(get5.tile.x * get5.tile.size, get5.tile.y * get5.tile.size, get5.tile.size, get5.tile.size);
                         var var434: String = GetText.inlineL113(Lang.t, "3x plus de cellules sur les ennemis", null);
                         var flow6: h2d.Flow = new h2d.Flow(null);
-                        flow6.set_verticalAlign(h2d.FlowAlign.Middle);
+                        flow6.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow6.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
                         var bitmap6: h2d.Bitmap = new h2d.Bitmap(sub5, flow6);
                         var arg0PixelScale6: Float = this.get_pixelScale();
-                        bitmap6.posChanged = true;
                         bitmap6.scaleX = arg0PixelScale6;
-                        bitmap6.posChanged = true;
                         bitmap6.scaleY = arg0PixelScale6;
                         var makeText7: Text = Assets.makeText(var434, 16777215, false, flow6);
                         var wid:Float = cast(this.fBossCell.maxWidth, Int) - bitmap6.tile.width * bitmap6.scaleX - flow6.horizontalSpacing - Std.int(this.get_pixelScale() * 5.0); makeText7.maxWidthWanted = wid;
@@ -542,13 +514,11 @@ class GameInfos extends Process {
                         var sub7: h2d.Tile = Assets.truelleIcons.sub(get7.tile.x * get7.tile.size, get7.tile.y * get7.tile.size, get7.tile.size, get7.tile.size);
                         var var594: String = GetText.inlineL113(Lang.t, "Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}\n{::rang3::%@PE} maximum pour le rang {\"::name3::\"@PE}", { _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false), _rang3: prctS, _name3: Lang.getRawItemUpgradeSuffix(3, false) });
                         var flow8: h2d.Flow = new h2d.Flow(null);
-                        flow8.set_verticalAlign(h2d.FlowAlign.Middle);
+                        flow8.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow8.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
                         var bitmap8: h2d.Bitmap = new h2d.Bitmap(sub7, flow8);
                         var arg0PixelScale8: Float = this.get_pixelScale();
-                        bitmap8.posChanged = true;
                         bitmap8.scaleX = arg0PixelScale8;
-                        bitmap8.posChanged = true;
                         bitmap8.scaleY = arg0PixelScale8;
                         var makeText9: Text = Assets.makeText(var594, 16777215, false, flow8);
                         var wid:Float = cast(this.fBossCell.maxWidth, Int) - bitmap8.tile.width * bitmap8.scaleX - flow8.horizontalSpacing - Std.int(this.get_pixelScale() * 5.0); makeText9.maxWidthWanted = wid;
@@ -560,13 +530,11 @@ class GameInfos extends Process {
                         var sub8: h2d.Tile = Assets.truelleIcons.sub(get8.tile.x * get8.tile.size, get8.tile.y * get8.tile.size, get8.tile.size, get8.tile.size);
                         var var667: String = GetText.inlineL113(Lang.t, "Améliore la Forge Légendaire :\n{::rang1::%@PE} maximum pour le rang {\"::name1::\"@PE}\n{::rang2::%@PE} maximum pour le rang {\"::name2::\"@PE}", { _rang1: prctP, _name1: Lang.getRawItemUpgradeSuffix(1, false), _rang2: prctPP, _name2: Lang.getRawItemUpgradeSuffix(2, false) });
                         var flow9: h2d.Flow = new h2d.Flow(null);
-                        flow9.set_verticalAlign(h2d.FlowAlign.Middle);
+                        flow9.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         flow9.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
                         var bitmap9: h2d.Bitmap = new h2d.Bitmap(sub8, flow9);
                         var arg0PixelScale9: Float = this.get_pixelScale();
-                        bitmap9.posChanged = true;
                         bitmap9.scaleX = arg0PixelScale9;
-                        bitmap9.posChanged = true;
                         bitmap9.scaleY = arg0PixelScale9;
                         var makeText10: Text = Assets.makeText(var667, 16777215, false, flow9);
                         var wid:Float = cast(this.fBossCell.maxWidth, Int) - bitmap9.tile.width * bitmap9.scaleX - flow9.horizontalSpacing - Std.int(this.get_pixelScale() * 5.0); makeText10.maxWidthWanted = wid;
@@ -576,17 +544,15 @@ class GameInfos extends Process {
                 }
                 if (user.br_hasInfection()) {
                     var arg0FBossCell14: FlowBox = this.fBossCell;
-                    var get9: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Infection");
+                    var get9: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Infection");
                     var sub9: h2d.Tile = Assets.truelleIcons.sub(get9.tile.x * get9.tile.size, get9.tile.y * get9.tile.size, get9.tile.size, get9.tile.size);
                     var var739: String = GetText.inlineL113(Lang.t, "Les ennemis sont porteurs du Mal-être et une grande partie de la nourriture est infectée !", null);
                     var flow10: h2d.Flow = new h2d.Flow(null);
-                    flow10.set_verticalAlign(h2d.FlowAlign.Middle);
+                    flow10.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                     flow10.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
                     var bitmap10: h2d.Bitmap = new h2d.Bitmap(sub9, flow10);
                     var arg0PixelScale10: Float = this.get_pixelScale();
-                    bitmap10.posChanged = true;
                     bitmap10.scaleX = arg0PixelScale10;
-                    bitmap10.posChanged = true;
                     bitmap10.scaleY = arg0PixelScale10;
                     var makeText11: Text = Assets.makeText(var739, 16777215, false, flow10);
                     var wid:Float = cast(this.fBossCell.maxWidth, Int) - bitmap10.tile.width * bitmap10.scaleX - flow10.horizontalSpacing - Std.int(this.get_pixelScale() * 5.0); makeText11.maxWidthWanted = wid;
@@ -595,17 +561,15 @@ class GameInfos extends Process {
                 }
                 if (user.br_hasAnyActivated() && user.br_numGot() == user.br_numActivated() && user.br_numGot() < 5) {
                     var arg0FBossCell15: FlowBox = this.fBossCell;
-                    var get10: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BossCell");
+                    var get10: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("BossCell");
                     var sub10: h2d.Tile = Assets.truelleIcons.sub(get10.tile.x * get10.tile.size, get10.tile.y * get10.tile.size, get10.tile.size, get10.tile.size);
                     var var815: String = GetText.inlineL113(Lang.t, "Permet d'obtenir la prochaine Cellule Souche de Boss !", null);
                     var flow11: h2d.Flow = new h2d.Flow(null);
-                    flow11.set_verticalAlign(h2d.FlowAlign.Middle);
+                    flow11.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                     flow11.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
                     var bitmap11: h2d.Bitmap = new h2d.Bitmap(sub10, flow11);
                     var arg0PixelScale11: Float = this.get_pixelScale();
-                    bitmap11.posChanged = true;
                     bitmap11.scaleX = arg0PixelScale11;
-                    bitmap11.posChanged = true;
                     bitmap11.scaleY = arg0PixelScale11;
                     var makeText12: Text = Assets.makeText(var815, 16777215, false, flow11);
                     var wid:Float = cast(this.fBossCell.maxWidth, Int) - bitmap11.tile.width * bitmap11.scaleX - flow11.horizontalSpacing - Std.int(this.get_pixelScale() * 5.0); makeText12.maxWidthWanted = wid;
@@ -618,12 +582,12 @@ class GameInfos extends Process {
         this.fTimers.box.alpha = 0.2;
         this.fTimers.set_isVertical(true);
         this.fTimers.padTop = cast 5;
-        this.fTimers.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.fTimers.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.mainFlow.addChild(this.fTimers);
         this.fTimers.onBeforeReflow = function() {
             var var65: Int;
             var flow: h2d.Flow;
-            var get2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
+            var get2: Rows.LevelRow2;
             var name2: String;
             var var122: Int;
             var v03: Null<Int>;
@@ -649,27 +613,27 @@ class GameInfos extends Process {
                 for (dt in ar) {
                     var dataLevel: cdb.Types.IndexId<Dynamic, Dynamic> = Data.level;
                     var byId2: haxe.ds.StringMap<Dynamic> = dataLevel.byId;
-                    if ((cast byId2.get(dt.id) : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).group != 0) {
+                    if ((cast byId2.get(dt.id) : Rows.LevelRow2).group != 0) {
                         continue;
                     }
                     var timeS: Int = Std.int(dt.t);
                     flow = new h2d.Flow(this.fTimers);
-                    flow.set_verticalAlign(h2d.FlowAlign.Top);
-                    var tName: Text = Assets.makeText(Lang.t.get((cast Data.level.byId.get(dt.id) : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).name, null), null, true, flow);
+                    flow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+                    var tName: Text = Assets.makeText(Lang.t.get((cast Data.level.byId.get(dt.id) : Rows.LevelRow2).name, null), null, true, flow);
                     var122 = Std.int(cast(this.fTimers.minWidth, Int) * 0.6);
                     var properties: h2d.Flow.FlowProperties = flow.getProperties(tName);
                     var xx:Float = cast((properties.minWidth = var122), Int);
                     tName.maxWidthWanted = xx;
                     tName.onResize();
                     var tTotal: Text = Assets.makeText(Lang.ftime(timeS, null, null), null, true, flow);
-                    tTotal.set_textAlign(h2d.Align.Right);
+                    tTotal.set_textAlign(h2d.Text.Align.Right);
                     var var138: Int = Std.int(cast(this.fTimers.minWidth, Int) * 0.2);
                     var properties2: h2d.Flow.FlowProperties = flow.getProperties(tTotal);
                     var xx:Float = cast((properties2.minWidth = var138), Int);
                     tTotal.maxWidthWanted = xx;
                     tTotal.onResize();
                     var tTime: Text = Assets.makeText(Lang.ftime(timeS - prevDt, null, null), 5861804, true, flow);
-                    tTime.set_textAlign(h2d.Align.Right);
+                    tTime.set_textAlign(h2d.Text.Align.Right);
                     var var160: Int = Std.int(cast(this.fTimers.minWidth, Int) * 0.2);
                     var properties3: h2d.Flow.FlowProperties = flow.getProperties(tTime);
                     var xx:Float = cast((properties3.minWidth = var160), Int);
@@ -712,9 +676,9 @@ class GameInfos extends Process {
                 this.fInfection.set_minHeight(this.fInfection.set_maxHeight(this.heiContent));
                 var user: User = pr.Game.ME.user;
                 var text: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Niveau d'infection au Malaise : ::level::", { _level: pr.Game.ME.data.infectionTier }), null, true, this.fInfection);
-                this.fInfection.getProperties(text).horizontalAlign = h2d.FlowAlign.Middle;
+                this.fInfection.getProperties(text).horizontalAlign = h2d.Flow.FlowAlign.Middle;
                 var zzSmooth5: Null<Bool> = null;
-                var arg0FInfection4: h2d.Object<Dynamic> = this.fInfection;
+                var arg0FInfection4: h2d.Object = this.fInfection;
                 var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
                 if (arg0FInfection4 != null) {
                     arg0FInfection4.addChild(line);
@@ -733,10 +697,8 @@ class GameInfos extends Process {
                 }
                 line.alpha = cast(v02, Float);
                 var fInfectionMinWidth: Float = cast(this.fInfection.minWidth, Int);
-                line.posChanged = true;
                 line.scaleX = fInfectionMinWidth;
                 var pixelScale: Float = this.get_pixelScale();
-                line.posChanged = true;
                 line.scaleY = pixelScale;
                 var infectionRules = pr.Infection.getRulesActiveAt(pr.Game.ME.data.infectionTier);
                 for (rule in infectionRules) {
@@ -744,13 +706,11 @@ class GameInfos extends Process {
                     var infectionRule: h2d.Tile = Assets.getInfectionRule(rule.ruleId);
                     get2 = Lang.t.get(rule.title, null);
                     flow = new h2d.Flow(null);
-                    flow.set_verticalAlign(h2d.FlowAlign.Middle);
+                    flow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                     flow.set_horizontalSpacing(Std.int(5.0 * this.get_pixelScale()));
                     bitmap = new h2d.Bitmap(infectionRule, flow);
                     arg0PixelScale = this.get_pixelScale();
-                    bitmap.posChanged = true;
                     bitmap.scaleX = arg0PixelScale;
-                    bitmap.posChanged = true;
                     bitmap.scaleY = arg0PixelScale;
                     makeText2 = Assets.makeText(get2, 16777215, false, flow);
                     var wid = cast(this.fBossCell.maxWidth, Int) - bitmap.tile.width * bitmap.scaleX - flow.horizontalSpacing - Std.int(this.get_pixelScale() * 5.0); makeText2.maxWidthWanted = wid;
@@ -778,7 +738,6 @@ class GameInfos extends Process {
         var title2: Text = this.title;
         var var54: Int = Std.int(var47 - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
         var titleX: Float = var54;
-        title3.posChanged = true;
         title3.x = titleX;
         {
             var title4: Text = this.title;
@@ -794,7 +753,6 @@ class GameInfos extends Process {
             var var69: Float = title5.get_textHeight() * title5.scaleY;
             var var77: Float = cast(v02, Float) * 0.01 * var63 - Std.int(var69);
             var titleY: Float = var77 * 0.5;
-            title4.posChanged = true;
             title4.y = titleY;
         }
         var boxScroller2: UIBox = this.boxScroller;
@@ -817,22 +775,17 @@ class GameInfos extends Process {
             var hei2: Int = boxScroller4.hei;
             var var139: Float = boxScroller4.padV * boxScroller4.get_pixelScale();
             var var154: Float = var115 - cast(v03, Float) * 0.01 * var133 - (hei2 + Std.int(var139) * 2) - Std.int(this.get_pixelScale() * 10.0);
-            boxScroller5.posChanged = true;
             boxScroller5.x = var110;
-            boxScroller5.posChanged = true;
             boxScroller5.y = var154;
         }
         var sliderScroller2: HSprite = this.sliderScroller;
         var pixelScale: Float = this.get_pixelScale();
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleX = pixelScale;
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleY = pixelScale;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller6: UIBox = this.boxScroller;
         var var178: Float = boxScrollerY + (boxScroller6.hei + Std.int(boxScroller6.padV * boxScroller6.get_pixelScale()) * 2 >> 1);
-        sliderScroller3.posChanged = true;
         sliderScroller3.y = var178;
         this.boxScroller.set_visible(this.sliderScroller.set_visible(this.mainFlow.get_outerWidth() > ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()))));
         var padV: Int = Std.int(this.get_pixelScale() * 5.0);
@@ -846,7 +799,6 @@ class GameInfos extends Process {
             }
             var process4: Process = bg4.process;
             var var213: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            mainFlow2.posChanged = true;
             mainFlow2.y = cast(v04, Float) * 0.01 * var213 + padV;
         }
         {
@@ -903,7 +855,6 @@ class GameInfos extends Process {
             var var322: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var317 = var322 - this.mainFlow.get_outerWidth() >> 1;
         }
-        mainFlow4.posChanged = true;
         mainFlow4.x = var317;
         var sliderScroller5: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
@@ -913,7 +864,6 @@ class GameInfos extends Process {
         var outerWidth4: Int = this.mainFlow.get_outerWidth();
         var var352: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var356: Float = -(mainFlowX / (outerWidth4 - var352));
-        sliderScroller5.posChanged = true;
         sliderScroller5.x = boxScrollerX + var343 * (var356 < 0.0 ? 0.0 : (var356 > 1.0 ? 1.0 : var356));
     }
 
@@ -925,11 +875,9 @@ class GameInfos extends Process {
 
     public override function update(): Void {
         inline function setFlowX(o: h2d.Flow, v: Float): Void {
-            o.posChanged = true;
             o.x = v;
         }
         inline function setX(o: HSprite, v: Float): Void {
-            o.posChanged = true;
             o.x = v;
         }
                 super.update();
@@ -977,7 +925,6 @@ class GameInfos extends Process {
                     minX = -this.mainFlow.get_outerWidth();
                     var stageWid: Int;
                     stageWid = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                    mainFlow3.posChanged = true;
                     mainFlow3.x = minX + stageWid;
                 }
                 var sliderScroller2: HSprite;
@@ -1023,7 +970,6 @@ class GameInfos extends Process {
                 if (this.mainFlow.x > 0.0) {
                     var mainFlow5: h2d.Flow;
                     mainFlow5 = this.mainFlow;
-                    mainFlow5.posChanged = true;
                     mainFlow5.x = 0.0;
                 }
                 var sliderScroller3: HSprite;
@@ -1095,10 +1041,8 @@ class GameInfos extends Process {
         var var86: Int = Std.int((switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).get_pixelScale() * 2.0);
         (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).fBlueprint.getProperties((switch (arg0) { case __ClosureCtx_24013.Ctx(_, __param, _, _, _): __param; })).paddingLeft = var86;
         var fBlueprintMinWidth: Int = cast((switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).fBlueprint.minWidth, Int);
-        (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, __param, _, _): __param; }).posChanged = true;
         (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, __param, _, _): __param; }).scaleX = fBlueprintMinWidth;
         var pixelScale: Float = (switch (arg0) { case __ClosureCtx_24013.Ctx(__param, _, _, _, _): __param; }).get_pixelScale();
-        (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, __param, _, _): __param; }).posChanged = true;
         (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, __param, _, _): __param; }).scaleY = pixelScale;
         if ((switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; }) != null) {
             (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; }).onResize();
@@ -1111,9 +1055,7 @@ class GameInfos extends Process {
             var var121: Text = (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; });
             var var122: Float = textHeight * var121.scaleY;
             var var125: Int = cast(fBlueprintMaxHeight, Int) - Std.int(var122);
-            (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; }).posChanged = true;
             (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; }).x = var116;
-            (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; }).posChanged = true;
             (switch (arg0) { case __ClosureCtx_24013.Ctx(_, _, _, _, __param): __param; }).y = var125 >> 1;
         }
     }

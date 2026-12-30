@@ -7,14 +7,11 @@ import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 class KingsHandBomb extends en.Interactive {
     public static var __eclids: Array<Int> = [46930, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.KingsHandBomb);
-
-    public var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var inf: Rows.MobSkillRow;
     public dynamic function onBombLand(): Void {
     }
 
-    public function new(lvl: pr.Level, x: Int, y: Int, inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }) {
-        this.lastTimer = 99;
+    public function new(lvl: pr.Level, x: Int, y: Int, inf: Rows.MobSkillRow) {
         super(lvl, x, y);
         this.xr = 0.5;
         this.inf = inf;
@@ -124,8 +121,8 @@ class KingsHandBomb extends en.Interactive {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.lastTimer != Std.int(({ var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576); (get2 == null ? 0.0 : get2.frames); }) / this.cd.baseFps + 1.0)) {
-            var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576);
+        if (this.lastTimer != Std.int(({ var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576); (get2 == null ? 0.0 : get2.frames); }) / this.cd.baseFps + 1.0)) {
+            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576);
             this.lastTimer = Std.int(((get3 == null ? 0.0 : get3.frames)) / this.cd.baseFps + 1.0);
             this.pText.set_text(Lang.t.untranslated(this.lastTimer + "s"));
         }
@@ -149,26 +146,24 @@ class KingsHandBomb extends en.Interactive {
         if (var33 && !this.cd._hasSetF(1866465280, 0.03 * this.cd.baseFps, false)) {
             var spr2: HSprite = this.spr;
             var moved1616: Float = Math.cos(this.__uid * 1.5 + pr.Game.ME.ftime * 0.07) * 0.1;
-            spr2.posChanged = true;
             spr2.rotation = moved1616;
         }
         if (this.cd.fastCheck.exists(914358272) && !this.cd._hasSetF(1868562432, 0.03 * this.cd.baseFps, false)) {
             var cy2: Int = this.cy;
             this._level.fx.khBombFallAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (((this._level == null ? null : this._level.map)).getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd._getRatio(618659840));
         }
-        var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576);
+        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576);
         if (((get6 == null ? 0.0 : get6.frames)) / this.cd.baseFps <= 3.0) {
             var spr3: HSprite = this.spr;
             var y3: Float = spr3.y;
             var bob: Float = Math.sin(pr.Game.ME.ftime * 0.25) * 6.0;
-            spr3.posChanged = true;
             spr3.y = y3 - (bob < 0.0 ? -bob : bob);
             if (!this.cd._hasSetF(975175680, 0.5 * this.cd.baseFps, false)) {
                 this._level.fx.grenadeWarning((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1.0, 16711680);
             }
             var var50: Bool = this.cd._hasSetF(1870659584, 0.03 * this.cd.baseFps, false);
             if (!var50 && this._level.fx != null && this.inf != null) {
-                this._level.fx.khBombRadiusAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.inf.radius * 24.0), (1.0 - ({ var inst: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps / 3.0), (({ var inst: tool.Cooldown.CdInst = this.cd.fastCheck.get(132120576); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps > 1.0 ? 16767232 : 16711680));
+                this._level.fx.khBombRadiusAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.inf.radius * 24.0), (1.0 - ({ var inst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps / 3.0), (({ var inst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(132120576); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps > 1.0 ? 16767232 : 16711680));
             }
         }
     }
@@ -188,21 +183,8 @@ class KingsHandBomb extends en.Interactive {
         return en.inter.KingsHandBomb.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.KingsHandBomb.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.lastTimer = 99;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
-
     public dynamic function onTrigger(): Void {
     }
 
-    public var lastTimer: Int;
+    public var lastTimer: Int = 99;
 }

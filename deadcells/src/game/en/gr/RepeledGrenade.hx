@@ -8,9 +8,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class RepeledGrenade extends en.Grenade {
     public static var __eclids: Array<Int> = [30567, 27931, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.gr.RepeledGrenade);
-
-    public var item: tool.InventItem;
+    @:s public var item: tool.InventItem;
 
     public function new(h: en.Hero, g: en.Grenade, i: tool.InventItem, tier: Int) {
         super(h, null);
@@ -46,28 +44,6 @@ class RepeledGrenade extends en.Grenade {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.gr.RepeledGrenade.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.gr.RepeledGrenade.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.item);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.gr.RepeledGrenade.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
     }
 
     public override dynamic function onTrigger(): Void {

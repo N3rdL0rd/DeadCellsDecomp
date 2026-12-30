@@ -5,8 +5,7 @@ import level.Room;
 import libs.RandDeck;
 import libs.data.GetText;
 class ScoringGuy extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.ScoringGuy);
-    public static var __eclids: Array<Int> = [38640, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [38640, 151, 47977, 38538];
 
     public function new(lvl: pr.Level, r: Room) {
         super(lvl, NpcId.ScoringGuy);
@@ -14,7 +13,7 @@ class ScoringGuy extends en.inter.Npc {
         if (this.onDirChange != null && this.dir != -1) {
             this.onDirChange(-1);
         }
-        this.dir = -1;
+        @:bypassAccessor this.dir = -1;
         this.greetDistance = 10;
         this.hei = 72.0;
     }
@@ -53,7 +52,7 @@ class ScoringGuy extends en.inter.Npc {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
                 var var20: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -120,59 +119,55 @@ class ScoringGuy extends en.inter.Npc {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.inter.npc.ScoringGuy.__clid;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.ScoringGuy.__eclids;
     }
 
-    public static function __anon_26063(): Void {
+    @:generated public static function __anon_26063(): Void {
     }
 
-    public static function __anon_26065(): Void {
+    @:generated public static function __anon_26065(): Void {
     }
 
-    public static function __anon_26067(): Void {
+    @:generated public static function __anon_26067(): Void {
     }
 
-    public static function __anon_26069(): Void {
+    @:generated public static function __anon_26069(): Void {
     }
 
-    public static function __anon_26071(): Void {
+    @:generated public static function __anon_26071(): Void {
     }
 
-    public static function __anon_26074(): Void {
+    @:generated public static function __anon_26074(): Void {
     }
 
-    public static function __anon_26077(): Void {
+    @:generated public static function __anon_26077(): Void {
     }
 
-    public static function __anon_26079(): Void {
+    @:generated public static function __anon_26079(): Void {
     }
 
-    public static function __anon_26081(): Void {
+    @:generated public static function __anon_26081(): Void {
     }
 
-    public static function __anon_26083(): Void {
+    @:generated public static function __anon_26083(): Void {
     }
 
-    public static function __anon_26085(): Void {
+    @:generated public static function __anon_26085(): Void {
     }
 
-    public static function __anon_26087(): Void {
+    @:generated public static function __anon_26087(): Void {
     }
 
-    public static function __anon_26089(): Void {
+    @:generated public static function __anon_26089(): Void {
     }
 
-    public static function __anon_26092(): Void {
+    @:generated public static function __anon_26092(): Void {
     }
 
-    public static function __anon_26095(): Void {
+    @:generated public static function __anon_26095(): Void {
     }
 
-    public static function __anon_26098(): Void {
+    @:generated public static function __anon_26098(): Void {
     }
 }

@@ -240,7 +240,7 @@ class MoreMobs extends pr.InfectionRule {
                         mobCd4 = mob.cd;
                         var mobCd5: tool.Cooldown;
                         mobCd5 = mob.cd;
-                        var get5: tool.Cooldown.CdInst;
+                        var get5: tool.Cooldown.ToolCdInst;
                         get5 = mob.cd.fastCheck.get(226492416);
                         var var176: Float = (get5 == null ? 0.0 : get5.frames);
                         var var188: Float;

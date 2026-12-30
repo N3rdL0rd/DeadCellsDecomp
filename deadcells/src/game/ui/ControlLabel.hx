@@ -41,16 +41,14 @@ class ControlLabel extends h2d.Flow {
             }
             super.addChild(this.tfLabel);
         }
-        super.set_verticalAlign(h2d.FlowAlign.Middle);
+        super.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.reflow();
     }
 
     public function addCustomIconAt(index: Int, tile: h2d.Tile): Void {
         var customIcon: h2d.Bitmap = new h2d.Bitmap(tile, this);
         var pixelScale2: Float = Main.ME.pixelScale;
-        customIcon.posChanged = true;
         customIcon.scaleX = pixelScale2;
-        customIcon.posChanged = true;
         customIcon.scaleY = pixelScale2;
         if (this.flip) {
             super.addChildAt(customIcon, index + 1);
@@ -70,9 +68,7 @@ class ControlLabel extends h2d.Flow {
         for (bitmap in this.customIcons) {
             var pixelScale2: Float;
             pixelScale2 = Main.ME.pixelScale;
-            bitmap.posChanged = true;
             bitmap.scaleX = pixelScale2;
-            bitmap.posChanged = true;
             bitmap.scaleY = pixelScale2;
         }
         this.tfLabel.onResize();

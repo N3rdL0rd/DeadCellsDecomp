@@ -5,9 +5,7 @@ import level.LoreManager;
 import level.Room;
 import libs.heaps.slib.HSprite;
 class MariaRoom extends LoreManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(level.lore.MariaRoom);
-
-    public var catExam: en.inter.Examinable;
+    @:s public var catExam: en.inter.Examinable;
 
     public function new(l: pr.Level, r: Room) {
         super(l, r);
@@ -62,25 +60,4 @@ class MariaRoom extends LoreManager {
         }
     }
 
-    public override function getCLID(): Int {
-        return MariaRoom.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.catExam);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("catExam");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.Examinable"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(MariaRoom.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.catExam = (cast __ctx.getRef(en.inter.Examinable, en.inter.Examinable.__clid) : en.inter.Examinable);
-    }
 }

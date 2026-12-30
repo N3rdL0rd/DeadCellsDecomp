@@ -135,7 +135,7 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
         if (boss.onDirChange != null && boss.dir != dir) {
             boss.onDirChange(dir);
         }
-        boss.dir = dir;
+        @:bypassAccessor boss.dir = dir;
     }, 0, null);
             this.cm.__add(function() {
         var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null);

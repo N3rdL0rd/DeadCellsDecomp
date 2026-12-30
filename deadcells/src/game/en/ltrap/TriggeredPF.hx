@@ -13,13 +13,11 @@ import libs.misc.Tweenie.Tween;
 
 class TriggeredPF extends en.LevelTrap {
     public static var __eclids: Array<Int> = [4391, 41441, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.TriggeredPF);
-
-    public var triggerTime: Float;
-    public var isOpen: Bool;
-    public var leftEdge: Bool;
-    public var rightEdge: Bool;
-    public var triggerId: String;
+    @:s public var triggerTime: Float;
+    @:s public var isOpen: Bool;
+    @:s public var leftEdge: Bool;
+    @:s public var rightEdge: Bool;
+    @:s public var triggerId: String;
     public var sprOffsetY: Float;
     public var tIdle: String;
     public var tDown: String;
@@ -254,7 +252,6 @@ class TriggeredPF extends en.LevelTrap {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.y -= 24.0 + this.sprOffsetY;
     }
 
@@ -262,137 +259,4 @@ class TriggeredPF extends en.LevelTrap {
         return en.ltrap.TriggeredPF.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.ltrap.TriggeredPF.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var triggerTime2: Float = this.triggerTime;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), triggerTime2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, triggerTime2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var var35: Int = (this.isOpen ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out3.b);
-        var pos2: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos2 + 1;
-        b2[pos2] = var35;
-        var var45: Int = (this.leftEdge ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out4.b);
-        var pos3: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos3 + 1;
-        b3[pos3] = var45;
-        var var55: Int = (this.rightEdge ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out5.b);
-        var pos4: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos4 + 1;
-        b4[pos4] = var55;
-        var triggerId2: String = this.triggerId;
-        if (triggerId2 == null) {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(triggerId2, null);
-            var var75: Int = ofString2.length + 1;
-            if (var75 >= 0 && var75 < 128) {
-                var out7: haxe.io.BytesBuffer;
-                out7 = __ctx.out;
-                if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                    (@:privateAccess out7.__expand(0));
-                }
-                var b6: hl.Bytes;
-                b6 = (@:privateAccess out7.b);
-                var pos6: Int;
-                pos6 = (@:privateAccess out7.pos);
-                @:privateAccess out7.pos = pos6 + 1;
-                b6[pos6] = var75;
-            } else {
-                var out8: haxe.io.BytesBuffer;
-                out8 = __ctx.out;
-                if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                var b7: hl.Bytes;
-                b7 = (@:privateAccess out8.b);
-                var pos7: Int;
-                pos7 = (@:privateAccess out8.pos);
-                @:privateAccess out8.pos = pos7 + 1;
-                b7[pos7] = 128;
-                var out9: haxe.io.BytesBuffer;
-                out9 = __ctx.out;
-                if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                    (@:privateAccess out9.__expand(0));
-                }
-                (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), var75);
-                @:privateAccess out9.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("triggerTime");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("isOpen");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("leftEdge");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("rightEdge");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("triggerId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.TriggeredPF.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.triggerTime = float;
-        this.isOpen = __ctx.input.get(__ctx.inPos++) != 0;
-        this.leftEdge = __ctx.input.get(__ctx.inPos++) != 0;
-        this.rightEdge = __ctx.input.get(__ctx.inPos++) != 0;
-        var var38: Int = __ctx.input.get(__ctx.inPos++);
-        if (var38 == 128) {
-            var38 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var10: String;
-        if (var38 == 0) {
-            var10 = null;
-        } else {
-            var10 = __ctx.input.getString(__ctx.inPos, var38 - 1, null);
-            __ctx.inPos += var38 - 1;
-        }
-        this.triggerId = var10;
-    }
 }

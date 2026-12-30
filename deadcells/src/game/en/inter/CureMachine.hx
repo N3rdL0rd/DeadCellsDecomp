@@ -8,9 +8,7 @@ import ui.Text;
 import ui.UpgradeCell;
 class CureMachine extends en.Interactive {
     public static var __eclids: Array<Int> = [53044, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.CureMachine);
-
-    public var cells: Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }>;
+    public var cells: Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }> = ([] : Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }>);
     public var cellsContainer: h2d.Mask;
     public var back: HSprite;
     public var potion: HSprite;
@@ -19,18 +17,15 @@ class CureMachine extends en.Interactive {
     public var frontSmallBlue: HSprite;
     public var hole: HSprite;
     public var state: en.inter.CMState;
-    public var wid: Int;
-    public var maxCells: Int;
+    public var wid: Int = 336;
+    public var maxCells: Int = 50;
     public var curGC: MeetCollectorEnd;
-    public var focusHole: en.FocusEntity;
-    public var focusTop: en.FocusEntity;
-    public var focusBot: en.FocusEntity;
-    public var focusLittleTank: en.FocusEntity;
+    @:s public var focusHole: en.FocusEntity;
+    @:s public var focusTop: en.FocusEntity;
+    @:s public var focusBot: en.FocusEntity;
+    @:s public var focusLittleTank: en.FocusEntity;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.maxCells = 50;
-        this.wid = 336;
-        this.cells = ([] : Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }>);
         super(lvl, x, y);
         this.xr = 0.5;
         this.hei = 456.0;
@@ -76,7 +71,7 @@ class CureMachine extends en.Interactive {
             var4 = 0;
         }
         var rpSmooth6: Null<Bool> = null;
-        var rpParent6: h2d.Object<Dynamic> = null;
+        var rpParent6: h2d.Object = null;
         var hSprite: HSprite = new HSprite(this._level.slib, "cureMachineBack", var4);
         if (rpParent6 != null) {
             rpParent6.addChild(hSprite);
@@ -100,7 +95,7 @@ class CureMachine extends en.Interactive {
             var var114: Float = 1.0 / (this.maxCells - 1);
             var var118: Float = -0.25 + Math.random() * 0.5;
             c.posChanged = true;
-            c.y = var114 * (i + var118) * 398.0;
+            @:bypassAccessor c.y = var114 * (i + var118) * 398.0;
             this.cells.push({c:c, scale:c.cellScale, baseY:c.y, speedX:10.0 + Math.random() * 10.0, rangeX:0.25 + Math.random() * 0.25});
         }
         var var136: Null<Int> = 0;
@@ -116,7 +111,7 @@ class CureMachine extends en.Interactive {
             var136 = 0;
         }
         var rpSmooth5: Null<Bool> = null;
-        var rpParent5: h2d.Object<Dynamic> = null;
+        var rpParent5: h2d.Object = null;
         var hSprite2: HSprite = new HSprite(this._level.slib, "cureMachinePotion", var136);
         if (rpParent5 != null) {
             rpParent5.addChild(hSprite2);
@@ -145,7 +140,7 @@ class CureMachine extends en.Interactive {
             var159 = 0;
         }
         var rpSmooth4: Null<Bool> = null;
-        var rpParent4: h2d.Object<Dynamic> = null;
+        var rpParent4: h2d.Object = null;
         var hSprite3: HSprite = new HSprite(this._level.slib, "cureMachineWater", var159);
         if (rpParent4 != null) {
             rpParent4.addChild(hSprite3);
@@ -176,7 +171,7 @@ class CureMachine extends en.Interactive {
             var191 = 0;
         }
         var rpSmooth3: Null<Bool> = null;
-        var rpParent3: h2d.Object<Dynamic> = null;
+        var rpParent3: h2d.Object = null;
         var hSprite4: HSprite = new HSprite(this._level.slib, "cureMachine", var191);
         if (rpParent3 != null) {
             rpParent3.addChild(hSprite4);
@@ -205,7 +200,7 @@ class CureMachine extends en.Interactive {
             var215 = 0;
         }
         var rpSmooth2: Null<Bool> = null;
-        var rpParent2: h2d.Object<Dynamic> = null;
+        var rpParent2: h2d.Object = null;
         var hSprite5: HSprite = new HSprite(this._level.slib, "cureMachine", var215);
         if (rpParent2 != null) {
             rpParent2.addChild(hSprite5);
@@ -233,7 +228,7 @@ class CureMachine extends en.Interactive {
             var234 = 0;
         }
         var rpSmooth: Null<Bool> = null;
-        var rpParent: h2d.Object<Dynamic> = null;
+        var rpParent: h2d.Object = null;
         var hSprite6: HSprite = new HSprite(this._level.slib, "cureMachineHole", var234);
         if (rpParent != null) {
             rpParent.addChild(hSprite6);
@@ -255,7 +250,7 @@ class CureMachine extends en.Interactive {
         } else {
             var251 = (this.cx + this.xr) * 24.0;
         }
-        hole2.x = var251 + 85.0 - (this.wid >> 1);
+        @:bypassAccessor hole2.x = var251 + 85.0 - (this.wid >> 1);
         hole2.posChanged = true;
         var var264: Float;
         if (this.spr != null) {
@@ -263,7 +258,7 @@ class CureMachine extends en.Interactive {
         } else {
             var264 = (this.cy + this.yr) * 24.0;
         }
-        hole2.y = var264 + 295.0 - this.hei;
+        @:bypassAccessor hole2.y = var264 + 295.0 - this.hei;
         this._level.scroller.addChildAt(this.hole, Const.DP_ROOM_MAIN_BACK);
         var audioRecv2 = this._level.lAudio;
         var loader2: hxd.res.Loader = hxd.Res.get_loader();
@@ -333,54 +328,26 @@ class CureMachine extends en.Interactive {
         super.cancelVelocities();
         super.fixedUpdate();
         var back2: HSprite = this.back;
-        back2.posChanged = true;
-        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        back2.x = var4;
-        back2.posChanged = true;
-        var var23: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        back2.y = var23;
+        back2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        back2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var cellsContainer2: h2d.Mask = this.cellsContainer;
-        cellsContainer2.posChanged = true;
-        var var32: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        cellsContainer2.x = var32 + 144.0 - (this.wid >> 1);
-        cellsContainer2.posChanged = true;
-        var var47: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        cellsContainer2.y = var47 + 34.0 - this.hei;
+        cellsContainer2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 144.0 - (this.wid >> 1);
+        cellsContainer2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + 34.0 - this.hei;
         var potion2: HSprite = this.potion;
-        potion2.posChanged = true;
-        var var61: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        potion2.x = var61 + 28.0 - (this.wid >> 1);
-        potion2.posChanged = true;
-        var var77: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        potion2.y = var77 + 435.0 - this.hei;
+        potion2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 28.0 - (this.wid >> 1);
+        potion2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + 435.0 - this.hei;
         var smallTankFill2: HSprite = this.smallTankFill;
-        smallTankFill2.posChanged = true;
-        var var91: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        smallTankFill2.x = var91 + 29.0 - (this.wid >> 1);
-        smallTankFill2.posChanged = true;
-        var var107: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        smallTankFill2.y = var107 + 367.0 - this.hei;
+        smallTankFill2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 29.0 - (this.wid >> 1);
+        smallTankFill2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + 367.0 - this.hei;
         var frontSmallBlue2: HSprite = this.frontSmallBlue;
-        frontSmallBlue2.posChanged = true;
-        var var121: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        frontSmallBlue2.x = var121;
-        frontSmallBlue2.posChanged = true;
-        var var130: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        frontSmallBlue2.y = var130;
+        frontSmallBlue2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        frontSmallBlue2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var frontBlue2: HSprite = this.frontBlue;
-        frontBlue2.posChanged = true;
-        var var140: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        frontBlue2.x = var140;
-        frontBlue2.posChanged = true;
-        var var149: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        frontBlue2.y = var149;
+        frontBlue2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        frontBlue2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var hole2: HSprite = this.hole;
-        hole2.posChanged = true;
-        var var159: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hole2.x = var159 + 85.0 - (this.wid >> 1);
-        hole2.posChanged = true;
-        var var175: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        hole2.y = var175 + 295.0 - this.hei;
+        hole2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 85.0 - (this.wid >> 1);
+        hole2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + 295.0 - this.hei;
         if (this.curGC != null && this.state == en.inter.CMState.EmptyBigTank && this.cells.length == 0) {
             this.curGC.cm.signal("endCellsTransfert");
         }
@@ -402,14 +369,12 @@ class CureMachine extends en.Interactive {
             var cC: UpgradeCell;
             cC = c.c;
             var moved569: Float = 56.0 + (Math.cos(Std.int(this._level.ftime) / c.speedX) * c.rangeX) * 24.0 * 3.5;
-            cC.posChanged = true;
             cC.x = moved569;
             if (this.state == en.inter.CMState.EmptyBigTank) {
                 var cC2: UpgradeCell;
                 cC2 = c.c;
                 var var109: Float;
                 var109 = cC2.y + super.get_tmod() * 2.0;
-                cC2.posChanged = true;
                 cC2.y = var109;
                 if (c.c.y > this.cellsContainer.height + 24) {
                     var cC3: UpgradeCell;
@@ -433,7 +398,6 @@ class CureMachine extends en.Interactive {
         }
         if (this.state == en.inter.CMState.EmptyBigTank) {
             var smallTankFill2: HSprite = this.smallTankFill;
-            smallTankFill2.posChanged = true;
             smallTankFill2.scaleY = 61.0 * (1.0 - this.cells.length / this.maxCells);
         }
         if (this.state == en.inter.CMState.EmptyLittleTank && this.cd.fastCheck.exists(536870912) && !this.cd._hasSetF(547356672, ({ var rate: tool.Cooldown = this.cd; (0.01 + Math.random() * 0.019999999999999997) * rate.baseFps; }), false)) {
@@ -460,44 +424,4 @@ class CureMachine extends en.Interactive {
         return en.inter.CureMachine.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.CureMachine.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.focusHole);
-        __ctx.addKnownRef(this.focusTop);
-        __ctx.addKnownRef(this.focusBot);
-        __ctx.addKnownRef(this.focusLittleTank);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("focusHole");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.FocusEntity"));
-        schema.fieldsNames.push("focusTop");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.FocusEntity"));
-        schema.fieldsNames.push("focusBot");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.FocusEntity"));
-        schema.fieldsNames.push("focusLittleTank");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.FocusEntity"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.CureMachine.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.cells = ([] : Array<{ var baseY: Float; var c: UpgradeCell; var rangeX: Float; var scale: Float; var speedX: Float; }>);
-        this.wid = 336;
-        this.maxCells = 50;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.focusHole = (cast __ctx.getRef(en.FocusEntity, en.FocusEntity.__clid) : en.FocusEntity);
-        this.focusTop = (cast __ctx.getRef(en.FocusEntity, en.FocusEntity.__clid) : en.FocusEntity);
-        this.focusBot = (cast __ctx.getRef(en.FocusEntity, en.FocusEntity.__clid) : en.FocusEntity);
-        this.focusLittleTank = (cast __ctx.getRef(en.FocusEntity, en.FocusEntity.__clid) : en.FocusEntity);
-    }
 }

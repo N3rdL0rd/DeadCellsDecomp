@@ -76,7 +76,7 @@ class SubTeleportation extends GameCinematic {
     
         }, 500, null);
         this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var teleporterCd: tool.Cooldown = teleporter.cd;
         teleporterCd._setF(641728512, teleporter.cd.baseFps, false);
     }, 0, null);

@@ -1,17 +1,16 @@
 // This file has been completely decompiled.
 package en.mob.boss.dooku;
 class DookuMagmaBall extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.dooku.DookuMagmaBall);
-    public static var __eclids: Array<Int> = [49525, 38538];
+    @:generated public static var __eclids: Array<Int> = [49525, 38538];
 
     public var sprite: en.mob.boss.dooku.DookuMagmaBallSpr;
-    public var dooku: en.mob.boss.DookuBeast;
-    public var speed: Float;
-    public var pfSpawnDist: Float;
-    public var destroyDist: Float;
-    public var damage: Int;
-    public var ox: Float;
-    public var oy: Float;
+    @:s public var dooku: en.mob.boss.DookuBeast;
+    @:s public var speed: Float;
+    @:s public var pfSpawnDist: Float;
+    @:s public var destroyDist: Float;
+    @:s public var damage: Int;
+    @:s public var ox: Float;
+    @:s public var oy: Float;
     public var a: tool.Area;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dooku: en.mob.boss.DookuBeast, speed: Float, pfSpawnDist: Float, destroyDist: Float, damage: Int) {
@@ -365,152 +364,6 @@ class DookuMagmaBall extends Entity {
     }
 
     public override function onLeaveMap(): Void {
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.boss.dooku.DookuMagmaBall.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.dooku);
-        var speed2: Float = this.speed;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), speed2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, speed2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var pfSpawnDist2: Float = this.pfSpawnDist;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), pfSpawnDist2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, pfSpawnDist2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var destroyDist2: Float = this.destroyDist;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), destroyDist2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, destroyDist2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var damage2: Int = this.damage;
-        if (damage2 >= 0 && damage2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out5.b);
-            var pos2: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos2 + 1;
-            b2[pos2] = damage2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out6.b);
-            var pos3: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), damage2);
-            @:privateAccess out7.pos += 4;
-        }
-        var ox2: Float = this.ox;
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-            (@:privateAccess out8.__expand(0));
-        }
-        if ((@:privateAccess out8.pos) & 3 == 0) {
-            (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), ox2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, ox2);
-            ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out8.pos += 4;
-        var oy2: Float = this.oy;
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-            (@:privateAccess out9.__expand(0));
-        }
-        if ((@:privateAccess out9.pos) & 3 == 0) {
-            (@:privateAccess out9.b).setF32((@:privateAccess out9.pos), oy2);
-        } else {
-            var bytesAlignBuffer5: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer5.setF32(0, oy2);
-            ((@:privateAccess out9.b)).blit((@:privateAccess out9.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out9.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("dooku");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.boss.DookuBeast"));
-        schema.fieldsNames.push("speed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("pfSpawnDist");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("destroyDist");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("damage");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("ox");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("oy");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.dooku.DookuMagmaBall.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.dooku = (cast __ctx.getRef(en.mob.boss.DookuBeast, en.mob.boss.DookuBeast.__clid) : en.mob.boss.DookuBeast);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.speed = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.pfSpawnDist = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.destroyDist = float3;
-        var var33: Int = __ctx.input.get(__ctx.inPos++);
-        if (var33 == 128) {
-            var33 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.damage = var33;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.ox = float4;
-        var float5: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.oy = float5;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

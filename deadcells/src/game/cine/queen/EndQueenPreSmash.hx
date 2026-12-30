@@ -34,7 +34,7 @@ class EndQueenPreSmash extends GameCinematic {
         if (arg0Hero.onDirChange != null && arg0Hero.dir != var20) {
             arg0Hero.onDirChange(var20);
         }
-        arg0Hero.dir = var20;
+        @:bypassAccessor arg0Hero.dir = var20;
     }, 0, null);
         this.cm.__add(function(): Void {
         lt.show();

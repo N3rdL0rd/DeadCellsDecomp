@@ -62,7 +62,7 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
         this.rawTile.dy = offset.y;
     }
 
-    public function new(l: SpriteLib, g: String, f: Int = 0, parent: h2d.Object<Dynamic> = null) {
+    public function new(l: SpriteLib, g: String, f: Int = 0, parent: h2d.Object = null) {
         super(parent);
         this.destroyed = false;
         this.pivot = new SpritePivot();
@@ -244,9 +244,7 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
             var var10: Null<Float> = (h == null ? w : h);
             var var32: Float = cast(var10, Float) / this.frameData.realHei;
             var var33: Float = (var7 < var32 ? var7 : var32);
-            this.posChanged = true;
             this.scaleX = var33;
-            this.posChanged = true;
             this.scaleY = var33;
         } else {
             var offset: h2d.col.IPoint;
@@ -330,9 +328,7 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
             var var197: Null<Float> = (h == null ? w : h);
             var var202: Float = cast(var197, Float) / this.rawTile.height;
             var var203: Float = (var111 < var202 ? var111 : var202);
-            this.posChanged = true;
             this.scaleX = var203;
-            this.posChanged = true;
             this.scaleY = var203;
         }
     }
@@ -345,16 +341,16 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
         var normalMapShader: NormalMap = (cast super.getShader(NormalMap) : NormalMap);
         if (normalMapShader == null) {
             normalMapShader = new NormalMap(normalMapTexture);
-            var normalMapShaderScale__: h3d.Vector = normalMapShader.scale__;
+            var normalMapShaderScale__: h3d.Vector = normalMapShader.scale;
             normalMapShaderScale__.x = (this.scaleX < 0.0 ? -1.0 : 1.0);
             normalMapShaderScale__.y = 1.0;
             normalMapShaderScale__.z = 1.0;
             normalMapShaderScale__.w = 1.0;
             (cast super.addShader(normalMapShader) : NormalMap);
         } else {
-            var texture__Id: Int = normalMapShader.texture__.id;
+            var texture__Id: Int = normalMapShader.texture.id;
             if (texture__Id != normalMapTexture.id) {
-                normalMapShader.texture__ = normalMapTexture;
+                normalMapShader.texture = normalMapTexture;
             } else {
                 tool.log.LogUtils.logWarning("Trying to add an already registered normal map texture on sprite " + this.groupName + ".", cast { fileName: "libs/heaps/slib/HSprite.hx", lineNumber: 218, className: "libs.heaps.slib.HSprite", methodName: "addOrUpdateNormalMapTexture" });
             }
@@ -381,7 +377,7 @@ class HSprite extends h2d.Drawable implements SpriteInterface {
         }
     }
 
-    public override function getBoundsRec(relativeTo: h2d.Object<Dynamic>, out: h2d.col.Bounds, forSize: Bool): Void {
+    public override function getBoundsRec(relativeTo: h2d.Object, out: h2d.col.Bounds, forSize: Bool): Void {
         super.getBoundsRec(relativeTo, out, forSize);
         if (this.frameData != null) {
             var realWid: Float = this.frameData.realWid;

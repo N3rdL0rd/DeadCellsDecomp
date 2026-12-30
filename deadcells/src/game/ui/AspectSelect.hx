@@ -35,7 +35,7 @@ class AspectSelect extends Process {
     public var sliderScroller: HSprite;
     public var aspectInter: h2d.Interactive;
     public var aspectFlow: h2d.Flow;
-    public var selection: h2d.TileGroup.ScaleGrid;
+    public var selection: h2d.ScaleGrid;
     public var aspects: Array<{ var fb: FlowBox; var ii: tool.InventItem; }>;
     public var curAspectId: Int;
     public var selectedAspectId: Int;
@@ -56,12 +56,12 @@ class AspectSelect extends Process {
         this.fbMain = FlowBox.createBoxValidationWithBiomeParam(null, cast 8, cast 10);
         this.root.addChildAt(this.fbMain, 0);
         this.fbMain.set_isVertical(true);
-        this.fbMain.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.fbMain.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "Title", null), null, this.fbMain, null);
         this.title.set_text(Lang.t.get("PICK AN ASPECT || Aspect selection prompt", null));
-        this.title.set_textAlign(h2d.Align.MultilineCenter);
+        this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var zzSmooth0: Null<Bool> = null;
-        var fbMain2: h2d.Object<Dynamic> = this.fbMain;
+        var fbMain2: h2d.Object = this.fbMain;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fbMain2 != null) {
             fbMain2.addChild(hSprite);
@@ -86,7 +86,7 @@ class AspectSelect extends Process {
         var var66: Null<Float> = 0.5;
         var var67: Null<Float> = 0.5;
         var zzSmooth1: Null<Bool> = null;
-        var aspectMask2: h2d.Object<Dynamic> = this.aspectMask;
+        var aspectMask2: h2d.Object = this.aspectMask;
         if (var67 == null) {
             var67 = 0.0;
         }
@@ -152,30 +152,25 @@ class AspectSelect extends Process {
                 var box = this.boxScroller;
                 var extent: Float = box.hei + Std.int(box.padV * box.get_pixelScale()) * 2;
                 var position = top + extent * -(this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height));
-                slider.posChanged = true;
                 slider.y = position;
                 if (e.wheelDelta > 0.0) {
                     var f = this.aspectFlow;
                     var step = this.get_pixelScale() * 20.0;
                     var nextY = f.y - Std.int(step);
-                    f.posChanged = true;
                     f.y = nextY;
                 } else if (e.wheelDelta < 1.0) {
                     var f = this.aspectFlow;
                     var step = this.get_pixelScale() * 20.0;
                     var nextY = f.y + Std.int(step);
-                    f.posChanged = true;
                     f.y = nextY;
                 }
                 if (this.aspectFlow.y > 0.0) {
                     var f = this.aspectFlow;
-                    f.posChanged = true;
                     f.y = 0.0;
                 }
                 if (this.aspectFlow.y < -this.aspectFlow.get_outerHeight() + this.aspectMask.height) {
                     var f = this.aspectFlow;
                     var clampY: Float = -this.aspectFlow.get_outerHeight() + this.aspectMask.height;
-                    f.posChanged = true;
                     f.y = clampY;
                 }
                 var manager = this.tw;
@@ -185,22 +180,21 @@ class AspectSelect extends Process {
                 var padding = bounds.padV * bounds.get_pixelScale();
                 var tween = manager.create_(function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
                     var marker = this.sliderScroller;
-                    marker.posChanged = true;
                     marker.y = cast(_setV, Float);
                 }, null, from + (base + Std.int(padding) * 2) * -(this.aspectFlow.y / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), null, 200.0);
             }
         };
         this.aspectFlow = new h2d.Flow(this.aspectMask);
         this.aspectFlow.set_isVertical(true);
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, this.aspectFlow);
+        this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, this.aspectFlow);
         this.aspectFlow.getProperties(this.selection).set_isAbsolute(true);
-        var var210: Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }> = ([] : Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }>);
-        for (var87 in (cast (cast (Data.item.all)) : Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }>)) {
+        var var210: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
+        for (var87 in (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>)) {
             if (var87.group == 15 && pr.Game.ME.user.itemMeta.hasUnlockedItem(var87.id)) {
                 var210.push(var87);
             }
         }
-        var aspectItems: Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }> = var210;
+        var aspectItems: Array<Rows.ItemRow2> = var210;
         aspectItems.sort((a, b) -> Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null)));
         this.aspects = ([] : Array<{ var fb: FlowBox; var ii: tool.InventItem; }>);
         var lastGroup: Dynamic = null;
@@ -217,7 +211,7 @@ class AspectSelect extends Process {
         var var230: Null<Float> = cast 0;
         var var94: Null<Float> = cast 0;
         var zzSmooth2: Null<Bool> = null;
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         if (var94 == null) {
             var94 = 0.0;
         }
@@ -241,7 +235,6 @@ class AspectSelect extends Process {
         }
         this.gt = hSprite2;
         var gt2: HSprite = this.gt;
-        gt2.posChanged = true;
         gt2.rotation = Math.PI / 2.0;
         var gtColor: h3d.Vector = this.gt.color;
         var var252: Null<Float> = 1.0;
@@ -257,7 +250,7 @@ class AspectSelect extends Process {
         var var284: Null<Float> = cast 0;
         var var286: Null<Float> = cast 0;
         var zzSmooth3: Null<Bool> = null;
-        var zzParent1: h2d.Object<Dynamic> = null;
+        var zzParent1: h2d.Object = null;
         if (var286 == null) {
             var286 = 0.0;
         }
@@ -281,7 +274,6 @@ class AspectSelect extends Process {
         }
         this.gb = hSprite4;
         var gb2: HSprite = this.gb;
-        gb2.posChanged = true;
         gb2.rotation = -Math.PI / 2.0;
         var gbColor: h3d.Vector = this.gb.color;
         var var310: Null<Float> = 1.0;
@@ -299,13 +291,11 @@ class AspectSelect extends Process {
         this.onResize();
         var fbMain3: FlowBox = this.fbMain;
         var var361: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fbMain3.posChanged = true;
         fbMain3.y -= var361;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.fbMain.y; }, function(_setV: Dynamic) {
             var arg0FbMain: FlowBox = this.fbMain;
-            arg0FbMain.posChanged = true;
             arg0FbMain.y = cast(_setV, Float);
         }, null, this.fbMain.y + (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) : Int), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
@@ -641,7 +631,7 @@ class AspectSelect extends Process {
         var onlyName144: String;
         var var1700: String;
         var fbAspect: FlowBox = FlowBox.createBoxMain(this.aspectFlow, (ii != null ? 5 : 10), 5, 0);
-        fbAspect.set_verticalAlign(h2d.FlowAlign.Middle);
+        fbAspect.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         fbAspect.box.alpha = 0.2;
         fbAspect.set_enableInteractive(true);
         fbAspect.interactive.set_cursor(hxd.Cursor.Button);
@@ -2558,7 +2548,7 @@ class AspectSelect extends Process {
             tName.set_text(var23);
             var tDesc: Text = Assets.makeText(ii.getGameplayDesc(null), null, true, fbAspect);
             var zzSmooth4: Null<Bool> = null;
-            var zzParent2: h2d.Object<Dynamic> = null;
+            var zzParent2: h2d.Object = null;
             var subIcon: HSprite = new HSprite(Assets.ui, "unlocked", 0, null);
             if (zzParent2 != null) {
                 zzParent2.addChild(subIcon);
@@ -2589,14 +2579,10 @@ class AspectSelect extends Process {
         var lastPage2: Int;
         var frameData2: FrameData;
         var pixelScale: Float = this.get_pixelScale();
-        subIcon.posChanged = true;
         subIcon.scaleX = pixelScale;
-        subIcon.posChanged = true;
         subIcon.scaleY = pixelScale;
         var pixelScale2: Float = this.get_pixelScale();
-        icon.posChanged = true;
         icon.scaleX = pixelScale2;
-        icon.posChanged = true;
         icon.scaleY = pixelScale2;
         tName.onResize();
         var var10: Int = Std.int(this.get_pixelScale() * 3.0);
@@ -2718,21 +2704,19 @@ class AspectSelect extends Process {
         }
         this.tw.completeAll();
         this.selection.tile = Assets.ui.getTile("boxSelect");
-        var selection3: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection3: h2d.ScaleGrid = this.selection;
         var var88: Float = this.aspects[this.curAspectId].fb.x - Std.int(this.get_pixelScale() * 2.0);
         var var100: Float = this.aspects[this.curAspectId].fb.y - Std.int(this.get_pixelScale() * 2.0);
-        selection3.posChanged = true;
         selection3.x = var88;
-        selection3.posChanged = true;
         selection3.y = var100;
-        var selection4: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection4: h2d.ScaleGrid = this.selection;
         var fbBox: UIBox = this.aspects[this.curAspectId].fb.box;
         var var117: Int = fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2;
         var var122: Int = Std.int(this.get_pixelScale() * 4.0);
         var rtSpanpixelScale:Float = (var117 + var122);
         var pixelScale:Float = this.get_pixelScale();
         selection4.set_width(Std.int(rtSpanpixelScale / pixelScale));
-        var selection2: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection2: h2d.ScaleGrid = this.selection;
         var fbBox2: UIBox = this.aspects[this.curAspectId].fb.box;
         var var144: Int = fbBox2.hei + Std.int(fbBox2.padV * fbBox2.get_pixelScale()) * 2;
         var var149: Int = Std.int(this.get_pixelScale() * 5.0);
@@ -2767,7 +2751,6 @@ class AspectSelect extends Process {
             if (instant) {
                 var aspectFlow2: h2d.Flow;
                 aspectFlow2 = this.aspectFlow;
-                aspectFlow2.posChanged = true;
                 aspectFlow2.y = newY;
             } else {
                 var tw2: Tweenie;
@@ -2787,7 +2770,6 @@ class AspectSelect extends Process {
 
                 _tween = tw2.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
-        arg0AspectFlow.posChanged = true;
         arg0AspectFlow.y = cast(_setV, Float);
     }, null, newY, TType.TEaseOut, cast(v02, Float) * 1000.0);
             }
@@ -2858,7 +2840,6 @@ class AspectSelect extends Process {
 
                 _tween = tw5.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
-        arg0AspectFlow.posChanged = true;
         arg0AspectFlow.y = cast(_setV, Float);
     }, null, newY, TType.TEaseOut, cast(v05, Float) * 1000.0);
             } else {
@@ -2883,7 +2864,6 @@ class AspectSelect extends Process {
 
                     _tween = tw6.create_(function(): Dynamic { return this.aspectFlow.y; }, function(_setV: Dynamic) {
         var arg0AspectFlow: h2d.Flow = this.aspectFlow;
-        arg0AspectFlow.posChanged = true;
         arg0AspectFlow.y = cast(_setV, Float);
     }, null, newY, TType.TEaseOut, cast(v06, Float) * 1000.0);
                 }
@@ -2901,7 +2881,6 @@ class AspectSelect extends Process {
 
         _tween = Tweenie.inlineL357(tw7, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
     }, null, boxScrollerY + (hei2 + Std.int(var476) * 2) * -(newY / (this.aspectFlow.get_outerHeight() - this.aspectMask.height)), 200.0);
     }
@@ -3059,23 +3038,17 @@ class AspectSelect extends Process {
         var boxScroller2: ui.UIBox = this.boxScroller;
         var boxScroller3: ui.UIBox = this.boxScroller;
         var var92: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2) * 0.5;
-        boxScroller2.posChanged = true;
         boxScroller2.x = var92;
-        boxScroller2.posChanged = true;
         boxScroller2.y = this.aspectMask.height * 0.05;
         var sliderScroller2: libs.heaps.slib.HSprite = this.sliderScroller;
         var pixelScale: Float = this.get_pixelScale();
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleX = pixelScale;
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleY = pixelScale;
         var sliderScroller3: libs.heaps.slib.HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller4: ui.UIBox = this.boxScroller;
         var var116: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
-        sliderScroller3.posChanged = true;
         sliderScroller3.x = var116;
-        sliderScroller3.posChanged = true;
         sliderScroller3.y = this.boxScroller.y;
         var aspectMaskWidth: Int = this.aspectMask.width;
         this.aspectInter.width = aspectMaskWidth;
@@ -3084,7 +3057,6 @@ class AspectSelect extends Process {
         var aspectFlow2: h2d.Flow = this.aspectFlow;
         var boxScroller5: ui.UIBox = this.boxScroller;
         var var146: Float = boxScroller5.wid + Std.int(boxScroller5.padH * boxScroller5.get_pixelScale()) * 2 + this.boxScroller.x + Std.int(this.get_pixelScale() * 10.0);
-        aspectFlow2.posChanged = true;
         aspectFlow2.x = var146;
         this.aspectFlow.reflow();
         this.fbMain.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
@@ -3136,11 +3108,9 @@ class AspectSelect extends Process {
         }
         line2.rawTile.dx = var47.x;
         line2.rawTile.dy = var47.y;
-        line3.posChanged = true;
         line3.scaleX = var169 / line2.rawTile.width;
         var line4: libs.heaps.slib.HSprite = this.line;
         var pixelScale2: Float = this.get_pixelScale();
-        line4.posChanged = true;
         line4.scaleY = pixelScale2;
         this.fbMain.reflow();
         var fbMain2: ui.FlowBox = this.fbMain;
@@ -3153,16 +3123,12 @@ class AspectSelect extends Process {
         var fbMainBox: ui.UIBox = this.fbMain.box;
         var var262: Float = Std.int(var246 - (fbMainBox.wid + Std.int(fbMainBox.padH * fbMainBox.get_pixelScale()) * 2)) >> 1;
         var var273: Float = Std.int(pr.Game.ME.hud.perkStock.localToGlobal(null).y - this.fbMain.get_outerHeight()) * 0.5;
-        fbMain2.posChanged = true;
         fbMain2.x = var262;
-        fbMain2.posChanged = true;
         fbMain2.y = var273;
         var gb2: libs.heaps.slib.HSprite = this.gb;
         var pixelScale3: Int = Std.int(this.get_pixelScale());
-        gb2.posChanged = true;
         gb2.x = pixelScale3;
         var gb3: libs.heaps.slib.HSprite = this.gb;
-        gb3.posChanged = true;
         gb3.y = this.aspectMask.height;
         var gb4: libs.heaps.slib.HSprite = this.gb;
         var aspectMaskWidth2: Int = this.aspectMask.width;
@@ -3208,15 +3174,12 @@ class AspectSelect extends Process {
         }
         gb5.rawTile.dx = var305.x;
         gb5.rawTile.dy = var305.y;
-        gb4.posChanged = true;
         gb4.scaleY = aspectMaskWidth2 / gb5.rawTile.height;
         var gb6: libs.heaps.slib.HSprite = this.gb;
         var var373: Float = this.get_pixelScale() * 0.15;
-        gb6.posChanged = true;
         gb6.scaleX = var373;
         var gt2: libs.heaps.slib.HSprite = this.gt;
         var var378: Float = this.get_pixelScale() * 0.15;
-        gt2.posChanged = true;
         gt2.scaleX = var378;
         var gt3: libs.heaps.slib.HSprite = this.gt;
         var aspectMaskWidth3: Int = this.aspectMask.width;
@@ -3262,20 +3225,15 @@ class AspectSelect extends Process {
         }
         gt4.rawTile.dx = var401.x;
         gt4.rawTile.dy = var401.y;
-        gt3.posChanged = true;
         gt3.scaleY = aspectMaskWidth3 / gt4.rawTile.height;
         var gt5: libs.heaps.slib.HSprite = this.gt;
-        gt5.posChanged = true;
         gt5.x = this.aspectMask.width;
         var gt6: libs.heaps.slib.HSprite = this.gt;
         var pixelScale4: Int = Std.int(this.get_pixelScale());
-        gt6.posChanged = true;
         gt6.y = -pixelScale4;
-        var selection2: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection2: h2d.ScaleGrid = this.selection;
         var pixelScale5: Float = this.get_pixelScale();
-        selection2.posChanged = true;
         selection2.scaleX = pixelScale5;
-        selection2.posChanged = true;
         selection2.scaleY = pixelScale5;
         this.select(this.curAspectId, true);
     }
@@ -3297,7 +3255,6 @@ class AspectSelect extends Process {
                 if (!Math.isNaN(this.cpBaseX)) {
                     var fb2: FlowBox;
                     fb2 = this.aspects[this.curAspectId].fb;
-                    fb2.posChanged = true;
                     fb2.x = this.cpBaseX;
                     this.cpBaseX = Math.NaN;
                 }
@@ -3322,7 +3279,6 @@ class AspectSelect extends Process {
                 if (!Math.isNaN(this.cpBaseX)) {
                     var fb3: FlowBox;
                     fb3 = this.aspects[this.curAspectId].fb;
-                    fb3.posChanged = true;
                     fb3.x = this.cpBaseX;
                     this.cpBaseX = Math.NaN;
                 }
@@ -3386,7 +3342,6 @@ class AspectSelect extends Process {
 
                     this.tw.create_(function(): Dynamic { return this.fbMain.y; }, function(var1: Dynamic) {
         var arg0FbMain: FlowBox = this.fbMain;
-        arg0FbMain.posChanged = true;
         arg0FbMain.y = cast(var1, Float);
     }, null, this.fbMain.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                     if (pr.Game.ME != null) {

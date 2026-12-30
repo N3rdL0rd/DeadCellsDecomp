@@ -9,8 +9,7 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import ui.LifeBar;
 class NunchuckThrowableMushroom extends en.mob.ThrowableMushroom {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.ThrowableMushroom.NunchuckThrowableMushroom);
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.ThrowableMushroom.NunchuckThrowableMushroom {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.ThrowableMushroom.NunchuckThrowableMushroom {
         var e: en.mob.ThrowableMushroom.NunchuckThrowableMushroom = new en.mob.ThrowableMushroom.NunchuckThrowableMushroom(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -23,10 +22,10 @@ class NunchuckThrowableMushroom extends en.mob.ThrowableMushroom {
         if (this.onDirChange != null && this.dir != -1) {
             this.onDirChange(-1);
         }
-        this.dir = -1;
+        @:bypassAccessor this.dir = -1;
     }
 
-    public static var __eclids: Array<Int> = [59492, 55332, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [59492, 55332, 32068, 38538];
 
     public function onCineEnd(): Void {
         super.unlockAi();
@@ -50,10 +49,6 @@ class NunchuckThrowableMushroom extends en.mob.ThrowableMushroom {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.mob.ThrowableMushroom.NunchuckThrowableMushroom.__clid;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.ThrowableMushroom.NunchuckThrowableMushroom.__eclids;
     }
@@ -68,11 +63,11 @@ class ThrowableMushroom extends en.Mob {
 
     public static var __eclids: Array<Int> = [55332, 32068, 38538];
     public var hidingSkill: tool.skill.OldMobSkill;
-    public var hidingSkillInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var hidingSkillInf: Rows.MobSkillRow;
     public var chargingSkill: tool.skill.OldMobSkill;
-    public var chargingSkillInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var chargingSkillInf: Rows.MobSkillRow;
     public var gotoLaurelSkill: tool.skill.OldMobSkill;
-    public var gotoLaurelSkillInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var gotoLaurelSkillInf: Rows.MobSkillRow;
     public var landExplosionSkill: tool.skill.OldMobSkill;
     public var chargingDir: Int;
     public var chargingCX: Int;
@@ -82,16 +77,13 @@ class ThrowableMushroom extends en.Mob {
     public var inHand: Bool;
     public var launching: Bool;
     public var fromBoss: Bool;
-    public var oneChargeYet: Bool;
+    public var oneChargeYet: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.oneChargeYet = false;
         super(lvl, x, y, "ThrowableMushroom", dmgTier, lifeTier);
         this.hei = 24.0;
         this.radius = 16.32;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.ThrowableMushroom);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -122,7 +114,7 @@ class ThrowableMushroom extends en.Mob {
         var var8: Float;
         var var7: Bool;
         if (this.cd.fastCheck.exists(780140544)) {
-            var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(780140544);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(780140544);
             if (get2 == null) {
                 var8 = 0.0;
             } else {
@@ -231,7 +223,7 @@ class ThrowableMushroom extends en.Mob {
         if (this.onDirChange != null && this.dir != var64) {
             this.onDirChange(var64);
         }
-        this.dir = var64;
+        @:bypassAccessor this.dir = var64;
         var pf: Platform = this.get_pf();
         if (this.dir == -1) {
             var69 = pf.left;
@@ -281,7 +273,7 @@ class ThrowableMushroom extends en.Mob {
         }
         this.gotoLaurelSkill.interrupt();
     };
-        var landExplosionSkillInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("landExplosion");
+        var landExplosionSkillInf: Rows.MobSkillRow = super.getOldSkillInfos("landExplosion");
         this.landExplosionSkill = super.createOldMobSkill(landExplosionSkillInf);
     }
 
@@ -1881,7 +1873,7 @@ class ThrowableMushroom extends en.Mob {
         if (this.onDirChange != null && this.dir != var25) {
             this.onDirChange(var25);
         }
-        this.dir = var25;
+        @:bypassAccessor this.dir = var25;
         this._level.fx.wakeUp(this);
         this.hidingSkill.interrupt();
         this.chargingSkill.interrupt();
@@ -1938,7 +1930,7 @@ class ThrowableMushroom extends en.Mob {
             if (this.onDirChange != null && this.dir != var55) {
                 this.onDirChange(var55);
             }
-            this.dir = var55;
+            @:bypassAccessor this.dir = var55;
         }
         if (succesful) {
             this.landExplosion();
@@ -1948,7 +1940,7 @@ class ThrowableMushroom extends en.Mob {
     }
 
     public function landExplosion(): Void {
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("landExplosion");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("landExplosion");
         var r: Float = inf.radius;
         this._level.fx.minorDeflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, r * 24.0, 16711680, null);
         this._level.viewport.shakeS(0.15, 0.25, 0.25);
@@ -2016,7 +2008,7 @@ class ThrowableMushroom extends en.Mob {
             if (this.onDirChange != null && this.dir != var32) {
                 this.onDirChange(var32);
             }
-            this.dir = var32;
+            @:bypassAccessor this.dir = var32;
             if (!this.cd.fastCheck.exists(782237696)) {
                 this.dx += this.chargingDir * cast(this.chargingSkillInf.props.speed, Float);
             }
@@ -2125,16 +2117,4 @@ class ThrowableMushroom extends en.Mob {
         return en.mob.ThrowableMushroom.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.ThrowableMushroom.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.oneChargeYet = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

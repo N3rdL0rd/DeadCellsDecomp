@@ -164,7 +164,7 @@ class ThrowableStuff extends tool.Cooldown.Weapon {
         } else {
             var25 = var41;
         }
-        item2.ammo = var25;
+        @:bypassAccessor item2.ammo = var25;
         super.updateAmmoHud();
     }
 

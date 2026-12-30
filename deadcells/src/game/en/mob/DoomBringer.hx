@@ -24,8 +24,6 @@ class DoomBringer extends en.Mob {
         this.radius = 15.600000000000001;
     }
 
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.DoomBringer);
-
     public override function initGfx(): Void {
         super.initGfx();
         var get2: SpriteLib = Assets.lib.get("atlas/DoomBringer.atlas");
@@ -386,7 +384,7 @@ class DoomBringer extends en.Mob {
                         if (this.lastSay != null) {
                             var cd2: tool.Cooldown = this.cd;
                             var cd3: tool.Cooldown = this.cd;
-                            var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
                             var var19: Float = (get2 == null ? 0.0 : get2.frames);
                             cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                             this.lastSay.hideBg();
@@ -400,7 +398,7 @@ class DoomBringer extends en.Mob {
                         if (this.lastSay != null) {
                             var cd4: tool.Cooldown = this.cd;
                             var cd5: tool.Cooldown = this.cd;
-                            var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
                             var var78: Float = (get4 == null ? 0.0 : get4.frames);
                             cd4._setF(226492416, var78 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                             this.lastSay.hideBg();
@@ -414,7 +412,7 @@ class DoomBringer extends en.Mob {
                         if (this.lastSay != null) {
                             var cd6: tool.Cooldown = this.cd;
                             var cd7: tool.Cooldown = this.cd;
-                            var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
                             var var134: Float = (get6 == null ? 0.0 : get6.frames);
                             cd6._setF(226492416, var134 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                             this.lastSay.hideBg();
@@ -447,7 +445,7 @@ class DoomBringer extends en.Mob {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.CdInst;
+                        var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
                         var var19: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -464,7 +462,7 @@ class DoomBringer extends en.Mob {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.CdInst;
+                        var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
                         var var78: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var78 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
@@ -481,7 +479,7 @@ class DoomBringer extends en.Mob {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.CdInst;
+                        var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
                         var var134: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var134 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
@@ -505,7 +503,7 @@ class DoomBringer extends en.Mob {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.CdInst;
+                        var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
                         var var19: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -522,7 +520,7 @@ class DoomBringer extends en.Mob {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.CdInst;
+                        var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
                         var var78: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var78 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
@@ -539,7 +537,7 @@ class DoomBringer extends en.Mob {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.CdInst;
+                        var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
                         var var134: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var134 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
@@ -553,9 +551,5 @@ class DoomBringer extends en.Mob {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.DoomBringer.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.DoomBringer.__clid;
     }
 }

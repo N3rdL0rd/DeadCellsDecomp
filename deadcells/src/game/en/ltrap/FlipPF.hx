@@ -8,11 +8,9 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class FlipPF extends en.LevelTrap {
     public static var __eclids: Array<Int> = [62377, 41441, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.FlipPF);
-
-    public var xLeft: Int;
-    public var xRight: Int;
-    public var closed: Bool;
+    @:s public var xLeft: Int;
+    @:s public var xRight: Int;
+    @:s public var closed: Bool;
 
     public function new(level_: pr.Level, cx: Int, cy: Int, width: Int) {
         this.xLeft = cx;
@@ -109,7 +107,6 @@ class FlipPF extends en.LevelTrap {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.spr.rotation; }, function(_setV: Dynamic) {
         var arg0Spr: HSprite = this.spr;
-        arg0Spr.posChanged = true;
         arg0Spr.rotation = cast(_setV, Float);
     }, null, this.spr.rotation + Math.PI, TType.TElasticStart, 900.0);
         var cd2: tool.Cooldown = this.cd;
@@ -168,101 +165,4 @@ class FlipPF extends en.LevelTrap {
         return en.ltrap.FlipPF.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.ltrap.FlipPF.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var xLeft2: Int = this.xLeft;
-        if (xLeft2 >= 0 && xLeft2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = xLeft2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), xLeft2);
-            @:privateAccess out4.pos += 4;
-        }
-        var xRight2: Int = this.xRight;
-        if (xRight2 >= 0 && xRight2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = xRight2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), xRight2);
-            @:privateAccess out7.pos += 4;
-        }
-        var var66: Int = (this.closed ? 1 : 0);
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-            (@:privateAccess out8.__expand(0));
-        }
-        var b6: hl.Bytes = (@:privateAccess out8.b);
-        var pos6: Int = (@:privateAccess out8.pos);
-        @:privateAccess out8.pos = pos6 + 1;
-        b6[pos6] = var66;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("xLeft");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("xRight");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("closed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.FlipPF.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var10: Int = __ctx.input.get(__ctx.inPos++);
-        if (var10 == 128) {
-            var10 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.xLeft = var10;
-        var var21: Int = __ctx.input.get(__ctx.inPos++);
-        if (var21 == 128) {
-            var21 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.xRight = var21;
-        this.closed = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

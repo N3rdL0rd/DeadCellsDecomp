@@ -5,8 +5,7 @@ import level.Room;
 import libs.RandDeck;
 import libs.data.GetText;
 class GuillainLibrarian extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.GuillainLibrarian);
-    public static var __eclids: Array<Int> = [12315, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [12315, 151, 47977, 38538];
 
     public function new(lvl: pr.Level, r: Room) {
         super(lvl, NpcId.GuillainLibrarian);
@@ -16,7 +15,7 @@ class GuillainLibrarian extends en.inter.Npc {
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
-        this.dir = 1;
+        @:bypassAccessor this.dir = 1;
     }
 
     public override function initSpeechDeck(): Void {
@@ -51,7 +50,7 @@ class GuillainLibrarian extends en.inter.Npc {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
                 var var19: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -59,10 +58,6 @@ class GuillainLibrarian extends en.inter.Npc {
                 this.lastSay.tf.set_textColor(16777215);
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.npc.GuillainLibrarian.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -23,35 +23,31 @@ enum __ClosureCtx_13959 {
 
 class Screamer extends en.Mob {
     public static var __eclids: Array<Int> = [60101, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Screamer);
-
-    public var birds: Array<en.mob.Fly>;
-    public var tcx: Null<Int>;
-    public var tcy: Null<Int>;
-    public var tpCounter: Int;
-    public var chargescreamS: Float;
-    public var isAwake: Bool;
+    @:s public var birds: Array<en.mob.Fly>;
+    @:s public var tcx: Null<Int>;
+    @:s public var tcy: Null<Int>;
+    @:s public var tpCounter: Int;
+    @:s public var chargescreamS: Float;
+    @:s public var isAwake: Bool;
     public var pointer: Pointer;
-    public var visitedPoint: Array<{ var cx: Int; var cy: Int; var radius: Float; }>;
-    public var us: en.inter.UpgradeShrine;
-    public var swords: Array<en.mob.ScreamerSword>;
-    public var dbgs: Array<h2d.Object<Dynamic>>;
+    @:s public var visitedPoint: Array<{ var cx: Int; var cy: Int; var radius: Float; }> = ([] : Array<{ var cx: Int; var cy: Int; var radius: Float; }>);
+    @:s public var us: en.inter.UpgradeShrine;
+    @:s public var swords: Array<en.mob.ScreamerSword>;
+    public var dbgs: Array<h2d.Object> = ([] : Array<h2d.Object>);
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.dbgs = ([] : Array<h2d.Object<Dynamic>>);
-        this.visitedPoint = ([] : Array<{ var cx: Int; var cy: Int; var radius: Float; }>);
         super(lvl, x, y, "Screamer", dmgTier, lifeTier);
         this.hei = 48.0;
         this.radius = 16.32;
         this.birds = ([] : Array<en.mob.Fly>);
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("scream");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("scream");
         this.chargescreamS = inf.charge;
         this.isAwake = false;
         this.tpCounter = 0;
         this.swords = ([] : Array<en.mob.ScreamerSword>);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Screamer {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Screamer {
         var e: en.mob.Screamer = new en.mob.Screamer(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -145,7 +141,7 @@ class Screamer extends en.Mob {
         {
             var left = 0;
             var right = 0;
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("popSword");
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("popSword");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.addSurroundingCircle(inf.radius);
             atk.dynOnChargeStart = function(): Void {
@@ -252,7 +248,7 @@ class Screamer extends en.Mob {
             atk.canUse = () -> this.isAwake;
         }
         {
-            var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shove");
+            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("shove");
             var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
             atk2.addFrontCircle(inf1.radius, false, null);
             atk2.dynOnChargeStart = () -> {
@@ -277,7 +273,7 @@ class Screamer extends en.Mob {
             atk2.canUse = () -> this.isAwake;
         }
         {
-            var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("scream");
+            var inf2: Rows.MobSkillRow = super.getOldSkillInfos("scream");
             var atk1: OldSkill = super.createOldSkill("scream", null);
             atk1.setTimers(this.chargescreamS, inf2.coolDown, inf2.lockAiAfter);
             atk1.dynOnChargeStart = () -> {};
@@ -287,7 +283,7 @@ class Screamer extends en.Mob {
             this._level.fx.chargeCaster(this, r, 16762368);
         };
             atk1.dynOnChargeComplete = function() {
-            var cdInst: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             var lifeRatio: Float = this.getLifeRatio();
             this.setElite(false);
             this.eliteWakeUp(null);
@@ -296,7 +292,7 @@ class Screamer extends en.Mob {
             this.lockAiS(2.0);
             var arg0Cd: tool.Cooldown = this.cd;
             var var55: Float = Math.ffloor(2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(654311424);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(654311424);
             if (get2 == null || !(var55 < get2.frames) || !false) {
                 if (var55 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -308,7 +304,7 @@ class Screamer extends en.Mob {
                     if (get2 != null) {
                         get2.frames = var55;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(654311424, var55);
+                        cdInst = new tool.Cooldown.ToolCdInst(654311424, var55);
                         arg0Cd.fastCheck.set(654311424, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
@@ -348,14 +344,14 @@ class Screamer extends en.Mob {
         };
         }
         {
-            var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
+            var inf3: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
             var atk11: OldSkill = super.createOldSkill("teleport", null);
             atk11.setTimers(inf3.charge, inf3.coolDown, inf3.lockAiAfter);
             atk11.dynOnChargeStart = function(): Void { atk11.playChargeSfx(null, null); };
             atk11.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
             atk11.dynOnChargeComplete = () -> {
             var var67: Int;
-            var cdInst: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast(this.tcx, Int) + 0.5) * 24.0, (cast(this.tcy, Int) + 0.5) * 24.0, 16737792);
             var tcx2: Int = cast(this.tcx, Int);
             if (this.cx < tcx2) {
@@ -372,7 +368,7 @@ class Screamer extends en.Mob {
             if (this.onDirChange != null && this.dir != var75) {
                 this.onDirChange(var75);
             }
-            this.dir = var75;
+            @:bypassAccessor this.dir = var75;
             this.setPosCase(cast(this.tcx, Int), cast(this.tcy, Int), null, null);
             atk11.playReleaseSfx(null, null);
             this.tcx = this.tcy = null;
@@ -452,7 +448,7 @@ class Screamer extends en.Mob {
 
     public function prepareTeleport(): Void {
         var s: en.mob.Screamer = this;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
         var path: tool.Path = new tool.Path();
         var pts: Array<h2d.col.IPoint> = Bresenham.getDisc(this.cx, this.cy, Std.int(inf.radius));
         var radiusCheck: Float = inf.radius;
@@ -732,272 +728,7 @@ class Screamer extends en.Mob {
         return en.mob.Screamer.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Screamer.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var birds2: Array<en.mob.Fly> = cast this.birds;
-        if (birds2 == null) {
-            __ctx.out.addByte(0);
-        } else {
-            var var31: Int = birds2.length + 1;
-            if (var31 >= 0 && var31 < 128) {
-                __ctx.out.addByte(var31);
-            } else {
-                __ctx.out.addByte(128);
-                __ctx.out.addInt32(var31);
-            }
-            for (var11 in birds2) {
-                __ctx.addKnownRef(var11);
-            }
-        }
-        if (this.tcx == null) {
-            __ctx.out.addByte(0);
-        } else {
-            __ctx.out.addByte(1);
-            var tcx2: Int = cast(this.tcx, Int);
-            if (tcx2 >= 0 && tcx2 < 128) {
-                __ctx.out.addByte(tcx2);
-            } else {
-                __ctx.out.addByte(128);
-                __ctx.out.addInt32(tcx2);
-            }
-        }
-        if (this.tcy == null) {
-            __ctx.out.addByte(0);
-        } else {
-            __ctx.out.addByte(1);
-            var tcy2: Int = cast(this.tcy, Int);
-            if (tcy2 >= 0 && tcy2 < 128) {
-                __ctx.out.addByte(tcy2);
-            } else {
-                __ctx.out.addByte(128);
-                __ctx.out.addInt32(tcy2);
-            }
-        }
-        var tpCounter2: Int = this.tpCounter;
-        if (tpCounter2 >= 0 && tpCounter2 < 128) {
-            __ctx.out.addByte(tpCounter2);
-        } else {
-            __ctx.out.addByte(128);
-            __ctx.out.addInt32(tpCounter2);
-        }
-        var chargescreamS2: Float = this.chargescreamS;
-        __ctx.out.addFloat(chargescreamS2);
-        var var219: Int = (this.isAwake ? 1 : 0);
-        __ctx.out.addByte(var219);
-        var visitedPoint2: Array<{ var cx: Int; var cy: Int; var radius: Float; }> = cast this.visitedPoint;
-        if (visitedPoint2 == null) {
-            __ctx.out.addByte(0);
-        } else {
-            var var240: Int = visitedPoint2.length + 1;
-            if (var240 >= 0 && var240 < 128) {
-                __ctx.out.addByte(var240);
-            } else {
-                __ctx.out.addByte(128);
-                __ctx.out.addInt32(var240);
-            }
-            for (var20 in visitedPoint2) {
-                if (var20 == null) {
-                    __ctx.out.addByte(0);
-                } else {
-                    var bit: Int = 0;
-                    var var287: Int = bit + 1;
-                    if (var287 >= 0 && var287 < 128) {
-                        __ctx.out.addByte(var287);
-                    } else {
-                        __ctx.out.addByte(128);
-                        __ctx.out.addInt32(var287);
-                    }
-                    var cx2: Int;
-                    cx2 = var20.cx;
-                    if (cx2 >= 0 && cx2 < 128) {
-                        __ctx.out.addByte(cx2);
-                    } else {
-                        __ctx.out.addByte(128);
-                        __ctx.out.addInt32(cx2);
-                    }
-                    var cy2: Int;
-                    cy2 = var20.cy;
-                    if (cy2 >= 0 && cy2 < 128) {
-                        __ctx.out.addByte(cy2);
-                    } else {
-                        __ctx.out.addByte(128);
-                        __ctx.out.addInt32(cy2);
-                    }
-                    var radius2: Float;
-                    radius2 = var20.radius;
-                    __ctx.out.addFloat(radius2);
-                }
-            }
-        }
-        __ctx.addKnownRef(this.us);
-        var swords2: Array<en.mob.ScreamerSword> = cast this.swords;
-        if (swords2 == null) {
-            __ctx.out.addByte(0);
-        } else {
-            var var418: Int = swords2.length + 1;
-            if (var418 >= 0 && var418 < 128) {
-                __ctx.out.addByte(var418);
-            } else {
-                __ctx.out.addByte(128);
-                __ctx.out.addInt32(var418);
-            }
-            for (var24 in swords2) {
-                __ctx.addKnownRef(var24);
-            }
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("birds");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("en.mob.Fly") : Dynamic)));
-        schema.fieldsNames.push("tcx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)));
-        schema.fieldsNames.push("tcy");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)));
-        schema.fieldsNames.push("tpCounter");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("chargescreamS");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("isAwake");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("visitedPoint");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "cx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "cy", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "radius", opt: false, type: hxbit.PropTypeDesc.PFloat }]) : Dynamic)));
-        schema.fieldsNames.push("us");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.UpgradeShrine"));
-        schema.fieldsNames.push("swords");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("en.mob.ScreamerSword") : Dynamic)));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Screamer.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.visitedPoint = ([] : Array<{ var cx: Int; var cy: Int; var radius: Float; }>);
-        this.dbgs = ([] : Array<h2d.Object<Dynamic>>);
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var37: Int = __ctx.input.get(__ctx.inPos++);
-        if (var37 == 128) {
-            var37 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var8: Array<en.mob.Fly>;
-        if (var37 == 0) {
-            var8 = null;
-        } else {
-            var8 = ([] : Array<en.mob.Fly>);
-            var var48: Int = var37 - 1;
-            for (var11 in 0...var48) {
-                var e0: en.mob.Fly;
-                e0 = (cast __ctx.getRef(en.mob.Fly, en.mob.Fly.__clid) : en.mob.Fly);
-                var8[var11] = e0;
-            }
-        }
-        this.birds = var8;
-        var get2: Int = __ctx.input.get(__ctx.inPos++);
-        if (get2 == 0) {
-            this.tcx = null;
-        } else {
-            var var60: Int = __ctx.input.get(__ctx.inPos++);
-            if (var60 == 128) {
-                var60 = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            this.tcx = var60;
-        }
-        var get3: Int = __ctx.input.get(__ctx.inPos++);
-        if (get3 == 0) {
-            this.tcy = null;
-        } else {
-            var var80: Int = __ctx.input.get(__ctx.inPos++);
-            if (var80 == 128) {
-                var80 = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            this.tcy = var80;
-        }
-        var var93: Int = __ctx.input.get(__ctx.inPos++);
-        if (var93 == 128) {
-            var93 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.tpCounter = var93;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.chargescreamS = float;
-        this.isAwake = __ctx.input.get(__ctx.inPos++) != 0;
-        var var116: Int = __ctx.input.get(__ctx.inPos++);
-        if (var116 == 128) {
-            var116 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var126: Array<{ var cx: Int; var cy: Int; var radius: Float; }>;
-        if (var116 == 0) {
-            var126 = null;
-        } else {
-            var126 = ([] : Array<{ var cx: Int; var cy: Int; var radius: Float; }>);
-            var var132: Int = var116 - 1;
-            for (var133 in 0...var132) {
-                var var137: Int;
-                var137 = __ctx.input.get(__ctx.inPos++);
-                if (var137 == 128) {
-                    var137 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var e01: { var cx: Int; var cy: Int; var radius: Float; };
-                if (var137 == 0) {
-                    e01 = null;
-                } else {
-                    var var150: Int;
-                    var150 = __ctx.input.get(__ctx.inPos++);
-                    if (var150 == 128) {
-                        var150 = __ctx.input.getInt32(__ctx.inPos);
-                        __ctx.inPos += 4;
-                    }
-                    var var160: Int;
-                    var160 = __ctx.input.get(__ctx.inPos++);
-                    if (var160 == 128) {
-                        var160 = __ctx.input.getInt32(__ctx.inPos);
-                        __ctx.inPos += 4;
-                    }
-                    var float2: Float;
-                    float2 = __ctx.input.getFloat(__ctx.inPos);
-                    __ctx.inPos += 4;
-                    e01 = { cx: var150, cy: var160, radius: float2 };
-                }
-                var126[var133] = e01;
-            }
-        }
-        this.visitedPoint = var126;
-        this.us = (cast __ctx.getRef(en.inter.UpgradeShrine, en.inter.UpgradeShrine.__clid) : en.inter.UpgradeShrine);
-        var var179: Int = __ctx.input.get(__ctx.inPos++);
-        if (var179 == 128) {
-            var179 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var189: Array<en.mob.ScreamerSword>;
-        if (var179 == 0) {
-            var189 = null;
-        } else {
-            var189 = ([] : Array<en.mob.ScreamerSword>);
-            var var195: Int = var179 - 1;
-            for (var196 in 0...var195) {
-                var e02: en.mob.ScreamerSword;
-                e02 = (cast __ctx.getRef(en.mob.ScreamerSword, en.mob.ScreamerSword.__clid) : en.mob.ScreamerSword);
-                var189[var196] = e02;
-            }
-        }
-        this.swords = var189;
-    }
-
-    public static function __anon_28635(left: __ClosureCtx_13957, right: Float): Void {
+    @:generated public static function __anon_28635(left: __ClosureCtx_13957, right: Float): Void {
         if (!(switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; }).cd._hasSetF(473956352, 0.06 * (switch (left) { case __ClosureCtx_13957.Ctx(_, _, __param): __param; }).cd.baseFps, false)) {
             var var57: Int = (switch (left) { case __ClosureCtx_13957.Ctx(_, __param, _): __param; })[0] + 1;
             for (i in (switch (left) { case __ClosureCtx_13957.Ctx(__param, _, _): __param; })[0]...var57) {
@@ -1018,7 +749,7 @@ class Screamer extends en.Mob {
         }
     }
 
-    public static function __anon_28636(atk: __ClosureCtx_13959): Void {
+    @:generated public static function __anon_28636(atk: __ClosureCtx_13959): Void {
         (switch (atk) { case __ClosureCtx_13959.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
         (switch (atk) { case __ClosureCtx_13959.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
     }

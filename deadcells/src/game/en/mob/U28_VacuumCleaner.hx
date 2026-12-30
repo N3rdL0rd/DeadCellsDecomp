@@ -20,43 +20,34 @@ enum __ClosureCtx_14316 {
 
 class U28_VacuumCleaner extends en.Mob {
     public static var __eclids: Array<Int> = [40139, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.U28_VacuumCleaner);
-
-    public var state: en.mob.VacuumState;
-    public var moneyValue: Int;
-    public var upgradeMultiplier: Float;
-    public var groundSpikeRange: Float;
+    @:s public var state: en.mob.VacuumState = en.mob.VacuumState.Small;
+    @:s public var moneyValue: Int = 0;
+    @:s public var upgradeMultiplier: Float = 1.0;
+    @:s public var groundSpikeRange: Float = 0.0;
     public var spikes: Array<{ var e: HSprite; var s: Float; var t: Float; }>;
     public var light: tool.EntityLight;
-    public var tcx: Int;
-    public var tcy: Int;
-    public var haveSeenHero: Bool;
-    public var nextIsTeleport: Bool;
-    public var countForTeleport: Int;
+    @:s public var tcx: Int;
+    @:s public var tcy: Int;
+    @:s public var haveSeenHero: Bool = false;
+    public var nextIsTeleport: Bool = false;
+    public var countForTeleport: Int = 2;
     public var sbFx: HSpriteBatch;
     public var fxGoldGorger: SpriteLib;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.countForTeleport = 2;
-        this.nextIsTeleport = false;
-        this.haveSeenHero = false;
-        this.groundSpikeRange = 0.0;
-        this.upgradeMultiplier = 1.0;
-        this.moneyValue = 0;
-        this.state = en.mob.VacuumState.Small;
         super(lvl, x, y, "U28_VacuumCleaner", dmgTier, lifeTier);
         this.tcx = this.tcy = -1;
         this.hei = 48.0;
         this.radius = 16.32;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.U28_VacuumCleaner {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.U28_VacuumCleaner {
         var e: en.mob.U28_VacuumCleaner = new en.mob.U28_VacuumCleaner(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
     }
 
-    public static function preloadGfx(): SpriteLib {
+    @:generated public static function preloadGfx(): SpriteLib {
         Assets.lib.get("atlas/GoldGorgerbig.atlas");
         return Assets.lib.get("atlas/GoldGorgerMiddle.atlas");
     }
@@ -290,7 +281,7 @@ class U28_VacuumCleaner extends en.Mob {
         fxs.set("comboMedium", "FxGoldGorgerMiddleAtkB/FxGoldGorgerMiddleAtkB");
         fxs.set("comboBig", "FxGoldGorgerBigAtkB/FxGoldGorgerBigAtkB");
         fxs.set("spike", "FxGoldGorgerBigAtkSpikes/FxGoldGorgerBigAtkSpikes");
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("megaPunch");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("megaPunch");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = () -> !this.cd.fastCheck.exists(471859200);
         var var10: Int = Type.enumIndex(this.state);
@@ -385,7 +376,7 @@ class U28_VacuumCleaner extends en.Mob {
             tool.atk.AttackUtils.createFromMobAndHit(this, cast(inf.power, Float) * (this.upgradeMultiplier * 0.7), null, this_);
             return;
         };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("megaPunchCombo");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("megaPunchCombo");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         var var81: Int = Type.enumIndex(this.state);
         switch (var81) {
@@ -424,7 +415,7 @@ class U28_VacuumCleaner extends en.Mob {
             }
             return;
         };
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addSurroundingCircle(inf2.radius);
         atk2.canUse = () -> !this.moveBlocked();
@@ -439,13 +430,13 @@ class U28_VacuumCleaner extends en.Mob {
             if (this.onDirChange != null && this.dir != var64) {
                 this.onDirChange(var64);
             }
-            this.dir = var64;
+            @:bypassAccessor this.dir = var64;
             this.setPosCase(this.tcx, this.tcy, null, null);
             this.interruptRunningEliteSkills();
             atk2.playReleaseSfx(null, null);
             return;
         };
-        var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("groundSpikes");
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("groundSpikes");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         var atkPos: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var targetPf: Array<Platform> = ([] : Array<Platform>);
@@ -505,14 +496,14 @@ class U28_VacuumCleaner extends en.Mob {
                         var var36:Float=this.cx;var var37:Float=this.cy;var var38:Float=this.aTarget.cx;var var39:Float=this.aTarget.cy;
                         var188 = Math.sqrt((var36 - var38) * (var36 - var38) + (var37 - var39) * (var37 - var39)) > 4.5;} else var188=false;
                 }else var188=true;
-                if(var188){var d=-this.dir;var var195=(d>=0?1:-1);if(this.onDirChange!=null&&this.dir!=var195){this.onDirChange(var195);}this.dir=var195;}else{
+                if(var188){var d=-this.dir;var var195=(d>=0?1:-1);if(this.onDirChange!=null&&this.dir!=var195){this.onDirChange(var195);}@:bypassAccessor this.dir=var195;}else{
                     var aTarget2 = this.aTarget;
                     var var205:Int=aTarget2==null?this.dir:((this.cx+this.xr)*24.0>(aTarget2.cx+aTarget2.xr)*24.0?-1:1);
                     var var221:Int=(var205>=0?1:-1);
                     if (this.onDirChange != null && this.dir != var221) {
                         this.onDirChange(var221);
                     }
-                    this.dir = var221;
+                    @:bypassAccessor this.dir = var221;
                 }
                 atkPos[0]=new tool.CPoint(0,0);
                 var pf2: Platform = this.aTarget.get_pf();
@@ -898,7 +889,7 @@ class U28_VacuumCleaner extends en.Mob {
                 var fxGoldGorger2: SpriteLib;
                 fxGoldGorger2 = this.fxGoldGorger;
                 var __dcRandom: ((Int) -> Int) = null;
-                var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                var __dcNp: Null<h2d.Object> = null;
                 var frame: Int = 0;
                 if (frame < 0 || !fxGoldGorger2.groups.exists("goldGorgerOrgue") || (fxGoldGorger2.groups.get("goldGorgerOrgue") : LibGroup).frames.length <= 0) {
                     throw "Unknown group " + "goldGorgerOrgue";
@@ -930,15 +921,11 @@ class U28_VacuumCleaner extends en.Mob {
                 ePivot2.usingFactor = true;
                 ePivot2.isUndefined = false;
                 this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
-                e.posChanged = true;
                 e.x = spawnPosX;
-                e.posChanged = true;
                 e.y = spawnPosY;
                 var s: Float;
                 s = 0.9 + Math.random() * 0.4999999999999999;
-                e.posChanged = true;
                 e.scaleX = s;
-                e.posChanged = true;
                 e.scaleY = s;
                 this.spikes.push({ e: e, s: s, t: cast 0 });
             }
@@ -1037,7 +1024,7 @@ class U28_VacuumCleaner extends en.Mob {
                 this.radius = 36.0;
                 var light2: tool.EntityLight = this.light;
                 light2.invalidateDebug = true;
-                light2.l.shader.intensity__ = 0.4 * light2.globalAlpha;
+                light2.l.shader.intensity = 0.4 * light2.globalAlpha;
                 light2.intensity = 0.4;
                 var light3: tool.EntityLight = this.light;
                 light3.invalidateDebug = true;
@@ -1056,7 +1043,7 @@ class U28_VacuumCleaner extends en.Mob {
                 this.radius = 39.599999999999994;
                 var light4: tool.EntityLight = this.light;
                 light4.invalidateDebug = true;
-                light4.l.shader.intensity__ = 2.0 * light4.globalAlpha;
+                light4.l.shader.intensity = 2.0 * light4.globalAlpha;
                 light4.intensity = 2.0;
                 var light5: tool.EntityLight = this.light;
                 light5.invalidateDebug = true;
@@ -1195,7 +1182,7 @@ class U28_VacuumCleaner extends en.Mob {
         if (this.aTarget == null) {
             super.behaviour_platformPatrol();
         } else {
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
             var cx2: Float = this.cx;
             var cy2: Float = this.cy;
             var aTargetCx: Float = this.aTarget.cx;
@@ -1545,7 +1532,6 @@ class U28_VacuumCleaner extends en.Mob {
         super.postUpdate();
         if (this.state == en.mob.VacuumState.Small) {
             var spr2: HSprite = this.spr;
-            spr2.posChanged = true;
             spr2.scaleX = this.dir * -1;
         }
         for (e in this.spikes) {
@@ -1554,55 +1540,25 @@ class U28_VacuumCleaner extends en.Mob {
             if (e.t < 0.4) {
                 var eE: HSprite;
                 eE = e.e;
-                eE.posChanged = true;
-                var scaleX2: Float;
-                scaleX2 = eE.scaleX;
-                var var39: Float;
-                var39 = (e.s - e.e.scaleX) * 0.15;
-                eE.scaleX = scaleX2 + var39;
+                eE.scaleX += ((e.s - e.e.scaleX) * 0.15);
                 var eE2: HSprite;
                 eE2 = e.e;
-                eE2.posChanged = true;
-                var scaleY2: Float;
-                scaleY2 = eE2.scaleY;
-                var var49: Float;
-                var49 = (e.s - e.e.scaleY) * 0.15;
-                eE2.scaleY = scaleY2 + var49;
+                eE2.scaleY += ((e.s - e.e.scaleY) * 0.15);
             } else {
                 if (e.t >= 0.7 && e.t < 1.0) {
                     var eE3: HSprite;
                     eE3 = e.e;
-                    eE3.posChanged = true;
-                    var scaleX3: Float;
-                    scaleX3 = eE3.scaleX;
-                    var var63: Float;
-                    var63 = e.s * 1.5 - e.e.scaleX;
-                    eE3.scaleX = scaleX3 + var63 * 0.1;
+                    eE3.scaleX += (e.s * 1.5 - e.e.scaleX) * 0.1;
                     var eE4: HSprite;
                     eE4 = e.e;
-                    eE4.posChanged = true;
-                    var scaleY3: Float;
-                    scaleY3 = eE4.scaleY;
-                    var var75: Float;
-                    var75 = e.s * 1.5 - e.e.scaleY;
-                    eE4.scaleY = scaleY3 + var75 * 0.1;
+                    eE4.scaleY += (e.s * 1.5 - e.e.scaleY) * 0.1;
                 } else {
                     var eE5: HSprite;
                     eE5 = e.e;
-                    eE5.posChanged = true;
-                    var scaleX4: Float;
-                    scaleX4 = eE5.scaleX;
-                    var var87: Float;
-                    var87 = (0.0 - e.e.scaleX) * 0.25;
-                    eE5.scaleX = scaleX4 + var87;
+                    eE5.scaleX += ((0.0 - e.e.scaleX) * 0.25);
                     var eE6: HSprite;
                     eE6 = e.e;
-                    eE6.posChanged = true;
-                    var scaleY4: Float;
-                    scaleY4 = eE6.scaleY;
-                    var var97: Float;
-                    var97 = (0.0 - e.e.scaleY) * 0.25;
-                    eE6.scaleY = scaleY4 + var97;
+                    eE6.scaleY += ((0.0 - e.e.scaleY) * 0.25);
                     if (e.e.scaleY <= 0.05) {
                         var eE7: HSprite;
                         eE7 = e.e;
@@ -1631,191 +1587,7 @@ class U28_VacuumCleaner extends en.Mob {
         return en.mob.U28_VacuumCleaner.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.U28_VacuumCleaner.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        hxbit.enumSer.Macros.En_mob_VacuumState.doSerialize(__ctx, this.state);
-        var moneyValue2: Int = this.moneyValue;
-        if (moneyValue2 >= 0 && moneyValue2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = moneyValue2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), moneyValue2);
-            @:privateAccess out4.pos += 4;
-        }
-        var upgradeMultiplier2: Float = this.upgradeMultiplier;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), upgradeMultiplier2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, upgradeMultiplier2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        var groundSpikeRange2: Float = this.groundSpikeRange;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), groundSpikeRange2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, groundSpikeRange2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-        var tcx2: Int = this.tcx;
-        if (tcx2 >= 0 && tcx2 < 128) {
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out7.b);
-            var pos4: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos4 + 1;
-            b4[pos4] = tcx2;
-        } else {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out8.b);
-            var pos5: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                (@:privateAccess out9.__expand(0));
-            }
-            (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), tcx2);
-            @:privateAccess out9.pos += 4;
-        }
-        var tcy2: Int = this.tcy;
-        if (tcy2 >= 0 && tcy2 < 128) {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out10.b);
-            var pos6: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos6 + 1;
-            b6[pos6] = tcy2;
-        } else {
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                (@:privateAccess out11.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out11.b);
-            var pos7: Int = (@:privateAccess out11.pos);
-            @:privateAccess out11.pos = pos7 + 1;
-            b7[pos7] = 128;
-            var out12: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-                (@:privateAccess out12.__expand(0));
-            }
-            (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), tcy2);
-            @:privateAccess out12.pos += 4;
-        }
-        var var152: Int = (this.haveSeenHero ? 1 : 0);
-        var out13: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-            (@:privateAccess out13.__expand(0));
-        }
-        var b8: hl.Bytes = (@:privateAccess out13.b);
-        var pos8: Int = (@:privateAccess out13.pos);
-        @:privateAccess out13.pos = pos8 + 1;
-        b8[pos8] = var152;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("state");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("en.mob.VacuumState"));
-        schema.fieldsNames.push("moneyValue");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("upgradeMultiplier");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("groundSpikeRange");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("tcx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("tcy");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("haveSeenHero");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.U28_VacuumCleaner.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.state = en.mob.VacuumState.Small;
-        this.moneyValue = 0;
-        this.upgradeMultiplier = 1.0;
-        this.groundSpikeRange = 0.0;
-        this.haveSeenHero = false;
-        this.nextIsTeleport = false;
-        this.countForTeleport = 2;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var __e: en.mob.VacuumState = hxbit.enumSer.Macros.En_mob_VacuumState.doUnserialize(__ctx);
-        this.state = __e;
-        var var14: Int = __ctx.input.get(__ctx.inPos++);
-        if (var14 == 128) {
-            var14 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.moneyValue = var14;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.upgradeMultiplier = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.groundSpikeRange = float2;
-        var var35: Int = __ctx.input.get(__ctx.inPos++);
-        if (var35 == 128) {
-            var35 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.tcx = var35;
-        var var46: Int = __ctx.input.get(__ctx.inPos++);
-        if (var46 == 128) {
-            var46 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.tcy = var46;
-        this.haveSeenHero = __ctx.input.get(__ctx.inPos++) != 0;
-    }
-
-    public static function __anon_28898(fxs: __ClosureCtx_14316, atk: Float): Void {
+    @:generated public static function __anon_28898(fxs: __ClosureCtx_14316, atk: Float): Void {
         var var3: Int = Type.enumIndex((switch (fxs) { case __ClosureCtx_14316.Ctx(_, _, __param): __param; }).state);
         switch (var3) {
             case 0:

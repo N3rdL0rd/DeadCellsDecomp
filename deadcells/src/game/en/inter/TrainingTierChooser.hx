@@ -12,8 +12,6 @@ import shader.GradientHiLo;
 
 class TrainingTierChooser extends en.Interactive {
     public static var __eclids: Array<Int> = [28610, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.TrainingTierChooser);
-
     public var brutalitySprite: HSprite;
     public var tacticSprite: HSprite;
     public var survivalSprite: HSprite;
@@ -42,7 +40,7 @@ class TrainingTierChooser extends en.Interactive {
         var var57: Null<Float> = 0.5;
         var var59: Null<Float> = cast 1;
         var smooth = null;
-        var spr2: h2d.Object<Dynamic> = this.spr;
+        var spr2: h2d.Object = this.spr;
         if (var59 == null) {
             var59 = 0.0;
         }
@@ -70,7 +68,7 @@ class TrainingTierChooser extends en.Interactive {
         var var75: Null<Float> = 0.5;
         var var33: Null<Float> = cast 1;
         var smooth2 = null;
-        var spr3: h2d.Object<Dynamic> = this.spr;
+        var spr3: h2d.Object = this.spr;
         if (var33 == null) {
             var33 = 0.0;
         }
@@ -98,7 +96,7 @@ class TrainingTierChooser extends en.Interactive {
         var var94: Null<Float> = 0.5;
         var var41: Null<Float> = cast 1;
         var smooth3 = null;
-        var spr4: h2d.Object<Dynamic> = this.spr;
+        var spr4: h2d.Object = this.spr;
         if (var41 == null) {
             var41 = 0.0;
         }
@@ -135,32 +133,32 @@ class TrainingTierChooser extends en.Interactive {
         var tacticColor: Int = Main.ME.options.getTierColor("Tactic");
         var survivalColor: Int = Main.ME.options.getTierColor("Survival");
         var activatedColor: Int = 2500647;
-        var brutalityGlowHiColor__: h3d.Vector = this.brutalityGlow.hiColor__;
+        var brutalityGlowHiColor__: h3d.Vector = this.brutalityGlow.hiColor;
         brutalityGlowHiColor__.x = 1.0;
         brutalityGlowHiColor__.y = 1.0;
         brutalityGlowHiColor__.z = 1.0;
         brutalityGlowHiColor__.w = 1.0;
-        var brutalityGlowLoColor__: h3d.Vector = this.brutalityGlow.loColor__;
+        var brutalityGlowLoColor__: h3d.Vector = this.brutalityGlow.loColor;
         brutalityGlowLoColor__.x = (brutalityColor >>> 16 & 255) / 255.0;
         brutalityGlowLoColor__.y = (brutalityColor >>> 8 & 255) / 255.0;
         brutalityGlowLoColor__.z = (brutalityColor & 255) / 255.0;
         brutalityGlowLoColor__.w = (brutalityColor >>> 24) / 255.0;
-        var tacticGlowHiColor__: h3d.Vector = this.tacticGlow.hiColor__;
+        var tacticGlowHiColor__: h3d.Vector = this.tacticGlow.hiColor;
         tacticGlowHiColor__.x = 1.0;
         tacticGlowHiColor__.y = 1.0;
         tacticGlowHiColor__.z = 1.0;
         tacticGlowHiColor__.w = 0.0;
-        var tacticGlowLoColor__: h3d.Vector = this.tacticGlow.loColor__;
+        var tacticGlowLoColor__: h3d.Vector = this.tacticGlow.loColor;
         tacticGlowLoColor__.x = (tacticColor >>> 16 & 255) / 255.0;
         tacticGlowLoColor__.y = (tacticColor >>> 8 & 255) / 255.0;
         tacticGlowLoColor__.z = (tacticColor & 255) / 255.0;
         tacticGlowLoColor__.w = (tacticColor >>> 24) / 255.0;
-        var survivalGlowHiColor__: h3d.Vector = this.survivalGlow.hiColor__;
+        var survivalGlowHiColor__: h3d.Vector = this.survivalGlow.hiColor;
         survivalGlowHiColor__.x = 1.0;
         survivalGlowHiColor__.y = 1.0;
         survivalGlowHiColor__.z = 1.0;
         survivalGlowHiColor__.w = 0.0;
-        var survivalGlowLoColor__: h3d.Vector = this.survivalGlow.loColor__;
+        var survivalGlowLoColor__: h3d.Vector = this.survivalGlow.loColor;
         survivalGlowLoColor__.x = (survivalColor >>> 16 & 255) / 255.0;
         survivalGlowLoColor__.y = (survivalColor >>> 8 & 255) / 255.0;
         survivalGlowLoColor__.z = (survivalColor & 255) / 255.0;
@@ -185,9 +183,5 @@ class TrainingTierChooser extends en.Interactive {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.TrainingTierChooser.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.TrainingTierChooser.__clid;
     }
 }

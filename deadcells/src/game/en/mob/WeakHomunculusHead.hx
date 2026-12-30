@@ -15,19 +15,18 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
 class WeakHomunculusHead extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.WeakHomunculusHead);
-    public static var __eclids: Array<Int> = [4821, 38538];
+    @:generated public static var __eclids: Array<Int> = [4821, 38538];
 
     public var body: en.mob.BootlegHomunculus;
-    public var skillInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var skillInf: Rows.MobSkillRow;
     public var comeBackDir: Int;
     public var attachedToBody: Bool;
-    public var frameWalkSpd: Float;
-    public var frameClimbSpeed: Float;
-    public var moveCos: Float;
-    public var accelFactor: Float;
-    public var jumpExtra: Int;
-    public var wallClimbing: Bool;
+    public var frameWalkSpd: Float = 0.0;
+    public var frameClimbSpeed: Float = 0.0;
+    public var moveCos: Float = 0.0;
+    public var accelFactor: Float = 0.0;
+    public var jumpExtra: Int = 0;
+    public var wallClimbing: Bool = false;
     public var onHead: Bool;
     public var rotation: Float;
     public var color: Int;
@@ -43,13 +42,7 @@ class WeakHomunculusHead extends Entity {
     public var bodyScale: Float;
     public var moveSoundToggle: Bool;
 
-    public function new(lvl: pr.Level, x: Int, y: Int, body: en.mob.BootlegHomunculus, skillInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, attachedToBody: Bool) {
-        this.wallClimbing = false;
-        this.jumpExtra = 0;
-        this.accelFactor = 0.0;
-        this.moveCos = 0.0;
-        this.frameClimbSpeed = 0.0;
-        this.frameWalkSpd = 0.0;
+    public function new(lvl: pr.Level, x: Int, y: Int, body: en.mob.BootlegHomunculus, skillInf: Rows.MobSkillRow, attachedToBody: Bool) {
         super(lvl, x, y);
         this.body = body;
         this.skillInf = skillInf;
@@ -117,7 +110,7 @@ class WeakHomunculusHead extends Entity {
             if (var28 == null) {
                 var28 = 0;
             }
-            var parent1: h2d.Object<Dynamic> = null;
+            var parent1: h2d.Object = null;
             var smooth1: Null<Bool> = null;
             var e1: HSprite;
             e1 = new HSprite(Assets.gameElements, "bodyPart", var28);
@@ -172,7 +165,7 @@ class WeakHomunculusHead extends Entity {
             if (var145 == null) {
                 var145 = 0;
             }
-            var parent2: h2d.Object<Dynamic> = null;
+            var parent2: h2d.Object = null;
             var smooth2: Null<Bool> = null;
             var e11: HSprite;
             e11 = new HSprite(Assets.gameElements, "bodyPart", var145);
@@ -227,7 +220,7 @@ class WeakHomunculusHead extends Entity {
         if (var223 == null) {
             var223 = 0;
         }
-        var parent3: h2d.Object<Dynamic> = null;
+        var parent3: h2d.Object = null;
         var smooth3: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.fx, "fxSmallStar", var223);
         if (parent3 != null) {
@@ -243,7 +236,6 @@ class WeakHomunculusHead extends Entity {
         }
         this.eye = hSprite;
         var eye2: HSprite = this.eye;
-        eye2.posChanged = true;
         eye2.rotation = 1.57;
         var eyeColor: h3d.Vector = this.eye.color;
         var var251: Null<Float> = 1.0;
@@ -256,9 +248,7 @@ class WeakHomunculusHead extends Entity {
         eyeColor.z = (var260 & 255) / 255.0;
         eyeColor.w = (var260 >>> 24) / 255.0;
         var eye3: HSprite = this.eye;
-        eye3.posChanged = true;
         eye3.x = (this.cx + this.xr) * 24.0;
-        eye3.posChanged = true;
         eye3.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         this._level.scroller.addChildAt(this.eye, layer);
         var assetsFx2: SpriteLib = Assets.fx;
@@ -306,28 +296,20 @@ class WeakHomunculusHead extends Entity {
             return;
         }
         var fxSb2: HSpriteBatch = this.fxSb;
-        fxSb2.posChanged = true;
         fxSb2.x = this.spr.x;
-        fxSb2.posChanged = true;
         fxSb2.y = this.spr.y;
         var eye2: HSprite = this.eye;
-        eye2.posChanged = true;
         eye2.x = this.spr.x;
-        eye2.posChanged = true;
         eye2.y = this.spr.y;
         var parts2: Array<HSprite> = cast this.parts;
         var p: HSprite = null;
         for (p_it in parts2) {
             p = p_it;
-            p.posChanged = true;
             p.x = this.spr.x;
-            p.posChanged = true;
             p.y = this.spr.y;
         }
         for (p in this.backParts) {
-            p.posChanged = true;
             p.x = this.spr.x;
-            p.posChanged = true;
             p.y = this.spr.y;
         }
     }
@@ -363,7 +345,7 @@ class WeakHomunculusHead extends Entity {
         this._level.scroller.addChildAt(this.eye, layer);
     }
 
-    public override function setSpriteParent(body: h2d.Object<Dynamic>): Void {
+    public override function setSpriteParent(body: h2d.Object): Void {
         super.setSpriteParent(body);
         var p: HSprite = null;
         for (p_it in this.backParts) {
@@ -425,7 +407,7 @@ class WeakHomunculusHead extends Entity {
         if (this.onDirChange != null && this.dir != var2) {
             this.onDirChange(var2);
         }
-        this.dir = var2;
+        @:bypassAccessor this.dir = var2;
         this.collisionMode = CollisionMode.Normal;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1170210816, 0.2 * this.cd.baseFps, false);
@@ -514,35 +496,35 @@ class WeakHomunculusHead extends Entity {
         if (this.wallClimbing) {
             var spr2: HSprite = this.spr;
             spr2.posChanged = true;
-            spr2.x += 5 * this.dir;
+            @:bypassAccessor spr2.x += 5 * this.dir;
         }
         {    var eye2: HSprite = this.eye;
             var deltax=eye2.x+(this.spr.x + this.dir * (this.dx + this.bdx != 0.0 ? 6 : 3) + Math.cos(pr.Game.ME.ftime * 0.052) * 2.0-this.eye.x)*0.6;
             eye2.posChanged = true;
-            eye2.x=deltax;}
+            @:bypassAccessor eye2.x=deltax;}
         {    var eye3: HSprite = this.eye;
             var deltay=eye3.y+(this.spr.y - 9.0*this.bodyScale + Math.sin(pr.Game.ME.ftime * 0.07)-this.eye.y)*0.8;
             eye3.posChanged = true;
-            eye3.y=deltay;}
+            @:bypassAccessor eye3.y=deltay;}
         {    var eye4: HSprite = this.eye;
             var eyeX: Float = Std.int(this.eye.x);
             eye4.posChanged = true;
-            eye4.x = eyeX;}
+            @:bypassAccessor eye4.x = eyeX;}
         {    var eye5: HSprite = this.eye;
             var eyeY: Float = Std.int(this.eye.y);
             eye5.posChanged = true;
-            eye5.y = eyeY;}
+            @:bypassAccessor eye5.y = eyeY;}
         this.eye.set_visible(this.visible);
         var fxSb2: HSpriteBatch = this.fxSb;
         fxSb2.posChanged = true;
-        fxSb2.x = this.eye.x;
+        @:bypassAccessor fxSb2.x = this.eye.x;
         fxSb2.posChanged = true;
-        fxSb2.y = this.eye.y;
+        @:bypassAccessor fxSb2.y = this.eye.y;
         this.fxSb.set_visible(this.visible);
         if (this.wallClimbing) {
             var eye6: HSprite = this.eye;
             eye6.posChanged = true;
-            eye6.x += 5 * -this.dir;
+            @:bypassAccessor eye6.x += 5 * -this.dir;
         }
         if(!this.onHead){    var var30: Bool;
             if (this.visible) {
@@ -787,9 +769,9 @@ class WeakHomunculusHead extends Entity {
                 cd6._unsetK(1908408320);
             }
             if (this.wallClimbing) {
-                this.rotation+=(this.dy+this.bdy)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.)*super.get_tmod();
+                @:bypassAccessor this.rotation+=(this.dy+this.bdy)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.)*super.get_tmod();
             } else {
-                this.rotation+=((this.dx+this.bdx)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)+(this.dy+this.bdy)*0.4)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.)*super.get_tmod();
+                @:bypassAccessor this.rotation+=((this.dx+this.bdx)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)+(this.dy+this.bdy)*0.4)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.)*super.get_tmod();
             }}
         var pcx=0;var pcy=0;    for (i in 0...this.parts.length) {
             var a=this.rotation+6.28*i/this.parts.length;var var1077:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));var1077=!ground;}else var1077=false;var fallStretch=var1077&&this.bodyScale>=0.9;
@@ -834,20 +816,20 @@ class WeakHomunculusHead extends Entity {
             var e1X: Float = e1.x;
             var e1X2: Float = e1.x;
             var var1216: Float = tx - e1X;
-            e1.x = e1X + var1216 * 0.75;
+            @:bypassAccessor e1.x = e1X + var1216 * 0.75;
             e1.posChanged = true;
             var e1Y: Float = e1.y;
             var e1Y2: Float = e1.y;
             var var1223: Float = ty - e1Y;
-            e1.y = e1Y + var1223 * 0.75;
+            @:bypassAccessor e1.y = e1Y + var1223 * 0.75;
             var bodyScale4: Float = this.bodyScale;
             var scaleFactor=bodyScale4 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 0.9));
             e1.posChanged = true;
-            e1.scaleX=scaleFactor;
+            @:bypassAccessor e1.scaleX=scaleFactor;
             var bodyScale5: Float = this.bodyScale;
             var sc=1.0+0.3*Math.sin(pr.Game.ME.ftime * 0.042 + i * 1.2);
             e1.posChanged = true;
-            e1.scaleY=bodyScale5*(sc+(!fallStretch?0.:0.2));
+            @:bypassAccessor e1.scaleY=bodyScale5*(sc+(!fallStretch?0.:0.2));
             var e2: HSprite = this.backParts[i];
             e2.set_visible(this.visible);
             var spr3: HSprite = this.spr;
@@ -891,20 +873,20 @@ class WeakHomunculusHead extends Entity {
             var e2X: Float = e2.x;
             var e2X2: Float = e2.x;
             var var1398: Float = tx1 - e2X;
-            e2.x = e2X + var1398 * 0.75;
+            @:bypassAccessor e2.x = e2X + var1398 * 0.75;
             e2.posChanged = true;
             var e2Y: Float = e2.y;
             var e2Y2: Float = e2.y;
             var var1405: Float = ty1 - e2Y;
-            e2.y = e2Y + var1405 * 0.75;
+            @:bypassAccessor e2.y = e2Y + var1405 * 0.75;
             var bodyScale8: Float = this.bodyScale;
             var scaleFactor=bodyScale8 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 1.7));
             e2.posChanged = true;
-            e2.scaleX=scaleFactor;
+            @:bypassAccessor e2.scaleX=scaleFactor;
             var bodyScale9: Float = this.bodyScale;
             var sc=1.0+0.3*Math.sin(pr.Game.ME.ftime * 0.042 + i * 0.7);
             e2.posChanged = true;
-            e2.scaleY=bodyScale9*(sc+(!fallStretch?0.:0.2));
+            @:bypassAccessor e2.scaleY=bodyScale9*(sc+(!fallStretch?0.:0.2));
         }
         if (this.eye.visible && !this.cd._hasSetF(1910505472, 0.02*this.cd.baseFps, false)) {
             var assetsFxTile: tool.FxTileCache = Assets.fxTile;
@@ -925,11 +907,11 @@ class WeakHomunculusHead extends Entity {
             var var1460: Float = var1454 + (((propsColor & 255) : UInt) - var1454) * rtChannelWeight1279;
             p.b = Std.int((var1460 > 0.0 ? var1460 + 0.5 : (var1460 < 0.0 ? var1460 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
-            p.scaleX=p.scaleY=1.+Math.random();
+            @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.+Math.random();
             p.gy = -(0.02 + Math.random() * 0.06999999999999999);
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.9;
-            p.rotation = Math.random() * 6.28;
+            @:bypassAccessor p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.97;
             p.set_lifeS(0.2 + Math.random() * 0.3);
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
@@ -950,11 +932,11 @@ class WeakHomunculusHead extends Entity {
             var var1613: Float = var1607 + (((propsColor2 & 255) : UInt) - var1607) * rtChannelWeight1304;
             p.b = Std.int((var1613 > 0.0 ? var1613 + 0.5 : (var1613 < 0.0 ? var1613 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
-            p.scaleX=p.scaleY=1.+Math.random();
+            @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.+Math.random();
             p.gy = -(0.02 + Math.random() * 0.06999999999999999);
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.9;
-            p.rotation = Math.random() * 6.28;
+            @:bypassAccessor p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.97;
             p.set_lifeS(0.2 + Math.random() * 0.3);
         }
@@ -1034,9 +1016,9 @@ class WeakHomunculusHead extends Entity {
                             }
                             var1717 = Math.sqrt(var1719);
                         }
-                        var skillInf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                        var skillInf2: Rows.MobSkillRow;
                         skillInf2 = this.skillInf;
-                        var skillInfProps: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                        var skillInfProps: Rows.MobSkillRowProps;
                         skillInfProps = this.skillInf.props;
                         var range2: Null<Int> = skillInfProps.range;
                         var var1750: Float = var1717 / cast(range2, Int);
@@ -1831,24 +1813,6 @@ class WeakHomunculusHead extends Entity {
             var var1326: Float = (1.0 - (this : WeakHomunculusHead).bodyScale) * 0.3;
             (this : WeakHomunculusHead).bodyScale = bodyScale2 + var1326;
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.WeakHomunculusHead.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.frameWalkSpd = 0.0;
-        this.frameClimbSpeed = 0.0;
-        this.moveCos = 0.0;
-        this.accelFactor = 0.0;
-        this.jumpExtra = 0;
-        this.wallClimbing = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

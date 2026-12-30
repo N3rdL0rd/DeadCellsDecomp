@@ -2,5 +2,6 @@ _base.hxml
 -D windowSize=1280x720
 -hl bin/hlboot.dat
 -lib hldx
+-lib hlopenal
 -lib hlsteam
 -lib hlchroma

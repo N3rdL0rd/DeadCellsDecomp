@@ -99,9 +99,9 @@ class SewerTtcl extends en.Mob {
     }
 
     public var isInGround: Bool;
-    public var bLevel: Int;
-    public var idLevel: String;
-    public var heiC: Int;
+    @:s public var bLevel: Int;
+    @:s public var idLevel: String;
+    @:s public var heiC: Int;
     public var destX: Null<Int>;
     public var timeLeftOffGround: Float;
     public var fxSweep: HSprite;
@@ -113,12 +113,10 @@ class SewerTtcl extends en.Mob {
     public var sweepAtk: tool.skill.OldMobSkill;
     public var sweepBeginX: Int;
     public var sweepEndX: Int;
-    public var resistRoot: Float;
-    public var resistStun: Float;
+    public var resistRoot: Float = 0.6;
+    public var resistStun: Float = 0.2;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.resistStun = 0.2;
-        this.resistRoot = 0.6;
         super(lvl, x, y, "SewerTtcl", dmgTier, lifeTier);
         this.heiC = 3;
         this.hei = 0.0;
@@ -141,8 +139,6 @@ class SewerTtcl extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [42996, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.SewerTtcl);
-
     public function set_isInGround(v: Bool): Bool {
         var _tween: Tween;
         if (v) {
@@ -202,7 +198,7 @@ class SewerTtcl extends en.Mob {
         super.initSkills();
         var strokeArea: tool.Area = new tool.Area(48.0, (this.heiC * 24 : Float));
         strokeArea.setRelativePos(this, 0.0, 0.0);
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stroke");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("stroke");
         this.strokeAtk = super.createOldMobSkill(inf);
         this.strokeAtk.areas.push(strokeArea);
         this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
@@ -279,7 +275,7 @@ class SewerTtcl extends en.Mob {
         }
         this.sweepArea = new tool.Area(24.0, 0.5 * this.heiC * 24.0);
         this.sweepArea.setRelativePos(this, 0.0, 0.0);
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("sweep");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
         this.sweepAtk = super.createOldMobSkill(inf1);
         this.sweepAtk.dynOnExecute = function(_arg: Float) {
         var var17: Int;
@@ -336,9 +332,7 @@ class SewerTtcl extends en.Mob {
         this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.scaleX = 0.75;
-        spr2.posChanged = true;
         spr2.scaleY = 0.75;
         this.sprScaleY = (this.isInGround ? 0.0 : 0.75);
         if (this.sweepAtk != null) {
@@ -414,7 +408,7 @@ class SewerTtcl extends en.Mob {
         }
         if ((x == 23 || x == 8 || x == 15) && this.isStrokeAttk) {
             if (isActive) {
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(2074083328);
                 var var23: Float = (get2 == null ? 0.0 : get2.frames);
                 this.timeLeftOffGround = var23 / this.cd.baseFps;
@@ -512,7 +506,7 @@ class SewerTtcl extends en.Mob {
             if (this.onDirChange != null && this.dir != var148) {
                 this.onDirChange(var148);
             }
-            this.dir = var148;
+            @:bypassAccessor this.dir = var148;
         }
     }
 
@@ -525,7 +519,7 @@ class SewerTtcl extends en.Mob {
                 if (this.onDirChange != null && this.dir != var29) {
                     this.onDirChange(var29);
                 }
-                this.dir = var29;
+                @:bypassAccessor this.dir = var29;
                 var var9: Bool;
                 if (this.aTarget != null) {
                     var aTarget2: Entity;
@@ -582,14 +576,11 @@ class SewerTtcl extends en.Mob {
         }
         if (this.fxSweep != null) {
             var fxSweep2: HSprite = this.fxSweep;
-            fxSweep2.posChanged = true;
             fxSweep2.x = this.spr.x;
-            fxSweep2.posChanged = true;
             fxSweep2.y = this.spr.y;
             if (!this.isInGround && this.isSweepingAttk && this.dx != 0.0) {
                 var fxSweep3: HSprite;
                 fxSweep3 = this.fxSweep;
-                fxSweep3.posChanged = true;
                 fxSweep3.scaleX = this.dir;
                 if (!this.fxSweepVisible) {
                     this.fxSweepVisible = true;
@@ -648,7 +639,7 @@ class SewerTtcl extends en.Mob {
             var10 = false;
         }
         if (var10) {
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("sweep");
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this._level.game.hero);
             Boot.ME.slowMo(0.4, 0.3, true, null);
             if (Std.is(e, en.Hero)) {
@@ -761,9 +752,7 @@ class SewerTtcl extends en.Mob {
         this.spr.get_anim().registerStateAnim("groundTentacleIdle" + this.idLevel, 0, this.getSpeedAnim(), null);
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.scaleX = 0.75;
-        spr2.posChanged = true;
         spr2.scaleY = 0.75;
         this.sprScaleY = (this.isInGround ? 0.0 : 0.75);
         return this.bLevel;
@@ -927,157 +916,4 @@ class SewerTtcl extends en.Mob {
         return en.mob.SewerTtcl.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.SewerTtcl.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var bLevel2: Int = this.bLevel;
-        if (bLevel2 >= 0 && bLevel2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = bLevel2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), bLevel2);
-            @:privateAccess out4.pos += 4;
-        }
-        var idLevel2: String = this.idLevel;
-        if (idLevel2 == null) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(idLevel2, null);
-            var var48: Int = ofString2.length + 1;
-            if (var48 >= 0 && var48 < 128) {
-                var out6: haxe.io.BytesBuffer;
-                out6 = __ctx.out;
-                if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                    (@:privateAccess out6.__expand(0));
-                }
-                var b5: hl.Bytes;
-                b5 = (@:privateAccess out6.b);
-                var pos5: Int;
-                pos5 = (@:privateAccess out6.pos);
-                @:privateAccess out6.pos = pos5 + 1;
-                b5[pos5] = var48;
-            } else {
-                var out7: haxe.io.BytesBuffer;
-                out7 = __ctx.out;
-                if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                    (@:privateAccess out7.__expand(0));
-                }
-                var b6: hl.Bytes;
-                b6 = (@:privateAccess out7.b);
-                var pos6: Int;
-                pos6 = (@:privateAccess out7.pos);
-                @:privateAccess out7.pos = pos6 + 1;
-                b6[pos6] = 128;
-                var out8: haxe.io.BytesBuffer;
-                out8 = __ctx.out;
-                if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                (@:privateAccess out8.b).setI32((@:privateAccess out8.pos), var48);
-                @:privateAccess out8.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-        var heiC2: Int = this.heiC;
-        if (heiC2 >= 0 && heiC2 < 128) {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out9.b);
-            var pos7: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos7 + 1;
-            b7[pos7] = heiC2;
-        } else {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out10.b);
-            var pos8: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos8 + 1;
-            b8[pos8] = 128;
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.size) < (@:privateAccess out11.pos) + 4) {
-                (@:privateAccess out11.__expand(0));
-            }
-            (@:privateAccess out11.b).setI32((@:privateAccess out11.pos), heiC2);
-            @:privateAccess out11.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("bLevel");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("idLevel");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.fieldsNames.push("heiC");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.SewerTtcl.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.resistRoot = 0.6;
-        this.resistStun = 0.2;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var13: Int = __ctx.input.get(__ctx.inPos++);
-        if (var13 == 128) {
-            var13 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.bLevel = var13;
-        var var24: Int = __ctx.input.get(__ctx.inPos++);
-        if (var24 == 128) {
-            var24 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var9: String;
-        if (var24 == 0) {
-            var9 = null;
-        } else {
-            var9 = __ctx.input.getString(__ctx.inPos, var24 - 1, null);
-            __ctx.inPos += var24 - 1;
-        }
-        this.idLevel = var9;
-        var var41: Int = __ctx.input.get(__ctx.inPos++);
-        if (var41 == 128) {
-            var41 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.heiC = var41;
-    }
 }

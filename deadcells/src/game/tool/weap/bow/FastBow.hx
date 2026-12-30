@@ -92,9 +92,7 @@ class FastBow extends tool.weap.BaseBow {
             bSpr.setEmptyTexture();
         }
         var bSpr2: HSprite = b.spr;
-        bSpr2.posChanged = true;
         bSpr2.scaleX *= 0.5;
-        bSpr2.posChanged = true;
         bSpr2.scaleY *= 0.5;
         var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.removeAllLights(true);
@@ -244,7 +242,7 @@ class FastBow extends tool.weap.BaseBow {
                 } else {
                     var30 = var39;
                 }
-                item2.ammo = var30;
+                @:bypassAccessor item2.ammo = var30;
                 this.updateAmmoHud();
             }
         }

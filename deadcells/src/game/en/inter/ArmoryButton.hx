@@ -17,9 +17,7 @@ import libs.misc.Tweenie.Tween;
 
 class ArmoryButton extends en.Interactive {
     public static var __eclids: Array<Int> = [10295, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ArmoryButton);
-
-    public var isActivated: Bool;
+    @:s public var isActivated: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
@@ -109,33 +107,4 @@ class ArmoryButton extends en.Interactive {
         return en.inter.ArmoryButton.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.ArmoryButton.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isActivated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isActivated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ArmoryButton.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isActivated = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

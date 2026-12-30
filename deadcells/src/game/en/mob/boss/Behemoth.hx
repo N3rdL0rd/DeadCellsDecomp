@@ -13,19 +13,15 @@ import tool.Cooldown.__ClosureCtx_12071;
 import tool.Cooldown.__ClosureCtx_14427;
 import tool.Cooldown.__ClosureCtx_14435;
 class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.Behemoth);
-    public static var __eclids: Array<Int> = [13045, 44161, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [13045, 44161, 32068, 38538];
 
-    public var walkPhase: Bool;
-    public var isJumping: Bool;
-    public var shouldScream: Bool;
+    @:s public var walkPhase: Bool = false;
+    @:s public var isJumping: Bool = false;
+    @:s public var shouldScream: Bool = true;
     public var blazeArea: tool.Area;
-    public var bossRushModifiers: { var bossRushClone: en.mob.boss.Behemoth; var enabled: Bool; };
+    @:s public var bossRushModifiers: { var bossRushClone: en.mob.boss.Behemoth; var enabled: Bool; };
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.shouldScream = true;
-        this.isJumping = false;
-        this.walkPhase = false;
         super(lvl, x, y, "Behemoth", dmgTier, lifeTier);
         this.hei = 96.0;
         this.radius = 26.400000000000002;
@@ -56,7 +52,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.bossRushModifiers = { enabled: false, bossRushClone: null };
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.Behemoth {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.Behemoth {
         var e: en.mob.boss.Behemoth = new en.mob.boss.Behemoth(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -414,7 +410,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontCircle(inf.radius, null, null);
         atk.dynOnChargeStart = () -> {
@@ -437,7 +433,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         }
         if (!this._level.game.isScoring()) {
-            var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("blazeArmor");
+            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("blazeArmor");
             var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
             this.blazeArea = new tool.Area(cast(inf1.props.distance, Float) * 24.0, null);
             this.blazeArea.setRelativePos(this, 0.0, 0.0);
@@ -449,7 +445,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
             atk1.addFrontRect(50.0, 5.0, cast 0, -0.5, null);
             atk1.dynOnChargeStart = () -> {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         atk1.playChargeSfx(null, null);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1832910848, (cast(inf1.props.duration, Float) + inf1.charge) * this.cd.baseFps, false);
@@ -479,7 +475,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.bossLevel < 3) {
             return;
         }
-        var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shockWave");
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("shockWave");
         var minDist: Int = 0;
         var dist: Null<Float> = inf4.props.distance;
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
@@ -499,8 +495,8 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var49: Float;
         var var25: Bool;
         var var68: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var81: Bool;
         this._level.fx.behemothAttack(inf, x);
         if (this._team == null) {
@@ -538,7 +534,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atk4.dynOnChargeComplete = () -> {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var cx: Int;
         var var35: LevelMap;
         var var162: en.mob.boss.Behemoth;
@@ -653,7 +649,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.bossLevel < 4) {
             return;
         }
-        var inf7: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jump");
+        var inf7: Rows.MobSkillRow = super.getOldSkillInfos("jump");
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(inf7);
         atk7.addFrontRect(50.0, 5.0, cast 0, -0.5, null);
         atk7.dynOnChargeStart = () -> {
@@ -662,7 +658,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atk7.dynOnExecute = (inf) -> {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         atk7.playReleaseSfx(null, null);
         var play2: AnimManager = this.spr.get_anim().play("behemothFall", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
@@ -1248,7 +1244,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function applyBossRushModifier(bossRushProps: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void {
+    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
         this.bossRushModifiers.enabled = true;
         this.shouldScream = false;
         super.initLife(this.maxLife * 0.8 * tool.bossRush.BossRushMode.getBossLifePrctModifier(), null);
@@ -1292,147 +1288,6 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.mob.boss.Behemoth.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.walkPhase ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var19: Int = (this.isJumping ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var19;
-        var var29: Int = (this.shouldScream ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out4.b);
-        var pos4: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos4 + 1;
-        b4[pos4] = var29;
-        var v: { var bossRushClone: en.mob.boss.Behemoth; var enabled: Bool; } = this.bossRushModifiers;
-        if (v == null) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out5.b);
-            var pos5: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos5 + 1;
-            b5[pos5] = 0;
-        } else {
-            var fbits: Int = 0;
-            if (v.bossRushClone != null) {
-                fbits = fbits | 1;
-            }
-            var var50: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out6: haxe.io.BytesBuffer;
-                out6 = __ctx.out;
-                if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                    (@:privateAccess out6.__expand(0));
-                }
-                var b6: hl.Bytes;
-                b6 = (@:privateAccess out6.b);
-                var pos6: Int;
-                pos6 = (@:privateAccess out6.pos);
-                @:privateAccess out6.pos = pos6 + 1;
-                b6[pos6] = var50;
-            } else {
-                var out7: haxe.io.BytesBuffer;
-                out7 = __ctx.out;
-                if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                    (@:privateAccess out7.__expand(0));
-                }
-                var b7: hl.Bytes;
-                b7 = (@:privateAccess out7.b);
-                var pos7: Int;
-                pos7 = (@:privateAccess out7.pos);
-                @:privateAccess out7.pos = pos7 + 1;
-                b7[pos7] = 128;
-                var out8: haxe.io.BytesBuffer;
-                out8 = __ctx.out;
-                if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                (@:privateAccess out8.b).setI32((@:privateAccess out8.pos), var50);
-                @:privateAccess out8.pos += 4;
-            }
-            if (fbits & 1 != 0) {
-                __ctx.addKnownRef(v.bossRushClone);
-            }
-            var var84: Int = (v.enabled ? 1 : 0);
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out9.b);
-            var pos8: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos8 + 1;
-            b8[pos8] = var84;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("walkPhase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("isJumping");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("shouldScream");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "bossRushClone", opt: false, type: hxbit.PropTypeDesc.PSerializable("en.mob.boss.Behemoth") }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }]));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.Behemoth.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.walkPhase = false;
-        this.isJumping = false;
-        this.shouldScream = true;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.walkPhase = __ctx.input.get(__ctx.inPos++) != 0;
-        this.isJumping = __ctx.input.get(__ctx.inPos++) != 0;
-        this.shouldScream = __ctx.input.get(__ctx.inPos++) != 0;
-        var var36: Int = __ctx.input.get(__ctx.inPos++);
-        if (var36 == 128) {
-            var36 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var36;
-        if (var36 == 0) {
-            this.bossRushModifiers = null;
-        } else {
-            fbits--;
-            var bossRushClone: en.mob.boss.Behemoth = null;
-            if (fbits & 1 != 0) {
-                bossRushClone = (cast __ctx.getRef(en.mob.boss.Behemoth, en.mob.boss.Behemoth.__clid) : en.mob.boss.Behemoth);
-            }
-            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            this.bossRushModifiers = { bossRushClone: bossRushClone, enabled: enabled };
-        }
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.Behemoth.__eclids;
     }
@@ -1440,25 +1295,25 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public dynamic function onLandCb(): Void {
     }
 
-    public static function __anon_28957(gc: __ClosureCtx_14427): Void {
+    @:generated public static function __anon_28957(gc: __ClosureCtx_14427): Void {
         (switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; }).spr.get_anim().play("lethalHit", null, null).stopOnLastFrame().onEnd(() -> (switch (gc) { case __ClosureCtx_14427.Ctx(__param, _): __param; }).cm.signal("anim"));
     }
 
-    public static function __anon_28959(gc: __ClosureCtx_14427): Void {
+    @:generated public static function __anon_28959(gc: __ClosureCtx_14427): Void {
         (switch (gc) { case __ClosureCtx_14427.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; })._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
     }
 
-    public static function __anon_28961(gc: __ClosureCtx_14427): Void {
+    @:generated public static function __anon_28961(gc: __ClosureCtx_14427): Void {
         (switch (gc) { case __ClosureCtx_14427.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_14427.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
     }
 
-    public static function __anon_28963(): Void {
+    @:generated public static function __anon_28963(): Void {
     }
 
-    public static function __anon_28964(): Void {
+    @:generated public static function __anon_28964(): Void {
     }
 
-    public static function __anon_28975(arg0: __ClosureCtx_14435, inf: Float): Void {
+    @:generated public static function __anon_28975(arg0: __ClosureCtx_14435, inf: Float): Void {
         (switch (arg0) { case __ClosureCtx_14435.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
         (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; })._level.fx.radiusCase(((switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).hei * 0.5, cast((switch (arg0) { case __ClosureCtx_14435.Ctx(_, __param, _): __param; }).props.distance, Float) * 24.0, 16711680, null);
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14435.Ctx(__param, _, _): __param; }).cd;
@@ -1471,11 +1326,11 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }, true, 0.0, null);
     }
 
-    public static function __anon_28982(f: __ClosureCtx_12071): Void {
+    @:generated public static function __anon_28982(f: __ClosureCtx_12071): Void {
         (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
     }
 
-    public static function __anon_28983(f: __ClosureCtx_12071): Void {
+    @:generated public static function __anon_28983(f: __ClosureCtx_12071): Void {
         (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
     }
 }

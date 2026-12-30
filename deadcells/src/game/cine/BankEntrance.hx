@@ -173,11 +173,11 @@ class BankEntrance extends GameCinematic {
                 this.cm.__add(function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var19: Float;
         var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0WalkTo: Entity = this.walkTo;
         var var26: String = GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_2", null);
         if (arg0WalkTo.life > 0 && !arg0WalkTo.destroyed) {
@@ -204,11 +204,11 @@ class BankEntrance extends GameCinematic {
                 this.cm.__add(function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var19: Float;
         var var38: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0WalkTo: Entity = this.walkTo;
         var var26: String = GetText.inlineL113(Lang.t, "U28_SIGN_CINE_DIALOG_3", null);
         if (arg0WalkTo.life > 0 && !arg0WalkTo.destroyed) {

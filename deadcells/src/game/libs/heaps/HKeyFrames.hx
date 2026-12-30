@@ -4,17 +4,17 @@ package libs.heaps;
 class HKeyFrames extends h2d.KeyFrames {
     public var groupFirstIndex: Int;
 
-    public function new(file: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<DynElem>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; }, filePrefix: String, parent: h2d.Object<Dynamic>) {
+    public function new(file: hxd.fmt.kframes.Data.KeyframesFile, filePrefix: String, parent: h2d.Object) {
         super(file, filePrefix, parent);
         this.addAnimationGroups(file);
         this.reparseParents(file);
     }
 
-    public function addAnimationGroups(file: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<DynElem>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; }): Void {
+    public function addAnimationGroups(file: hxd.fmt.kframes.Data.KeyframesFile): Void {
         this.groupFirstIndex = this.layers.length;
         for (animGroup in file.animation_groups) {
-            var spr: h2d.Object<Dynamic>;
-            spr = new h2d.Object<Dynamic>(this);
+            var spr: h2d.Object;
+            spr = new h2d.Object(this);
             var var10 = {
                 id: (cast((animGroup : Dynamic).group_id, Int)),
                 name: ((animGroup : Dynamic).group_name : String),
@@ -22,9 +22,9 @@ class HKeyFrames extends h2d.KeyFrames {
                 to: file.animation_frame_count,
                 tiles: (null : Array<h2d.Tile>),
                 spr: spr,
-                animations: ([] : Array<{ var key_values: Array<{ var data: Array<Float>; var start_frame: Int; }>; var property: String; var timing_curves: Array<Array<Array<Float>>>; }>)
+                animations: ([] : Array<hxd.fmt.kframes.Data.KFAnimation>)
             };
-            var animations: Array<{ var key_values: Array<{ var data: Array<Float>; var start_frame: Int; }>; var property: String; var timing_curves: Array<Array<Array<Float>>>; }>;
+            var animations: Array<hxd.fmt.kframes.Data.KFAnimation>;
             animations = (animGroup : Dynamic).animations;
             for (animation in animations) {
                 switch (animation.key_values.length) {
@@ -40,19 +40,19 @@ class HKeyFrames extends h2d.KeyFrames {
         }
     }
 
-    public function reparseParents(file: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<DynElem>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; }): Void {
-        var feature: { @:optional var animation_group: Null<Int>; @:optional var backed_image: String; @:optional var feature_animations: Array<DynElem>; var feature_id: Int; @:optional var from_frame: Null<Int>; @:optional var name: String; @:optional var size: Array<Int>; @:optional var to_frame: Null<Int>; };
+    public function reparseParents(file: hxd.fmt.kframes.Data.KeyframesFile): Void {
+        var feature: hxd.fmt.kframes.Data.KFFeature;
         if (this.groupFirstIndex == this.layers.length) {
             return;
         }
         for (index in 0...file.features.length) {
-            var spr: h2d.Object<Dynamic> = this.layers[index].spr;
-            feature = (cast file.features : Array<{ @:optional var animation_group: Null<Int>; @:optional var backed_image: String; @:optional var feature_animations: Array<DynElem>; var feature_id: Int; @:optional var from_frame: Null<Int>; @:optional var name: String; @:optional var size: Array<Int>; @:optional var to_frame: Null<Int>; }>)[index];
+            var spr: h2d.Object = this.layers[index].spr;
+            feature = file.features[index];
             if (feature.animation_group == null) {
                 continue;
             }
             var groupId: Int = cast(feature.animation_group, Int);
-            var groupSpr: h2d.Object<Dynamic> = null;
+            var groupSpr: h2d.Object = null;
             for (i in this.groupFirstIndex...this.layers.length) {
                 if (this.layers[i].id == groupId) {
                     groupSpr = this.layers[i].spr;

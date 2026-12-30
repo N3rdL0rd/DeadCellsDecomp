@@ -14,7 +14,7 @@ class PreciousItem extends en.Loot {
     }
     public static var __eclids: Array<Int> = [16024, 35645, 38538];
 
-    public var item: tool.InventItem;
+    @:s public var item: tool.InventItem;
     public var icon: Icon;
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem) {
@@ -28,7 +28,7 @@ class PreciousItem extends en.Loot {
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;
         }
-        this.floating = false;
+        @:bypassAccessor this.floating = false;
         this.tailColor = 16749082;
         this.needSightToMagnet = true;
         this.detectsWater = false;
@@ -37,8 +37,6 @@ class PreciousItem extends en.Loot {
         var cd: tool.Cooldown = this.cd;
         cd._setF(455081984, (0.2 + Math.random() * 0.2) * cd.baseFps, false);
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.PreciousItem);
 
     public override function initGfx(): Void {
         var var14: String;
@@ -88,9 +86,7 @@ class PreciousItem extends en.Loot {
     public override function postUpdate(): Void {
         super.postUpdate();
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        icon2.posChanged = true;
         icon2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         if (!this.cd.fastCheck.exists(455081984)) {
             var cd2: tool.Cooldown = this.cd;
@@ -216,25 +212,4 @@ class PreciousItem extends en.Loot {
         return en.loot.PreciousItem.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.loot.PreciousItem.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.item);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.loot.PreciousItem.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-    }
 }

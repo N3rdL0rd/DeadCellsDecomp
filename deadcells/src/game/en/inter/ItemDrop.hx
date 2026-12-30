@@ -17,25 +17,23 @@ import ui.icon.Icon;
 
 class ItemDrop extends en.Interactive {
     public static var __eclids: Array<Int> = [21201, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ItemDrop);
-
-    public var deinterlaceBumpStrength: Float;
-    public var item: tool.InventItem;
-    public var isNew: Bool;
-    public var inArmory: Bool;
-    public var floating: Bool;
-    public var floatCpt: Float;
-    public var landed: Bool;
-    public var dr: Float;
-    public var rspd: Float;
-    public var dxAfterFloat: Null<Float>;
-    public var dyAfterFloat: Null<Float>;
-    public var allowSale: Bool;
-    public var wasHidden: Bool;
-    public var pickLocked: Bool;
-    public var pickOnTouch: Bool;
-    public var midFx: Bool;
-    public var longPressPickup: Bool;
+    @:s public var deinterlaceBumpStrength: Float = 0.25;
+    @:s public var item: tool.InventItem;
+    @:s public var isNew: Bool;
+    @:s public var inArmory: Bool;
+    @:s public var floating: Bool;
+    @:s public var floatCpt: Float;
+    @:s public var landed: Bool = false;
+    @:s public var dr: Float = 0.0;
+    @:s public var rspd: Float;
+    @:s public var dxAfterFloat: Null<Float>;
+    @:s public var dyAfterFloat: Null<Float>;
+    @:s public var allowSale: Bool;
+    @:s public var wasHidden: Bool;
+    @:s public var pickLocked: Bool;
+    @:s public var pickOnTouch: Bool = false;
+    @:s public var midFx: Bool;
+    @:s public var longPressPickup: Bool = false;
     public var icon: Icon;
     public var lockIcon: HSprite;
 
@@ -56,7 +54,7 @@ class ItemDrop extends en.Interactive {
         var var325: Int;
         var dataItem7: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
-        var tier12: { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; };
+        var tier12: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
         var var54: Options;
         var var352: Options;
         var var356: Int;
@@ -66,11 +64,6 @@ class ItemDrop extends en.Interactive {
         var var405: LevelMap;
         var var50: LevelMap;
         var var59: Bool;
-        this.longPressPickup = false;
-        this.pickOnTouch = false;
-        this.dr = 0.0;
-        this.landed = false;
-        this.deinterlaceBumpStrength = 0.25;
         this.item = this.initItem(i);
         super(lvl, x, y);
         this.isNew = isNew;
@@ -80,7 +73,7 @@ class ItemDrop extends en.Interactive {
         if (this.onDirChange != null && this.dir != var72) {
             this.onDirChange(var72);
         }
-        this.dir = var72;
+        @:bypassAccessor this.dir = var72;
         this.frict = 0.92;
         this.floatCpt = 0.0;
         this.hei = 31.200000000000003;
@@ -341,8 +334,8 @@ class ItemDrop extends en.Interactive {
             }
             item7._itemData = dataItem5.byId.get(var26);
         }
-        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item7._itemData);
-        this.floating = inf == null || inf.commonProps.disableFloatAnim != true;
+        var inf: Rows.ItemRow2 = (cast item7._itemData);
+        @:bypassAccessor this.floating = inf == null || inf.commonProps.disableFloatAnim != true;
         if (isNew) {
             if (this._level == null) {
                 var43 = null;
@@ -709,7 +702,7 @@ class ItemDrop extends en.Interactive {
         var var134: Int;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind3: tool.InventItemKind;
-        var tier12: { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; };
+        var tier12: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
         var var45: Options;
         var var161: Options;
         super.initGfx();
@@ -880,7 +873,7 @@ class ItemDrop extends en.Interactive {
         var var17: Bool;
         var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
-        var affix: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
+        var affix: Rows.AffixRow;
         var bmp: h2d.Bitmap = null;
         var item3: tool.InventItem = this.item;
         if (item3._itemData == null) {
@@ -916,7 +909,7 @@ class ItemDrop extends en.Interactive {
             }
             item3._itemData = dataItem.byId.get(var11);
         }
-        var var49: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item3._itemData);
+        var var49: Rows.ItemRow2 = (cast item3._itemData);
         if (var49.group != 4 && var49.group != 5 && var49.group != 6) {
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
@@ -952,7 +945,7 @@ class ItemDrop extends en.Interactive {
                 }
                 item4._itemData = dataItem2.byId.get(var11);
             }
-            var var75: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item4._itemData);
+            var var75: Rows.ItemRow2 = (cast item4._itemData);
             var16 = var75.group == 0 || var75.group == 1 || var75.group == 2 || var75.group == 3;
         } else {
             var16 = true;
@@ -1033,9 +1026,7 @@ class ItemDrop extends en.Interactive {
             var bmpTile: h2d.Tile = bmp.tile;
             bmpTile.dx = -Std.int(0.0 * bmpTile.width);
             bmpTile.dy = -Std.int(bmpTile.height);
-            bmp.posChanged = true;
             bmp.x = -11.0;
-            bmp.posChanged = true;
             bmp.y = -1.0;
             this.icon.addChild(bmp);
         }
@@ -1144,7 +1135,7 @@ class ItemDrop extends en.Interactive {
         var owner = this;
         var var39:String;
         var var38:String;
-        var var152: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var152: Rows.ItemRow2;
         super.onFocus();
         var var3: Array<en.Mob> = ([] : Array<en.Mob>);
         for (var13 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
@@ -1224,7 +1215,7 @@ class ItemDrop extends en.Interactive {
                 }
                 item4._itemData = dataItem.byId.get(var38);
             }
-            var var125: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item4._itemData);
+            var var125: Rows.ItemRow2 = (cast item4._itemData);
             var var161: Bool;
             if (var125.group != 4 && var125.group != 5 && var125.group != 6) {
                 var item3: tool.InventItem = this.item;
@@ -1478,7 +1469,7 @@ class ItemDrop extends en.Interactive {
         super.postUpdate();
         var spr2: HSprite = this.spr;
         spr2.posChanged = true;
-        spr2.y -= 5.0;
+        @:bypassAccessor spr2.y -= 5.0;
         super.set_sprAlpha((this.pickLocked ? 0.4 : 1.0));
         var var9: Int;
         var var21: Bool;
@@ -1492,14 +1483,14 @@ class ItemDrop extends en.Interactive {
             var spr3: HSprite = this.spr;
             var20 = spr3.y + Math.sin(this.__uid + this.floatCpt * 0.1) * 2.0;
             spr3.posChanged = true;
-            spr3.y = var20;
+            @:bypassAccessor spr3.y = var20;
             this.floatCpt += super.get_tmod();
         }
         var icon2: Icon = this.icon;
         icon2.posChanged = true;
-        icon2.x = this.spr.x;
+        @:bypassAccessor icon2.x = this.spr.x;
         icon2.posChanged = true;
-        icon2.y = this.spr.y;
+        @:bypassAccessor icon2.y = this.spr.y;
         if (this.collisionMode != CollisionMode.None && this.visible && !this.isOutOfGame) {
             this.spawnFx();
         }
@@ -1536,7 +1527,7 @@ class ItemDrop extends en.Interactive {
             this.dr *= Math.pow(0.95, super.get_tmod());
             var icon3: Icon = this.icon;
             icon3.posChanged = true;
-            icon3.rotation += this.dr;
+            @:bypassAccessor icon3.rotation += this.dr;
             var iconRotation2: Float = this.icon.rotation;
             var var39: Bool;
             if ((iconRotation2 < 0.0 ? -iconRotation2 : iconRotation2) <= 0.02) {
@@ -1550,7 +1541,7 @@ class ItemDrop extends en.Interactive {
                 var icon4: Icon;
                 icon4 = this.icon;
                 icon4.posChanged = true;
-                icon4.rotation = 0.0;
+                @:bypassAccessor icon4.rotation = 0.0;
             }
         } else {
             var var299: Bool;
@@ -1569,18 +1560,18 @@ class ItemDrop extends en.Interactive {
                 var var311: Float;
                 var311 = icon5.rotation + (dx2 > 0.0 ? 1 : (dx2 < 0.0 ? -1 : 0)) * 0.06 * super.get_tmod();
                 icon5.posChanged = true;
-                icon5.rotation = var311;
+                @:bypassAccessor icon5.rotation = var311;
             } else {
                 var icon6: Icon;
                 icon6 = this.icon;
                 icon6.posChanged = true;
-                icon6.y -= this.icon.tile.height * 0.5;
+                @:bypassAccessor icon6.y -= this.icon.tile.height * 0.5;
                 var icon7: Icon;
                 icon7 = this.icon;
                 var var325: Float;
                 var325 = icon7.rotation + this.rspd * super.get_tmod();
                 icon7.posChanged = true;
-                icon7.rotation = var325;
+                @:bypassAccessor icon7.rotation = var325;
                 this.rspd *= Math.pow(0.9, super.get_tmod());
             }
         }
@@ -1588,10 +1579,10 @@ class ItemDrop extends en.Interactive {
         var icon8: Icon = this.icon;
         var sprScaleX: Float = this.spr.scaleX;
         icon8.posChanged = true;
-        icon8.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
+        @:bypassAccessor icon8.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
         var icon9: Icon = this.icon;
         icon9.posChanged = true;
-        icon9.scaleY = this.spr.scaleY;
+        @:bypassAccessor icon9.scaleY = this.spr.scaleY;
         var icon10: Icon = this.icon;
         var var345: Float = this.icon.rotation;
         while (var345 < -3.141592653589793) {
@@ -1601,14 +1592,14 @@ class ItemDrop extends en.Interactive {
             var345 -= 6.283185307179586;
         }
         icon10.posChanged = true;
-        icon10.rotation = var345;
+        @:bypassAccessor icon10.rotation = var345;
         this.icon.set_visible(this.visible);
         if (this.pickLocked && this.lockIcon == null) {
             var var44: Null<Int> = 0;
             var var45: Null<Float> = 0.5;
             var var46: Null<Float> = 0.5;
             var rtSpriteSmooth140: Null<Bool> = null;
-            var rtSpriteParent140: h2d.Object<Dynamic> = null;
+            var rtSpriteParent140: h2d.Object = null;
             if (var46 == null) {
                 var46 = 0.0;
             }
@@ -1650,7 +1641,7 @@ class ItemDrop extends en.Interactive {
             } else {
                 var383 = (this.cx + this.xr) * 24.0;
             }
-            lockIcon3.x = var383;
+            @:bypassAccessor lockIcon3.x = var383;
             lockIcon3.posChanged = true;
             var var392: Float;
             if (this.spr != null) {
@@ -1658,7 +1649,7 @@ class ItemDrop extends en.Interactive {
             } else {
                 var392 = (this.cy + this.yr) * 24.0;
             }
-            lockIcon3.y = var392 - this.hei * 0.5;
+            @:bypassAccessor lockIcon3.y = var392 - this.hei * 0.5;
         }
     }
 
@@ -1713,7 +1704,6 @@ class ItemDrop extends en.Interactive {
             while (var61 > 3.141592653589793) {
                 var61 -= 6.283185307179586;
             }
-            icon2.posChanged = true;
             icon2.rotation = rotation2 + var61 * 0.5;
         }
     }
@@ -2761,14 +2751,14 @@ class ItemDrop extends en.Interactive {
         if (self.onDirChange != null && self.dir != nextDir) {
             self.onDirChange(nextDir);
         }
-        self.dir = nextDir;
+        @:bypassAccessor self.dir = nextDir;
         this.dx *= -1.0;
         this.dx += this.dir * 0.2;
     }
 
     public override function fixedUpdate(): Void {
         var rpOwner = this;
-        var tier12: { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; };
+        var tier12: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
         var var234: LevelMap;
         var var237: LevelMap;
         var cx3: Int;
@@ -3206,7 +3196,7 @@ class ItemDrop extends en.Interactive {
                 if ((this : en.inter.ItemDrop).onDirChange != null && (this : en.inter.ItemDrop).dir != var1108) {
                     (this : en.inter.ItemDrop).onDirChange(var1108);
                 }
-                (this : en.inter.ItemDrop).dir = var1108;
+                @:bypassAccessor (this : en.inter.ItemDrop).dir = var1108;
                 super.setPosCase(pt.x, pt.y, null, null);
             } else {
                 super.destroy();
@@ -3218,310 +3208,4 @@ class ItemDrop extends en.Interactive {
         return en.inter.ItemDrop.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.ItemDrop.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var deinterlaceBumpStrength2: Float = this.deinterlaceBumpStrength;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), deinterlaceBumpStrength2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, deinterlaceBumpStrength2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        __ctx.addKnownRef(this.item);
-        var var34: Int = (this.isNew ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out3.b);
-        var pos2: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos2 + 1;
-        b2[pos2] = var34;
-        var var44: Int = (this.inArmory ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out4.b);
-        var pos3: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos3 + 1;
-        b3[pos3] = var44;
-        var var54: Int = (this.floating ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out5.b);
-        var pos4: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos4 + 1;
-        b4[pos4] = var54;
-        var floatCpt2: Float = this.floatCpt;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), floatCpt2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, floatCpt2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-        var var91: Int = (this.landed ? 1 : 0);
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-            (@:privateAccess out7.__expand(0));
-        }
-        var b5: hl.Bytes = (@:privateAccess out7.b);
-        var pos5: Int = (@:privateAccess out7.pos);
-        @:privateAccess out7.pos = pos5 + 1;
-        b5[pos5] = var91;
-        var dr2: Float = this.dr;
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-            (@:privateAccess out8.__expand(0));
-        }
-        if ((@:privateAccess out8.pos) & 3 == 0) {
-            (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), dr2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, dr2);
-            ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out8.pos += 4;
-        var rspd2: Float = this.rspd;
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-            (@:privateAccess out9.__expand(0));
-        }
-        if ((@:privateAccess out9.pos) & 3 == 0) {
-            (@:privateAccess out9.b).setF32((@:privateAccess out9.pos), rspd2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, rspd2);
-            ((@:privateAccess out9.b)).blit((@:privateAccess out9.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out9.pos += 4;
-        if (this.dxAfterFloat == null) {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out10.b);
-            var pos6: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos6 + 1;
-            b6[pos6] = 0;
-        } else {
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                (@:privateAccess out11.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out11.b);
-            var pos7: Int = (@:privateAccess out11.pos);
-            @:privateAccess out11.pos = pos7 + 1;
-            b7[pos7] = 1;
-            var dxAfterFloat2: Float = cast(this.dxAfterFloat, Float);
-            var out12: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-                (@:privateAccess out12.__expand(0));
-            }
-            if ((@:privateAccess out12.pos) & 3 == 0) {
-                (@:privateAccess out12.b).setF32((@:privateAccess out12.pos), dxAfterFloat2);
-            } else {
-                var bytesAlignBuffer5: hl.Bytes;
-                bytesAlignBuffer5 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer5.setF32(0, dxAfterFloat2);
-                ((@:privateAccess out12.b)).blit((@:privateAccess out12.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out12.pos += 4;
-        }
-        if (this.dyAfterFloat == null) {
-            var out13: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                (@:privateAccess out13.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out13.b);
-            var pos8: Int = (@:privateAccess out13.pos);
-            @:privateAccess out13.pos = pos8 + 1;
-            b8[pos8] = 0;
-        } else {
-            var out14: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                (@:privateAccess out14.__expand(0));
-            }
-            var b9: hl.Bytes = (@:privateAccess out14.b);
-            var pos9: Int = (@:privateAccess out14.pos);
-            @:privateAccess out14.pos = pos9 + 1;
-            b9[pos9] = 1;
-            var dyAfterFloat2: Float = cast(this.dyAfterFloat, Float);
-            var out15: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
-                (@:privateAccess out15.__expand(0));
-            }
-            if ((@:privateAccess out15.pos) & 3 == 0) {
-                (@:privateAccess out15.b).setF32((@:privateAccess out15.pos), dyAfterFloat2);
-            } else {
-                var bytesAlignBuffer6: hl.Bytes;
-                bytesAlignBuffer6 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer6.setF32(0, dyAfterFloat2);
-                ((@:privateAccess out15.b)).blit((@:privateAccess out15.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out15.pos += 4;
-        }
-        var var248: Int = (this.allowSale ? 1 : 0);
-        var out16: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-            (@:privateAccess out16.__expand(0));
-        }
-        var b10: hl.Bytes = (@:privateAccess out16.b);
-        var pos10: Int = (@:privateAccess out16.pos);
-        @:privateAccess out16.pos = pos10 + 1;
-        b10[pos10] = var248;
-        var var258: Int = (this.wasHidden ? 1 : 0);
-        var out17: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
-            (@:privateAccess out17.__expand(0));
-        }
-        var b11: hl.Bytes = (@:privateAccess out17.b);
-        var pos11: Int = (@:privateAccess out17.pos);
-        @:privateAccess out17.pos = pos11 + 1;
-        b11[pos11] = var258;
-        var var268: Int = (this.pickLocked ? 1 : 0);
-        var out18: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out18.pos) == (@:privateAccess out18.size)) {
-            (@:privateAccess out18.__expand(0));
-        }
-        var b12: hl.Bytes = (@:privateAccess out18.b);
-        var pos12: Int = (@:privateAccess out18.pos);
-        @:privateAccess out18.pos = pos12 + 1;
-        b12[pos12] = var268;
-        var var278: Int = (this.pickOnTouch ? 1 : 0);
-        var out19: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
-            (@:privateAccess out19.__expand(0));
-        }
-        var b13: hl.Bytes = (@:privateAccess out19.b);
-        var pos13: Int = (@:privateAccess out19.pos);
-        @:privateAccess out19.pos = pos13 + 1;
-        b13[pos13] = var278;
-        var var288: Int = (this.midFx ? 1 : 0);
-        var out20: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
-            (@:privateAccess out20.__expand(0));
-        }
-        var b14: hl.Bytes = (@:privateAccess out20.b);
-        var pos14: Int = (@:privateAccess out20.pos);
-        @:privateAccess out20.pos = pos14 + 1;
-        b14[pos14] = var288;
-        var var298: Int = (this.longPressPickup ? 1 : 0);
-        var out21: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out21.pos) == (@:privateAccess out21.size)) {
-            (@:privateAccess out21.__expand(0));
-        }
-        var b15: hl.Bytes = (@:privateAccess out21.b);
-        var pos15: Int = (@:privateAccess out21.pos);
-        @:privateAccess out21.pos = pos15 + 1;
-        b15[pos15] = var298;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("deinterlaceBumpStrength");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.fieldsNames.push("isNew");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("inArmory");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("floating");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("floatCpt");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("landed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("dr");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("rspd");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("dxAfterFloat");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)));
-        schema.fieldsNames.push("dyAfterFloat");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)));
-        schema.fieldsNames.push("allowSale");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("wasHidden");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("pickLocked");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("pickOnTouch");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("midFx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("longPressPickup");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ItemDrop.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.deinterlaceBumpStrength = 0.25;
-        this.landed = false;
-        this.dr = 0.0;
-        this.pickOnTouch = false;
-        this.longPressPickup = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.deinterlaceBumpStrength = float;
-        this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        this.isNew = __ctx.input.get(__ctx.inPos++) != 0;
-        this.inArmory = __ctx.input.get(__ctx.inPos++) != 0;
-        this.floating = __ctx.input.get(__ctx.inPos++) != 0;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.floatCpt = float2;
-        this.landed = __ctx.input.get(__ctx.inPos++) != 0;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.dr = float3;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.rspd = float4;
-        if (__ctx.input.get(__ctx.inPos++) == 0) {
-            this.dxAfterFloat = null;
-        } else {
-            var float5: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            this.dxAfterFloat = float5;
-        }
-        if (__ctx.input.get(__ctx.inPos++) == 0) {
-            this.dyAfterFloat = null;
-        } else {
-            var float6: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            this.dyAfterFloat = float6;
-        }
-        this.allowSale = __ctx.input.get(__ctx.inPos++) != 0;
-        this.wasHidden = __ctx.input.get(__ctx.inPos++) != 0;
-        this.pickLocked = __ctx.input.get(__ctx.inPos++) != 0;
-        this.pickOnTouch = __ctx.input.get(__ctx.inPos++) != 0;
-        this.midFx = __ctx.input.get(__ctx.inPos++) != 0;
-        this.longPressPickup = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

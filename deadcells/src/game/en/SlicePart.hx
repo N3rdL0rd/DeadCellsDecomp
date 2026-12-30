@@ -12,19 +12,16 @@ class SlicePart extends Entity {
     public static var SLICE_MASK_HEI: Int = 50;
     public static var VISIBLE_COLOR: Int = -1;
     public static var HIDE_COLOR: Int = 0;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.SlicePart);
-    public static var __eclids: Array<Int> = [51505, 38538];
+    @:generated public static var __eclids: Array<Int> = [51505, 38538];
 
     public var alphaMap: h3d.shader.AlphaMap;
     public var baseSpr: HSprite;
     public var baseDepth: Int;
     public var baseEn: Entity;
-    public var inverted: Bool;
-    public var isUnderSliceLine: ((Int, Int) -> Bool);
+    public var inverted: Bool = false;
+    public var isUnderSliceLine: ((Int, Int) -> Bool) = (y, x) -> true;
 
     public function new(lvl: pr.Level, x: Float, y: Float, e: Entity, inverted: Bool = false, depth: Null<Int>, sliceFunc: ((Int, Int) -> Bool)) {
-        this.isUnderSliceLine = (y, x) -> true;
-        this.inverted = false;
         this.baseSpr = e.spr;
         this.baseEn = e;
         super(lvl, 0, 0);
@@ -32,7 +29,7 @@ class SlicePart extends Entity {
         if (this.onDirChange != null && this.dir != var33) {
             this.onDirChange(var33);
         }
-        this.dir = var33;
+        @:bypassAccessor this.dir = var33;
         super.setPosPixel(x, y);
         super.setAffectS(21, 99999.0);
         super.setAffectS(18, 99999.0);
@@ -70,10 +67,10 @@ class SlicePart extends Entity {
         var var14: LibGroup = (sprGroupName == null ? sprLib3.currentGroup : sprLib3.groups.get(sprGroupName));
         var sprFrameData: FrameData = (var14 == null ? null : var14.frames[0]);
         var t: h3d.mat.Texture = this.generateSliceMask();
-        t.set_wrap(h3d.mat.Wrap.Repeat);
-        t.set_filter(h3d.mat.Filter.Nearest);
+        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        t.set_filter(h3d.mat.Data.Filter.Nearest);
         this.alphaMap = new h3d.shader.AlphaMap(t);
-        var alphaMapUvScale__: h3d.Vector = this.alphaMap.uvScale__;
+        var alphaMapUvScale__: h3d.Vector = this.alphaMap.uvScale;
         var sprLib: SpriteLib = this.spr.lib;
         if (sprLib.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -89,7 +86,7 @@ class SlicePart extends Entity {
         alphaMapUvScale__.w = 1.0;
         var modulX: Float = Math.max(sprFrameData.wid, sprFrameData.x) % Math.min(sprFrameData.wid, sprFrameData.x);
         var modulY: Float = Math.max(sprFrameData.hei, sprFrameData.y) % Math.min(sprFrameData.hei, sprFrameData.y);
-        alphaMapUvScale__ = this.alphaMap.uvDelta__;
+        alphaMapUvScale__ = this.alphaMap.uvDelta;
         alphaMapUvScale__.x = -modulX / sprFrameData.wid;
         alphaMapUvScale__.y = -modulY / sprFrameData.hei;
         alphaMapUvScale__.z = 0.0;
@@ -176,7 +173,6 @@ class SlicePart extends Entity {
         if (!var19 && !this.cd.fastCheck.exists(1331691520)) {
             var spr2: HSprite = this.spr;
             var var80: Float = spr2.rotation + this.dx * 0.05 * super.get_tmod();
-            spr2.posChanged = true;
             spr2.rotation = var80;
             var spr3: HSprite = this.spr;
             var var83: Float = this.spr.rotation;
@@ -186,7 +182,6 @@ class SlicePart extends Entity {
             while (var83 > 3.141592653589793) {
                 var83 -= 6.283185307179586;
             }
-            spr3.posChanged = true;
             spr3.rotation = var83;
         }
         if (!this.cd.fastCheck.exists(132120576)) {
@@ -207,20 +202,6 @@ class SlicePart extends Entity {
         if (this.isOutOfGame) {
             super.destroy();
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.SlicePart.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.inverted = false;
-        this.isUnderSliceLine = (y, x) -> true;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

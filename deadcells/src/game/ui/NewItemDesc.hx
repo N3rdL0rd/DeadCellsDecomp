@@ -33,7 +33,7 @@ class NewItemDesc extends h2d.Layers {
     public var wid: Int;
     public var hei: Int;
 
-    public function new(process: Process, ii: tool.InventItem, askedWid: Float = -1.0, p: h2d.Object<Dynamic>, includeSynergy: Bool = false, _useNeutralName: Bool = false) {
+    public function new(process: Process, ii: tool.InventItem, askedWid: Float = -1.0, p: h2d.Object, includeSynergy: Bool = false, _useNeutralName: Bool = false) {
         var var22: String;
         var var25: Bool;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -320,7 +320,7 @@ class NewItemDesc extends h2d.Layers {
         var ii3: tool.InventItem;
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
-        var var535: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var535: Rows.ItemRow2;
         var var544: Bool;
         var var547: Int;
         var frameData3: FrameData;
@@ -535,10 +535,10 @@ class NewItemDesc extends h2d.Layers {
         var var244: Int;
         var affixes2: Array<String>;
         var var5510: h2d.Tile;
-        var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+        var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
         var tile: h2d.Tile;
-        var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
-        var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+        var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+        var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
         var bmp: h2d.Bitmap;
         var langT13: GetText;
         var ii6: tool.InventItem;
@@ -633,7 +633,7 @@ class NewItemDesc extends h2d.Layers {
         var rawTileHeight9: Float;
         var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId2: haxe.ds.StringMap<Dynamic>;
-        var scrollableContent4: h2d.Object<Dynamic>;
+        var scrollableContent4: h2d.Object;
         var line: HSprite;
         var linePivot: SpritePivot;
         var wid3: Int;
@@ -670,13 +670,13 @@ class NewItemDesc extends h2d.Layers {
         var dataAffix2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId3: haxe.ds.StringMap<Dynamic>;
         var get6: Dynamic;
-        var var3308: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
+        var var3308: Rows.AffixRow;
         var icon: String;
         var dataAffix3: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId4: haxe.ds.StringMap<Dynamic>;
         var get7: Dynamic;
-        var var3321: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
-        var commonProps2: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; };
+        var var3321: Rows.AffixRow;
+        var commonProps2: Rows.AffixRowCommonProps;
         var commonPropsIsBadAffix: Null<Bool>;
         var dataAffix4: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId5: haxe.ds.StringMap<Dynamic>;
@@ -855,10 +855,10 @@ class NewItemDesc extends h2d.Layers {
                 var posY:Float = Std.int(this.get_pixelScale());
                 var rpPos: Float = posX;
                 titleBg.posChanged = true;
-                titleBg.x = rpPos;
+                @:bypassAccessor titleBg.x = rpPos;
                 var rpPos2: Float = posY;
                 titleBg.posChanged = true;
-                titleBg.y = rpPos2; }
+                @:bypassAccessor titleBg.y = rpPos2; }
             {         var var52: Int = this.wid - Std.int(this.get_pixelScale() * 2.0);
                 if (!titleBg.destroyed && titleBg.lib != null && titleBg.groupName != null && titleBg.frameData != null) {
                     var frameData2 = hSprite.frameData;
@@ -871,13 +871,13 @@ class NewItemDesc extends h2d.Layers {
                     var57 = new h2d.col.IPoint();
                     pivot3 = hSprite.pivot;
                     if (!pivot3.isUndefined && !pivot3.usingFactor) {
-                        var57.x = -Std.int(hSprite.pivot.coordX + var37);
-                        var57.y = -Std.int(hSprite.pivot.coordY + realY3);
+                        @:bypassAccessor var57.x = -Std.int(hSprite.pivot.coordX + var37);
+                        @:bypassAccessor var57.y = -Std.int(hSprite.pivot.coordY + realY3);
                     } else {
                         var rpPivot = hSprite.pivot;
                         if (!rpPivot.isUndefined && rpPivot.usingFactor) {
-                            var57.x = -Std.int(realWid3 * hSprite.pivot.centerFactorX + var37);
-                            var57.y = -Std.int(realHei2 * hSprite.pivot.centerFactorY + realY3);
+                            @:bypassAccessor var57.x = -Std.int(realWid3 * hSprite.pivot.centerFactorX + var37);
+                            @:bypassAccessor var57.y = -Std.int(realHei2 * hSprite.pivot.centerFactorY + realY3);
                         }
                     }
                 } else {
@@ -886,13 +886,13 @@ class NewItemDesc extends h2d.Layers {
                     var57 = new h2d.col.IPoint();
                     pivot4 = hSprite.pivot;
                     if (!pivot4.isUndefined && !pivot4.usingFactor) {
-                        var57.x = -Std.int(hSprite.pivot.coordX);
-                        var57.y = -Std.int(hSprite.pivot.coordY);
+                        @:bypassAccessor var57.x = -Std.int(hSprite.pivot.coordX);
+                        @:bypassAccessor var57.y = -Std.int(hSprite.pivot.coordY);
                     } else {
                         var rpPivot2 = hSprite.pivot;
                         if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
-                            var57.x = -Std.int(var37 * hSprite.pivot.centerFactorX);
-                            var57.y = -Std.int(rawTileHeight * hSprite.pivot.centerFactorY);
+                            @:bypassAccessor var57.x = -Std.int(var37 * hSprite.pivot.centerFactorX);
+                            @:bypassAccessor var57.y = -Std.int(rawTileHeight * hSprite.pivot.centerFactorY);
                         }
                     }
                 }
@@ -900,7 +900,7 @@ class NewItemDesc extends h2d.Layers {
                 titleBg.rawTile.dy = var57.y;
                 titleBg.posChanged = true;
                 var rpPos3: Float = var52 / titleBg.rawTile.width;
-                titleBg.scaleX = rpPos3; }
+                @:bypassAccessor titleBg.scaleX = rpPos3; }
             var var544:Bool;        var ii2: tool.InventItem = this.ii;
             if (ii2._itemData == null) {
                 var dataItem4 = Data.item;
@@ -935,7 +935,7 @@ class NewItemDesc extends h2d.Layers {
                 }
                 ii2._itemData = dataItem4.byId.get(var23);
             }
-            var var508: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast ii2._itemData);
+            var var508: Rows.ItemRow2 = (cast ii2._itemData);
             if (var508.group != 4 && var508.group != 5 && var508.group != 6) {
                 var ii3 = this.ii;
                 if (ii3._itemData == null) {
@@ -989,13 +989,13 @@ class NewItemDesc extends h2d.Layers {
                         var566 = new h2d.col.IPoint();
                         var rpPivot3 = hSprite.pivot;
                         if (!rpPivot3.isUndefined && !rpPivot3.usingFactor) {
-                            var566.x = -Std.int(hSprite.pivot.coordX + var37);
-                            var566.y = -Std.int(hSprite.pivot.coordY + realY4);
+                            @:bypassAccessor var566.x = -Std.int(hSprite.pivot.coordX + var37);
+                            @:bypassAccessor var566.y = -Std.int(hSprite.pivot.coordY + realY4);
                         } else {
                             var rpPivot4 = hSprite.pivot;
                             if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
-                                var566.x = -Std.int(realWid4 * hSprite.pivot.centerFactorX + var37);
-                                var566.y = -Std.int(realHei4 * hSprite.pivot.centerFactorY + realY4);
+                                @:bypassAccessor var566.x = -Std.int(realWid4 * hSprite.pivot.centerFactorX + var37);
+                                @:bypassAccessor var566.y = -Std.int(realHei4 * hSprite.pivot.centerFactorY + realY4);
                             }
                         }
                     } else {
@@ -1004,13 +1004,13 @@ class NewItemDesc extends h2d.Layers {
                         var566 = new h2d.col.IPoint();
                         var rpPivot5 = hSprite.pivot;
                         if (!rpPivot5.isUndefined && !rpPivot5.usingFactor) {
-                            var566.x = -Std.int(hSprite.pivot.coordX);
-                            var566.y = -Std.int(hSprite.pivot.coordY);
+                            @:bypassAccessor var566.x = -Std.int(hSprite.pivot.coordX);
+                            @:bypassAccessor var566.y = -Std.int(hSprite.pivot.coordY);
                         } else {
                             var rpPivot6 = hSprite.pivot;
                             if (!rpPivot6.isUndefined && rpPivot6.usingFactor) {
-                                var566.x = -Std.int(var37 * hSprite.pivot.centerFactorX);
-                                var566.y = -Std.int(rawTileHeight2 * hSprite.pivot.centerFactorY);
+                                @:bypassAccessor var566.x = -Std.int(var37 * hSprite.pivot.centerFactorX);
+                                @:bypassAccessor var566.y = -Std.int(rawTileHeight2 * hSprite.pivot.centerFactorY);
                             }
                         }
                     }
@@ -1018,7 +1018,7 @@ class NewItemDesc extends h2d.Layers {
                     hSprite.rawTile.dy = var566.y;
                     hSprite.posChanged = true;
                     var rpPos4: Float = var547 / hSprite.rawTile.height;
-                    hSprite.scaleY = rpPos4; }
+                    @:bypassAccessor hSprite.scaleY = rpPos4; }
             } else {
                 { var var638 = Std.int(this.get_pixelScale() * 29.0);
                     var var657:h2d.col.IPoint;            if (!hSprite.destroyed && hSprite.lib != null && hSprite.groupName != null && hSprite.frameData != null) {
@@ -1032,13 +1032,13 @@ class NewItemDesc extends h2d.Layers {
                         var657 = new h2d.col.IPoint();
                         var rpPivot7 = hSprite.pivot;
                         if (!rpPivot7.isUndefined && !rpPivot7.usingFactor) {
-                            var657.x = -Std.int(hSprite.pivot.coordX + var37);
-                            var657.y = -Std.int(hSprite.pivot.coordY + realY5);
+                            @:bypassAccessor var657.x = -Std.int(hSprite.pivot.coordX + var37);
+                            @:bypassAccessor var657.y = -Std.int(hSprite.pivot.coordY + realY5);
                         } else {
                             var rpPivot8 = hSprite.pivot;
                             if (!rpPivot8.isUndefined && rpPivot8.usingFactor) {
-                                var657.x = -Std.int(realWid5 * hSprite.pivot.centerFactorX + var37);
-                                var657.y = -Std.int(realHei5 * hSprite.pivot.centerFactorY + realY5);
+                                @:bypassAccessor var657.x = -Std.int(realWid5 * hSprite.pivot.centerFactorX + var37);
+                                @:bypassAccessor var657.y = -Std.int(realHei5 * hSprite.pivot.centerFactorY + realY5);
                             }
                         }
                     } else {
@@ -1047,13 +1047,13 @@ class NewItemDesc extends h2d.Layers {
                         var657 = new h2d.col.IPoint();
                         var rpPivot9 = hSprite.pivot;
                         if (!rpPivot9.isUndefined && !rpPivot9.usingFactor) {
-                            var657.x = -Std.int(hSprite.pivot.coordX);
-                            var657.y = -Std.int(hSprite.pivot.coordY);
+                            @:bypassAccessor var657.x = -Std.int(hSprite.pivot.coordX);
+                            @:bypassAccessor var657.y = -Std.int(hSprite.pivot.coordY);
                         } else {
                             var rpPivot10 = hSprite.pivot;
                             if (!rpPivot10.isUndefined && rpPivot10.usingFactor) {
-                                var657.x = -Std.int(var37 * hSprite.pivot.centerFactorX);
-                                var657.y = -Std.int(rawTileHeight3 * hSprite.pivot.centerFactorY);
+                                @:bypassAccessor var657.x = -Std.int(var37 * hSprite.pivot.centerFactorX);
+                                @:bypassAccessor var657.y = -Std.int(rawTileHeight3 * hSprite.pivot.centerFactorY);
                             }
                         }
                     }
@@ -1061,7 +1061,7 @@ class NewItemDesc extends h2d.Layers {
                     hSprite.rawTile.dy = var657.y;
                     hSprite.posChanged = true;
                     var rpPos5: Float = var638 / hSprite.rawTile.height;
-                    hSprite.scaleY = rpPos5; }
+                    @:bypassAccessor hSprite.scaleY = rpPos5; }
             }
             titleBg.alpha = 0.2;
             this.colorize(titleBg, 16627754, 16769190, 11714781);
@@ -1088,7 +1088,7 @@ class NewItemDesc extends h2d.Layers {
             var flow: h2d.Flow = new h2d.Flow(this);
             flowCD = flow;
             flowCD.set_isVertical(true);
-            flowCD.set_horizontalAlign(h2d.FlowAlign.Middle);
+            flowCD.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             if (pr.Game.ME != null && pr.Game.ME.hero != null && Std.is(pr.Game.ME.hero, en.hero.Richter)) {
                 var zzSmooth1: Null<Bool> = null;             hSprite2 = new HSprite(Assets.gameElements, "RichterHeart",0);
                 if (flow != null) {
@@ -1105,10 +1105,10 @@ class NewItemDesc extends h2d.Layers {
                 { var var37 = this.get_pixelScale() * 0.5;
                     var rpPos6: Float = var37;
                     hSprite2.posChanged = true;
-                    hSprite2.scaleX = rpPos6;
+                    @:bypassAccessor hSprite2.scaleX = rpPos6;
                     var rpPos7: Float = var37;
                     hSprite2.posChanged = true;
-                    hSprite2.scaleY = rpPos7; }
+                    @:bypassAccessor hSprite2.scaleY = rpPos7; }
                 langT = Lang.t;
                 var heartsCost:Float=this.ii.getHeartsCost();
                 var var779: Float = Math.pow(10.0, 1.0);
@@ -1130,10 +1130,10 @@ class NewItemDesc extends h2d.Layers {
                 { var var37 = this.get_pixelScale();
                     var rpPos8: Float = var37;
                     hSprite3.posChanged = true;
-                    hSprite3.scaleX = rpPos8;
+                    @:bypassAccessor hSprite3.scaleX = rpPos8;
                     var rpPos9: Float = var37;
                     hSprite3.posChanged = true;
-                    hSprite3.scaleY = rpPos9; }
+                    @:bypassAccessor hSprite3.scaleY = rpPos9; }
                 var langT2 = Lang.t;
                 var var37 = Math.pow(10.0, 1.0);
                 var var807: Float = activeCD * var37;
@@ -1144,10 +1144,10 @@ class NewItemDesc extends h2d.Layers {
             var var835: Float = (Std.int(iconWeapon.get_pixelScale() * combo) - flowCD.get_outerHeight()) * 0.5;
             var rpPos10: Float = var822;
             flowCD.posChanged = true;
-            flowCD.x = rpPos10;
+            @:bypassAccessor flowCD.x = rpPos10;
             var rpPos11: Float = var835;
             flowCD.posChanged = true;
-            flowCD.y = rpPos11;
+            @:bypassAccessor flowCD.y = rpPos11;
         }
         var nameText: Text = new Text(this, true, null, Main.ME.options.itemNameTextScale, null, null);
         var ii12: tool.InventItem = this.ii;
@@ -2763,10 +2763,10 @@ class NewItemDesc extends h2d.Layers {
             var var1821: Float = (Std.int(iconWeapon.get_pixelScale()*combined) - Std.int(nameText.get_textHeight() * nameText.scaleY)) * 0.5;
             var rpPos12: Float = var1807;
             nameText.posChanged = true;
-            nameText.x = rpPos12;
+            @:bypassAccessor nameText.x = rpPos12;
             var rpPos13: Float = var1821;
             nameText.posChanged = true;
-            nameText.y = rpPos13; }
+            @:bypassAccessor nameText.y = rpPos13; }
         var iconY=iconWeapon.y;     var sizeCombo:Float = Skill.ICONBG_SIZE + (iconWeapon.mainBg == null ? 0 : 12);
         var lastY: Float = iconY + Std.int(iconWeapon.get_pixelScale() * sizeCombo);
         var ii13: tool.InventItem = this.ii;
@@ -2815,7 +2815,7 @@ class NewItemDesc extends h2d.Layers {
             }
             ii13._itemData = dataItem10.byId.get(var91);
         }
-        var var1841: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast ii13._itemData);
+        var var1841: Rows.ItemRow2 = (cast ii13._itemData);
         if (var1841.group != 4 && var1841.group != 5 && var1841.group != 6) {
             var ii4: tool.InventItem = this.ii;
             if (ii4._itemData == null) {
@@ -2863,7 +2863,7 @@ class NewItemDesc extends h2d.Layers {
                 }
                 ii4._itemData = dataItem11.byId.get(var91);
             }
-            var var1852: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast ii4._itemData);
+            var var1852: Rows.ItemRow2 = (cast ii4._itemData);
             var1857 = var1852.group == 0 || var1852.group == 1 || var1852.group == 2 || var1852.group == 3;
         } else {
             var1857 = true;
@@ -2948,13 +2948,13 @@ class NewItemDesc extends h2d.Layers {
                     var1902 = new h2d.col.IPoint();
                     var rpPivot11 = hSprite4.pivot;
                     if (!rpPivot11.isUndefined && !rpPivot11.usingFactor) {
-                        var1902.x = -Std.int(hSprite4.pivot.coordX + realX2);
-                        var1902.y = -Std.int(hSprite4.pivot.coordY + var245);
+                        @:bypassAccessor var1902.x = -Std.int(hSprite4.pivot.coordX + realX2);
+                        @:bypassAccessor var1902.y = -Std.int(hSprite4.pivot.coordY + var245);
                     } else {
                         var rpPivot12 = hSprite4.pivot;
                         if (!rpPivot12.isUndefined && rpPivot12.usingFactor) {
-                            var1902.x = -Std.int(realWid6 * hSprite4.pivot.centerFactorX + realX2);
-                            var1902.y = -Std.int(realHei6 * hSprite4.pivot.centerFactorY + var245);
+                            @:bypassAccessor var1902.x = -Std.int(realWid6 * hSprite4.pivot.centerFactorX + realX2);
+                            @:bypassAccessor var1902.y = -Std.int(realHei6 * hSprite4.pivot.centerFactorY + var245);
                         }
                     }
                 } else {
@@ -2963,13 +2963,13 @@ class NewItemDesc extends h2d.Layers {
                     var1902 = new h2d.col.IPoint();
                     var rpPivot13 = hSprite4.pivot;
                     if (!rpPivot13.isUndefined && !rpPivot13.usingFactor) {
-                        var1902.x = -Std.int(hSprite4.pivot.coordX);
-                        var1902.y = -Std.int(hSprite4.pivot.coordY);
+                        @:bypassAccessor var1902.x = -Std.int(hSprite4.pivot.coordX);
+                        @:bypassAccessor var1902.y = -Std.int(hSprite4.pivot.coordY);
                     } else {
                         var rpPivot14 = hSprite4.pivot;
                         if (!rpPivot14.isUndefined && rpPivot14.usingFactor) {
-                            var1902.x = -Std.int(rawTileWidth * hSprite4.pivot.centerFactorX);
-                            var1902.y = -Std.int(var245 * hSprite4.pivot.centerFactorY);
+                            @:bypassAccessor var1902.x = -Std.int(rawTileWidth * hSprite4.pivot.centerFactorX);
+                            @:bypassAccessor var1902.y = -Std.int(var245 * hSprite4.pivot.centerFactorY);
                         }
                     }
                 }
@@ -2977,7 +2977,7 @@ class NewItemDesc extends h2d.Layers {
                 mainInfoBg.rawTile.dy = var1902.y;
                 mainInfoBg.posChanged = true;
                 var rpPos14: Float = (wid2 - var1884) / mainInfoBg.rawTile.width;
-                mainInfoBg.scaleX = rpPos14; }
+                @:bypassAccessor mainInfoBg.scaleX = rpPos14; }
             var mainInfoBgRawTile:h2d.Tile;{         var var1974: Int = Std.int(this.get_pixelScale() * 27.0);
                 if (!mainInfoBg.destroyed && mainInfoBg.lib != null && mainInfoBg.groupName != null && mainInfoBg.frameData != null) {
                     var frameData6 = hSprite4.frameData;
@@ -2990,13 +2990,13 @@ class NewItemDesc extends h2d.Layers {
                     var1993 = new h2d.col.IPoint();
                     var rpPivot15 = hSprite4.pivot;
                     if (!rpPivot15.isUndefined && !rpPivot15.usingFactor) {
-                        var1993.x = -Std.int(hSprite4.pivot.coordX + var245);
-                        var1993.y = -Std.int(hSprite4.pivot.coordY + realY6);
+                        @:bypassAccessor var1993.x = -Std.int(hSprite4.pivot.coordX + var245);
+                        @:bypassAccessor var1993.y = -Std.int(hSprite4.pivot.coordY + realY6);
                     } else {
                         var rpPivot16 = hSprite4.pivot;
                         if (!rpPivot16.isUndefined && rpPivot16.usingFactor) {
-                            var1993.x = -Std.int(realWid7 * hSprite4.pivot.centerFactorX + var245);
-                            var1993.y = -Std.int(realHei7 * hSprite4.pivot.centerFactorY + realY6);
+                            @:bypassAccessor var1993.x = -Std.int(realWid7 * hSprite4.pivot.centerFactorX + var245);
+                            @:bypassAccessor var1993.y = -Std.int(realHei7 * hSprite4.pivot.centerFactorY + realY6);
                         }
                     }
                 } else {
@@ -3005,20 +3005,20 @@ class NewItemDesc extends h2d.Layers {
                     var1993 = new h2d.col.IPoint();
                     var rpPivot17 = hSprite4.pivot;
                     if (!rpPivot17.isUndefined && !rpPivot17.usingFactor) {
-                        var1993.x = -Std.int(hSprite4.pivot.coordX);
-                        var1993.y = -Std.int(hSprite4.pivot.coordY);
+                        @:bypassAccessor var1993.x = -Std.int(hSprite4.pivot.coordX);
+                        @:bypassAccessor var1993.y = -Std.int(hSprite4.pivot.coordY);
                     } else {
                         var rpPivot18 = hSprite4.pivot;
                         if (!rpPivot18.isUndefined && rpPivot18.usingFactor) {
-                            var1993.x = -Std.int(var245 * hSprite4.pivot.centerFactorX);
-                            var1993.y = -Std.int(rawTileHeight4 * hSprite4.pivot.centerFactorY);
+                            @:bypassAccessor var1993.x = -Std.int(var245 * hSprite4.pivot.centerFactorX);
+                            @:bypassAccessor var1993.y = -Std.int(rawTileHeight4 * hSprite4.pivot.centerFactorY);
                         }
                     }
                 }
                 mainInfoBg.rawTile.dx = var1993.x;
                 mainInfoBg.rawTile.dy = var1993.y;
                 mainInfoBg.posChanged = true;
-                mainInfoBg.scaleY=(var1974:Float)/(mainInfoBgRawTile=mainInfoBg.rawTile).height; }
+                @:bypassAccessor mainInfoBg.scaleY=(var1974:Float)/(mainInfoBgRawTile=mainInfoBg.rawTile).height; }
             mainInfoBg.alpha = 0.15;
             {var var245:Float;         if (outlineBox != null) {
                     var245 = Std.int(this.get_pixelScale());
@@ -3027,14 +3027,14 @@ class NewItemDesc extends h2d.Layers {
                 }
                 var rpPos15: Float = var245;
                 mainInfoBg.posChanged = true;
-                mainInfoBg.x = rpPos15;
+                @:bypassAccessor mainInfoBg.x = rpPos15;
                 var rpPos16: Float = lastY;
                 mainInfoBg.posChanged = true;
-                mainInfoBg.y = rpPos16; }
+                @:bypassAccessor mainInfoBg.y = rpPos16; }
             this.colorize(mainInfoBg, 16750592, 8487297, 11714781);
             var flowTierInfo: h2d.Flow = new h2d.Flow(this);
             flowTierInfo.set_isVertical(false);
-            flowTierInfo.set_verticalAlign(h2d.FlowAlign.Middle);
+            flowTierInfo.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             flowTierInfo.set_horizontalSpacing(Std.int(2.0 * this.get_pixelScale()));
             var ii15: tool.InventItem = this.ii;
             if (ii15.hasAffix("BrutalityUp")) {
@@ -3079,10 +3079,10 @@ class NewItemDesc extends h2d.Layers {
                     var var245 = this.get_pixelScale();
                     var rpPos17: Float = var245;
                     bmp.posChanged = true;
-                    bmp.scaleX = rpPos17;
+                    @:bypassAccessor bmp.scaleX = rpPos17;
                     var rpPos18: Float = var245;
                     bmp.posChanged = true;
-                    bmp.scaleY = rpPos18;
+                    @:bypassAccessor bmp.scaleY = rpPos18;
                     flowTierInfo.addChild(bmp);
                     var langT13 = Lang.t;
                     var ii6 = this.ii; var key2867="ColorlessUp";
@@ -3107,10 +3107,10 @@ class NewItemDesc extends h2d.Layers {
                     var var245 = this.get_pixelScale();
                     var rpPos19: Float = var245;
                     bmp1.posChanged = true;
-                    bmp1.scaleX = rpPos19;
+                    @:bypassAccessor bmp1.scaleX = rpPos19;
                     var rpPos20: Float = var245;
                     bmp1.posChanged = true;
-                    bmp1.scaleY = rpPos20;
+                    @:bypassAccessor bmp1.scaleY = rpPos20;
                     flowTierInfo.addChild(bmp1);
                     var langT14 = Lang.t;
                     var ii7 = this.ii; var key2899="BrutalityUp";
@@ -3138,10 +3138,10 @@ class NewItemDesc extends h2d.Layers {
                     var var245 = this.get_pixelScale();
                     var rpPos21: Float = var245;
                     bmp1.posChanged = true;
-                    bmp1.scaleX = rpPos21;
+                    @:bypassAccessor bmp1.scaleX = rpPos21;
                     var rpPos22: Float = var245;
                     bmp1.posChanged = true;
-                    bmp1.scaleY = rpPos22;
+                    @:bypassAccessor bmp1.scaleY = rpPos22;
                     flowTierInfo.addChild(bmp1);
                     var langT15 = Lang.t;
                     var ii8 = this.ii; var key2934="TacticUp";
@@ -3169,10 +3169,10 @@ class NewItemDesc extends h2d.Layers {
                     var var245 = this.get_pixelScale();
                     var rpPos23: Float = var245;
                     bmp1.posChanged = true;
-                    bmp1.scaleX = rpPos23;
+                    @:bypassAccessor bmp1.scaleX = rpPos23;
                     var rpPos24: Float = var245;
                     bmp1.posChanged = true;
-                    bmp1.scaleY = rpPos24;
+                    @:bypassAccessor bmp1.scaleY = rpPos24;
                     flowTierInfo.addChild(bmp1);
                     var langT16 = Lang.t;
                     var ii9 = this.ii; var key2969="SurvivalUp";
@@ -3189,10 +3189,10 @@ class NewItemDesc extends h2d.Layers {
                 var var257:Float = Std.int(43.5 * this.get_pixelScale() - flowTierInfo.get_outerHeight() * 0.5);
                 var rpPos25: Float = var2280;
                 flowTierInfo.posChanged = true;
-                flowTierInfo.x = rpPos25;
+                @:bypassAccessor flowTierInfo.x = rpPos25;
                 var rpPos26: Float = var257;
                 flowTierInfo.posChanged = true;
-                flowTierInfo.y = rpPos26;
+                @:bypassAccessor flowTierInfo.y = rpPos26;
             }
             if (Main.ME.options.tierIcons && (this.mainTier != null || this.ii.hasAffix("Colorless"))) {
                 if (this.ii.hasAffix("Colorless") && pr.Game.ME != null) {
@@ -3202,15 +3202,15 @@ class NewItemDesc extends h2d.Layers {
                 }
                 var flowTierType = new h2d.Flow(this);
                 flowTierType.set_isVertical(true);
-                flowTierType.set_horizontalAlign(h2d.FlowAlign.Middle);
+                flowTierType.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
                 bmp2 = new TierIcon(tier, null);
                 { var var245=this.get_pixelScale()*0.6*Main.ME.options.itemNameTextScale;
                     var rpPos27: Float = var245;
                     bmp2.posChanged = true;
-                    bmp2.scaleX = rpPos27;
+                    @:bypassAccessor bmp2.scaleX = rpPos27;
                     var rpPos28: Float = var245;
                     bmp2.posChanged = true;
-                    bmp2.scaleY = rpPos28; }
+                    @:bypassAccessor bmp2.scaleY = rpPos28; }
                 flowTierType.addChild(bmp2);
                 var91 = Lang.getTierName(tier);
                 text = Assets.makeText(var91, null, null, flowTierType);
@@ -3223,10 +3223,10 @@ class NewItemDesc extends h2d.Layers {
                 var var2347:Float = Std.int(43.5 * this.get_pixelScale() - flowTierInfo.get_outerHeight() * 0.5);
                 var rpPos29: Float = var2338;
                 flowTierInfo.posChanged = true;
-                flowTierInfo.x = rpPos29;
+                @:bypassAccessor flowTierInfo.x = rpPos29;
                 var rpPos30: Float = var2347;
                 flowTierInfo.posChanged = true;
-                flowTierInfo.y = rpPos30;
+                @:bypassAccessor flowTierInfo.y = rpPos30;
             }
             var mainInfo: Text = new Text(this, false, null, Main.ME.options.itemNameTextScale, null, null);
             {mainInfo.maxWidthWanted=this.wid-Std.int(this.get_pixelScale()*6.0)-(flowTierInfo!=null?flowTierInfo.get_outerWidth():0);
@@ -3239,10 +3239,10 @@ class NewItemDesc extends h2d.Layers {
                 var var2384:Float=var2377 - Std.int(measuredHeight) * 0.5;
                 var rpPos31: Float = var2373;
                 mainInfo.posChanged = true;
-                mainInfo.x = rpPos31;
+                @:bypassAccessor mainInfo.x = rpPos31;
                 var rpPos32: Float = var2384;
                 mainInfo.posChanged = true;
-                mainInfo.y = rpPos32; }
+                @:bypassAccessor mainInfo.y = rpPos32; }
             var mainInfoBgScaleY: Float = mainInfoBg.scaleY;
             if (!mainInfoBg.destroyed && mainInfoBg.lib != null && mainInfoBg.groupName != null && mainInfoBg.frameData != null) {
                 mainInfoBgFrameData = mainInfoBg.frameData;
@@ -3255,13 +3255,13 @@ class NewItemDesc extends h2d.Layers {
                 var2407 = new h2d.col.IPoint();
                 var rpPivot19 = mainInfoBg.pivot;
                 if (!rpPivot19.isUndefined && !rpPivot19.usingFactor) {
-                    var2407.x = -Std.int(mainInfoBg.pivot.coordX + realX3);
-                    var2407.y = -Std.int(mainInfoBg.pivot.coordY + realY7);
+                    @:bypassAccessor var2407.x = -Std.int(mainInfoBg.pivot.coordX + realX3);
+                    @:bypassAccessor var2407.y = -Std.int(mainInfoBg.pivot.coordY + realY7);
                 } else {
                     var rpPivot20 = mainInfoBg.pivot;
                     if (!rpPivot20.isUndefined && rpPivot20.usingFactor) {
-                        var2407.x = -Std.int(realWid8 * mainInfoBg.pivot.centerFactorX + realX3);
-                        var2407.y = -Std.int(realHei8 * mainInfoBg.pivot.centerFactorY + realY7);
+                        @:bypassAccessor var2407.x = -Std.int(realWid8 * mainInfoBg.pivot.centerFactorX + realX3);
+                        @:bypassAccessor var2407.y = -Std.int(realHei8 * mainInfoBg.pivot.centerFactorY + realY7);
                     }
                 }
             } else {
@@ -3270,13 +3270,13 @@ class NewItemDesc extends h2d.Layers {
                 var2407 = new h2d.col.IPoint();
                 var rpPivot21 = mainInfoBg.pivot;
                 if (!rpPivot21.isUndefined && !rpPivot21.usingFactor) {
-                    var2407.x = -Std.int(mainInfoBg.pivot.coordX);
-                    var2407.y = -Std.int(mainInfoBg.pivot.coordY);
+                    @:bypassAccessor var2407.x = -Std.int(mainInfoBg.pivot.coordX);
+                    @:bypassAccessor var2407.y = -Std.int(mainInfoBg.pivot.coordY);
                 } else {
                     var rpPivot22 = mainInfoBg.pivot;
                     if (!rpPivot22.isUndefined && rpPivot22.usingFactor) {
-                        var2407.x = -Std.int(rawTileWidth2 * mainInfoBg.pivot.centerFactorX);
-                        var2407.y = -Std.int(rawTileHeight5 * mainInfoBg.pivot.centerFactorY);
+                        @:bypassAccessor var2407.x = -Std.int(rawTileWidth2 * mainInfoBg.pivot.centerFactorX);
+                        @:bypassAccessor var2407.y = -Std.int(rawTileHeight5 * mainInfoBg.pivot.centerFactorY);
                     }
                 }
             }
@@ -3297,13 +3297,13 @@ class NewItemDesc extends h2d.Layers {
                     var2489 = new h2d.col.IPoint();
                     var rpPivot23 = mainInfoBg.pivot;
                     if (!rpPivot23.isUndefined && !rpPivot23.usingFactor) {
-                        var2489.x = -Std.int(mainInfoBg.pivot.coordX + var279);
-                        var2489.y = -Std.int(mainInfoBg.pivot.coordY + realY2);
+                        @:bypassAccessor var2489.x = -Std.int(mainInfoBg.pivot.coordX + var279);
+                        @:bypassAccessor var2489.y = -Std.int(mainInfoBg.pivot.coordY + realY2);
                     } else {
                         var rpPivot24 = mainInfoBg.pivot;
                         if (!rpPivot24.isUndefined && rpPivot24.usingFactor) {
-                            var2489.x = -Std.int(realWid2 * mainInfoBg.pivot.centerFactorX + var279);
-                            var2489.y = -Std.int(realHei3 * mainInfoBg.pivot.centerFactorY + realY2);
+                            @:bypassAccessor var2489.x = -Std.int(realWid2 * mainInfoBg.pivot.centerFactorX + var279);
+                            @:bypassAccessor var2489.y = -Std.int(realHei3 * mainInfoBg.pivot.centerFactorY + realY2);
                         }
                     }
                 } else {
@@ -3312,13 +3312,13 @@ class NewItemDesc extends h2d.Layers {
                     var2489 = new h2d.col.IPoint();
                     var rpPivot25 = mainInfoBg.pivot;
                     if (!rpPivot25.isUndefined && !rpPivot25.usingFactor) {
-                        var2489.x = -Std.int(mainInfoBg.pivot.coordX);
-                        var2489.y = -Std.int(mainInfoBg.pivot.coordY);
+                        @:bypassAccessor var2489.x = -Std.int(mainInfoBg.pivot.coordX);
+                        @:bypassAccessor var2489.y = -Std.int(mainInfoBg.pivot.coordY);
                     } else {
                         var rpPivot26 = mainInfoBg.pivot;
                         if (!rpPivot26.isUndefined && rpPivot26.usingFactor) {
-                            var2489.x = -Std.int(var279 * mainInfoBg.pivot.centerFactorX);
-                            var2489.y = -Std.int(rawTileHeight6 * mainInfoBg.pivot.centerFactorY);
+                            @:bypassAccessor var2489.x = -Std.int(var279 * mainInfoBg.pivot.centerFactorX);
+                            @:bypassAccessor var2489.y = -Std.int(rawTileHeight6 * mainInfoBg.pivot.centerFactorY);
                         }
                     }
                 }
@@ -3337,13 +3337,13 @@ class NewItemDesc extends h2d.Layers {
                         var2561 = new h2d.col.IPoint();
                         var rpPivot27 = mainInfoBg.pivot;
                         if (!rpPivot27.isUndefined && !rpPivot27.usingFactor) {
-                            var2561.x = -Std.int(mainInfoBg.pivot.coordX + realX4);
-                            var2561.y = -Std.int(mainInfoBg.pivot.coordY + realY8);
+                            @:bypassAccessor var2561.x = -Std.int(mainInfoBg.pivot.coordX + realX4);
+                            @:bypassAccessor var2561.y = -Std.int(mainInfoBg.pivot.coordY + realY8);
                         } else {
                             var rpPivot28 = mainInfoBg.pivot;
                             if (!rpPivot28.isUndefined && rpPivot28.usingFactor) {
-                                var2561.x = -Std.int(realWid9 * mainInfoBg.pivot.centerFactorX + realX4);
-                                var2561.y = -Std.int(realHei9 * mainInfoBg.pivot.centerFactorY + realY8);
+                                @:bypassAccessor var2561.x = -Std.int(realWid9 * mainInfoBg.pivot.centerFactorX + realX4);
+                                @:bypassAccessor var2561.y = -Std.int(realHei9 * mainInfoBg.pivot.centerFactorY + realY8);
                             }
                         }
                     } else {
@@ -3352,13 +3352,13 @@ class NewItemDesc extends h2d.Layers {
                         var2561 = new h2d.col.IPoint();
                         var rpPivot29 = mainInfoBg.pivot;
                         if (!rpPivot29.isUndefined && !rpPivot29.usingFactor) {
-                            var2561.x = -Std.int(mainInfoBg.pivot.coordX);
-                            var2561.y = -Std.int(mainInfoBg.pivot.coordY);
+                            @:bypassAccessor var2561.x = -Std.int(mainInfoBg.pivot.coordX);
+                            @:bypassAccessor var2561.y = -Std.int(mainInfoBg.pivot.coordY);
                         } else {
                             var rpPivot30 = mainInfoBg.pivot;
                             if (!rpPivot30.isUndefined && rpPivot30.usingFactor) {
-                                var2561.x = -Std.int(rawTileWidth3 * mainInfoBg.pivot.centerFactorX);
-                                var2561.y = -Std.int(rawTileHeight7 * mainInfoBg.pivot.centerFactorY);
+                                @:bypassAccessor var2561.x = -Std.int(rawTileWidth3 * mainInfoBg.pivot.centerFactorX);
+                                @:bypassAccessor var2561.y = -Std.int(rawTileHeight7 * mainInfoBg.pivot.centerFactorY);
                             }
                         }
                     }
@@ -3366,11 +3366,11 @@ class NewItemDesc extends h2d.Layers {
                     mainInfoBg.rawTile.dy = var2561.y;
                     mainInfoBg.posChanged = true;
                     var rpPos33: Float = var257 / mainInfoBg.rawTile.height;
-                    mainInfoBg.scaleY = rpPos33;}
+                    @:bypassAccessor mainInfoBg.scaleY = rpPos33;}
                 { var var2632:Float = mainInfo.y + Std.int(this.get_pixelScale() * 3.0);
                     var rpPos34: Float = var2632;
                     mainInfo.posChanged = true;
-                    mainInfo.y = rpPos34; }
+                    @:bypassAccessor mainInfo.y = rpPos34; }
                 if (titleBg != null) {
                     var titleBgScaleY = titleBg.scaleY;
                     if (!titleBg.destroyed && titleBg.lib != null && titleBg.groupName != null && titleBg.frameData != null) {
@@ -3384,13 +3384,13 @@ class NewItemDesc extends h2d.Layers {
                         var2646 = new h2d.col.IPoint();
                         var rpPivot31 = titleBg.pivot;
                         if (!rpPivot31.isUndefined && !rpPivot31.usingFactor) {
-                            var2646.x = -Std.int(titleBg.pivot.coordX + realX5);
-                            var2646.y = -Std.int(titleBg.pivot.coordY + realY9);
+                            @:bypassAccessor var2646.x = -Std.int(titleBg.pivot.coordX + realX5);
+                            @:bypassAccessor var2646.y = -Std.int(titleBg.pivot.coordY + realY9);
                         } else {
                             var rpPivot32 = titleBg.pivot;
                             if (!rpPivot32.isUndefined && rpPivot32.usingFactor) {
-                                var2646.x = -Std.int(realWid10 * titleBg.pivot.centerFactorX + realX5);
-                                var2646.y = -Std.int(realHei10 * titleBg.pivot.centerFactorY + realY9);
+                                @:bypassAccessor var2646.x = -Std.int(realWid10 * titleBg.pivot.centerFactorX + realX5);
+                                @:bypassAccessor var2646.y = -Std.int(realHei10 * titleBg.pivot.centerFactorY + realY9);
                             }
                         }
                     } else {
@@ -3399,13 +3399,13 @@ class NewItemDesc extends h2d.Layers {
                         var2646 = new h2d.col.IPoint();
                         var rpPivot33 = titleBg.pivot;
                         if (!rpPivot33.isUndefined && !rpPivot33.usingFactor) {
-                            var2646.x = -Std.int(titleBg.pivot.coordX);
-                            var2646.y = -Std.int(titleBg.pivot.coordY);
+                            @:bypassAccessor var2646.x = -Std.int(titleBg.pivot.coordX);
+                            @:bypassAccessor var2646.y = -Std.int(titleBg.pivot.coordY);
                         } else {
                             var rpPivot34 = titleBg.pivot;
                             if (!rpPivot34.isUndefined && rpPivot34.usingFactor) {
-                                var2646.x = -Std.int(rawTileWidth4 * titleBg.pivot.centerFactorX);
-                                var2646.y = -Std.int(rawTileHeight8 * titleBg.pivot.centerFactorY);
+                                @:bypassAccessor var2646.x = -Std.int(rawTileWidth4 * titleBg.pivot.centerFactorX);
+                                @:bypassAccessor var2646.y = -Std.int(rawTileHeight8 * titleBg.pivot.centerFactorY);
                             }
                         }
                     }
@@ -3413,7 +3413,7 @@ class NewItemDesc extends h2d.Layers {
                     titleBg.rawTile.dy = var2646.y;
                     titleBg.posChanged = true;
                     var rpPos35: Float = titleBgScaleY + heightDiff / titleBg.rawTile.height;
-                    titleBg.scaleY = rpPos35;
+                    @:bypassAccessor titleBg.scaleY = rpPos35;
                 }
             }
             var mainInfoBgScaleY2: Float = mainInfoBg.scaleY;
@@ -3428,13 +3428,13 @@ class NewItemDesc extends h2d.Layers {
                 var2714 = new h2d.col.IPoint();
                 var rpPivot35 = mainInfoBg.pivot;
                 if (!rpPivot35.isUndefined && !rpPivot35.usingFactor) {
-                    var2714.x = -Std.int(mainInfoBg.pivot.coordX + var253);
-                    var2714.y = -Std.int(mainInfoBg.pivot.coordY + var278);
+                    @:bypassAccessor var2714.x = -Std.int(mainInfoBg.pivot.coordX + var253);
+                    @:bypassAccessor var2714.y = -Std.int(mainInfoBg.pivot.coordY + var278);
                 } else {
                     var rpPivot36 = mainInfoBg.pivot;
                     if (!rpPivot36.isUndefined && rpPivot36.usingFactor) {
-                        var2714.x = -Std.int(var279 * mainInfoBg.pivot.centerFactorX + var253);
-                        var2714.y = -Std.int(realHei11 * mainInfoBg.pivot.centerFactorY + var278);
+                        @:bypassAccessor var2714.x = -Std.int(var279 * mainInfoBg.pivot.centerFactorX + var253);
+                        @:bypassAccessor var2714.y = -Std.int(realHei11 * mainInfoBg.pivot.centerFactorY + var278);
                     }
                 }
             } else {
@@ -3443,13 +3443,13 @@ class NewItemDesc extends h2d.Layers {
                 var2714 = new h2d.col.IPoint();
                 var rpPivot37 = mainInfoBg.pivot;
                 if (!rpPivot37.isUndefined && !rpPivot37.usingFactor) {
-                    var2714.x = -Std.int(mainInfoBg.pivot.coordX);
-                    var2714.y = -Std.int(mainInfoBg.pivot.coordY);
+                    @:bypassAccessor var2714.x = -Std.int(mainInfoBg.pivot.coordX);
+                    @:bypassAccessor var2714.y = -Std.int(mainInfoBg.pivot.coordY);
                 } else {
                     var rpPivot38 = mainInfoBg.pivot;
                     if (!rpPivot38.isUndefined && rpPivot38.usingFactor) {
-                        var2714.x = -Std.int(var253 * mainInfoBg.pivot.centerFactorX);
-                        var2714.y = -Std.int(var278 * mainInfoBg.pivot.centerFactorY);
+                        @:bypassAccessor var2714.x = -Std.int(var253 * mainInfoBg.pivot.centerFactorX);
+                        @:bypassAccessor var2714.y = -Std.int(var278 * mainInfoBg.pivot.centerFactorY);
                     }
                 }
             }
@@ -3463,18 +3463,18 @@ class NewItemDesc extends h2d.Layers {
             var var244 = Std.int(this.get_pixelScale() * 3.0);
             var rpPos36: Float = var244;
             scrollableMask2.posChanged = true;
-            scrollableMask2.x = rpPos36;
+            @:bypassAccessor scrollableMask2.x = rpPos36;
             var rpPos37: Float = lastY;
             scrollableMask2.posChanged = true;
-            scrollableMask2.y = rpPos37; }
+            @:bypassAccessor scrollableMask2.y = rpPos37; }
         this.scrollableContent = new h2d.Layers(this.scrollableMask);
         {     var scrollableContent2: h2d.Layers = this.scrollableContent;
             scrollableContent2.posChanged = true;
             var rpPos38: Float = 0.0;
-            scrollableContent2.x = rpPos38;
+            @:bypassAccessor scrollableContent2.x = rpPos38;
             scrollableContent2.posChanged = true;
             var rpPos39: Float = 0.0;
-            scrollableContent2.y = rpPos39; }
+            @:bypassAccessor scrollableContent2.y = rpPos39; }
         var lastScrollableY: Float = Std.int(this.get_pixelScale() * 2.0);
         var descInfo: Text = null;
         var ii19: tool.InventItem = this.ii;
@@ -3572,7 +3572,7 @@ class NewItemDesc extends h2d.Layers {
                         var93 = enumParam3689;
                         var92 = enumParam3689;
                 }
-                var itemData:{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }=cast dataItem14.byId.get(var92); var tags=(cast itemData.synergy : Array<{ var tag: String; var trigger: Bool; }>); var syIndex=0; while(syIndex<tags.length){var index=syIndex++; var synergy = tags[index];
+                var itemData:Rows.ItemRow2=cast dataItem14.byId.get(var92); var tags=(cast itemData.synergy : Array<{ var tag: String; var trigger: Bool; }>); var syIndex=0; while(syIndex<tags.length){var index=syIndex++; var synergy = tags[index];
                     var93 = SynergyUIHandler.getSynergyIcon(synergy.tag, null);
                     t = t + var93;
                 }
@@ -3582,10 +3582,10 @@ class NewItemDesc extends h2d.Layers {
             var91=descInfo.set_text(t1);
             {         descInfo.posChanged = true;
                 var rpPos40: Float = 0.0;
-                descInfo.x = rpPos40;
+                @:bypassAccessor descInfo.x = rpPos40;
                 var rpPos41: Float = lastScrollableY;
                 descInfo.posChanged = true;
-                descInfo.y = rpPos41; }
+                @:bypassAccessor descInfo.y = rpPos41; }
             lastScrollableY += Std.int(descInfo.get_textHeight() * descInfo.scaleY) + Std.int(this.get_pixelScale() * 3.0);
         }
         var affixBg: HSprite=null;
@@ -3632,7 +3632,7 @@ class NewItemDesc extends h2d.Layers {
             var var2893: Null<Int> = 0;
             var var2894: Null<Float> = cast 1;
             var var25: Null<Float> = cast 1;
-            var zzSmooth4:Null<Bool>=null;         var scrollableContent3: h2d.Object<Dynamic> = this.scrollableContent;
+            var zzSmooth4:Null<Bool>=null;         var scrollableContent3: h2d.Object = this.scrollableContent;
             if (var25 == null) {
                 var25 = 0.0;
             }
@@ -3666,13 +3666,13 @@ class NewItemDesc extends h2d.Layers {
                     var2923 = new h2d.col.IPoint();
                     var rpPivot39 = affixBg.pivot;
                     if (!rpPivot39.isUndefined && !rpPivot39.usingFactor) {
-                        var2923.x = -Std.int(affixBg.pivot.coordX + var278);
-                        var2923.y = -Std.int(affixBg.pivot.coordY + var279);
+                        @:bypassAccessor var2923.x = -Std.int(affixBg.pivot.coordX + var278);
+                        @:bypassAccessor var2923.y = -Std.int(affixBg.pivot.coordY + var279);
                     } else {
                         var rpPivot40 = affixBg.pivot;
                         if (!rpPivot40.isUndefined && rpPivot40.usingFactor) {
-                            var2923.x = -Std.int(realWid11 * affixBg.pivot.centerFactorX + var278);
-                            var2923.y = -Std.int(realHei12 * affixBg.pivot.centerFactorY + var279);
+                            @:bypassAccessor var2923.x = -Std.int(realWid11 * affixBg.pivot.centerFactorX + var278);
+                            @:bypassAccessor var2923.y = -Std.int(realHei12 * affixBg.pivot.centerFactorY + var279);
                         }
                     }
                 } else {
@@ -3681,13 +3681,13 @@ class NewItemDesc extends h2d.Layers {
                     var2923 = new h2d.col.IPoint();
                     var rpPivot41 = affixBg.pivot;
                     if (!rpPivot41.isUndefined && !rpPivot41.usingFactor) {
-                        var2923.x = -Std.int(affixBg.pivot.coordX);
-                        var2923.y = -Std.int(affixBg.pivot.coordY);
+                        @:bypassAccessor var2923.x = -Std.int(affixBg.pivot.coordX);
+                        @:bypassAccessor var2923.y = -Std.int(affixBg.pivot.coordY);
                     } else {
                         var rpPivot42 = affixBg.pivot;
                         if (!rpPivot42.isUndefined && rpPivot42.usingFactor) {
-                            var2923.x = -Std.int(var278 * affixBg.pivot.centerFactorX);
-                            var2923.y = -Std.int(var279 * affixBg.pivot.centerFactorY);
+                            @:bypassAccessor var2923.x = -Std.int(var278 * affixBg.pivot.centerFactorX);
+                            @:bypassAccessor var2923.y = -Std.int(var279 * affixBg.pivot.centerFactorY);
                         }
                     }
                 }
@@ -3695,7 +3695,7 @@ class NewItemDesc extends h2d.Layers {
                 affixBg.rawTile.dy = var2923.y;
                 affixBg.posChanged = true;
                 var rpPos42: Float = var257 / affixBg.rawTile.width;
-                affixBg.scaleX = rpPos42; }
+                @:bypassAccessor affixBg.scaleX = rpPos42; }
             { var var257 = Std.int(this.get_pixelScale() * 56.0);
                 if (!affixBg.destroyed && affixBg.lib != null && affixBg.groupName != null && affixBg.frameData != null) {
                     affixBgFrameData2 = affixBg.frameData;
@@ -3708,13 +3708,13 @@ class NewItemDesc extends h2d.Layers {
                     var3009 = new h2d.col.IPoint();
                     var rpPivot43 = affixBg.pivot;
                     if (!rpPivot43.isUndefined && !rpPivot43.usingFactor) {
-                        var3009.x = -Std.int(affixBg.pivot.coordX + var279);
-                        var3009.y = -Std.int(affixBg.pivot.coordY + realY10);
+                        @:bypassAccessor var3009.x = -Std.int(affixBg.pivot.coordX + var279);
+                        @:bypassAccessor var3009.y = -Std.int(affixBg.pivot.coordY + realY10);
                     } else {
                         var rpPivot44 = affixBg.pivot;
                         if (!rpPivot44.isUndefined && rpPivot44.usingFactor) {
-                            var3009.x = -Std.int(realWid12 * affixBg.pivot.centerFactorX + var279);
-                            var3009.y = -Std.int(realHei13 * affixBg.pivot.centerFactorY + realY10);
+                            @:bypassAccessor var3009.x = -Std.int(realWid12 * affixBg.pivot.centerFactorX + var279);
+                            @:bypassAccessor var3009.y = -Std.int(realHei13 * affixBg.pivot.centerFactorY + realY10);
                         }
                     }
                 } else {
@@ -3723,13 +3723,13 @@ class NewItemDesc extends h2d.Layers {
                     var3009 = new h2d.col.IPoint();
                     var rpPivot45 = affixBg.pivot;
                     if (!rpPivot45.isUndefined && !rpPivot45.usingFactor) {
-                        var3009.x = -Std.int(affixBg.pivot.coordX);
-                        var3009.y = -Std.int(affixBg.pivot.coordY);
+                        @:bypassAccessor var3009.x = -Std.int(affixBg.pivot.coordX);
+                        @:bypassAccessor var3009.y = -Std.int(affixBg.pivot.coordY);
                     } else {
                         var rpPivot46 = affixBg.pivot;
                         if (!rpPivot46.isUndefined && rpPivot46.usingFactor) {
-                            var3009.x = -Std.int(var279 * affixBg.pivot.centerFactorX);
-                            var3009.y = -Std.int(rawTileHeight9 * affixBg.pivot.centerFactorY);
+                            @:bypassAccessor var3009.x = -Std.int(var279 * affixBg.pivot.centerFactorX);
+                            @:bypassAccessor var3009.y = -Std.int(rawTileHeight9 * affixBg.pivot.centerFactorY);
                         }
                     }
                 }
@@ -3737,23 +3737,23 @@ class NewItemDesc extends h2d.Layers {
                 affixBg.rawTile.dy = var3009.y;
                 affixBg.posChanged = true;
                 var rpPos43: Float = var257 / affixBg.rawTile.height;
-                affixBg.scaleY = rpPos43; }
+                @:bypassAccessor affixBg.scaleY = rpPos43; }
             affixBg.alpha = 0.08;
             { var var257 = this.wid;
                 var pixelScale2: Int = Std.int(this.get_pixelScale()); var pos44:Float=var257-pixelScale2;
                 var var3087: Float = lastScrollableY + this.hei - Std.int(this.get_pixelScale());
                 var rpPos44: Float = pos44;
                 affixBg.posChanged = true;
-                affixBg.x = rpPos44;
+                @:bypassAccessor affixBg.x = rpPos44;
                 var rpPos45: Float = var3087;
                 affixBg.posChanged = true;
-                affixBg.y = rpPos45; }
+                @:bypassAccessor affixBg.y = rpPos45; }
             this.colorize(affixBg, 15514148, 12566463, 11714781);
         }
         var var3093: Array<String> = ([] : Array<String>);
         for (var3097 in this.ii.affixes) {
             var dataAffix = Data.affix;
-            if ((cast dataAffix.byId.get(var3097) : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).group != 0 && (cast Data.affix.byId.get(var3097) : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).desc != null) {
+            if ((cast dataAffix.byId.get(var3097) : Rows.AffixRow).group != 0 && (cast Data.affix.byId.get(var3097) : Rows.AffixRow).desc != null) {
                 var3093.push(var3097);
             }
         }
@@ -3777,18 +3777,18 @@ class NewItemDesc extends h2d.Layers {
                     var var3133 = Std.int(this.get_pixelScale() * 6.0);
                     var rpPos46: Float = wid3 - var3133;
                     line.posChanged = true;
-                    line.scaleX = rpPos46; }
+                    @:bypassAccessor line.scaleX = rpPos46; }
                 {             var var278 = this.get_pixelScale();
                     var rpPos47: Float = var278;
                     line.posChanged = true;
-                    line.scaleY = rpPos47; }
+                    @:bypassAccessor line.scaleY = rpPos47; }
                 line.alpha = 0.2;
                 {             line.posChanged = true;
                     var rpPos48: Float = 0.0;
-                    line.x = rpPos48;
+                    @:bypassAccessor line.x = rpPos48;
                     var rpPos49: Float = lastScrollableY;
                     line.posChanged = true;
-                    line.y = rpPos49; }
+                    @:bypassAccessor line.y = rpPos49; }
                 lastScrollableY += Std.int(this.get_pixelScale() * 3.0) + line.scaleY;
             }
             if (this.ii.hasTag("NoAmmoPerk")) {
@@ -3798,10 +3798,10 @@ class NewItemDesc extends h2d.Layers {
                     affixInfo.onResize();}
                 {             affixInfo.posChanged = true;
                     var rpPos50: Float = 0.0;
-                    affixInfo.x = rpPos50;
+                    @:bypassAccessor affixInfo.x = rpPos50;
                     var rpPos51: Float = lastScrollableY;
                     affixInfo.posChanged = true;
-                    affixInfo.y = rpPos51; }
+                    @:bypassAccessor affixInfo.y = rpPos51; }
                 var t = "";
                 fromItem2 = tool.InventItem.fromItem("P_Ammo", null);
                 var rpShortName = false;
@@ -3963,8 +3963,8 @@ class NewItemDesc extends h2d.Layers {
             };
             var affixPriorityCompare: ((String, String) -> Int) = function(a: String, b: String): Int {
                 var bSortPrio: Int;
-                var aSortPrio: Int = (isLegendaryAffix(a) ? 999 : (cast Data.affix.byId.get(a) : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).sortPriority);
-                var bSortPrio:Int = isLegendaryAffix(b) ? 999 : (cast Data.affix.byId.get(b) : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).sortPriority;
+                var aSortPrio: Int = (isLegendaryAffix(a) ? 999 : (cast Data.affix.byId.get(a) : Rows.AffixRow).sortPriority);
+                var bSortPrio:Int = isLegendaryAffix(b) ? 999 : (cast Data.affix.byId.get(b) : Rows.AffixRow).sortPriority;
                 return -Reflect.compare(aSortPrio, bSortPrio);
             };
             var var316: ((String, String) -> Int) = (a, b) -> affixPriorityCompare(a, b);
@@ -3979,10 +3979,10 @@ class NewItemDesc extends h2d.Layers {
                 affixInfo.onResize();
                 {             affixInfo.posChanged = true;
                     var rpPos52: Float = 0.0;
-                    affixInfo.x = rpPos52;
+                    @:bypassAccessor affixInfo.x = rpPos52;
                     var rpPos53: Float = lastScrollableY;
                     affixInfo.posChanged = true;
-                    affixInfo.y = rpPos53; }
+                    @:bypassAccessor affixInfo.y = rpPos53; }
                 var t = "";
                 var hasSynergyIcon = false;
                 if (Main.ME.options.synergyFeedback) {
@@ -4008,23 +4008,23 @@ class NewItemDesc extends h2d.Layers {
                     } else {
                         var dataAffix4 = Data.affix;
                         get8 = dataAffix4.byId.get(k);
-                        var92 = (cast get8 : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).id;
+                        var92 = (cast get8 : Rows.AffixRow).id;
                         if (var92 == "QuadDamage") {
                             icon="{iconAffectQuad@img}";
                         } else {
                             var dataAffix5 = Data.affix;
                             get9 = dataAffix5.byId.get(k);
-                            var92 = (cast get9 : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).id;
+                            var92 = (cast get9 : Rows.AffixRow).id;
                             if (var92 == "DoubleDamage") {
                                 icon="{iconAffectDouble@img}";
                             } else {
                                 var dataAffix6 = Data.affix;
                                 get10 = dataAffix6.byId.get(k);
-                                if ((cast get10 : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).id == "Leech") {
+                                if ((cast get10 : Rows.AffixRow).id == "Leech") {
                                     icon="{iconAffectLeech@img}";
                                 } else {
                                     var dataAffix7 = Data.affix;
-                                    if ((cast dataAffix7.byId.get(k) : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).group == 3) { icon="{iconRare@img}"; } else if(hasSynergyIcon) { icon=""; } else { icon="{iconAffix@img}"; }
+                                    if ((cast dataAffix7.byId.get(k) : Rows.AffixRow).group == 3) { icon="{iconRare@img}"; } else if(hasSynergyIcon) { icon=""; } else { icon="{iconAffix@img}"; }
                                 }
                             }
                         }
@@ -4067,10 +4067,10 @@ class NewItemDesc extends h2d.Layers {
                 var outerHeight = clScroll.get_outerHeight(); var pos55:Float=hei2-outerHeight;
                 var rpPos54: Float = var3419;
                 clScroll.posChanged = true;
-                clScroll.x = rpPos54;
+                @:bypassAccessor clScroll.x = rpPos54;
                 var rpPos55: Float = pos55;
                 clScroll.posChanged = true;
-                clScroll.y = rpPos55;
+                @:bypassAccessor clScroll.y = rpPos55;
                 super.addChild(clScroll);
                 scrollableMask3 = this.scrollableMask;
                 scrollableMask3.height -= clScroll.get_outerHeight();
@@ -4081,7 +4081,7 @@ class NewItemDesc extends h2d.Layers {
             var flowButton: h2d.Flow = new h2d.Flow(null);
             flowButton.set_isVertical(true);
             flowButton.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-            flowButton.set_horizontalAlign(h2d.FlowAlign.Middle);
+            flowButton.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             flowButton.set_paddingTop(Std.int(this.get_pixelScale() * 3.0));
             super.addChild(flowButton);
             flowButton.addChild(new ControlLabel([6],this.buyValue!=null ? GetText.inlineL113(Lang.t,"Acheter",null) : GetText.inlineL113(Lang.t,"Prendre",null),false,null,false,null));
@@ -4093,17 +4093,17 @@ class NewItemDesc extends h2d.Layers {
             flowButton.reflow();
             {         flowButton.posChanged = true;
                 var rpPos56: Float = 0.0;
-                flowButton.x = rpPos56;
+                @:bypassAccessor flowButton.x = rpPos56;
                 var rpPos57: Float = lastY;
                 flowButton.posChanged = true;
-                flowButton.y = rpPos57; }
+                @:bypassAccessor flowButton.y = rpPos57; }
             if (flowButton.get_outerWidth() >= this.wid) {
                 valid = false;
             } else {
                 var3511 = this.wid - flowButton.get_outerWidth() >> 1;
                 var rpPos58: Float = var3511;
                 flowButton.posChanged = true;
-                flowButton.x = rpPos58;
+                @:bypassAccessor flowButton.x = rpPos58;
             }
             this.hei = Std.int(flowButton.y + flowButton.get_outerHeight() + Std.int(this.get_pixelScale() * 2.0));
             if (this.ii.hasAffix("Legendary")) {
@@ -4142,7 +4142,7 @@ class NewItemDesc extends h2d.Layers {
         var ii7: tool.InventItem;
         var dataItem5: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind6: tool.InventItemKind;
-        var var247: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var247: Rows.ItemRow2;
         var var262: String;
         var var273: String;
         var var278: String;
@@ -4150,7 +4150,7 @@ class NewItemDesc extends h2d.Layers {
         var ii8: tool.InventItem;
         var dataItem6: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind7: tool.InventItemKind;
-        var props2: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
+        var props2: Rows.ItemRowProps;
         var var313: String;
         var langT: GetText;
         var ii2: tool.InventItem;
@@ -4161,7 +4161,7 @@ class NewItemDesc extends h2d.Layers {
         var ii9: tool.InventItem;
         var dataItem8: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind9: tool.InventItemKind;
-        var var373: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var373: Rows.ItemRow2;
         var var385: Bool;
         var var398: String;
         var var157: String;
@@ -4285,7 +4285,7 @@ class NewItemDesc extends h2d.Layers {
             }
             ii3._itemData = dataItem.byId.get(var18);
         }
-        var var70: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast ii3._itemData);
+        var var70: Rows.ItemRow2 = (cast ii3._itemData);
         if (var70.group != 4 && var70.group != 5 && var70.group != 6) {
             baseDps = 0;
         } else {
@@ -4337,7 +4337,7 @@ class NewItemDesc extends h2d.Layers {
             }
             ii4._itemData = dataItem2.byId.get(var18);
         }
-        var var99: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast ii4._itemData);
+        var var99: Rows.ItemRow2 = (cast ii4._itemData);
         if (var99.group != 4 && var99.group != 5 && var99.group != 6) {
             critDps = 0;
         } else {
@@ -4389,7 +4389,7 @@ class NewItemDesc extends h2d.Layers {
             }
             ii5._itemData = dataItem3.byId.get(var18);
         }
-        var var129: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast ii5._itemData);
+        var var129: Rows.ItemRow2 = (cast ii5._itemData);
         if (var129.group != 4 && var129.group != 5 && var129.group != 6 || !ii5.hasTag("Shield")) {
             var ii6: tool.InventItem = this.ii;
             if (ii6._itemData == null) {
@@ -4437,7 +4437,7 @@ class NewItemDesc extends h2d.Layers {
                 }
                 ii6._itemData = dataItem4.byId.get(var18);
             }
-            var var193: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast ii6._itemData);
+            var var193: Rows.ItemRow2 = (cast ii6._itemData);
             if (var193.group != 4 && var193.group != 5 && var193.group != 6 || baseDps <= 0) {
                 ii7 = this.ii;
                 if (ii7._itemData == null) {

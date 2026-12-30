@@ -1,0 +1,22 @@
+{
+  // `bash tools/setup_haxe405_libs.sh` installs the compiler and libraries these point at.
+  "haxe.executable": ".haxe-4.0.5/haxe",
+  "haxelib.executable": ".haxe-4.0.5/haxelib",
+  "haxe.configurations": [
+    { "label": "Linux (OpenGL)", "args": ["--cwd", "deadcells", "build.opengl.hxml"] },
+    { "label": "Windows (OpenGL)", "args": ["--cwd", "deadcells", "build.windows.hxml"] }
+  ],
+  "haxe.inlayHints": {
+    "variableTypes": true,
+    "parameterNames": true,
+    "parameterTypes": true,
+    "functionReturnTypes": true
+  },
+  "editor.semanticHighlighting.enabled": true,
+  "search.exclude": {
+    ".haxe-4.0.5": true,
+    ".haxe405-libs": true,
+    ".haxelib": true,
+    "deadcells/dump": true
+  }
+}

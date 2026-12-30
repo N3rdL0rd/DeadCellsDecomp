@@ -24,7 +24,7 @@ class ReplaceItemWithDual extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var wrapper: h2d.Layers;
     public var fb: FlowBox;
-    public var selection: h2d.TileGroup.ScaleGrid;
+    public var selection: h2d.ScaleGrid;
     public var source: Entity;
     public var item: tool.InventItem;
     public var iiBis: tool.InventItem;
@@ -70,7 +70,7 @@ class ReplaceItemWithDual extends Process {
         this.root.addChild(this.fb);
         this.wrapper = new h2d.Layers(this.fb);
         var zzSmooth0: Null<Bool> = null;
-        var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper2: h2d.Object = this.wrapper;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (wrapper2 != null) {
             wrapper2.addChild(hSprite);
@@ -123,7 +123,7 @@ class ReplaceItemWithDual extends Process {
             }
             item3._itemData = dataItem.byId.get(var46);
         }
-        var var172: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item3._itemData);
+        var var172: Rows.ItemRow2 = (cast item3._itemData);
         if (var172.group == 4 || var172.group == 5 || var172.group == 6) {
             var48 = pr.Game.ME.hero.inventory.getEquippedWeaponOn(0);
         } else {
@@ -163,7 +163,7 @@ class ReplaceItemWithDual extends Process {
             }
             item4._itemData = dataItem2.byId.get(var46);
         }
-        var var199: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item4._itemData);
+        var var199: Rows.ItemRow2 = (cast item4._itemData);
         if (var199.group == 4 || var199.group == 5 || var199.group == 6) {
             var55 = pr.Game.ME.hero.inventory.getEquippedWeaponOn(1);
         } else {
@@ -206,7 +206,7 @@ class ReplaceItemWithDual extends Process {
         var var45: Null<Float> = 0.5;
         var var67: Null<Float> = 0.5;
         var zzSmooth1: Null<Bool> = null;
-        var wrapper3: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper3: h2d.Object = this.wrapper;
         if (var67 == null) {
             var67 = 0.0;
         }
@@ -229,7 +229,7 @@ class ReplaceItemWithDual extends Process {
         var var262: Null<Float> = 0.5;
         var var73: Null<Float> = 0.5;
         var zzSmooth2: Null<Bool> = null;
-        var wrapper4: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper4: h2d.Object = this.wrapper;
         if (var73 == null) {
             var73 = 0.0;
         }
@@ -249,12 +249,12 @@ class ReplaceItemWithDual extends Process {
             hSprite2.smooth = zzSmooth2;
         }
         this.redCrossBis = hSprite2;
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
+        this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.wrapper.addChild(this.selection);
         var var287: Null<Float> = 0.5;
         var var83: Null<Float> = 0.5;
         var zzSmooth3: Null<Bool> = null;
-        var wrapper5: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper5: h2d.Object = this.wrapper;
         if (var83 == null) {
             var83 = 0.0;
         }
@@ -277,7 +277,7 @@ class ReplaceItemWithDual extends Process {
         var var303: Null<Float> = 0.5;
         var var88: Null<Float> = 0.5;
         var zzSmooth4: Null<Bool> = null;
-        var wrapper6: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper6: h2d.Object = this.wrapper;
         if (var88 == null) {
             var88 = 0.0;
         }
@@ -300,7 +300,7 @@ class ReplaceItemWithDual extends Process {
         var var319: Null<Float> = 0.5;
         var var93: Null<Float> = 0.5;
         var zzSmooth5: Null<Bool> = null;
-        var wrapper7: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper7: h2d.Object = this.wrapper;
         if (var93 == null) {
             var93 = 0.0;
         }
@@ -323,7 +323,7 @@ class ReplaceItemWithDual extends Process {
         var var335: Null<Float> = 0.5;
         var var99: Null<Float> = 0.5;
         var zzSmooth6: Null<Bool> = null;
-        var wrapper8: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper8: h2d.Object = this.wrapper;
         if (var99 == null) {
             var99 = 0.0;
         }
@@ -416,7 +416,7 @@ class ReplaceItemWithDual extends Process {
             }
             item5._itemData = dataItem3.byId.get(var46);
         }
-        var var444: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item5._itemData);
+        var var444: Rows.ItemRow2 = (cast item5._itemData);
         
         super.createControlLabel(cast ([(cast var115 : { var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }), var121, var123, { acts: [(var444.group != 4 && var444.group != 5 && var444.group != 6 ? 21 : 20)], label: Lang.t.get("Inverser", null), cond: (null : (Void -> Bool)) }, { acts: [14], label: Lang.t.get("Valider", null), cond: () -> this.curDesc != null }, { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         this.curDesc = null;
@@ -427,7 +427,6 @@ class ReplaceItemWithDual extends Process {
         } else {
             var516 = hxd.Window.getInstance().get_height();
         }
-        fb2.posChanged = true;
         fb2.y -= var516;
         this.fControlLabel.alpha = 0.0;
         
@@ -436,7 +435,6 @@ class ReplaceItemWithDual extends Process {
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
@@ -451,11 +449,11 @@ class ReplaceItemWithDual extends Process {
 
     public function onValidate(): Void {
         var var19: String;
-        var var143: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var143: Rows.ItemRow2;
         var curDescIi: tool.InventItem;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
-        var var180: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var180: Rows.ItemRow2;
 
 
 
@@ -597,7 +595,6 @@ class ReplaceItemWithDual extends Process {
 
         tw3.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
         arg0Fb.y = cast(cd2, Float);
     }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
         if (pr.Game.ME != null) {
@@ -627,13 +624,11 @@ class ReplaceItemWithDual extends Process {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.liDesc.x; }, function(_setV: Dynamic): Void {
         var d: NewItemDesc = this.liDesc;
-        d.posChanged = true;
         d.x = cast(_setV, Float);
     }, null, xLeft, 200.0);
         var tw3: Tweenie = this.tw;
         _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.riDesc.x; }, function(_setV: Dynamic): Void {
         var d: NewItemDesc = this.riDesc;
-        d.posChanged = true;
         d.x = cast(_setV, Float);
     }, null, xRight, 200.0);
         var item3: tool.InventItem = this.item;
@@ -670,7 +665,7 @@ class ReplaceItemWithDual extends Process {
             }
             item3._itemData = dataItem.byId.get(var19);
         }
-        var var126: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item3._itemData);
+        var var126: Rows.ItemRow2 = (cast item3._itemData);
         if (var126.group != 4 && var126.group != 5 && var126.group != 6) {
             itemLeft = pr.Game.ME.hero.inventory.getActiveOn(1);
         } else {
@@ -710,7 +705,7 @@ class ReplaceItemWithDual extends Process {
             }
             item4._itemData = dataItem2.byId.get(var19);
         }
-        var var158: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item4._itemData);
+        var var158: Rows.ItemRow2 = (cast item4._itemData);
         if (var158.group != 4 && var158.group != 5 && var158.group != 6) {
             itemRight = pr.Game.ME.hero.inventory.getActiveOn(0);
         } else {
@@ -763,19 +758,17 @@ class ReplaceItemWithDual extends Process {
         if (this.curDesc == null) {
             nextSelX = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).x;
             nextSelY = this.selection.parent.globalToLocal(this.niDesc.localToGlobal(null)).y;
-            var selection3: h2d.TileGroup.ScaleGrid = this.selection;
+            var selection3: h2d.ScaleGrid = this.selection;
             var var68: Float = nextSelX - Std.int(this.get_pixelScale() * 4.0);
             var var73: Float = nextSelY - Std.int(this.get_pixelScale() * 4.0);
-            selection3.posChanged = true;
             selection3.x = var68;
-            selection3.posChanged = true;
             selection3.y = var73;
-            var selection4: h2d.TileGroup.ScaleGrid = this.selection;
+            var selection4: h2d.ScaleGrid = this.selection;
             var niDescWid: Int = this.niDesc.wid;
             var var32: Int = Std.int(this.get_pixelScale() * 7.0);
             var pixelScale: Float = this.get_pixelScale();
             selection4.set_width(Std.int((niDescWid + var32) / pixelScale));
-            var selection2: h2d.TileGroup.ScaleGrid = this.selection;
+            var selection2: h2d.ScaleGrid = this.selection;
             var niDescHei: Int = this.niDesc.hei;
             var var33: Int = Std.int(this.get_pixelScale() * 7.0);
             var pixelScale2: Float = this.get_pixelScale();
@@ -797,19 +790,17 @@ class ReplaceItemWithDual extends Process {
         this.niBisDesc.set_visible(true);
         nextSelX = this.selection.parent.globalToLocal(this.curDesc.localToGlobal(null)).x;
         nextSelY = this.selection.parent.globalToLocal(this.curDesc.localToGlobal(null)).y;
-        var selection5: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection5: h2d.ScaleGrid = this.selection;
         var var156: Float = nextSelX - Std.int(this.get_pixelScale() * 4.0);
         var var163: Float = nextSelY - Std.int(this.get_pixelScale() * 4.0);
-        selection5.posChanged = true;
         selection5.x = var156;
-        selection5.posChanged = true;
         selection5.y = var163;
-        var selection6: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection6: h2d.ScaleGrid = this.selection;
         var curDescWid: Int = this.curDesc.wid;
         var var173: Int = Std.int(this.get_pixelScale() * 7.0);
         var pixelScale3: Float = this.get_pixelScale();
         selection6.set_width(Std.int((curDescWid + var173) / pixelScale3));
-        var selection7: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection7: h2d.ScaleGrid = this.selection;
         var curDescHei: Int = this.curDesc.hei;
         var var188: Int = Std.int(this.get_pixelScale() * 7.0);
         var pixelScale4: Float = this.get_pixelScale();
@@ -817,10 +808,8 @@ class ReplaceItemWithDual extends Process {
         var offDesc: NewItemDesc = (this.curDesc == this.liDesc ? this.riDesc : this.liDesc);
         if (instant) {
             var niDesc2: NewItemDesc = this.niDesc;
-            niDesc2.posChanged = true;
             niDesc2.x = this.curDesc.x;
             var niBisDesc2: NewItemDesc = this.niBisDesc;
-            niBisDesc2.posChanged = true;
             niBisDesc2.x = offDesc.x;
             this.riDesc.alpha = this.liDesc.alpha = 0.5;
             if (this.riDesc != this.curDesc) {
@@ -844,7 +833,6 @@ class ReplaceItemWithDual extends Process {
 
             var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.niDesc.x; }, function(_setV: Dynamic) {
         var arg0NiDesc: NewItemDesc = this.niDesc;
-        arg0NiDesc.posChanged = true;
         arg0NiDesc.x = cast(_setV, Float);
     }, null, curDescX, cast(v02, Float) * 1000.0);
             var tw3: Tweenie = this.tw;
@@ -861,7 +849,6 @@ class ReplaceItemWithDual extends Process {
 
             _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.niBisDesc.x; }, function(_setV: Dynamic) {
         var arg0NiBisDesc: NewItemDesc = this.niBisDesc;
-        arg0NiBisDesc.posChanged = true;
         arg0NiBisDesc.x = cast(_setV, Float);
     }, null, offDescX, cast(v03, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
@@ -892,14 +879,10 @@ class ReplaceItemWithDual extends Process {
             _tween = Tweenie.inlineL357(tw5, function(): Dynamic { return this.riDesc.alpha; }, function(_setV: Dynamic): Void { this.riDesc.alpha = cast(_setV, Float); }, null, var271, cast(v05, Float) * 1000.0);
         }
         var redCross2: HSprite = this.redCross;
-        redCross2.posChanged = true;
         redCross2.x = this.curDesc.x + (this.curDesc.wid >> 1);
-        redCross2.posChanged = true;
         redCross2.y = this.curDesc.y + (this.curDesc.hei >> 1);
         var redCrossBis2: HSprite = this.redCrossBis;
-        redCrossBis2.posChanged = true;
         redCrossBis2.x = offDesc.x + (offDesc.wid >> 1);
-        redCrossBis2.posChanged = true;
         redCrossBis2.y = offDesc.y + (offDesc.hei >> 1);
         this.showArrow();
     }
@@ -912,21 +895,17 @@ class ReplaceItemWithDual extends Process {
         cd2._setCd(197132288, ReplaceItemWithDual.tArrow * this.cd.baseFps, false, null);
         var m: Int = 15;
         var arrowDown2: HSprite = this.arrowDown;
-        arrowDown2.posChanged = true;
         arrowDown2.x = this.curDesc.x + this.curDesc.wid * 0.5;
         this.tw.create_(function(): Dynamic { return this.arrowDown.y; }, function(_setV: Dynamic) {
         var arg0ArrowDown: HSprite = this.arrowDown;
-        arg0ArrowDown.posChanged = true;
         arg0ArrowDown.y = cast(_setV, Float);
     }, (this.fb.get_innerHeight() >> 1) - Std.int(this.get_pixelScale() * m), (this.fb.get_innerHeight() >> 1) + Std.int(this.get_pixelScale() * m), TType.TLinear, ReplaceItemWithDual.tArrow * 1000.0);
         this.tw.create_(function(): Dynamic { return this.arrowDown.alpha; }, function(_setV: Dynamic): Void { this.arrowDown.alpha = cast(_setV, Float); }, 0, 1.0, TType.TLinear, ReplaceItemWithDual.tArrow * 1000.0);
         var offDesc: NewItemDesc = (this.curDesc == this.liDesc ? this.riDesc : this.liDesc);
         var arrowDownBis2: HSprite = this.arrowDownBis;
-        arrowDownBis2.posChanged = true;
         arrowDownBis2.x = offDesc.x + offDesc.wid * 0.5;
         this.tw.create_(function(): Dynamic { return this.arrowDownBis.y; }, function(_setV: Dynamic) {
         var arg0ArrowDownBis: HSprite = this.arrowDownBis;
-        arg0ArrowDownBis.posChanged = true;
         arg0ArrowDownBis.y = cast(_setV, Float);
     }, (this.fb.get_innerHeight() >> 1) - Std.int(this.get_pixelScale() * m), (this.fb.get_innerHeight() >> 1) + Std.int(this.get_pixelScale() * m), TType.TLinear, ReplaceItemWithDual.tArrow * 1000.0);
         this.tw.create_(function(): Dynamic { return this.arrowDownBis.alpha; }, function(_setV: Dynamic): Void { this.arrowDownBis.alpha = cast(_setV, Float); }, 0, 1.0, TType.TLinear, ReplaceItemWithDual.tArrow * 1000.0);
@@ -957,7 +936,7 @@ class ReplaceItemWithDual extends Process {
             var2 = 0.0;
         }
         var circleLeft: HSprite = new HSprite(Assets.fx, "fxHalo", 0);
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         if (zzParent0 != null) {
             zzParent0.addChild(circleLeft);
         }
@@ -970,17 +949,13 @@ class ReplaceItemWithDual extends Process {
         if (zzSmooth7 != null) {
             circleLeft.smooth = zzSmooth7;
         }
-        circleLeft.posChanged = true;
         circleLeft.scaleX = 0.0;
-        circleLeft.posChanged = true;
         circleLeft.scaleY = 0.0;
         var arg0Wrapper: h2d.Layers = self.wrapper;
         arg0Wrapper.addChildAt(circleLeft, (self.wrapper.getChildIndex(self.arrowLeft) - 1));
         var arrowLeftX: Float = self.arrowLeft.x;
         var arrowLeftY: Float = self.arrowLeft.y;
-        circleLeft.posChanged = true;
         circleLeft.x = arrowLeftX;
-        circleLeft.posChanged = true;
         circleLeft.y = arrowLeftY;
         var var52: Null<Float> = 0.5;
         var var24: Null<Float> = 0.5;
@@ -991,7 +966,7 @@ class ReplaceItemWithDual extends Process {
             var52 = 0.0;
         }
         var circleRight: HSprite = new HSprite(Assets.fx, "fxHalo", 0);
-        var zzParent1: h2d.Object<Dynamic> = null;
+        var zzParent1: h2d.Object = null;
         if (zzParent1 != null) {
             zzParent1.addChild(circleRight);
         }
@@ -1004,17 +979,13 @@ class ReplaceItemWithDual extends Process {
         if (zzSmooth8 != null) {
             circleRight.smooth = zzSmooth8;
         }
-        circleRight.posChanged = true;
         circleRight.scaleX = 0.0;
-        circleRight.posChanged = true;
         circleRight.scaleY = 0.0;
         var arg0Wrapper2: h2d.Layers = self.wrapper;
         arg0Wrapper2.addChildAt(circleRight, (self.wrapper.getChildIndex(self.arrowLeft) - 1));
         var arrowRightX: Float = self.arrowRight.x;
         var arrowRightY: Float = self.arrowRight.y;
-        circleRight.posChanged = true;
         circleRight.x = arrowRightX;
-        circleRight.posChanged = true;
         circleRight.y = arrowRightY;
         self.createChildProcess(function(__lam0: Pkg_libs_Process): Void {
             var var2: HSprite = circleLeft;
@@ -1023,19 +994,15 @@ class ReplaceItemWithDual extends Process {
             var11.alpha -= 0.075 * self.tmod;
             var var18: HSprite = circleLeft;
             var var24: Float = var18.scaleX + 0.1 * self.tmod;
-            var18.posChanged = true;
             var18.scaleX = var24;
             var var25: HSprite = circleLeft;
             var var31: Float = var25.scaleY + 0.1 * self.tmod;
-            var25.posChanged = true;
             var25.scaleY = var31;
             var var33: HSprite = circleRight;
             var var39: Float = var33.scaleX + 0.1 * self.tmod;
-            var33.posChanged = true;
             var33.scaleX = var39;
             var var41: HSprite = circleRight;
             var var47: Float = var41.scaleY + 0.1 * self.tmod;
-            var41.posChanged = true;
             var41.scaleY = var47;
             var alpha2: Float = circleLeft.alpha;
             if (!(0.0 >= alpha2)) {
@@ -1070,10 +1037,8 @@ class ReplaceItemWithDual extends Process {
     }
 
     public override function onResize(): Void {
-        inline function setPos(o: h2d.Object<Dynamic>, x: Float, y: Float): Void {
-            o.posChanged = true;
+        inline function setPos(o: h2d.Object, x: Float, y: Float): Void {
             o.x = x;
-            o.posChanged = true;
             o.y = y;
         }
         super.onResize();
@@ -1085,11 +1050,9 @@ class ReplaceItemWithDual extends Process {
         var wid: Int = Std.int(this.liDesc.wid + this.riDesc.wid + Std.int(this.get_pixelScale() * 10.0));
         var hei: Int = Std.int(this.riDesc.hei + this.niDesc.hei + Std.int(this.get_pixelScale() * 10.0));
         var line2: HSprite = this.line;
-        line2.posChanged = true;
         line2.scaleX = wid;
         var line4: HSprite = this.line;
         var pixelScale: Float = this.get_pixelScale();
-        line4.posChanged = true;
         line4.scaleY = pixelScale;
         var line5: HSprite = this.line;
         var line3: HSprite = this.line;
@@ -1131,118 +1094,85 @@ class ReplaceItemWithDual extends Process {
                 setPos(line5, 0.0, Std.int(hei - line3.rawTile.height * this.line.scaleY) >> 1);
         var redCross2: HSprite = this.redCross;
         var pixelScale2: Float = this.get_pixelScale();
-        redCross2.posChanged = true;
         redCross2.scaleX = pixelScale2;
-        redCross2.posChanged = true;
         redCross2.scaleY = pixelScale2;
         var redCrossBis2: HSprite = this.redCrossBis;
         var pixelScale3: Float = this.get_pixelScale();
-        redCrossBis2.posChanged = true;
         redCrossBis2.scaleX = pixelScale3;
-        redCrossBis2.posChanged = true;
         redCrossBis2.scaleY = pixelScale3;
         var arrowDown2: HSprite = this.arrowDown;
         var pixelScale4: Float = this.get_pixelScale();
-        arrowDown2.posChanged = true;
         arrowDown2.scaleX = pixelScale4;
-        arrowDown2.posChanged = true;
         arrowDown2.scaleY = pixelScale4;
         var arrowDownBis2: HSprite = this.arrowDownBis;
         var pixelScale5: Float = this.get_pixelScale();
-        arrowDownBis2.posChanged = true;
         arrowDownBis2.scaleX = pixelScale5;
-        arrowDownBis2.posChanged = true;
         arrowDownBis2.scaleY = pixelScale5;
         var arrowLeft2: HSprite = this.arrowLeft;
         var pixelScale6: Float = this.get_pixelScale();
-        arrowLeft2.posChanged = true;
         arrowLeft2.scaleX = pixelScale6;
-        arrowLeft2.posChanged = true;
         arrowLeft2.scaleY = pixelScale6;
         var arrowRight2: HSprite = this.arrowRight;
         var pixelScale7: Float = this.get_pixelScale();
-        arrowRight2.posChanged = true;
         arrowRight2.scaleX = pixelScale7;
-        arrowRight2.posChanged = true;
         arrowRight2.scaleY = pixelScale7;
         var arrowRight3: HSprite = this.arrowRight;
-        arrowRight3.posChanged = true;
         arrowRight3.scaleX *= -1.0;
         var liDesc2: NewItemDesc = this.liDesc;
         var var203: Float = (wid >> 1) - this.liDesc.wid - Std.int(this.get_pixelScale() * 2.0);
         var var210: Int = Std.int(this.get_pixelScale() * 3.0);
-        liDesc2.posChanged = true;
         liDesc2.x = var203;
-        liDesc2.posChanged = true;
         liDesc2.y = (hei >> 1) + var210;
         var riDesc2: NewItemDesc = this.riDesc;
         var var222: Int = Std.int(this.get_pixelScale() * 2.0);
-        riDesc2.posChanged = true;
         riDesc2.x = (wid >> 1) + var222;
-        riDesc2.posChanged = true;
         riDesc2.y = this.liDesc.y;
         var niDesc2: NewItemDesc = this.niDesc;
         var var234: Float = wid - this.niDesc.wid >> 1;
         var var239: Int = (hei >> 1) - this.niDesc.hei;
         var var244: Int = Std.int(this.get_pixelScale() * 3.0);
-        niDesc2.posChanged = true;
         niDesc2.x = var234;
-        niDesc2.posChanged = true;
         niDesc2.y = var239 - var244;
         var niBisDesc2: NewItemDesc = this.niBisDesc;
         var var255: Float = wid - this.niDesc.wid >> 1;
         var var260: Int = (hei >> 1) - this.niDesc.hei;
         var var265: Int = Std.int(this.get_pixelScale() * 3.0);
-        niBisDesc2.posChanged = true;
         niBisDesc2.x = var255;
-        niBisDesc2.posChanged = true;
         niBisDesc2.y = var260 - var265;
         this.niBisDesc.set_visible(false);
         var arrowLeft3: HSprite = this.arrowLeft;
         var var293: Float = this.niDesc.x - Std.int(this.get_pixelScale() * 30.0) + Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
-        arrowLeft3.posChanged = true;
         arrowLeft3.x = var293;
-        arrowLeft3.posChanged = true;
         arrowLeft3.y = this.niDesc.y + (this.niDesc.hei >> 1);
         var arrowRight4: HSprite = this.arrowRight;
         var var329: Float = this.niDesc.x + this.niDesc.wid + Std.int(this.get_pixelScale() * 30.0) - Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
-        arrowRight4.posChanged = true;
         arrowRight4.x = var329;
-        arrowRight4.posChanged = true;
         arrowRight4.y = this.niDesc.y + (this.niDesc.hei >> 1);
         var liInter2: h2d.Interactive = this.liInter;
-        liInter2.posChanged = true;
         liInter2.x = this.liDesc.x;
-        liInter2.posChanged = true;
         liInter2.y = this.liDesc.y;
         this.liInter.width = this.liDesc.wid;
         this.liInter.height = this.liDesc.hei;
         var riInter2: h2d.Interactive = this.riInter;
-        riInter2.posChanged = true;
         riInter2.x = this.riDesc.x;
-        riInter2.posChanged = true;
         riInter2.y = this.riDesc.y;
         this.riInter.width = this.riDesc.wid;
         this.riInter.height = this.riDesc.hei;
-        var selection2: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection2: h2d.ScaleGrid = this.selection;
         var pixelScale8: Float = this.get_pixelScale();
-        selection2.posChanged = true;
         selection2.scaleX = pixelScale8;
-        selection2.posChanged = true;
         selection2.scaleY = pixelScale8;
         this.select(this.curDesc, true);
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
         var var385: Float = Std.int(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - wid) >> 1;
         var var392: Int = Std.int(this.fControlLabel.y - hei) >> 1;
-        fb2.posChanged = true;
         fb2.x = var385;
-        fb2.posChanged = true;
         fb2.y = var392;
     }
 
     public override function update(): Void {
-        var var1769: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var1769: Rows.ItemRow2;
         var parent5: tool.Controller;
         var var1816: Int;
         var var1826: Bool;
@@ -1292,17 +1222,14 @@ class ReplaceItemWithDual extends Process {
                 if ((((niDesc2.scrollableMask == null ? false : niDesc2.scrollableContentHeight > niDesc2.scrollableMask.height)) : Bool)) {
                     var scrollableContent2: h2d.Layers = niDesc2.scrollableContent;
                     var var454: Float = scrollableContent2.y - Std.int(niDesc2.get_pixelScale() * 5.0);
-                    scrollableContent2.posChanged = true;
                     scrollableContent2.y = var454;
                     var scrollableContentY: Float = niDesc2.scrollableContent.y;
                     if (scrollableContentY > 0.0) {
                         var scrollableContent3: h2d.Layers = niDesc2.scrollableContent;
-                        scrollableContent3.posChanged = true;
                         scrollableContent3.y = 0.0;
                     }
                     if (((niDesc2.scrollableContent.y + niDesc2.scrollableContentHeight) : Float) < niDesc2.scrollableMask.height) {
                         var scrollableContent4: h2d.Layers = niDesc2.scrollableContent;
-                        scrollableContent4.posChanged = true;
                         scrollableContent4.y = niDesc2.scrollableMask.height - niDesc2.scrollableContentHeight;
                     }
                 }
@@ -1310,17 +1237,14 @@ class ReplaceItemWithDual extends Process {
                 if ((((niBisDesc2.scrollableMask == null ? false : niBisDesc2.scrollableContentHeight > niBisDesc2.scrollableMask.height)) : Bool)) {
                     var scrollableContent5: h2d.Layers = niBisDesc2.scrollableContent;
                     var var490: Float = scrollableContent5.y - Std.int(niBisDesc2.get_pixelScale() * 5.0);
-                    scrollableContent5.posChanged = true;
                     scrollableContent5.y = var490;
                     var scrollableContentY2: Float = niBisDesc2.scrollableContent.y;
                     if (scrollableContentY2 > 0.0) {
                         var scrollableContent6: h2d.Layers = niBisDesc2.scrollableContent;
-                        scrollableContent6.posChanged = true;
                         scrollableContent6.y = 0.0;
                     }
                     if (((niBisDesc2.scrollableContent.y + niBisDesc2.scrollableContentHeight) : Float) < niBisDesc2.scrollableMask.height) {
                         var scrollableContent7: h2d.Layers = niBisDesc2.scrollableContent;
-                        scrollableContent7.posChanged = true;
                         scrollableContent7.y = niBisDesc2.scrollableMask.height - niBisDesc2.scrollableContentHeight;
                     }
                 }
@@ -1328,17 +1252,14 @@ class ReplaceItemWithDual extends Process {
                 if ((((liDesc2.scrollableMask == null ? false : liDesc2.scrollableContentHeight > liDesc2.scrollableMask.height)) : Bool)) {
                     var scrollableContent8: h2d.Layers = liDesc2.scrollableContent;
                     var var526: Float = scrollableContent8.y - Std.int(liDesc2.get_pixelScale() * 5.0);
-                    scrollableContent8.posChanged = true;
                     scrollableContent8.y = var526;
                     var scrollableContentY3: Float = liDesc2.scrollableContent.y;
                     if (scrollableContentY3 > 0.0) {
                         var scrollableContent9: h2d.Layers = liDesc2.scrollableContent;
-                        scrollableContent9.posChanged = true;
                         scrollableContent9.y = 0.0;
                     }
                     if (((liDesc2.scrollableContent.y + liDesc2.scrollableContentHeight) : Float) < liDesc2.scrollableMask.height) {
                         var scrollableContent10: h2d.Layers = liDesc2.scrollableContent;
-                        scrollableContent10.posChanged = true;
                         scrollableContent10.y = liDesc2.scrollableMask.height - liDesc2.scrollableContentHeight;
                     }
                 }
@@ -1346,17 +1267,14 @@ class ReplaceItemWithDual extends Process {
                 if ((((riDesc2.scrollableMask == null ? false : riDesc2.scrollableContentHeight > riDesc2.scrollableMask.height)) : Bool)) {
                     var scrollableContent11: h2d.Layers = riDesc2.scrollableContent;
                     var var562: Float = scrollableContent11.y - Std.int(riDesc2.get_pixelScale() * 5.0);
-                    scrollableContent11.posChanged = true;
                     scrollableContent11.y = var562;
                     var scrollableContentY4: Float = riDesc2.scrollableContent.y;
                     if (scrollableContentY4 > 0.0) {
                         var scrollableContent12: h2d.Layers = riDesc2.scrollableContent;
-                        scrollableContent12.posChanged = true;
                         scrollableContent12.y = 0.0;
                     }
                     if (((riDesc2.scrollableContent.y + riDesc2.scrollableContentHeight) : Float) < riDesc2.scrollableMask.height) {
                         var scrollableContent13: h2d.Layers = riDesc2.scrollableContent;
-                        scrollableContent13.posChanged = true;
                         scrollableContent13.y = riDesc2.scrollableMask.height - riDesc2.scrollableContentHeight;
                     }
                 }
@@ -1386,17 +1304,14 @@ class ReplaceItemWithDual extends Process {
                 if ((((niDesc3.scrollableMask == null ? false : niDesc3.scrollableContentHeight > niDesc3.scrollableMask.height)) : Bool)) {
                     var scrollableContent14: h2d.Layers = niDesc3.scrollableContent;
                     var var973: Float = scrollableContent14.y + Std.int(niDesc3.get_pixelScale() * 5.0);
-                    scrollableContent14.posChanged = true;
                     scrollableContent14.y = var973;
                     var scrollableContentY5: Float = niDesc3.scrollableContent.y;
                     if (scrollableContentY5 > 0.0) {
                         var scrollableContent15: h2d.Layers = niDesc3.scrollableContent;
-                        scrollableContent15.posChanged = true;
                         scrollableContent15.y = 0.0;
                     }
                     if (((niDesc3.scrollableContent.y + niDesc3.scrollableContentHeight) : Float) < niDesc3.scrollableMask.height) {
                         var scrollableContent16: h2d.Layers = niDesc3.scrollableContent;
-                        scrollableContent16.posChanged = true;
                         scrollableContent16.y = niDesc3.scrollableMask.height - niDesc3.scrollableContentHeight;
                     }
                 }
@@ -1404,17 +1319,14 @@ class ReplaceItemWithDual extends Process {
                 if ((((niBisDesc3.scrollableMask == null ? false : niBisDesc3.scrollableContentHeight > niBisDesc3.scrollableMask.height)) : Bool)) {
                     var scrollableContent17: h2d.Layers = niBisDesc3.scrollableContent;
                     var var1009: Float = scrollableContent17.y + Std.int(niBisDesc3.get_pixelScale() * 5.0);
-                    scrollableContent17.posChanged = true;
                     scrollableContent17.y = var1009;
                     var scrollableContentY6: Float = niBisDesc3.scrollableContent.y;
                     if (scrollableContentY6 > 0.0) {
                         var scrollableContent18: h2d.Layers = niBisDesc3.scrollableContent;
-                        scrollableContent18.posChanged = true;
                         scrollableContent18.y = 0.0;
                     }
                     if (((niBisDesc3.scrollableContent.y + niBisDesc3.scrollableContentHeight) : Float) < niBisDesc3.scrollableMask.height) {
                         var scrollableContent19: h2d.Layers = niBisDesc3.scrollableContent;
-                        scrollableContent19.posChanged = true;
                         scrollableContent19.y = niBisDesc3.scrollableMask.height - niBisDesc3.scrollableContentHeight;
                     }
                 }
@@ -1422,17 +1334,14 @@ class ReplaceItemWithDual extends Process {
                 if ((((liDesc3.scrollableMask == null ? false : liDesc3.scrollableContentHeight > liDesc3.scrollableMask.height)) : Bool)) {
                     var scrollableContent20: h2d.Layers = liDesc3.scrollableContent;
                     var var1045: Float = scrollableContent20.y + Std.int(liDesc3.get_pixelScale() * 5.0);
-                    scrollableContent20.posChanged = true;
                     scrollableContent20.y = var1045;
                     var scrollableContentY7: Float = liDesc3.scrollableContent.y;
                     if (scrollableContentY7 > 0.0) {
                         var scrollableContent21: h2d.Layers = liDesc3.scrollableContent;
-                        scrollableContent21.posChanged = true;
                         scrollableContent21.y = 0.0;
                     }
                     if (((liDesc3.scrollableContent.y + liDesc3.scrollableContentHeight) : Float) < liDesc3.scrollableMask.height) {
                         var scrollableContent22: h2d.Layers = liDesc3.scrollableContent;
-                        scrollableContent22.posChanged = true;
                         scrollableContent22.y = liDesc3.scrollableMask.height - liDesc3.scrollableContentHeight;
                     }
                 }
@@ -1440,17 +1349,14 @@ class ReplaceItemWithDual extends Process {
                 if ((((riDesc3.scrollableMask == null ? false : riDesc3.scrollableContentHeight > riDesc3.scrollableMask.height)) : Bool)) {
                     var scrollableContent23: h2d.Layers = riDesc3.scrollableContent;
                     var var1081: Float = scrollableContent23.y + Std.int(riDesc3.get_pixelScale() * 5.0);
-                    scrollableContent23.posChanged = true;
                     scrollableContent23.y = var1081;
                     var scrollableContentY8: Float = riDesc3.scrollableContent.y;
                     if (scrollableContentY8 > 0.0) {
                         var scrollableContent24: h2d.Layers = riDesc3.scrollableContent;
-                        scrollableContent24.posChanged = true;
                         scrollableContent24.y = 0.0;
                     }
                     if (((riDesc3.scrollableContent.y + riDesc3.scrollableContentHeight) : Float) < riDesc3.scrollableMask.height) {
                         var scrollableContent25: h2d.Layers = riDesc3.scrollableContent;
-                        scrollableContent25.posChanged = true;
                         scrollableContent25.y = riDesc3.scrollableMask.height - riDesc3.scrollableContentHeight;
                     }
                 }
@@ -1501,7 +1407,6 @@ class ReplaceItemWithDual extends Process {
                                 var tw3: Tweenie = this.tw;
                                 tw3.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
                                     var arg0Fb: FlowBox = this.fb;
-                                    arg0Fb.posChanged = true;
                                     arg0Fb.y = cast(var1, Float);
                                 }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                                 if (pr.Game.ME != null) {
@@ -1580,7 +1485,6 @@ class ReplaceItemWithDual extends Process {
                             var tw5: Tweenie = this.tw;
                             tw5.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
                                 var arg0Fb: FlowBox = this.fb;
-                                arg0Fb.posChanged = true;
                                 arg0Fb.y = cast(var1, Float);
                             }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                             if (pr.Game.ME != null) {
@@ -1612,15 +1516,11 @@ class ReplaceItemWithDual extends Process {
         this.selection.alpha = 0.8 + var31;
         var arrowLeft2: HSprite = this.arrowLeft;
         var var45: Float = this.niDesc.x - Std.int(this.get_pixelScale() * 50.0) + Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
-        arrowLeft2.posChanged = true;
         arrowLeft2.x = var45;
-        arrowLeft2.posChanged = true;
         arrowLeft2.y = this.niDesc.y + (this.niDesc.hei >> 1);
         var arrowRight2: HSprite = this.arrowRight;
         var var79: Float = this.niDesc.x + this.niDesc.wid + Std.int(this.get_pixelScale() * 50.0) - Math.cos(this.ftime * 0.1) * Std.int(this.get_pixelScale() * 5.0);
-        arrowRight2.posChanged = true;
         arrowRight2.x = var79;
-        arrowRight2.posChanged = true;
         arrowRight2.y = this.niDesc.y + (this.niDesc.hei >> 1);
     }
 
@@ -1631,19 +1531,15 @@ class ReplaceItemWithDual extends Process {
         var11.alpha -= 0.075 * (switch (arg0) { case __ClosureCtx_24252.Ctx(__param, _, _): __param; }).tmod;
         var var18: HSprite = (switch (arg0) { case __ClosureCtx_24252.Ctx(_, __param, _): __param; });
         var var24: Float = var18.scaleX + 0.1 * (switch (arg0) { case __ClosureCtx_24252.Ctx(__param, _, _): __param; }).tmod;
-        var18.posChanged = true;
         var18.scaleX = var24;
         var var25: HSprite = (switch (arg0) { case __ClosureCtx_24252.Ctx(_, __param, _): __param; });
         var var31: Float = var25.scaleY + 0.1 * (switch (arg0) { case __ClosureCtx_24252.Ctx(__param, _, _): __param; }).tmod;
-        var25.posChanged = true;
         var25.scaleY = var31;
         var var33: HSprite = (switch (arg0) { case __ClosureCtx_24252.Ctx(_, _, __param): __param; });
         var var39: Float = var33.scaleX + 0.1 * (switch (arg0) { case __ClosureCtx_24252.Ctx(__param, _, _): __param; }).tmod;
-        var33.posChanged = true;
         var33.scaleX = var39;
         var var41: HSprite = (switch (arg0) { case __ClosureCtx_24252.Ctx(_, _, __param): __param; });
         var var47: Float = var41.scaleY + 0.1 * (switch (arg0) { case __ClosureCtx_24252.Ctx(__param, _, _): __param; }).tmod;
-        var41.posChanged = true;
         var41.scaleY = var47;
         var alpha2: Float = (switch (arg0) { case __ClosureCtx_24252.Ctx(_, __param, _): __param; }).alpha;
         if (!(0.0 >= alpha2)) {

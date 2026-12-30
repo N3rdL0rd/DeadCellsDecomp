@@ -43,11 +43,9 @@ class EnterModifiedGiantRoom extends GameCinematic {
             var var81: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var nameBossTxt3: Text = this.nameBossTxt;
             var var89: Int = Std.int(var81 - Std.int(nameBossTxt3.get_textWidth() * nameBossTxt3.scaleX)) >> 1;
-            nameBossTxt4.posChanged = true;
             nameBossTxt4.x = var89;
             var nameBossTxt5: Text = this.nameBossTxt;
             var var96: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            nameBossTxt5.posChanged = true;
             nameBossTxt5.y = var96 * 0.18;
             this.nameBossTxt.alpha = 0.0;
             this.nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));

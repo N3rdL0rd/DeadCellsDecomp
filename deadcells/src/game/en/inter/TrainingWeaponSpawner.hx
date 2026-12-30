@@ -14,20 +14,16 @@ import ui.sel.FreeWeaponSelector;
 class TrainingWeaponSpawner extends en.Interactive {
     public static var lootGen: level.LootGen;
     public static var __eclids: Array<Int> = [25963, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.TrainingWeaponSpawner);
-
     public var isActivated: Bool;
     public var spawnHeight: Int;
     public var tier: String;
     public var color: Int;
-    public var spawnedItems: Array<en.inter.ItemDrop>;
-    public var maxItemSpawned: Int;
+    public var spawnedItems: Array<en.inter.ItemDrop> = ([] : Array<en.inter.ItemDrop>);
+    public var maxItemSpawned: Int = 2;
     public var baseSeed: Int;
     public var rseed: Rand;
 
     public function new(lvl: pr.Level, x: Int, y: Int, seed: Int, tier: String, spawnHei: Int = 0) {
-        this.maxItemSpawned = 2;
-        this.spawnedItems = ([] : Array<en.inter.ItemDrop>);
         super(lvl, x, y);
         this.tier = tier;
         this.baseSeed = seed;
@@ -175,17 +171,4 @@ class TrainingWeaponSpawner extends en.Interactive {
         return en.inter.TrainingWeaponSpawner.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.TrainingWeaponSpawner.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.spawnedItems = ([] : Array<en.inter.ItemDrop>);
-        this.maxItemSpawned = 2;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

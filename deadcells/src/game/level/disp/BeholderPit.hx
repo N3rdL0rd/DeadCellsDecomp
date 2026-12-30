@@ -68,7 +68,7 @@ class BeholderPit extends BiomeDisp {
                         var var120: Null<Float> = 0.0;
                         var var34: Null<Float> = 1.0;
                     var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                    var __dcNp: Null<h2d.Object> = null;
                         if (var34 == null) {
                             var34 = 0.0;
                         }
@@ -88,9 +88,7 @@ class BeholderPit extends BiomeDisp {
                             hSprite.smooth = __dcNs;
                         }
                         hSprite.blendMode = h2d.BlendMode.None;
-                        hSprite.posChanged = true;
                         hSprite.x = mcx * 24;
-                        hSprite.posChanged = true;
                         hSprite.y = mcy * 24;
                         var addShader2: hxsl.Shader = hSprite.addShader(normalShader);
                         (cast addShader2 : NormalMap);
@@ -105,7 +103,7 @@ class BeholderPit extends BiomeDisp {
                         var var140: Null<Float> = 0.0;
                         var var142: Null<Float> = 0.0;
                     var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                    var __dcNp: Null<h2d.Object> = null;
                         if (var142 == null) {
                             var142 = 0.0;
                         }
@@ -125,9 +123,7 @@ class BeholderPit extends BiomeDisp {
                             hSprite2.smooth = __dcNs;
                         }
                         hSprite2.blendMode = h2d.BlendMode.None;
-                        hSprite2.posChanged = true;
                         hSprite2.x = mcx * 24;
-                        hSprite2.posChanged = true;
                         hSprite2.y = mcy * 24;
                         var addShader4: hxsl.Shader = hSprite2.addShader(normalShader);
                         (cast addShader4 : NormalMap);
@@ -142,7 +138,7 @@ class BeholderPit extends BiomeDisp {
                         var var185: Null<Float> = 1.0;
                         var var187: Null<Float> = 1.0;
                     var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                    var __dcNp: Null<h2d.Object> = null;
                         if (var187 == null) {
                             var187 = 0.0;
                         }
@@ -162,9 +158,7 @@ class BeholderPit extends BiomeDisp {
                             e.smooth = __dcNs;
                         }
                         e.blendMode = h2d.BlendMode.None;
-                        e.posChanged = true;
                         e.x = var182;
-                        e.posChanged = true;
                         e.y = mcy * 24;
                         var addShader6: hxsl.Shader = e.addShader(normalShader);
                         (cast addShader6 : NormalMap);
@@ -173,15 +167,14 @@ class BeholderPit extends BiomeDisp {
                         rpOwner.level.lDisp.applyLayerConf(e, "MainBackWalls");
                         rpOwner.level.scroller.addChildAt(e, var47);
                         rpOwner.sprites.push(e);
-                        e.posChanged = true;
                         e.scaleX = -1.0;
-                        (cast e.getShader(NormalMap) : NormalMap).scale__.x = -1.0;
+                        (cast e.getShader(NormalMap) : NormalMap).scale.x = -1.0;
                     var var57 = Std.int(((mcx + m.width - 5) * 24 : Float));
                         var var58: Int = Const.DP_ROOM_WALLS_BG;
                         var var228: Null<Float> = 1.0;
                         var var63: Null<Float> = 0.0;
                     var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                    var __dcNp: Null<h2d.Object> = null;
                         if (var63 == null) {
                             var63 = 0.0;
                         }
@@ -201,9 +194,7 @@ class BeholderPit extends BiomeDisp {
                             e.smooth = __dcNs;
                         }
                         e.blendMode = h2d.BlendMode.None;
-                        e.posChanged = true;
                         e.x = var57;
-                        e.posChanged = true;
                         e.y = mcy * 24;
                         var addShader8: hxsl.Shader = e.addShader(normalShader);
                         (cast addShader8 : NormalMap);
@@ -212,13 +203,12 @@ class BeholderPit extends BiomeDisp {
                         rpOwner.level.lDisp.applyLayerConf(e, "MainBackWalls");
                         rpOwner.level.scroller.addChildAt(e, var58);
                         rpOwner.sprites.push(e);
-                        e.posChanged = true;
                         e.scaleX = -1.0;
-                        (cast e.getShader(NormalMap) : NormalMap).scale__.x = -1.0;
+                        (cast e.getShader(NormalMap) : NormalMap).scale.x = -1.0;
                         var var268: Null<Float> = 0.5;
                         var var71: Null<Float> = 1.0;
                     var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                    var __dcNp: Null<h2d.Object> = null;
                         if (var71 == null) {
                             var71 = 0.0;
                         }
@@ -239,9 +229,7 @@ class BeholderPit extends BiomeDisp {
                         }
                         e.blendMode = h2d.BlendMode.None;
                         var var289: Float = Std.int((mcx + m.width * 0.5) * 24.0);
-                        e.posChanged = true;
                         e.x = var289;
-                        e.posChanged = true;
                     e.y = (mcy + m.height) * 24;
                         var addShader10: hxsl.Shader = e.addShader(new NormalMap(this.level.norm));
                         (cast addShader10 : NormalMap);
@@ -255,7 +243,7 @@ class BeholderPit extends BiomeDisp {
                         var var331: Null<Float> = 0.0;
                         var var333: Null<Float> = 0.0;
                     var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                    var __dcNp: Null<h2d.Object> = null;
                         if (var333 == null) {
                             var333 = 0.0;
                         }
@@ -275,9 +263,7 @@ class BeholderPit extends BiomeDisp {
                             hSprite3.smooth = __dcNs;
                         }
                         hSprite3.blendMode = h2d.BlendMode.None;
-                        hSprite3.posChanged = true;
                         hSprite3.x = mcx * 24;
-                        hSprite3.posChanged = true;
                         hSprite3.y = mcy * 24;
                         (cast hSprite3.addShader(normalShader) : NormalMap);
                         (cast hSprite3.addShader(glowShader) : GlowKey);
@@ -289,7 +275,7 @@ class BeholderPit extends BiomeDisp {
                         var var371: Null<Float> = 0.0;
                         var var373: Null<Float> = 0.0;
                     var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                    var __dcNp: Null<h2d.Object> = null;
                         if (var373 == null) {
                             var373 = 0.0;
                         }
@@ -309,9 +295,7 @@ class BeholderPit extends BiomeDisp {
                             hSprite4.smooth = __dcNs;
                         }
                         hSprite4.blendMode = h2d.BlendMode.None;
-                        hSprite4.posChanged = true;
                         hSprite4.x = mcx * 24;
-                        hSprite4.posChanged = true;
                         hSprite4.y = mcy * 24;
                         (cast hSprite4.addShader(normalShader) : NormalMap);
                         (cast hSprite4.addShader(glowShader) : GlowKey);
@@ -323,7 +307,7 @@ class BeholderPit extends BiomeDisp {
                         var var411: Null<Float> = 0.0;
                         var var413: Null<Float> = 0.0;
                     var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                    var __dcNp: Null<h2d.Object> = null;
                         if (var413 == null) {
                             var413 = 0.0;
                         }
@@ -343,9 +327,7 @@ class BeholderPit extends BiomeDisp {
                             hSprite5.smooth = __dcNs;
                         }
                         hSprite5.blendMode = h2d.BlendMode.None;
-                        hSprite5.posChanged = true;
                         hSprite5.x = mcx * 24;
-                        hSprite5.posChanged = true;
                         hSprite5.y = mcy * 24;
                         (cast hSprite5.addShader(normalShader) : NormalMap);
                         (cast hSprite5.addShader(glowShader) : GlowKey);
@@ -357,7 +339,7 @@ class BeholderPit extends BiomeDisp {
                         var var451: Null<Float> = 0.0;
                         var var453: Null<Float> = 0.0;
                     var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                    var __dcNp: Null<h2d.Object> = null;
                         if (var453 == null) {
                             var453 = 0.0;
                         }
@@ -377,9 +359,7 @@ class BeholderPit extends BiomeDisp {
                             hSprite6.smooth = __dcNs;
                         }
                         hSprite6.blendMode = h2d.BlendMode.None;
-                        hSprite6.posChanged = true;
                         hSprite6.x = mcx * 24;
-                        hSprite6.posChanged = true;
                         hSprite6.y = mcy * 24;
                         (cast hSprite6.addShader(normalShader) : NormalMap);
                         (cast hSprite6.addShader(glowShader) : GlowKey);
@@ -391,7 +371,7 @@ class BeholderPit extends BiomeDisp {
                         var var491: Null<Float> = 0.0;
                         var var493: Null<Float> = 0.0;
                     var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                    var __dcNp: Null<h2d.Object> = null;
                         if (var493 == null) {
                             var493 = 0.0;
                         }
@@ -411,9 +391,7 @@ class BeholderPit extends BiomeDisp {
                             hSprite7.smooth = __dcNs;
                         }
                         hSprite7.blendMode = h2d.BlendMode.None;
-                        hSprite7.posChanged = true;
                         hSprite7.x = mcx * 24;
-                        hSprite7.posChanged = true;
                         hSprite7.y = mcy * 24;
                         (cast hSprite7.addShader(normalShader) : NormalMap);
                         (cast hSprite7.addShader(glowShader) : GlowKey);
@@ -425,7 +403,7 @@ class BeholderPit extends BiomeDisp {
                         var var532: Null<Float> = 0.0;
                         var var534: Null<Float> = 0.0;
                     var __dcNs: Null<Bool> = null;
-                    var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                    var __dcNp: Null<h2d.Object> = null;
                         if (var534 == null) {
                             var534 = 0.0;
                         }
@@ -445,9 +423,7 @@ class BeholderPit extends BiomeDisp {
                             hSprite8.smooth = __dcNs;
                         }
                         hSprite8.blendMode = h2d.BlendMode.None;
-                        hSprite8.posChanged = true;
                         hSprite8.x = mcx * 24;
-                        hSprite8.posChanged = true;
                         hSprite8.y = mcy * 24;
                         (cast hSprite8.addShader(normalShader) : NormalMap);
                         (cast hSprite8.addShader(glowShader) : GlowKey);
@@ -781,10 +757,10 @@ class BeholderPit extends BiomeDisp {
     public override function clear(): Void {
         super.clear();
         if (this.sbAlcovesTorches != null) {
-            var sbAlcovesTorchesChildren: Array<h2d.Object<Dynamic>> = cast this.sbAlcovesTorches.children;
+            var sbAlcovesTorchesChildren: Array<h2d.Object> = cast this.sbAlcovesTorches.children;
             var length2: Int = sbAlcovesTorchesChildren.length;
             for (var6 in 0...length2) {
-                var e: h2d.Object<Dynamic>;
+                var e: h2d.Object;
                 e = sbAlcovesTorchesChildren[var6];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);

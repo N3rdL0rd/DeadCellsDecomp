@@ -1,0 +1,201 @@
+diff --git a/spine/AnimationState.hx b/spine/AnimationState.hx
+index 7948707..bf9bad6 100644
+--- a/spine/AnimationState.hx
++++ b/spine/AnimationState.hx
+@@ -454,8 +454,10 @@ class AnimationState {
+             current.mixTime = 0;
+ 
+             // Store the interrupted mix percentage.
+-            if (from.mixingFrom != null && from.mixDuration > 0)
+-                current.interruptAlpha *= MathUtils.min(1, Std.int(from.mixTime / from.mixDuration));
++            if (from.mixingFrom != null && from.mixDuration > 0) {
++                var mix:Float = from.mixTime / from.mixDuration;
++                current.interruptAlpha *= Std.int(Math.min(1, Std.int(mix)));
++            }
+ 
+             from.timelinesRotation.clear(); // Reset rotation for mixing out, in case entry was mixed in.
+         }
+@@ -484,7 +486,7 @@ class AnimationState {
+         if (current != null) {
+             if (current.nextTrackLast == -1) {
+                 // Don't mix from an entry that was never applied.
+-                tracks.set(trackIndex, current.mixingFrom);
++                (tracks:std.Array<TrackEntry>)[trackIndex] = current.mixingFrom;
+                 queue.interrupt(current);
+                 queue.end(current);
+                 disposeNext(current);
+@@ -600,8 +602,7 @@ class AnimationState {
+ 
+     #if !spine_no_inline inline #end private function expandToIndex(index:Int):TrackEntry {
+         if (index < tracks.size) return tracks.get(index);
+-        tracks.ensureCapacity(index - tracks.size + 1);
+-        tracks.size = index + 1;
++        tracks.setSize(index + 1);
+         return null;
+     }
+ 
+@@ -631,7 +632,10 @@ class AnimationState {
+         entry.alpha = 1;
+         entry.interruptAlpha = 1;
+         entry.mixTime = 0;
+-        entry.mixDuration = last == null ? 0 : data.getMix(last.animation, animation);
++        var mixDuration:Float;
++        if (last == null) mixDuration = 0;
++        else mixDuration = data.getMix(last.animation, animation);
++        entry.mixDuration = mixDuration;
+         return entry;
+     }
+ 
+@@ -1083,7 +1087,7 @@ class EventQueue {
+     }
+ 
+     #if !spine_no_inline inline #end public function drain():Void {
+-        if (drainDisabled) return; // Not reentrant.
++        if (!drainDisabled) { // Not reentrant.
+         drainDisabled = true;
+ 
+         var objects:Array<Dynamic> = this.objects;
+@@ -1124,7 +1128,7 @@ class EventQueue {
+                     listeners.get(ii).complete(entry); ii++; }
+                 break;
+             } else if (_switchCond1 == spine.EventType.event) {
+-                var event:Event = cast(objects.get(i++ + 2), Event);
++                var event:Event = cast((objects:std.Array<Dynamic>)[i++ + 2], Event);
+                 if (entry.listener != null) entry.listener.event(entry, event);
+                 var ii:Int = 0; while (ii < listeners.size) {
+                     listeners.get(ii).event(entry, event); ii++; }
+@@ -1134,6 +1138,7 @@ class EventQueue {
+         clear();
+ 
+         drainDisabled = false;
++        }
+     }
+ 
+     #if !spine_no_inline inline #end public function clear():Void {
+@@ -1159,6 +1164,9 @@ interface AnimationStateListener {
+      * mixing. */
+     public function interrupt(entry:TrackEntry):Void;
+ 
++    /** Invoked when this entry's animation triggers an event. */
++    public function event(entry:TrackEntry, event:Event):Void;
++
+     /** Invoked when this entry is no longer the current entry and will never be applied again. */
+     public function end(entry:TrackEntry):Void;
+ 
+@@ -1168,9 +1176,6 @@ interface AnimationStateListener {
+ 
+     /** Invoked every time this entry's animation completes a loop. */
+     public function complete(entry:TrackEntry):Void;
+-
+-    /** Invoked when this entry's animation triggers an event. */
+-    public function event(entry:TrackEntry, event:Event):Void;
+ }
+ 
+ class AnimationStateAdapter implements AnimationStateListener {
+diff --git a/spine/AnimationStateData.hx b/spine/AnimationStateData.hx
+index 609d07f..51e9e51 100644
+--- a/spine/AnimationStateData.hx
++++ b/spine/AnimationStateData.hx
+@@ -80,7 +80,9 @@ class AnimationStateData {
+         if (to == null) throw new IllegalArgumentException("to cannot be null.");
+         tempAnimationStateDataKey.a1 = from;
+         tempAnimationStateDataKey.a2 = to;
+-        return animationToMixTime.get(tempAnimationStateDataKey, defaultMix);
++        var key:AnimationStateDataKey = tempAnimationStateDataKey;
++        var defaultValue:Float = defaultMix;
++        return animationToMixTime.get(key, defaultValue);
+     }
+ 
+     /** The mix duration to use when no mix duration has been defined between two animations. */
+diff --git a/spine/SkeletonJson.hx b/spine/SkeletonJson.hx
+index a80a39b..1bca184 100644
+--- a/spine/SkeletonJson.hx
++++ b/spine/SkeletonJson.hx
+@@ -783,6 +783,12 @@ class SkeletonJson {
+             timeline.setStepped(frameIndex);
+         else if (curve.isArray()) {
+             timeline.setCurve(frameIndex, curve.getFloat(0), curve.getFloat(1), curve.getFloat(2), curve.getFloat(3));
++        } else {
++            var cx1:Float = curve.asFloat();
++            var cy1:Float = map.getFloat("c2", 0);
++            var cx2:Float = map.getFloat("c3", 1);
++            var cy2:Float = map.getFloat("c4", 1);
++            timeline.setCurve(frameIndex, cx1, cy1, cx2, cy2);
+         }
+     }
+ }
+diff --git a/spine/support/utils/AnimationStateMap.hx b/spine/support/utils/AnimationStateMap.hx
+index b07e264..c680441 100644
+--- a/spine/support/utils/AnimationStateMap.hx
++++ b/spine/support/utils/AnimationStateMap.hx
+@@ -2,10 +2,10 @@ package spine.support.utils;
+ 
+ import spine.AnimationStateData.AnimationStateDataKey;
+ 
+-abstract AnimationStateMap(Map<Int,Array<Entry<AnimationStateDataKey,Float>>>) {
++abstract AnimationStateMap(haxe.ds.IntMap<Array<Entry<AnimationStateDataKey,Float>>>) {
+ 
+     inline public function new() {
+-        this = new Map();
++        this = new haxe.ds.IntMap();
+     }
+ 
+     #if !spine_no_inline inline #end public function get(key:AnimationStateDataKey, defaultValue:Float = 0.0):Float {
+@@ -13,7 +13,7 @@ abstract AnimationStateMap(Map<Int,Array<Entry<AnimationStateDataKey,Float>>>) {
+         var result:Float = defaultValue;
+         if (entries != null) {
+             for (i in 0...entries.length) {
+-                var entry = entries.unsafeGet(i);
++                var entry = entries[i];
+                 if (entry.key.equals(key)) {
+                     result = entry.value;
+                     break;
+diff --git a/spine/support/utils/Array.hx b/spine/support/utils/Array.hx
+index a70ba24..234792f 100644
+--- a/spine/support/utils/Array.hx
++++ b/spine/support/utils/Array.hx
+@@ -81,7 +81,7 @@ abstract Array<T>(std.Array<T>) from std.Array<T> to std.Array<T> {
+     inline function get_size():Int { return this.length; }
+     inline function set_size(size:Int):Int {
+         setSize(size);
+-        return this.length;
++        return size;
+     }
+ 
+     inline public function shrink():Array<T> {
+@@ -146,12 +146,12 @@ abstract Array<T>(std.Array<T>) from std.Array<T> to std.Array<T> {
+ 
+     inline public function get(index:Int):T {
+         //return this[index];
+-        return this.unsafeGet(index);
++        return this[index];
+     }
+ 
+     inline public function set(index:Int, value:T):Void {
+         //this[index] = value;
+-        this.unsafeSet(index, value);
++        this[index] = value;
+     }
+ 
+     inline public function indexOf(value:T, ?identity:Bool):Int {
+diff --git a/spine/support/utils/JsonValue.hx b/spine/support/utils/JsonValue.hx
+index 9718368..1b54520 100644
+--- a/spine/support/utils/JsonValue.hx
++++ b/spine/support/utils/JsonValue.hx
+@@ -269,7 +269,7 @@ class JsonChild implements JsonValue {
+ 
+     public var name(get,never):String;
+     function get_name():String {
+-        return keys != null ? keys[index] : null;
++        return keys != null ? keys[index] : getByIndex().name;
+     }
+ 
+     public var size(get,never):Int;
+@@ -285,6 +285,7 @@ class JsonChild implements JsonValue {
+             return new JsonChild(item, 0);
+         }
+         else {
++            if (Reflect.hasField(item, "attachments")) item = Reflect.field(item, "attachments");
+             var keys:Array<String> = [];
+             var values:Array<Dynamic> = [];
+             for (field in Reflect.fields(item)) {

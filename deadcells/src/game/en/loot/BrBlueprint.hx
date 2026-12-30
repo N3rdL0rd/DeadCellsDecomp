@@ -2,24 +2,22 @@
 package en.loot;
 
 class BrBlueprint extends en.loot.Blueprint {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.BrBlueprint);
-    public static function create(lvl: pr.Level, x: Int, y: Int, k: String, rarity: Int, flawless: Bool = false): en.loot.BrBlueprint {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, k: String, rarity: Int, flawless: Bool = false): en.loot.BrBlueprint {
         var e: en.loot.BrBlueprint = new en.loot.BrBlueprint(lvl, x, y, k, rarity, flawless);
         e.init();
         return e;
     }
 
     public var partRarity: Int;
-    public var flawless: Bool;
+    public var flawless: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int, k: String, rarity: Int, flawless: Bool = false) {
-        this.flawless = false;
         super(lvl, x, y, k);
         this.partRarity = rarity;
         this.flawless = flawless;
     }
 
-    public static var __eclids: Array<Int> = [15542, 60887, 35645, 38538];
+    @:generated public static var __eclids: Array<Int> = [15542, 60887, 35645, 38538];
 
     public override function getBackgroundImage(): String {
         return (this.flawless ? "scrollStatueRare" : "scrollStatue");
@@ -50,19 +48,6 @@ class BrBlueprint extends en.loot.Blueprint {
             default:
                 tool.log.LogUtils.logError("Item Id not supported " + this.itemId, cast { fileName: "src/en/loot/BrBlueprint.hx", lineNumber: 37, className: "en.loot.BrBlueprint", methodName: "onActivate" });
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.loot.BrBlueprint.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.flawless = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

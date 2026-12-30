@@ -18,21 +18,17 @@ class PirateChief extends en.Mob {
 
     public static var __eclids: Array<Int> = [59545, 32068, 38538];
     public var hitArea: tool.Area;
-    public var maxHitCounts: Int;
-    public var hitCounts: Null<Int>;
+    @:s public var maxHitCounts: Int = 0;
+    @:s public var hitCounts: Null<Int>;
     public var bashAtk: OldSkill;
     public var bombAtk: tool.skill.OldMobSkill;
-    public var animPlayed: Bool;
+    public var animPlayed: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.animPlayed = false;
-        this.maxHitCounts = 0;
         super(lvl, x, y, "PirateChief", dmgTier, lifeTier);
         this.hei = 72.0;
         this.radius = 16.32;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.PirateChief);
 
     public override function get_shootY(): Float {
         return super.get_shootY() + 10.0;
@@ -45,9 +41,7 @@ class PirateChief extends en.Mob {
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/pirate_n.png", hxd.res.Image) : hxd.res.Image)));
         var spr2: HSprite = this.spr;
         var var32: Float = 0.9 + Math.random() * 0.09999999999999998;
-        spr2.posChanged = true;
         spr2.scaleX = var32;
-        spr2.posChanged = true;
         spr2.scaleY = var32;
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
@@ -275,7 +269,7 @@ class PirateChief extends en.Mob {
                 cd3 = this.cd;
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(1923088384);
                 var var13: Float = (get2 == null ? 0.0 : get2.frames);
                 cd3._setF(1923088384, var13 / this.cd.baseFps / super.get_slowFactor() * cd2.baseFps, false);
@@ -284,7 +278,7 @@ class PirateChief extends en.Mob {
                 cd4 = this.cd;
                 var cd5: tool.Cooldown;
                 cd5 = this.cd;
-                var get4: tool.Cooldown.CdInst;
+                var get4: tool.Cooldown.ToolCdInst;
                 get4 = this.cd.fastCheck.get(1923088384);
                 var var55: Float = (get4 == null ? 0.0 : get4.frames);
                 cd4._setF(1923088384, var55 / this.cd.baseFps * super.get_slowFactor() * cd5.baseFps, false);
@@ -298,7 +292,7 @@ class PirateChief extends en.Mob {
         this.hitArea.setRelativePos(this, 48.0, -24.0);
         {
             var announced = false;
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("slash");
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("slash");
             this.maxHitCounts = cast(inf.props.count, Int);
             this.bashAtk = super.createOldSkill("slash", null);
             this.bashAtk.setTimers(inf.charge, inf.coolDown, null);
@@ -352,7 +346,7 @@ class PirateChief extends en.Mob {
         };
         }
         {
-            var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bomb");
+            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("bomb");
             this.bombAtk = super.createOldMobSkill(inf1);
             var a: tool.Area = new tool.Area(cast(inf1.props.distance, Float) * 24.0, cast 240);
             a.setRelativePos(this, a.widPx * 0.5 + 96.0, a.heiPx * 0.5 - 72.0);
@@ -1226,7 +1220,7 @@ class PirateChief extends en.Mob {
         return !(var682.hasColl(eCx2, eCy2));
     }
 
-    public function explosion(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, g: en.gr.RollingBomb): Void {
+    public function explosion(inf: Rows.MobSkillRow, g: en.gr.RollingBomb): Void {
         var pickFlag0: Bool = false;
         var pickLimit: Null<Int> = null;
         var r: Float = inf.radius * 24.0;
@@ -1748,7 +1742,7 @@ class PirateChief extends en.Mob {
     public function doSlash(): Void {
         var pickFlag0: Bool = false;
         var pickLimit: Null<Int> = null;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("slash");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("slash");
         this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 40, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, (this.affects[133].length > 0 ? super.get_slowFactor() : cast 1), null);
         this.bashAtk.playReleaseSfx(null, null);
         var dir3: Int = this.dir;
@@ -2566,7 +2560,7 @@ class PirateChief extends en.Mob {
                                             var51 = this._level.map;
                                         }
                                         if (var824 >= 0 && var824 < var51.wid && var837 >= 0 && var837 < var51.hei) {
-                                            var900 = var51.collisions;
+                                            var900 = cast var51.collisions;
                                             var901 = var51.wid;
                                             var903 = var824 + var837 * var901;
                                             var905 = var900[var903];
@@ -2599,7 +2593,7 @@ class PirateChief extends en.Mob {
                                     var51 = this._level.map;
                                 }
                                 if (var824 >= 0 && var824 < var51.wid && var837 >= 0 && var837 < var51.hei) {
-                                    var900 = var51.collisions;
+                                    var900 = cast var51.collisions;
                                     var901 = var51.wid;
                                     var903 = var824 + var837 * var901;
                                     var905 = var900[var903];
@@ -2669,7 +2663,7 @@ class PirateChief extends en.Mob {
                                                 var63 = this._level.map;
                                             }
                                             if (var846 >= 0 && var846 < var63.wid && var859 >= 0 && var859 < var63.hei) {
-                                                var1008 = var63.collisions;
+                                                var1008 = cast var63.collisions;
                                                 var1009 = var63.wid;
                                                 var1011 = var846 + var859 * var1009;
                                                 var1013 = var1008[var1011];
@@ -2702,7 +2696,7 @@ class PirateChief extends en.Mob {
                                         var63 = this._level.map;
                                     }
                                     if (var846 >= 0 && var846 < var63.wid && var859 >= 0 && var859 < var63.hei) {
-                                        var1008 = var63.collisions;
+                                        var1008 = cast var63.collisions;
                                         var1009 = var63.wid;
                                         var1011 = var846 + var859 * var1009;
                                         var1013 = var1008[var1011];
@@ -2822,7 +2816,7 @@ class PirateChief extends en.Mob {
                                                         var1133 = this._level.map;
                                                     }
                                                     if (var74 >= 0 && var74 < var1133.wid && var1098 >= 0 && var1098 < var1133.hei) {
-                                                        var1139 = var1133.collisions;
+                                                        var1139 = cast var1133.collisions;
                                                         var1140 = var1133.wid;
                                                         var1142 = var74 + var1098 * var1140;
                                                         var1144 = var1139[var1142];
@@ -2855,7 +2849,7 @@ class PirateChief extends en.Mob {
                                                 var1133 = this._level.map;
                                             }
                                             if (var74 >= 0 && var74 < var1133.wid && var1098 >= 0 && var1098 < var1133.hei) {
-                                                var1139 = var1133.collisions;
+                                                var1139 = cast var1133.collisions;
                                                 var1140 = var1133.wid;
                                                 var1142 = var74 + var1098 * var1140;
                                                 var1144 = var1139[var1142];
@@ -2939,7 +2933,7 @@ class PirateChief extends en.Mob {
                                                         var1252 = this._level.map;
                                                     }
                                                     if (var1214 >= 0 && var1214 < var1252.wid && var74 >= 0 && var74 < var1252.hei) {
-                                                        var1258 = var1252.collisions;
+                                                        var1258 = cast var1252.collisions;
                                                         var1259 = var1252.wid;
                                                         var1261 = var1214 + var74 * var1259;
                                                         var1263 = var1258[var1261];
@@ -2972,7 +2966,7 @@ class PirateChief extends en.Mob {
                                                 var1252 = this._level.map;
                                             }
                                             if (var1214 >= 0 && var1214 < var1252.wid && var74 >= 0 && var74 < var1252.hei) {
-                                                var1258 = var1252.collisions;
+                                                var1258 = cast var1252.collisions;
                                                 var1259 = var1252.wid;
                                                 var1261 = var1214 + var74 * var1259;
                                                 var1263 = var1258[var1261];
@@ -3129,7 +3123,7 @@ class PirateChief extends en.Mob {
             if (var815) {
                 tool.atk.AttackUtils.hit(atk, e1);
                 if (atk.isSuccess()) {
-                    var infProps: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                    var infProps: Rows.MobSkillRowProps;
                     infProps = inf.props;
                     e1.setAffectS(8, cast(inf.props.stunTime, Float));
                     var dir4: Int;
@@ -3889,126 +3883,4 @@ class PirateChief extends en.Mob {
         return en.mob.PirateChief.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.PirateChief.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var maxHitCounts2: Int = this.maxHitCounts;
-        if (maxHitCounts2 >= 0 && maxHitCounts2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = maxHitCounts2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), maxHitCounts2);
-            @:privateAccess out4.pos += 4;
-        }
-        if (this.hitCounts == null) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = 0;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 1;
-            var hitCounts2: Int = cast(this.hitCounts, Int);
-            if (hitCounts2 >= 0 && hitCounts2 < 128) {
-                var out7: haxe.io.BytesBuffer;
-                out7 = __ctx.out;
-                if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                    (@:privateAccess out7.__expand(0));
-                }
-                var b6: hl.Bytes;
-                b6 = (@:privateAccess out7.b);
-                var pos6: Int;
-                pos6 = (@:privateAccess out7.pos);
-                @:privateAccess out7.pos = pos6 + 1;
-                b6[pos6] = hitCounts2;
-            } else {
-                var out8: haxe.io.BytesBuffer;
-                out8 = __ctx.out;
-                if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                var b7: hl.Bytes;
-                b7 = (@:privateAccess out8.b);
-                var pos7: Int;
-                pos7 = (@:privateAccess out8.pos);
-                @:privateAccess out8.pos = pos7 + 1;
-                b7[pos7] = 128;
-                var out9: haxe.io.BytesBuffer;
-                out9 = __ctx.out;
-                if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                    (@:privateAccess out9.__expand(0));
-                }
-                (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), hitCounts2);
-                @:privateAccess out9.pos += 4;
-            }
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("maxHitCounts");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("hitCounts");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.PirateChief.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.maxHitCounts = 0;
-        this.animPlayed = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var10: Int = __ctx.input.get(__ctx.inPos++);
-        if (var10 == 128) {
-            var10 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.maxHitCounts = var10;
-        var get2: Int = __ctx.input.get(__ctx.inPos++);
-        if (get2 == 0) {
-            this.hitCounts = null;
-        } else {
-            var var27: Int = __ctx.input.get(__ctx.inPos++);
-            if (var27 == 128) {
-                var27 = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            this.hitCounts = var27;
-        }
-    }
 }

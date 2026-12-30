@@ -15,19 +15,16 @@ class OrbLauncher extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [7250, 32068, 38538];
-    public var flail: en.bu.Flail;
+    @:s public var flail: en.bu.Flail;
     public var launchAtk: tool.skill.OldMobSkill;
-    public var color: Int;
+    public var color: Int = 16777215;
     public var smokeBombAttk: OldSkill;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.color = 16777215;
         super(lvl, x, y, "OrbLauncher", dmgTier, lifeTier);
         this.hei = 72.0;
         this.onScreenPadding = 0;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.OrbLauncher);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -374,33 +371,6 @@ class OrbLauncher extends en.Mob {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.OrbLauncher.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.OrbLauncher.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.flail);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("flail");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.bu.Flail"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.OrbLauncher.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.color = 16777215;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.flail = (cast __ctx.getRef(en.bu.Flail, en.bu.Flail.__clid) : en.bu.Flail);
     }
 
 }

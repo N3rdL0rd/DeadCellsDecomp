@@ -6,8 +6,7 @@ import cine.PurpleTeleportLevelTransition;
 import level.LevelMap;
 
 class PurpleTeleportZDoor extends en.inter.ZDoor {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.zdoor.PurpleTeleportZDoor);
-    public static var __eclids: Array<Int> = [28460, 3929, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [28460, 3929, 47977, 38538];
 
     public function new(lvl: pr.Level, x: Int, y: Int, destMap: LevelMap, linkId: Int) {
         super(lvl, x, y, destMap, linkId);
@@ -23,10 +22,6 @@ class PurpleTeleportZDoor extends en.inter.ZDoor {
         new PurpleTeleport(h, this, function() {
             PurpleTeleportLevelTransition.gotoSub(this.destMap, this.linkId);
         });
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.zdoor.PurpleTeleportZDoor.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -32,7 +32,7 @@ class ComboCount extends h2d.Flow {
     public var endColorS3: Int;
     public var multTextBaseSize: Float;
 
-    public function new(p: h2d.Object<Dynamic>) {
+    public function new(p: h2d.Object) {
         this.multTextBaseSize = 0.5;
         this.endColorS3 = 16777215;
         this.endColorS2 = 16777215;
@@ -52,14 +52,14 @@ class ComboCount extends h2d.Flow {
         this.sizePopLerp = 0.0;
         super(p);
         this.text = new Text(this, true, true, cast 1, ImageVerticalAlign.Bottom, { chars: "latin", font: "classic" });
-        this.text.set_textAlign(h2d.Align.Center);
+        this.text.set_textAlign(h2d.Text.Align.Center);
         this.text.dropShadow = { dx: cast 3, dy: cast 3, color: 3355443, alpha: 0.8 };
         this.text.get_pixelScale = this.get_pixelScale;
         this.text.highResFont = true;
         this.text.canHaveBackground = false;
         this.multText = new Text(this, true, true, cast 1, ImageVerticalAlign.Bottom, { chars: "latin", font: "classic" });
         this.multText.get_pixelScale = this.get_pixelScale;
-        this.multText.set_textAlign(h2d.Align.Center);
+        this.multText.set_textAlign(h2d.Text.Align.Center);
         this.multText.canHaveBackground = false;
         super.set_overflow(true);
         super.set_minWidth(super.set_maxWidth(1));

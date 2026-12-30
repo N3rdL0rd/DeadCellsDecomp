@@ -20,10 +20,9 @@ class Richter extends en.Hero {
     }
     public static var __eclids: Array<Int> = [47917, 60929, 38538];
 
-    public var wasRunning: Bool;
+    public var wasRunning: Bool = false;
 
     public function new(game: pr.Game) {
-        this.wasRunning = false;
         super(game, "Richter");
         this.cells = 0;
         this.curseCounter = 0;
@@ -32,8 +31,6 @@ class Richter extends en.Hero {
         this.activeSkillsManager = new tool.hero.activeSkills.RichterActiveSkillsManager(this);
         this.gravityFrict = 0.95;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.hero.Richter);
 
     public override function init(): Void {
         this.inventory.removeAllEquipments();
@@ -52,8 +49,8 @@ class Richter extends en.Hero {
         return (super.getLifeRatio() <= 0.33 ? "runInjured" : "run");
     }
 
-    public override function getSkinInfo(): { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; } {
-        var all = (cast (cast (Data.skin.all)) : Array<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; }>);
+    public override function getSkinInfo(): Rows.SkinRow {
+        var all = (cast (cast (Data.skin.all)) : Array<Rows.SkinRow>);
         var i: Int = 0;
         while (i < all.length) {
             var s = all[i++];
@@ -500,7 +497,7 @@ class Richter extends en.Hero {
             }
         }
         if (this.cd.fastCheck.exists(-1793064960) && !this.cd._hasSetS(1577058304, 0.06, false)) {
-            var get5: tool.Cooldown.CdInst = this.cd.fastCheck.get(-1793064960);
+            var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(-1793064960);
             var var85: Float = (get5 == null ? 0.0 : get5.frames);
             var timeLeft: Float = var85 / this.cd.baseFps;
             this.createRichterOnionSkin(0.3, (timeLeft * 0.7 < 0.3 ? timeLeft * 0.7 : 0.3));
@@ -650,16 +647,4 @@ class Richter extends en.Hero {
         return en.hero.Richter.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.hero.Richter.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.wasRunning = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

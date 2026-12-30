@@ -37,7 +37,6 @@ class EndScoreMode extends Process {
 
     public function new() {
         inline function setY(o: FlowBox, v: Float): Void {
-            o.posChanged = true;
             o.y = v;
         }
         super(Main.ME);
@@ -59,18 +58,18 @@ class EndScoreMode extends Process {
         this.setControlLabel(true);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(this.root, cast 0, cast 10);
         this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.titleText = Assets.makeMedievalText(null, null, this.fb, null);
-        this.titleText.set_textAlign(h2d.Align.MultilineCenter);
+        this.titleText.set_textAlign(h2d.Text.Align.MultilineCenter);
         var titleText: Text = this.titleText;
         var caption: String;
         caption = GetText.inlineL113(Lang.t, "Défi Quotidien", null).toUpperCase();
         titleText.set_text(caption);
         this.addSpacerLine();
         this.subTitleText = Assets.makeText(null, null, true, this.fb);
-        this.subTitleText.set_textAlign(h2d.Align.MultilineCenter);
+        this.subTitleText.set_textAlign(h2d.Text.Align.MultilineCenter);
         this.subTitleText2 = Assets.makeText(null, null, true, this.fb);
-        this.subTitleText2.set_textAlign(h2d.Align.MultilineCenter);
+        this.subTitleText2.set_textAlign(h2d.Text.Align.MultilineCenter);
         this.subTitleText2.set_visible(false);
         this.scoreState = 0;
         if (pr.Game.ME.hero.life <= 0) {
@@ -125,7 +124,6 @@ class EndScoreMode extends Process {
         this.cm.__add(function() {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
         }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null, 300.0);
         _tween.end(() -> this.cm.signal(null));
@@ -223,8 +221,8 @@ class EndScoreMode extends Process {
         var t1: Text = Assets.makeText(desc, var9, textBig, flowStep);
         var var24: Null<Int> = (textBig ? 16777215 : Text.COLORS.get("ST"));
         var t2: Text = Assets.makeText(v, var24, textBig, flowStep);
-        flowStep.getProperties(t1).horizontalAlign = h2d.FlowAlign.Left;
-        flowStep.getProperties(t2).horizontalAlign = h2d.FlowAlign.Right;
+        flowStep.getProperties(t1).horizontalAlign = h2d.Flow.FlowAlign.Left;
+        flowStep.getProperties(t2).horizontalAlign = h2d.Flow.FlowAlign.Right;
         flowStep.onBeforeReflow = () -> {
         t1.onResize();
         t2.onResize();
@@ -249,7 +247,7 @@ class EndScoreMode extends Process {
             var2 = 0;
         }
         var line: HSprite = new HSprite(Assets.ui, "walterWhite", var2);
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         if (zzParent0 != null) {
             zzParent0.addChild(line);
         }
@@ -350,11 +348,9 @@ class EndScoreMode extends Process {
         for (sl in this.spaceLine) {
             var var60: Float;
             var60 = this.wid - Std.int(this.get_pixelScale() * 6.0);
-            sl.posChanged = true;
             sl.scaleX = var60;
             var pixelScale: Float;
             pixelScale = this.get_pixelScale();
-            sl.posChanged = true;
             sl.scaleY = pixelScale;
         }
         for (s in this.steps) {
@@ -374,9 +370,7 @@ class EndScoreMode extends Process {
         var var113: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var119: Float = var113 - this.fb.get_outerWidth() >> 1;
         var var126: Int = Std.int(this.fControlLabel.y - this.fb.get_outerHeight()) >> 1;
-        fb2.posChanged = true;
         fb2.x = var119;
-        fb2.posChanged = true;
         fb2.y = var126;
     }
 

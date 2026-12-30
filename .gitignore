@@ -6,6 +6,7 @@
 
 # VScode
 *.vscode/settings.json
+!/.vscode/settings.json
 
 # hlboot.dat and related bytecode
 *.dat
@@ -15,5 +16,6 @@ tools/agent_runs/
 .env
 res.pak
 .haxe405-libs/
+.haxelib
 .haxe-4.0.5/
 function-diffs.html

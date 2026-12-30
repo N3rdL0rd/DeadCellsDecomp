@@ -1,16 +1,14 @@
 // This file has been completely decompiled.
 package en;
 class PerfectDodgeCollision extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.PerfectDodgeCollision);
-    public static var __eclids: Array<Int> = [25094, 38538];
+    @:generated public static var __eclids: Array<Int> = [25094, 38538];
 
     public var hero: en.Hero;
     public var sourceSkill: tool.mainSkills.Dodge;
     public var attackData: tool.atk.AttackData;
-    public var canceled: Bool;
+    public var canceled: Bool = false;
 
     public function new(sourceSkill: tool.mainSkills.Dodge, lvl: pr.Level, x: Int, y: Int, hero: en.Hero, duration: Float) {
-        this.canceled = false;
         super(lvl, x, y);
         this.hero = hero;
         this.sourceSkill = sourceSkill;
@@ -68,19 +66,6 @@ class PerfectDodgeCollision extends Entity {
 
     public override function shouldSave(): Bool {
         return false;
-    }
-
-    public override function getCLID(): Int {
-        return en.PerfectDodgeCollision.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.canceled = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

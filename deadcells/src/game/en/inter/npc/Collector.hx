@@ -9,12 +9,9 @@ import libs.data.GetText;
 
 class Collector extends en.inter.npc.CollectorPanelNpc {
     public static var __eclids: Array<Int> = [54831, 19243, 151, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.Collector);
-
-    public var isFocused: Bool;
+    public var isFocused: Bool = false;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.isFocused = false;
         super(lvl, NpcId.Collector);
         super.autoPlace(r, null, null);
         this.xr = 0.5;
@@ -69,7 +66,7 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
                     cd2 = this.cd;
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    var get2: tool.Cooldown.CdInst;
+                    var get2: tool.Cooldown.ToolCdInst;
                     get2 = this.cd.fastCheck.get(226492416);
                     var var20: Float = (get2 == null ? 0.0 : get2.frames);
                     cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -97,16 +94,4 @@ class Collector extends en.inter.npc.CollectorPanelNpc {
         return en.inter.npc.Collector.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.npc.Collector.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.isFocused = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

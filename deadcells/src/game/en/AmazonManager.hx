@@ -14,116 +14,69 @@ import libs.misc.Tweenie;
 import steam.Api;
 import tool.Cooldown.__ClosureCtx_7437;
 class AmazonManager extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.AmazonManager);
-    public static var __eclids: Array<Int> = [26020, 38538];
+    @:generated public static var __eclids: Array<Int> = [26020, 38538];
 
     public var nearbyPlatforms: Array<Platform>;
-    public var amazonSurvival: en.mob.AmazonSurvival;
-    public var amazonTactic: en.mob.AmazonTactic;
-    public var amazonBrutal: en.mob.AmazonBrutal;
-    public var fireScroll: Bool;
-    public var fireInitDone: Bool;
+    @:s public var amazonSurvival: en.mob.AmazonSurvival;
+    @:s public var amazonTactic: en.mob.AmazonTactic;
+    @:s public var amazonBrutal: en.mob.AmazonBrutal;
+    @:s public var fireScroll: Bool = false;
+    @:s public var fireInitDone: Bool = false;
     public var lastKnownHeroRoom: Room;
     public var lastRoom: Room;
-    public var activeAmazon: Array<{ var amazon: en.mob.AmazonBase; var name: String; }>;
+    public var activeAmazon: Array<{ var amazon: en.mob.AmazonBase; var name: String; }> = ([] : Array<{ var amazon: en.mob.AmazonBase; var name: String; }>);
     public var hero: en.Hero;
     public var hitAreaFire: tool.Area;
-    public var fireHitUpOffset: Float;
-    public var fireHitDownOffset: Float;
-    public var fireHitMinDamageDist: Float;
-    public var fireHitMaxDamageDist: Float;
-    public var chaseStarted: Bool;
-    public var fireStarted: Bool;
-    public var fireTargetY: Float;
-    public var currentFireSpeed: Float;
-    public var noChase: Bool;
+    public var fireHitUpOffset: Float = -3.0;
+    public var fireHitDownOffset: Float = 2.0;
+    public var fireHitMinDamageDist: Float = -3.0;
+    public var fireHitMaxDamageDist: Float = 0.0;
+    @:s public var chaseStarted: Bool = false;
+    @:s public var fireStarted: Bool = false;
+    @:s public var fireTargetY: Float = -1.0;
+    @:s public var currentFireSpeed: Float = 0.0;
+    @:s public var noChase: Bool = false;
     public var currentHeroRoom: Room;
-    public var heroTriggeredBossRoom: Bool;
-    public var heroYOnBossRoomStart: Float;
-    public var offsetMinCameraY: Int;
-    public var phase: Int;
-    public var inFightAmazon: Int;
-    public var fightAmazonIndex: Int;
-    public var restCycle: Int;
-    public var timeInBossRoom: Array<Float>;
-    public var factorBossdeactivated: Array<Float>;
-    public var bossRestCycleCount: Array<Int>;
-    public var timeBossRest: Array<Float>;
-    public var phaseLifeRatio: Array<Float>;
-    public var timeInAscension: Float;
-    public var factorBossdeactivatedAsc: Float;
+    public var heroTriggeredBossRoom: Bool = false;
+    @:s public var heroYOnBossRoomStart: Float = 0.0;
+    public var offsetMinCameraY: Int = 100;
+    public var phase: Int = 0;
+    public var inFightAmazon: Int = 0;
+    @:s public var fightAmazonIndex: Int = 0;
+    @:s public var restCycle: Int = 0;
+    public var timeInBossRoom: Array<Float> = [5.0, 4.5, 3.5, 3.0];
+    public var factorBossdeactivated: Array<Float> = [0.05, 0.2, 0.35, 0.4];
+    public var bossRestCycleCount: Array<Int> = [6, 9, 11, 14];
+    public var timeBossRest: Array<Float> = [2.5, 2.0, 1.5, 1.5];
+    public var phaseLifeRatio: Array<Float> = [1.0, 0.65, 0.35];
+    public var timeInAscension: Float = 2.75;
+    public var factorBossdeactivatedAsc: Float = 0.35;
     public var entranceRoom: Room;
-    public var chasePhase: Int;
-    public var chaseFleeSpot1: tool.CPoint;
-    public var chaseFleeSpot2: tool.CPoint;
-    public var chaseFleeSpot3: tool.CPoint;
-    public var canPlaceFire: Bool;
-    public var fireMinX: Int;
-    public var fireMaxX: Int;
-    public var fireFatalFallOffsetCase: Int;
-    public var fireStopBeforeBossSpot1: tool.CPoint;
-    public var fireStopBeforeBossSpot2: tool.CPoint;
-    public var fireStopBeforeBossSpot3: tool.CPoint;
-    public var fireStopBeforeBossOffsetCase: Int;
-    public var playerQuitedLastBossFight: Bool;
-    public var fireStopDuringBossSpot: tool.CPoint;
-    public var gameTimeAtStartS: Float;
-    public var sanicAchievementChecked: Bool;
-    public var shouldDropSanicBlueprint: Bool;
-    public var canTrackHeroOutOfBossRoom: Bool;
-    public var openedDoors: Bool;
+    @:s public var chasePhase: Int = 0;
+    public var chaseFleeSpot1: tool.CPoint = null;
+    public var chaseFleeSpot2: tool.CPoint = null;
+    public var chaseFleeSpot3: tool.CPoint = null;
+    public var canPlaceFire: Bool = false;
+    public var fireMinX: Int = 99999;
+    public var fireMaxX: Int = 0;
+    public var fireFatalFallOffsetCase: Int = 0;
+    public var fireStopBeforeBossSpot1: tool.CPoint = null;
+    public var fireStopBeforeBossSpot2: tool.CPoint = null;
+    public var fireStopBeforeBossSpot3: tool.CPoint = null;
+    public var fireStopBeforeBossOffsetCase: Int = 6;
+    @:s public var playerQuitedLastBossFight: Bool = true;
+    @:s public var fireStopDuringBossSpot: tool.CPoint = null;
+    @:s public var gameTimeAtStartS: Float = 0.0;
+    @:s public var sanicAchievementChecked: Bool = false;
+    @:s public var shouldDropSanicBlueprint: Bool = false;
+    public var canTrackHeroOutOfBossRoom: Bool = false;
+    @:s public var openedDoors: Bool = false;
     public var afterImageAmazon: HSprite;
     public var fireAmbientChannel: hxd.snd.Channel;
     public dynamic function onBossFightCinematicStarted(): Void {
     }
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, hero: en.Hero) {
-        this.smogGradientInBossFightMode = false;
-        this.openedDoors = false;
-        this.canTrackHeroOutOfBossRoom = false;
-        this.shouldDropSanicBlueprint = false;
-        this.sanicAchievementChecked = false;
-        this.gameTimeAtStartS = 0.0;
-        this.fireStopDuringBossSpot = null;
-        this.playerQuitedLastBossFight = true;
-        this.fireStopBeforeBossOffsetCase = 6;
-        this.fireStopBeforeBossSpot3 = null;
-        this.fireStopBeforeBossSpot2 = null;
-        this.fireStopBeforeBossSpot1 = null;
-        this.fireFatalFallOffsetCase = 0;
-        this.fireMaxX = 0;
-        this.fireMinX = 99999;
-        this.canPlaceFire = false;
-        this.chaseFleeSpot3 = null;
-        this.chaseFleeSpot2 = null;
-        this.chaseFleeSpot1 = null;
-        this.chasePhase = 0;
-        this.factorBossdeactivatedAsc = 0.35;
-        this.timeInAscension = 2.75;
-        this.phaseLifeRatio = [1.0, 0.65, 0.35];
-        this.timeBossRest = [2.5, 2.0, 1.5, 1.5];
-        this.bossRestCycleCount = [6, 9, 11, 14];
-        this.factorBossdeactivated = [0.05, 0.2, 0.35, 0.4];
-        this.timeInBossRoom = [5.0, 4.5, 3.5, 3.0];
-        this.restCycle = 0;
-        this.fightAmazonIndex = 0;
-        this.inFightAmazon = 0;
-        this.phase = 0;
-        this.offsetMinCameraY = 100;
-        this.heroYOnBossRoomStart = 0.0;
-        this.heroTriggeredBossRoom = false;
-        this.noChase = false;
-        this.currentFireSpeed = 0.0;
-        this.fireTargetY = -1.0;
-        this.fireStarted = false;
-        this.chaseStarted = false;
-        this.fireHitMaxDamageDist = 0.0;
-        this.fireHitMinDamageDist = -3.0;
-        this.fireHitDownOffset = 2.0;
-        this.fireHitUpOffset = -3.0;
-        this.activeAmazon = ([] : Array<{ var amazon: en.mob.AmazonBase; var name: String; }>);
-        this.fireInitDone = false;
-        this.fireScroll = false;
         super(lvl, cx, cy);
         this.collisionMode = CollisionMode.None;
         this.hero = hero;
@@ -194,7 +147,7 @@ class AmazonManager extends Entity {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         var var3: Null<Int> = 0;
@@ -237,7 +190,7 @@ class AmazonManager extends Entity {
     }
 
     public function startFightMusic(playIntro: Bool): Void {
-        var amazonInfo: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get("AmazonSurvival");
+        var amazonInfo: Rows.MobRow = Data.mob.byId.get("AmazonSurvival");
         var introMusic: String = amazonInfo.props.combatMusicIntro;
         var loopMusic: String = amazonInfo.props.combatMusic;
         Audio.ME.overrideMusic(
@@ -1456,7 +1409,7 @@ class AmazonManager extends Entity {
         if (this.get_allAmazonsDefeated()) {
             this.sanicAchievementChecked = true;
             var finalTime: Float = this._level.game.data.gameTimeS - this.gameTimeAtStartS;
-            this.shouldDropSanicBlueprint = finalTime <= cast((cast Data.truelle.byId.get("BlueErinaceusAchievement") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float);
+            this.shouldDropSanicBlueprint = finalTime <= cast((cast Data.truelle.byId.get("BlueErinaceusAchievement") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float);
         }
     }
 
@@ -1591,7 +1544,7 @@ class AmazonManager extends Entity {
             itemDrop.onDropAsLoot();
         } else {
             if (!this._level.game.user.itemMeta.hasRevealedItem(ik) && !this._level.game.hero.hasBlueprint(ik)) {
-                var dlc: String = (cast Data.item.byId.get(ik) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).dlc;
+                var dlc: String = (cast Data.item.byId.get(ik) : Rows.ItemRow2).dlc;
                 if (dlc != null) {
                     var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlc);
                     isDlc = tool.DLC.installMaskCacheDirty;
@@ -1627,384 +1580,6 @@ class AmazonManager extends Entity {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.AmazonManager.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.amazonSurvival);
-        __ctx.addKnownRef(this.amazonTactic);
-        __ctx.addKnownRef(this.amazonBrutal);
-        var var7: Int = (this.fireScroll ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var7;
-        var var26: Int = (this.fireInitDone ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var26;
-        var var36: Int = (this.chaseStarted ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out4.b);
-        var pos4: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos4 + 1;
-        b4[pos4] = var36;
-        var var46: Int = (this.fireStarted ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b5: hl.Bytes = (@:privateAccess out5.b);
-        var pos5: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos5 + 1;
-        b5[pos5] = var46;
-        var fireTargetY2: Float = this.fireTargetY;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), fireTargetY2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, fireTargetY2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-        var currentFireSpeed2: Float = this.currentFireSpeed;
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-            (@:privateAccess out7.__expand(0));
-        }
-        if ((@:privateAccess out7.pos) & 3 == 0) {
-            (@:privateAccess out7.b).setF32((@:privateAccess out7.pos), currentFireSpeed2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, currentFireSpeed2);
-            ((@:privateAccess out7.b)).blit((@:privateAccess out7.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out7.pos += 4;
-        var var106: Int = (this.noChase ? 1 : 0);
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-            (@:privateAccess out8.__expand(0));
-        }
-        var b6: hl.Bytes = (@:privateAccess out8.b);
-        var pos6: Int = (@:privateAccess out8.pos);
-        @:privateAccess out8.pos = pos6 + 1;
-        b6[pos6] = var106;
-        var heroYOnBossRoomStart2: Float = this.heroYOnBossRoomStart;
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-            (@:privateAccess out9.__expand(0));
-        }
-        if ((@:privateAccess out9.pos) & 3 == 0) {
-            (@:privateAccess out9.b).setF32((@:privateAccess out9.pos), heroYOnBossRoomStart2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, heroYOnBossRoomStart2);
-            ((@:privateAccess out9.b)).blit((@:privateAccess out9.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out9.pos += 4;
-        var fightAmazonIndex2: Int = this.fightAmazonIndex;
-        if (fightAmazonIndex2 >= 0 && fightAmazonIndex2 < 128) {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out10.b);
-            var pos7: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos7 + 1;
-            b7[pos7] = fightAmazonIndex2;
-        } else {
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                (@:privateAccess out11.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out11.b);
-            var pos8: Int = (@:privateAccess out11.pos);
-            @:privateAccess out11.pos = pos8 + 1;
-            b8[pos8] = 128;
-            var out12: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-                (@:privateAccess out12.__expand(0));
-            }
-            (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), fightAmazonIndex2);
-            @:privateAccess out12.pos += 4;
-        }
-        var restCycle2: Int = this.restCycle;
-        if (restCycle2 >= 0 && restCycle2 < 128) {
-            var out13: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                (@:privateAccess out13.__expand(0));
-            }
-            var b9: hl.Bytes = (@:privateAccess out13.b);
-            var pos9: Int = (@:privateAccess out13.pos);
-            @:privateAccess out13.pos = pos9 + 1;
-            b9[pos9] = restCycle2;
-        } else {
-            var out14: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                (@:privateAccess out14.__expand(0));
-            }
-            var b10: hl.Bytes = (@:privateAccess out14.b);
-            var pos10: Int = (@:privateAccess out14.pos);
-            @:privateAccess out14.pos = pos10 + 1;
-            b10[pos10] = 128;
-            var out15: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
-                (@:privateAccess out15.__expand(0));
-            }
-            (@:privateAccess out15.b).setI32((@:privateAccess out15.pos), restCycle2);
-            @:privateAccess out15.pos += 4;
-        }
-        var chasePhase2: Int = this.chasePhase;
-        if (chasePhase2 >= 0 && chasePhase2 < 128) {
-            var out16: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-                (@:privateAccess out16.__expand(0));
-            }
-            var b11: hl.Bytes = (@:privateAccess out16.b);
-            var pos11: Int = (@:privateAccess out16.pos);
-            @:privateAccess out16.pos = pos11 + 1;
-            b11[pos11] = chasePhase2;
-        } else {
-            var out17: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
-                (@:privateAccess out17.__expand(0));
-            }
-            var b12: hl.Bytes = (@:privateAccess out17.b);
-            var pos12: Int = (@:privateAccess out17.pos);
-            @:privateAccess out17.pos = pos12 + 1;
-            b12[pos12] = 128;
-            var out18: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
-                (@:privateAccess out18.__expand(0));
-            }
-            (@:privateAccess out18.b).setI32((@:privateAccess out18.pos), chasePhase2);
-            @:privateAccess out18.pos += 4;
-        }
-        var var235: Int = (this.playerQuitedLastBossFight ? 1 : 0);
-        var out19: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
-            (@:privateAccess out19.__expand(0));
-        }
-        var b13: hl.Bytes = (@:privateAccess out19.b);
-        var pos13: Int = (@:privateAccess out19.pos);
-        @:privateAccess out19.pos = pos13 + 1;
-        b13[pos13] = var235;
-        __ctx.addKnownRef(this.fireStopDuringBossSpot);
-        var gameTimeAtStartS2: Float = this.gameTimeAtStartS;
-        var out20: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out20.size) < (@:privateAccess out20.pos) + 4) {
-            (@:privateAccess out20.__expand(0));
-        }
-        if ((@:privateAccess out20.pos) & 3 == 0) {
-            (@:privateAccess out20.b).setF32((@:privateAccess out20.pos), gameTimeAtStartS2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, gameTimeAtStartS2);
-            ((@:privateAccess out20.b)).blit((@:privateAccess out20.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out20.pos += 4;
-        var var273: Int = (this.sanicAchievementChecked ? 1 : 0);
-        var out21: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out21.pos) == (@:privateAccess out21.size)) {
-            (@:privateAccess out21.__expand(0));
-        }
-        var b14: hl.Bytes = (@:privateAccess out21.b);
-        var pos14: Int = (@:privateAccess out21.pos);
-        @:privateAccess out21.pos = pos14 + 1;
-        b14[pos14] = var273;
-        var var283: Int = (this.shouldDropSanicBlueprint ? 1 : 0);
-        var out22: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
-            (@:privateAccess out22.__expand(0));
-        }
-        var b15: hl.Bytes = (@:privateAccess out22.b);
-        var pos15: Int = (@:privateAccess out22.pos);
-        @:privateAccess out22.pos = pos15 + 1;
-        b15[pos15] = var283;
-        var var293: Int = (this.openedDoors ? 1 : 0);
-        var out23: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
-            (@:privateAccess out23.__expand(0));
-        }
-        var b16: hl.Bytes = (@:privateAccess out23.b);
-        var pos16: Int = (@:privateAccess out23.pos);
-        @:privateAccess out23.pos = pos16 + 1;
-        b16[pos16] = var293;
-        var var303: Int = (this.smogGradientInBossFightMode ? 1 : 0);
-        var out24: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out24.pos) == (@:privateAccess out24.size)) {
-            (@:privateAccess out24.__expand(0));
-        }
-        var b17: hl.Bytes = (@:privateAccess out24.b);
-        var pos17: Int = (@:privateAccess out24.pos);
-        @:privateAccess out24.pos = pos17 + 1;
-        b17[pos17] = var303;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("amazonSurvival");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.AmazonSurvival"));
-        schema.fieldsNames.push("amazonTactic");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.AmazonTactic"));
-        schema.fieldsNames.push("amazonBrutal");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.AmazonBrutal"));
-        schema.fieldsNames.push("fireScroll");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("fireInitDone");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("chaseStarted");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("fireStarted");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("fireTargetY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("currentFireSpeed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("noChase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("heroYOnBossRoomStart");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("fightAmazonIndex");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("restCycle");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("chasePhase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("playerQuitedLastBossFight");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("fireStopDuringBossSpot");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.CPoint"));
-        schema.fieldsNames.push("gameTimeAtStartS");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("sanicAchievementChecked");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("shouldDropSanicBlueprint");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("openedDoors");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("smogGradientInBossFightMode");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.AmazonManager.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.fireScroll = false;
-        this.fireInitDone = false;
-        this.activeAmazon = ([] : Array<{ var amazon: en.mob.AmazonBase; var name: String; }>);
-        this.fireHitUpOffset = -3.0;
-        this.fireHitDownOffset = 2.0;
-        this.fireHitMinDamageDist = -3.0;
-        this.fireHitMaxDamageDist = 0.0;
-        this.chaseStarted = false;
-        this.fireStarted = false;
-        this.fireTargetY = -1.0;
-        this.currentFireSpeed = 0.0;
-        this.noChase = false;
-        this.heroTriggeredBossRoom = false;
-        this.heroYOnBossRoomStart = 0.0;
-        this.offsetMinCameraY = 100;
-        this.phase = 0;
-        this.inFightAmazon = 0;
-        this.fightAmazonIndex = 0;
-        this.restCycle = 0;
-        this.timeInBossRoom = [5.0, 4.5, 3.5, 3.0];
-        this.factorBossdeactivated = [0.05, 0.2, 0.35, 0.4];
-        this.bossRestCycleCount = [6, 9, 11, 14];
-        this.timeBossRest = [2.5, 2.0, 1.5, 1.5];
-        this.phaseLifeRatio = [1.0, 0.65, 0.35];
-        this.timeInAscension = 2.75;
-        this.factorBossdeactivatedAsc = 0.35;
-        this.chasePhase = 0;
-        this.chaseFleeSpot1 = null;
-        this.chaseFleeSpot2 = null;
-        this.chaseFleeSpot3 = null;
-        this.canPlaceFire = false;
-        this.fireMinX = 99999;
-        this.fireMaxX = 0;
-        this.fireFatalFallOffsetCase = 0;
-        this.fireStopBeforeBossSpot1 = null;
-        this.fireStopBeforeBossSpot2 = null;
-        this.fireStopBeforeBossSpot3 = null;
-        this.fireStopBeforeBossOffsetCase = 6;
-        this.playerQuitedLastBossFight = true;
-        this.fireStopDuringBossSpot = null;
-        this.gameTimeAtStartS = 0.0;
-        this.sanicAchievementChecked = false;
-        this.shouldDropSanicBlueprint = false;
-        this.canTrackHeroOutOfBossRoom = false;
-        this.openedDoors = false;
-        this.smogGradientInBossFightMode = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.amazonSurvival = (cast __ctx.getRef(en.mob.AmazonSurvival, en.mob.AmazonSurvival.__clid) : en.mob.AmazonSurvival);
-        this.amazonTactic = (cast __ctx.getRef(en.mob.AmazonTactic, en.mob.AmazonTactic.__clid) : en.mob.AmazonTactic);
-        this.amazonBrutal = (cast __ctx.getRef(en.mob.AmazonBrutal, en.mob.AmazonBrutal.__clid) : en.mob.AmazonBrutal);
-        this.fireScroll = __ctx.input.get(__ctx.inPos++) != 0;
-        this.fireInitDone = __ctx.input.get(__ctx.inPos++) != 0;
-        this.chaseStarted = __ctx.input.get(__ctx.inPos++) != 0;
-        this.fireStarted = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.fireTargetY = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.currentFireSpeed = float2;
-        this.noChase = __ctx.input.get(__ctx.inPos++) != 0;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.heroYOnBossRoomStart = float3;
-        var var82: Int = __ctx.input.get(__ctx.inPos++);
-        if (var82 == 128) {
-            var82 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.fightAmazonIndex = var82;
-        var var93: Int = __ctx.input.get(__ctx.inPos++);
-        if (var93 == 128) {
-            var93 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.restCycle = var93;
-        var var104: Int = __ctx.input.get(__ctx.inPos++);
-        if (var104 == 128) {
-            var104 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.chasePhase = var104;
-        this.playerQuitedLastBossFight = __ctx.input.get(__ctx.inPos++) != 0;
-        this.fireStopDuringBossSpot = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.gameTimeAtStartS = float4;
-        this.sanicAchievementChecked = __ctx.input.get(__ctx.inPos++) != 0;
-        this.shouldDropSanicBlueprint = __ctx.input.get(__ctx.inPos++) != 0;
-        this.openedDoors = __ctx.input.get(__ctx.inPos++) != 0;
-        this.smogGradientInBossFightMode = __ctx.input.get(__ctx.inPos++) != 0;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.AmazonManager.__eclids;
     }
@@ -2012,9 +1587,9 @@ class AmazonManager extends Entity {
     public dynamic function onBossFightRoomLeft(): Void {
     }
 
-    public var smogGradientInBossFightMode: Bool;
+    @:s public var smogGradientInBossFightMode: Bool = false;
 
-    public static function __anon_18400(f: __ClosureCtx_7437): Void {
+    @:generated public static function __anon_18400(f: __ClosureCtx_7437): Void {
         (switch (f) { case __ClosureCtx_7437.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_7437.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_7437.Ctx(_, _, __param): __param; }));
     }
 }

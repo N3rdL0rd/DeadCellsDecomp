@@ -5,8 +5,6 @@ import libs.heaps.HParticle;
 
 class FirePillarHorizontal extends en.FirePillar {
     public static var __eclids: Array<Int> = [12570, 19840, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.FirePillarHorizontal);
-
     public var leftLoadFx: HParticle;
     public var rightLoadFx: HParticle;
     public var leftPillarFx: HParticle;
@@ -56,9 +54,5 @@ class FirePillarHorizontal extends en.FirePillar {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.FirePillarHorizontal.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.FirePillarHorizontal.__clid;
     }
 }

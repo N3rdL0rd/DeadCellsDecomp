@@ -15,11 +15,9 @@ import Power;
 import tool.Cooldown.Weapon;
 import en.Active;
 class HeroActiveSkill implements hxbit.Serializable {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.hero.HeroActiveSkillsManager.HeroActiveSkill);
-
-    public var posId: Int;
-    public var entities: Array<en.Active>;
-    public var timers: { var chargeF: Float; var coolDownF: Float; };
+    @:s public var posId: Int;
+    @:s public var entities: Array<en.Active>;
+    @:s public var timers: { var chargeF: Float; var coolDownF: Float; };
     public var key: Int;
     public var skill: OldSkill;
     public var uiSnd: hxd.res.Sound;
@@ -27,13 +25,7 @@ class HeroActiveSkill implements hxbit.Serializable {
     public var cdPerUseF: Float;
     public var oldCdF: Float;
     public var hasMultipleUses: Bool;
-    public var __uid: Int;
-
     public function new(p: Int) {
-        var var9: Int = hxbit.Serializer.SEQ << 24;
-        var var12: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var12;
-        this.__uid = var9 | var12;
         this.posId = p;
         this.entities = ([] : Array<en.Active>);
     }
@@ -169,218 +161,17 @@ class HeroActiveSkill implements hxbit.Serializable {
         }
     }
 
-    public function getCLID(): Int {
-        return tool.hero.HeroActiveSkillsManager.HeroActiveSkill.__clid;
-    }
-
-    public function serialize(__ctx: hxbit.Serializer): Void {
-        var posId2: Int = this.posId;
-        if (posId2 >= 0 && posId2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            @:privateAccess {
-                out2.b[out2.pos++] = posId2;
-            }
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            @:privateAccess {
-                out3.b[out3.pos++] = 128;
-            }
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), posId2);
-            @:privateAccess out4.pos += 4;
-        }
-        var entities2: Array<en.Active> = cast this.entities;
-        if (entities2 == null) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            @:privateAccess {
-                out5.b[out5.pos++] = 0;
-            }
-        } else {
-            var var56: Int = entities2.length + 1;
-            if (var56 >= 0 && var56 < 128) {
-                var out6: haxe.io.BytesBuffer = __ctx.out;
-                if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                    (@:privateAccess out6.__expand(0));
-                }
-                @:privateAccess {
-                    out6.b[out6.pos++] = var56;
-                }
-            } else {
-                var out7: haxe.io.BytesBuffer = __ctx.out;
-                if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                    (@:privateAccess out7.__expand(0));
-                }
-                @:privateAccess {
-                    out7.b[out7.pos++] = 128;
-                }
-                var out8: haxe.io.BytesBuffer = __ctx.out;
-                if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                (@:privateAccess out8.b).setI32((@:privateAccess out8.pos), var56);
-                @:privateAccess out8.pos += 4;
-            }
-            for (var11 in entities2) {
-                __ctx.addKnownRef(var11);
-            }
-        }
-        var v: { var chargeF: Float; var coolDownF: Float; } = this.timers;
-        if (v == null) {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            @:privateAccess {
-                out9.b[out9.pos++] = 0;
-            }
-        } else {
-            var fbits: Int = 0;
-            var var100: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out10: haxe.io.BytesBuffer = __ctx.out;
-                if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                    (@:privateAccess out10.__expand(0));
-                }
-                @:privateAccess {
-                    out10.b[out10.pos++] = var100;
-                }
-            } else {
-                var out11: haxe.io.BytesBuffer = __ctx.out;
-                if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                    (@:privateAccess out11.__expand(0));
-                }
-                @:privateAccess {
-                    out11.b[out11.pos++] = 128;
-                }
-                var out12: haxe.io.BytesBuffer = __ctx.out;
-                if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-                    (@:privateAccess out12.__expand(0));
-                }
-                (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), var100);
-                @:privateAccess out12.pos += 4;
-            }
-            var vChargeF: Float = v.chargeF;
-            var out13: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-                (@:privateAccess out13.__expand(0));
-            }
-            if ((@:privateAccess out13.pos) & 3 == 0) {
-                (@:privateAccess out13.b).setF32((@:privateAccess out13.pos), vChargeF);
-            } else {
-                var bytesAlignBuffer: hl.Bytes;
-                bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer.setF32(0, vChargeF);
-                ((@:privateAccess out13.b)).blit((@:privateAccess out13.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out13.pos += 4;
-            var vCoolDownF: Float = v.coolDownF;
-            var out14: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
-                (@:privateAccess out14.__expand(0));
-            }
-            if ((@:privateAccess out14.pos) & 3 == 0) {
-                (@:privateAccess out14.b).setF32((@:privateAccess out14.pos), vCoolDownF);
-            } else {
-                var bytesAlignBuffer2: hl.Bytes;
-                bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer2.setF32(0, vCoolDownF);
-                ((@:privateAccess out14.b)).blit((@:privateAccess out14.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out14.pos += 4;
-        }
-    }
-
-    public function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = new hxbit.Schema();
-        schema.fieldsNames.push("posId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("entities");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("en.Active") : Dynamic)));
-        schema.fieldsNames.push("timers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([
-            { name: "chargeF", opt: false, type: hxbit.PropTypeDesc.PFloat },
-            { name: "coolDownF", opt: false, type: hxbit.PropTypeDesc.PFloat },
-        ]));
-        schema.isFinal = hxbit.Serializer.isClassFinal(tool.hero.HeroActiveSkillsManager.HeroActiveSkill.__clid);
-        return schema;
-    }
-
-    public function unserializeInit(): Void {
-    }
-
-    public function unserialize(__ctx: hxbit.Serializer): Void {
-        var var9: Array<en.Active>;
-                var var23: Int = __ctx.input.get(__ctx.inPos++);
-        if (var23 == 128) {
-            var23 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.posId = var23;
-                var var34: Int = __ctx.input.get(__ctx.inPos++);
-        if (var34 == 128) {
-            var34 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var34 == 0) {
-            var9 = null;
-        } else {
-            var9 = ([] : Array<en.Active>);
-            var var45: Int = var34 - 1;
-            for (var12 in 0...var45) {
-                var e0: en.Active;
-                e0 = (cast __ctx.getRef(en.Active, en.Active.__clid) : en.Active);
-                var9[var12] = e0;
-            }
-        }
-        this.entities = var9;
-                var var51: Int = __ctx.input.get(__ctx.inPos++);
-        if (var51 == 128) {
-            var51 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var51;
-        if (var51 == 0) {
-            this.timers = null;
-        } else {
-            fbits--;
-            var chargeF: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            var coolDownF: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            this.timers = { chargeF: chargeF, coolDownF: coolDownF };
-        }
-    }
 }
 
 class HeroActiveSkillsManager extends tool.HeroManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.hero.HeroActiveSkillsManager);
-
-    public var activeSkills: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>;
-    public var savedCooldowns: haxe.ds.IntMap<Float>;
-    public var passivePowers: Array<PassivePower>;
-    public var __atkRunningPowers: Array<Power>;
-    public var __internalRunningPowers: Array<Power>;
-    public var skillControlLocks: haxe.ds.IntMap<Array<String>>;
+    @:s public var activeSkills: haxe.ds.Vector<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>;
+    @:s public var savedCooldowns: haxe.ds.IntMap<Float>;
+    @:s public var passivePowers: haxe.ds.Vector<PassivePower>;
+    public var __atkRunningPowers: Array<Power> = ([] : Array<Power>);
+    public var __internalRunningPowers: Array<Power> = ([] : Array<Power>);
+    @:s public var skillControlLocks: haxe.ds.IntMap<Array<String>> = [0 => ([] : Array<String>), 1 => ([] : Array<String>)];
 
     public function new(h: en.Hero) {
-        var intMap: haxe.ds.IntMap<Array<String>> = new haxe.ds.IntMap<Array<String>>();
-        intMap.set(0, ([] : Array<String>));
-        intMap.set(1, ([] : Array<String>));
-        this.skillControlLocks = intMap;
-        this.__internalRunningPowers = ([] : Array<Power>);
-        this.__atkRunningPowers = ([] : Array<Power>);
         super(h);
         this.savedCooldowns = new haxe.ds.IntMap<Float>();
     }
@@ -509,14 +300,14 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var new_item: tool.InventItem = (item != null ? this.hero.transformInventoryItem(item, null) : null);
             var skill: OldSkill = (new_item != null ? this.getOldSkill(new_item) : null);
             if (skill != null && this.hero.cd.fastCheck.exists(253755392 | (new_item.permanentId & 2097151))) {
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.hero.cd.fastCheck.get(253755392 | (new_item.permanentId & 2097151));
                 var var20: Float = (get2 == null ? 0.0 : get2.frames);
                 var cdSkill: Float;
                 cdSkill = var20 / this.hero.cd.baseFps;
                 var heroCd: tool.Cooldown;
                 heroCd = this.hero.cd;
-                var get3: tool.Cooldown.CdInst;
+                var get3: tool.Cooldown.ToolCdInst;
                 get3 = heroCd.fastCheck.get(253755392 | (new_item.permanentId & 2097151));
                 if (get3 != null) {
                     heroCd.cdList.remove(get3);
@@ -833,7 +624,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     public function onItemTransformDone(oldItem: tool.InventItem, newItem: tool.InventItem): Void {
         if (this.hero.cd.fastCheck.exists(251658240 | (oldItem.permanentId & 2097151))) {
             var heroCd2: tool.Cooldown = this.hero.cd;
-            var get2: tool.Cooldown.CdInst = heroCd2.fastCheck.get(251658240 | (oldItem.permanentId & 2097151));
+            var get2: tool.Cooldown.ToolCdInst = heroCd2.fastCheck.get(251658240 | (oldItem.permanentId & 2097151));
             if (get2 != null) {
                 heroCd2.cdList.remove(get2);
                 get2.frames = 0.0;
@@ -844,14 +635,14 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             var skill: OldSkill = this.getOldSkill(newItem);
             if (skill != null) {
                 if (this.hero.cd.fastCheck.exists(253755392 | (newItem.permanentId & 2097151))) {
-                    var get4: tool.Cooldown.CdInst;
+                    var get4: tool.Cooldown.ToolCdInst;
                     get4 = this.hero.cd.fastCheck.get(253755392 | (newItem.permanentId & 2097151));
                     var var63: Float = (get4 == null ? 0.0 : get4.frames);
                     var cdSkill: Float;
                     cdSkill = var63 / this.hero.cd.baseFps;
                     var heroCd3: tool.Cooldown;
                     heroCd3 = this.hero.cd;
-                    var get3: tool.Cooldown.CdInst;
+                    var get3: tool.Cooldown.ToolCdInst;
                     get3 = heroCd3.fastCheck.get(253755392 | (newItem.permanentId & 2097151));
                     if (get3 != null) {
                         heroCd3.cdList.remove(get3);
@@ -1047,7 +838,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         this.hero.triggerOnUseAffixes(i);
         var var44: String;
         if (i.hasAffix("ArrowSalve") && !this.hero.cd.fastCheck.exists(484442112)) {
-            var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; } = Data.affix.byId.get("ArrowSalve");
+            var inf: Rows.AffixRow = Data.affix.byId.get("ArrowSalve");
             var heroCd2: tool.Cooldown = this.hero.cd;
             heroCd2._setF(484442112, cast(inf.props.coolDown, Float) * this.hero.cd.baseFps, false);
             var h: Int = 20;
@@ -1097,7 +888,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 b.bulletDelayF = (var259 <= 0.0 ? 0.0 : 60.0 * var259);
             }
         }
-        var inf1: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var inf1: Rows.ItemRow2;
         var var58: Float;
         if (this.hero.inventory.hasItem("P_DmgSkl")) {
             if (this.hero.affects[121].length <= 0) {
@@ -1285,438 +1076,4 @@ class HeroActiveSkillsManager extends tool.HeroManager {
         return false;
     }
 
-    public override function getCLID(): Int {
-        return tool.hero.HeroActiveSkillsManager.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var activeSkills2: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = cast this.activeSkills;
-        if (activeSkills2 == null) {
-            var out2 = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            @:privateAccess {
-                out2.b[out2.pos++] = 0;
-            }
-        } else {
-            var var37 = activeSkills2.length + 1;
-            if (var37 >= 0 && var37 < 128) {
-                var out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                @:privateAccess {
-                    out3.b[out3.pos++] = var37;
-                }
-            } else {
-                var out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                @:privateAccess {
-                    out4.b[out4.pos++] = 128;
-                }
-                var out5 = __ctx.out;
-                if ((@:privateAccess out5.pos) + 4 > (@:privateAccess out5.size)) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var37);
-                @:privateAccess out5.pos += 4;
-            }
-            for (var11 in activeSkills2) {
-                __ctx.addKnownRef(var11);
-            }
-        }
-        var savedCooldowns2 = this.savedCooldowns;
-        if (savedCooldowns2 == null) {
-            var out6 = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            @:privateAccess {
-                out6.b[out6.pos++] = 0;
-            }
-        } else {
-            var var16 = ([] : Array<Int>);
-            var keys2: { function hasNext(): Bool; function next(): Int; } = savedCooldowns2.keys();
-            while (keys2.hasNext()) {
-                var nextKey = keys2.next();
-                var16.push(nextKey);
-            }
-            var var16Copy = var16;
-            var var87 = var16.length + 1;
-            if (var87 >= 0 && var87 < 128) {
-                var out7 = __ctx.out;
-                if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                    (@:privateAccess out7.__expand(0));
-                }
-                @:privateAccess {
-                    out7.b[out7.pos++] = var87;
-                }
-            } else {
-                var out8 = __ctx.out;
-                if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                @:privateAccess {
-                    out8.b[out8.pos++] = 128;
-                }
-                var out9 = __ctx.out;
-                if ((@:privateAccess out9.pos) + 4 > (@:privateAccess out9.size)) {
-                    (@:privateAccess out9.__expand(0));
-                }
-                (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), var87);
-                @:privateAccess out9.pos += 4;
-            }
-            for (var121 in var16Copy) {
-                if (var121 >= 0 && var121 < 128) {
-                    var out10 = __ctx.out;
-                    if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                        (@:privateAccess out10.__expand(0));
-                    }
-                    @:privateAccess {
-                        out10.b[out10.pos++] = var121;
-                    }
-                } else {
-                    var out11 = __ctx.out;
-                    if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                        (@:privateAccess out11.__expand(0));
-                    }
-                    @:privateAccess {
-                        out11.b[out11.pos++] = 128;
-                    }
-                    var out12 = __ctx.out;
-                    if ((@:privateAccess out12.pos) + 4 > (@:privateAccess out12.size)) {
-                        (@:privateAccess out12.__expand(0));
-                    }
-                    (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), var121);
-                    @:privateAccess out12.pos += 4;
-                }
-                var get2 = cast(savedCooldowns2.get(var121), Float);
-                var out13 = __ctx.out;
-                if ((@:privateAccess out13.pos) + 4 > (@:privateAccess out13.size)) {
-                    (@:privateAccess out13.__expand(0));
-                }
-                if ((@:privateAccess out13.pos) & 3 == 0) {
-                    (@:privateAccess out13.b).setF32((@:privateAccess out13.pos), get2);
-                } else {
-                    var bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                    bytesAlignBuffer.setF32(0, get2);
-                    ((@:privateAccess out13.b)).blit((@:privateAccess out13.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                }
-                @:privateAccess out13.pos += 4;
-            }
-        }
-        var passivePowers2: Array<PassivePower> = cast this.passivePowers;
-        if (passivePowers2 == null) {
-            var out14 = __ctx.out;
-            if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                (@:privateAccess out14.__expand(0));
-            }
-            @:privateAccess {
-                out14.b[out14.pos++] = 0;
-            }
-        } else {
-            var var190 = passivePowers2.length + 1;
-            if (var190 >= 0 && var190 < 128) {
-                var out15 = __ctx.out;
-                if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
-                    (@:privateAccess out15.__expand(0));
-                }
-                @:privateAccess {
-                    out15.b[out15.pos++] = var190;
-                }
-            } else {
-                var out16 = __ctx.out;
-                if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-                    (@:privateAccess out16.__expand(0));
-                }
-                @:privateAccess {
-                    out16.b[out16.pos++] = 128;
-                }
-                var out17 = __ctx.out;
-                if ((@:privateAccess out17.pos) + 4 > (@:privateAccess out17.size)) {
-                    (@:privateAccess out17.__expand(0));
-                }
-                (@:privateAccess out17.b).setI32((@:privateAccess out17.pos), var190);
-                @:privateAccess out17.pos += 4;
-            }
-            for (var25 in passivePowers2) {
-                __ctx.addKnownRef(var25);
-            }
-        }
-        var skillControlLocks2 = this.skillControlLocks;
-        if (skillControlLocks2 == null) {
-            var out18 = __ctx.out;
-            if ((@:privateAccess out18.pos) == (@:privateAccess out18.size)) {
-                (@:privateAccess out18.__expand(0));
-            }
-            @:privateAccess {
-                out18.b[out18.pos++] = 0;
-            }
-        } else {
-            var var241 = ([] : Array<Int>);
-            var keys3: { function hasNext(): Bool; function next(): Int; } = skillControlLocks2.keys();
-            while (keys3.hasNext()) {
-                var nextKey = keys3.next();
-                var241.push(nextKey);
-            }
-            var var241Copy = var241;
-            var var249 = var241.length + 1;
-            if (var249 >= 0 && var249 < 128) {
-                var out19 = __ctx.out;
-                if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
-                    (@:privateAccess out19.__expand(0));
-                }
-                @:privateAccess {
-                    out19.b[out19.pos++] = var249;
-                }
-            } else {
-                var out20 = __ctx.out;
-                if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
-                    (@:privateAccess out20.__expand(0));
-                }
-                @:privateAccess {
-                    out20.b[out20.pos++] = 128;
-                }
-                var out21 = __ctx.out;
-                if ((@:privateAccess out21.pos) + 4 > (@:privateAccess out21.size)) {
-                    (@:privateAccess out21.__expand(0));
-                }
-                (@:privateAccess out21.b).setI32((@:privateAccess out21.pos), var249);
-                @:privateAccess out21.pos += 4;
-            }
-            for (var283 in var241Copy) {
-                if (var283 >= 0 && var283 < 128) {
-                    var out22 = __ctx.out;
-                    if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
-                        (@:privateAccess out22.__expand(0));
-                    }
-                    @:privateAccess {
-                        out22.b[out22.pos++] = var283;
-                    }
-                } else {
-                    var out23 = __ctx.out;
-                    if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
-                        (@:privateAccess out23.__expand(0));
-                    }
-                    @:privateAccess {
-                        out23.b[out23.pos++] = 128;
-                    }
-                    var out24 = __ctx.out;
-                    if ((@:privateAccess out24.pos) + 4 > (@:privateAccess out24.size)) {
-                        (@:privateAccess out24.__expand(0));
-                    }
-                    (@:privateAccess out24.b).setI32((@:privateAccess out24.pos), var283);
-                    @:privateAccess out24.pos += 4;
-                }
-                var get3 = skillControlLocks2.get(var283);
-                if (get3 == null) {
-                    var out25 = __ctx.out;
-                    if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
-                        (@:privateAccess out25.__expand(0));
-                    }
-                    @:privateAccess {
-                        out25.b[out25.pos++] = 0;
-                    }
-                } else {
-                    var var330 = get3.length + 1;
-                    if (var330 >= 0 && var330 < 128) {
-                        var out26 = __ctx.out;
-                        if ((@:privateAccess out26.pos) == (@:privateAccess out26.size)) {
-                            (@:privateAccess out26.__expand(0));
-                        }
-                        @:privateAccess {
-                            out26.b[out26.pos++] = var330;
-                        }
-                    } else {
-                        var out27 = __ctx.out;
-                        if ((@:privateAccess out27.pos) == (@:privateAccess out27.size)) {
-                            (@:privateAccess out27.__expand(0));
-                        }
-                        @:privateAccess {
-                            out27.b[out27.pos++] = 128;
-                        }
-                        var out28 = __ctx.out;
-                        if ((@:privateAccess out28.pos) + 4 > (@:privateAccess out28.size)) {
-                            (@:privateAccess out28.__expand(0));
-                        }
-                        (@:privateAccess out28.b).setI32((@:privateAccess out28.pos), var330);
-                        @:privateAccess out28.pos += 4;
-                    }
-                    for (var27 in get3) {
-                        if (var27 == null) {
-                            var out29 = __ctx.out;
-                            if ((@:privateAccess out29.pos) == (@:privateAccess out29.size)) {
-                                (@:privateAccess out29.__expand(0));
-                            }
-                            @:privateAccess {
-                                out29.b[out29.pos++] = 0;
-                            }
-                        } else {
-                            var ofString2 = haxe.io.Bytes.ofString(var27, null);
-                            var var376 = ofString2.length + 1;
-                            if (var376 >= 0 && var376 < 128) {
-                                var out30 = __ctx.out;
-                                if ((@:privateAccess out30.pos) == (@:privateAccess out30.size)) {
-                                    (@:privateAccess out30.__expand(0));
-                                }
-                                @:privateAccess {
-                                    out30.b[out30.pos++] = var376;
-                                }
-                            } else {
-                                var out31 = __ctx.out;
-                                if ((@:privateAccess out31.pos) == (@:privateAccess out31.size)) {
-                                    (@:privateAccess out31.__expand(0));
-                                }
-                                @:privateAccess {
-                                    out31.b[out31.pos++] = 128;
-                                }
-                                var out32 = __ctx.out;
-                                if ((@:privateAccess out32.pos) + 4 > (@:privateAccess out32.size)) {
-                                    (@:privateAccess out32.__expand(0));
-                                }
-                                (@:privateAccess out32.b).setI32((@:privateAccess out32.pos), var376);
-                                @:privateAccess out32.pos += 4;
-                            }
-                            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("activeSkills");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PVector((hxbit.PropTypeDesc.PSerializable("tool.hero.HeroActiveSkill") : Dynamic)));
-        schema.fieldsNames.push("savedCooldowns");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PMap((hxbit.PropTypeDesc.PInt : Dynamic), (hxbit.PropTypeDesc.PFloat : Dynamic)));
-        schema.fieldsNames.push("passivePowers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PVector((hxbit.PropTypeDesc.PSerializable("PassivePower") : Dynamic)));
-        schema.fieldsNames.push("skillControlLocks");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PMap((hxbit.PropTypeDesc.PInt : Dynamic), (hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PString : Dynamic)) : Dynamic)));
-        schema.isFinal = hxbit.Serializer.isClassFinal(tool.hero.HeroActiveSkillsManager.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.__atkRunningPowers = ([] : Array<Power>);
-        this.__internalRunningPowers = ([] : Array<Power>);
-        var intMap: haxe.ds.IntMap<Array<String>> = new haxe.ds.IntMap<Array<String>>();
-        intMap.set(0, ([] : Array<String>));
-        intMap.set(1, ([] : Array<String>));
-        this.skillControlLocks = intMap;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var n1: Int = __ctx.input.get(__ctx.inPos++);
-        if (n1 == 128) {
-            n1 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var len1: Int = n1;
-        this.activeSkills = if (n1 == 0) null else {
-            len1--;
-            var a1: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = ([] : Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill>);
-            if (len1 > 0) {
-                a1[len1 - 1] = cast null;
-            }
-            var arr1: Array<tool.hero.HeroActiveSkillsManager.HeroActiveSkill> = a1;
-            for (i in 0...len1) {
-                var el1: tool.hero.HeroActiveSkillsManager.HeroActiveSkill = (cast __ctx.getRef(tool.hero.HeroActiveSkillsManager.HeroActiveSkill, tool.hero.HeroActiveSkillsManager.HeroActiveSkill.__clid) : tool.hero.HeroActiveSkillsManager.HeroActiveSkill);
-            arr1[i] = el1;
-            }
-            arr1;
-        };
-        var n2: Int = __ctx.input.get(__ctx.inPos++);
-        if (n2 == 128) {
-            n2 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var len2: Int = n2;
-        this.savedCooldowns = if (n2 == 0) null else {
-            var m2: haxe.ds.IntMap<Float> = new haxe.ds.IntMap<Float>();
-            while (--len2 > 0) {
-                var k2: Int = __ctx.input.get(__ctx.inPos++);
-                if (k2 == 128) {
-                    k2 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var v2: Float = __ctx.input.getFloat(__ctx.inPos);
-                __ctx.inPos += 4;
-                m2.set(k2, v2);
-            }
-            m2;
-        };
-        var n3: Int = __ctx.input.get(__ctx.inPos++);
-        if (n3 == 128) {
-            n3 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var len3: Int = n3;
-        this.passivePowers = if (n3 == 0) null else {
-            len3--;
-            var a3: Array<PassivePower> = ([] : Array<PassivePower>);
-            if (len3 > 0) {
-                a3[len3 - 1] = cast null;
-            }
-            var arr3: Array<PassivePower> = a3;
-            for (i in 0...len3) {
-                var el3: PassivePower = (cast __ctx.getRef(PassivePower, PassivePower.__clid) : PassivePower);
-            arr3[i] = el3;
-            }
-            arr3;
-        };
-        var n4: Int = __ctx.input.get(__ctx.inPos++);
-        if (n4 == 128) {
-            n4 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var len4: Int = n4;
-        this.skillControlLocks = if (n4 == 0) null else {
-            var m4: haxe.ds.IntMap<Array<String>> = new haxe.ds.IntMap<Array<String>>();
-            while (--len4 > 0) {
-                var kr: Int = __ctx.input.get(__ctx.inPos++);
-                if (kr == 128) {
-                    kr = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var k4: Int = kr;
-                var n5: Int = __ctx.input.get(__ctx.inPos++);
-                if (n5 == 128) {
-                    n5 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var len5: Int = n5;
-                var v4: Array<String> = if (n5 == 0) null else {
-                    len5--;
-                    var a5: Array<String> = ([] : Array<String>);
-                    for (i in 0...len5) {
-                        var s6: Int = __ctx.input.get(__ctx.inPos++);
-                        if (s6 == 128) {
-                            s6 = __ctx.input.getInt32(__ctx.inPos);
-                            __ctx.inPos += 4;
-                        }
-                        var sl6: Int = s6;
-                        var e5: String = if (s6 == 0) null else {
-                            sl6--;
-                            var str6: String = __ctx.input.getString(__ctx.inPos, sl6, null);
-                            __ctx.inPos += sl6;
-                            str6;
-                        };
-                        a5[i] = e5;
-                    }
-                    a5;
-                };
-                m4.set(k4, v4);
-            }
-            m4;
-        };
-    }
 }

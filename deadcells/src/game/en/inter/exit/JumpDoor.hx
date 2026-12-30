@@ -6,11 +6,10 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
 class JumpDoor extends en.inter.Exit {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.exit.JumpDoor);
-    public static var __eclids: Array<Int> = [12689, 52268, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [12689, 52268, 47977, 38538];
 
     public var fxLockFactor: Float;
-    public var lockFactor: Float;
+    @:s public var lockFactor: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, destLevel: String) {
         super(lvl, x, y, destLevel, null, null);
@@ -44,42 +43,6 @@ class JumpDoor extends en.inter.Exit {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.exit.JumpDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var lockFactor2: Float = this.lockFactor;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), lockFactor2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, lockFactor2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("lockFactor");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.exit.JumpDoor.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.lockFactor = float;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

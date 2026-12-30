@@ -6,10 +6,8 @@ import libs.misc.Tweenie.Tween;
 
 class DookuBFireBall extends en.Bullet {
     public static var __eclids: Array<Int> = [41283, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.DookuBFireBall);
-
-    public var color: Int;
-    public var speed: Float;
+    @:s public var color: Int;
+    @:s public var speed: Float;
     public var btween: Tween;
     public var tweenVal: Float;
 
@@ -52,76 +50,6 @@ class DookuBFireBall extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.DookuBFireBall.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.DookuBFireBall.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var color2: Int = this.color;
-        if (color2 >= 0 && color2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = color2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), color2);
-            @:privateAccess out4.pos += 4;
-        }
-        var speed2: Float = this.speed;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), speed2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, speed2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("color");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("speed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.bu.DookuBFireBall.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var9: Int = __ctx.input.get(__ctx.inPos++);
-        if (var9 == 128) {
-            var9 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.color = var9;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.speed = float;
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {

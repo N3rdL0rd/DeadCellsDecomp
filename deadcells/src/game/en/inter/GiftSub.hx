@@ -7,8 +7,6 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 class GiftSub extends en.Interactive {
     public static var __eclids: Array<Int> = [44211, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.GiftSub);
-
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.hei = 40.8;
@@ -91,9 +89,5 @@ class GiftSub extends en.Interactive {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.GiftSub.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.GiftSub.__clid;
     }
 }

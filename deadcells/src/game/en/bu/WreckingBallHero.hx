@@ -10,8 +10,6 @@ import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.__ClosureCtx_8858;
 class WreckingBallHero extends en.Bullet {
     public static var __eclids: Array<Int> = [54422, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.WreckingBallHero);
-
     public var fromWeapon: tool.weap.WreckingBall;
     public var isGoingBackToHero: Bool;
     public var glowInnerColor: Int;
@@ -129,15 +127,12 @@ class WreckingBallHero extends en.Bullet {
             }
             var var14: HSprite = s;
             var var18: Float = var14.rotation + sdr * this.get_tmod();
-            var14.posChanged = true;
             var14.rotation = var18;
             var var20: HSprite = s;
             var var32: Float = var20.x + sdx * this.get_tmod();
-            var20.posChanged = true;
             var20.x = var32;
             var var34: HSprite = s;
             var var46: Float = var34.y + sdy * this.get_tmod();
-            var34.posChanged = true;
             var34.y = var46;
             sdy += 0.4 * this.get_tmod();
             sdx *= Math.pow(0.99, (this.get_tmod() : Float));
@@ -168,25 +163,18 @@ class WreckingBallHero extends en.Bullet {
         return en.bu.WreckingBallHero.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.bu.WreckingBallHero.__clid;
-    }
-
-    public static function __anon_22284(s: __ClosureCtx_8858, sdx: Process): Void {
+    @:generated public static function __anon_22284(s: __ClosureCtx_8858, sdx: Process): Void {
         if ((switch (s) { case __ClosureCtx_8858.Ctx(__param, _, _, _, _, _): __param; }).destroyed) {
             sdx.destroyed = true;
         }
         var var14: HSprite = (switch (s) { case __ClosureCtx_8858.Ctx(__param, _, _, _, _, _): __param; });
         var var18: Float = var14.rotation + (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, __param, _, _): __param; })[0] * (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var14.posChanged = true;
         var14.rotation = var18;
         var var20: HSprite = (switch (s) { case __ClosureCtx_8858.Ctx(__param, _, _, _, _, _): __param; });
         var var32: Float = var20.x + (switch (s) { case __ClosureCtx_8858.Ctx(_, __param, _, _, _, _): __param; })[0] * (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var20.posChanged = true;
         var20.x = var32;
         var var34: HSprite = (switch (s) { case __ClosureCtx_8858.Ctx(__param, _, _, _, _, _): __param; });
         var var46: Float = var34.y + (switch (s) { case __ClosureCtx_8858.Ctx(_, _, __param, _, _, _): __param; })[0] * (switch (s) { case __ClosureCtx_8858.Ctx(_, _, _, _, _, __param): __param; }).get_tmod();
-        var34.posChanged = true;
         var34.y = var46;
         var var48: Array<Float> = (switch (s) { case __ClosureCtx_8858.Ctx(_, _, __param, _, _, _): __param; });
         var var54: Float = var48[0];

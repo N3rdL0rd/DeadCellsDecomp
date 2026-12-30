@@ -29,7 +29,7 @@ class Bank extends BiomeDisp {
 
     public function new(p: pr.Level, map: LevelMap) {
         this.darkSprites = ([] : Array<h2d.Graphics>);
-        super(p, map, (cast Data.level.byId.get("Bank") : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).parallax);
+        super(p, map, (cast Data.level.byId.get("Bank") : Rows.LevelRow2).parallax);
         Assets.loadAtlas(DynamicLoadAtlas.FxGoldGorger);
         this.floorStampOffset = 5;
         this.junkMode = JunkMode.InsideOutside;
@@ -174,7 +174,7 @@ class Bank extends BiomeDisp {
 
     public override function decorateRoom(r: Room): Void {
         super.decorateRoom(r);
-        if (r.flags.value & 512 != 0) {
+        if (r.flags.toInt() & 512 != 0) {
             var posX: Int = (r.x + 1) * 24;
             var posY: Int = (r.y + 1) * 24;
             var wid: Int = (r.wid - 1) * 24;
@@ -291,7 +291,7 @@ class Bank extends BiomeDisp {
                 var var498: Null<Float> = cast 0;
                 var var500: Null<Float> = cast 0;
                 var rtSpriteSmooth216: Null<Bool> = null;
-                var rtSpriteParent216: h2d.Object<Dynamic> = null;
+                var rtSpriteParent216: h2d.Object = null;
                 if (var500 == null) {
                     var500 = 0.0;
                 }
@@ -313,15 +313,9 @@ class Bank extends BiomeDisp {
                 if (rtSpriteSmooth216 != null) {
                     grad.smooth = rtSpriteSmooth216;
                 }
-                grad.posChanged = true;
-                var var523: Int = (r.x + m.cx) * 24 - 2;
-                grad.x = var523;
-                grad.posChanged = true;
-                var var530: Int = (r.y + m.cy) * 24;
-                grad.y = var530;
-                grad.posChanged = true;
+                grad.x = (r.x + m.cx) * 24 - 2;
+                grad.y = (r.y + m.cy) * 24;
                 grad.scaleX = 2.0;
-                grad.posChanged = true;
                 grad.scaleY = 2.5;
                 grad.alpha = 0.4;
                 this.level.scroller.addChildAt(grad, Const.DP_ROOM_BACK);
@@ -343,7 +337,7 @@ class Bank extends BiomeDisp {
                 var var8: Array<Room>;
                 var8 = ([] : Array<Room>);
                 for (var12 in z.rooms) {
-                    if (var12.flags.value & 512 != 0) {
+                    if (var12.flags.toInt() & 512 != 0) {
                         var8.push(var12);
                     }
                 }
@@ -791,7 +785,7 @@ class Bank extends BiomeDisp {
         var xOffset: Int;
         var yOffset: Int;
         var r: Room = this.level.map.getRoomAt(cx, cy);
-        if (r != null && (r.flags.value & 512 != 0 || r.hasParents("NoScrollsParent", true))) {
+        if (r != null && (r.flags.toInt() & 512 != 0 || r.hasParents("NoScrollsParent", true))) {
             return false;
         }
         for (i in 0...size) {
@@ -983,10 +977,10 @@ class Bank extends BiomeDisp {
     public override function clear(): Void {
         super.clear();
         if (this.candleLights != null) {
-            var candleLightsChildren: Array<h2d.Object<Dynamic>> = cast this.candleLights.children;
+            var candleLightsChildren: Array<h2d.Object> = cast this.candleLights.children;
             var length2: Int = candleLightsChildren.length;
             for (var6 in 0...length2) {
-                var e: h2d.Object<Dynamic>;
+                var e: h2d.Object;
                 e = candleLightsChildren[var6];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);

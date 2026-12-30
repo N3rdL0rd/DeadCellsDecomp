@@ -5,8 +5,6 @@ import libs.data.GetText;
 import libs.heaps.GamePad;
 
 class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.hero.weap.RichterWeaponsManager);
-
     public function new(h: en.Hero) {
         super(h);
     }
@@ -168,7 +166,7 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                 if (hero3.onDirChange != null && hero3.dir != rtBatchDir) {
                     hero3.onDirChange(rtBatchDir);
                 }
-                hero3.dir = rtBatchDir;
+                @:bypassAccessor hero3.dir = rtBatchDir;
             } else {
                 var heroController2: tool.Controller.ControllerAccess;
                 heroController2 = this.hero.controller;
@@ -298,7 +296,7 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                     if (hero4.onDirChange != null && hero4.dir != rtBatchDir) {
                         hero4.onDirChange(rtBatchDir);
                     }
-                    hero4.dir = rtBatchDir;
+                    @:bypassAccessor hero4.dir = rtBatchDir;
                 }
             }
         }
@@ -311,9 +309,5 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
                 this.hero.createTutoControlTip(this.weaponInputs[0], GetText.inlineL113(Lang.t, "Arme", null));
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return tool.hero.weap.RichterWeaponsManager.__clid;
     }
 }

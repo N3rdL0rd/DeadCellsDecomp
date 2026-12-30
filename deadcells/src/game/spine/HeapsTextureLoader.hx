@@ -25,4 +25,7 @@ class HeapsTextureLoader implements spine.support.graphics.TextureLoader {
 
     public function loadRegion(region: spine.support.graphics.TextureAtlas.AtlasRegion): Void {
     }
+
+    public function unloadPage(page: spine.support.graphics.TextureAtlas.AtlasPage): Void {
+    }
 }

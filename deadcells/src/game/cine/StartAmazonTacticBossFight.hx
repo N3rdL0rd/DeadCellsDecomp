@@ -75,7 +75,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         if (servante.onDirChange != null && servante.dir != var376) {
             servante.onDirChange(var376);
         }
-        servante.dir = var376;
+        @:bypassAccessor servante.dir = var376;
         this.manager.inFightAmazon = 0;
         servante.spr.get_anim().play("idle", null, null).loop(null);
         servante.spr.get_anim().stopWithStateAnims();
@@ -84,7 +84,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         if (servante.onDirChange != null && servante.dir != faceDir) {
             servante.onDirChange(faceDir);
         }
-        servante.dir = faceDir;
+        @:bypassAccessor servante.dir = faceDir;
         if (servante != null && servante.life > 0 && !servante.destroyed) {
             for (e in (cast pr.Level.inlineL41(servante._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
                 e.destroy();
@@ -185,7 +185,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
         servante.teleJump.dynOnExecute(0.0);
     }, 0, null);
             this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var servanteCd: tool.Cooldown = servante.cd;
         var frames: Float = 99999.0 * servante.cd.baseFps;
         if (!servanteCd.fastCheck.exists(511705088)) {
@@ -295,7 +295,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
 
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var cdRecv: tool.Cooldown = servante.cd;
         var cdFps: tool.Cooldown = servante.cd;
         cdRecv._setF(1050673152, (this.manager.get_currentTimeInBossRoom() + 0.3) * cdFps.baseFps, false);
@@ -343,7 +343,7 @@ class StartAmazonTacticBossFight extends GameCinematic {
     }, 0, null);
             if (servante != null && servante.life > 0 && !servante.destroyed) {
                 this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.servanteSurvival.cd._setF(1042284544, 99999.0 * this.servanteSurvival.cd.baseFps, false);
     }, 0, null);
                 this.cm.__add(function() {

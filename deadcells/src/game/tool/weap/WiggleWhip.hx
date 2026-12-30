@@ -38,7 +38,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
     public function new(owner: en.Hero, i: tool.InventItem) {
         this.chainRadius = 6.0;
         super(owner, i);
-        var inf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = this.wInfos.strikeChain[0];
+        var inf: Rows.StrikeRow = this.wInfos.strikeChain[0];
         this.animationTracks = Assets.getAnimationTracks(({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beheaded_tracks.json", hxd.res.Resource); }));
         var s: tool.Weapon.WeaponSkill = this.skills[0];
         s.dynOnChargeStart = function(): Void { this.shouldUpdateChain = true; };
@@ -347,11 +347,9 @@ class WiggleWhip extends tool.Cooldown.Weapon {
     public function updateBoulderPos(): Void {
         var chainBoulderSprite2: HSprite = this.chainBoulderSprite;
         var displayBoulderPosX2: Float = this.displayBoulderPosX();
-        chainBoulderSprite2.posChanged = true;
         chainBoulderSprite2.x = displayBoulderPosX2;
         var chainBoulderSprite3: HSprite = this.chainBoulderSprite;
         var displayBoulderPosY2: Float = this.displayBoulderPosY();
-        chainBoulderSprite3.posChanged = true;
         chainBoulderSprite3.y = displayBoulderPosY2;
     }
 
@@ -389,7 +387,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 var6 *= eCd2.baseFps;
                 var var62: Float;
                 var62 = Math.ffloor(var6 * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = eCd.fastCheck.get(1356857344);
                 if (get2 != null && var62 < get2.frames && false) {
                     continue;
@@ -404,8 +402,8 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                     if (get2 != null) {
                         get2.frames = var62;
                     } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(1356857344, var62);
+                        var cdInst: tool.Cooldown.ToolCdInst;
+                        cdInst = new tool.Cooldown.ToolCdInst(1356857344, var62);
                         eCd.fastCheck.set(1356857344, cdInst);
                         eCd.cdList.push(cdInst);
                     }
@@ -1005,7 +1003,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
             if (owner2.onDirChange != null && owner2.dir != rtBatchDir) {
                 owner2.onDirChange(rtBatchDir);
             }
-            owner2.dir = rtBatchDir;
+            @:bypassAccessor owner2.dir = rtBatchDir;
         } else {
             var ownerController2: tool.Controller.ControllerAccess = this.owner.controller;
             var var246: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -1131,7 +1129,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 if (owner3.onDirChange != null && owner3.dir != rtBatchDir) {
                     owner3.onDirChange(rtBatchDir);
                 }
-                owner3.dir = rtBatchDir;
+                @:bypassAccessor owner3.dir = rtBatchDir;
             }
         }
     }
@@ -1187,7 +1185,7 @@ class WiggleWhip extends tool.Cooldown.Weapon {
         }
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
+    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         super.dynOnAttackAnim(s, cinf);
         if (super.get_cycle() == 1) {
             this.owner.spr.get_anim().suspend();

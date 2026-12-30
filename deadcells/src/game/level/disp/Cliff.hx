@@ -74,7 +74,7 @@ class Cliff extends DynamicBiomeDisp {
     public var sbFxBack: HSpriteBatch;
     public var sbDisplaceBack: HSpriteBatch;
     public var sbAddWalls: HSpriteBatch;
-    public var rainLayer: h2d.Object<Dynamic>;
+    public var rainLayer: h2d.Object;
     public var rainLayerSb: HSpriteBatch;
     public var placedBrokenCuves: Array<{ var curIntensity: Float; var fxAsset: h2d.Tile; var id: Int; var light: PointLight; var px: Float; var py: Float; }>;
     public var thunderSoundsDeck: Array<hxd.res.Sound>;
@@ -84,9 +84,9 @@ class Cliff extends DynamicBiomeDisp {
     public var placedScroller: Array<{ var cx: Int; var cy: Int; }>;
     public var minScrollerDistCase: Float;
     public var lightningParallaxes: Array<{ var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; }>;
-    public var lightningFxInf: Array<{ var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }; var spriteBatch: HSpriteBatch; }>;
+    public var lightningFxInf: Array<{ var inf: Rows.LevelParallaxRow; var spriteBatch: HSpriteBatch; }>;
     public var frontLightningParallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>;
-    public var frontLightningFxInf: { var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }; var spriteBatch: HSpriteBatch; };
+    public var frontLightningFxInf: { var inf: Rows.LevelParallaxRow; var spriteBatch: HSpriteBatch; };
     public var lightningFlashPower: Float;
     public var countLightningFlash: Int;
     public var countParallaxFlash: Array<Int>;
@@ -106,7 +106,7 @@ class Cliff extends DynamicBiomeDisp {
         this.biome = biome;
         this.biome_outside = biome_outside;
         var blendConf: { var blendAmbient: Bool; var blendAmbientFog: Bool; var blendCamDust: Bool; var blendCamFog: Bool; var blendGroundSmoke: Bool; var blendLights: Bool; var blendShadows: Bool; } = { blendLights: false, blendCamDust: true, blendCamFog: true, blendAmbientFog: true, blendAmbient: true, blendGroundSmoke: true, blendShadows: false };
-        super(p, map, biome, biome_outside, blendConf, (cast Data.level.byId.get("Cliff") : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).parallax);
+        super(p, map, biome, biome_outside, blendConf, (cast Data.level.byId.get("Cliff") : Rows.LevelRow2).parallax);
         this.groupAdd = new StaticGeometryGroup([this.level.slib], null);
         this.groupAdd.setBlendMode(h2d.BlendMode.Add);
         super.addGroupToScroller(this.groupAdd, Const.DP_ROOM_BACK);
@@ -149,7 +149,7 @@ class Cliff extends DynamicBiomeDisp {
         this.sbAddWalls.blendMode = h2d.BlendMode.Add;
         this.sbAddWalls.hasRotationScale = true;
         this.level.scroller.addChildAt(this.sbAddWalls, Const.DP_ROOM_WALLS_FX);
-        this.rainLayer = new h2d.Object<Dynamic>(null);
+        this.rainLayer = new h2d.Object(null);
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -184,7 +184,7 @@ class Cliff extends DynamicBiomeDisp {
             this.level.fx.waterSmallHit(x + Math.random() * spread * (Std.random(2) * 2 - 1), y, false);
         }
     };
-        var var66: Array<{ var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }; var spriteBatch: HSpriteBatch; }> = ([] : Array<{ var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }; var spriteBatch: HSpriteBatch; }>);
+        var var66: Array<{ var inf: Rows.LevelParallaxRow; var spriteBatch: HSpriteBatch; }> = ([] : Array<{ var inf: Rows.LevelParallaxRow; var spriteBatch: HSpriteBatch; }>);
         var66[2] = (null : Dynamic);
         this.lightningFxInf = var66;
         var var69: Array<{ var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; }> = ([] : Array<{ var curAlpha: Float; var isBackgroundLayer: Bool; var parallaxes: Array<{ var maxAlpha: Float; var parallax: Parallax; var parallaxGroup: ParallaxGroup; }>; }>);
@@ -248,7 +248,7 @@ class Cliff extends DynamicBiomeDisp {
         if (sbAddWalls2 != null && sbAddWalls2.parent != null) {
             sbAddWalls2.parent.removeChild(sbAddWalls2);
         }
-        var rainLayer2: h2d.Object<Dynamic> = this.rainLayer;
+        var rainLayer2: h2d.Object = this.rainLayer;
         if (rainLayer2 != null && rainLayer2.parent != null) {
             rainLayer2.parent.removeChild(rainLayer2);
         }
@@ -779,14 +779,14 @@ class Cliff extends DynamicBiomeDisp {
                         var cuveId: Int = globalCuveId++;
                         var dimensions: Array<Float>;
                         if (hasCeiling) {
-                            var var39: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCuveGlassDimension"));
+                            var var39: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCuveGlassDimension"));
                             if (var39 == null) {
                                 dimensions = null;
                             } else {
                                 dimensions = var39.value0;
                             }
                         } else {
-                            var var88: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCuveGlassDimension"));
+                            var var88: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCuveGlassDimension"));
                             if (var88 == null) {
                                 dimensions = null;
                             } else {
@@ -930,7 +930,7 @@ class Cliff extends DynamicBiomeDisp {
     public function placeRuneFabric(tileName: String, px: Float, py: Float): Void {
         var levelSlib: SpriteLib = this.level.slib;
         var randFn: Null<Int->Int> = null;
-        var parent: Null<h2d.Object<Dynamic>> = null;
+        var parent: Null<h2d.Object> = null;
         var frameMin: Int = 0;
         if (tileName == null || frameMin < 0 || !levelSlib.groups.exists(tileName) || (levelSlib.groups.get(tileName) : LibGroup).frames.length <= frameMin) {
             throw "Unknown group " + tileName;
@@ -963,9 +963,7 @@ class Cliff extends DynamicBiomeDisp {
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var35);
         var glow: GlowKey = new GlowKey(colorsData);
         (cast spriteFabric.addShader(glow) : GlowKey);
-        spriteFabric.posChanged = true;
         spriteFabric.x = px;
-        spriteFabric.posChanged = true;
         spriteFabric.y = py;
     }
 
@@ -1235,12 +1233,12 @@ class Cliff extends DynamicBiomeDisp {
                         var isCabled: Bool = Std.random(2) * 2 - 1 == 1;
                         var dir: Int = (m.dir == 0 ? 1 : m.dir);
                         var var70: Int = (m.dir == 1 ? 1 : 0);
-                        var var19: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
+                        var var19: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
                         var var23: Float = (mcx + var70) * 24;
                         var var25: Float = dir;
                         var var26: Array<Float> = (var19 == null ? null : var19.value0);
                         var px: Float = var23 - var25 * var26[0];
-                        var var27: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
+                        var var27: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
                         var var94: Float = (mcy + 1) * 24;
                         var var95: Array<Float> = (var27 == null ? null : var27.value0);
                         var py: Float = var94 - var95[1];
@@ -1255,11 +1253,11 @@ class Cliff extends DynamicBiomeDisp {
                         var var34: Null<Float> = 0.0;
                         var var37: ((Int, Int, Int, Int, Float, Float, Float, Float) -> en.deco.CliffCraneCage) = function(__a0: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): en.deco.CliffCraneCage {
                             var var9: Float = (dir == 1 ? __a5 : __a4);
-                            var var13: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
+                            var var13: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
                             var var20: Float = dir;
                             var var21: Array<Float> = (var13 == null ? null : var13.value1);
                             var chainPx: Float = var9 - var20 * var21[0];
-                            var var22: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
+                            var var22: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
                             var var47: Array<Float> = (var22 == null ? null : var22.value1);
                             var chainPy: Float = __a6 + var47[1];
                             var level2: pr.Level = this.level;
@@ -1749,7 +1747,7 @@ class Cliff extends DynamicBiomeDisp {
         }
     }
 
-    public override function renderParallax(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, parallaxName: String): Void {
+    public override function renderParallax(inf: Rows.LevelParallaxRow, parallaxName: String): Void {
         var var30: h2d.BlendMode;
         var infName: String;
         var index: Int;
@@ -1771,9 +1769,7 @@ class Cliff extends DynamicBiomeDisp {
             var hSpriteBatch: HSpriteBatch = new HSpriteBatch(levelSlib.pages[0], p);
             var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
             var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
-            hSpriteBatch.posChanged = true;
             hSpriteBatch.x = (lmapBounds.xMax - lmapBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int);
-            hSpriteBatch.posChanged = true;
             hSpriteBatch.y = (lmapBounds2.yMax - lmapBounds2.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int);
             hSpriteBatch.hasRotationScale = true;
             var infBlendMode: Int = inf.blendMode;
@@ -1821,7 +1817,7 @@ class Cliff extends DynamicBiomeDisp {
         }
     }
 
-    public override function onAddParallax(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, p: Parallax, pg: ParallaxGroup): Void {
+    public override function onAddParallax(inf: Rows.LevelParallaxRow, p: Parallax, pg: ParallaxGroup): Void {
         if (inf.name != "CL_Cloud1_Lighted" && inf.name != "CL_Cloud1_Lighted_" && inf.name != "CL_LighthouseSea1_LightedB" && inf.name != "CL_LighthouseSea1_LightedB_" && inf.name != "CL_Cloud2_Lighted" && inf.name != "CL_Cloud2_Lighted_" && inf.name != "CL_Cloud3_Lighted" && inf.name != "CL_Cloud3_Lighted_") {
             if (inf.name == "CL_Cloud0_Lighted" || inf.name == "CL_Cloud0_Lighted_" || inf.name == "CL_BoatsSea0_Lighted" || inf.name == "CL_BoatsSea0_Lighted_" || inf.name == "CL_BoatsSea1_Lighted" || inf.name == "CL_BoatsSea1_Lighted_" || inf.name == "CL_LighthouseSea1_LightedF" || inf.name == "CL_LighthouseSea1_LightedF_" || inf.name == "CL_LightningGradient" || inf.name == "CL_LightningGradient_") {
                 if (this.lightningParallaxes[3] == null) {
@@ -1864,10 +1860,10 @@ class Cliff extends DynamicBiomeDisp {
         rng2.seed = var87;
         this.lightningFlashPower = 0.5 + ((Std.int(var87) & 1073741823) : Int) % 10007 / 10007.0 * 0.5;
         var rng3: Rand = this.rng;
-        var var16: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
+        var var16: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
         var var21: Array<Float> = (var16 == null ? null : var16.value1);
         var var101: Float = var21[0];
-        var var22: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
+        var var22: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
         var var111: Array<Float> = (var22 == null ? null : var22.value1);
         var var115: Float = var111[1];
         var var122: Float = (rng3.seed * 16807.0) % 2147483647.0;
@@ -1894,14 +1890,14 @@ class Cliff extends DynamicBiomeDisp {
         rng5.seed = var186;
         var var194: Float = ((Std.int(var186) & 1073741823) : Int) % 10007 / 10007.0;
         var countLightningFlash2: Int = this.countLightningFlash;
-        var var24: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
+        var var24: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
         var var203: Float = countLightningFlash2;
         var var204: Array<Float> = (var24 == null ? null : var24.value0);
         var var211: Float = var203 - var204[0];
-        var var52: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
+        var var52: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
         var var219: Array<Float> = (var52 == null ? null : var52.value0);
         var var223: Float = var219[1];
-        var var54: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
+        var var54: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningFlashes"));
         var var234: Array<Float> = (var54 == null ? null : var54.value0);
         var var55: Float = var211 / (var223 - var234[0]);
         var longPause: Bool = var194 < (var55 < 0.0 ? 0.0 : (var55 > 1.0 ? 1.0 : var55));
@@ -1911,10 +1907,10 @@ class Cliff extends DynamicBiomeDisp {
         var time: Float;
         if (longPause) {
             var rng6: Rand = this.rng;
-            var var57: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningDelay"));
+            var var57: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningDelay"));
             var var251: Array<Float> = (var57 == null ? null : var57.value0);
             var var255: Float = var251[0];
-            var var60: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningDelay"));
+            var var60: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningDelay"));
             var var266: Array<Float> = (var60 == null ? null : var60.value0);
             var var270: Float = var266[1];
             var var277: Float = (rng6.seed * 16807.0) % 2147483647.0;
@@ -1922,17 +1918,17 @@ class Cliff extends DynamicBiomeDisp {
             time = var255 + ((Std.int(var277) & 1073741823) : Int) % 10007 / 10007.0 * (var270 - var255);
         } else {
             var rng7: Rand = this.rng;
-            var var289: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningDelay"));
+            var var289: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningDelay"));
             var var295: Array<Float> = (var289 == null ? null : var289.value1);
             var var299: Float = var295[0];
-            var var305: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningDelay"));
+            var var305: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffLightningDelay"));
             var var311: Array<Float> = (var305 == null ? null : var305.value1);
             var var315: Float = var311[1];
             var var322: Float = (rng7.seed * 16807.0) % 2147483647.0;
             rng7.seed = var322;
             time = var299 + ((Std.int(var322) & 1073741823) : Int) % 10007 / 10007.0 * (var315 - var299);
         }
-        var fxInf: { var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }; var spriteBatch: HSpriteBatch; } = this.frontLightningFxInf;
+        var fxInf: { var inf: Rows.LevelParallaxRow; var spriteBatch: HSpriteBatch; } = this.frontLightningFxInf;
         var var66: Bool;
         if (fxInf != null) {
             var rng8: Rand = this.rng;
@@ -2030,7 +2026,7 @@ class Cliff extends DynamicBiomeDisp {
         if (volume > 0.0) {
             var sound: hxd.res.Sound = this.rng.arrayPick((cast this.thunderSoundsDeck : Array<Dynamic>));
             var event: Event = this.level.lAudio.playEvent(sound, volume, null, null);
-            var inf: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxThunderLowPass"));
+            var inf: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxThunderLowPass"));
             var arr: Array<Float> = (inf == null ? null : inf.value0);
             var lowPassGain: Float = arr[index];
             event.lowPass = lowPassGain;
@@ -2044,7 +2040,7 @@ class Cliff extends DynamicBiomeDisp {
         }
         if (this.lmap != null) {
             if (this.lmap.rooms[0] != null && this.lmap.rooms[0].isInZBranch()) {
-                if (this.level.map.rooms[1].flags.value & 8 == 0) {
+                if (this.level.map.rooms[1].flags.toInt() & 8 == 0) {
                     return;
                 }
             }
@@ -2062,10 +2058,10 @@ class Cliff extends DynamicBiomeDisp {
         this.lightningParallaxes[index].curAlpha = 0.4 + ((Std.int(var112) & 1073741823) : Int) % 10007 / 10007.0 * 0.6;
         var tw2: Tweenie = this.tw;
         var rng3: Rand = this.rng;
-        var var27: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
+        var var27: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
         var var32: Array<Float> = (var27 == null ? null : var27.value1);
         var var134: Float = var32[0];
-        var var33: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
+        var var33: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
         var var144: Array<Float> = (var33 == null ? null : var33.value1);
         var var148: Float = var144[1];
         var var154: Float = (rng3.seed * 16807.0) % 2147483647.0;
@@ -2077,14 +2073,14 @@ class Cliff extends DynamicBiomeDisp {
         rng5.seed = var178;
         var var186: Float = ((Std.int(var178) & 1073741823) : Int) % 10007 / 10007.0;
         var var189: Int = this.countParallaxFlash[index];
-        var var195: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
+        var var195: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
         var var201: Float = var189;
         var var202: Array<Float> = (var195 == null ? null : var195.value0);
         var var210: Float = var201 - var202[0];
-        var var213: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
+        var var213: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
         var var219: Array<Float> = (var213 == null ? null : var213.value0);
         var var223: Float = var219[1];
-        var var35: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
+        var var35: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningFlashes"));
         var var234: Array<Float> = (var35 == null ? null : var35.value0);
         var var243: Float = var210 / (var223 - var234[0]);
         var longPause: Bool = var186 < (var243 < 0.0 ? 0.0 : (var243 > 1.0 ? 1.0 : var243));
@@ -2094,10 +2090,10 @@ class Cliff extends DynamicBiomeDisp {
         var time: Float;
         if (longPause) {
             var rng4: Rand = this.rng;
-            var var54: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningDelay"));
+            var var54: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningDelay"));
             var var258: Array<Float> = (var54 == null ? null : var54.value0);
             var var262: Float = var258[0];
-            var var56: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningDelay"));
+            var var56: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningDelay"));
             var var273: Array<Float> = (var56 == null ? null : var56.value0);
             var var277: Float = var273[1];
             var var284: Float = (rng4.seed * 16807.0) % 2147483647.0;
@@ -2105,17 +2101,17 @@ class Cliff extends DynamicBiomeDisp {
             time = var262 + ((Std.int(var284) & 1073741823) : Int) % 10007 / 10007.0 * (var277 - var262);
         } else {
             var rng6: Rand = this.rng;
-            var var296: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningDelay"));
+            var var296: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningDelay"));
             var var302: Array<Float> = (var296 == null ? null : var296.value1);
             var var306: Float = var302[0];
-            var var312: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningDelay"));
+            var var312: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffParallaxLightningDelay"));
             var var318: Array<Float> = (var312 == null ? null : var312.value1);
             var var322: Float = var318[1];
             var var329: Float = (rng6.seed * 16807.0) % 2147483647.0;
             rng6.seed = var329;
             time = var306 + ((Std.int(var329) & 1073741823) : Int) % 10007 / 10007.0 * (var322 - var306);
         }
-        var fxInf: { var inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }; var spriteBatch: HSpriteBatch; } = this.lightningFxInf[index];
+        var fxInf: { var inf: Rows.LevelParallaxRow; var spriteBatch: HSpriteBatch; } = this.lightningFxInf[index];
         var lowPitch: Bool = true;
         var var62: Bool;
         if (fxInf != null) {
@@ -2177,7 +2173,7 @@ class Cliff extends DynamicBiomeDisp {
         }
     }
 
-    public function lightningFx(spriteBatch: HSpriteBatch, inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }): Void {
+    public function lightningFx(spriteBatch: HSpriteBatch, inf: Rows.LevelParallaxRow): Void {
         var rng2: Rand = this.rng;
         var var50: Int = Std.int(cast 3) - 1;
         var var54: Float = (rng2.seed * 16807.0) % 2147483647.0;
@@ -2276,7 +2272,7 @@ class Cliff extends DynamicBiomeDisp {
             var var73: Float;
             var camFogBufferZone: Float;
             var var94: Float;
-            if (this.lmap == null || this.lmap.rooms[0] == null || !this.lmap.rooms[0].isInZBranch() || this.level.map.rooms[1].flags.value & 8 != 0) {
+            if (this.lmap == null || this.lmap.rooms[0] == null || !this.lmap.rooms[0].isInZBranch() || this.level.map.rooms[1].flags.toInt() & 8 != 0) {
                 camY = Std.int(py * 0.041666666666666664);
                 camRy = py % 24.0 * 0.041666666666666664 * 2.0;
                 if (camRy > 0.0) {
@@ -2478,37 +2474,27 @@ class Cliff extends DynamicBiomeDisp {
         var _capturedThis: level.disp.Cliff = this;
         var w: light.Water = new light.Water(null);
         var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
-        t.set_wrap(h3d.mat.Wrap.Repeat);
-        w.shader.normal__ = t;
+        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        w.shader.normal = t;
         var tileBackStretch: h2d.Tile = this.level.slib.getTile("backWater").clone();
         var gStretch: h2d.Bitmap = new h2d.Bitmap(tileBackStretch, w);
-        gStretch.posChanged = true;
         gStretch.x = 0.0;
-        gStretch.posChanged = true;
         gStretch.y = this.horizonY + 24.0 + 2.0;
-        gStretch.posChanged = true;
         gStretch.scaleY = (this.frontY - this.horizonY) / tileBackStretch.height;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         var var66: Int = Math.ceil(lmapBounds.xMax - lmapBounds.xMin);
-        gStretch.posChanged = true;
         gStretch.scaleX = var66;
-        gStretch.posChanged = true;
         gStretch.x = 0.0;
         gStretch.set_tileWrap(true);
         gStretch.blendMode = h2d.BlendMode.None;
         var tile: h2d.Tile = this.level.slib.getTile("bridgeWaterGradient").clone();
         var g: h2d.Bitmap = new h2d.Bitmap(tile, w);
-        g.posChanged = true;
         g.x = 0.0;
-        g.posChanged = true;
         g.y = this.horizonY + 24.0 + 2.0;
-        g.posChanged = true;
         g.scaleY = (this.frontY - this.horizonY) / tile.height;
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
         var var100: Int = Math.ceil(lmapBounds2.xMax - lmapBounds2.xMin);
-        g.posChanged = true;
         g.scaleX = var100;
-        g.posChanged = true;
         g.x = 0.0;
         g.set_tileWrap(true);
         g.blendMode = h2d.BlendMode.None;
@@ -2740,9 +2726,7 @@ class Cliff extends DynamicBiomeDisp {
             p = super.createParallax(var113, 1.0 + pos[i][1] * 0.08, cast 1);
             {
                 var var26 = this.horizonY + pos[i][1] * 24.0 + 3.0;
-                p.posChanged = true;
                 p.x = pos[i][0];
-                p.posChanged = true;
                 p.y = var26;
             }
             var bmp: h2d.Bitmap;
@@ -2896,14 +2880,14 @@ class Cliff extends DynamicBiomeDisp {
             var cuveId: Int = var35[0]++;
             var dimensions: Array<Float>;
             if ((switch (arg0) { case __ClosureCtx_18435.Ctx(_, _, _, _, _, __param, _): __param; })) {
-                var var39: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCuveGlassDimension"));
+                var var39: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCuveGlassDimension"));
                 if (var39 == null) {
                     dimensions = null;
                 } else {
                     dimensions = var39.value0;
                 }
             } else {
-                var var88: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCuveGlassDimension"));
+                var var88: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCuveGlassDimension"));
                 if (var88 == null) {
                     dimensions = null;
                 } else {
@@ -2998,11 +2982,11 @@ class Cliff extends DynamicBiomeDisp {
 
     public static function __anon_32808(arg0: Cliff, __cx1: Bool, __cx2: Int, isCabled: Int, dir: Int, xmin: Int, xmax: Int, ymin: Float, ymax: Float, pxmin: Float, pxmax: Float): en.deco.CliffCraneCage {
         var var9: Float = (__cx2 == 1 ? ymax : ymin);
-        var var13: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
+        var var13: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
         var var20: Float = __cx2;
         var var21: Array<Float> = (var13 == null ? null : var13.value1);
         var chainPx: Float = var9 - var20 * var21[0];
-        var var22: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
+        var var22: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
         var var47: Array<Float> = (var22 == null ? null : var22.value1);
         var chainPy: Float = pxmin + var47[1];
         var level2: pr.Level = arg0.level;

@@ -11,21 +11,16 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class BatVolleyBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [10715, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.BatVolleyBullet);
-
-    public var hasHit: Bool;
-    public var itemInf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-    public var theta: Float;
+    @:s public var hasHit: Bool = false;
+    public var itemInf: Rows.ItemRow2;
+    public var theta: Float = 0.0;
     public var amplitude: Float;
     public var waveFrequency: Float;
-    public var bigBrains: Bool;
-    public var hitWallCount: Int;
+    @:s public var bigBrains: Bool;
+    @:s public var hitWallCount: Int = 0;
     public var alphaTween: Tween;
 
     public function new(from: en.Hero, atk: tool.atk.AttackData, ang: Float, spd: Float, dir: Int, bigBrains: Bool = false) {
-        this.hitWallCount = 0;
-        this.theta = 0.0;
-        this.hasHit = false;
         super(from, atk, ang, spd, null);
         this.itemInf = Data.item.byId.get("BatVolley");
         this.radius = 24.0;
@@ -34,7 +29,7 @@ class BatVolleyBullet extends en.Bullet {
         if (this.onDirChange != null && this.dir != var41) {
             this.onDirChange(var41);
         }
-        this.dir = var41;
+        @:bypassAccessor this.dir = var41;
         super.initOrigin(from.get_shootX(), from.get_shootY());
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1035993088, cast(this.itemInf.props.duration, Float) * this.cd.baseFps, false);
@@ -115,7 +110,7 @@ class BatVolleyBullet extends en.Bullet {
                 if (self.onDirChange != null && self.dir != newDir) {
                     self.onDirChange(newDir);
                 }
-                self.dir = newDir;
+                @:bypassAccessor self.dir = newDir;
                 self.dx *= -1.0;
                 self.hitWallCount++;
             } else {
@@ -142,89 +137,6 @@ class BatVolleyBullet extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.BatVolleyBullet.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.BatVolleyBullet.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.hasHit ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var15: Int = (this.bigBrains ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var15;
-        var hitWallCount2: Int = this.hitWallCount;
-        if (hitWallCount2 >= 0 && hitWallCount2 < 128) {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out4.b);
-            var pos4: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos4 + 1;
-            b4[pos4] = hitWallCount2;
-        } else {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out5.b);
-            var pos5: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-                (@:privateAccess out6.__expand(0));
-            }
-            (@:privateAccess out6.b).setI32((@:privateAccess out6.pos), hitWallCount2);
-            @:privateAccess out6.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("hasHit");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("bigBrains");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("hitWallCount");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.bu.BatVolleyBullet.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.hasHit = false;
-        this.theta = 0.0;
-        this.hitWallCount = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.hasHit = __ctx.input.get(__ctx.inPos++) != 0;
-        this.bigBrains = __ctx.input.get(__ctx.inPos++) != 0;
-        var var22: Int = __ctx.input.get(__ctx.inPos++);
-        if (var22 == 128) {
-            var22 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.hitWallCount = var22;
     }
 
     public override dynamic function onBlock(byEntity: Bool): Void {

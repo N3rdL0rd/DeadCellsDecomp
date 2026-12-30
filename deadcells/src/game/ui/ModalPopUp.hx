@@ -44,10 +44,10 @@ class ModalPopUp extends Process {
         this.icons = ([] : Array<h2d.Bitmap>);
         this.fb = FlowBox.createBoxValidationWithBiomeParam(this.root, cast 16, cast 20);
         this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.FlowAlign.Middle);
-        this.fb.set_verticalAlign(h2d.FlowAlign.Middle);
+        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fb.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.flowControl = new h2d.Flow(null);
-        this.flowControl.set_verticalAlign(h2d.FlowAlign.Middle);
+        this.flowControl.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.controlIcon = new ControlLabel([14], GetText.inlineL113(Lang.t, "Continuer", null), null, null, null, null);
         this.flowControl.addChild(this.controlIcon);
         this.flowControl.onBeforeReflow = function() {
@@ -63,9 +63,7 @@ class ModalPopUp extends Process {
         var var33: Float = arg0Fb.y - Std.int(var30);
         var fbBox: UIBox = this.fb.box;
         var var50: Float = var33 + (fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2) - this.flowControl.get_outerHeight() - Std.int(this.get_pixelScale() * 4.0);
-        arg0FlowControl.posChanged = true;
         arg0FlowControl.x = var26;
-        arg0FlowControl.posChanged = true;
         arg0FlowControl.y = var50;
     };
         this.root.addChildAt(this.flowControl, 2);
@@ -105,7 +103,6 @@ class ModalPopUp extends Process {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.y; }, function(_setV: Dynamic) {
         var arg0Root: h2d.Layers = this.root;
-        arg0Root.posChanged = true;
         arg0Root.y = cast(_setV, Float);
     }, null, this.root.y + 50.0, TType.TEaseIn, 300.0);
         var tw3: Tweenie = this.tw;
@@ -140,9 +137,7 @@ class ModalPopUp extends Process {
         for (i in this.icons) {
             var pixelScale: Float;
             pixelScale = this.get_pixelScale();
-            i.posChanged = true;
             i.scaleX = pixelScale;
-            i.posChanged = true;
             i.scaleY = pixelScale;
         }
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 10.0));
@@ -157,13 +152,11 @@ class ModalPopUp extends Process {
         var var62: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var66: Float = var62 - this.fb.get_outerWidth();
         var var69: Int = Std.int(var66) >> 1;
-        fb4.posChanged = true;
         fb4.x = var69;
         var fb5: FlowBox = this.fb;
         var var76: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var81: Float = var76 - this.fb.get_outerHeight();
         var var84: Int = Std.int(var81) >> 1;
-        fb5.posChanged = true;
         fb5.y = var84;
         this.flowControl.reflow();
     }
@@ -178,7 +171,6 @@ class ModalPopUp extends Process {
             var tw2: Tweenie = this.tw;
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.root.y; }, function(_setV: Dynamic): Void {
                 var arg0Root: h2d.Layers = this.root;
-                arg0Root.posChanged = true;
                 arg0Root.y = cast(_setV, Float);
             }, (((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) : Int) : Float), this.root.y, TType.TElasticEnd, 200.0);
         }

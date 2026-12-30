@@ -13,21 +13,19 @@ import tool.Cooldown.__ClosureCtx_11449;
 import tool.Cooldown.Weapon;
 import en.Active;
 class Tailor extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.Tailor);
-    public static var __eclids: Array<Int> = [21542, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [21542, 151, 47977, 38538];
 
-    public var headFlip: Bool;
-    public var daughter: en.inter.npc.TailorDaughter;
+    public var headFlip: Bool = false;
+    @:s public var daughter: en.inter.npc.TailorDaughter;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.headFlip = false;
         super(lvl, NpcId.Tailor);
         super.autoPlace(r, "tailor", null);
         this.hei = 72.0;
         if (this.onDirChange != null && this.dir != -1) {
             this.onDirChange(-1);
         }
-        this.dir = -1;
+        @:bypassAccessor this.dir = -1;
         if (this.progress > 0) {
             var tailorDaughter: en.inter.npc.TailorDaughter = new en.inter.npc.TailorDaughter(this._level, r);
             tailorDaughter.init();
@@ -153,7 +151,7 @@ class Tailor extends en.inter.Npc {
                             if (arg0Daughter.onDirChange != null && arg0Daughter.dir != direction) {
                                 arg0Daughter.onDirChange(1);
                             }
-                            arg0Daughter.dir = 1;
+                            @:bypassAccessor arg0Daughter.dir = 1;
                         }, 0, null);
                         gc2.cm.__add(() -> this.closeAllSays(), 0, null);
                         gc2.cm.__add(() -> this.daughter.say(GetText.inlineL113(Lang.t, "U34_UNLOCK_COMB_CINE_1", null), null, null, null), 0, null);
@@ -186,7 +184,7 @@ class Tailor extends en.inter.Npc {
             if (this.lastSay != null) {
                 var cd4: tool.Cooldown = this.cd;
                 var cd5: tool.Cooldown = this.cd;
-                var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
                 var frames: Float = (get2 == null ? 0.0 : get2.frames);
                 cd4._setF(226492416, frames / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                 this.lastSay.hideBg();
@@ -809,98 +807,71 @@ class Tailor extends en.inter.Npc {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.inter.npc.Tailor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.daughter);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("daughter");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.npc.TailorDaughter"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.npc.Tailor.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.headFlip = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.daughter = (cast __ctx.getRef(en.inter.npc.TailorDaughter, en.inter.npc.TailorDaughter.__clid) : en.inter.npc.TailorDaughter);
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.Tailor.__eclids;
     }
 
-    public static function __anon_26309(): Void {
+    @:generated public static function __anon_26309(): Void {
     }
 
-    public static function __anon_26312(gc: __ClosureCtx_11443): Void {
+    @:generated public static function __anon_26312(gc: __ClosureCtx_11443): Void {
         (switch (gc) { case __ClosureCtx_11443.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_11443.Ctx(_, __param): __param; })._level.viewport.track((switch (gc) { case __ClosureCtx_11443.Ctx(_, __param): __param; }), null), 300, null);
     }
 
-    public static function __anon_26314(gc: __ClosureCtx_11443): Void {
+    @:generated public static function __anon_26314(gc: __ClosureCtx_11443): Void {
         (switch (gc) { case __ClosureCtx_11443.Ctx(__param, _): __param; }).cm.__addParallel(function() {
         var var10: String = GetText.inlineL113(Lang.t, "Et bah c'est pas trop tôt !", null);
         (switch (gc) { case __ClosureCtx_11443.Ctx(_, __param): __param; }).say(var10, null, null, null);
     }, 300, null);
     }
 
-    public static function __anon_26316(): Void {
+    @:generated public static function __anon_26316(): Void {
     }
 
-    public static function __anon_26319(): Void {
+    @:generated public static function __anon_26319(): Void {
     }
 
-    public static function __anon_26322(): Void {
+    @:generated public static function __anon_26322(): Void {
     }
 
-    public static function __anon_26324(): Void {
+    @:generated public static function __anon_26324(): Void {
     }
 
-    public static function __anon_26328(): Void {
+    @:generated public static function __anon_26328(): Void {
     }
 
-    public static function __anon_26330(): Void {
+    @:generated public static function __anon_26330(): Void {
     }
 
-    public static function __anon_26334(): Void {
+    @:generated public static function __anon_26334(): Void {
     }
 
-    public static function __anon_26337(): Void {
+    @:generated public static function __anon_26337(): Void {
     }
 
-    public static function __anon_26343(): Void {
+    @:generated public static function __anon_26343(): Void {
     }
 
-    public static function __anon_26345(): Void {
+    @:generated public static function __anon_26345(): Void {
     }
 
-    public static function __anon_26350(hero: __ClosureCtx_11449): Void {
+    @:generated public static function __anon_26350(hero: __ClosureCtx_11449): Void {
         (switch (hero) { case __ClosureCtx_11449.Ctx(_, _, __param): __param; }).heroWalkUntil((switch (hero) { case __ClosureCtx_11449.Ctx(__param, _, _): __param; }), ((switch (hero) { case __ClosureCtx_11449.Ctx(_, __param, _): __param; }).cx - 3) * 24, 1, 2.0, null);
     }
 
-    public static function __anon_26351(): Void {
+    @:generated public static function __anon_26351(): Void {
     }
 
-    public static function __anon_26355(): Void {
+    @:generated public static function __anon_26355(): Void {
     }
 
-    public static function __anon_26357(): Void {
+    @:generated public static function __anon_26357(): Void {
     }
 
-    public static function __anon_26359(): Void {
+    @:generated public static function __anon_26359(): Void {
     }
 
-    public static function __anon_26362(gc: GameCinematic): Void {
+    @:generated public static function __anon_26362(gc: GameCinematic): Void {
         gc.destroyed = true;
     }
 }

@@ -96,7 +96,7 @@ class Text extends h2d.HtmlText {
     public var background: HSprite;
     public var canHaveBackground: Bool;
 
-    public function new(p: h2d.Object<Dynamic>, big: Null<Bool> = false, isMedieval: Null<Bool> = false, customScale: Float = 1.0, imageVerticalAlign: ImageVerticalAlign = ImageVerticalAlign.Bottom, customFont: { var chars: String; var font: String; } = null) {
+    public function new(p: h2d.Object, big: Null<Bool> = false, isMedieval: Null<Bool> = false, customScale: Float = 1.0, imageVerticalAlign: ImageVerticalAlign = ImageVerticalAlign.Bottom, customFont: { var chars: String; var font: String; } = null) {
         this.canHaveBackground = true;
         this.highResFont = false;
         super(null, p);
@@ -162,7 +162,7 @@ class Text extends h2d.HtmlText {
             return;
         }
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
         }
@@ -266,7 +266,7 @@ class Text extends h2d.HtmlText {
         return super.set_text(text);
     }
 
-    public override function initGlyphs(text: String, rebuild: Bool = true, handleAlign: Bool = true, lines: Array<Int>): Void {
+    public override function initGlyphs(text: String, rebuild: Bool = true, handleAlign: Bool = true, ?lines: Array<Int>): Void {
         super.initGlyphs(text, rebuild, handleAlign, lines);
         for (e in this.elements) {
             var b: h2d.Bitmap;
@@ -277,12 +277,9 @@ class Text extends h2d.HtmlText {
                 switch (var12) {
                     case 0:
                     case 1:
-                        b.posChanged = true;
                         b.y -= this.font.baseLine - b.tile.height;
-                        b.posChanged = true;
                         b.y += this.font.lineHeight / 2.0 - b.tile.height / 2.0;
                     case 2:
-                        b.posChanged = true;
                         b.y -= this.font.baseLine - b.tile.height;
                 }
             }
@@ -290,7 +287,7 @@ class Text extends h2d.HtmlText {
     }
 
     public function onResize(): Void {
-        var conf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; };
+        var conf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; };
         if (this.customFont == null) {
             if (this.charset == null) {
                 conf = Assets.fontConf;
@@ -408,9 +405,7 @@ class Text extends h2d.HtmlText {
         }
         super.set_font(f.toFont());
         s *= this.customScale;
-        this.posChanged = true;
         this.scaleX = s;
-        this.posChanged = true;
         this.scaleY = s;
         if (this.maxWidthWanted >= 0.0) {
             super.set_maxWidth(this.maxWidthWanted / this.scaleX);
@@ -426,11 +421,9 @@ class Text extends h2d.HtmlText {
         if (this.canHaveBackground && this.background != null && Main.ME.options != null && Main.ME.options.textBackground && this.alpha > 0.0 && this.visible) {
             var background2: HSprite = this.background;
             var textWidth: Int = super.get_textWidth();
-            background2.posChanged = true;
             background2.scaleX = textWidth;
             var background3: HSprite = this.background;
             var textHeight: Int = super.get_textHeight();
-            background3.posChanged = true;
             background3.scaleY = textHeight;
             var optionsTextBackgroundColor: Int = Main.ME.options.textBackgroundColor;
             var backgroundColor: h3d.Vector = this.background.color;
@@ -447,12 +440,10 @@ class Text extends h2d.HtmlText {
             var background4: HSprite = this.background;
             var xMax2: Int = this.xMax;
             var textWidth2: Int = super.get_textWidth();
-            background4.posChanged = true;
             background4.x = xMax2 - textWidth2;
             var background5: HSprite = this.background;
-            background5.posChanged = true;
             background5.y = 0.0;
-            var parentContainer: h2d.Object<Dynamic> = this.background.parentContainer;
+            var parentContainer: h2d.Object = this.background.parentContainer;
             this.background.parentContainer = null;
             this.background.set_visible(true);
             this.background.drawRec(ctx);

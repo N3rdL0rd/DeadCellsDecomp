@@ -2,13 +2,10 @@
 package tool.mv;
 
 class MobWalk extends tool.mv.MvWalk {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.mv.MobWalk);
-
     public var mob: en.Mob;
-    public var reverseWalk: Bool;
+    public var reverseWalk: Bool = false;
 
     public function new(mob: en.Mob) {
-        this.reverseWalk = false;
         super(mob);
         this.mob = mob;
     }
@@ -42,16 +39,4 @@ class MobWalk extends tool.mv.MvWalk {
         this.mob.onHorizontalStep();
     }
 
-    public override function getCLID(): Int {
-        return tool.mv.MobWalk.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.reverseWalk = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

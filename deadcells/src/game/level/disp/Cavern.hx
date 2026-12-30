@@ -546,7 +546,7 @@ class Cavern extends BiomeDisp {
         var inInsideRoom: Bool = true;
         var zRooms: Array<Room> = cast z.rooms;
         for (r in zRooms) {
-            if (r.flags.value & 8 != 0) {
+            if (r.flags.toInt() & 8 != 0) {
                 inInsideRoom = false;
                 break;
             }
@@ -706,9 +706,7 @@ class Cavern extends BiomeDisp {
         var p: Parallax = this.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
-        p.posChanged = true;
         p.x = (lmapBounds.xMax - lmapBounds.xMin) * 0.5;
-        p.posChanged = true;
         p.y = (lmapBounds2.yMax - lmapBounds2.yMin) * 0.5;
         var scat: Scatterer = new Scatterer(p);
         this.applyScatterConf(scat, this.lmap.biome.scatterConf);        var tileName1: String = "bg/" + "sky";
@@ -719,13 +717,9 @@ class Cavern extends BiomeDisp {
         var pVhei: Float = p.vhei;
         var pBounds2: h2d.col.Bounds = p.bounds;
         var hei: Float = (pBounds2.yMax - pBounds2.yMin - pVhei) * p.scrollY + pVhei;
-        sky.posChanged = true;
         sky.scaleX = wid / sky.tile.width;
-        sky.posChanged = true;
         sky.scaleY = hei / sky.tile.height;
-        sky.posChanged = true;
         sky.x = -wid * 0.5;
-        sky.posChanged = true;
         sky.y = -hei * 0.5;
         sky.blendMode = h2d.BlendMode.None;
         var var102: String = "bg/" + "bgC";
@@ -761,17 +755,13 @@ class Cavern extends BiomeDisp {
         }));
         p = this.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);        var tileName4: String = "bg/" + "linearGradientAlpha";
         var e1: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(tileName4, self.rng.random, null), p);
-        e1.posChanged = true;
         e1.y = -1.0;
         var pVwid2: Float = p.vwid;
         var pBounds3: h2d.col.Bounds = p.bounds;
-        e1.posChanged = true;
         e1.scaleX = ((pBounds3.xMax - pBounds3.xMin - pVwid2) * p.scrollX + pVwid2) / e1.tile.width;
         var pVhei2: Float = p.vhei;
         var pBounds4: h2d.col.Bounds = p.bounds;
-        e1.posChanged = true;
         e1.scaleY = ((pBounds4.yMax - pBounds4.yMin - pVhei2) * p.scrollY + pVhei2) / e1.tile.height;
-        e1.posChanged = true;
         e1.scaleY *= 0.42;
         var e1Color: h3d.Vector = e1.color;
         e1Color.x = 0.12156862745098039;
@@ -781,9 +771,7 @@ class Cavern extends BiomeDisp {
         e1.alpha = 1.0;
         p = this.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var pBounds5: h2d.col.Bounds = p.bounds;
-        p.posChanged = true;
         p.x = 0.0;
-        p.posChanged = true;
         p.y = pBounds5.yMax - pBounds5.yMin;        var tileName5: String = "bg/" + "linearGradientAlpha";
         t = atlas.getTileRandom(tileName5, self.rng.random, null);
         t.flipY();
@@ -792,13 +780,10 @@ class Cavern extends BiomeDisp {
         var e11: h2d.Bitmap = new h2d.Bitmap(t, p);
         var pVwid3: Float = p.vwid;
         var pBounds6: h2d.col.Bounds = p.bounds;
-        e11.posChanged = true;
         e11.scaleX = ((pBounds6.xMax - pBounds6.xMin - pVwid3) * p.scrollX + pVwid3) / e11.tile.width;
         var pVhei3: Float = p.vhei;
         var pBounds7: h2d.col.Bounds = p.bounds;
-        e11.posChanged = true;
         e11.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei3) * p.scrollY + pVhei3) / e11.tile.height;
-        e11.posChanged = true;
         e11.scaleY *= 0.45;
         var e11Color: h3d.Vector = e11.color;
         e11Color.x = 0.24705882352941178;
@@ -811,9 +796,7 @@ class Cavern extends BiomeDisp {
     public function renderGiantBackground(): Void {
         var p: Parallax = super.createParallax(Const.DP_FOREGROUND_BG, 0.0, 0.0);
         var pBounds: h2d.col.Bounds = p.bounds;
-        p.posChanged = true;
         p.x = 0.0;
-        p.posChanged = true;
         p.y = pBounds.yMax - pBounds.yMin;
         var t: h2d.Tile = this.level.slib.getTile("bg/linearGradientAlpha");
         t.flipY();
@@ -822,13 +805,10 @@ class Cavern extends BiomeDisp {
         var e: h2d.Bitmap = new h2d.Bitmap(t, p);
         var pVwid: Float = p.vwid;
         var pBounds2: h2d.col.Bounds = p.bounds;
-        e.posChanged = true;
         e.scaleX = ((pBounds2.xMax - pBounds2.xMin - pVwid) * p.scrollX + pVwid) / e.tile.width;
         var pVhei: Float = p.vhei;
         var pBounds3: h2d.col.Bounds = p.bounds;
-        e.posChanged = true;
         e.scaleY = ((pBounds3.yMax - pBounds3.yMin - pVhei) * p.scrollY + pVhei) / e.tile.height;
-        e.posChanged = true;
         e.scaleY *= 0.5;
         var eColor: h3d.Vector = e.color;
         eColor.x = 0.9411764705882353;

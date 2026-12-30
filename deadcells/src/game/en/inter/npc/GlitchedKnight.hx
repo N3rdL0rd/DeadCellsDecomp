@@ -8,15 +8,13 @@ import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_11276;
 class GlitchedKnight extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.GlitchedKnight);
-    public static var __eclids: Array<Int> = [39552, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [39552, 151, 47977, 38538];
 
-    public var headFlip: Bool;
+    public var headFlip: Bool = false;
     public var sentences: Array<String>;
     public var sentenceIndex: Int;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.headFlip = false;
         super(lvl, NpcId.GlitchedKnight);
         super.autoPlace(r, "flask", -1);
         this.hei = 67.19999999999999;
@@ -83,7 +81,7 @@ class GlitchedKnight extends en.inter.Npc {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
                 var var17: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var17 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -104,7 +102,7 @@ class GlitchedKnight extends en.inter.Npc {
                     cd3 = this.cd;
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    var get2: tool.Cooldown.CdInst;
+                    var get2: tool.Cooldown.ToolCdInst;
                     get2 = this.cd.fastCheck.get(226492416);
                     var var18: Float = (get2 == null ? 0.0 : get2.frames);
                     cd3._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd2.baseFps, false);
@@ -187,7 +185,6 @@ class GlitchedKnight extends en.inter.Npc {
         if (this.cd.fastCheck.exists(884998144)) {
             var spr2: HSprite = this.spr;
             var var23: Float = tool.Cooldown.inlineL243(spr2.x, (1.0 + Math.random()) * (Std.random(2) * 2 - 1), this.cd, 884998144);
-            spr2.posChanged = true;
             spr2.x = var23;
         }
     }
@@ -580,69 +577,56 @@ class GlitchedKnight extends en.inter.Npc {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.inter.npc.GlitchedKnight.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.headFlip = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.GlitchedKnight.__eclids;
     }
 
-    public static function __anon_25667(): Void {
+    @:generated public static function __anon_25667(): Void {
     }
 
-    public static function __anon_25668(): Void {
+    @:generated public static function __anon_25668(): Void {
     }
 
-    public static function __anon_25670(): Void {
+    @:generated public static function __anon_25670(): Void {
     }
 
-    public static function __anon_25672(): Void {
+    @:generated public static function __anon_25672(): Void {
     }
 
-    public static function __anon_25674(): Void {
+    @:generated public static function __anon_25674(): Void {
     }
 
-    public static function __anon_25677(): Void {
+    @:generated public static function __anon_25677(): Void {
     }
 
-    public static function __anon_25680(): Void {
+    @:generated public static function __anon_25680(): Void {
     }
 
-    public static function __anon_25682(): Void {
+    @:generated public static function __anon_25682(): Void {
     }
 
-    public static function __anon_25684(): Void {
+    @:generated public static function __anon_25684(): Void {
     }
 
-    public static function __anon_25686(): Void {
+    @:generated public static function __anon_25686(): Void {
     }
 
-    public static function __anon_25690(): Void {
+    @:generated public static function __anon_25690(): Void {
     }
 
-    public static function __anon_25693(): Void {
+    @:generated public static function __anon_25693(): Void {
     }
 
-    public static function __anon_25696(): Void {
+    @:generated public static function __anon_25696(): Void {
     }
 
-    public static function __anon_25698(): Void {
+    @:generated public static function __anon_25698(): Void {
     }
 
-    public static function __anon_25700(arg0: __ClosureCtx_11276): Void {
+    @:generated public static function __anon_25700(arg0: __ClosureCtx_11276): Void {
         (switch (arg0) { case __ClosureCtx_11276.Ctx(__param, _): __param; }).h.spr.get_anim().play("what", null, null).onEnd(() -> (switch (arg0) { case __ClosureCtx_11276.Ctx(_, __param): __param; }).cm.signal("anim"));
     }
 
-    public static function __anon_25702(): Void {
+    @:generated public static function __anon_25702(): Void {
     }
 }

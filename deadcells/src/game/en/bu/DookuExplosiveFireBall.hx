@@ -8,11 +8,9 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class DookuExplosiveFireBall extends en.Bullet {
     public static var __eclids: Array<Int> = [57391, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.DookuExplosiveFireBall);
-
-    public var color: Int;
-    public var scaleM: Float;
-    public var explosionRadius: Float;
+    @:s public var color: Int;
+    @:s public var scaleM: Float;
+    @:s public var explosionRadius: Float;
 
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float, delay: Float, c: Int, scaleMultiplier: Float = 0.0) {
         super(from, atk, ang, spd, null);
@@ -126,94 +124,6 @@ class DookuExplosiveFireBall extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.DookuExplosiveFireBall.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.DookuExplosiveFireBall.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var color2: Int = this.color;
-        if (color2 >= 0 && color2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = color2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), color2);
-            @:privateAccess out4.pos += 4;
-        }
-        var scaleM2: Float = this.scaleM;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), scaleM2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, scaleM2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        var explosionRadius2: Float = this.explosionRadius;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), explosionRadius2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, explosionRadius2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("color");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("scaleM");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("explosionRadius");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.bu.DookuExplosiveFireBall.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var10: Int = __ctx.input.get(__ctx.inPos++);
-        if (var10 == 128) {
-            var10 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.color = var10;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.scaleM = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.explosionRadius = float2;
     }
 
     public override dynamic function beforeHit(e: Entity, atk: tool.atk.AttackData): Void {

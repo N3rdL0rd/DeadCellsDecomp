@@ -31,7 +31,7 @@ class Ray {
             default:
                 throw "wrong direction";
         }
-        this.dir = dir;
+        @:bypassAccessor this.dir = dir;
     }
 
     public function intersects(s: Segment, inter: RayIntersection): RayIntersection {

@@ -10,7 +10,7 @@ class Shovel extends tool.Cooldown.Weapon {
         if ((pr.Game.ME != null || pr.Game.ME.hero != null) && this.owner.hasSkin(null, "ShovelKnight")) {
             var hud2: HUD = pr.Game.ME.hud;
             var item2: tool.InventItem = this.item;
-            var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("ShovelKnight");
+            var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("ShovelKnight");
             hud2.updateIcon(item2, Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size));
         }
     }

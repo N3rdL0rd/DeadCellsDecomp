@@ -10,12 +10,9 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class DookuRock extends en.Bullet {
     public static var __eclids: Array<Int> = [57876, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.DookuRock);
-
-    public var rotationSpeed: Float;
+    @:s public var rotationSpeed: Float = 0.0;
 
     public function new(from: Entity, atk: tool.atk.AttackData) {
-        this.rotationSpeed = 0.0;
         super(from, atk, Math.PI * 0.5, 0.8, null);
         this.noCounterBullet = true;
         this.noParry = true;
@@ -97,14 +94,11 @@ class DookuRock extends en.Bullet {
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var var26: Float = spr2.rotation + this.rotationSpeed * super.get_tmod();
-        spr2.posChanged = true;
         spr2.rotation = var26;
         if (!this.cd._hasSetF(1648361472, 0.03 * this.cd.baseFps, false)) {
             var os: tool.OnionSkin = tool.OnionSkin.fromEntity(this, null, 16737860, 0.3, 0.3);
-            os.posChanged = true;
             os.rotation = this.spr.rotation;
             os.onKill = function() {
-        os.posChanged = true;
         os.rotation = 0.0;
     };
         }
@@ -114,44 +108,4 @@ class DookuRock extends en.Bullet {
         return en.bu.DookuRock.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.bu.DookuRock.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var rotationSpeed2: Float = this.rotationSpeed;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), rotationSpeed2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, rotationSpeed2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("rotationSpeed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.bu.DookuRock.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.rotationSpeed = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.rotationSpeed = float;
-    }
 }

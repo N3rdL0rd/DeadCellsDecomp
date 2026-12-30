@@ -12,8 +12,7 @@ import libs.heaps.slib.SpritePivot;
 import ui.Text;
 import ui.Tooltip;
 class MoneyDoor extends en.inter.Door {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.door.MoneyDoor);
-    public static var __eclids: Array<Int> = [15741, 30924, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [15741, 30924, 47977, 38538];
 
     public function new(lvl: pr.Level, x: Int, y: Int, customId: Int) {
         super(lvl, x, y);
@@ -134,10 +133,6 @@ class MoneyDoor extends en.inter.Door {
                 this.permanentLT.hide();
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.door.MoneyDoor.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

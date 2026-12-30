@@ -11,10 +11,8 @@ import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_13777;
 class S_Fly extends en.Mob {
     public static var __eclids: Array<Int> = [59993, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.S_Fly);
-
-    public var attach: tool.FPoint;
-    public var wander: tool.FPoint;
+    @:s public var attach: tool.FPoint;
+    @:s public var wander: tool.FPoint;
     public var flee: OldSkill;
     public var side: Int;
     public var scale: Float;
@@ -34,13 +32,13 @@ class S_Fly extends en.Mob {
         this.attach = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.S_Fly {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.S_Fly {
         var e: en.mob.S_Fly = new en.mob.S_Fly(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
     }
 
-    public static function preloadGfx(): SpriteLib {
+    @:generated public static function preloadGfx(): SpriteLib {
         return Assets.lib.get("atlas/macFly.atlas");
     }
 
@@ -61,7 +59,7 @@ class S_Fly extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = () -> !this.cd.fastCheck.exists(559939584);
         var r: Float = inf.radius * 24.0;
@@ -91,7 +89,7 @@ class S_Fly extends en.Mob {
         atk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("flee");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("flee");
         this.flee = new OldSkill(inf1.id, this, this.onFlee);
         this.flee.setTimers(inf1.charge, inf1.coolDown, null);
     }
@@ -551,7 +549,6 @@ class S_Fly extends en.Mob {
         var spr2: HSprite = this.spr;
         var y2: Float = spr2.y;
         var random2: Float = Math.random();
-        spr2.posChanged = true;
         spr2.y = y2 - random2;
         if (this.cd.fastCheck.exists(377487360)) {
             this._level.fx.tailLine(this, 5075891, 1.0, 2.0, null);
@@ -747,33 +744,7 @@ class S_Fly extends en.Mob {
         return en.mob.S_Fly.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.S_Fly.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.attach);
-        __ctx.addKnownRef(this.wander);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("attach");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.FPoint"));
-        schema.fieldsNames.push("wander");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.FPoint"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.S_Fly.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.attach = (cast __ctx.getRef(tool.FPoint, tool.FPoint.__clid) : tool.FPoint);
-        this.wander = (cast __ctx.getRef(tool.FPoint, tool.FPoint.__clid) : tool.FPoint);
-    }
-
-    public static function __anon_28502(atk: __ClosureCtx_13777): Void {
+    @:generated public static function __anon_28502(atk: __ClosureCtx_13777): Void {
         (switch (atk) { case __ClosureCtx_13777.Ctx(_, __param): __param; })._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", ((switch (atk) { case __ClosureCtx_13777.Ctx(_, __param): __param; }).cx + (switch (atk) { case __ClosureCtx_13777.Ctx(_, __param): __param; }).xr) * 24.0 + (switch (atk) { case __ClosureCtx_13777.Ctx(_, __param): __param; }).dir * 25, ((switch (atk) { case __ClosureCtx_13777.Ctx(_, __param): __param; }).cy + (switch (atk) { case __ClosureCtx_13777.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (atk) { case __ClosureCtx_13777.Ctx(_, __param): __param; }).hei * 0.5, (switch (atk) { case __ClosureCtx_13777.Ctx(_, __param): __param; }).dir, 0.35, null, null);
         var anim: AnimManager = (switch (atk) { case __ClosureCtx_13777.Ctx(_, __param): __param; }).spr.get_anim();
         anim.play("atk", null, null).loop(null);

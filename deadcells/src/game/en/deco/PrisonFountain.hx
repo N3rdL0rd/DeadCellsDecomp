@@ -6,10 +6,8 @@ import level.LevelTypes.SpotFlags;
 import level.Room;
 class PrisonFountain extends en.Deco {
     public static var __eclids: Array<Int> = [43515, 56110, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.PrisonFountain);
-
     public var waters: Array<{ var bmp: h2d.Bitmap; var off: Float; var spd: Float; }>;
-    public var waterSurfaceY: Float;
+    @:s public var waterSurfaceY: Float;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, dir: Int, xr: Float, yr: Null<Float> = 0.5) {
         super(lvl, cx, cy);
@@ -19,7 +17,7 @@ class PrisonFountain extends en.Deco {
         if (this.onDirChange != null && this.dir != var10) {
             this.onDirChange(var10);
         }
-        this.dir = var10;
+        @:bypassAccessor this.dir = var10;
         var var14: Room;
         if (this._level == null) {
             var14 = null;
@@ -86,9 +84,7 @@ class PrisonFountain extends en.Deco {
         var i: Int = 0;
         for (e in this.waters) {
             eBmp = e.bmp;
-            eBmp.posChanged = true;
             eBmp.x = (this.cx + this.xr) * 24.0 - this.dir;
-            eBmp.posChanged = true;
             eBmp.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 24.0;
             var15 = pr.Game.ME;
             ftime3 = var15.ftime;
@@ -97,11 +93,9 @@ class PrisonFountain extends en.Deco {
             var64 = pr.Game.ME;
             ftime2 = var64.ftime;
             var67 = Math.cos(e.off + var64.ftime * 0.1);
-            eBmp2.posChanged = true;
             eBmp2.scaleX = 1.0 + 0.18 * var67;
             eBmp3 = e.bmp;
             var90 = Math.atan2(this.waterSurfaceY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), -this.dir * 2);
-            eBmp3.posChanged = true;
             eBmp3.rotation = -1.57 + var90;
             i++;
         }
@@ -164,39 +158,4 @@ class PrisonFountain extends en.Deco {
         return en.deco.PrisonFountain.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.deco.PrisonFountain.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var waterSurfaceY2: Float = this.waterSurfaceY;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), waterSurfaceY2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, waterSurfaceY2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("waterSurfaceY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.deco.PrisonFountain.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.waterSurfaceY = float;
-    }
 }

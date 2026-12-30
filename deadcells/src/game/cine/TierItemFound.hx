@@ -68,9 +68,7 @@ class TierItemFound extends GameCinematic {
         var ih: Int = this.icon.tile.height;
         this.icon.setCenterRatio(0.5, 0.5);
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.x = iconX;
-        icon2.posChanged = true;
         icon2.y = iconY - ih * 0.5;
         var itemKind2: tool.InventItemKind = item.kind;
         switch (itemKind2) {
@@ -179,7 +177,6 @@ class TierItemFound extends GameCinematic {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 60.0);
         }, 0, null);
@@ -188,7 +185,6 @@ class TierItemFound extends GameCinematic {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(ih_cap: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.y = cast(ih_cap, Float);
     }, null, (hero.cy + hero.yr) * 24.0 - 10.0 - ih * 0.5, TType.TEaseIn, 60.0);
         }, 0, null);
@@ -197,7 +193,6 @@ class TierItemFound extends GameCinematic {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.rotation; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.rotation = cast(this_, Float);
     }, hero.dir * 0.6, hero.dir * 0.3, TType.TEaseIn, 150.0);
         }, 0, null);
@@ -280,7 +275,6 @@ class TierItemFound extends GameCinematic {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.x = cast(this_, Float);
     }, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 250.0);
         }, 0, null);
@@ -289,7 +283,6 @@ class TierItemFound extends GameCinematic {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(ih_cap: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.y = cast(ih_cap, Float);
     }, (hero.cy + hero.yr) * 24.0 + 9.0 - ih * 0.5, (hero.cy + hero.yr) * 24.0 - 20.0 - ih * 0.5, TType.TEaseIn, 250.0);
         }, 0, null);
@@ -298,7 +291,6 @@ class TierItemFound extends GameCinematic {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.rotation; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.rotation = cast(this_, Float);
     }, hero.dir * 0.6, hero.dir * 0.3, TType.TEaseIn, 250.0);
         }, 0, null);
@@ -380,7 +372,6 @@ class TierItemFound extends GameCinematic {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0, TType.TEaseIn, 200.0);
         }, 0, null);
@@ -389,7 +380,6 @@ class TierItemFound extends GameCinematic {
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(ih_cap: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.y = cast(ih_cap, Float);
     }, null, (hero.cy + hero.yr) * 24.0 - hero.hei - 16.0 - ih * 0.5, TType.TEaseIn, 200.0);
         }, 0, null);
@@ -398,7 +388,6 @@ class TierItemFound extends GameCinematic {
         var arg0Tw: Tweenie = this.tw;
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.icon.rotation; }, function(_setV: Dynamic) {
         var arg0Icon: Icon = this.icon;
-        arg0Icon.posChanged = true;
         arg0Icon.rotation = cast(_setV, Float);
         }, null, 0.0, TType.TEaseOut, 250.0);
     }, 0, null);

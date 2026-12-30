@@ -14,7 +14,7 @@ class Scatterer extends DeferredSprite {
     public var offsetX: Float;
     public var offsetY: Float;
 
-    public function new(p: h2d.Object<Dynamic>) {
+    public function new(p: h2d.Object) {
         this.offsetY = 0.0;
         this.offsetX = 0.0;
         super(p);

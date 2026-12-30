@@ -22,11 +22,10 @@ class ShieldPylon extends en.Interactive {
     }
     public static var __eclids: Array<Int> = [55878, 47977, 38538];
 
-    public var shieldTarget: Entity;
-    public var color: Int;
+    @:s public var shieldTarget: Entity;
+    @:s public var color: Int = 2415519;
 
     public function new(lvl: pr.Level, x: Int, y: Int, t: Entity) {
-        this.color = 2415519;
         super(lvl, x, y);
         this.xr = 0.5;
         this.hei = 48.0;
@@ -45,8 +44,6 @@ class ShieldPylon extends en.Interactive {
         this._level.fx.heroRespawnArrival((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.color);
         this.colLayer = 1073741824;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ShieldPylon);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -77,24 +74,19 @@ class ShieldPylon extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr: HSprite = this.spr;
-        spr.posChanged = true;
         spr.y -= this.hei * 0.75;
         var spr2: HSprite = this.spr;
         var x1: Float = spr2.x + Math.cos(pr.Game.ME.ftime * 0.031) * 2.0;
-        spr2.posChanged = true;
         spr2.x = x1;
         var spr3: HSprite = this.spr;
         var y1: Float = spr3.y + Math.sin(pr.Game.ME.ftime * 0.041) * 4.0;
-        spr3.posChanged = true;
         spr3.y = y1;
         if (this.cd.fastCheck.exists(-2055208960)) {
             var spr4: HSprite = this.spr;
             var x2: Float = spr4.x + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(-2055208960);
-            spr4.posChanged = true;
             spr4.x = x2;
             var spr5: HSprite = this.spr;
             var y2: Float = spr5.y + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(-2055208960);
-            spr5.posChanged = true;
             spr5.y = y2;
         }
         if (!this.cd._hasSetF(1176502272, 0.03 * this.cd.baseFps, false)) {
@@ -534,67 +526,6 @@ class ShieldPylon extends en.Interactive {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ShieldPylon.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.ShieldPylon.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.shieldTarget);
-        var color2: Int = this.color;
-        if (color2 >= 0 && color2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = color2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), color2);
-            @:privateAccess out4.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("shieldTarget");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("Entity"));
-        schema.fieldsNames.push("color");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ShieldPylon.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.color = 2415519;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.shieldTarget = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-        var var13: Int = __ctx.input.get(__ctx.inPos++);
-        if (var13 == 128) {
-            var13 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.color = var13;
     }
 
     public dynamic function onPyloneDestroyed(): Void {

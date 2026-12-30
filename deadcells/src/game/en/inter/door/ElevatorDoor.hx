@@ -5,8 +5,7 @@ import level.LevelMap;
 import ui.LightTip;
 import libs.data.GetText;
 class ElevatorDoor extends en.inter.Door {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.door.ElevatorDoor);
-    public static var __eclids: Array<Int> = [12534, 30924, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [12534, 30924, 47977, 38538];
 
     public var elevator: en.inter.Elevator;
     public var light: tool.EntityLight;
@@ -19,7 +18,7 @@ class ElevatorDoor extends en.inter.Door {
         if (this.onDirChange != null && this.dir != var11) {
             this.onDirChange(var11);
         }
-        this.dir = var11;
+        @:bypassAccessor this.dir = var11;
         this.autoClose = false;
         super.set_closed(true);
         this.locked = true;
@@ -91,10 +90,6 @@ class ElevatorDoor extends en.inter.Door {
         if (this._closed && this.locked && !this.cd._hasSetF(146800640, 1.6 * this.cd.baseFps, false)) {
             this._level.fx.doorShine(this, 3342335, 0.8, 1.0);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.door.ElevatorDoor.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

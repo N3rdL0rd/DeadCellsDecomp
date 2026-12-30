@@ -5,8 +5,7 @@ import libs.data.GetText;
 import libs.heaps.slib.AnimManager.SpriteLib;
 
 class BossRushTierButton extends en.inter.button.Button {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.button.BossRushTierButton);
-    public static var __eclids: Array<Int> = [47479, 62836, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [47479, 62836, 47977, 38538];
 
     public var tier: String;
     public var tierHotel: en.deco.BossRushTierHotel;
@@ -56,10 +55,6 @@ class BossRushTierButton extends en.inter.button.Button {
             this._level.game.bossRush.mainTier = this.tier;
             by.applyItemPickEffect(this, tool.InventItem.fromItem("BossRushUp", null));
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.button.BossRushTierButton.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

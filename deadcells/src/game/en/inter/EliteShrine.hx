@@ -13,10 +13,8 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class EliteShrine extends en.Interactive {
     public static var __eclids: Array<Int> = [53571, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.EliteShrine);
-
-    public var used: Bool;
-    public var lMob: Pkg_level_LevelTypes_Mob;
+    @:s public var used: Bool;
+    @:s public var lMob: Pkg_level_LevelTypes_Mob;
     public var sprAdd: HSprite;
     public var glowAdd: HSprite;
 
@@ -67,7 +65,7 @@ class EliteShrine extends en.Interactive {
         var var34: Null<Int> = 0;
         var var36: Null<Float> = 0.5;
         var var38: Null<Float> = 1.0;
-        var spr2: h2d.Object<Dynamic> = this.spr;
+        var spr2: h2d.Object = this.spr;
         if (var38 == null) {
             var38 = 0.0;
         }
@@ -93,7 +91,7 @@ class EliteShrine extends en.Interactive {
         var var51: Null<Int> = 0;
         var var53: Null<Float> = 0.5;
         var var24: Null<Float> = 0.5;
-        var spr3: h2d.Object<Dynamic> = this.spr;
+        var spr3: h2d.Object = this.spr;
         if (var24 == null) {
             var24 = 0.0;
         }
@@ -117,14 +115,11 @@ class EliteShrine extends en.Interactive {
         }
         this.glowAdd = hSprite2;
         var glowAdd2: HSprite = this.glowAdd;
-        glowAdd2.posChanged = true;
         glowAdd2.scaleX = 2.0;
         var glowAdd3: HSprite = this.glowAdd;
-        glowAdd3.posChanged = true;
         glowAdd3.scaleY = 2.0;
         this.glowAdd.blendMode = h2d.BlendMode.Add;
         var glowAdd4: HSprite = this.glowAdd;
-        glowAdd4.posChanged = true;
         glowAdd4.y = -48.0;
         if (!this.used) {
             super.createConfLight("EliteShrine");
@@ -1090,37 +1085,4 @@ class EliteShrine extends en.Interactive {
         return en.inter.EliteShrine.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.EliteShrine.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.used ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        __ctx.addKnownRef(this.lMob);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("used");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("lMob");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("level.Mob"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.EliteShrine.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.used = __ctx.input.get(__ctx.inPos++) != 0;
-        this.lMob = (cast __ctx.getRef(Pkg_level_LevelTypes_Mob, Pkg_level_LevelTypes_Mob.__clid) : Pkg_level_LevelTypes_Mob);
-    }
 }

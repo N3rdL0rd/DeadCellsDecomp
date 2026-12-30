@@ -56,7 +56,7 @@ class BossCell extends Pkg_libs_Process {
             var31 = 0.5;
             var var32: Null<Float>;
             var32 = 0.5;
-            var root2: h2d.Object<Dynamic>;
+            var root2: h2d.Object;
             var zzSmooth0: Null<Bool> = null;
             root2 = this.root;
             if (var32 == null) {
@@ -101,7 +101,7 @@ class BossCell extends Pkg_libs_Process {
             var123 = 0.5;
             var var125: Null<Float>;
             var125 = 0.5;
-            var root3: h2d.Object<Dynamic>;
+            var root3: h2d.Object;
             var zzSmooth1: Null<Bool> = null;
             root3 = this.root;
             if (var125 == null) {
@@ -154,7 +154,7 @@ class BossCell extends Pkg_libs_Process {
         var var208: Null<Float> = 0.5;
         var var210: Null<Float> = 0.5;
         var zzSmooth2: Null<Bool> = null;
-        var root4: h2d.Object<Dynamic> = this.root;
+        var root4: h2d.Object = this.root;
         if (var210 == null) {
             var210 = 0.0;
         }
@@ -188,7 +188,7 @@ class BossCell extends Pkg_libs_Process {
         var var264: Null<Float> = 0.5;
         var var266: Null<Float> = 0.5;
         var zzSmooth3: Null<Bool> = null;
-        var root5: h2d.Object<Dynamic> = this.root;
+        var root5: h2d.Object = this.root;
         if (var266 == null) {
             var266 = 0.0;
         }
@@ -299,48 +299,35 @@ class BossCell extends Pkg_libs_Process {
         var x: Int = 0;
         var y: Int = 0;
         var phong2: HSprite = this.phong;
-        phong2.posChanged = true;
         phong2.x = x;
-        phong2.posChanged = true;
         phong2.y = y;
         var phong3: HSprite = this.phong;
         var var46: Float = 0.9 + 0.1 * Math.cos(this.ftime * 0.04);
-        phong3.posChanged = true;
         phong3.scaleX = var46;
         var phong4: HSprite = this.phong;
-        phong4.posChanged = true;
         phong4.scaleY = 1.0 / this.phong.scaleX;
         var coreLight2: HSprite = this.coreLight;
-        coreLight2.posChanged = true;
         coreLight2.x = x;
-        coreLight2.posChanged = true;
         coreLight2.y = y;
         this.coreLight.set_visible(this.hasShineFx && !this.inTube);
         var var67: Float = 0.7 + Math.random() * 0.30000000000000004;
         this.coreLight.alpha = var67 * (this.inTube ? 0.3 : 1.0);
         var coreLight3: HSprite = this.coreLight;
         var var77: Float = 1.8 + Math.random() * 0.19999999999999996;
-        coreLight3.posChanged = true;
         coreLight3.scaleX = var77;
         var coreLight4: HSprite = this.coreLight;
         var var84: Float = 0.9 + Math.random() * 0.09999999999999998;
-        coreLight4.posChanged = true;
         coreLight4.scaleY = var84;
         var backSmokeLength: Int = this.backSmoke.length;
         var e: HSprite;
         for (i in 0...backSmokeLength) {
             e = this.backSmoke[i];
-            e.posChanged = true;
             e.x = x;
-            e.posChanged = true;
             e.y = y;
             var var99: Float;
             var99 = (this.inTube ? 0.7 : 0.85) + 0.1 * Math.cos(this.id + this.ftime * 0.02);
-            e.posChanged = true;
             e.scaleX = var99;
-            e.posChanged = true;
             e.scaleY = var99;
-            e.posChanged = true;
             e.rotation += 0.001 + 0.003 * i;
             e.alpha = (this.inTube ? 0.2 : 0.45);
         }
@@ -348,17 +335,13 @@ class BossCell extends Pkg_libs_Process {
             e = this.cores[i];
             var var127: Float;
             var127 = Math.cos(i * 2 + this.ftime * 0.03);
-            e.posChanged = true;
             e.x = x + var127;
             var var138: Float;
             var138 = Math.sin(i * 2 + this.ftime * 0.03);
-            e.posChanged = true;
             e.y = y + var138;
             var var150: Float;
             var150 = Math.cos(this.id + i + this.ftime * 0.1);
-            e.posChanged = true;
             e.scaleX = 1.0 + 0.1 * var150;
-            e.posChanged = true;
             e.scaleY = 0.4 / e.scaleX;
         }
         var cd2: Cooldown = this.cd;

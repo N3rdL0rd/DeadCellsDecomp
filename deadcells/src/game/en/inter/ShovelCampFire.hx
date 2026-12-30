@@ -13,14 +13,11 @@ import shader.GradientHiLo;
 
 class ShovelCampFire extends en.Interactive {
     public static var __eclids: Array<Int> = [61907, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ShovelCampFire);
-
-    public var activated: Bool;
+    @:s public var activated: Bool = false;
     public var fire: HSprite;
     public var fireSfx: hxd.snd.Channel;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.activated = false;
         super(lvl, x, y);
         this.activated = false;
         this.hei = 16.799999999999997;
@@ -60,7 +57,7 @@ class ShovelCampFire extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         var friendAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
@@ -81,9 +78,7 @@ class ShovelCampFire extends en.Interactive {
         this.fire = hSprite;
         this._level.scroller.addChildAt(this.fire, Const.DP_ROOM_MAIN_FX);
         var fire2: HSprite = this.fire;
-        fire2.posChanged = true;
         fire2.x = (this.cx + this.xr) * 24.0;
-        fire2.posChanged = true;
         fire2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var firePivot: SpritePivot = this.fire.pivot;
         firePivot.centerFactorX = 0.6;
@@ -223,38 +218,4 @@ class ShovelCampFire extends en.Interactive {
         return en.inter.ShovelCampFire.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.ShovelCampFire.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.activated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("activated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ShovelCampFire.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.activated = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.activated = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

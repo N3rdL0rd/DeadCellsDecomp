@@ -13,15 +13,11 @@ import libs.heaps.slib.SpritePivot;
 
 class TrainingMobSwitch extends en.Interactive {
     public static var __eclids: Array<Int> = [43840, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.TrainingMobSwitch);
-
-    public var isActivated: Bool;
-    public var hasLinkedSpawners: Bool;
-    public var linkedSpawners: Array<en.inter.TrainingMobSpawnerStatue>;
+    @:s public var isActivated: Bool;
+    public var hasLinkedSpawners: Bool = false;
+    public var linkedSpawners: Array<en.inter.TrainingMobSpawnerStatue> = ([] : Array<en.inter.TrainingMobSpawnerStatue>);
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.linkedSpawners = ([] : Array<en.inter.TrainingMobSpawnerStatue>);
-        this.hasLinkedSpawners = false;
         super(lvl, x, y);
         this.hei = 31.200000000000003;
         this.isActivated = false;
@@ -105,39 +101,4 @@ class TrainingMobSwitch extends en.Interactive {
         return en.inter.TrainingMobSwitch.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.TrainingMobSwitch.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isActivated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isActivated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.TrainingMobSwitch.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.hasLinkedSpawners = false;
-        this.linkedSpawners = ([] : Array<en.inter.TrainingMobSpawnerStatue>);
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isActivated = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

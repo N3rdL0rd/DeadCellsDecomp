@@ -10,17 +10,12 @@ import libs.heaps.slib.SpritePivot;
 import level.LevelAudio.Event;
 class MiniGrenade extends en.Bullet {
     public static var __eclids: Array<Int> = [31131, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(MiniGrenade);
-
-    public var r: Float;
+    public var r: Float = 0.0;
     public var weaponItem: tool.InventItem;
-    public var maxBounces: Int;
-    public var curBounces: Int;
+    public var maxBounces: Int = 0;
+    public var curBounces: Int = 0;
 
     public function new(from: Entity, atk: tool.atk.AttackData, i: tool.InventItem, throwStrength: Null<Float> = 1.0, angDelta: Null<Float> = 0.3) {
-        this.curBounces = 0;
-        this.maxBounces = 0;
-        this.r = 0.0;
         var ang: Float = (from.dir == 1 ? 0.0 : -3.14) - cast(angDelta, Float) * from.dir;
         this.weaponItem = i;
         super(from, atk, ang, 0.8 * cast(throwStrength, Float), null);
@@ -96,13 +91,11 @@ class MiniGrenade extends en.Bullet {
         if (this.onDirChange != null && this.dir != var12) {
             this.onDirChange(var12);
         }
-        this.dir = var12;
+        @:bypassAccessor this.dir = var12;
         this.r += (this.dx + this.bdx) * 0.8 * super.get_tmod();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation = this.r;
         var spr3: HSprite = this.spr;
-        spr3.posChanged = true;
         spr3.scaleX = this.dir;
     }
 
@@ -154,21 +147,6 @@ class MiniGrenade extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return MiniGrenade.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return MiniGrenade.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.r = 0.0;
-        this.maxBounces = 0;
-        this.curBounces = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {

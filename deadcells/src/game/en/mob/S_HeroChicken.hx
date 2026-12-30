@@ -13,15 +13,14 @@ class S_HeroChicken extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [64761, 32068, 38538];
-    public var tcx: Int;
-    public var tcy: Int;
-    public var ratSpeed: Float;
-    public var sourceItem: tool.InventItem;
-    public var maxParentDist: Float;
+    @:s public var tcx: Int;
+    @:s public var tcy: Int;
+    @:s public var ratSpeed: Float;
+    @:s public var sourceItem: tool.InventItem;
+    @:s public var maxParentDist: Float = -1.0;
     public var teleport: OldSkill;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.maxParentDist = -1.0;
         super(lvl, x, y, "S_HeroChicken", dmgTier, lifeTier);
         this.baseWeight = 5.0;
         this.radius = 12.0;
@@ -39,8 +38,6 @@ class S_HeroChicken extends en.Mob {
         this.colLayer = 32;
     }
 
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.S_HeroChicken);
-
     public function setDurationS(t: Float): Void {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(132120576, t * this.cd.baseFps, false);
@@ -57,7 +54,7 @@ class S_HeroChicken extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         {
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
             var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
             atk.addFrontCircle(inf.radius, null, null);
             atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(0.2, null); };
@@ -104,13 +101,13 @@ class S_HeroChicken extends en.Mob {
         };
         }
         {
-            var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
+            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
             this.teleport = new OldSkill(inf1.id, this, function(_arg: Float) {
             var var22: Int = ((this.tcx > this.cx ? 1 : this.tcx < this.cx ? -1 : this.dir) >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != var22) {
                 this.onDirChange(var22);
             }
-            this.dir = var22;
+            @:bypassAccessor this.dir = var22;
             this._level.fx.dash(this, this.dir, 2721484, 0, 0.5);
             this.setPosCase(this.tcx, this.tcy, null, null);
             this.teleport.playReleaseSfx(0.1, null);
@@ -230,13 +227,13 @@ class S_HeroChicken extends en.Mob {
             } else {
                 var var270: Float = t.cx - this.cx;
                 if ((var270 < 0.0 ? -var270 : var270) > 2.0 && !this.cd.fastCheck.exists(140509184)) {
-                    var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                    var inf: Rows.MobSkillRow;
                     inf = super.getOldSkillInfos("jump");
                     var var282: Int = ((t.cx > this.cx ? 1 : -1) >= 0 ? 1 : -1);
                     if (this.onDirChange != null && this.dir != var282) {
                         this.onDirChange(var282);
                     }
-                    this.dir = var282;
+                    @:bypassAccessor this.dir = var282;
                     var var288: Float = this.dir * cast(inf.props.bump, Float);
                     if (this.life > 0 && !this.destroyed) {
                         var sgn: Int = (var288 > 0.0 ? 1 : -1);
@@ -352,134 +349,4 @@ var306;
         return en.mob.S_HeroChicken.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.S_HeroChicken.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var tcx2: Int = this.tcx;
-        if (tcx2 >= 0 && tcx2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = tcx2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), tcx2);
-            @:privateAccess out4.pos += 4;
-        }
-        var tcy2: Int = this.tcy;
-        if (tcy2 >= 0 && tcy2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = tcy2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), tcy2);
-            @:privateAccess out7.pos += 4;
-        }
-        var ratSpeed2: Float = this.ratSpeed;
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-            (@:privateAccess out8.__expand(0));
-        }
-        if ((@:privateAccess out8.pos) & 3 == 0) {
-            (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), ratSpeed2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, ratSpeed2);
-            ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out8.pos += 4;
-        __ctx.addKnownRef(this.sourceItem);
-        var maxParentDist2: Float = this.maxParentDist;
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-            (@:privateAccess out9.__expand(0));
-        }
-        if ((@:privateAccess out9.pos) & 3 == 0) {
-            (@:privateAccess out9.b).setF32((@:privateAccess out9.pos), maxParentDist2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, maxParentDist2);
-            ((@:privateAccess out9.b)).blit((@:privateAccess out9.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out9.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("tcx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("tcy");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("ratSpeed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("sourceItem");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.fieldsNames.push("maxParentDist");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.S_HeroChicken.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.maxParentDist = -1.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var15: Int = __ctx.input.get(__ctx.inPos++);
-        if (var15 == 128) {
-            var15 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.tcx = var15;
-        var var26: Int = __ctx.input.get(__ctx.inPos++);
-        if (var26 == 128) {
-            var26 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.tcy = var26;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.ratSpeed = float;
-        this.sourceItem = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.maxParentDist = float2;
-    }
 }

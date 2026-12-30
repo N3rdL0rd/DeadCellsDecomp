@@ -12,22 +12,19 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class UnstablePF extends en.LevelTrap {
     public static var __eclids: Array<Int> = [56619, 41441, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.UnstablePF);
-
-    public var beforeOpenS: Float;
-    public var openedDurationS: Float;
-    public var ready: Bool;
-    public var leftEdge: Bool;
-    public var rightEdge: Bool;
+    @:s public var beforeOpenS: Float;
+    @:s public var openedDurationS: Float;
+    @:s public var ready: Bool;
+    @:s public var leftEdge: Bool;
+    @:s public var rightEdge: Bool;
     public var sprOffsetY: Float;
     public var mode: en.ltrap.UnstablePFMode;
-    public var canRepop: Bool;
+    public var canRepop: Bool = true;
     public var tIdle: String;
     public var tDown: String;
     public var tUp: String;
 
     public function new(h: pr.Level, cx: Int, cy: Int, leftEdge: Bool, rightEdge: Bool) {
-        this.canRepop = true;
         super(h, cx, cy);
         this.leftEdge = leftEdge;
         this.rightEdge = rightEdge;
@@ -267,12 +264,10 @@ class UnstablePF extends en.LevelTrap {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.y -= 24.0 + this.sprOffsetY;
         if (this.cd.fastCheck.exists(935329792)) {
             var spr3: HSprite = this.spr;
             var var25: Float = spr3.y + Std.random(2) * (Std.random(2) * 2 - 1);
-            spr3.posChanged = true;
             spr3.y = var25;
         }
     }
@@ -295,98 +290,4 @@ class UnstablePF extends en.LevelTrap {
         return en.ltrap.UnstablePF.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.ltrap.UnstablePF.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var beforeOpenS2: Float = this.beforeOpenS;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), beforeOpenS2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, beforeOpenS2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var openedDurationS2: Float = this.openedDurationS;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), openedDurationS2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, openedDurationS2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var var58: Int = (this.ready ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out4.b);
-        var pos2: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos2 + 1;
-        b2[pos2] = var58;
-        var var68: Int = (this.leftEdge ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out5.b);
-        var pos3: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos3 + 1;
-        b3[pos3] = var68;
-        var var78: Int = (this.rightEdge ? 1 : 0);
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-            (@:privateAccess out6.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out6.b);
-        var pos4: Int = (@:privateAccess out6.pos);
-        @:privateAccess out6.pos = pos4 + 1;
-        b4[pos4] = var78;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("beforeOpenS");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("openedDurationS");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("ready");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("leftEdge");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("rightEdge");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.UnstablePF.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.canRepop = true;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.beforeOpenS = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.openedDurationS = float2;
-        this.ready = __ctx.input.get(__ctx.inPos++) != 0;
-        this.leftEdge = __ctx.input.get(__ctx.inPos++) != 0;
-        this.rightEdge = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

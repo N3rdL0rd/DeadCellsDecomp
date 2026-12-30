@@ -8,13 +8,12 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import shader.ColorMap;
 class HeroDeadCorpse extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.HeroDeadCorpse);
-    public static var __eclids: Array<Int> = [22705, 38538];
+    @:generated public static var __eclids: Array<Int> = [22705, 38538];
 
     public var cine: GameCinematic;
-    public var speed: Float;
-    public var from: en.Hero;
-    public var cells: Int;
+    @:s public var speed: Float;
+    @:s public var from: en.Hero;
+    @:s public var cells: Int;
     public var consumeFx: Consume;
 
     public function new(c: GameCinematic, from: en.Hero) {
@@ -29,7 +28,7 @@ class HeroDeadCorpse extends Entity {
         if (this.onDirChange != null && this.dir != var34) {
             this.onDirChange(var34);
         }
-        this.dir = var34;
+        @:bypassAccessor this.dir = var34;
         this.baseWeight = 0.0;
         this.hasGravity = false;
         this.speed = 1.0;
@@ -60,17 +59,15 @@ class HeroDeadCorpse extends Entity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var inf: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; } = this.from.getSkinInfo();
+        var inf: Rows.SkinRow = this.from.getSkinInfo();
         super.set_easeSpritePos(true);
         var animGroup: String = "lethalHit";
         var spriteLib: SpriteLib = Assets.getHeroLib(inf);
         var normalTexture: h3d.mat.Texture = spriteLib.getNormalMapFromGroup(animGroup);
         super.initSprite(spriteLib, animGroup, 0.5, 0.5, Const.DP_FOREGROUND, true, null, normalTexture);
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.x = this.from.spr.x;
         var spr3: HSprite = this.spr;
-        spr3.posChanged = true;
         spr3.y = this.from.spr.y;
         var map: h3d.mat.Texture = Assets.getHeroColorMap(inf);
         if (map != null) {
@@ -142,7 +139,7 @@ class HeroDeadCorpse extends Entity {
             } else {
                 var var11: Float = Math.ffloor(frames * 1000.0);
                 var11 /= 1000.0;
-                var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1593835520);
+                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1593835520);
                 if (!(get2 != null && var11 < get2.frames && false)) {
                     if (var11 <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -154,7 +151,7 @@ class HeroDeadCorpse extends Entity {
                         if (get2 != null) {
                             get2.frames = var11;
                         } else {
-                            var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(1593835520, var11);
+                            var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1593835520, var11);
                             cd2.fastCheck.set(1593835520, cdInst);
                             cd2.cdList.push(cdInst);
                         }
@@ -193,13 +190,11 @@ class HeroDeadCorpse extends Entity {
                 this._level.viewport.shakeS(0.0, 1.0, 1.0);
                 this.spr.get_anim().play("lethalSlam", null, null);
                 var spr2: HSprite = this.spr;
-                spr2.posChanged = true;
                 spr2.rotation = 0.0;
             } else {
                 if (this.hasGravity) {
                     if (this.dir == -1 && this.spr.rotation < 1.2 || this.dir == 1 && this.spr.rotation > -1.2) {
                         var spr3: HSprite = this.spr;
-                        spr3.posChanged = true;
                         spr3.rotation -= 0.05 * this.dir;
                     }
                     if (this.speed > 0.25) {
@@ -237,80 +232,6 @@ class HeroDeadCorpse extends Entity {
         cd2._setF(1585446912, 0.8 * this.cd.baseFps, false);
         super.disableAllPhysics();
         super.cancelVelocities();
-    }
-
-    public override function getCLID(): Int {
-        return en.HeroDeadCorpse.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var speed2: Float = this.speed;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), speed2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, speed2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        __ctx.addKnownRef(this.from);
-        var cells2: Int = this.cells;
-        if (cells2 >= 0 && cells2 < 128) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out3.b);
-            var pos2: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos2 + 1;
-            b2[pos2] = cells2;
-        } else {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out4.b);
-            var pos3: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                (@:privateAccess out5.__expand(0));
-            }
-            (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), cells2);
-            @:privateAccess out5.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("speed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("from");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.Hero"));
-        schema.fieldsNames.push("cells");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.HeroDeadCorpse.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.speed = float;
-        this.from = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
-        var var19: Int = __ctx.input.get(__ctx.inPos++);
-        if (var19 == 128) {
-            var19 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.cells = var19;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -9,16 +9,12 @@ import libs.heaps.slib.SpritePivot;
 
 class Lustre extends en.Interactive {
     public static var __eclids: Array<Int> = [14369, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Lustre);
-
-    public var hasBeenActivated: Bool;
+    @:s public var hasBeenActivated: Bool = false;
     public var sb: HSpriteBatch;
     public var lights: Array<HSpriteBE>;
-    public var explodeSound: hxd.res.Sound;
+    public var explodeSound: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/lighthouse_chandelier_fall.wav", hxd.res.Sound); }) : hxd.res.Sound);
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/lighthouse_chandelier_fall.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        this.hasBeenActivated = false;
         super(lvl, x, y);
         super.disableAllPhysics();
         this.activationPriority = 100.0;
@@ -132,39 +128,4 @@ class Lustre extends en.Interactive {
         return en.inter.Lustre.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.Lustre.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.hasBeenActivated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("hasBeenActivated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.Lustre.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.hasBeenActivated = false;
-        this.explodeSound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/lighthouse_chandelier_fall.wav", hxd.res.Sound); }) : hxd.res.Sound);
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.hasBeenActivated = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

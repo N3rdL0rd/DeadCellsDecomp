@@ -8,13 +8,11 @@ import level.Room;
 import libs.RandDeck;
 import ui.sel.BossRushStatueSelector;
 class Architect extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.Architect);
-    public static var __eclids: Array<Int> = [53231, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [53231, 151, 47977, 38538];
 
-    public var headFlip: Bool;
+    public var headFlip: Bool = false;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.headFlip = false;
         super(lvl, NpcId.Architect);
         super.autoPlace(r, "architect", 1);
     }
@@ -509,19 +507,6 @@ class Architect extends en.inter.Npc {
         if (tool.HeadCheckHelper.checkGuillainMeetHeads(null)) {
             this._level.game.log.head("Guillain");
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.npc.Architect.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.headFlip = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

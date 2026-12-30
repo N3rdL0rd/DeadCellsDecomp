@@ -7,12 +7,9 @@ import libs.data.GetText;
 
 class TentacleNote extends en.Interactive {
     public static var __eclids: Array<Int> = [56485, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.TentacleNote);
-
-    public var isActive: Bool;
+    @:s public var isActive: Bool = true;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.isActive = true;
         super(lvl, x, y);
     }
 
@@ -99,62 +96,27 @@ class TentacleNote extends en.Interactive {
         return en.inter.TentacleNote.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.TentacleNote.__clid;
+    @:generated public static function __anon_24687(): Void {
     }
 
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isActive ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
+    @:generated public static function __anon_24688(): Void {
     }
 
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isActive");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.TentacleNote.__clid);
-        return schema;
+    @:generated public static function __anon_24693(): Void {
     }
 
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.isActive = true;
+    @:generated public static function __anon_24695(): Void {
     }
 
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isActive = __ctx.input.get(__ctx.inPos++) != 0;
+    @:generated public static function __anon_24697(): Void {
     }
 
-    public static function __anon_24687(): Void {
+    @:generated public static function __anon_24699(): Void {
     }
 
-    public static function __anon_24688(): Void {
+    @:generated public static function __anon_24701(): Void {
     }
 
-    public static function __anon_24693(): Void {
-    }
-
-    public static function __anon_24695(): Void {
-    }
-
-    public static function __anon_24697(): Void {
-    }
-
-    public static function __anon_24699(): Void {
-    }
-
-    public static function __anon_24701(): Void {
-    }
-
-    public static function __anon_24703(): Void {
+    @:generated public static function __anon_24703(): Void {
     }
 }

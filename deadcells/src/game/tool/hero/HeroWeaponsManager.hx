@@ -8,19 +8,13 @@ import tool.Cooldown.Weapon;
 import en.Active;
 class HeroWeaponsManager extends tool.HeroManager {
     public static var defSword: tool.weap.StartSword = null;
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.hero.HeroWeaponsManager);
-
     public var mainWeapons: Array<tool.Cooldown.Weapon>;
     public var backpackWeapons: Array<tool.Cooldown.Weapon>;
     public var weaponInputs: Array<Int>;
     public var lastWeaponUsed: tool.Cooldown.Weapon;
-    public var weaponControlLocks: haxe.ds.IntMap<Array<String>>;
+    @:s public var weaponControlLocks: haxe.ds.IntMap<Array<String>> = [0 => ([] : Array<String>), 1 => ([] : Array<String>)];
 
     public function new(h: en.Hero) {
-        var intMap: haxe.ds.IntMap<Array<String>> = new haxe.ds.IntMap<Array<String>>();
-        intMap.set(0, ([] : Array<String>));
-        intMap.set(1, ([] : Array<String>));
-        this.weaponControlLocks = intMap;
         super(h);
     }
 
@@ -432,7 +426,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                     } else {
                         var29 = maxAmmo;
                     }
-                    weaponItem.ammo = var29;
+                    @:bypassAccessor weaponItem.ammo = var29;
                 }
                 HUD.ME.updateAmmo(weapon.item);
             }
@@ -858,7 +852,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                 if (hero3.onDirChange != null && hero3.dir != var1058) {
                     hero3.onDirChange(var1058);
                 }
-                hero3.dir = var1058;
+                @:bypassAccessor hero3.dir = var1058;
                 w.onOwnerTurned();
             }
         }
@@ -1014,7 +1008,7 @@ class HeroWeaponsManager extends tool.HeroManager {
     public function getWeaponAttackSpeed(w: tool.Cooldown.Weapon): Float {
         var attackSpeed: Float = 1.0;
         if (this.hero.inventory.hasItem("P_AttackSpeed_Combo") && this.hero.cd.fastCheck.exists(1342177280) && this.lastWeaponUsed != null && this.lastWeaponUsed != w) {
-            var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get("P_AttackSpeed_Combo");
+            var inf: Rows.ItemRow2 = Data.item.byId.get("P_AttackSpeed_Combo");
             attackSpeed += cast(inf.props.prct, Float) + cast(inf.commonProps.customScaling, Float) * (this.hero.getRelevantPerkTier("P_AttackSpeed_Combo") - 1);
         }
         return attackSpeed;
@@ -1026,7 +1020,7 @@ class HeroWeaponsManager extends tool.HeroManager {
         this.lastWeaponUsed = w;
         var heroCd: tool.Cooldown = this.hero.cd;
         var heroCd2: tool.Cooldown = this.hero.cd;
-        heroCd._setF(1342177280, cast((cast Data.item.byId.get("P_AttackSpeed_Combo") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.duration, Float) * heroCd2.baseFps, false);
+        heroCd._setF(1342177280, cast((cast Data.item.byId.get("P_AttackSpeed_Combo") : Rows.ItemRow2).props.duration, Float) * heroCd2.baseFps, false);
         this.hero.pushScarf(-this.hero.dir);
         var var31: Bool;
         if (!Main.ME.options.assistMode.modeAuto) {
@@ -1109,226 +1103,4 @@ class HeroWeaponsManager extends tool.HeroManager {
         }
     }
 
-    public override function getCLID(): Int {
-        return tool.hero.HeroWeaponsManager.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var weaponControlLocks2: haxe.ds.IntMap<Array<String>> = this.weaponControlLocks;
-        if (weaponControlLocks2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            @:privateAccess {
-                out2.b[out2.pos++] = 0;
-            }
-        } else {
-            var var9: Array<Int> = ([] : Array<Int>);
-            var keys2: { function hasNext(): Bool; function next(): Int; } = weaponControlLocks2.keys();
-            while (keys2.hasNext()) {
-                var nextKey: Int = keys2.next();
-                var9.push(nextKey);
-            }
-            var var35: Int = var9.length + 1;
-            if (var35 >= 0 && var35 < 128) {
-                var out3: haxe.io.BytesBuffer = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                @:privateAccess {
-                    out3.b[out3.pos++] = var35;
-                }
-            } else {
-                var out4: haxe.io.BytesBuffer = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                @:privateAccess {
-                    out4.b[out4.pos++] = 128;
-                }
-                var out5: haxe.io.BytesBuffer = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var35);
-                @:privateAccess out5.pos += 4;
-            }
-            for (var68 in var9) {
-                if (var68 >= 0 && var68 < 128) {
-                    var out6: haxe.io.BytesBuffer = __ctx.out;
-                    if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                        (@:privateAccess out6.__expand(0));
-                    }
-                    @:privateAccess {
-                        out6.b[out6.pos++] = var68;
-                    }
-                } else {
-                    var out7: haxe.io.BytesBuffer = __ctx.out;
-                    if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                        (@:privateAccess out7.__expand(0));
-                    }
-                    @:privateAccess {
-                        out7.b[out7.pos++] = 128;
-                    }
-                    var out8: haxe.io.BytesBuffer = __ctx.out;
-                    if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                        (@:privateAccess out8.__expand(0));
-                    }
-                    (@:privateAccess out8.b).setI32((@:privateAccess out8.pos), var68);
-                    @:privateAccess out8.pos += 4;
-                }
-                var get2 = weaponControlLocks2.get(var68);
-                if (get2 == null) {
-                    var out9: haxe.io.BytesBuffer = __ctx.out;
-                    if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                        (@:privateAccess out9.__expand(0));
-                    }
-                    @:privateAccess {
-                        out9.b[out9.pos++] = 0;
-                    }
-                } else {
-                    var var112 = get2.length + 1;
-                    if (var112 >= 0 && var112 < 128) {
-                        var out10: haxe.io.BytesBuffer = __ctx.out;
-                        if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                            (@:privateAccess out10.__expand(0));
-                        }
-                        @:privateAccess {
-                            out10.b[out10.pos++] = var112;
-                        }
-                    } else {
-                        var out11: haxe.io.BytesBuffer = __ctx.out;
-                        if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                            (@:privateAccess out11.__expand(0));
-                        }
-                        @:privateAccess {
-                            out11.b[out11.pos++] = 128;
-                        }
-                        var out12: haxe.io.BytesBuffer = __ctx.out;
-                        if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-                            (@:privateAccess out12.__expand(0));
-                        }
-                        (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), var112);
-                        @:privateAccess out12.pos += 4;
-                    }
-                    for (var18 in get2) {
-                        if (var18 == null) {
-                            var out13: haxe.io.BytesBuffer = __ctx.out;
-                            if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                                (@:privateAccess out13.__expand(0));
-                            }
-                            @:privateAccess {
-                                out13.b[out13.pos++] = 0;
-                            }
-                        } else {
-                            var ofString2 = haxe.io.Bytes.ofString(var18, null);
-                            var var157 = ofString2.length + 1;
-                            if (var157 >= 0 && var157 < 128) {
-                                var out14: haxe.io.BytesBuffer = __ctx.out;
-                                if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                                    (@:privateAccess out14.__expand(0));
-                                }
-                                @:privateAccess {
-                                    out14.b[out14.pos++] = var157;
-                                }
-                            } else {
-                                var out15: haxe.io.BytesBuffer = __ctx.out;
-                                if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
-                                    (@:privateAccess out15.__expand(0));
-                                }
-                                @:privateAccess {
-                                    out15.b[out15.pos++] = 128;
-                                }
-                                var out16: haxe.io.BytesBuffer = __ctx.out;
-                                if ((@:privateAccess out16.size) < (@:privateAccess out16.pos) + 4) {
-                                    (@:privateAccess out16.__expand(0));
-                                }
-                                (@:privateAccess out16.b).setI32((@:privateAccess out16.pos), var157);
-                                @:privateAccess out16.pos += 4;
-                            }
-                            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("weaponControlLocks");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PMap((hxbit.PropTypeDesc.PInt : Dynamic), (hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PString : Dynamic)) : Dynamic)));
-        schema.isFinal = hxbit.Serializer.isClassFinal(tool.hero.HeroWeaponsManager.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        var intMap: haxe.ds.IntMap<Array<String>> = new haxe.ds.IntMap<Array<String>>();
-        intMap.set(0, ([] : Array<String>));
-        intMap.set(1, ([] : Array<String>));
-        this.weaponControlLocks = intMap;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var k0: Int;
-        var var47: Int;
-        var var22: String;
-        super.unserialize(__ctx);
-                var var25: Int = __ctx.input.get(__ctx.inPos++);
-        if (var25 == 128) {
-            var25 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var32: Int = var25;
-        var var8: haxe.ds.IntMap<Array<String>>;
-        if (var25 == 0) {
-            var8 = null;
-        } else {
-            var8 = new haxe.ds.IntMap<Array<String>>();
-            while (true) {
-                var32--;
-                if (var32 <= 0) {
-                    break;
-                }
-                                k0 = __ctx.input.get(__ctx.inPos++);
-                if (k0 == 128) {
-                    k0 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                                var47 = __ctx.input.get(__ctx.inPos++);
-                if (var47 == 128) {
-                    var47 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var v0: Array<String>;
-                if (var47 == 0) {
-                    v0 = null;
-                } else {
-                    var var55: Int;
-                    var55 = var47 - 1;
-                    v0 = ([] : Array<String>);
-                    for (var17 in 0...var55) {
-                                                var var61: Int;
-                                                var61 = __ctx.input.get(__ctx.inPos++);
-                        if (var61 == 128) {
-                            var61 = __ctx.input.getInt32(__ctx.inPos);
-                            __ctx.inPos += 4;
-                        }
-                        if (var61 == 0) {
-                            var22 = null;
-                        } else {
-                            var22 = __ctx.input.getString(__ctx.inPos, var61 - 1, null);
-                            __ctx.inPos += var61 - 1;
-                        }
-                        v0[var17] = var22;
-                    }
-                }
-                var8.set(k0, v0);
-            }
-        }
-        this.weaponControlLocks = var8;
-    }
 }

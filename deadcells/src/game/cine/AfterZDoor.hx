@@ -35,7 +35,7 @@ class AfterZDoor extends GameCinematic {
             if (hero.onDirChange != null && hero.dir != var91) {
                 hero.onDirChange(var91);
             }
-            hero.dir = var91;
+            @:bypassAccessor hero.dir = var91;
         }
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {

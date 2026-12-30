@@ -11,11 +11,9 @@ import libs.heaps.slib.SpritePivot;
 
 class Harpoon extends en.Interactive {
     public static var __eclids: Array<Int> = [6581, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Harpoon);
-
-    public var isActivated: Bool;
-    public var target: en.Mob;
-    public var door: en.inter.door.TriggeredDoor;
+    @:s public var isActivated: Bool;
+    @:s public var target: en.Mob;
+    @:s public var door: en.inter.door.TriggeredDoor;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
@@ -58,49 +56,10 @@ class Harpoon extends en.Interactive {
         return en.inter.Harpoon.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.Harpoon.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isActivated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        __ctx.addKnownRef(this.target);
-        __ctx.addKnownRef(this.door);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isActivated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("target");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.Mob"));
-        schema.fieldsNames.push("door");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.door.TriggeredDoor"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.Harpoon.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isActivated = __ctx.input.get(__ctx.inPos++) != 0;
-        this.target = (cast __ctx.getRef(en.Mob, en.Mob.__clid) : en.Mob);
-        this.door = (cast __ctx.getRef(en.inter.door.TriggeredDoor, en.inter.door.TriggeredDoor.__clid) : en.inter.door.TriggeredDoor);
-    }
 }
 
 class HarpoonBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [29989, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Harpoon.HarpoonBullet);
-
     public function new(from: Entity, target: Entity, door: en.inter.door.TriggeredDoor) {
         var dx: Float = (target.cx + target.xr) * 24.0 - (from.cx + from.xr) * 24.0;
         var dy: Float = (target.cy + target.yr) * 24.0 - target.hei * 0.5 - ((from.cy + from.yr) * 24.0 - from.hei * 0.5);
@@ -119,9 +78,5 @@ class HarpoonBullet extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Harpoon.HarpoonBullet.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.Harpoon.HarpoonBullet.__clid;
     }
 }

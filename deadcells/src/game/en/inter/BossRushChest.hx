@@ -23,14 +23,12 @@ import en.Active;
 import UserStats;
 class BossRushChest extends en.Interactive {
     public static var __eclids: Array<Int> = [28006, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.BossRushChest);
-
-    public var contents: Array<tool.InventItem>;
-    public var blueprints: Array<{ var flawless: Bool; var kind: String; var step: Int; }>;
-    public var contentPopIdx: Int;
-    public var bpPopIdx: Int;
-    public var isOpen: Bool;
-    public var isFocused: Bool;
+    @:s public var contents: Array<tool.InventItem> = ([] : Array<tool.InventItem>);
+    @:s public var blueprints: Array<{ var flawless: Bool; var kind: String; var step: Int; }> = ([] : Array<{ var flawless: Bool; var kind: String; var step: Int; }>);
+    @:s public var contentPopIdx: Int;
+    @:s public var bpPopIdx: Int;
+    @:s public var isOpen: Bool = false;
+    @:s public var isFocused: Bool;
     public var rseed: Rand;
     public var ramSkull: HSprite;
     public var ramSkullGlow: HSprite;
@@ -39,13 +37,9 @@ class BossRushChest extends en.Interactive {
     public var rune: HSprite;
     public var runeGlow: HSprite;
     public var godRays: HSpriteBE;
-    public var glowT: Float;
+    public var glowT: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.glowT = 0.0;
-        this.isOpen = false;
-        this.blueprints = ([] : Array<{ var flawless: Bool; var kind: String; var step: Int; }>);
-        this.contents = ([] : Array<tool.InventItem>);
         super(lvl, x, y);
         this.frict = 0.7;
         this.baseWeight = 1000.0;
@@ -79,7 +73,7 @@ class BossRushChest extends en.Interactive {
         var var9: Null<Float> = 0.5;
         var var10: Null<Float> = cast 1;
         var smooth1: Null<Bool> = null;
-        var parent1: h2d.Object<Dynamic> = null;
+        var parent1: h2d.Object = null;
         if (var10 == null) {
             var10 = 0.0;
         }
@@ -113,7 +107,7 @@ class BossRushChest extends en.Interactive {
         var var147: Null<Float> = 0.5;
         var var149: Null<Float> = cast 1;
         var smooth2: Null<Bool> = null;
-        var parent2: h2d.Object<Dynamic> = null;
+        var parent2: h2d.Object = null;
         if (var149 == null) {
             var149 = 0.0;
         }
@@ -141,21 +135,17 @@ class BossRushChest extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.rockFront, "MainProps");
         (cast this.rockFront.addShader(new NormalMap(this.rockFront.lib.getNormalMapFromSprite(this.rockFront))) : NormalMap);
         var rockBack2: HSprite = this.rockBack;
-        rockBack2.posChanged = true;
         rockBack2.x = (this.cx + this.xr) * 24.0;
-        rockBack2.posChanged = true;
         rockBack2.y = (this.cy + this.yr) * 24.0;
         var rockFront2: HSprite = this.rockFront;
-        rockFront2.posChanged = true;
         rockFront2.x = (this.cx + this.xr) * 24.0;
-        rockFront2.posChanged = true;
         rockFront2.y = (this.cy + this.yr) * 24.0;
         var get7: SpriteLib = Assets.lib.get("atlas/bossRushZone.atlas");
         var var211: Null<Int> = 0;
         var var213: Null<Float> = 0.5;
         var var44: Null<Float> = 0.5;
         var smooth3: Null<Bool> = null;
-        var parent3: h2d.Object<Dynamic> = null;
+        var parent3: h2d.Object = null;
         if (var44 == null) {
             var44 = 0.0;
         }
@@ -184,7 +174,7 @@ class BossRushChest extends en.Interactive {
         var var236: Null<Float> = 0.5;
         var var51: Null<Float> = 0.5;
         var smooth4: Null<Bool> = null;
-        var parent4: h2d.Object<Dynamic> = null;
+        var parent4: h2d.Object = null;
         if (var51 == null) {
             var51 = 0.0;
         }
@@ -214,7 +204,7 @@ class BossRushChest extends en.Interactive {
         var var260: Null<Float> = 0.5;
         var var59: Null<Float> = 0.5;
         var smooth5: Null<Bool> = null;
-        var parent5: h2d.Object<Dynamic> = null;
+        var parent5: h2d.Object = null;
         if (var59 == null) {
             var59 = 0.0;
         }
@@ -244,7 +234,7 @@ class BossRushChest extends en.Interactive {
         var var288: Null<Float> = 0.5;
         var var67: Null<Float> = 0.5;
         var smooth6: Null<Bool> = null;
-        var parent6: h2d.Object<Dynamic> = null;
+        var parent6: h2d.Object = null;
         if (var67 == null) {
             var67 = 0.0;
         }
@@ -270,14 +260,10 @@ class BossRushChest extends en.Interactive {
         this.ramSkullGlow.blendMode = h2d.BlendMode.Add;
         this._level.scroller.addChildAt(this.ramSkullGlow, Const.DP_ROOM_BACK);
         var ramSkull2: HSprite = this.ramSkull;
-        ramSkull2.posChanged = true;
         ramSkull2.x = (this.cx + this.xr) * 24.0;
-        ramSkull2.posChanged = true;
         ramSkull2.y = (this.cy + this.yr) * 24.0 - 144.0;
         var ramSkullGlow2: HSprite = this.ramSkullGlow;
-        ramSkullGlow2.posChanged = true;
         ramSkullGlow2.x = (this.cx + this.xr) * 24.0;
-        ramSkullGlow2.posChanged = true;
         ramSkullGlow2.y = (this.cy + this.yr) * 24.0 - 144.0;
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
@@ -334,7 +320,7 @@ class BossRushChest extends en.Interactive {
     }
 
     public function tryAddBlueprint(kind: String, step: Int = -1, flawless: Bool = false): Bool {
-        var itemData: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get(kind);
+        var itemData: Rows.ItemRow2 = Data.item.byId.get(kind);
         if (step != -1) {
             while (step >= 0) {
                 if (!this._level.game.user.userStats.bossRushData.hasUnlockPart(kind, step)) {
@@ -564,14 +550,10 @@ class BossRushChest extends en.Interactive {
         var var70: Float = 1.0 - d / 9.0;
         var int: Float = (var70 < 0.0 ? 0.0 : (var70 > 1.0 ? 1.0 : var70));
         var rune2: HSprite = this.rune;
-        rune2.posChanged = true;
         rune2.x = (this.cx + this.xr) * 24.0 - this.dir * 8;
-        rune2.posChanged = true;
         rune2.y = (this.cy + this.yr) * 24.0 - 52.0;
         var runeGlow2: HSprite = this.runeGlow;
-        runeGlow2.posChanged = true;
         runeGlow2.x = this.rune.x;
-        runeGlow2.posChanged = true;
         runeGlow2.y = this.rune.y;
         this.glowT += super.get_tmod() * 0.3 * (0.4 + 0.6 * int);
         var var114: Float = 0.7 + 0.3 * Math.cos(this.glowT);
@@ -700,7 +682,7 @@ class BossRushChest extends en.Interactive {
 
     public function doDropBlueprint(): Void {
         var bpItem: { var flawless: Bool; var kind: String; var step: Int; } = this.blueprints.shift();
-        var bpData: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get(bpItem.kind);
+        var bpData: Rows.ItemRow2 = Data.item.byId.get(bpItem.kind);
         var bp: en.loot.Blueprint = null;
         if (bpData.group == 16) {
             var brBlueprint: en.loot.BrBlueprint = new en.loot.BrBlueprint(this._level, this.cx, this.cy - 1, bpItem.kind, bpItem.step, bpItem.flawless);
@@ -729,7 +711,7 @@ class BossRushChest extends en.Interactive {
         if (this.onDirChange != null && this.dir != rtDirection) {
             this.onDirChange(rtDirection);
         }
-        this.dir = rtDirection;
+        @:bypassAccessor this.dir = rtDirection;
         super.fixedUpdate();
         var var20: Bool;
         if (!this.cd.fastCheck.exists(914358272)) {
@@ -2108,448 +2090,4 @@ class BossRushChest extends en.Interactive {
         return en.inter.BossRushChest.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.BossRushChest.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var contents2: Array<tool.InventItem> = cast this.contents;
-        if (contents2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var var27: Int = contents2.length + 1;
-            if (var27 >= 0 && var27 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var27;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var27);
-                @:privateAccess out5.pos += 4;
-            }
-            for (var10 in contents2) {
-                __ctx.addKnownRef(var10);
-            }
-        }
-        var blueprints2: Array<{ var flawless: Bool; var kind: String; var step: Int; }> = cast this.blueprints;
-        if (blueprints2 == null) {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 0;
-        } else {
-            var var72: Int = blueprints2.length + 1;
-            if (var72 >= 0 && var72 < 128) {
-                var out7: haxe.io.BytesBuffer;
-                out7 = __ctx.out;
-                if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                    (@:privateAccess out7.__expand(0));
-                }
-                var b6: hl.Bytes;
-                b6 = (@:privateAccess out7.b);
-                var pos6: Int;
-                pos6 = (@:privateAccess out7.pos);
-                @:privateAccess out7.pos = pos6 + 1;
-                b6[pos6] = var72;
-            } else {
-                var out8: haxe.io.BytesBuffer;
-                out8 = __ctx.out;
-                if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                var b7: hl.Bytes;
-                b7 = (@:privateAccess out8.b);
-                var pos7: Int;
-                pos7 = (@:privateAccess out8.pos);
-                @:privateAccess out8.pos = pos7 + 1;
-                b7[pos7] = 128;
-                var out9: haxe.io.BytesBuffer;
-                out9 = __ctx.out;
-                if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                    (@:privateAccess out9.__expand(0));
-                }
-                (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), var72);
-                @:privateAccess out9.pos += 4;
-            }
-            for (var14 in blueprints2) {
-                if (var14 == null) {
-                    var out10: haxe.io.BytesBuffer;
-                    out10 = __ctx.out;
-                    if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                        (@:privateAccess out10.__expand(0));
-                    }
-                    var b8: hl.Bytes;
-                    b8 = (@:privateAccess out10.b);
-                    var pos8: Int;
-                    pos8 = (@:privateAccess out10.pos);
-                    @:privateAccess out10.pos = pos8 + 1;
-                    b8[pos8] = 0;
-                } else {
-                    var var117: Int;
-                    var117 = 0;
-                    if (var14.kind != null) {
-                        var117 = var117 | 1;
-                    }
-                    var var121: Int;
-                    var121 = var117 + 1;
-                    if (var117 + 1 >= 0 && var117 + 1 < 128) {
-                        var out11: haxe.io.BytesBuffer;
-                        out11 = __ctx.out;
-                        if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                            (@:privateAccess out11.__expand(0));
-                        }
-                        var b9: hl.Bytes;
-                        b9 = (@:privateAccess out11.b);
-                        var pos9: Int;
-                        pos9 = (@:privateAccess out11.pos);
-                        @:privateAccess out11.pos = pos9 + 1;
-                        b9[pos9] = var121;
-                    } else {
-                        var out12: haxe.io.BytesBuffer;
-                        out12 = __ctx.out;
-                        if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                            (@:privateAccess out12.__expand(0));
-                        }
-                        var b10: hl.Bytes;
-                        b10 = (@:privateAccess out12.b);
-                        var pos10: Int;
-                        pos10 = (@:privateAccess out12.pos);
-                        @:privateAccess out12.pos = pos10 + 1;
-                        b10[pos10] = 128;
-                        var out13: haxe.io.BytesBuffer;
-                        out13 = __ctx.out;
-                        if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-                            (@:privateAccess out13.__expand(0));
-                        }
-                        (@:privateAccess out13.b).setI32((@:privateAccess out13.pos), var121);
-                        @:privateAccess out13.pos += 4;
-                    }
-                    var var150: Int;
-                    var150 = (var14.flawless ? 1 : 0);
-                    var out14: haxe.io.BytesBuffer;
-                    out14 = __ctx.out;
-                    if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                        (@:privateAccess out14.__expand(0));
-                    }
-                    var b11: hl.Bytes;
-                    b11 = (@:privateAccess out14.b);
-                    var pos11: Int;
-                    pos11 = (@:privateAccess out14.pos);
-                    @:privateAccess out14.pos = pos11 + 1;
-                    b11[pos11] = var150;
-                    if (var117 & 1 != 0) {
-                        var kind2: String;
-                        kind2 = var14.kind;
-                        if (kind2 == null) {
-                            var out15: haxe.io.BytesBuffer;
-                            out15 = __ctx.out;
-                            if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
-                                (@:privateAccess out15.__expand(0));
-                            }
-                            var b12: hl.Bytes;
-                            b12 = (@:privateAccess out15.b);
-                            var pos12: Int;
-                            pos12 = (@:privateAccess out15.pos);
-                            @:privateAccess out15.pos = pos12 + 1;
-                            b12[pos12] = 0;
-                        } else {
-                            var ofString2: haxe.io.Bytes;
-                            ofString2 = haxe.io.Bytes.ofString(kind2, null);
-                            var var174: Int;
-                            var174 = ofString2.length + 1;
-                            if (var174 >= 0 && var174 < 128) {
-                                var out16: haxe.io.BytesBuffer;
-                                out16 = __ctx.out;
-                                if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-                                    (@:privateAccess out16.__expand(0));
-                                }
-                                var b13: hl.Bytes;
-                                b13 = (@:privateAccess out16.b);
-                                var pos13: Int;
-                                pos13 = (@:privateAccess out16.pos);
-                                @:privateAccess out16.pos = pos13 + 1;
-                                b13[pos13] = var174;
-                            } else {
-                                var out17: haxe.io.BytesBuffer;
-                                out17 = __ctx.out;
-                                if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
-                                    (@:privateAccess out17.__expand(0));
-                                }
-                                var b14: hl.Bytes;
-                                b14 = (@:privateAccess out17.b);
-                                var pos14: Int;
-                                pos14 = (@:privateAccess out17.pos);
-                                @:privateAccess out17.pos = pos14 + 1;
-                                b14[pos14] = 128;
-                                var out18: haxe.io.BytesBuffer;
-                                out18 = __ctx.out;
-                                if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
-                                    (@:privateAccess out18.__expand(0));
-                                }
-                                (@:privateAccess out18.b).setI32((@:privateAccess out18.pos), var174);
-                                @:privateAccess out18.pos += 4;
-                            }
-                            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-                        }
-                    }
-                    var step2: Int;
-                    step2 = var14.step;
-                    if (step2 >= 0 && step2 < 128) {
-                        var out19: haxe.io.BytesBuffer;
-                        out19 = __ctx.out;
-                        if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
-                            (@:privateAccess out19.__expand(0));
-                        }
-                        var b15: hl.Bytes;
-                        b15 = (@:privateAccess out19.b);
-                        var pos15: Int;
-                        pos15 = (@:privateAccess out19.pos);
-                        @:privateAccess out19.pos = pos15 + 1;
-                        b15[pos15] = step2;
-                    } else {
-                        var out20: haxe.io.BytesBuffer;
-                        out20 = __ctx.out;
-                        if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
-                            (@:privateAccess out20.__expand(0));
-                        }
-                        var b16: hl.Bytes;
-                        b16 = (@:privateAccess out20.b);
-                        var pos16: Int;
-                        pos16 = (@:privateAccess out20.pos);
-                        @:privateAccess out20.pos = pos16 + 1;
-                        b16[pos16] = 128;
-                        var out21: haxe.io.BytesBuffer;
-                        out21 = __ctx.out;
-                        if ((@:privateAccess out21.size) < (@:privateAccess out21.pos) + 4) {
-                            (@:privateAccess out21.__expand(0));
-                        }
-                        (@:privateAccess out21.b).setI32((@:privateAccess out21.pos), step2);
-                        @:privateAccess out21.pos += 4;
-                    }
-                }
-            }
-        }
-        var contentPopIdx2: Int = this.contentPopIdx;
-        if (contentPopIdx2 >= 0 && contentPopIdx2 < 128) {
-            var out22: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
-                (@:privateAccess out22.__expand(0));
-            }
-            var b17: hl.Bytes = (@:privateAccess out22.b);
-            var pos17: Int = (@:privateAccess out22.pos);
-            @:privateAccess out22.pos = pos17 + 1;
-            b17[pos17] = contentPopIdx2;
-        } else {
-            var out23: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
-                (@:privateAccess out23.__expand(0));
-            }
-            var b18: hl.Bytes = (@:privateAccess out23.b);
-            var pos18: Int = (@:privateAccess out23.pos);
-            @:privateAccess out23.pos = pos18 + 1;
-            b18[pos18] = 128;
-            var out24: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out24.size) < (@:privateAccess out24.pos) + 4) {
-                (@:privateAccess out24.__expand(0));
-            }
-            (@:privateAccess out24.b).setI32((@:privateAccess out24.pos), contentPopIdx2);
-            @:privateAccess out24.pos += 4;
-        }
-        var bpPopIdx2: Int = this.bpPopIdx;
-        if (bpPopIdx2 >= 0 && bpPopIdx2 < 128) {
-            var out25: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
-                (@:privateAccess out25.__expand(0));
-            }
-            var b19: hl.Bytes = (@:privateAccess out25.b);
-            var pos19: Int = (@:privateAccess out25.pos);
-            @:privateAccess out25.pos = pos19 + 1;
-            b19[pos19] = bpPopIdx2;
-        } else {
-            var out26: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out26.pos) == (@:privateAccess out26.size)) {
-                (@:privateAccess out26.__expand(0));
-            }
-            var b20: hl.Bytes = (@:privateAccess out26.b);
-            var pos20: Int = (@:privateAccess out26.pos);
-            @:privateAccess out26.pos = pos20 + 1;
-            b20[pos20] = 128;
-            var out27: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out27.size) < (@:privateAccess out27.pos) + 4) {
-                (@:privateAccess out27.__expand(0));
-            }
-            (@:privateAccess out27.b).setI32((@:privateAccess out27.pos), bpPopIdx2);
-            @:privateAccess out27.pos += 4;
-        }
-        var var303: Int = (this.isOpen ? 1 : 0);
-        var out28: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out28.pos) == (@:privateAccess out28.size)) {
-            (@:privateAccess out28.__expand(0));
-        }
-        var b21: hl.Bytes = (@:privateAccess out28.b);
-        var pos21: Int = (@:privateAccess out28.pos);
-        @:privateAccess out28.pos = pos21 + 1;
-        b21[pos21] = var303;
-        var var313: Int = (this.isFocused ? 1 : 0);
-        var out29: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out29.pos) == (@:privateAccess out29.size)) {
-            (@:privateAccess out29.__expand(0));
-        }
-        var b22: hl.Bytes = (@:privateAccess out29.b);
-        var pos22: Int = (@:privateAccess out29.pos);
-        @:privateAccess out29.pos = pos22 + 1;
-        b22[pos22] = var313;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("contents");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("tool.InventItem") : Dynamic)));
-        schema.fieldsNames.push("blueprints");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "flawless", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "kind", opt: false, type: hxbit.PropTypeDesc.PString }, { name: "step", opt: false, type: hxbit.PropTypeDesc.PInt }]) : Dynamic)));
-        schema.fieldsNames.push("contentPopIdx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("bpPopIdx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("isOpen");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("isFocused");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.BossRushChest.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.contents = ([] : Array<tool.InventItem>);
-        this.blueprints = ([] : Array<{ var flawless: Bool; var kind: String; var step: Int; }>);
-        this.isOpen = false;
-        this.glowT = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var28: Int = __ctx.input.get(__ctx.inPos++);
-        if (var28 == 128) {
-            var28 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var8: Array<tool.InventItem>;
-        if (var28 == 0) {
-            var8 = null;
-        } else {
-            var8 = ([] : Array<tool.InventItem>);
-            var var39: Int = var28 - 1;
-            for (var11 in 0...var39) {
-                var e0: tool.InventItem;
-                e0 = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                var8[var11] = e0;
-            }
-        }
-        this.contents = var8;
-        var var45: Int = __ctx.input.get(__ctx.inPos++);
-        if (var45 == 128) {
-            var45 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var55: Array<{ var flawless: Bool; var kind: String; var step: Int; }>;
-        if (var45 == 0) {
-            var55 = null;
-        } else {
-            var55 = ([] : Array<{ var flawless: Bool; var kind: String; var step: Int; }>);
-            var var61: Int = var45 - 1;
-            for (var62 in 0...var61) {
-                var var67: Int;
-                var67 = __ctx.input.get(__ctx.inPos++);
-                if (var67 == 128) {
-                    var67 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var e01: { var flawless: Bool; var kind: String; var step: Int; };
-                if (var67 == 0) {
-                    e01 = null;
-                } else {
-                    var var21: String;
-                    var21 = null;
-                    var var22: Bool;
-                    var22 = __ctx.input.get(__ctx.inPos++) != 0;
-                    if (var67 - 1 & 1 != 0) {
-                        var var89: Int;
-                        var89 = __ctx.input.get(__ctx.inPos++);
-                        if (var89 == 128) {
-                            var89 = __ctx.input.getInt32(__ctx.inPos);
-                            __ctx.inPos += 4;
-                        }
-                        var var25: String;
-                        if (var89 == 0) {
-                            var25 = null;
-                        } else {
-                            var25 = __ctx.input.getString(__ctx.inPos, var89 - 1, null);
-                            __ctx.inPos += var89 - 1;
-                        }
-                        var21 = var25;
-                    }
-                    var var106: Int;
-                    var106 = __ctx.input.get(__ctx.inPos++);
-                    if (var106 == 128) {
-                        var106 = __ctx.input.getInt32(__ctx.inPos);
-                        __ctx.inPos += 4;
-                    }
-                    e01 = { flawless: var22, kind: var21, step: var106 };
-                }
-                var55[var62] = e01;
-            }
-        }
-        this.blueprints = var55;
-        var var120: Int = __ctx.input.get(__ctx.inPos++);
-        if (var120 == 128) {
-            var120 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.contentPopIdx = var120;
-        var var132: Int = __ctx.input.get(__ctx.inPos++);
-        if (var132 == 128) {
-            var132 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.bpPopIdx = var132;
-        this.isOpen = __ctx.input.get(__ctx.inPos++) != 0;
-        this.isFocused = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

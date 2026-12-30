@@ -185,7 +185,7 @@ class RoomTemplate {
         for (tmxMarker in markersLayer.objects) {
             try {
                 var markerId: String = CdbKindsByName.getRoomMarkerKind(tmxMarker.type);
-                var cdbMarkerDef: { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; } = Data.roomMarker.byId.get(markerId);
+                var cdbMarkerDef: { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; } = Data.roomMarker.byId.get(markerId);
                 if (cdbMarkerDef == null) {
                     throw "No matching roomMarker found for type " + tmxMarker.type + " at x="+tmxMarker.x+", y="+tmxMarker.y;
                 }
@@ -404,10 +404,10 @@ class RoomTemplate {
                     }
                 }
                 if (p.cx == 0) {
-                    lnk.dir = LinkDirection.Left;
+                    @:bypassAccessor lnk.dir = LinkDirection.Left;
                 } else {
                     if (p.cx == this.wid - 1) {
-                        lnk.dir = LinkDirection.Right;
+                        @:bypassAccessor lnk.dir = LinkDirection.Right;
                     }
                 }
                 pcol = this.cols[p.cx + (p.cy + 1) * this.wid];
@@ -461,10 +461,10 @@ class RoomTemplate {
                     }
                 }
                 if (p.cy == 0) {
-                    lnk.dir = LinkDirection.Up;
+                    @:bypassAccessor lnk.dir = LinkDirection.Up;
                 } else {
                     if (p.cy == this.hei - 1) {
-                        lnk.dir = LinkDirection.Down;
+                        @:bypassAccessor lnk.dir = LinkDirection.Down;
                     }
                 }
                 if ((p.cy == 0 || p.cy == this.hei - 1)) {

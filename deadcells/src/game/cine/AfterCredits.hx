@@ -132,7 +132,7 @@ class AfterCredits extends GameCinematic {
         this.hom.bodyScale = 0.2;
     }, 0, null);
         this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var homCd: tool.Cooldown = this.hom.cd;
         homCd._setF(255852544, 0.4 * this.hom.cd.baseFps, false);
     }, 0, null);

@@ -56,33 +56,23 @@ class LogoSplashscreen extends Process {
         var processWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var logoMT2: h2d.Bitmap = this.logoMT;
         var var24: Float = 1.0 / ((this.logoMT.tile.height + this.heightOffset) / processHeight);
-        logoMT2.posChanged = true;
         logoMT2.scaleX = var24;
-        logoMT2.posChanged = true;
         logoMT2.scaleY = var24;
         var logoEvilEmpire2: h2d.Bitmap = this.logoEvilEmpire;
         var var36: Float = 1.0 / ((this.logoEvilEmpire.tile.height + this.heightOffset) / processHeight);
-        logoEvilEmpire2.posChanged = true;
         logoEvilEmpire2.scaleX = var36;
-        logoEvilEmpire2.posChanged = true;
         logoEvilEmpire2.scaleY = var36;
         var bg2: h2d.Bitmap = this.bg;
-        bg2.posChanged = true;
         bg2.scaleX = processWidth;
         var bg3: h2d.Bitmap = this.bg;
-        bg3.posChanged = true;
         bg3.scaleY = processHeight;
         var logoMT3: h2d.Bitmap = this.logoMT;
-        logoMT3.posChanged = true;
         logoMT3.x = processWidth / 2.0 - this.logoMT.tile.width * this.logoMT.scaleX / 2.0;
         var logoMT4: h2d.Bitmap = this.logoMT;
-        logoMT4.posChanged = true;
         logoMT4.y = processHeight / 2.0 - this.logoMT.tile.height * this.logoMT.scaleY / 2.0;
         var logoEvilEmpire3: h2d.Bitmap = this.logoEvilEmpire;
-        logoEvilEmpire3.posChanged = true;
         logoEvilEmpire3.x = processWidth / 2.0 - this.logoEvilEmpire.tile.width * this.logoEvilEmpire.scaleX / 2.0;
         var logoEvilEmpire4: h2d.Bitmap = this.logoEvilEmpire;
-        logoEvilEmpire4.posChanged = true;
         logoEvilEmpire4.y = processHeight / 2.0 - this.logoEvilEmpire.tile.height * this.logoEvilEmpire.scaleY / 2.0;
     }
 

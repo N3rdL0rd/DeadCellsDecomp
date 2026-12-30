@@ -22,7 +22,7 @@ class AncientTemple extends BiomeDisp {
     public var biome: String;
     public var glowShader: GlowKey;
     public var bgGlowShader: GlowKey;
-    public var sprGc: Array<h2d.Object<Dynamic>>;
+    public var sprGc: Array<h2d.Object>;
     public var groundFoliageDeck: RandDeck;
     public var altColors: Bool;
     public var lightFxs: Array<HSpriteBE>;
@@ -42,7 +42,7 @@ class AncientTemple extends BiomeDisp {
         this.groupBackProps.addShader(this.glowShader);
         this.groupMainProps.addShader(this.glowShader);
         this.groupGameplayProps.addShader(this.glowShader);
-        this.sprGc = ([] : Array<h2d.Object<Dynamic>>);
+        this.sprGc = ([] : Array<h2d.Object>);
         this.lightFxs = ([] : Array<HSpriteBE>);
         this.torchLights = ([] : Array<PointLight>);
         this.groundFoliageDeck = new RandDeck(this.rng.random);
@@ -66,7 +66,7 @@ class AncientTemple extends BiomeDisp {
 
     public override function decorateRoom(r: Room): Void {
         super.decorateRoom(r);
-        if (r.flags.value & 32 != 0) {
+        if (r.flags.toInt() & 32 != 0) {
             super.createHoles(r, true);
         }
     }
@@ -432,9 +432,7 @@ class AncientTemple extends BiomeDisp {
         tbg.dy = -Std.int(0.0 * tbg.height);
         var bg: h2d.Bitmap = new h2d.Bitmap(tbg, null);
         bg.blendMode = h2d.BlendMode.None;
-        bg.posChanged = true;
         bg.x = xmax * 24;
-        bg.posChanged = true;
         bg.y = ymin * 24;
         this.sprGc.push(bg);
         this.level.scroller.addChildAt(bg, Const.DP_BACKGROUND);
@@ -451,12 +449,8 @@ class AncientTemple extends BiomeDisp {
         (cast bg0.addShader(this.bgGlowShader) : GlowKey);
         (cast fg0.addShader(this.bgGlowShader) : GlowKey);
         var bgAddMask: h2d.Mask = new h2d.Mask(r.wid * 24, r.hei * 24, null);
-        bgAddMask.posChanged = true;
-        var var211: Int = r.x * 24;
-        bgAddMask.x = var211;
-        bgAddMask.posChanged = true;
-        var var216: Int = r.y * 24;
-        bgAddMask.y = var216;
+        bgAddMask.x = r.x * 24;
+        bgAddMask.y = r.y * 24;
         var assetsFx: SpriteLib = Assets.fx;
         if (assetsFx.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -464,12 +458,8 @@ class AncientTemple extends BiomeDisp {
         var hSpriteBatch: HSpriteBatch = new HSpriteBatch(assetsFx.pages[0], bgAddMask);
         hSpriteBatch.hasRotationScale = true;
         hSpriteBatch.blendMode = h2d.BlendMode.Add;
-        hSpriteBatch.posChanged = true;
-        var var232: Int = -r.x * 24;
-        hSpriteBatch.x = var232;
-        hSpriteBatch.posChanged = true;
-        var var238: Int = -r.y * 24;
-        hSpriteBatch.y = var238;
+        hSpriteBatch.x = -r.x * 24;
+        hSpriteBatch.y = -r.y * 24;
         this.level.scroller.addChildAt(bgAddMask, Const.DP_BACKGROUND);
         var addColor: Int = -15033612;
         var assetsFx2: SpriteLib = Assets.fx;
@@ -692,17 +682,13 @@ class AncientTemple extends BiomeDisp {
         var atlas: SpriteLib = this.level.slib;
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode)), p);
-        e.posChanged = true;
         e.y = -1.0;
         var pVwid: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
-        e.posChanged = true;
         e.scaleX = ((pBounds.xMax - pBounds.xMin - pVwid) * p.scrollX + pVwid) / e.tile.width;
         var pVhei: Float = p.vhei;
         var pBounds2: h2d.col.Bounds = p.bounds;
-        e.posChanged = true;
         e.scaleY = ((pBounds2.yMax - pBounds2.yMin - pVhei) * p.scrollY + pVhei) / e.tile.height;
-        e.posChanged = true;
         e.scaleY *= 0.4;
         var eColor: h3d.Vector = e.color;
         eColor.x = 0.3254901960784314;
@@ -712,9 +698,7 @@ class AncientTemple extends BiomeDisp {
         e.alpha = 0.55;
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var pBounds3: h2d.col.Bounds = p.bounds;
-        p.posChanged = true;
         p.x = 0.0;
-        p.posChanged = true;
         p.y = pBounds3.yMax - pBounds3.yMin;
         var t: h2d.Tile = atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode));
         t.flipY();
@@ -723,13 +707,10 @@ class AncientTemple extends BiomeDisp {
         var e1: h2d.Bitmap = new h2d.Bitmap(t, p);
         var pVwid2: Float = p.vwid;
         var pBounds4: h2d.col.Bounds = p.bounds;
-        e1.posChanged = true;
         e1.scaleX = ((pBounds4.xMax - pBounds4.xMin - pVwid2) * p.scrollX + pVwid2) / e1.tile.width;
         var pVhei2: Float = p.vhei;
         var pBounds5: h2d.col.Bounds = p.bounds;
-        e1.posChanged = true;
         e1.scaleY = ((pBounds5.yMax - pBounds5.yMin - pVhei2) * p.scrollY + pVhei2) / e1.tile.height;
-        e1.posChanged = true;
         e1.scaleY *= 0.33;
         var e1Color: h3d.Vector = e1.color;
         e1Color.x = 0.9568627450980393;
@@ -778,12 +759,12 @@ class AncientTemple extends BiomeDisp {
         colorsData = [{ inner: glowColor, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }];
         this.bgGlowShader.setGlowDatas(colorsData);
         this.bgGlowShader.setGlowDatas(colorsData);
-        var camFogShaderTopColor__: h3d.Vector = this.camFogShader.topColor__;
+        var camFogShaderTopColor__: h3d.Vector = this.camFogShader.topColor;
         camFogShaderTopColor__.x = (camFogTop >> 16 & 255) / 255.0;
         camFogShaderTopColor__.y = (camFogTop >> 8 & 255) / 255.0;
         camFogShaderTopColor__.z = (camFogTop & 255) / 255.0;
         camFogShaderTopColor__.w = (camFogTop >>> 24) / 255.0;
-        var camFogShaderBotColor__: h3d.Vector = this.camFogShader.botColor__;
+        var camFogShaderBotColor__: h3d.Vector = this.camFogShader.botColor;
         camFogShaderBotColor__.x = (camFogBot >> 16 & 255) / 255.0;
         camFogShaderBotColor__.y = (camFogBot >> 8 & 255) / 255.0;
         camFogShaderBotColor__.z = (camFogBot & 255) / 255.0;
@@ -799,8 +780,8 @@ class AncientTemple extends BiomeDisp {
                 botAlpha = cast(dat.camEffects.camFogBotAlpha, Float);
             }
         }
-        this.camFogShader.topColor__.w = topAlpha;
-        this.camFogShader.botColor__.w = botAlpha;
+        this.camFogShader.topColor.w = topAlpha;
+        this.camFogShader.botColor.w = botAlpha;
         var tgSmokeColor: h3d.Vector = this.tgSmoke.color;
         var var153: Int = -16777216 | groundSmoke;
         tgSmokeColor.x = (var153 >> 16 & 255) / 255.0;

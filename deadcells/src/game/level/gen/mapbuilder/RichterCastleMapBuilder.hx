@@ -14,7 +14,7 @@ import level.gen.MapBuilder;
 import libs.Rand;
 
 class RichterCastleMapBuilder extends MapBuilder {
-    public function new(user: User, infos: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
+    public function new(user: User, infos: Rows.LevelRow2, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
         super(user, infos, seed, genMapData, rnd);
     }
 
@@ -31,31 +31,17 @@ class RichterCastleMapBuilder extends MapBuilder {
         rd.hei = rn.template.hei;
         rd.tplName = rn.template.name;
         rd.name = rn.uid;
-        rd.flags = new hxbit.EnumFlagsProxy.EnumFlagsData(rn.flags);
+        rd.flags = new hxbit.EnumFlagsProxy(rn.flags);
         rd.exitLevel = rn.exitLevel;
         rd.exitName = rn.exitName;
         rd.exitColor = rn.exitColor;
         if (rn.template.flip) {
-            var rdFlags: hxbit.EnumFlagsProxy.EnumFlagsData = rd.flags;
-            var var21: RoomFlag = RoomFlag.TemplateFlip;
-            var var72: Int = rdFlags.value & 1 << Type.enumIndex(var21);
-            if (var72 == 0) {
-                if (rdFlags.obj != null) {
-                    rdFlags.obj.networkSetBit(rdFlags.bit);
-                }
-                rdFlags.value = rdFlags.value | 1 << Type.enumIndex(var21);
-            }
+            var rdFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
+            rdFlags.set(RoomFlag.TemplateFlip);
         }
         if (rn.template.dat.flags & 1 << 3 != 0) {
-            var rdFlags2: hxbit.EnumFlagsProxy.EnumFlagsData = rd.flags;
-            var var89: RoomFlag = RoomFlag.Holes;
-            var var94: Int = rdFlags2.value & 1 << Type.enumIndex(var89);
-            if (var94 == 0) {
-                if (rdFlags2.obj != null) {
-                    rdFlags2.obj.networkSetBit(rdFlags2.bit);
-                }
-                rdFlags2.value = rdFlags2.value | 1 << Type.enumIndex(var89);
-            }
+            var rdFlags2: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
+            rdFlags2.set(RoomFlag.Holes);
         }
         rd.spawnDistance = rn.spawnDistance;
         rd.npcs = rn.npcs;
@@ -152,7 +138,7 @@ class RichterCastleMapBuilder extends MapBuilder {
                 for (m in rd.markers.copy()) {
                     dataRoomMarker = Data.roomMarker;
                     byId2 = dataRoomMarker.byId;
-                    if (!(cast dataRoomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                    if (!(cast dataRoomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
                         rd.markers.remove(m);
                     }
                 }

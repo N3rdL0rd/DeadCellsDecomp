@@ -9,11 +9,9 @@ import shader.DefLighted;
 import shader.NormalMap;
 class CollectorAddDoor extends en.Deco {
     public static var __eclids: Array<Int> = [33199, 56110, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.CollectorAddDoor);
-
     public var hsFront: HSprite;
     public var hsDarkDoor: HSprite;
-    public var isOpen: Bool;
+    @:s public var isOpen: Bool;
     public var offY: Float;
 
     public function new(l: pr.Level, cx: Int, cy: Int) {
@@ -21,7 +19,7 @@ class CollectorAddDoor extends en.Deco {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.removeAllLights(true);
@@ -145,55 +143,17 @@ class CollectorAddDoor extends en.Deco {
     public override function postUpdate(): Void {
         super.postUpdate();
         var hsFront2: HSprite = this.hsFront;
-        hsFront2.posChanged = true;
-        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsFront2.x = var4;
-        hsFront2.posChanged = true;
-        var var15: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        hsFront2.y = var15;
+        hsFront2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        hsFront2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var hsFront3: HSprite = this.hsFront;
-        hsFront3.posChanged = true;
         hsFront3.scaleX = this.dir;
         var hsDarkDoor2: HSprite = this.hsDarkDoor;
-        hsDarkDoor2.posChanged = true;
-        var var29: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsDarkDoor2.x = var29;
-        hsDarkDoor2.posChanged = true;
-        var var38: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        hsDarkDoor2.y = var38 + this.offY;
+        hsDarkDoor2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        hsDarkDoor2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + this.offY;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.CollectorAddDoor.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.deco.CollectorAddDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isOpen ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isOpen");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.deco.CollectorAddDoor.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isOpen = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

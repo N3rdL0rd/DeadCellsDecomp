@@ -39,7 +39,7 @@ class EnterThroneRoomAsKing extends GameCinematic {
         if (arg0Boss.onDirChange != null && arg0Boss.dir != rtBatchDir) {
             arg0Boss.onDirChange(rtBatchDir);
         }
-        arg0Boss.dir = rtBatchDir;
+        @:bypassAccessor arg0Boss.dir = rtBatchDir;
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.cancelVelocities();

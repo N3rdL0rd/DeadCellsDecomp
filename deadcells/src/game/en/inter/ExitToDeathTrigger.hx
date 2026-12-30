@@ -8,10 +8,8 @@ import libs.heaps.slib.SpritePivot;
 
 class ExitToDeathTrigger extends en.Interactive {
     public static var __eclids: Array<Int> = [16136, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ExitToDeathTrigger);
-
-    public var used: Bool;
-    public var r: { var h: Float; var w: Float; var x: Float; var y: Float; };
+    @:s public var used: Bool;
+    @:s public var r: { var h: Float; var w: Float; var x: Float; var y: Float; };
     public var sprites: Array<HSprite>;
 
     public function new(lvl: pr.Level, ox: Float, oy: Int, w: Int, h: Int, dir: Int) {
@@ -20,7 +18,7 @@ class ExitToDeathTrigger extends en.Interactive {
         if (this.onDirChange != null && this.dir != var20) {
             this.onDirChange(var20);
         }
-        this.dir = var20;
+        @:bypassAccessor this.dir = var20;
         super.setPosPixel((ox + w * 0.5) * 24.0, (oy + h) * 24 - 1);
         this.r = { x: ox * 24.0, y: oy * 24, w: w * 24, h: h * 24 };
         this.hei = h * 24;
@@ -37,7 +35,7 @@ class ExitToDeathTrigger extends en.Interactive {
         var var8: Null<Float> = 1.0;
         var var9: Null<Float> = 1.0;
         var dcNs1: Null<Bool> = null;
-        var dcNp1: Null<h2d.Object<Dynamic>> = null;
+        var dcNp1: Null<h2d.Object> = null;
         if (var9 == null) {
             var9 = 0.0;
         }
@@ -59,7 +57,7 @@ class ExitToDeathTrigger extends en.Interactive {
         var var66: Null<Float> = 0.0;
         var var23: Null<Float> = 1.0;
         var dcNs2: Null<Bool> = null;
-        var dcNp2: Null<h2d.Object<Dynamic>> = null;
+        var dcNp2: Null<h2d.Object> = null;
         if (var23 == null) {
             var23 = 0.0;
         }
@@ -85,12 +83,9 @@ class ExitToDeathTrigger extends en.Interactive {
         this.sprites.push(rightColumns);
         var posX: Float = this.r.x;
         var posY: Float = this.r.y + this.r.h;
-        exitLight.posChanged = true;
         exitLight.scaleX *= -1.0;
         exitLight.blendMode = h2d.BlendMode.Add;
-        exitLight.posChanged = true;
         exitLight.x = posX;
-        exitLight.posChanged = true;
         exitLight.y = posY;
         var var101: Float = this.r.x + this.r.w;
         var var45: h2d.col.IPoint;
@@ -132,7 +127,7 @@ class ExitToDeathTrigger extends en.Interactive {
                 var var178: Null<Float> = 0.0;
                 var var52: Null<Float> = 1.0;
                 var dcNs3: Null<Bool> = null;
-                var dcNp3: Null<h2d.Object<Dynamic>> = null;
+                var dcNp3: Null<h2d.Object> = null;
                 if (var52 == null) {
                     var52 = 0.0;
                 }
@@ -155,7 +150,7 @@ class ExitToDeathTrigger extends en.Interactive {
                 var var194: Null<Float> = 0.0;
                 var var196: Null<Float> = 1.0;
                 var dcNs4: Null<Bool> = null;
-                var dcNp4: Null<h2d.Object<Dynamic>> = null;
+                var dcNp4: Null<h2d.Object> = null;
                 if (var196 == null) {
                     var196 = 0.0;
                 }
@@ -175,9 +170,7 @@ class ExitToDeathTrigger extends en.Interactive {
                     leftColumns.smooth = dcNs4;
                 }
             }
-            leftColumns.posChanged = true;
             leftColumns.x = posX;
-            leftColumns.posChanged = true;
             leftColumns.y = posY;
             this._level.scroller.addChildAt(leftColumns, Const.DP_ROOM_BACK_DECO);
             this.sprites.push(leftColumns);
@@ -215,9 +208,7 @@ class ExitToDeathTrigger extends en.Interactive {
             posX += leftColumns.rawTile.width;
             i++;
         }
-        rightColumns.posChanged = true;
         rightColumns.x = posX;
-        rightColumns.posChanged = true;
         rightColumns.y = posY;
     }
 
@@ -277,158 +268,4 @@ class ExitToDeathTrigger extends en.Interactive {
         return en.inter.ExitToDeathTrigger.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.ExitToDeathTrigger.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.used ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var v: { var h: Float; var w: Float; var x: Float; var y: Float; } = this.r;
-        if (v == null) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 0;
-        } else {
-            var fbits: Int = 0;
-            var var30: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = var30;
-            } else {
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                var b5: hl.Bytes;
-                b5 = (@:privateAccess out5.b);
-                var pos5: Int;
-                pos5 = (@:privateAccess out5.pos);
-                @:privateAccess out5.pos = pos5 + 1;
-                b5[pos5] = 128;
-                var out6: haxe.io.BytesBuffer;
-                out6 = __ctx.out;
-                if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-                    (@:privateAccess out6.__expand(0));
-                }
-                (@:privateAccess out6.b).setI32((@:privateAccess out6.pos), var30);
-                @:privateAccess out6.pos += 4;
-            }
-            var vH: Float = v.h;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            if ((@:privateAccess out7.pos) & 3 == 0) {
-                (@:privateAccess out7.b).setF32((@:privateAccess out7.pos), vH);
-            } else {
-                var bytesAlignBuffer: hl.Bytes;
-                bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer.setF32(0, vH);
-                ((@:privateAccess out7.b)).blit((@:privateAccess out7.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out7.pos += 4;
-            var vW: Float = v.w;
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                (@:privateAccess out8.__expand(0));
-            }
-            if ((@:privateAccess out8.pos) & 3 == 0) {
-                (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), vW);
-            } else {
-                var bytesAlignBuffer2: hl.Bytes;
-                bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer2.setF32(0, vW);
-                ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out8.pos += 4;
-            var vX: Float = v.x;
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                (@:privateAccess out9.__expand(0));
-            }
-            if ((@:privateAccess out9.pos) & 3 == 0) {
-                (@:privateAccess out9.b).setF32((@:privateAccess out9.pos), vX);
-            } else {
-                var bytesAlignBuffer3: hl.Bytes;
-                bytesAlignBuffer3 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer3.setF32(0, vX);
-                ((@:privateAccess out9.b)).blit((@:privateAccess out9.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out9.pos += 4;
-            var vY: Float = v.y;
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                (@:privateAccess out10.__expand(0));
-            }
-            if ((@:privateAccess out10.pos) & 3 == 0) {
-                (@:privateAccess out10.b).setF32((@:privateAccess out10.pos), vY);
-            } else {
-                var bytesAlignBuffer4: hl.Bytes;
-                bytesAlignBuffer4 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer4.setF32(0, vY);
-                ((@:privateAccess out10.b)).blit((@:privateAccess out10.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out10.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("used");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("r");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj(cast [{ name: "h", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "w", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "x", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "y", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ExitToDeathTrigger.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.used = __ctx.input.get(__ctx.inPos++) != 0;
-        var var21: Int = __ctx.input.get(__ctx.inPos++);
-        if (var21 == 128) {
-            var21 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var21;
-        if (var21 == 0) {
-            this.r = null;
-        } else {
-            fbits--;
-            var h: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            var w: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            var x: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            var y: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            this.r = { h: h, w: w, x: x, y: y };
-        }
-    }
 }

@@ -44,7 +44,7 @@ class EnterLighthouse extends GameCinematic {
         if (servanteTactic2.onDirChange != null && servanteTactic2.dir != -1) {
             servanteTactic2.onDirChange(-1);
         }
-        servanteTactic2.dir = -1;
+        @:bypassAccessor servanteTactic2.dir = -1;
         hero.cancelMainSkills(null);
         hero.cancelVelocities();
         hero.resetTpItems();
@@ -54,10 +54,8 @@ class EnterLighthouse extends GameCinematic {
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
         var stageW: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var textX: Int = (Std.int(stageW - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1);
-        nameBossTxt.posChanged = true;
         nameBossTxt.x = textX;
         var stageH: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        nameBossTxt.posChanged = true;
         nameBossTxt.y = stageH * 0.18;
         nameBossTxt.alpha = 0.0;
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
@@ -138,7 +136,6 @@ class EnterLighthouse extends GameCinematic {
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
-        spr2.posChanged = true;
         spr2.rotation = cast(x_cap, Float);
     }, null, -0.7, TType.TBurnIn, 700.0);
         x[0] = _tween;
@@ -154,7 +151,6 @@ class EnterLighthouse extends GameCinematic {
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
-        spr2.posChanged = true;
         spr2.rotation = cast(x_cap, Float);
         }, null, 0.3, TType.TBurnIn, 1100.0);
         x[0] = _tween;
@@ -166,7 +162,6 @@ class EnterLighthouse extends GameCinematic {
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
-        spr2.posChanged = true;
         spr2.rotation = cast(x_cap, Float);
         }, null, -0.15, TType.TBurnIn, 700.0);
         x[0] = _tween;
@@ -180,7 +175,6 @@ class EnterLighthouse extends GameCinematic {
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return lustre.spr.rotation; }, function(x_cap: Dynamic) {
         var spr2: HSprite = lustre.spr;
-        spr2.posChanged = true;
         spr2.rotation = cast(x_cap, Float);
         }, null, -0.4, TType.TLinear, 1800.0);
         };

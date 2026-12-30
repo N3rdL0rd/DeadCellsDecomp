@@ -8,17 +8,12 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class Stuff extends en.Bullet {
     public static var __eclids: Array<Int> = [7617, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.Stuff);
-
-    public var rotationSpeed: Float;
+    public var rotationSpeed: Float = 0.0;
     public var color: Int;
-    public var ang: Float;
-    public var stunTime: Float;
+    public var ang: Float = 0.0;
+    public var stunTime: Float = 0.0;
 
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float, c: Int, stunTime: Float) {
-        this.stunTime = 0.0;
-        this.ang = 0.0;
-        this.rotationSpeed = 0.0;
         super(from, atk, ang, spd, null);
         this.ang = ang;
         this.stunTime = stunTime;
@@ -127,12 +122,9 @@ class Stuff extends en.Bullet {
             var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this, eSpr.rawTile.clone(), 11141323, 0.7, 0.3, true, true, 0.7);
             var parent2: Entity = this.parent;
             o.dx = cast(e == null ? parent2.dir : ((parent2.cx + parent2.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1), Int);
-            o.posChanged = true;
             o.x = ox + (oDir == 1 ? travDist : -travDist);
-            o.posChanged = true;
             o.y = (e.cy + e.yr) * 24.0;
             o.onKill = function() {
-                o.posChanged = true;
                 o.rotation = 0.0;
                 o.dx = 0.0;
             };
@@ -147,14 +139,11 @@ class Stuff extends en.Bullet {
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var var26: Float = spr2.rotation + this.rotationSpeed * super.get_tmod();
-        spr2.posChanged = true;
         spr2.rotation = var26;
         if (!this.cd._hasSetF(1369440256, 0.015 * this.cd.baseFps, false)) {
             var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this, null, 16777215, 0.6, 0.15);
-            o.posChanged = true;
             o.rotation = this.spr.rotation;
             o.onKill = function() {
-        o.posChanged = true;
         o.rotation = 0.0;
     };
         }
@@ -162,21 +151,6 @@ class Stuff extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.Stuff.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.Stuff.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.rotationSpeed = 0.0;
-        this.ang = 0.0;
-        this.stunTime = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {

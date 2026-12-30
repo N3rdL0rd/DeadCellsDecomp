@@ -16,16 +16,14 @@ import shader.GlowKey;
 class DarknessRemover extends en.Interactive {
     public static var LOW_LIFE: Float = 0.2;
     public static var __eclids: Array<Int> = [47871, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.DarknessRemover);
-
     public var deferred: Pkg_light_DarknessRemover;
     public var holes: Array<{ var dr: Float; var s: HSprite; var scale: Float; }>;
     public var specular: HSprite;
     public var baseLightInt: Float;
-    public var permanent: Bool;
-    public var active: Bool;
-    public var depleted: Bool;
-    public var maxRadius: Float;
+    @:s public var permanent: Bool;
+    @:s public var active: Bool;
+    @:s public var depleted: Bool;
+    @:s public var maxRadius: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, r: Null<Float>, perma: Null<Bool> = false) {
         super(lvl, x, y);
@@ -43,7 +41,7 @@ class DarknessRemover extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         var assetsGameElements: SpriteLib = Assets.gameElements;
@@ -75,7 +73,6 @@ class DarknessRemover extends en.Interactive {
         sPivot2.usingFactor = true;
         sPivot2.isUndefined = false;
         var var67: Float = Math.random() * 6.28;
-        s.posChanged = true;
         s.rotation = var67;
         s.alpha = 0.6;
         this.holes.push(cast { s: s, dr: 0.004 + Math.random() * 0.001, scale: 1.0 });
@@ -98,7 +95,6 @@ class DarknessRemover extends en.Interactive {
         s1Pivot2.usingFactor = true;
         s1Pivot2.isUndefined = false;
         var var95: Float = Math.random() * 6.28;
-        s1.posChanged = true;
         s1.rotation = var95;
         s1.alpha = 0.6;
         this.holes.push(cast { s: s1, dr: (0.004 + Math.random() * 0.001) * 2.0, scale: 0.85 });
@@ -121,7 +117,6 @@ class DarknessRemover extends en.Interactive {
         s11Pivot2.usingFactor = true;
         s11Pivot2.isUndefined = false;
         var var127: Float = Math.random() * 6.28;
-        s11.posChanged = true;
         s11.rotation = var127;
         s11.alpha = 0.6;
         this.holes.push(cast { s: s11, dr: (0.004 + Math.random() * 0.001) * 3.0, scale: 0.7 });
@@ -144,7 +139,6 @@ class DarknessRemover extends en.Interactive {
         sPivot4.usingFactor = true;
         sPivot4.isUndefined = false;
         var var159: Float = Math.random() * 6.28;
-        s.posChanged = true;
         s.rotation = var159;
         s.alpha = 0.6;
         this.holes.push(cast { s: s, dr: (0.004 + Math.random() * 0.001) * 4.0, scale: 0.55 });
@@ -326,7 +320,7 @@ class DarknessRemover extends en.Interactive {
         } else {
             var6 = (this.cx + this.xr) * 24.0;
         }
-        specular2.x = var6;
+        @:bypassAccessor specular2.x = var6;
         specular2.posChanged = true;
         var var72: Float;
         if (this.spr != null) {
@@ -334,17 +328,17 @@ class DarknessRemover extends en.Interactive {
         } else {
             var72 = (this.cy + this.yr) * 24.0;
         }
-        specular2.y = var72;
+        @:bypassAccessor specular2.y = var72;
         this.deferred.set_visible(this.active && !this.depleted);
         if (this.active && !this.depleted) {
             var deferred2: Pkg_light_DarknessRemover = this.deferred;
             var moved862: Float = (super.get_headX() + Math.cos(pr.Game.ME.ftime * 0.02) * 3.0);
             deferred2.posChanged = true;
-            deferred2.x = moved862;
+            @:bypassAccessor deferred2.x = moved862;
             var deferred3: Pkg_light_DarknessRemover = this.deferred;
             var moved1062: Float = (super.get_headY() + Math.sin(pr.Game.ME.ftime * 0.011) * 3.0);
             deferred3.posChanged = true;
-            deferred3.y = moved1062;
+            @:bypassAccessor deferred3.y = moved1062;
             var var22: Bool = ({ var vp: Viewport = this._level.viewport; var sx: Float = this.deferred.x; var sy: Float = this.deferred.y; var rad: Int = Std.int(this.getLightRadius()); var dx: Float = sx - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + rad : Float) >= adx && ({ var dy: Float = sy - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + rad : Float); }); });
             if (var22 && !this.cd._hasSetF(442499072, 0.1 * this.cd.baseFps, false)) {
                 this._level.fx.darknessRemoverRadius(this.deferred.x, this.deferred.y, this.getLightRadius(), this.getParticuleColor());
@@ -356,17 +350,17 @@ class DarknessRemover extends en.Interactive {
                 cS2 = c.s;
                 var moved2175: Float = Math.cos(pr.Game.ME.ftime * 0.02 + i * 1.5) * 3.0;
                 cS2.posChanged = true;
-                cS2.x = moved2175;
+                @:bypassAccessor cS2.x = moved2175;
                 var cS3: HSprite;
                 cS3 = c.s;
                 var moved2350: Float = Math.sin(pr.Game.ME.ftime * 0.011 + i * 1.5) * 3.0;
                 cS3.posChanged = true;
-                cS3.y = moved2350;
+                @:bypassAccessor cS3.y = moved2350;
                 var cS4: HSprite;
                 cS4 = c.s;
                 var spin: Float = super.get_tmod() * c.dr;
                 cS4.posChanged = true;
-                cS4.rotation += spin;
+                @:bypassAccessor cS4.rotation += spin;
                 var cS5: HSprite;
                 cS5 = c.s;
                 var var202: Float;
@@ -388,13 +382,13 @@ class DarknessRemover extends en.Interactive {
                     var44 = new h2d.col.IPoint();
                     var owner3822 = cS.pivot;
                     if (!owner3822.isUndefined && !owner3822.usingFactor) {
-                        var44.x = -Std.int(cS.pivot.coordX + realX2);
-                        var44.y = -Std.int(cS.pivot.coordY + realY2);
+                        @:bypassAccessor var44.x = -Std.int(cS.pivot.coordX + realX2);
+                        @:bypassAccessor var44.y = -Std.int(cS.pivot.coordY + realY2);
                     } else {
                         var owner4015 = cS.pivot;
                         if (!owner4015.isUndefined && owner4015.usingFactor) {
-                                                        var44.x = -Std.int(realWid2 * cS.pivot.centerFactorX + realX2);
-                            var44.y = -Std.int(realHei2 * cS.pivot.centerFactorY + realY2);
+                                                        @:bypassAccessor var44.x = -Std.int(realWid2 * cS.pivot.centerFactorX + realX2);
+                            @:bypassAccessor var44.y = -Std.int(realHei2 * cS.pivot.centerFactorY + realY2);
                         }
                     }
                 } else {
@@ -403,13 +397,13 @@ class DarknessRemover extends en.Interactive {
                     var44 = new h2d.col.IPoint();
                     var pv1 = cS.pivot;
                     if (!pv1.isUndefined && !pv1.usingFactor) {
-                        var44.x = -Std.int(cS.pivot.coordX);
-                        var44.y = -Std.int(cS.pivot.coordY);
+                        @:bypassAccessor var44.x = -Std.int(cS.pivot.coordX);
+                        @:bypassAccessor var44.y = -Std.int(cS.pivot.coordY);
                     } else {
                         var pv2 = cS.pivot;
                         if (!pv2.isUndefined && pv2.usingFactor) {
-                            var44.x = -Std.int(rawTileWidth * cS.pivot.centerFactorX);
-                            var44.y = -Std.int(rawTileHeight * cS.pivot.centerFactorY);
+                            @:bypassAccessor var44.x = -Std.int(rawTileWidth * cS.pivot.centerFactorX);
+                            @:bypassAccessor var44.y = -Std.int(rawTileHeight * cS.pivot.centerFactorY);
                         }
                     }
                 }
@@ -418,9 +412,9 @@ class DarknessRemover extends en.Interactive {
                 var var279: Float;
                 var279 = var202 / (cS.rawTile.width - 40);
                 cS5.posChanged = true;
-                cS5.scaleX = var279;
+                @:bypassAccessor cS5.scaleX = var279;
                 cS5.posChanged = true;
-                cS5.scaleY = var279;
+                @:bypassAccessor cS5.scaleY = var279;
                 i++;
             }
             var var376: Bool = ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = (this.cx + this.xr) * 24.0 - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); }) && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false) && ({ var vp: Viewport = this._level.viewport; var pad: Int = 100; var dx: Float = this.deferred.x - vp.x; var adx: Float = dx < 0 ? -dx : dx; ((vp.wid >> 1) + pad : Float) >= adx && ({ var dy: Float = this.deferred.y - vp.y; (dy < 0 ? -dy : dy) <= ((vp.hei >> 1) + pad : Float); }); });
@@ -455,23 +449,23 @@ class DarknessRemover extends en.Interactive {
                 var var685: Float;
                 var685 = this.baseLightInt * (0.95 + 0.05 * Math.cos(pr.Game.ME.ftime * 0.8)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.2));
                 l.invalidateDebug = true;
-                l.l.shader.intensity__ = var685 * l.globalAlpha;
+                l.l.shader.intensity = var685 * l.globalAlpha;
                 l.intensity = var685;
             } else {
                 if (!this.permanent && this.cd._getRatio(132120576) <= en.inter.DarknessRemover.LOW_LIFE) {
                     var var716: Float = this.baseLightInt * (0.85 + 0.15 * Math.cos(pr.Game.ME.ftime * 0.8)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.2));
                         l.invalidateDebug = true;
-                        l.l.shader.intensity__ = var716 * l.globalAlpha;
+                        l.l.shader.intensity = var716 * l.globalAlpha;
                         l.intensity = var716;
                 } else if (!this.permanent) {
                     var var745: Float = this.baseLightInt * (0.92 + 0.08 * Math.cos(pr.Game.ME.ftime * 0.2)) * (0.9 + 0.1 * Math.sin(pr.Game.ME.ftime * 0.2));
                             l.invalidateDebug = true;
-                            l.l.shader.intensity__ = var745 * l.globalAlpha;
+                            l.l.shader.intensity = var745 * l.globalAlpha;
                             l.intensity = var745;
                 } else {
                     var var773: Float = this.baseLightInt * (0.95 + 0.05 * Math.cos(pr.Game.ME.ftime * 0.2)) * (0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.1));
                             l.invalidateDebug = true;
-                            l.l.shader.intensity__ = var773 * l.globalAlpha;
+                            l.l.shader.intensity = var773 * l.globalAlpha;
                             l.intensity = var773;
                 }
             }
@@ -483,7 +477,7 @@ class DarknessRemover extends en.Interactive {
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
-        this.dir = 1;
+        @:bypassAccessor this.dir = 1;
         if (!this.active && !this.depleted && !this.cd.fastCheck.exists(448790528)) {
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
                 var var15: Float;
@@ -1083,75 +1077,4 @@ class DarknessRemover extends en.Interactive {
         return en.inter.DarknessRemover.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.DarknessRemover.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.permanent ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var18: Int = (this.active ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var18;
-        var var28: Int = (this.depleted ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out4.b);
-        var pos4: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos4 + 1;
-        b4[pos4] = var28;
-        var maxRadius2: Float = this.maxRadius;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), maxRadius2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, maxRadius2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("permanent");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("active");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("depleted");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("maxRadius");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.DarknessRemover.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.permanent = __ctx.input.get(__ctx.inPos++) != 0;
-        this.active = __ctx.input.get(__ctx.inPos++) != 0;
-        this.depleted = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.maxRadius = float;
-    }
 }

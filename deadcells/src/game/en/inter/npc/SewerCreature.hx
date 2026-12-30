@@ -18,12 +18,11 @@ import tool.Cooldown.__ClosureCtx_11391;
 import tool.Cooldown.__ClosureCtx_11399;
 import tool.Cooldown.__ClosureCtx_11401;
 class SewerCreature extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.SewerCreature);
-    public static var __eclids: Array<Int> = [24790, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [24790, 151, 47977, 38538];
 
-    public var isPresent: Bool;
-    public var talkDone: Bool;
-    public var willShow: Bool;
+    @:s public var isPresent: Bool;
+    @:s public var talkDone: Bool;
+    @:s public var willShow: Bool;
     public var wall: HSprite;
 
     public function new(lvl: pr.Level, r: Room) {
@@ -49,7 +48,7 @@ class SewerCreature extends en.inter.Npc {
         if (this.onDirChange != null && this.dir != var34) {
             this.onDirChange(var34);
         }
-        this.dir = var34;
+        @:bypassAccessor this.dir = var34;
         this.greetDistance = 10;
         this.hei = 72.0;
         var rseed: Rand = new Rand(this._level.map.seed);
@@ -86,7 +85,7 @@ class SewerCreature extends en.inter.Npc {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/gollum.atlas"), null, 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
@@ -170,7 +169,7 @@ class SewerCreature extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.CdInst;
+                        var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
                         var var24: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var24 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -197,7 +196,7 @@ class SewerCreature extends en.inter.Npc {
                             cd4 = this.cd;
                             var cd5: tool.Cooldown;
                             cd5 = this.cd;
-                            var get4: tool.Cooldown.CdInst;
+                            var get4: tool.Cooldown.ToolCdInst;
                             get4 = this.cd.fastCheck.get(226492416);
                             var var128: Float = (get4 == null ? 0.0 : get4.frames);
                             cd4._setF(226492416, var128 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
@@ -217,7 +216,7 @@ class SewerCreature extends en.inter.Npc {
                     cd6 = h2.cd;
                     var cd7: tool.Cooldown;
                     cd7 = h2.cd;
-                    var get6: tool.Cooldown.CdInst;
+                    var get6: tool.Cooldown.ToolCdInst;
                     get6 = h2.cd.fastCheck.get(226492416);
                     var var188: Float = (get6 == null ? 0.0 : get6.frames);
                     cd6._setF(226492416, var188 / h2.cd.baseFps * 0.7 * cd7.baseFps, false);
@@ -268,10 +267,10 @@ class SewerCreature extends en.inter.Npc {
                     gc.cm.__add(function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var19: Float;
         var arg0H: en.Hero = this.h;
-        var get5: tool.Cooldown.CdInst;
+        var get5: tool.Cooldown.ToolCdInst;
         var get5: String = GetText.inlineL113(Lang.t, "Il n'y a personne...", null);
         if (arg0H.life > 0 && !arg0H.destroyed) {
             arg0H.say(get5, null, null, null);
@@ -309,7 +308,7 @@ class SewerCreature extends en.inter.Npc {
                         cd4 = h2.cd;
                         var cd5: tool.Cooldown;
                         cd5 = h2.cd;
-                        var get4: tool.Cooldown.CdInst;
+                        var get4: tool.Cooldown.ToolCdInst;
                         get4 = h2.cd.fastCheck.get(226492416);
                         var var25: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var25 / h2.cd.baseFps * 0.7 * cd5.baseFps, false);
@@ -395,7 +394,7 @@ class SewerCreature extends en.inter.Npc {
                     if (h.onDirChange != null && h.dir != var7) {
                         h.onDirChange(var7);
                     }
-                    h.dir = var7;
+                    @:bypassAccessor h.dir = var7;
                     return;
                 }, 0, null);
                 gc.cm.__add(function() {}, 500, null);
@@ -711,230 +710,174 @@ class SewerCreature extends en.inter.Npc {
     public override function postUpdate(): Void {
         super.postUpdate();
         var wall2: HSprite = this.wall;
-        wall2.posChanged = true;
         wall2.x = this.spr.x;
-        wall2.posChanged = true;
         wall2.y = this.spr.y;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.npc.SewerCreature.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isPresent ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var14: Int = (this.talkDone ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var14;
-        var var24: Int = (this.willShow ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out4.b);
-        var pos4: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos4 + 1;
-        b4[pos4] = var24;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isPresent");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("talkDone");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("willShow");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.npc.SewerCreature.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isPresent = __ctx.input.get(__ctx.inPos++) != 0;
-        this.talkDone = __ctx.input.get(__ctx.inPos++) != 0;
-        this.willShow = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.SewerCreature.__eclids;
     }
 
-    public static function __anon_26107(): Void {
+    @:generated public static function __anon_26107(): Void {
     }
 
-    public static function __anon_26109(gc: __ClosureCtx_11391): Void {
+    @:generated public static function __anon_26109(gc: __ClosureCtx_11391): Void {
         (switch (gc) { case __ClosureCtx_11391.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_11391.Ctx(_, __param): __param; })._level.fx.attackAnnounce((switch (gc) { case __ClosureCtx_11391.Ctx(_, __param): __param; }).h), 1800, null);
     }
 
-    public static function __anon_26111(): Void {
+    @:generated public static function __anon_26111(): Void {
     }
 
-    public static function __anon_26115(): Void {
+    @:generated public static function __anon_26115(): Void {
     }
 
-    public static function __anon_26118(): Void {
+    @:generated public static function __anon_26118(): Void {
     }
 
-    public static function __anon_26120(): Void {
+    @:generated public static function __anon_26120(): Void {
     }
 
-    public static function __anon_26123(): Void {
+    @:generated public static function __anon_26123(): Void {
     }
 
-    public static function __anon_26127(): Void {
+    @:generated public static function __anon_26127(): Void {
     }
 
-    public static function __anon_26133(gc: __ClosureCtx_11391): Void {
+    @:generated public static function __anon_26133(gc: __ClosureCtx_11391): Void {
         (switch (gc) { case __ClosureCtx_11391.Ctx(__param, _): __param; }).cm.__addParallel(function() {
         var var11: String = GetText.inlineL113(Lang.t, "HEY TOI !", null);
         (switch (gc) { case __ClosureCtx_11391.Ctx(_, __param): __param; }).say(var11, 12589080, null, null);
     }, 1500, null);
     }
 
-    public static function __anon_26135(): Void {
+    @:generated public static function __anon_26135(): Void {
     }
 
-    public static function __anon_26137(): Void {
+    @:generated public static function __anon_26137(): Void {
     }
 
-    public static function __anon_26139(): Void {
+    @:generated public static function __anon_26139(): Void {
     }
 
-    public static function __anon_26141(): Void {
+    @:generated public static function __anon_26141(): Void {
     }
 
-    public static function __anon_26144(): Void {
+    @:generated public static function __anon_26144(): Void {
     }
 
-    public static function __anon_26146(): Void {
+    @:generated public static function __anon_26146(): Void {
     }
 
-    public static function __anon_26148(): Void {
+    @:generated public static function __anon_26148(): Void {
     }
 
-    public static function __anon_26150(): Void {
+    @:generated public static function __anon_26150(): Void {
     }
 
-    public static function __anon_26152(): Void {
+    @:generated public static function __anon_26152(): Void {
     }
 
-    public static function __anon_26154(): Void {
+    @:generated public static function __anon_26154(): Void {
     }
 
-    public static function __anon_26157(): Void {
+    @:generated public static function __anon_26157(): Void {
     }
 
-    public static function __anon_26159(): Void {
+    @:generated public static function __anon_26159(): Void {
     }
 
-    public static function __anon_26161(): Void {
+    @:generated public static function __anon_26161(): Void {
     }
 
-    public static function __anon_26163(): Void {
+    @:generated public static function __anon_26163(): Void {
     }
 
-    public static function __anon_26165(): Void {
+    @:generated public static function __anon_26165(): Void {
     }
 
-    public static function __anon_26166(): Void {
+    @:generated public static function __anon_26166(): Void {
     }
 
-    public static function __anon_26173(): Void {
+    @:generated public static function __anon_26173(): Void {
     }
 
-    public static function __anon_26176(): Void {
+    @:generated public static function __anon_26176(): Void {
     }
 
-    public static function __anon_26178(): Void {
+    @:generated public static function __anon_26178(): Void {
     }
 
-    public static function __anon_26181(): Void {
+    @:generated public static function __anon_26181(): Void {
     }
 
-    public static function __anon_26183(): Void {
+    @:generated public static function __anon_26183(): Void {
     }
 
-    public static function __anon_26186(): Void {
+    @:generated public static function __anon_26186(): Void {
     }
 
-    public static function __anon_26188(): Void {
+    @:generated public static function __anon_26188(): Void {
     }
 
-    public static function __anon_26190(): Void {
+    @:generated public static function __anon_26190(): Void {
     }
 
-    public static function __anon_26192(): Void {
+    @:generated public static function __anon_26192(): Void {
     }
 
-    public static function __anon_26193(): Void {
+    @:generated public static function __anon_26193(): Void {
     }
 
-    public static function __anon_26200(): Void {
+    @:generated public static function __anon_26200(): Void {
     }
 
-    public static function __anon_26202(h: __ClosureCtx_11399): Void {
+    @:generated public static function __anon_26202(h: __ClosureCtx_11399): Void {
         (switch (h) { case __ClosureCtx_11399.Ctx(_, _, __param): __param; }).heroWalkUntil((switch (h) { case __ClosureCtx_11399.Ctx(__param, _, _): __param; }), ((switch (h) { case __ClosureCtx_11399.Ctx(_, __param, _): __param; }).cx + (switch (h) { case __ClosureCtx_11399.Ctx(_, __param, _): __param; }).xr) * 24.0 + (switch (h) { case __ClosureCtx_11399.Ctx(_, __param, _): __param; }).dir * 24 * 2, -(switch (h) { case __ClosureCtx_11399.Ctx(_, __param, _): __param; }).dir, 2.0, null);
     }
 
-    public static function __anon_26203(): Void {
+    @:generated public static function __anon_26203(): Void {
     }
 
-    public static function __anon_26205(): Void {
+    @:generated public static function __anon_26205(): Void {
     }
 
-    public static function __anon_26207(): Void {
+    @:generated public static function __anon_26207(): Void {
     }
 
-    public static function __anon_26210(): Void {
+    @:generated public static function __anon_26210(): Void {
     }
 
-    public static function __anon_26212(): Void {
+    @:generated public static function __anon_26212(): Void {
     }
 
-    public static function __anon_26215(): Void {
+    @:generated public static function __anon_26215(): Void {
     }
 
-    public static function __anon_26217(): Void {
+    @:generated public static function __anon_26217(): Void {
     }
 
-    public static function __anon_26219(): Void {
+    @:generated public static function __anon_26219(): Void {
     }
 
-    public static function __anon_26221(): Void {
+    @:generated public static function __anon_26221(): Void {
     }
 
-    public static function __anon_26225(): Void {
+    @:generated public static function __anon_26225(): Void {
     }
 
-    public static function __anon_26228(): Void {
+    @:generated public static function __anon_26228(): Void {
     }
 
-    public static function __anon_26231(): Void {
+    @:generated public static function __anon_26231(): Void {
     }
 
-    public static function __anon_26233(): Void {
+    @:generated public static function __anon_26233(): Void {
     }
 
-    public static function __anon_26237(): Void {
+    @:generated public static function __anon_26237(): Void {
     }
 
-    public static function __anon_26239(arg0: __ClosureCtx_11401): Void {
+    @:generated public static function __anon_26239(arg0: __ClosureCtx_11401): Void {
         (switch (arg0) { case __ClosureCtx_11401.Ctx(__param, _): __param; }).leave();
         (switch (arg0) { case __ClosureCtx_11401.Ctx(__param, _): __param; }).onEndCinematic((switch (arg0) { case __ClosureCtx_11401.Ctx(_, __param): __param; }));
     }

@@ -4,7 +4,10 @@
 _base.hxml
 -D windowSize=1280x720
 -D deadcells_windows
+-lib hlsdl
+-lib hlopenal
 -cp src/windows
 -hl bin/windows/hlboot.dat
--dce no
---macro include('', true, null, ['src/game', 'src/vendor', 'src/windows'])
+-dce full
+--macro GameSetup.run(['src/game', 'src/windows'])
+--macro include('', true, null, ['src/game', 'src/windows'])

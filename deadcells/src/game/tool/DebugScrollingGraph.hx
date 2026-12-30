@@ -10,29 +10,24 @@ class DebugScrollingGraph extends h2d.Drawable {
     public var highThreshold: Float;
     public var mainLoopEvent: haxe.MainLoop.MainEvent;
     public var tile: h2d.Tile;
-    public var fbuf: Array<Single>;
+    public var fbuf: hxd.FloatBuffer;
     public var buffer: h3d.Buffer;
     public var nQuads: Int;
 
-    public function new(parent: h2d.Object<Dynamic>, nHistoryEntries: Int) {
+    public function new(parent: h2d.Object, nHistoryEntries: Int) {
         this.highThreshold = 1000.0;
         super(parent);
         this.histogramX = nHistoryEntries - 1;
-        this.posChanged = true;
         this.scaleX = 2.0;
         this.nQuads = nHistoryEntries;
         this.tile = h2d.Tile.fromColor(16777215, null, null, null, null);
         var var40: Int = 32 * this.nQuads;
-        var arrayBytes_Single: Array<Single> = new Array<Single>();
-        if (var40 > 0 && arrayBytes_Single.length < var40) {
-            var var16: Single = 0.0;
-            arrayBytes_Single[var40 - 1] = var16;
-        }
+        var arrayBytes_Single: hxd.FloatBuffer = new hxd.FloatBuffer(var40);
         this.fbuf = arrayBytes_Single;
         for (i in 0...this.nQuads) {
             this.setQuad(i, i, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0);
         }
-        this.buffer = h3d.Buffer.ofFloats(this.fbuf, 8, [h3d.BufferFlag.Dynamic, h3d.BufferFlag.Quads, h3d.BufferFlag.RawFormat], null);
+        this.buffer = h3d.Buffer.ofFloats(this.fbuf, 8, [h3d.Buffer.BufferFlag.Dynamic, h3d.Buffer.BufferFlag.Quads, h3d.Buffer.BufferFlag.RawFormat], null);
         this.buffer.uploadVector(this.fbuf, 0, 4 * this.nQuads, 0);
         Boot.ME.s2d.addChild(this);
         this.mainLoopEvent = haxe.MainLoop.add(this.afterPresent, 16777215);
@@ -43,7 +38,6 @@ class DebugScrollingGraph extends h2d.Drawable {
             tool.DebugScrollingGraph.fpsGraph = new tool.DebugScrollingGraph.FrameProfilerRealTime(null, 450);
             tool.DebugScrollingGraph.fxGraph = new tool.DebugScrollingGraph.ParticleProfilerRealTime(null, 450);
             var debugScrollingGraphFxGraph: tool.DebugScrollingGraph = tool.DebugScrollingGraph.fxGraph;
-            debugScrollingGraphFxGraph.posChanged = true;
             debugScrollingGraphFxGraph.y = 360.0;
         } else {
             tool.DebugScrollingGraph.fpsGraph.shutdown();
@@ -69,7 +63,6 @@ class DebugScrollingGraph extends h2d.Drawable {
 
     public function afterPresent(): Void {
         this.histogramX++;
-        this.posChanged = true;
         this.x = (-this.histogramX + this.nQuads - 1) * this.scaleX;
         var qi: Int = (this.histogramX : Int) % (this.nQuads : Int);
         var v: Float = this.getValueNow();
@@ -128,11 +121,10 @@ class DebugScrollingGraph extends h2d.Drawable {
 class FrameProfilerRealTime extends tool.DebugScrollingGraph {
     public var last: Float;
 
-    public function new(parent: h2d.Object<Dynamic>, nHistoryEntries: Int) {
+    public function new(parent: h2d.Object, nHistoryEntries: Int) {
         this.last = 1.0;
         super(parent, nHistoryEntries);
         this.highThreshold = 0.017241379310344827;
-        this.posChanged = true;
         this.scaleY = 5000.0;
     }
 
@@ -145,10 +137,9 @@ class FrameProfilerRealTime extends tool.DebugScrollingGraph {
 }
 
 class ParticleProfilerRealTime extends tool.DebugScrollingGraph {
-    public function new(parent: h2d.Object<Dynamic>, nHistoryEntries: Int) {
+    public function new(parent: h2d.Object, nHistoryEntries: Int) {
         super(parent, nHistoryEntries);
         this.highThreshold = 1700.0;
-        this.posChanged = true;
         this.scaleY = 0.17578125;
     }
 

@@ -37,7 +37,7 @@ class LightTip extends Process {
         super.createRootInLayers(this.level.root, Const.ROOT_DP_CTX_UI);
         this.f = new h2d.Flow(this.root);
         this.f.set_isVertical(true);
-        this.f.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.f.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.show();
         this.uWidText = null;
         this.onResize();
@@ -99,7 +99,7 @@ class LightTip extends Process {
         }
     }
 
-    public function addControl(act: Int): h2d.Object<Dynamic> {
+    public function addControl(act: Int): h2d.Object {
         this.control = ControlIcon.action(act, cast 0, cast 0, this.f);
         return this.control;
     }
@@ -142,9 +142,7 @@ class LightTip extends Process {
         if (this.bmp != null) {
             var bmp2: h2d.Bitmap = this.bmp;
             var pixelScale: Float = this.get_pixelScale();
-            bmp2.posChanged = true;
             bmp2.scaleX = pixelScale;
-            bmp2.posChanged = true;
             bmp2.scaleY = pixelScale;
         }
         if (this.control != null) {
@@ -179,29 +177,23 @@ class LightTip extends Process {
         this.root.set_visible(this.visible && this.e.isOnScreen && (this.isPermanent || !ui.Console.ME.flags.exists(ui.Console.HIDE_UI)));
         var f2: h2d.Flow = this.f;
         var var29: Int = Std.int(-this.f.get_innerWidth() * 0.5);
-        f2.posChanged = true;
         f2.x = var29;
         var f3: h2d.Flow = this.f;
         var offY2: Int = Std.int(this.offY);
-        f3.posChanged = true;
         f3.y = offY2;
         var root2: h2d.Layers = this.root;
         var globalUiX: Float = this.e.get_globalUiX();
-        root2.posChanged = true;
         root2.x = globalUiX;
         var root3: h2d.Layers = this.root;
         var globalUiY: Float = this.e.get_globalUiY();
-        root3.posChanged = true;
         root3.y = globalUiY;
         var var45: Int = Type.enumIndex(this.pos);
         switch (var45) {
             case 0:
                 var root4: h2d.Layers = this.root;
-                root4.posChanged = true;
                 root4.y -= 77.0 * s + this.distance;
             case 1:
                 var root5: h2d.Layers = this.root;
-                root5.posChanged = true;
                 root5.y += 8.0 * s + this.distance;
         }
         if (!this.isPermanent) {

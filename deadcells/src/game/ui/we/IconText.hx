@@ -20,9 +20,7 @@ class IconText extends WindowElement {
         this.tf.onResize();
         var icon2: h2d.Bitmap = this.icon;
         var pixelScale: Float = super.get_pixelScale();
-        icon2.posChanged = true;
         icon2.scaleX = pixelScale;
-        icon2.posChanged = true;
         icon2.scaleY = pixelScale;
         var tf2: Pkg_ui_Text = this.tf;
         var win2: Window = this.win;

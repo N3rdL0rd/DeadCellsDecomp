@@ -36,7 +36,7 @@ class CritterGen {
         var total: Int = 0;
         var n: Int;
         for (r in rooms) {
-            if (r.flags.value & 8 != 0 || r.flags.value & 1024 != 0) continue;
+            if (r.flags.toInt() & 8 != 0 || r.flags.toInt() & 1024 != 0) continue;
                 for (pf in this.level.map.getRoomPlatforms(r.id, true)) {
                     var levelMap4: LevelMap = this.level.map;
                     var rpBitvar104: Int = 5;
@@ -112,7 +112,7 @@ class CritterGen {
         this.rseed = new Rand(Std.random(99999));
         var rpCrowCount: Int = 0;
         for (r in rooms) {
-            if (r.flags.value & 8 == 0 || r.flags.value & 1024 != 0) continue;
+            if (r.flags.toInt() & 8 == 0 || r.flags.toInt() & 1024 != 0) continue;
                 var all: Array<Platform> = this.level.map.getRoomPlatforms(r.id, true);
                 var rseed5: Rand = this.rseed;
                 var var229: Float = (rseed5.seed * 16807.0) % 2147483647.0;

@@ -1,4 +1,0 @@
-package hxbit;
-
-class NetworkClient {
-}

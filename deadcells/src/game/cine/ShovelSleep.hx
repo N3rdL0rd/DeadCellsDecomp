@@ -51,7 +51,7 @@ class ShovelSleep extends GameCinematic {
         if (hero.onDirChange != null && hero.dir != var26) {
             hero.onDirChange(var26);
         }
-        hero.dir = var26;
+        @:bypassAccessor hero.dir = var26;
         this.cm.signal("continue");
     });
     
@@ -176,7 +176,7 @@ class ShovelSleep extends GameCinematic {
         if (hero.onDirChange != null && hero.dir != 1) {
             hero.onDirChange(1);
         }
-        hero.dir = 1;
+        @:bypassAccessor hero.dir = 1;
     }, 0, null);
         this.cm.__add(function(): Void {
 

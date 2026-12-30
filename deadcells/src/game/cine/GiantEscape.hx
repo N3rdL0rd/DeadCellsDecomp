@@ -20,7 +20,7 @@ class GiantEscape extends GameCinematic {
     public var rng: Rand;
 
     public function new(h: en.Hero) {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super();
         this.hero = h;
@@ -83,9 +83,7 @@ class GiantEscape extends GameCinematic {
         var head2: HSprite = this.head;
         var diveZone4: h2d.col.Bounds = this.diveZone;
         var diveZone2: h2d.col.Bounds = this.diveZone;
-        head2.posChanged = true;
         head2.x = this.diveZone.xMin + (diveZone4.xMax - diveZone4.xMin) * 0.5;
-        head2.posChanged = true;
         head2.y = this.diveZone.yMin + (diveZone2.yMax - diveZone2.yMin);
         this.headTargetY = this.head.y + 144.0;
         this.cm.__beginNewQueue();
@@ -111,7 +109,6 @@ class GiantEscape extends GameCinematic {
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.head.y; }, function(_setV: Dynamic) {
         var arg0Head: HSprite = this.head;
-        arg0Head.posChanged = true;
         arg0Head.y = cast(_setV, Float);
         }, null, this.headTargetY, null, 2000.0);
     }, 0, null);

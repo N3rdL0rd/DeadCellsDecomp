@@ -215,7 +215,7 @@ pub fn check_body(body: &str) -> Result<()> {
     Ok(())
 }
 
-/// The functions agents may work on: the game's own code, not the libraries under `src/vendor`.
+/// The functions agents may work on: the game's own code, not the libraries.
 pub fn index(root: &Path) -> Result<HashMap<String, Func>> {
     let mut all: HashMap<String, Func> = HashMap::new();
     let mut dup = Vec::new();

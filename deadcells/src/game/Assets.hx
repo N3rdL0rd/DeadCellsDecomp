@@ -343,11 +343,11 @@ class Assets {
         }
     }
 
-    public static function getHeroLib(skin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; }): SpriteLib {
+    public static function getHeroLib(skin: Rows.SkinRow): SpriteLib {
         return Assets.lib.get("atlas/" + skin.model + ".atlas");
     }
 
-    public static function getHeroColorMap(skin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; }): h3d.mat.Texture {
+    public static function getHeroColorMap(skin: Rows.SkinRow): h3d.mat.Texture {
         return Assets.getColorMap(skin.model, skin.colorMap);
     }
 
@@ -357,7 +357,7 @@ class Assets {
             return null;
         }
         var t: h3d.mat.Texture = hxd.Res.load(path).toTexture();
-        t.set_filter(h3d.mat.Filter.Nearest);
+        t.set_filter(h3d.mat.Data.Filter.Nearest);
         return t;
     }
 
@@ -397,7 +397,7 @@ class Assets {
     public static function preloadSfx(): Void {
         function loadSfxIn(path: String): Void {
         var e: hxd.fs.FileEntry;
-        var entryIterator: hxd.impl.ArrayIterator.ArrayIterator_hxd_fs_FileEntry = hxd.Res.load(path).entry.iterator();
+        var entryIterator: hxd.impl.ArrayIterator<hxd.fs.FileEntry> = hxd.Res.load(path).entry.iterator();
         while (entryIterator.i < entryIterator.l) {
             e = entryIterator.a[entryIterator.i++];
             if (e.get_isDirectory()) {
@@ -444,11 +444,11 @@ class Assets {
         var shaderLinker: hxsl.Shader = c.getLinkShader(([hxsl.Output.Value("output.color", null)] : Array<hxsl.Output>));
         return c.link(tool.ShaderTool.createFallbackShaderList(shaderLinker));
     };
-        hxsl.Flatten.Cache.set(c);
+        hxsl.Cache.set(c);
         Assets.shaderQueue = c.runtimeShaders.copy();
     }
 
-    public static var fontConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; };
+    public static var fontConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; };
 
     public static var schineseCharset: hxd.Charset.SimplifiedChineseCharset = new hxd.Charset.SimplifiedChineseCharset();
 
@@ -500,7 +500,7 @@ class Assets {
         Assets.buttonFont = Assets.fontConf.buttonFont.toFont();
     }
 
-    public static function setFontConfFonts(fConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; }, chars: String, font: String): Void {
+    public static function setFontConfFonts(fConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; }, chars: String, font: String): Void {
         var var28: hxd.res.BitmapFont;
         switch (font) {
             case "adys":
@@ -617,17 +617,17 @@ class Assets {
         }
     }
 
-    public static function defaultFontConf(): { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } {
+    public static function defaultFontConf(): { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } {
         return { legacyFontCompatible: false, useLegacyFont: false, font8: null, font12: null, font18: null, font27: null, medievalFont18: null, medievalFont27: null, medievalFont48: null, medievalFont100: null, buttonFont: null, charset: null };
     }
 
-    public static function getFont(chars: String, font: String): { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } {
+    public static function getFont(chars: String, font: String): { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } {
         var available_fonts: Array<String> = Lang.getCompatibleFonts(chars);
         var has2: Bool = Lambda.has(available_fonts, font);
         if (!has2) {
             font = "classic";
         }
-        var fConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset<h2d.Font.FontChar>; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } = Assets.defaultFontConf();
+        var fConf: { var buttonFont: hxd.res.BitmapFont; var charset: hxd.Charset; var font12: hxd.res.BitmapFont; var font18: hxd.res.BitmapFont; var font27: hxd.res.BitmapFont; var font8: hxd.res.BitmapFont; var legacyFontCompatible: Bool; var medievalFont100: hxd.res.BitmapFont; var medievalFont18: hxd.res.BitmapFont; var medievalFont27: hxd.res.BitmapFont; var medievalFont48: hxd.res.BitmapFont; var useLegacyFont: Bool; } = Assets.defaultFontConf();
         switch (chars) {
             case "cyrillic", "greek":
                 fConf.legacyFontCompatible = true;
@@ -672,14 +672,14 @@ class Assets {
         return fConf;
     }
 
-    public static function makeText(str: String, col: Null<Int> = 16777215, big: Null<Bool> = false, p: h2d.Object<Dynamic>): Text {
+    public static function makeText(str: String, col: Null<Int> = 16777215, big: Null<Bool> = false, p: h2d.Object): Text {
         var t: Text = new Text(p, big, null, (null : Null<Float>), null, null);
         t.set_textColor(cast(col, Int));
         t.set_text((str != null ? str : Lang.t.untranslated("")));
         return t;
     }
 
-    public static function makeMedievalText(str: String, big: Null<Bool> = false, parent: h2d.Object<Dynamic>, customFont: { var chars: String; var font: String; }): Text {
+    public static function makeMedievalText(str: String, big: Null<Bool> = false, parent: h2d.Object, customFont: { var chars: String; var font: String; }): Text {
         var t: Text = new Text(parent, big, true, (null : Null<Float>), null, customFont);
         t.setLangCharset(Lang.getCurrentCharset());
         if (str != null) {
@@ -713,25 +713,25 @@ class Assets {
     public static function getDifficulty(d: Int): h2d.Tile {
         switch (d) {
             case 0:
-                var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
+                var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
                 return Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size);
             case 1:
-                var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff1");
+                var get4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff1");
                 return Assets.truelleIcons.sub(get4.tile.x * get4.tile.size, get4.tile.y * get4.tile.size, get4.tile.size, get4.tile.size);
             case 2:
-                var get5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff2");
+                var get5: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff2");
                 return Assets.truelleIcons.sub(get5.tile.x * get5.tile.size, get5.tile.y * get5.tile.size, get5.tile.size, get5.tile.size);
             case 3:
-                var get6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff3");
+                var get6: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff3");
                 return Assets.truelleIcons.sub(get6.tile.x * get6.tile.size, get6.tile.y * get6.tile.size, get6.tile.size, get6.tile.size);
             case 4:
-                var get7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff4");
+                var get7: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff4");
                 return Assets.truelleIcons.sub(get7.tile.x * get7.tile.size, get7.tile.y * get7.tile.size, get7.tile.size, get7.tile.size);
             case 5:
-                var get8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff5");
+                var get8: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff5");
                 return Assets.truelleIcons.sub(get8.tile.x * get8.tile.size, get8.tile.y * get8.tile.size, get8.tile.size, get8.tile.size);
             default:
-                var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
+                var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("Diff");
                 return Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
         }
     }
@@ -740,7 +740,7 @@ class Assets {
         if (Assets.itemIcons == null) {
             return null;
         }
-        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get(i);
+        var inf: Rows.ItemRow2 = Data.item.byId.get(i);
         if (inf == null) {
             return Assets.itemIcons.sub(0, 0, 0, 0);
         }
@@ -751,7 +751,7 @@ class Assets {
         if (Assets.mobIcons == null) {
             return null;
         }
-        var inf: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(k);
+        var inf: Rows.MobRow = Data.mob.byId.get(k);
         if (inf == null) {
             throw "unknown mob " + k;
         }
@@ -762,14 +762,14 @@ class Assets {
         if (Assets.infectionIcons == null) {
             return null;
         }
-        var inf: { @:optional var description: String; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; } = Data.infectionRule.byId.get(k);
+        var inf: { @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; } = Data.infectionRule.byId.get(k);
         if (inf == null) {
             throw "unknown mob " + k;
         }
         return Assets.infectionIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
     }
 
-    public static function getLevelBanner(level_: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }): h2d.Tile {
+    public static function getLevelBanner(level_: Rows.LevelRow2): h2d.Tile {
         var k: String = "textures/loadingScreens/" + level_.id + ".png";
         var kNoBlood: String = "textures/loadingScreens/" + level_.id + "_noblood.png";
         var res: h2d.Tile;
@@ -993,14 +993,14 @@ class Assets {
     public static function getSprMob(id: String, glow: Bool = true): HSprite {
         var spr: HSprite = null;
         var nrmTex: h3d.mat.Texture = null;
-        var infos: { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; } = Data.mob.byId.get(id);
+        var infos: Rows.MobRow = Data.mob.byId.get(id);
         switch (id) {
             case "AggressiveZombie":
                 var get2: SpriteLib = Assets.lib.get("atlas/AgressiveZombi.atlas");
                 var var406: Null<Float> = 0.5;
                 var var32: Null<Float> = cast 0;
                 var rpSmooth105: Null<Bool> = null;
-                var rpParent105: h2d.Object<Dynamic> = null;
+                var rpParent105: h2d.Object = null;
                 if (var32 == null) {
                     var32 = 0.0;
                 }
@@ -1026,7 +1026,7 @@ class Assets {
                 var var425: Null<Float> = 0.5;
                 var var427: Null<Float> = cast 0;
                 var rpSmooth104: Null<Bool> = null;
-                var rpParent104: h2d.Object<Dynamic> = null;
+                var rpParent104: h2d.Object = null;
                 if (var427 == null) {
                     var427 = 0.0;
                 }
@@ -1052,7 +1052,7 @@ class Assets {
                 var var454: Null<Float> = 0.5;
                 var var456: Null<Float> = 0.5;
                 var rpSmooth103: Null<Bool> = null;
-                var rpParent103: h2d.Object<Dynamic> = null;
+                var rpParent103: h2d.Object = null;
                 if (var456 == null) {
                     var456 = 0.0;
                 }
@@ -1078,7 +1078,7 @@ class Assets {
                 var var483: Null<Float> = 0.5;
                 var var485: Null<Float> = cast 0;
                 var rpSmooth102: Null<Bool> = null;
-                var rpParent102: h2d.Object<Dynamic> = null;
+                var rpParent102: h2d.Object = null;
                 if (var485 == null) {
                     var485 = 0.0;
                 }
@@ -1104,7 +1104,7 @@ class Assets {
                 var var512: Null<Float> = 0.5;
                 var var514: Null<Float> = 0.5;
                 var rpSmooth101: Null<Bool> = null;
-                var rpParent101: h2d.Object<Dynamic> = null;
+                var rpParent101: h2d.Object = null;
                 if (var514 == null) {
                     var514 = 0.0;
                 }
@@ -1130,7 +1130,7 @@ class Assets {
                 var var541: Null<Float> = 0.5;
                 var var543: Null<Float> = cast 0;
                 var rpSmooth100: Null<Bool> = null;
-                var rpParent100: h2d.Object<Dynamic> = null;
+                var rpParent100: h2d.Object = null;
                 if (var543 == null) {
                     var543 = 0.0;
                 }
@@ -1156,7 +1156,7 @@ class Assets {
                 var var570: Null<Float> = 0.5;
                 var var572: Null<Float> = cast 0;
                 var rpSmooth99: Null<Bool> = null;
-                var rpParent99: h2d.Object<Dynamic> = null;
+                var rpParent99: h2d.Object = null;
                 if (var572 == null) {
                     var572 = 0.0;
                 }
@@ -1182,7 +1182,7 @@ class Assets {
                 var var599: Null<Float> = 0.5;
                 var var601: Null<Float> = 0.5;
                 var rpSmooth98: Null<Bool> = null;
-                var rpParent98: h2d.Object<Dynamic> = null;
+                var rpParent98: h2d.Object = null;
                 if (var601 == null) {
                     var601 = 0.0;
                 }
@@ -1208,7 +1208,7 @@ class Assets {
                 var var628: Null<Float> = 0.5;
                 var var630: Null<Float> = cast 0;
                 var rpSmooth97: Null<Bool> = null;
-                var rpParent97: h2d.Object<Dynamic> = null;
+                var rpParent97: h2d.Object = null;
                 if (var630 == null) {
                     var630 = 0.0;
                 }
@@ -1233,7 +1233,7 @@ class Assets {
                 var var653: Null<Float> = 0.5;
                 var var655: Null<Float> = cast 0;
                 var rpSmooth96: Null<Bool> = null;
-                var rpParent96: h2d.Object<Dynamic> = null;
+                var rpParent96: h2d.Object = null;
                 if (var655 == null) {
                     var655 = 0.0;
                 }
@@ -1257,7 +1257,7 @@ class Assets {
                 var var674: Null<Float> = 0.5;
                 var var676: Null<Float> = cast 0;
                 var rpSmooth95: Null<Bool> = null;
-                var rpParent95: h2d.Object<Dynamic> = null;
+                var rpParent95: h2d.Object = null;
                 if (var676 == null) {
                     var676 = 0.0;
                 }
@@ -1281,7 +1281,7 @@ class Assets {
                 var var695: Null<Float> = 0.5;
                 var var697: Null<Float> = cast 0;
                 var rpSmooth94: Null<Bool> = null;
-                var rpParent94: h2d.Object<Dynamic> = null;
+                var rpParent94: h2d.Object = null;
                 if (var697 == null) {
                     var697 = 0.0;
                 }
@@ -1306,7 +1306,7 @@ class Assets {
                 var var720: Null<Float> = 0.5;
                 var var722: Null<Float> = cast 0;
                 var rpSmooth93: Null<Bool> = null;
-                var rpParent93: h2d.Object<Dynamic> = null;
+                var rpParent93: h2d.Object = null;
                 if (var722 == null) {
                     var722 = 0.0;
                 }
@@ -1332,7 +1332,7 @@ class Assets {
                 var var749: Null<Float> = 0.5;
                 var var751: Null<Float> = cast 0;
                 var rpSmooth92: Null<Bool> = null;
-                var rpParent92: h2d.Object<Dynamic> = null;
+                var rpParent92: h2d.Object = null;
                 if (var751 == null) {
                     var751 = 0.0;
                 }
@@ -1357,7 +1357,7 @@ class Assets {
                 var var772: Null<Float> = 0.5;
                 var var774: Null<Float> = cast 0;
                 var rpSmooth91: Null<Bool> = null;
-                var rpParent91: h2d.Object<Dynamic> = null;
+                var rpParent91: h2d.Object = null;
                 if (var774 == null) {
                     var774 = 0.0;
                 }
@@ -1383,7 +1383,7 @@ class Assets {
                 var var801: Null<Float> = 0.5;
                 var var803: Null<Float> = 0.5;
                 var rpSmooth90: Null<Bool> = null;
-                var rpParent90: h2d.Object<Dynamic> = null;
+                var rpParent90: h2d.Object = null;
                 if (var803 == null) {
                     var803 = 0.0;
                 }
@@ -1409,7 +1409,7 @@ class Assets {
                 var var830: Null<Float> = 0.5;
                 var var832: Null<Float> = cast 0;
                 var rpSmooth89: Null<Bool> = null;
-                var rpParent89: h2d.Object<Dynamic> = null;
+                var rpParent89: h2d.Object = null;
                 if (var832 == null) {
                     var832 = 0.0;
                 }
@@ -1435,7 +1435,7 @@ class Assets {
                 var var859: Null<Float> = 0.5;
                 var var861: Null<Float> = cast 0;
                 var rpSmooth88: Null<Bool> = null;
-                var rpParent88: h2d.Object<Dynamic> = null;
+                var rpParent88: h2d.Object = null;
                 if (var861 == null) {
                     var861 = 0.0;
                 }
@@ -1461,7 +1461,7 @@ class Assets {
                 var var888: Null<Float> = 0.5;
                 var var890: Null<Float> = cast 0;
                 var rpSmooth87: Null<Bool> = null;
-                var rpParent87: h2d.Object<Dynamic> = null;
+                var rpParent87: h2d.Object = null;
                 if (var890 == null) {
                     var890 = 0.0;
                 }
@@ -1487,7 +1487,7 @@ class Assets {
                 var var917: Null<Float> = 0.5;
                 var var919: Null<Float> = cast 0;
                 var rpSmooth86: Null<Bool> = null;
-                var rpParent86: h2d.Object<Dynamic> = null;
+                var rpParent86: h2d.Object = null;
                 if (var919 == null) {
                     var919 = 0.0;
                 }
@@ -1513,7 +1513,7 @@ class Assets {
                 var var946: Null<Float> = 0.5;
                 var var948: Null<Float> = cast 0;
                 var rpSmooth85: Null<Bool> = null;
-                var rpParent85: h2d.Object<Dynamic> = null;
+                var rpParent85: h2d.Object = null;
                 if (var948 == null) {
                     var948 = 0.0;
                 }
@@ -1539,7 +1539,7 @@ class Assets {
                 var var975: Null<Float> = 0.5;
                 var var977: Null<Float> = cast 0;
                 var rpSmooth84: Null<Bool> = null;
-                var rpParent84: h2d.Object<Dynamic> = null;
+                var rpParent84: h2d.Object = null;
                 if (var977 == null) {
                     var977 = 0.0;
                 }
@@ -1565,7 +1565,7 @@ class Assets {
                 var var1004: Null<Float> = 0.5;
                 var var1006: Null<Float> = cast 0;
                 var rpSmooth83: Null<Bool> = null;
-                var rpParent83: h2d.Object<Dynamic> = null;
+                var rpParent83: h2d.Object = null;
                 if (var1006 == null) {
                     var1006 = 0.0;
                 }
@@ -1591,7 +1591,7 @@ class Assets {
                 var var1033: Null<Float> = 0.5;
                 var var1035: Null<Float> = cast 0;
                 var rpSmooth82: Null<Bool> = null;
-                var rpParent82: h2d.Object<Dynamic> = null;
+                var rpParent82: h2d.Object = null;
                 if (var1035 == null) {
                     var1035 = 0.0;
                 }
@@ -1617,7 +1617,7 @@ class Assets {
                 var var1062: Null<Float> = 0.5;
                 var var1064: Null<Float> = cast 0;
                 var rpSmooth81: Null<Bool> = null;
-                var rpParent81: h2d.Object<Dynamic> = null;
+                var rpParent81: h2d.Object = null;
                 if (var1064 == null) {
                     var1064 = 0.0;
                 }
@@ -1643,7 +1643,7 @@ class Assets {
                 var var1091: Null<Float> = 0.5;
                 var var1093: Null<Float> = cast 0;
                 var rpSmooth80: Null<Bool> = null;
-                var rpParent80: h2d.Object<Dynamic> = null;
+                var rpParent80: h2d.Object = null;
                 if (var1093 == null) {
                     var1093 = 0.0;
                 }
@@ -1669,7 +1669,7 @@ class Assets {
                 var var1120: Null<Float> = 0.5;
                 var var1122: Null<Float> = cast 0;
                 var rpSmooth79: Null<Bool> = null;
-                var rpParent79: h2d.Object<Dynamic> = null;
+                var rpParent79: h2d.Object = null;
                 if (var1122 == null) {
                     var1122 = 0.0;
                 }
@@ -1695,7 +1695,7 @@ class Assets {
                 var var1149: Null<Float> = 0.5;
                 var var1151: Null<Float> = cast 0;
                 var rpSmooth78: Null<Bool> = null;
-                var rpParent78: h2d.Object<Dynamic> = null;
+                var rpParent78: h2d.Object = null;
                 if (var1151 == null) {
                     var1151 = 0.0;
                 }
@@ -1721,7 +1721,7 @@ class Assets {
                 var var1178: Null<Float> = 0.5;
                 var var1180: Null<Float> = cast 0;
                 var rpSmooth77: Null<Bool> = null;
-                var rpParent77: h2d.Object<Dynamic> = null;
+                var rpParent77: h2d.Object = null;
                 if (var1180 == null) {
                     var1180 = 0.0;
                 }
@@ -1747,7 +1747,7 @@ class Assets {
                 var var1207: Null<Float> = 0.5;
                 var var1209: Null<Float> = cast 0;
                 var rpSmooth76: Null<Bool> = null;
-                var rpParent76: h2d.Object<Dynamic> = null;
+                var rpParent76: h2d.Object = null;
                 if (var1209 == null) {
                     var1209 = 0.0;
                 }
@@ -1773,7 +1773,7 @@ class Assets {
                 var var1236: Null<Float> = 0.5;
                 var var1238: Null<Float> = cast 0;
                 var rpSmooth75: Null<Bool> = null;
-                var rpParent75: h2d.Object<Dynamic> = null;
+                var rpParent75: h2d.Object = null;
                 if (var1238 == null) {
                     var1238 = 0.0;
                 }
@@ -1799,7 +1799,7 @@ class Assets {
                 var var1265: Null<Float> = 0.5;
                 var var1267: Null<Float> = cast 0;
                 var rpSmooth74: Null<Bool> = null;
-                var rpParent74: h2d.Object<Dynamic> = null;
+                var rpParent74: h2d.Object = null;
                 if (var1267 == null) {
                     var1267 = 0.0;
                 }
@@ -1825,7 +1825,7 @@ class Assets {
                 var var1294: Null<Float> = 0.5;
                 var var1296: Null<Float> = cast 0;
                 var rpSmooth73: Null<Bool> = null;
-                var rpParent73: h2d.Object<Dynamic> = null;
+                var rpParent73: h2d.Object = null;
                 if (var1296 == null) {
                     var1296 = 0.0;
                 }
@@ -1851,7 +1851,7 @@ class Assets {
                 var var1323: Null<Float> = 0.5;
                 var var1325: Null<Float> = cast 0;
                 var rpSmooth72: Null<Bool> = null;
-                var rpParent72: h2d.Object<Dynamic> = null;
+                var rpParent72: h2d.Object = null;
                 if (var1325 == null) {
                     var1325 = 0.0;
                 }
@@ -1877,7 +1877,7 @@ class Assets {
                 var var1352: Null<Float> = 0.5;
                 var var1354: Null<Float> = cast 0;
                 var rpSmooth71: Null<Bool> = null;
-                var rpParent71: h2d.Object<Dynamic> = null;
+                var rpParent71: h2d.Object = null;
                 if (var1354 == null) {
                     var1354 = 0.0;
                 }
@@ -1903,7 +1903,7 @@ class Assets {
                 var var1381: Null<Float> = 0.5;
                 var var1383: Null<Float> = cast 0;
                 var rpSmooth70: Null<Bool> = null;
-                var rpParent70: h2d.Object<Dynamic> = null;
+                var rpParent70: h2d.Object = null;
                 if (var1383 == null) {
                     var1383 = 0.0;
                 }
@@ -1929,7 +1929,7 @@ class Assets {
                 var var1410: Null<Float> = 0.5;
                 var var1412: Null<Float> = cast 0;
                 var rpSmooth69: Null<Bool> = null;
-                var rpParent69: h2d.Object<Dynamic> = null;
+                var rpParent69: h2d.Object = null;
                 if (var1412 == null) {
                     var1412 = 0.0;
                 }
@@ -1955,7 +1955,7 @@ class Assets {
                 var var1439: Null<Float> = 0.5;
                 var var1441: Null<Float> = cast 0;
                 var rpSmooth68: Null<Bool> = null;
-                var rpParent68: h2d.Object<Dynamic> = null;
+                var rpParent68: h2d.Object = null;
                 if (var1441 == null) {
                     var1441 = 0.0;
                 }
@@ -1981,7 +1981,7 @@ class Assets {
                 var var1468: Null<Float> = 0.5;
                 var var1470: Null<Float> = cast 0;
                 var rpSmooth67: Null<Bool> = null;
-                var rpParent67: h2d.Object<Dynamic> = null;
+                var rpParent67: h2d.Object = null;
                 if (var1470 == null) {
                     var1470 = 0.0;
                 }
@@ -2007,7 +2007,7 @@ class Assets {
                 var var1497: Null<Float> = 0.5;
                 var var1499: Null<Float> = cast 0;
                 var rpSmooth66: Null<Bool> = null;
-                var rpParent66: h2d.Object<Dynamic> = null;
+                var rpParent66: h2d.Object = null;
                 if (var1499 == null) {
                     var1499 = 0.0;
                 }
@@ -2033,7 +2033,7 @@ class Assets {
                 var var1526: Null<Float> = 0.5;
                 var var1528: Null<Float> = cast 0;
                 var rpSmooth65: Null<Bool> = null;
-                var rpParent65: h2d.Object<Dynamic> = null;
+                var rpParent65: h2d.Object = null;
                 if (var1528 == null) {
                     var1528 = 0.0;
                 }
@@ -2059,7 +2059,7 @@ class Assets {
                 var var1555: Null<Float> = 0.5;
                 var var1557: Null<Float> = cast 0;
                 var rpSmooth64: Null<Bool> = null;
-                var rpParent64: h2d.Object<Dynamic> = null;
+                var rpParent64: h2d.Object = null;
                 if (var1557 == null) {
                     var1557 = 0.0;
                 }
@@ -2085,7 +2085,7 @@ class Assets {
                 var var1584: Null<Float> = 0.5;
                 var var1586: Null<Float> = cast 0;
                 var rpSmooth63: Null<Bool> = null;
-                var rpParent63: h2d.Object<Dynamic> = null;
+                var rpParent63: h2d.Object = null;
                 if (var1586 == null) {
                     var1586 = 0.0;
                 }
@@ -2111,7 +2111,7 @@ class Assets {
                 var var1613: Null<Float> = 0.5;
                 var var1615: Null<Float> = cast 0;
                 var rpSmooth62: Null<Bool> = null;
-                var rpParent62: h2d.Object<Dynamic> = null;
+                var rpParent62: h2d.Object = null;
                 if (var1615 == null) {
                     var1615 = 0.0;
                 }
@@ -2137,7 +2137,7 @@ class Assets {
                 var var1642: Null<Float> = 0.5;
                 var var1644: Null<Float> = cast 0;
                 var rpSmooth61: Null<Bool> = null;
-                var rpParent61: h2d.Object<Dynamic> = null;
+                var rpParent61: h2d.Object = null;
                 if (var1644 == null) {
                     var1644 = 0.0;
                 }
@@ -2164,7 +2164,7 @@ class Assets {
                 var var1667: Null<Float> = 0.5;
                 var var1669: Null<Float> = cast 0;
                 var rpSmooth60: Null<Bool> = null;
-                var rpParent60: h2d.Object<Dynamic> = null;
+                var rpParent60: h2d.Object = null;
                 if (var1669 == null) {
                     var1669 = 0.0;
                 }
@@ -2189,7 +2189,7 @@ class Assets {
                 var var1692: Null<Float> = 0.5;
                 var var1694: Null<Float> = cast 0;
                 var rpSmooth59: Null<Bool> = null;
-                var rpParent59: h2d.Object<Dynamic> = null;
+                var rpParent59: h2d.Object = null;
                 if (var1694 == null) {
                     var1694 = 0.0;
                 }
@@ -2215,7 +2215,7 @@ class Assets {
                 var var1721: Null<Float> = 0.5;
                 var var1723: Null<Float> = cast 0;
                 var rpSmooth58: Null<Bool> = null;
-                var rpParent58: h2d.Object<Dynamic> = null;
+                var rpParent58: h2d.Object = null;
                 if (var1723 == null) {
                     var1723 = 0.0;
                 }
@@ -2241,7 +2241,7 @@ class Assets {
                 var var1750: Null<Float> = 0.5;
                 var var1752: Null<Float> = cast 0;
                 var rpSmooth57: Null<Bool> = null;
-                var rpParent57: h2d.Object<Dynamic> = null;
+                var rpParent57: h2d.Object = null;
                 if (var1752 == null) {
                     var1752 = 0.0;
                 }
@@ -2267,7 +2267,7 @@ class Assets {
                 var var1779: Null<Float> = 0.5;
                 var var1781: Null<Float> = cast 0;
                 var rpSmooth56: Null<Bool> = null;
-                var rpParent56: h2d.Object<Dynamic> = null;
+                var rpParent56: h2d.Object = null;
                 if (var1781 == null) {
                     var1781 = 0.0;
                 }
@@ -2293,7 +2293,7 @@ class Assets {
                 var var1808: Null<Float> = 0.5;
                 var var1810: Null<Float> = cast 0;
                 var rpSmooth55: Null<Bool> = null;
-                var rpParent55: h2d.Object<Dynamic> = null;
+                var rpParent55: h2d.Object = null;
                 if (var1810 == null) {
                     var1810 = 0.0;
                 }
@@ -2319,7 +2319,7 @@ class Assets {
                 var var1837: Null<Float> = 0.5;
                 var var1839: Null<Float> = cast 0;
                 var rpSmooth54: Null<Bool> = null;
-                var rpParent54: h2d.Object<Dynamic> = null;
+                var rpParent54: h2d.Object = null;
                 if (var1839 == null) {
                     var1839 = 0.0;
                 }
@@ -2345,7 +2345,7 @@ class Assets {
                 var var1866: Null<Float> = 0.5;
                 var var1868: Null<Float> = cast 0;
                 var rpSmooth53: Null<Bool> = null;
-                var rpParent53: h2d.Object<Dynamic> = null;
+                var rpParent53: h2d.Object = null;
                 if (var1868 == null) {
                     var1868 = 0.0;
                 }
@@ -2371,7 +2371,7 @@ class Assets {
                 var var1895: Null<Float> = 0.5;
                 var var1897: Null<Float> = 0.5;
                 var rpSmooth52: Null<Bool> = null;
-                var rpParent52: h2d.Object<Dynamic> = null;
+                var rpParent52: h2d.Object = null;
                 if (var1897 == null) {
                     var1897 = 0.0;
                 }
@@ -2397,7 +2397,7 @@ class Assets {
                 var var1924: Null<Float> = 0.5;
                 var var1926: Null<Float> = cast 0;
                 var rpSmooth51: Null<Bool> = null;
-                var rpParent51: h2d.Object<Dynamic> = null;
+                var rpParent51: h2d.Object = null;
                 if (var1926 == null) {
                     var1926 = 0.0;
                 }
@@ -2423,7 +2423,7 @@ class Assets {
                 var var1953: Null<Float> = 0.5;
                 var var1955: Null<Float> = cast 0;
                 var rpSmooth50: Null<Bool> = null;
-                var rpParent50: h2d.Object<Dynamic> = null;
+                var rpParent50: h2d.Object = null;
                 if (var1955 == null) {
                     var1955 = 0.0;
                 }
@@ -2449,7 +2449,7 @@ class Assets {
                 var var1982: Null<Float> = 0.5;
                 var var1984: Null<Float> = cast 0;
                 var rpSmooth49: Null<Bool> = null;
-                var rpParent49: h2d.Object<Dynamic> = null;
+                var rpParent49: h2d.Object = null;
                 if (var1984 == null) {
                     var1984 = 0.0;
                 }
@@ -2475,7 +2475,7 @@ class Assets {
                 var var2011: Null<Float> = 0.5;
                 var var2013: Null<Float> = cast 0;
                 var rpSmooth48: Null<Bool> = null;
-                var rpParent48: h2d.Object<Dynamic> = null;
+                var rpParent48: h2d.Object = null;
                 if (var2013 == null) {
                     var2013 = 0.0;
                 }
@@ -2501,7 +2501,7 @@ class Assets {
                 var var2040: Null<Float> = 0.5;
                 var var2042: Null<Float> = cast 0;
                 var rpSmooth47: Null<Bool> = null;
-                var rpParent47: h2d.Object<Dynamic> = null;
+                var rpParent47: h2d.Object = null;
                 if (var2042 == null) {
                     var2042 = 0.0;
                 }
@@ -2527,7 +2527,7 @@ class Assets {
                 var var2069: Null<Float> = 0.5;
                 var var2071: Null<Float> = cast 0;
                 var rpSmooth46: Null<Bool> = null;
-                var rpParent46: h2d.Object<Dynamic> = null;
+                var rpParent46: h2d.Object = null;
                 if (var2071 == null) {
                     var2071 = 0.0;
                 }
@@ -2553,7 +2553,7 @@ class Assets {
                 var var2098: Null<Float> = 0.5;
                 var var2100: Null<Float> = cast 0;
                 var rpSmooth45: Null<Bool> = null;
-                var rpParent45: h2d.Object<Dynamic> = null;
+                var rpParent45: h2d.Object = null;
                 if (var2100 == null) {
                     var2100 = 0.0;
                 }
@@ -2579,7 +2579,7 @@ class Assets {
                 var var2127: Null<Float> = 0.5;
                 var var2129: Null<Float> = cast 0;
                 var rpSmooth44: Null<Bool> = null;
-                var rpParent44: h2d.Object<Dynamic> = null;
+                var rpParent44: h2d.Object = null;
                 if (var2129 == null) {
                     var2129 = 0.0;
                 }
@@ -2605,7 +2605,7 @@ class Assets {
                 var var2156: Null<Float> = 0.5;
                 var var2158: Null<Float> = cast 0;
                 var rpSmooth43: Null<Bool> = null;
-                var rpParent43: h2d.Object<Dynamic> = null;
+                var rpParent43: h2d.Object = null;
                 if (var2158 == null) {
                     var2158 = 0.0;
                 }
@@ -2631,7 +2631,7 @@ class Assets {
                 var var2185: Null<Float> = 0.5;
                 var var2187: Null<Float> = cast 0;
                 var rpSmooth42: Null<Bool> = null;
-                var rpParent42: h2d.Object<Dynamic> = null;
+                var rpParent42: h2d.Object = null;
                 if (var2187 == null) {
                     var2187 = 0.0;
                 }
@@ -2657,7 +2657,7 @@ class Assets {
                 var var2214: Null<Float> = 0.5;
                 var var2216: Null<Float> = cast 0;
                 var rpSmooth41: Null<Bool> = null;
-                var rpParent41: h2d.Object<Dynamic> = null;
+                var rpParent41: h2d.Object = null;
                 if (var2216 == null) {
                     var2216 = 0.0;
                 }
@@ -2683,7 +2683,7 @@ class Assets {
                 var var2243: Null<Float> = 0.5;
                 var var2245: Null<Float> = cast 0;
                 var rpSmooth40: Null<Bool> = null;
-                var rpParent40: h2d.Object<Dynamic> = null;
+                var rpParent40: h2d.Object = null;
                 if (var2245 == null) {
                     var2245 = 0.0;
                 }
@@ -2709,7 +2709,7 @@ class Assets {
                 var var2272: Null<Float> = 0.5;
                 var var2274: Null<Float> = cast 0;
                 var rpSmooth39: Null<Bool> = null;
-                var rpParent39: h2d.Object<Dynamic> = null;
+                var rpParent39: h2d.Object = null;
                 if (var2274 == null) {
                     var2274 = 0.0;
                 }
@@ -2735,7 +2735,7 @@ class Assets {
                 var var2301: Null<Float> = 0.5;
                 var var2303: Null<Float> = cast 0;
                 var rpSmooth38: Null<Bool> = null;
-                var rpParent38: h2d.Object<Dynamic> = null;
+                var rpParent38: h2d.Object = null;
                 if (var2303 == null) {
                     var2303 = 0.0;
                 }
@@ -2761,7 +2761,7 @@ class Assets {
                 var var2330: Null<Float> = 0.5;
                 var var2332: Null<Float> = cast 0;
                 var rpSmooth37: Null<Bool> = null;
-                var rpParent37: h2d.Object<Dynamic> = null;
+                var rpParent37: h2d.Object = null;
                 if (var2332 == null) {
                     var2332 = 0.0;
                 }
@@ -2787,7 +2787,7 @@ class Assets {
                 var var2359: Null<Float> = 0.5;
                 var var2361: Null<Float> = cast 0;
                 var rpSmooth36: Null<Bool> = null;
-                var rpParent36: h2d.Object<Dynamic> = null;
+                var rpParent36: h2d.Object = null;
                 if (var2361 == null) {
                     var2361 = 0.0;
                 }
@@ -2813,7 +2813,7 @@ class Assets {
                 var var2388: Null<Float> = 0.5;
                 var var2390: Null<Float> = cast 0;
                 var rpSmooth35: Null<Bool> = null;
-                var rpParent35: h2d.Object<Dynamic> = null;
+                var rpParent35: h2d.Object = null;
                 if (var2390 == null) {
                     var2390 = 0.0;
                 }
@@ -2839,7 +2839,7 @@ class Assets {
                 var var2417: Null<Float> = 0.5;
                 var var2419: Null<Float> = cast 0;
                 var rpSmooth34: Null<Bool> = null;
-                var rpParent34: h2d.Object<Dynamic> = null;
+                var rpParent34: h2d.Object = null;
                 if (var2419 == null) {
                     var2419 = 0.0;
                 }
@@ -2865,7 +2865,7 @@ class Assets {
                 var var2446: Null<Float> = 0.5;
                 var var2448: Null<Float> = cast 0;
                 var rpSmooth33: Null<Bool> = null;
-                var rpParent33: h2d.Object<Dynamic> = null;
+                var rpParent33: h2d.Object = null;
                 if (var2448 == null) {
                     var2448 = 0.0;
                 }
@@ -2891,7 +2891,7 @@ class Assets {
                 var var2475: Null<Float> = 0.5;
                 var var2477: Null<Float> = cast 0;
                 var rpSmooth32: Null<Bool> = null;
-                var rpParent32: h2d.Object<Dynamic> = null;
+                var rpParent32: h2d.Object = null;
                 if (var2477 == null) {
                     var2477 = 0.0;
                 }
@@ -2917,7 +2917,7 @@ class Assets {
                 var var2504: Null<Float> = 0.5;
                 var var2506: Null<Float> = cast 0;
                 var rpSmooth31: Null<Bool> = null;
-                var rpParent31: h2d.Object<Dynamic> = null;
+                var rpParent31: h2d.Object = null;
                 if (var2506 == null) {
                     var2506 = 0.0;
                 }
@@ -2943,7 +2943,7 @@ class Assets {
                 var var2533: Null<Float> = 0.5;
                 var var2535: Null<Float> = cast 0;
                 var rpSmooth30: Null<Bool> = null;
-                var rpParent30: h2d.Object<Dynamic> = null;
+                var rpParent30: h2d.Object = null;
                 if (var2535 == null) {
                     var2535 = 0.0;
                 }
@@ -2998,7 +2998,7 @@ class Assets {
                 var var2618: Null<Float> = 0.5;
                 var var2620: Null<Float> = cast 0;
                 var rpSmooth29: Null<Bool> = null;
-                var rpParent29: h2d.Object<Dynamic> = null;
+                var rpParent29: h2d.Object = null;
                 if (var2620 == null) {
                     var2620 = 0.0;
                 }
@@ -3023,7 +3023,7 @@ class Assets {
                 var var2643: Null<Float> = 0.5;
                 var var2645: Null<Float> = cast 0;
                 var rpSmooth28: Null<Bool> = null;
-                var rpParent28: h2d.Object<Dynamic> = null;
+                var rpParent28: h2d.Object = null;
                 if (var2645 == null) {
                     var2645 = 0.0;
                 }
@@ -3047,7 +3047,7 @@ class Assets {
                 var var2664: Null<Float> = 0.5;
                 var var2666: Null<Float> = cast 0;
                 var rpSmooth27: Null<Bool> = null;
-                var rpParent27: h2d.Object<Dynamic> = null;
+                var rpParent27: h2d.Object = null;
                 if (var2666 == null) {
                     var2666 = 0.0;
                 }
@@ -3072,7 +3072,7 @@ class Assets {
                 var var2689: Null<Float> = 0.5;
                 var var2691: Null<Float> = cast 0;
                 var rpSmooth26: Null<Bool> = null;
-                var rpParent26: h2d.Object<Dynamic> = null;
+                var rpParent26: h2d.Object = null;
                 if (var2691 == null) {
                     var2691 = 0.0;
                 }
@@ -3127,7 +3127,7 @@ class Assets {
                 var var2782: Null<Float> = 0.5;
                 var var2784: Null<Float> = cast 0;
                 var rpSmooth25: Null<Bool> = null;
-                var rpParent25: h2d.Object<Dynamic> = null;
+                var rpParent25: h2d.Object = null;
                 if (var2784 == null) {
                     var2784 = 0.0;
                 }
@@ -3152,7 +3152,7 @@ class Assets {
                 var var2807: Null<Float> = 0.5;
                 var var2809: Null<Float> = cast 0;
                 var rpSmooth24: Null<Bool> = null;
-                var rpParent24: h2d.Object<Dynamic> = null;
+                var rpParent24: h2d.Object = null;
                 if (var2809 == null) {
                     var2809 = 0.0;
                 }
@@ -3177,7 +3177,7 @@ class Assets {
                 var var2832: Null<Float> = 0.5;
                 var var2834: Null<Float> = cast 0;
                 var rpSmooth23: Null<Bool> = null;
-                var rpParent23: h2d.Object<Dynamic> = null;
+                var rpParent23: h2d.Object = null;
                 if (var2834 == null) {
                     var2834 = 0.0;
                 }
@@ -3203,7 +3203,7 @@ class Assets {
                 var var2861: Null<Float> = 0.5;
                 var var2863: Null<Float> = cast 0;
                 var rpSmooth22: Null<Bool> = null;
-                var rpParent22: h2d.Object<Dynamic> = null;
+                var rpParent22: h2d.Object = null;
                 if (var2863 == null) {
                     var2863 = 0.0;
                 }
@@ -3228,7 +3228,7 @@ class Assets {
                 var var2886: Null<Float> = 0.5;
                 var var2888: Null<Float> = cast 0;
                 var rpSmooth21: Null<Bool> = null;
-                var rpParent21: h2d.Object<Dynamic> = null;
+                var rpParent21: h2d.Object = null;
                 if (var2888 == null) {
                     var2888 = 0.0;
                 }
@@ -3253,7 +3253,7 @@ class Assets {
                 var var2911: Null<Float> = 0.5;
                 var var2913: Null<Float> = cast 0;
                 var rpSmooth20: Null<Bool> = null;
-                var rpParent20: h2d.Object<Dynamic> = null;
+                var rpParent20: h2d.Object = null;
                 if (var2913 == null) {
                     var2913 = 0.0;
                 }
@@ -3279,7 +3279,7 @@ class Assets {
                 var var2940: Null<Float> = 0.5;
                 var var2942: Null<Float> = cast 0;
                 var rpSmooth19: Null<Bool> = null;
-                var rpParent19: h2d.Object<Dynamic> = null;
+                var rpParent19: h2d.Object = null;
                 if (var2942 == null) {
                     var2942 = 0.0;
                 }
@@ -3305,7 +3305,7 @@ class Assets {
                 var var2969: Null<Float> = 0.5;
                 var var2971: Null<Float> = cast 0;
                 var rpSmooth18: Null<Bool> = null;
-                var rpParent18: h2d.Object<Dynamic> = null;
+                var rpParent18: h2d.Object = null;
                 if (var2971 == null) {
                     var2971 = 0.0;
                 }
@@ -3330,7 +3330,7 @@ class Assets {
                 var var2994: Null<Float> = 0.5;
                 var var2996: Null<Float> = cast 0;
                 var rpSmooth17: Null<Bool> = null;
-                var rpParent17: h2d.Object<Dynamic> = null;
+                var rpParent17: h2d.Object = null;
                 if (var2996 == null) {
                     var2996 = 0.0;
                 }
@@ -3355,7 +3355,7 @@ class Assets {
                 var var3019: Null<Float> = 0.5;
                 var var3021: Null<Float> = cast 0;
                 var rpSmooth16: Null<Bool> = null;
-                var rpParent16: h2d.Object<Dynamic> = null;
+                var rpParent16: h2d.Object = null;
                 if (var3021 == null) {
                     var3021 = 0.0;
                 }
@@ -3381,7 +3381,7 @@ class Assets {
                 var var3048: Null<Float> = 0.5;
                 var var3050: Null<Float> = cast 0;
                 var rpSmooth15: Null<Bool> = null;
-                var rpParent15: h2d.Object<Dynamic> = null;
+                var rpParent15: h2d.Object = null;
                 if (var3050 == null) {
                     var3050 = 0.0;
                 }
@@ -3407,7 +3407,7 @@ class Assets {
                 var var3077: Null<Float> = 0.5;
                 var var3079: Null<Float> = cast 0;
                 var rpSmooth14: Null<Bool> = null;
-                var rpParent14: h2d.Object<Dynamic> = null;
+                var rpParent14: h2d.Object = null;
                 if (var3079 == null) {
                     var3079 = 0.0;
                 }
@@ -3433,7 +3433,7 @@ class Assets {
                 var var3106: Null<Float> = 0.5;
                 var var3108: Null<Float> = cast 0;
                 var rpSmooth13: Null<Bool> = null;
-                var rpParent13: h2d.Object<Dynamic> = null;
+                var rpParent13: h2d.Object = null;
                 if (var3108 == null) {
                     var3108 = 0.0;
                 }
@@ -3459,7 +3459,7 @@ class Assets {
                 var var3135: Null<Float> = 0.5;
                 var var3137: Null<Float> = cast 0;
                 var rpSmooth12: Null<Bool> = null;
-                var rpParent12: h2d.Object<Dynamic> = null;
+                var rpParent12: h2d.Object = null;
                 if (var3137 == null) {
                     var3137 = 0.0;
                 }
@@ -3485,7 +3485,7 @@ class Assets {
                 var var3164: Null<Float> = 0.5;
                 var var3166: Null<Float> = cast 0;
                 var rpSmooth11: Null<Bool> = null;
-                var rpParent11: h2d.Object<Dynamic> = null;
+                var rpParent11: h2d.Object = null;
                 if (var3166 == null) {
                     var3166 = 0.0;
                 }
@@ -3511,7 +3511,7 @@ class Assets {
                 var var3193: Null<Float> = 0.5;
                 var var3195: Null<Float> = cast 0;
                 var rpSmooth10: Null<Bool> = null;
-                var rpParent10: h2d.Object<Dynamic> = null;
+                var rpParent10: h2d.Object = null;
                 if (var3195 == null) {
                     var3195 = 0.0;
                 }
@@ -3537,7 +3537,7 @@ class Assets {
                 var var3222: Null<Float> = 0.5;
                 var var3224: Null<Float> = cast 0;
                 var rpSmooth9: Null<Bool> = null;
-                var rpParent9: h2d.Object<Dynamic> = null;
+                var rpParent9: h2d.Object = null;
                 if (var3224 == null) {
                     var3224 = 0.0;
                 }
@@ -3563,7 +3563,7 @@ class Assets {
                 var var3251: Null<Float> = 0.5;
                 var var3253: Null<Float> = cast 0;
                 var rpSmooth8: Null<Bool> = null;
-                var rpParent8: h2d.Object<Dynamic> = null;
+                var rpParent8: h2d.Object = null;
                 if (var3253 == null) {
                     var3253 = 0.0;
                 }
@@ -3589,7 +3589,7 @@ class Assets {
                 var var3280: Null<Float> = 0.5;
                 var var3282: Null<Float> = cast 0;
                 var rpSmooth7: Null<Bool> = null;
-                var rpParent7: h2d.Object<Dynamic> = null;
+                var rpParent7: h2d.Object = null;
                 if (var3282 == null) {
                     var3282 = 0.0;
                 }
@@ -3615,7 +3615,7 @@ class Assets {
                 var var3309: Null<Float> = 0.5;
                 var var3311: Null<Float> = cast 0;
                 var rpSmooth6: Null<Bool> = null;
-                var rpParent6: h2d.Object<Dynamic> = null;
+                var rpParent6: h2d.Object = null;
                 if (var3311 == null) {
                     var3311 = 0.0;
                 }
@@ -3641,7 +3641,7 @@ class Assets {
                 var var3338: Null<Float> = 0.5;
                 var var3340: Null<Float> = cast 0;
                 var rpSmooth5: Null<Bool> = null;
-                var rpParent5: h2d.Object<Dynamic> = null;
+                var rpParent5: h2d.Object = null;
                 if (var3340 == null) {
                     var3340 = 0.0;
                 }
@@ -3667,7 +3667,7 @@ class Assets {
                 var var3367: Null<Float> = 0.5;
                 var var3369: Null<Float> = cast 0;
                 var rpSmooth4: Null<Bool> = null;
-                var rpParent4: h2d.Object<Dynamic> = null;
+                var rpParent4: h2d.Object = null;
                 if (var3369 == null) {
                     var3369 = 0.0;
                 }
@@ -3693,7 +3693,7 @@ class Assets {
                 var var3396: Null<Float> = 0.5;
                 var var3398: Null<Float> = cast 0;
                 var rpSmooth3: Null<Bool> = null;
-                var rpParent3: h2d.Object<Dynamic> = null;
+                var rpParent3: h2d.Object = null;
                 if (var3398 == null) {
                     var3398 = 0.0;
                 }
@@ -3719,7 +3719,7 @@ class Assets {
                 var var3425: Null<Float> = 0.5;
                 var var3427: Null<Float> = cast 0;
                 var rpSmooth2: Null<Bool> = null;
-                var rpParent2: h2d.Object<Dynamic> = null;
+                var rpParent2: h2d.Object = null;
                 if (var3427 == null) {
                     var3427 = 0.0;
                 }
@@ -3745,7 +3745,7 @@ class Assets {
                 var var3454: Null<Float> = 0.5;
                 var var3456: Null<Float> = cast 0;
                 var rpSmooth: Null<Bool> = null;
-                var rpParent: h2d.Object<Dynamic> = null;
+                var rpParent: h2d.Object = null;
                 if (var3456 == null) {
                     var3456 = 0.0;
                 }

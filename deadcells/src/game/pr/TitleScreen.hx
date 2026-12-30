@@ -35,7 +35,7 @@ class TitleScreen extends Pkg_ui_Process {
     public static var ME: TitleScreen;
 
     public var controller: tool.Controller.ControllerAccess;
-    public var wrapper: h2d.Object<Dynamic>;
+    public var wrapper: h2d.Object;
     public var titleScreenBg: pr.TitleScreenBgBase;
     public var titleScreenBgType: Int;
     public var logo: HSprite;
@@ -75,16 +75,16 @@ class TitleScreen extends Pkg_ui_Process {
         TitleScreen.ME = this;
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MAIN);
         this.controller = Boot.ME.controller.createAccess("titleScreen", null);
-        this.wrapper = new h2d.Object<Dynamic>(this.root);
+        this.wrapper = new h2d.Object(this.root);
         var titleLib: SpriteLib = Assets.lib.get("atlas/titleScreen.atlas");
         this.resetTitleScreen();
         this.curMenu = 0;
         this.menuItems = ([] : Array<{ var cb(default, never): (Void -> Void); var help: String; var inter: h2d.Interactive; var isEnable: Bool; var t: Text; }>);
         this.mainFlow = new h2d.Flow(this.root);
         this.mainFlow.set_isVertical(true);
-        this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Left);
+        this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
         var smooth1: Null<Bool> = null;
-        var mainFlow2: h2d.Object<Dynamic> = this.mainFlow;
+        var mainFlow2: h2d.Object = this.mainFlow;
         var hSprite: HSprite = new HSprite(titleLib, "logo", 0);
         if (mainFlow2 != null) {
             mainFlow2.addChild(hSprite);
@@ -100,7 +100,7 @@ class TitleScreen extends Pkg_ui_Process {
         this.logo = hSprite;
         this.logo.smooth = true;
         var smooth2: Null<Bool> = null;
-        var mainFlow3: h2d.Object<Dynamic> = this.mainFlow;
+        var mainFlow3: h2d.Object = this.mainFlow;
         var hSprite2: HSprite = new HSprite(titleLib, "updateBanner", 0);
         if (mainFlow3 != null) {
             mainFlow3.addChild(hSprite2);
@@ -121,7 +121,7 @@ class TitleScreen extends Pkg_ui_Process {
         var var40: Null<Float> = cast 0;
         var var41: Null<Float> = cast 0;
         var smooth3: Null<Bool> = null;
-        var mainFlow4: h2d.Object<Dynamic> = this.mainFlow;
+        var mainFlow4: h2d.Object = this.mainFlow;
         if (var41 == null) {
             var41 = 0.0;
         }
@@ -147,14 +147,14 @@ class TitleScreen extends Pkg_ui_Process {
         this.mainFlow.getProperties(this.selection).set_isAbsolute(true);
         this.menuItemsWrapper = new h2d.Flow(this.mainFlow);
         this.menuItemsWrapper.set_isVertical(true);
-        this.menuItemsWrapper.set_horizontalAlign(h2d.FlowAlign.Left);
+        this.menuItemsWrapper.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
         this.setControlLabel();
         this.help = new Text(this.mainFlow, null, null, (null : Null<Float>), null, null);
         this.build = new Text(this.root, null, null, (null : Null<Float>), null, null);
         this.build.set_textColor(8028539);
         this.padWarning = new Text(this.root, true, null, (null : Null<Float>), null, null);
         this.padWarning.set_textColor(16711680);
-        this.padWarning.set_textAlign(h2d.Align.Center);
+        this.padWarning.set_textAlign(h2d.Text.Align.Center);
         this.oldUserWarningSeen = false;
         this.setMiscTexts();
         this.leaderboard = new LeaderboardPanel(this);
@@ -332,9 +332,7 @@ class TitleScreen extends Pkg_ui_Process {
             }
             var var40: Float = var35 * 0.95 - this.fControlLabel.get_outerHeight();
             var var46: Int = Std.int(var40 - Std.int(this.get_pixelScale() * 5.0));
-            arg0FControlLabel.posChanged = true;
             arg0FControlLabel.x = var14;
-            arg0FControlLabel.posChanged = true;
             arg0FControlLabel.y = var46;
         } else {
             var arg0FControlLabel2: h2d.Flow = this.fControlLabel;
@@ -351,9 +349,7 @@ class TitleScreen extends Pkg_ui_Process {
             }
             var var85: Float = var77 * 0.95 - this.fControlLabel.get_outerHeight();
             var var92: Int = Std.int(var85 - Std.int(this.get_pixelScale() * 5.0));
-            arg0FControlLabel2.posChanged = true;
             arg0FControlLabel2.x = var72;
-            arg0FControlLabel2.posChanged = true;
             arg0FControlLabel2.y = var92;
         }
     };
@@ -758,9 +754,7 @@ class TitleScreen extends Pkg_ui_Process {
             var pt: h2d.col.Point = this.selection.parent.globalToLocal(curBtn.t.localToGlobal(null));
             var selection2: HSprite = this.selection;
             var var114: Float = pt.x - Std.int(this.get_pixelScale() * 5.0);
-            selection2.posChanged = true;
             selection2.x = var114;
-            selection2.posChanged = true;
             selection2.y = pt.y;
         }
     }
@@ -785,8 +779,8 @@ class TitleScreen extends Pkg_ui_Process {
         var var17: HSprite;
         var var148: h2d.col.IPoint;
         var tw8: Float;
-        var arg0Wrapper: h2d.Object<Dynamic> = this.wrapper;
-        var arg0Wrapper2: h2d.Object<Dynamic> = this.wrapper;
+        var arg0Wrapper: h2d.Object = this.wrapper;
+        var arg0Wrapper2: h2d.Object = this.wrapper;
         var arg0SizeFactorX: Float = this.sizeFactorX;
         if (Process.CUSTOM_STAGE_WIDTH > 0) {
             var41 = Process.CUSTOM_STAGE_WIDTH;
@@ -810,13 +804,13 @@ class TitleScreen extends Pkg_ui_Process {
             var26 = new h2d.col.IPoint();
             var checkedPivot = var14.pivot;
             if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
-                var26.x = -Std.int(var14.pivot.coordX + realX2);
-                var26.y = -Std.int(var14.pivot.coordY + realY2);
+                @:bypassAccessor var26.x = -Std.int(var14.pivot.coordX + realX2);
+                @:bypassAccessor var26.y = -Std.int(var14.pivot.coordY + realY2);
             } else {
                 var checkedPivot2 = var14.pivot;
                 if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
-                    var26.x = -Std.int(realWid2 * var14.pivot.centerFactorX + realX2);
-                    var26.y = -Std.int(realHei2 * var14.pivot.centerFactorY + realY2);
+                    @:bypassAccessor var26.x = -Std.int(realWid2 * var14.pivot.centerFactorX + realX2);
+                    @:bypassAccessor var26.y = -Std.int(realHei2 * var14.pivot.centerFactorY + realY2);
                 }
             }
         } else {
@@ -825,13 +819,13 @@ class TitleScreen extends Pkg_ui_Process {
             var26 = new h2d.col.IPoint();
             var checkedPivot3 = var14.pivot;
             if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
-                var26.x = -Std.int(var14.pivot.coordX);
-                var26.y = -Std.int(var14.pivot.coordY);
+                @:bypassAccessor var26.x = -Std.int(var14.pivot.coordX);
+                @:bypassAccessor var26.y = -Std.int(var14.pivot.coordY);
             } else {
                 var checkedPivot4 = var14.pivot;
                 if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
-                    var26.x = -Std.int(rawTileWidth * var14.pivot.centerFactorX);
-                    var26.y = -Std.int(rawTileHeight * var14.pivot.centerFactorY);
+                    @:bypassAccessor var26.x = -Std.int(rawTileWidth * var14.pivot.centerFactorX);
+                    @:bypassAccessor var26.y = -Std.int(rawTileHeight * var14.pivot.centerFactorY);
                 }
             }
         }
@@ -860,13 +854,13 @@ class TitleScreen extends Pkg_ui_Process {
             var148 = new h2d.col.IPoint();
             var checkedPivot5 = var17.pivot;
             if (!checkedPivot5.isUndefined && !checkedPivot5.usingFactor) {
-                var148.x = -Std.int(var17.pivot.coordX + realX3);
-                var148.y = -Std.int(var17.pivot.coordY + realY3);
+                @:bypassAccessor var148.x = -Std.int(var17.pivot.coordX + realX3);
+                @:bypassAccessor var148.y = -Std.int(var17.pivot.coordY + realY3);
             } else {
                 var checkedPivot6 = var17.pivot;
                 if (!checkedPivot6.isUndefined && checkedPivot6.usingFactor) {
-                    var148.x = -Std.int(realWid3 * var17.pivot.centerFactorX + realX3);
-                    var148.y = -Std.int(realHei3 * var17.pivot.centerFactorY + realY3);
+                    @:bypassAccessor var148.x = -Std.int(realWid3 * var17.pivot.centerFactorX + realX3);
+                    @:bypassAccessor var148.y = -Std.int(realHei3 * var17.pivot.centerFactorY + realY3);
                 }
             }
         } else {
@@ -875,13 +869,13 @@ class TitleScreen extends Pkg_ui_Process {
             var148 = new h2d.col.IPoint();
             var checkedPivot7 = var17.pivot;
             if (!checkedPivot7.isUndefined && !checkedPivot7.usingFactor) {
-                var148.x = -Std.int(var17.pivot.coordX);
-                var148.y = -Std.int(var17.pivot.coordY);
+                @:bypassAccessor var148.x = -Std.int(var17.pivot.coordX);
+                @:bypassAccessor var148.y = -Std.int(var17.pivot.coordY);
             } else {
                 var checkedPivot8 = var17.pivot;
                 if (!checkedPivot8.isUndefined && checkedPivot8.usingFactor) {
-                    var148.x = -Std.int(rawTileWidth2 * var17.pivot.centerFactorX);
-                    var148.y = -Std.int(rawTileHeight2 * var17.pivot.centerFactorY);
+                    @:bypassAccessor var148.x = -Std.int(rawTileWidth2 * var17.pivot.centerFactorX);
+                    @:bypassAccessor var148.y = -Std.int(rawTileHeight2 * var17.pivot.centerFactorY);
                 }
             }
         }
@@ -895,7 +889,7 @@ class TitleScreen extends Pkg_ui_Process {
         } else {
             tw8 = var216;
         }
-        arg0Wrapper.scaleY = arg0Wrapper2.scaleX = arg0SizeFactorX * tw8;
+        @:bypassAccessor arg0Wrapper.scaleY = @:bypassAccessor arg0Wrapper2.scaleX = arg0SizeFactorX * tw8;
     });
         var tw3: Tweenie = this.tw;
         var wrapperX: Float = this.wrapper.x;
@@ -907,9 +901,9 @@ class TitleScreen extends Pkg_ui_Process {
         
 
         _tween = tw3.create_(function(): Dynamic { return this.wrapper.x; }, function(_setV: Dynamic) {
-        var arg0Wrapper: h2d.Object<Dynamic> = this.wrapper;
+        var arg0Wrapper: h2d.Object = this.wrapper;
         arg0Wrapper.posChanged = true;
-        arg0Wrapper.x = cast(_setV, Float);
+        @:bypassAccessor arg0Wrapper.x = cast(_setV, Float);
     }, null, wrapperX - Std.int(var71), TType.TEaseOut, (d : Float));
         var tw4: Tweenie = this.tw;
         var wrapperY: Float = this.wrapper.y;
@@ -921,9 +915,9 @@ class TitleScreen extends Pkg_ui_Process {
         
 
         tw4.create_(function(): Dynamic { return this.wrapper.y; }, function(_setV: Dynamic) {
-        var arg0Wrapper: h2d.Object<Dynamic> = this.wrapper;
+        var arg0Wrapper: h2d.Object = this.wrapper;
         arg0Wrapper.posChanged = true;
-        arg0Wrapper.y = cast(_setV, Float);
+        @:bypassAccessor arg0Wrapper.y = cast(_setV, Float);
     }, null, wrapperY - Std.int(var88), TType.TEaseOut, (d : Float));
         d = 600;
         var var25: HSprite;
@@ -944,13 +938,13 @@ class TitleScreen extends Pkg_ui_Process {
             var34 = new h2d.col.IPoint();
             var checkedPivot9 = var25.pivot;
             if (!checkedPivot9.isUndefined && !checkedPivot9.usingFactor) {
-                var34.x = -Std.int(var25.pivot.coordX + realX4);
-                var34.y = -Std.int(var25.pivot.coordY + realY4);
+                @:bypassAccessor var34.x = -Std.int(var25.pivot.coordX + realX4);
+                @:bypassAccessor var34.y = -Std.int(var25.pivot.coordY + realY4);
             } else {
                 var checkedPivot10 = var25.pivot;
                 if (!checkedPivot10.isUndefined && checkedPivot10.usingFactor) {
-                    var34.x = -Std.int(realWid4 * var25.pivot.centerFactorX + realX4);
-                    var34.y = -Std.int(realHei4 * var25.pivot.centerFactorY + realY4);
+                    @:bypassAccessor var34.x = -Std.int(realWid4 * var25.pivot.centerFactorX + realX4);
+                    @:bypassAccessor var34.y = -Std.int(realHei4 * var25.pivot.centerFactorY + realY4);
                 }
             }
         } else {
@@ -959,13 +953,13 @@ class TitleScreen extends Pkg_ui_Process {
             var34 = new h2d.col.IPoint();
             var checkedPivot11 = var25.pivot;
             if (!checkedPivot11.isUndefined && !checkedPivot11.usingFactor) {
-                var34.x = -Std.int(var25.pivot.coordX);
-                var34.y = -Std.int(var25.pivot.coordY);
+                @:bypassAccessor var34.x = -Std.int(var25.pivot.coordX);
+                @:bypassAccessor var34.y = -Std.int(var25.pivot.coordY);
             } else {
                 var checkedPivot12 = var25.pivot;
                 if (!checkedPivot12.isUndefined && checkedPivot12.usingFactor) {
-                    var34.x = -Std.int(rawTileWidth3 * var25.pivot.centerFactorX);
-                    var34.y = -Std.int(rawTileHeight3 * var25.pivot.centerFactorY);
+                    @:bypassAccessor var34.x = -Std.int(rawTileWidth3 * var25.pivot.centerFactorX);
+                    @:bypassAccessor var34.y = -Std.int(rawTileHeight3 * var25.pivot.centerFactorY);
                 }
             }
         }
@@ -974,13 +968,13 @@ class TitleScreen extends Pkg_ui_Process {
         var mask: h2d.Bitmap = new h2d.Bitmap(var25.rawTile.clone(), this.root);
         var wrapperScaleX: Float = this.wrapper.scaleX;
         mask.posChanged = true;
-        mask.scaleX = wrapperScaleX;
+        @:bypassAccessor mask.scaleX = wrapperScaleX;
         mask.posChanged = true;
-        mask.scaleY = wrapperScaleX;
+        @:bypassAccessor mask.scaleY = wrapperScaleX;
         mask.posChanged = true;
-        mask.x = this.wrapper.x;
+        @:bypassAccessor mask.x = this.wrapper.x;
         mask.posChanged = true;
-        mask.y = this.wrapper.y;
+        @:bypassAccessor mask.y = this.wrapper.y;
         mask.blendMode = h2d.BlendMode.Add;
         var tw5: Tweenie = this.tw;
         
@@ -1134,9 +1128,8 @@ class TitleScreen extends Pkg_ui_Process {
         }
         var15.rawTile.dx = var25.x;
         var15.rawTile.dy = var25.y;
-        var57.posChanged = true;
         var57.y = var15.rawTile.height;
-        var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper2: h2d.Object = this.wrapper;
         var var135: Int;
         var135 = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var139: Int = var135 + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
@@ -1227,11 +1220,8 @@ class TitleScreen extends Pkg_ui_Process {
         var244.rawTile.dx = var263.x;
         var244.rawTile.dy = var263.y;
         var var331: Float = var241 / var244.rawTile.height;
-        wrapper2.posChanged = true;
-        var var333: Float;
-        var333 = (var331 < var230 ? var230 : var331);
-        wrapper2.scaleX = var333 * this.sizeFactorX;
-        var wrapper3: h2d.Object<Dynamic> = this.wrapper;
+        wrapper2.scaleX = (var331 < var230 ? var230 : var331) * this.sizeFactorX;
+        var wrapper3: h2d.Object = this.wrapper;
         var var341: Int;
         var341 = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var348: Int = var341 + Std.int({ var pan_: Float = this.pan; this.get_pixelScale() * pan_; });
@@ -1322,29 +1312,20 @@ class TitleScreen extends Pkg_ui_Process {
         var457.rawTile.dx = var477.x;
         var457.rawTile.dy = var477.y;
         var var548: Float = var454 / var457.rawTile.height;
-        wrapper3.posChanged = true;
-        var var550: Float;
-        var550 = (var548 < var442 ? var442 : var548);
-        wrapper3.scaleY = var550 * this.sizeFactorY;
+        wrapper3.scaleY = (var548 < var442 ? var442 : var548) * this.sizeFactorY;
         var logo2: HSprite = this.logo;
         var var557: Float = this.get_pixelScale() * 0.5;
-        logo2.posChanged = true;
         logo2.scaleX = var557;
-        logo2.posChanged = true;
         logo2.scaleY = var557;
         if (this.updateBtn != null) {
             var updateBtn2: HSprite = this.updateBtn;
             var var565: Float = this.get_pixelScale() * 0.35;
-            updateBtn2.posChanged = true;
             updateBtn2.scaleX = var565;
-            updateBtn2.posChanged = true;
             updateBtn2.scaleY = var565;
         }
         var selection2: HSprite = this.selection;
         var pixelScale: Float = this.get_pixelScale();
-        selection2.posChanged = true;
         selection2.scaleX = pixelScale;
-        selection2.posChanged = true;
         selection2.scaleY = pixelScale;
         var mainFlow2: h2d.Flow = this.mainFlow;
         var v03: Null<Float>;
@@ -1357,7 +1338,6 @@ class TitleScreen extends Pkg_ui_Process {
         }
         var var584: Int;
         var584 = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        mainFlow2.posChanged = true;
         mainFlow2.x = cast(v03, Float) * 0.01 * var584;
         var mainFlow3: h2d.Flow = this.mainFlow;
         var v04: Null<Float>;
@@ -1370,7 +1350,6 @@ class TitleScreen extends Pkg_ui_Process {
         }
         var var606: Int;
         var606 = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        mainFlow3.posChanged = true;
         mainFlow3.y = cast(v04, Float) * 0.01 * var606;
         var var618: Int = Std.int(this.get_pixelScale() * -23.0);
         this.mainFlow.getProperties(this.logo).paddingLeft = var618;
@@ -1449,7 +1428,6 @@ class TitleScreen extends Pkg_ui_Process {
         var var790: Int;
         var790 = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var795: Float = Std.int((var790 / 2.0));
-        padWarning3.posChanged = true;
         padWarning3.x = var795;
         this.padWarning.onResize();
         var padWarning4: Text = this.padWarning;
@@ -1457,12 +1435,10 @@ class TitleScreen extends Pkg_ui_Process {
         var804 = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var padWarning2: Text = this.padWarning;
         var var819: Float = Std.int(var804 - Std.int(padWarning2.get_textHeight() * padWarning2.scaleY) - Std.int(this.get_pixelScale() * 2.0));
-        padWarning4.posChanged = true;
         padWarning4.y = var819;
         if (this.build != null) {
             var build2: Text = this.build;
             var var828: Float = Std.int(this.get_pixelScale() * 4.0);
-            build2.posChanged = true;
             build2.x = var828;
             var build3: Text = this.build;
             var var836: Int;
@@ -1470,7 +1446,6 @@ class TitleScreen extends Pkg_ui_Process {
             var var840: Int = var836 - this.build.get_textHeight();
             var var845: Int = Std.int(this.get_pixelScale() * 4.0);
             var posY: Float = var840 - var845;
-            build3.posChanged = true;
             build3.y = posY;
         }
     }
@@ -1614,11 +1589,10 @@ class TitleScreen extends Pkg_ui_Process {
             this.selection.alpha = 0.8 + var60;
         }
         if (!this.done) {
-            var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+            var wrapper2: h2d.Object = this.wrapper;
             var var67: Float = Math.cos(this.ftime / 50.0);
-            wrapper2.posChanged = true;
             wrapper2.x = var67 * (this.pan * 0.5) - this.pan * 0.5;
-            var wrapper3: h2d.Object<Dynamic> = this.wrapper;
+            var wrapper3: h2d.Object = this.wrapper;
             var var79: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var var82: HSprite = (this.titleScreenBg != null ? this.titleScreenBg.bg : null);
             var var28: h2d.col.IPoint;
@@ -1772,7 +1746,6 @@ class TitleScreen extends Pkg_ui_Process {
             var var359: Float = (var357 < var257 ? var257 : var357);
             var var365: Float = var358 - rawTileHeight2 * var359 + this.pan * 0.5;
             var var369: Float = Math.sin(this.ftime / 42.0);
-            wrapper3.posChanged = true;
             wrapper3.y = var365 + var369 * (this.pan * 0.5);
         }
         this.padWarning.set_visible(Boot.ME.controller.mainMode != tool.MainMode.MM_Gamepad);

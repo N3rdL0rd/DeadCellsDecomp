@@ -7,19 +7,15 @@ import level.LevelTypes.SpotFlags;
 import libs.misc.Bresenham;
 class FireBall extends en.Bullet {
     public static var __eclids: Array<Int> = [64847, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.FireBall);
-
     public var legAffixRadius: Int;
     public var legAffixMult: Float;
-    public var legDmgMult: Float;
-    public var useAreaFire: Bool;
+    public var legDmgMult: Float = 1.0;
+    public var useAreaFire: Bool = false;
 
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float) {
-        this.useAreaFire = false;
-        this.legDmgMult = 1.0;
         super(from, atk, ang, spd, null);
         this.radius = 14.399999999999999;
-        var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; } = Data.affix.byId.get("FireVacuum");
+        var inf: Rows.AffixRow = Data.affix.byId.get("FireVacuum");
         this.legAffixRadius = Std.int(cast(inf.props.radius, Float));
         this.legAffixMult = cast(inf.props.prct, Float);
     }
@@ -58,7 +54,7 @@ class FireBall extends en.Bullet {
         super.onStep();
         if (this.useAreaFire && !this.cd._hasSetF(1468006400, 0.1 * this.cd.baseFps, false) && !this.destroyed) {
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(this.legAffixRadius), function(x: Int, y: Int) {
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var get2: Bool;
         var var17: LevelMap;
         var var22: Bool;
@@ -316,17 +312,4 @@ var var284: Bool;
         return en.bu.FireBall.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.bu.FireBall.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.legDmgMult = 1.0;
-        this.useAreaFire = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

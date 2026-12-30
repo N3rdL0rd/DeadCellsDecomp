@@ -46,7 +46,7 @@ class OptionWidget extends h2d.Flow {
     public var refreshIcon: (Void -> Void);
     public var needResize: Bool;
 
-    public function new(opt: Pkg_libs_Cooldown_OptionsBase, parent: h2d.Object<Dynamic>) {
+    public function new(opt: Pkg_libs_Cooldown_OptionsBase, parent: h2d.Object) {
         this.needResize = false;
         super(parent);
         this.options = opt;
@@ -62,11 +62,10 @@ class OptionWidget extends h2d.Flow {
         var var38: Float = cast(v02, Float) * 0.01;
         var var41: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         super.set_paddingLeft(Std.int(var38 * var41));
-        super.set_verticalAlign(h2d.FlowAlign.Top);
+        super.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         super.set_enableInteractive(true);
         this.interactive.set_cursor(hxd.Cursor.Button);
         var interactive2: h2d.Interactive = this.interactive;
-        interactive2.posChanged = true;
         interactive2.x = this.paddingLeft;
     }
 
@@ -125,7 +124,7 @@ class OptionsBase extends Process {
         this.root.addChildAt(this.title, 0);
         this.initControlLabel();
         var hSprite: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0);
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
         }
@@ -205,7 +204,6 @@ class OptionsBase extends Process {
             }
             var tw2: Tweenie = this.tw;
             _tween = tw2.create_(function(): Dynamic { return oldFlow.x; }, function(_setV: Dynamic) {
-        oldFlow.posChanged = true;
         oldFlow.x = cast(_setV, Float);
     }, null, oldFlow.x + (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0);
             _tween.onEnd = () -> {
@@ -246,16 +244,14 @@ class OptionsBase extends Process {
             } else {
                 var116 = hxd.Window.getInstance().get_width();
             }
-            mainFlow3.posChanged = true;
             mainFlow3.x = var116 * (comingFromChild ? -1 : 1);
             var tw3: Tweenie = this.tw;
             _tween = tw3.create_(function(): Dynamic { return this.mainFlow.x; }, function(_setV: Dynamic) {
         var arg0MainFlow: h2d.Flow = this.mainFlow;
-        arg0MainFlow.posChanged = true;
         arg0MainFlow.x = cast(_setV, Float);
     }, null, this.mainFlow.x + (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * (comingFromChild ? 1 : -1), TType.TBurnIn, 200.0);
         }
-        this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Left);
+        this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
         this.mainFlow.set_isVertical(true);
         this.mainFlow.set_minWidth(null);
         var mainFlow4: h2d.Flow = this.mainFlow;
@@ -303,9 +299,8 @@ class OptionsBase extends Process {
         }
         var var216: Float = this.get_pixelScale() * 20.0;
         var var224: Float = cast(v02, Float) * 0.01 * var211 + Std.int(var216);
-        mainFlow2.posChanged = true;
         mainFlow2.y = var224;
-        this.mainFlow.set_verticalAlign(h2d.FlowAlign.Top);
+        this.mainFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         var mainFlow6: h2d.Flow = this.mainFlow;
         var200 = (this.curSection == this.mainSection ? "op_spacingVertMain" : "op_spacingVertSub");
         var v06: Null<Float> = (cast Data.gui.byId.get(var200) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -334,7 +329,6 @@ class OptionsBase extends Process {
                 var268 = hxd.Window.getInstance().get_height();
             }
             var var280: Float = var263 * var268 + ((cast(this.mainFlow.maxHeight, Int) : Int) - this.mainFlow.get_outerHeight() >> 1);
-            mainFlow7.posChanged = true;
             mainFlow7.y = var280;
         }
         this.title.onResize();
@@ -342,7 +336,6 @@ class OptionsBase extends Process {
         var var286: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var title2: Text = this.title;
         var var296: Float = Std.int(var286 - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
-        title3.posChanged = true;
         title3.x = var296;
         var title4: Text = this.title;
         var bg5: BG = this.bg;
@@ -356,12 +349,10 @@ class OptionsBase extends Process {
         var title5: Text = this.title;
         var var319: Float = title5.get_textHeight() * title5.scaleY;
         var var327: Float = (cast(v07, Float) * 0.01 * var313 - Std.int(var319)) * 0.5;
-        title4.posChanged = true;
         title4.y = var327;
         if (this.bg.exceptionDeMerde) {
             var title6: Text = this.title;
             var var338: Float = title6.y + Std.int(this.get_pixelScale() * 5.0);
-            title6.posChanged = true;
             title6.y = var338;
         }
         var var356: OptionsSection;
@@ -416,7 +407,6 @@ class OptionsBase extends Process {
             this.tw.terminate_(function(): Dynamic return this.sliderScroller.y,
                 function(value: Dynamic): Void {
                     var sliderScroller2: HSprite = this.sliderScroller;
-                    sliderScroller2.posChanged = true;
                     sliderScroller2.y = cast(value, Float);
                 }, false);
             var sliderScroller2: HSprite = this.sliderScroller;
@@ -472,7 +462,6 @@ class OptionsBase extends Process {
                 
 
                 _tween = Tweenie.inlineL357(tw2, function(): Dynamic { return f.y; }, function(_setV: Dynamic) {
-        f.posChanged = true;
         f.y = cast(_setV, Float);
     }, null, var123, 200.0);
                 this.updateSelectionPos(true, prevWid);
@@ -495,7 +484,6 @@ class OptionsBase extends Process {
                     
 
                     _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return f.y; }, function(_setV: Dynamic) {
-        f.posChanged = true;
         f.y = cast(_setV, Float);
     }, null, var165, 200.0);
                     this.updateSelectionPos(true, prevWid);
@@ -515,7 +503,6 @@ class OptionsBase extends Process {
 
             _tween = Tweenie.inlineL357(tw4, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
     }, null, boxScrollerY + (hei2 + Std.int(var186) * 2) * -(newY / (f.get_outerHeight() - this.cbmpScroller.height)), 200.0);
             this.sliderScroller.set_visible(this.boxScroller.set_visible(f.get_outerHeight() > this.cbmpScroller.height));
@@ -532,7 +519,7 @@ class OptionsBase extends Process {
                 selection2.parent.removeChild(selection2);
             }
             var zzSmooth1: Null<Bool> = null;
-            var zzParent1: h2d.Object<Dynamic> = null;
+            var zzParent1: h2d.Object = null;
             var hSprite: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0);
             if (zzParent1 != null) {
                 zzParent1.addChild(hSprite);
@@ -555,7 +542,7 @@ class OptionsBase extends Process {
                     selection3.parent.removeChild(selection3);
                 }
                 var zzSmooth2: Null<Bool> = null;
-                var zzParent2: h2d.Object<Dynamic> = null;
+                var zzParent2: h2d.Object = null;
                 var hSprite2: HSprite = new HSprite(Assets.ui, "selectLeftRight", 0);
                 if (zzParent2 != null) {
                     zzParent2.addChild(hSprite2);
@@ -575,9 +562,7 @@ class OptionsBase extends Process {
         }
         var selection4: HSprite = this.selection;
         var pixelScale: Float = this.get_pixelScale();
-        selection4.posChanged = true;
         selection4.scaleX = pixelScale;
-        selection4.posChanged = true;
         selection4.scaleY = pixelScale;
         var var193: SpritePivot;
         var var206: SpriteLib;
@@ -610,11 +595,9 @@ class OptionsBase extends Process {
         }
         var selection6: HSprite = this.selection;
         var globalX: Float = this.widgets[this.curWidgetId].getGlobalX();
-        selection6.posChanged = true;
         selection6.x = globalX;
         var selection7: HSprite = this.selection;
         var globalY: Float = this.widgets[this.curWidgetId].getGlobalY();
-        selection7.posChanged = true;
         selection7.y = globalY;
     }
 
@@ -665,16 +648,14 @@ class OptionsBase extends Process {
         var var153: Int = paddingX - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2);
         var var157: Int = Std.int(this.get_pixelScale() * 20.0);
         var boxX: Float = var153 - var157;
-        boxScroller3.posChanged = true;
         boxScroller3.x = boxX;
-        boxScroller3.posChanged = true;
         boxScroller3.y = this.cbmpScroller.height * 0.05;
         }
         this.cbmpScroller.addChild(this.boxScroller);
         var var168: Null<Float> = 0.5;
         var var46: Null<Float> = 0.5;
         var zzSmooth3: Null<Bool> = null;
-        var cbmpScroller2: h2d.Object<Dynamic> = this.cbmpScroller;
+        var cbmpScroller2: h2d.Object = this.cbmpScroller;
         if (var46 == null) {
             var46 = 0.0;
         }
@@ -696,17 +677,13 @@ class OptionsBase extends Process {
         this.sliderScroller = hSprite;
         var sliderScroller2: HSprite = this.sliderScroller;
         var pixelScale: Float = this.get_pixelScale();
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleX = pixelScale;
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleY = pixelScale;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller4: UIBox = this.boxScroller;
         var var201: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
-        sliderScroller3.posChanged = true;
         sliderScroller3.x = var201;
-        sliderScroller3.posChanged = true;
         sliderScroller3.y = this.boxScroller.y;
         this.sliderScroller.set_visible(false);
         interactive.onWheel = function(e: hxd.Event) {
@@ -725,20 +702,17 @@ class OptionsBase extends Process {
             if (e.wheelDelta > 0.0) {
                 arg0ScrollerFlow = this.scrollerFlow;
                 var34 = arg0ScrollerFlow.y - Std.int(this.get_pixelScale() * 40.0);
-                arg0ScrollerFlow.posChanged = true;
                 arg0ScrollerFlow.y = var34;
             } else {
                 if (e.wheelDelta < 1.0) {
                     arg0ScrollerFlow2 = this.scrollerFlow;
                     var45 = arg0ScrollerFlow2.y + Std.int(this.get_pixelScale() * 40.0);
-                    arg0ScrollerFlow2.posChanged = true;
                     arg0ScrollerFlow2.y = var45;
                 }
             }
             var scrollerFlowY: Float = this.scrollerFlow.y;
             if (scrollerFlowY > 0.0) {
                 arg0ScrollerFlow3 = this.scrollerFlow;
-                arg0ScrollerFlow3.posChanged = true;
                 arg0ScrollerFlow3.y = 0.0;
             }
             var scrollerFlowY2: Float = this.scrollerFlow.y;
@@ -746,7 +720,6 @@ class OptionsBase extends Process {
                 arg0ScrollerFlow4 = this.scrollerFlow;
                 outerHeight2 = this.scrollerFlow.get_outerHeight();
                 cbmpScrollerHeight = this.cbmpScroller.height;
-                arg0ScrollerFlow4.posChanged = true;
                 arg0ScrollerFlow4.y = -outerHeight2 + cbmpScrollerHeight;
             }
             var arg0Tw: Tweenie = this.tw;
@@ -760,7 +733,6 @@ class OptionsBase extends Process {
 
             var _tween: Tween = Tweenie.inlineL357(arg0Tw, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
         }, null, boxScrollerY + (hei2 + Std.int(var74) * 2) * -(this.scrollerFlow.y / (this.scrollerFlow.get_outerHeight() - this.cbmpScroller.height)), 200.0);
             this.sliderScroller.set_visible(this.boxScroller.set_visible(false));
@@ -779,7 +751,7 @@ class OptionsBase extends Process {
     public function addSeparator(mainStr: String, parentFlow: h2d.Flow): Void {
         if (mainStr != null) {
             var text: Text = Assets.makeText(mainStr, null, true, parentFlow);
-            text.set_textAlign(h2d.Align.Center);
+            text.set_textAlign(h2d.Text.Align.Center);
             var var10: Int;
             var10 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width();
             text.maxWidthWanted = var10;
@@ -810,10 +782,8 @@ class OptionsBase extends Process {
         parentFlow.getProperties(line).paddingLeft = var52;
         parentFlow.getProperties(line).paddingTop = Std.int(this.get_pixelScale() * (mainStr != null ? -5.0 : 5.0));
         var var60: Float = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - parentFlow.getProperties(line).paddingLeft * 2;
-        line.posChanged = true;
         line.scaleX = var60;
         var pixelScale: Float = this.get_pixelScale();
-        line.posChanged = true;
         line.scaleY = pixelScale;
     }
 
@@ -879,9 +849,7 @@ class OptionsBase extends Process {
             bmp.smooth = zzSmooth5;
         }
         var pixelScale: Float = this.get_pixelScale();
-        bmp.posChanged = true;
         bmp.scaleX = pixelScale;
-        bmp.posChanged = true;
         bmp.scaleY = pixelScale;
         var subFlow: h2d.Flow = new h2d.Flow(optionWidget);
         subFlow.set_isVertical(true);
@@ -1055,9 +1023,7 @@ class OptionsBase extends Process {
         this.widgets.push(optionWidget);
         var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((defaultValue ? "radioButtonOn" : "radioButtonOff"), 0, 0.0, 0.0, null), optionWidget);
         var pixelScale: Float = this.get_pixelScale();
-        bitmap.posChanged = true;
         bitmap.scaleX = pixelScale;
-        bitmap.posChanged = true;
         bitmap.scaleY = pixelScale;
         if (subStr != null) {
             var subFlow: h2d.Flow = new h2d.Flow(optionWidget);
@@ -1098,9 +1064,7 @@ class OptionsBase extends Process {
         this.widgets.push(ow);
         var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((cast(disabled, Bool) ? "radioButtonOff" : "radioButtonOn"), 0, 0.0, 0.0, null), ow);
         var pixelScale: Float = this.get_pixelScale();
-        bitmap.posChanged = true;
         bitmap.scaleX = pixelScale;
-        bitmap.posChanged = true;
         bitmap.scaleY = pixelScale;
         var tf: Text = Assets.makeText(label, null, true, ow);
         tf.setLangCharset(charset);
@@ -1142,13 +1106,13 @@ class OptionsBase extends Process {
 
     public function addGamepadWidget(f: h2d.Flow, str: String, action: Int): Void {
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, f);
-        ow.set_verticalAlign(h2d.FlowAlign.Middle);
+        ow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         ow.selectionIsMiddle = true;
         ow.isInScroller = true;
         ow.set_paddingLeft(0);
         ow.set_minHeight(Std.int(this.get_pixelScale() * 18.0));
         var fName: h2d.Flow = new h2d.Flow(ow);
-        fName.set_horizontalAlign(h2d.FlowAlign.Right);
+        fName.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
         var var54: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         fName.set_minWidth(fName.set_maxWidth(var54 >> 1));
         fName.set_paddingRight(Std.int(this.get_pixelScale() * 30.0));
@@ -1184,13 +1148,11 @@ class OptionsBase extends Process {
             var globalX: Float = ow.getGlobalX();
             var pressText2: Text = this.pressText;
             var var77: Float = globalX - (Std.int(pressText2.get_textWidth() * pressText2.scaleX) >> 1);
-            pressText3.posChanged = true;
             pressText3.x = var77;
             var pressText4: Text = this.pressText;
             var globalY: Float = ow.getGlobalY();
             var pressText5: Text = this.pressText;
             var var94: Float = globalY - (Std.int(pressText5.get_textHeight() * pressText5.scaleY) >> 1);
-            pressText4.posChanged = true;
             pressText4.y = var94;
             var cd3: Cooldown = this.cd;
             cd3._setCd(293601280, 1.0, false, null);
@@ -1257,7 +1219,7 @@ class OptionsBase extends Process {
 
     public function addKeyboardWidget(f: h2d.Flow, cbmp: h2d.Mask, str: String, action: Int): Void {
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, f);
-        ow.set_verticalAlign(h2d.FlowAlign.Middle);
+        ow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         ow.set_enableInteractive(false);
         ow.isInScroller = true;
         ow.selectionIsMiddle = true;
@@ -1272,7 +1234,7 @@ class OptionsBase extends Process {
             var sf: h2d.Flow = new h2d.Flow(ow);
             sf.set_minWidth(sf.set_maxWidth(Std.int(wMax * 0.25)));
             sf.set_minHeight(ow.get_outerHeight());
-            sf.set_horizontalAlign(h2d.FlowAlign.Middle);
+            sf.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             var icon: ControlIcon = new ControlIcon(cast 0, cast 0, sf);
             icon.setKey(tool.MainKey.MK_Keyboard(key));
             var sub: { var f: h2d.Flow; var icon: ControlIcon; } = { f: sf, icon: icon };
@@ -1397,13 +1359,11 @@ class OptionsBase extends Process {
                 var globalX: Float = ow.getGlobalX();
                 var pressText2: Text = this.pressText;
                 var var83: Float = globalX - (Std.int(pressText2.get_textWidth() * pressText2.scaleX) >> 1);
-                pressText3.posChanged = true;
                 pressText3.x = var83;
                 var pressText4: Text = this.pressText;
                 var globalY: Float = ow.getGlobalY();
                 var pressText5: Text = this.pressText;
                 var var100: Float = globalY - (Std.int(pressText5.get_textHeight() * pressText5.scaleY) >> 1);
-                pressText4.posChanged = true;
                 pressText4.y = var100;
                 var cd3: Cooldown = this.cd;
                 cd3._setCd(293601280, 1.0, false, null);
@@ -1511,9 +1471,7 @@ class OptionsBase extends Process {
             slider.smooth = zzSmooth6;
         }
         var pixelScale: Float = this.get_pixelScale();
-        slider.posChanged = true;
         slider.scaleX = pixelScale;
-        slider.posChanged = true;
         slider.scaleY = pixelScale;
         subFlow.getProperties(slider).set_isAbsolute(true);
         optionWidget.reflow();
@@ -1525,7 +1483,6 @@ class OptionsBase extends Process {
         }
         {
             var pixelScale: Float = box.x + (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2) * ((v - minValue) / (maxValue - minValue));
-            slider.posChanged = true;
             slider.x = pixelScale;
         }
         if (showPercent) {
@@ -1703,9 +1660,7 @@ class OptionsBase extends Process {
         optionWidget.interactive.onRelease = optionWidget.interactive.onOut = function(e: hxd.Event): Void { mouseIsDown = false; };
         var var132: Float = box.x + (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2) * ((v - minValue) / (maxValue - minValue));
         var var145: Float = box.y + (box.hei + Std.int(box.padV * box.get_pixelScale()) * 2 >> 1);
-        slider.posChanged = true;
         slider.x = var132;
-        slider.posChanged = true;
         slider.y = var145;
         if (showPercent) {
             text.set_text(txtStr + "    " + (v * 100.0) + "%");
@@ -1829,17 +1784,17 @@ class OptionsBase extends Process {
             colorHSV.l = __lam0;
             onSliderUpdate();
         }, colorHSV.l, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
-        var hSg: h2d.TileGroup.ScaleGrid = hueSlider.find((o) -> Std.downcast(o, h2d.TileGroup.ScaleGrid));
+        var hSg: h2d.ScaleGrid = hueSlider.find((o) -> Std.downcast(o, h2d.ScaleGrid));
         if (hSg != null) {
             hueSliderShader = new ColorHueSlider(colorHSV, hSg.width, step);
             (cast hSg.addShader(hueSliderShader) : ColorHueSlider);
         }
-        var sSg: h2d.TileGroup.ScaleGrid = satSlider.find((o) -> Std.downcast(o, h2d.TileGroup.ScaleGrid));
+        var sSg: h2d.ScaleGrid = satSlider.find((o) -> Std.downcast(o, h2d.ScaleGrid));
         if (sSg != null) {
             satSliderShader = new ColorSatSlider(colorHSV, sSg.width, step);
             (cast sSg.addShader(satSliderShader) : ColorSatSlider);
         }
-        var vSg: h2d.TileGroup.ScaleGrid = valSlider.find((o) -> Std.downcast(o, h2d.TileGroup.ScaleGrid));
+        var vSg: h2d.ScaleGrid = valSlider.find((o) -> Std.downcast(o, h2d.ScaleGrid));
         if (vSg != null) {
             valSliderShader = new ColorValSlider(colorHSV, vSg.width, step);
             (cast vSg.addShader(valSliderShader) : ColorValSlider);
@@ -1865,9 +1820,7 @@ class OptionsBase extends Process {
             bmp.smooth = zzSmooth7;
         }
         var pixelScale: Float = this.get_pixelScale();
-        bmp.posChanged = true;
         bmp.scaleX = pixelScale;
-        bmp.posChanged = true;
         bmp.scaleY = pixelScale;
         var subFlow: h2d.Flow = new h2d.Flow(ow);
         subFlow.set_isVertical(true);
@@ -1906,7 +1859,7 @@ class OptionsBase extends Process {
         var i: Int = curEntry;
         var optionWidget: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
         optionWidget.isList = true;
-        optionWidget.set_verticalAlign(h2d.FlowAlign.Middle);
+        optionWidget.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         optionWidget.isInScroller = parentFlow != null;
         optionWidget.selectionIsMiddle = true;
         var flowName: h2d.Flow = new h2d.Flow(optionWidget);
@@ -1977,9 +1930,7 @@ class OptionsBase extends Process {
             arrowL.smooth = zzSmooth8;
         }
         var pixelScale: Float = this.get_pixelScale();
-        arrowL.posChanged = true;
         arrowL.scaleX = pixelScale;
-        arrowL.posChanged = true;
         arrowL.scaleY = pixelScale;
         var stateText: Text = Assets.makeText(texts[i], null, true, flowState);
         var rpGuiKey7 = "op_listArrowSpacing";
@@ -2017,9 +1968,7 @@ class OptionsBase extends Process {
             arrowR.smooth = zzSmooth9;
         }
         var pixelScale2: Float = this.get_pixelScale();
-        arrowR.posChanged = true;
         arrowR.scaleX = pixelScale2;
-        arrowR.posChanged = true;
         arrowR.scaleY = pixelScale2;
         if (offsetX != 0) {
             var var226: Int = Std.int(this.get_pixelScale() * offsetX);
@@ -2307,14 +2256,11 @@ class OptionsBase extends Process {
         this.bg.onResize();
         var selection2: HSprite = this.selection;
         var pixelScale: Float = this.get_pixelScale();
-        selection2.posChanged = true;
         selection2.scaleX = pixelScale;
-        selection2.posChanged = true;
         selection2.scaleY = pixelScale;
         this.setSection(this.curSection);
         if (this.scrollerFlow != null) {
             var scrollerFlow2: h2d.Flow = this.scrollerFlow;
-            scrollerFlow2.posChanged = true;
             scrollerFlow2.y = scrollY;
         }
         if (this.sliderScroller != null) {
@@ -2322,15 +2268,13 @@ class OptionsBase extends Process {
             var boxScrollerX: Float = this.boxScroller.x;
             var boxScroller2: UIBox = this.boxScroller;
             var var40: Float = boxScrollerX + (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2 >> 1);
-            sliderScroller2.posChanged = true;
             sliderScroller2.x = var40;
-            this.tw.terminate_(function(): Dynamic return this.sliderScroller.y, function(value: Dynamic): Void { var arg0SliderScroller: HSprite = this.sliderScroller; arg0SliderScroller.posChanged = true; arg0SliderScroller.y = cast(value, Float); }, false);
+            this.tw.terminate_(function(): Dynamic return this.sliderScroller.y, function(value: Dynamic): Void { var arg0SliderScroller: HSprite = this.sliderScroller; arg0SliderScroller.y = cast(value, Float); }, false);
             var sliderScroller3: HSprite = this.sliderScroller;
             var boxScrollerY: Float = this.boxScroller.y;
             var boxScroller3: UIBox = this.boxScroller;
             var var58: Float = boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2;
             var var64: Float = this.scrollerFlow.y / (this.scrollerFlow.get_outerHeight() - this.cbmpScroller.height);
-            sliderScroller3.posChanged = true;
             sliderScroller3.y = boxScrollerY + var58 * -var64;
         }
     }
@@ -2550,7 +2494,7 @@ class OptionsBase extends Process {
         var sf: h2d.Flow = new h2d.Flow((switch (ow) { case __ClosureCtx_23645.Ctx(__param, _, _, _): __param; }));
         sf.set_minWidth(sf.set_maxWidth(Std.int((switch (ow) { case __ClosureCtx_23645.Ctx(_, __param, _, _): __param; }) * 0.25)));
         sf.set_minHeight((switch (ow) { case __ClosureCtx_23645.Ctx(__param, _, _, _): __param; }).get_outerHeight());
-        sf.set_horizontalAlign(h2d.FlowAlign.Middle);
+        sf.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         var icon: ControlIcon = new ControlIcon(cast 0, cast 0, sf);
         icon.setKey(tool.MainKey.MK_Keyboard(wMax));
         var sub: { var f: h2d.Flow; var icon: ControlIcon; } = { f: sf, icon: icon };

@@ -8,8 +8,6 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 
 class ArenaEntrance extends LoreManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(ArenaEntrance);
-
     public function new(l: pr.Level, r: Room) {
         super(l, r);
     }
@@ -31,9 +29,7 @@ class ArenaEntrance extends LoreManager {
             if (null != null) {
                 cabinetClose.smooth = null;
             }
-            cabinetClose.posChanged = true;
             cabinetClose.x = cabinetSpr.x;
-            cabinetClose.posChanged = true;
             cabinetClose.y = cabinetSpr.y;
             this.level.scroller.addChildAt(cabinetClose, Const.DP_ROOM_WALLS);
             var var24: Null<Float> = 0.15;
@@ -63,9 +59,7 @@ class ArenaEntrance extends LoreManager {
             if (null != null) {
                 sprOff.smooth = null;
             }
-            sprOff.posChanged = true;
             sprOff.x = spr.x;
-            sprOff.posChanged = true;
             sprOff.y = spr.y;
             this.level.scroller.addChildAt(sprOff, Const.DP_ROOM_BACK_DECO);
             var var72: Null<Float> = 0.15;
@@ -92,9 +86,5 @@ class ArenaEntrance extends LoreManager {
             return false;
         }
         return true;
-    }
-
-    public override function getCLID(): Int {
-        return ArenaEntrance.__clid;
     }
 }

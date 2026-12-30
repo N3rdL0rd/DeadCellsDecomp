@@ -31,19 +31,11 @@ import ui.hud.Skill;
 import en.Active;
 @indexes("BackPack_Shield_Active", "bumpDown", "avoidLookTowardHero", "oilExp", "textPop", "inWater", "elecStun", "longGlobalShield", "resistNotif", "dealNoDamage", "superCharged", "laserBeam", "spinning", "smallDash", "drink", "tired", "lungeAttack", "defensiveStance", "pfReset", "onGroundRecent", "stopIntengible", "inCombat", "tempDeath", "popError", "keepOpen", "destroy", "ai", "lockCtrlSkill", "taunted", "aggrTeleportArrivalOnion", "eSpecialAtkLock", "land", "circCollIgnore", "contactHit", "rotorRunning", "teleJumping", "rotorHit", "aoeShockRunning", "aoeShockFx", "eliteAoeShockHit", "groundShockRunning", "groundShockFx", "eliteGroundShockHit", "fireflyCheck", "lockAi", "eCageLock", "eCageRunning", "eCageCharging", "eliteCloneInit", "disableEliteSkill", "eliteAnnounce", "threatAdded", "infectionGracePeriod", "eTeleportLock", "shieldPylonCheck", "shieldPylonLock", "eHorizLock", "eHorizRunning", "eHorizCharging", "eHorizHit", "poping", "slow", "oscillationLock", "alive", "charging", "switchDecide", "turboLock", "jump", "hellStomping", "stomping", "shine", "fixedCD", "checkSisters", "nextIsDash", "dashPhaseInterrupt", "introWait", "voteRunning", "introTween", "isArriving", "goIn", "goOut", "fury", "hitOverlap", "ctrlLockSkill", "death", "headSnakesCooldown", "waitTime", "ignoreLastStablePt", "goToScythe", "dashingToScythe", "noYumiGrab", "accountedInMobCount", "headLaser", "targetHeadLaser", "onHeroHeadLaser", "running", "open", "hiding", "rampage", "recoilDecay", "distortDecay", "invisDisp", "globalShieldFx", "necromancySparkleFx", "forcedInvisibility", "invisiblityEnd", "walking", "noRepeatSay", "keepSaying", "talking", "buffed", "pickOnTouchLock", "disableHidden", "isBeingDestroyed", "perkCooldown", "duration", "checkEternalHunger", "LeechBuffEnd", "notificationCD", "tierChangedAnounceCD", "autoTransformItem", "cooldownBeforeTransform", "ctrlLock", "casting", "risingImmunity", "rising", "fatalFalling", "fatalFallDmg", "landBraking", "inDeepWater", "dmgPop", "poisonHeal", "poisonHitTick", "bleedHitTick", "superBleedHitTick", "fireFx", "fireHitTick", "shockFx", "shockHitTick", "noSuperConductor", "noSuperConductorOnFirstTick", "electricityFx", "electricityHitTick", "rootBombTick", "permanentPoisonTick", "fWaterFx", "coldDmgHitTick", "oilFx", "wetFx", "powerFx", "moveUpdate", "leavePf", "aggrTeleportCheck", "aggrTeleportLock", "malaiseSpawnedMob", "eliteTeleportCheck", "resetQueue", "globalSkillCD", "rootRecoil", "inWall", "inWallTolerance", "inWallFix", "tempDeathRevive", "cineEliteAtkInterrupt", "delayedReveal", "importantTracking", "aoeApply", "fireInWater", "DDTouch", "imAChickenNow", "recentDmgPop", "critFeedback", "headMode", "gRepel", "tailLock", "recentlyThrown", "gTimer", "pickLock", "upArrowAffix", "blockDone", "tail", "backArrowAffix", "frontArrowAffix", "GlobalShieldOnUse", "shieldOnUseCooldown", "earlyComboWeaponLock", "earlyComboWeapon", "atkCycleLoss", "refusal", "runeUpdate", "shineTip", "delayGrav", "hit", "bounceOnce", "decay", "canUpdate", "wfx", "shake", "excited", "smoke", "softCapSuspended", "rollHit", "fx", "useLocked", "sawSecretRecently", "forcedInit", "first", "initDone", "recent", "expireOnce", "arrayGC", "radiusFx", "offFx", "helperFx", "autoTurn", "recentDarknessReduce", "patch", "moneyShine", "waterFxLock", "landedOnce", "leechBounce", "cblink", "unstuck", "deinterlace", "comboGold", "evolving", "landFx", "pickSound", "aoeCheck", "lightning", "activeSkillFailed", "arrowSalveAffix", "aiLocked", "targetChk", "tpToHero", "tJumpLock", "tailDelay", "slowFx", "eliteCageFx", "eliteFx", "linkFxTick", "risingFx", "riseFx", "tempDeathFx", "forceTelejump", "globalShieldHitTick", "blockedFx", "forceExistence", "greet", "doorCheck", "unlockedSomething", "flyTeleport", "globalCD", "initPopSpikeBall", "spawnMob", "disableCameraTracking", "emptyLittleTank", "jumpLock", "tubeFx", "groundShockFxBig", "groundShockFxSmall", "drop", "randomSteamCD", "randomSteam", "steamCureMachine", "crouching", "alliesShootLock", "fleeing", "smokeLand", "pokeAnnounce", "recentHeroWeaponHit", "recentGrenadeHit", "recentHeroCC", "recentHeroCCNotShield", "doorStuned", "bloodHitFx", "bleedFx", "imminentAtk", "bleedSfx", "poisonSfx", "fireSfx", "fleeFx", "recentContact", "handHooked", "rolling", "onion", "repos", "shield", "shieldTick", "lost", "auraFx", "fxAura", "bubbleFx", "lockCheck", "merchantMimicTransformation", "wait", "giveMoney", "initDelay", "colorUpdate", "upgradeFx", "tooExpensive", "startAutopick", "autopickStarted", "resetTpItems", "idleAnim", "idleAnimOn", "used", "updateMasterAttach", "wander", "friendlyFlee", "sideSwitch", "goBackIn", "isScreaming", "forceStop", "disable", "screamerSwordTick", "triggerLock", "suicide", "recentKill", "suicided", "damnedVigor", "bloodThirstLock", "shieldOnKillcd", "push", "cadaverExp", "curseEndSound", "resurrectDelay", "ressurectDelayAfterBurst", "beforeSoulLoadFx", "atkLock", "linkFx", "trackParent", "delayedMorph", "announceMorphOnce", "life", "postFall", "postDisable", "speak", "soundWaveFx", "soundWaveFxUpdate", "preventDeath", "walkBounceJumping", "sicklesWait", "mainSkillLock", "active", "cooldown", "diveAttackOrJumpDownDoubleTap", "diveHit", "diveAttackOrJumpDownHeldLock", "diveAttackOrJumpDownHeld", "wasOnGround", "climbLock", "perfectDodge", "playPerfectDodgeFX", "apply", "anticipateDodge", "bombDodge", "waitMove", "appearing", "scytheCombo", "scytheComboHit", "initPos", "bsadDeleteScytheFx", "bsauDeleteScytheFx", "shootingSouls", "suddenDeath", "isFakingDeath", "isTrainingRespawning", "noUpdate", "lifeFeedback", "NoLauncherAchievement", "killedMushroomBoi", "drifting", "cantControlMob", "interactionCooldown", "waitToMove", "cycle", "pullBombInitialGrab", "PullBombBlink", "openPF", "close", "dookuNextPhaseInstant", "firstLock", "reincarnate", "hDrip", "recentScarfPush", "recentStart", "autoUse", "noTip", "ignoreFatalFalls", "refuseChatMessage", "chickenHealReq", "exponentialWait", "parallelNewSubscriber", "newSubscriber", "still", "tingle", "tingleSound", "respawn", "shouldFatalFallTpHigher", "flying", "fxBlood", #if deadcells_windows "flies", "chickenJumpOffScreen", "startOffToOn", "fadePulse" #else "chickenJumpOffScreen", "startOffToOn", "fadePulse", "flies" #end, "wormShake", "droneFlicker", "openShining", "dropBlueprint", "dropContent", "dropMob", "priceUpdate", "lightFlicker", "oreShine", "delayedHatch", "gibDrop", "spawn", "dance", "chatted", "autoChat", "cured", "shaking", "metOnce", "dropLoot", "lockControl", "part", "twitchIconBlink", "portalFx", "keepTalking", "closeOnce", "using", "triggered", "spamLimit", "openShineFx", "itemFloat", "announce", "rumble", "shineFx", "pushed", "light", "triggerCD", "ballHit", "broken", "bloodTail", "pfClose", "pfOpen", "closePF", "overlapElevator", "onElevator", "stopPaws", "movingCD", "winkingCD", "evolved", "hitSomething", "wallFx", "ignore", "snapMaintain", "magicSwitch", "warnFx", "readyFx", "shoot", "lavaFx", "newBomb", "triggerOnce", "warn", "aboutOnce", "changeChainFrame", "lWallHit", "cyclePreview", "previewWallFx", "chargeFx", "startCyclePreview", "bloodTail0", "blood0", "bloodTail1", "blood1", "blood", "check", "spout", "colFx", "homHit", "heroHit", "speech", "cineStarted", "hasChatted", "talked", "lockUI", "headFxTick", "particleTick", "headFlash", "headTailFx", "taunt", "ignoreVignette", "kill", "dashTrail", "prepareTeleJump", "deactivated", "tpAway", "tpAwayFromHero", "noChaseTpAway", "tickAmazonSwitch", "waitForNextAmazonAttack", "tickAmazonSwitchdeactivated", "tpInsideRoom", "tpInsideBossRoom", "teleport", "queenDeathProtection", "furyCooldown", "cineStomp", "lock", "delayedTrigger", "fxTrigger", "swiping", "laserVise", "doubleStomping", "shooting", "prepareDoubleStomp", "bulletHell", "track", "airControlAvail", "airControlBlocker", "wingsJump", "wingHit", "quickDown", "wingsDodgeFx", "ammoTip", "suspendAutoAim", "grenadeAffix", "autoAmmoRefillLock", "autoAmmoRefillTick", "hitBatDlcp", "talk", "done", "lockedFx", "autoOpen", "whfx", "shower", "noZDoor", "interactionRetryCd", "isClone", "risingEliteFx", "retryCooldown", "cineRotation", "chainWobble", "straighten", "bridgeMoveStart", "sparksFx", "fireStart", "startOnToOff", "CrowSpawningCD", "FlyingCrowHit", "dripLeft", "dripRight", "glow", "pileShake", "comingBack", "isInControl", "dashing", "reincarnateComeBack", "holdJumpLock", "shieldFx", "fire", "giftTalk", "use", "dropKey", "convulse", "gag", "curse", "afraidFx", "topShake", "topShaking", "jumpX", "lastCatReact", "clawFury", "chargingClawFury", "canChainAtkB", "noAttach", "jumpToParent", "catClawCd", "chickPicking", "delayedDir", "gravityLock", "chickPickLock", "atkCheck", "jumping", "jumpOnion", "dirLocked", "moveLock", "jumpThroughUp", "backpackHitCD", "dodgeOnion", "tentacleWhipPulling", "dodgeInMob", "reduceInfection", "quickHealShieldCd", "flaskError", "callHeal", "healTip", "wallGrabLock", "wallClimbMomentum", "wallRunOnionSkin", "noDodgeCancel", "noVolte", "perfectDodgeTick", "noCombatCD", "quickSwordCombo", "recentRevengeHit", "rapierParryCrit", "bowAutoFire", "bowMaintain", "lightningWeapon", "lightningStun", "fireThrowTick", "flameThrowAffix", "fireThrowFx", "fireThrowLight", "perfectHalberdHitDelay", "perfectHalberdRecentHit", "tickScytheHitRight", "tickScytheHitLeft", "crowbarCrit", "customWoodClubAutoTransform", "goldDaggerCrit", "spinHit", "snakeSwordCycle", "snakeSwordCritTime", "lifeSpan", "punchlineCD", "petDie", "noTalking", "teleporting", "specialAtk", "tentacleWhipPunching", "hotOilSword", "touchGround", "noCharge", "chargedByAdeleScytheGhost", "noContactExplosion", "waitTrigger", "attackSpeedCombo", "pressToggleShield$permanentId", "alucardShieldCrit", "shieldLockPenalty", "swapCrit", "flyingPageFx", "resetChain", "WiggleChainHit", "retrieved", "stay", "lifeTime", "hit_", "laserGlaiveFreeze", "onionS", "dashHit", "cliffClimbing", "spinFx", "SeismicDiveAttack", "StompInProgress", "PreparingSeismicStomp", "stompProgress", "stompHit", "fxOnionSkinFalling", "queenRapierStrike", "hitByWreckingBallDirectStrike", "weaponLock", "detachEntity", "handHookDragDelay", "lifeLimit", "capturedByQueen", "queenDying", "throwingCardsDeath", "lockTridentCharge", "unlockTridentChargeLoad", "lockTridentChargeTurn", "tridentBump", "tridentHitFx", "disabledTracking", "pureNailCooldown", "placedTombstone", "hover", "tombstoneDoomed", "glasDamage", "checkTombstoneStatuses", "tombstoneGroundImpactCamShake", "onionSkinFall", "naturalEase", "lanternHitMarked", "lockAppearance", "magicSalveRecentTarget", "rapidFireDeadZone", "lockHoldToAttack", "atkCycleLossShared", "parryBladeCrit", "canPunch", "hitFromTentaclePunching", "shockwave", "beheHammerNova", "tick", "recentFrostBlast", "FireVacuumTick", "recentThunderParry", "thunderShieldZap", "thunderShieldZapZone", "holdShieldTick", "holdShieldHit", "holdShieldOnce", "holdShieldCharging", "holdShieldHitSfx", "holdShieldFx", "refillLock", "holdShieldWarn", "22", "greedShield", "rampartBubble", "beforeWarnEndRampartBubble", "warnEndRampartBubble", "warnEndRampartBubbleTick", "dashShieldHit", "warriorShieldRecentMelee", "iceGrenLock", "instantReturn", "blink", "axeRoot", "obstacle", "recentComeBack", "executeFromBackpack", "repeaterRootFx", "trail", "explosiveXboxMeleeHit", "crossBowCrit", "preciseBowFx", "sweetSpotFx", "dashSwordCrit", "rapierRollCrit", "retiarusCaltrops", "spearForceCrit", "spearDeathReset", "godSlayerBuff", "despawnCD", "explode", "friendlyHardyBumped", "sacrifice", "eyeShine", "dancing", "forceRunAnim", "repelGrenades", "shieldFxTick", "blinkPhase", "hDripTick", "subscriberFx", "subscriberOnion", "speedOnion", "wallOnion", "heroTakeDamage", "appliedDamnedVigor", "consummation", "combatRun", "lastHitStun", "fxConsume", "dropCell", "dying", "dyingMove", "soulShot", "screaming", "initAnim", "keyDropped", "wtfACat", "noWtf", "waitForSprChange", "headPreview", "justChangeSpr", "fxTick", "magmaTouchDamage", "justRespawned", "pfSpawned", "alterTick", "dead", "lerpingGlowColor", "init", "throwingRock", "fireBall", "pickNewTarget", "screenFlight", "feedback", "attachPlayerToHand", "otStalactite", "touchDamage", "dookuHeadLaserFx", "laserDamage", "laserWarn", "throwFireBall", "grabHealTick", "dBatVolleyTouched", "doFallingRocks", "fallingRocks", "intengibleAffect", "dookuNextPhase", "startShake", "combatTaunt", "VKTaunt", "catTaunt", "heroBatTaunt", "noTouch", "stepIdle", "onionSkin", "arrowHit", "unlockAnim", "medusaLook", "lookShockwave", "ignore${e.id}", "rushing", "sRushing", "triedTelejump", "rushHit", "repeled", "wokeUp", "angLock", "fxHit", "skillHooked", "postCharge", "chargeHit", "runAway", "fxSmoke", "jumpAtk", "turbo", "wanderPt", "batBlink", "walkBouncePrepare", "jumpingAway", "parryFx", "wakePfMobs", "run", "HitGoldPile", "noBounce", "noCollide", "createMushroom", "notReadyBounce", "endShuriken", "circleShuriken", "levelUpRadius", "stopLU", "frontEnd", "healing", "ot", "recentContactBy", "shuriken", "beatenLightning", "suspension", "disappear", "recentContactByBS", "willDisappear", "radiusDmg", "popBSOnPlayer", "popBSRandom", "otRadiusSword", "fxberserkDashSpark", "tickLightning", "healingFx", "waterFx", "craycrayEyes", "hitSocket", "blinkSocket", "ViewportTrack", "tailPoison", "harvest", "MamaTickHarvest", "dontBlink", "changeSideFx", "impaleCharge", "impaleCharge2", "spikeHit", "blazeArmor", "delayedKill", "onBlazeArmor", "beheNova", "screamBump", "dotBlazeArmor", "fxBlaze", "parrying", "chargePause", "stompRaising", "stompFlash", "shieldChargeFx", "chargingRootResist", "grenFx", "fxStones", "flashbang", "stayOut", "bombLand", "rotate", "waitFx", "warnCircle", "disableShoot", "fshield", "sparks", "outFx", "blinkWarn", "sidePf", "zoneRecal", "bossCharge", "locateTip", "draggedByAnchor", "canAttack", "autoDestroy", "invulnerability", "checkRevive", "fxTorchSoulTick", "walkFx", "walkSound", "loop", "eyeFx", "finishedDash", "noVictimSeek", "grabLimit", "atk", "snakeTeleportAttack", "slashHit", "hurlerBarrel", "activeBlink", "instableFX", "countdown", "hiddenSmoke", "ratWalk", "turnAround", "swapLock", "dashFx", "blocking", "smokeFx", "blockedRecently", "oneBodySlamSFX", "dripFx", "manualFx", "jumpOver", "chargeAtk", "carnivorousPlantHit", "carnivorousPlantBump", "delayClosing", "noParentCheck", "sickleTimeLimit", "disabled", "spawnSpiker", "smog", "cantInterruptSkill", "hoeEnd", "forkStuck", "comeBackCeiling", "atkSickleA", "loadSickle", "endAirSickle", "shovelDelay", "shovelUp", "addLigament", "isHittableTimer", "throwSpores", "isAngryIntroAnimEnd", "attackPitchFork", "loadWateringCan", "wateringCan", "shovelAppear", "shovelAtk", "sporeAtk", "endLanding", "shovelDisappear", "shovelMiddleDisappear", "turnBackLookAtHero", "isAngryLoopEnd", "fallFloorFromLigament", "shovelEndAppear", "jumpLoad", "burrying", "dig", "burriedRun", "loadJumpSickle", "airSickle", "jumpSickle", "prepareAirSickle", "loadAirSickle", "dezoom", "wateringAnticipation", "rootSpiked", "step", "shovelAppear2", "charge", "chargeAsap", "cancelHide", "jumpBack", "toIdle", "dodgedCharge", "endStroke", "dirtSpout", "endSweeping", "chargeLaserBeam", "tickLaser", "giantNova", "delayedRocks", "spikeBlink", "blockedBlink", "tailFx", "dmg", "groundFx", "emitShield", "coolDown", "allowJump3", "dodging", "queueOnLand", "dodgeFx", "jumpFx", "defending", "turnAnnounce", "freeBomb", "noSparks", "offDir", "deinterlaceBat", "wakeLock", "allowCharge2", "allowCharge3", "switching", "keepDir", "backDash", "autoChange", "targetLock", "recentHit", "bite", "fxLightning", "skullWallHit", "blinking", "bookShaking", "fxBookRune", "bookLocked", "orbFx", "blinkOnion", "mainOnion", "shootLock", "shootStart", "grenadeWarn", "deathGiftHit", "flee", "swap", "shocking", "glowChanged", "sflash", "shockDmg", "fxShock", "ark", "opportunity", "crawlLock", "avoiding", "blockTeleport", "wantToFlee", "teleportCheck", "wasTriggered", "attacking", "atkTick", "slash2Hit", "sawHero", "pop", "wallKill", "stepJump", "fxTailLine", "countered", "warmUp", "idling", "recentShieldHit", "landed", "heavyJumpHit", "randIdleLock", "heavyStompHit", "recentPylonHit", "lighTick", "otDashing", "melee", "noDamageFromOtherArrow", "shootTick", "recentAtkLock", "airShootLock", "targetTracking", "alliesFlightLock", "demonHoverTime", "stunOnTouch", "landTracking", "shootTracking", "flyToShoot", "dirUpdate", "swapping", "swapFx", "prepare", "jumpingAttack", "backpackHoldedRangedExecute", "fxHeadPopCrowbar", "recentBackpackRoll", "BackPack_Melee_Active", "backpackRollMeleeHitCheck", "collectorSpinning", "cast", "preventCatch", "justSplitted", "heroTouch", "tWall", "tCeil", "tGround", "dmgAura", "destructionByQueen", "failedBlink", "orbAlive", "unlock", "dashedRight", "dashedLeft", "calling", "setArmor", "chargingCollectorSpin", "detonate", "ingulgenceHit", "rightBow", "leftBow", "hitAgain", "bat", "lightningRod", "answer", "answerEcho", "enableGravityBack", "dashedThrough", "backDashedThrough", "fxOnionSkin", "fxTornado", "groundDirt", "waitForShark", "sharknado", "tickRepel", "pause", "orbStun", "poisonAffixAdd", "bleedAffixAdd", "fireAffixAdd", "shareDmgFx", "rootTrapBuffLimit", "bowMarkLimit", "mainFx", "owlTarget", "owlTargetId", "avoidSameTarget", "picking", "firing", "teslaCoilHit", "teslaCoilRandomBoltFX", "teslaCoilCircleBoltFX", "CrusherThawTick", "shakeX", "shakeY", "firingFx", "bounds", "floatLimit", "recentShoot", "depleted", "bump", "endAnim", "holyDot", "fxHolyFire", "ballFx", "magnetFx", "fxBackDashDir", "longPressAnim", "longPress", "longPressed", "autoHit", "activeSkill", "skillWarn", "manualRemoval", "ladderLock", "climbTurbo", "climbPush", "forceLadderSnap", "nearRecently", "delayGrowHitbox", "rallyEffectMaintain", "wallMaintain", "wallGravity", "wallPush", "climbSound", "hopUp", "fireDodge", "fireFeet", "perkAmmoPlantedDamageTick", "upTilt", "downTilt", "aspectToxinLoverHeal", "bloodDrop", "invisCounterTick", "AdeleScytheShieldFx", "grenadeRepel", "lightAoeAffix", "bloodThirstTick", "darknessHit", "runStart", "spinnedThrough", "endBlink", "infectFx", "stuck", "renderOnce", "notif", "ignoreShieldBuff", "shieldHeal", "cdrCritLimit", "leechAffix", "leechBuffCd", "P_CDR_Locked_CD", "bleedPerkLimit", "firstHitDealtAlready", "infectIncLimit", "suddenDeathComboProtection", "handSmokeFx", "noThrowDmgOnce", "fatalFallRepop", "marioBump", "blinked", "behindDoor", "outOfBossRoomWait", "justTpInsideBossRoom", "ArrivalOnion", "stompAttack", "hitDiveServant", "drinkPotion", "noReset", "fleeDuringChase", "potionDesyncTime", "endOfBossFightTpEnd", "fireRestart", "nextSkill", "wantCcAttack", "nextIsDashFromHeroAir", "wallLandCd", "hitFromFire", "restStart", "rest", "waitTp", "telejump", "dashModePhase", "attackSwitch", "noStateAnim", "waitBeforeDistAttack", "checkMissedCc", "pullbackEnd", "hitBallServante", "customFx", "firstBounce", "fxTail", "hitLimit", "bTail", "hitWall", "offGround", "levelUp", "megaSpikesShoot", "megaSpikesShootTtclWaitTime", "tickDirtSpout", "globalAttackCD", "moveAI", "spikesShoot", "fxAnchor", "spikesIn", "shock", "dashAtkFx", "shootSpikesAtkFx", "ttclBRCooldown", "beholderDashHit", "slime", "blindEyeSearch", "testCooldown", "hasTarget", "opening", "stalactitePopped", "chargeBulletGrid_", "fxEye", "giantLava", "screamShake", "screemWave", "spoke", "eyePoppedOut", "chargeSuper_", "giantSwipe", "giantStomp", "swipingShake", "otGiant", "swipingFx", "chargingSuperShake", "shootGridShake", "tick_", "spark", "playUpFx", "elevatorHit", "fireWallTick", "fxFireWall", "popSpikeBall", "endPopSpikeBall", "collectorSpikeBallHit", "bigStompSkillChargeFx", "firstDash", "smallDashAttack", "collectorSmallDashHit", "collectorChargeLaserBeam", "lockAnim", "waitBeforeGoUp", "fxSwitchPhase", "cdEnergyBall", "backToFight", "spinTick", "spawnBomb", "diving", "landSquash", "diveFx", "jetpackFx", "jetpackSmoke", "maintainUndercover", "isTrackingForDive", "flightLock", "bomberDiveHit", "stepMoving", "mobHit", "lungeAttackCanHit", "queenDashAttackHit", "captureSmokeFxTick", "delayBreach", "sayFallLine", "dangerBlink", "removeRoot", "jumpOnionSkin", "defensiveStanceEnd", "fatalFallDeath", "cancelJump", "noHeadFx", "jumpOnionSkinTick", "handSmokeFxTick", "tip", "itemChk", "doubleJump", "dive", "hopLock", "victimChk", "maintainRoot", "miscEntChk", "chainFx", "timerUp") class Cooldown implements hxbit.Serializable {
     public static var INDEXES: Array<String>;
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.Cooldown);
-
-    public var cdList: Array<tool.Cooldown.CdInst>;
-    public var baseFps: Float;
+    @:s public var cdList: Array<CdInst>;
+    @:s public var baseFps: Float;
     public var onComplete: ((String, Int) -> Void);
-    public var fastCheck: haxe.ds.IntMap<tool.Cooldown.CdInst>;
-    public var __uid: Int;
-
+    public var fastCheck: haxe.ds.IntMap<CdInst>;
     public function new(fps: Float, onComplete: ((String, Int) -> Void)) {
-        var var8: Int = hxbit.Serializer.SEQ << 24;
-        var var11: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var11;
-        this.__uid = var8 | var11;
         this.cdList = new Array();
         this.baseFps = fps;
         this.init(onComplete);
@@ -59,7 +51,7 @@ import en.Active;
             tool.Cooldown.INDEXES = var15;
         }
         this.onComplete = onComplete;
-        this.fastCheck = new haxe.ds.IntMap<tool.Cooldown.CdInst>();
+        this.fastCheck = new haxe.ds.IntMap<CdInst>();
         for (cd in this.cdList) {
             this.fastCheck.set(cd.k, cd);
         }
@@ -68,7 +60,7 @@ import en.Active;
     public function update(dt: Float): Void {
         var i: Int = 0;
         while (i < this.cdList.length) {
-            var cd: tool.Cooldown.CdInst;
+            var cd: CdInst;
             cd = this.cdList[i];
             cd.frames -= dt;
             if (cd.frames <= 0.0) {
@@ -92,122 +84,17 @@ import en.Active;
     }
 
     public function _getRatio(k: Int): Float {
-        var get2: tool.Cooldown.CdInst = this.fastCheck.get(k);
+        var get2: CdInst = this.fastCheck.get(k);
         var max: Float = (get2 == null ? 0.0 : get2.initial);
         if (max <= 0.0) {
             return 0.0;
         }
-        var get3: tool.Cooldown.CdInst = this.fastCheck.get(k);
+        var get3: CdInst = this.fastCheck.get(k);
         var var11: Float = (get3 == null ? 0.0 : get3.frames);
         return var11 / max;
     }
 
-    public function getCLID(): Int {
-        return tool.Cooldown.__clid;
-    }
-
-    public function serialize(__ctx: hxbit.Serializer): Void {
-        var cdList2: Array<tool.Cooldown.CdInst> = cast this.cdList;
-        if (cdList2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var var24: Int = cdList2.length + 1;
-            if (var24 >= 0 && var24 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var24;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var24);
-                @:privateAccess out5.pos += 4;
-            }
-            for (var11 in cdList2) {
-                __ctx.addKnownRef(var11);
-            }
-        }
-        var baseFps2: Float = this.baseFps;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), baseFps2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, baseFps2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-    }
-
-    public function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = new hxbit.Schema();
-        schema.fieldsNames.push("cdList");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("tool._Cooldown.CdInst") : Dynamic)));
-        schema.fieldsNames.push("baseFps");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(tool.Cooldown.__clid);
-        return schema;
-    }
-
-    public function unserializeInit(): Void {
-    }
-
-    public function unserialize(__ctx: hxbit.Serializer): Void {
-        var var20: Int = __ctx.input.get(__ctx.inPos++);
-        if (var20 == 128) {
-            var20 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var8: Array<tool.Cooldown.CdInst>;
-        if (var20 == 0) {
-            var8 = null;
-        } else {
-            var8 = [];
-            var20--;
-            for (var11 in 0...var20) {
-                var e0: tool.Cooldown.CdInst;
-                e0 = (cast __ctx.getRef(tool.Cooldown.CdInst, tool.Cooldown.CdInst.__clid) : tool.Cooldown.CdInst);
-                var8[var11] = e0;
-            }
-        }
-        this.cdList = var8;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.baseFps = float;
-    }
-
-    public static inline function inlineL243(v0: Float, v1: Float, v2: tool.Cooldown, v3: Int): Float {
+    @:extern public static inline function inlineL243(v0: Float, v1: Float, v2: tool.Cooldown, v3: Int): Float {
         return v0 + v1 * v2._getRatio(v3);
     }
 
@@ -221,7 +108,7 @@ import en.Active;
 
     public inline function _setF(k: Int, frames: Float, onlyIfLonger: Bool): Void {
         frames = Math.ffloor(frames * 1000.0) / 1000.0;
-        var inst: tool.Cooldown.CdInst = this.fastCheck.get(k);
+        var inst: CdInst = this.fastCheck.get(k);
         if (inst != null && frames < inst.frames && onlyIfLonger) {
             return;
         }
@@ -235,7 +122,7 @@ import en.Active;
             if (inst != null) {
                 inst.frames = frames;
             } else {
-                var ci: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(k, frames);
+                var ci: CdInst = new CdInst(k, frames);
                 this.fastCheck.set(k, ci);
                 this.cdList.push(ci);
             }
@@ -251,7 +138,7 @@ import en.Active;
     }
 
     public inline function _unsetK(k: Int): Void {
-        var inst: tool.Cooldown.CdInst = this.fastCheck.get(k);
+        var inst: CdInst = this.fastCheck.get(k);
         if (inst != null) {
             this.cdList.remove(inst);
             inst.frames = 0.0;
@@ -262,7 +149,7 @@ import en.Active;
 
 
 enum __ClosureCtx_13065 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.GoldenBatKamikaze);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.GoldenBatKamikaze);
 }
 
 
@@ -304,7 +191,7 @@ enum __ClosureCtx_11316 {
 
 
 enum __ClosureCtx_13756 {
-    Ctx(arg0: en.mob.S_Cat, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; });
+    Ctx(arg0: en.mob.S_Cat, arg1: Rows.MobSkillRow);
 }
 
 enum __ClosureCtx_13761 {
@@ -317,7 +204,7 @@ enum __ClosureCtx_13763 {
 
 
 enum __ClosureCtx_12341 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.BatKamikaze);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.BatKamikaze);
 }
 
 
@@ -448,7 +335,7 @@ enum __ClosureCtx_14185 {
 
 
 enum __ClosureCtx_12672 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.CastleKnight);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.CastleKnight);
 }
 
 
@@ -471,16 +358,16 @@ enum __ClosureCtx_12637 {
 
 
 enum __ClosureCtx_12902 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.Earthquaker);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Earthquaker);
 }
 
 
 enum __ClosureCtx_12944 {
-    Ctx(arg0: en.mob.Enforcer, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.skill.OldMobSkill);
+    Ctx(arg0: en.mob.Enforcer, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill);
 }
 
 enum __ClosureCtx_12948 {
-    Ctx(arg0: Bool, arg1: en.mob.Enforcer, arg2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; });
+    Ctx(arg0: Bool, arg1: en.mob.Enforcer, arg2: Rows.MobSkillRow);
 }
 
 
@@ -491,24 +378,24 @@ enum __ClosureCtx_13886 {
 
 
 enum __ClosureCtx_13225 {
-    Ctx(arg0: en.mob.Hurler, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; });
+    Ctx(arg0: en.mob.Hurler, arg1: Rows.MobSkillRow);
 }
 
 
 enum __ClosureCtx_13367 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.LeapingDuelyst);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.LeapingDuelyst);
 }
 
 
 enum __ClosureCtx_13460 {
-    Ctx(arg0: OldSkill, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: en.mob.Merman);
+    Ctx(arg0: OldSkill, arg1: Rows.MobSkillRow, arg2: en.mob.Merman);
 }
 
 
 
 
 enum __ClosureCtx_14200 {
-    Ctx(arg0: Array<Int>, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.skill.OldMobSkill, arg3: en.mob.Stomper);
+    Ctx(arg0: Array<Int>, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill, arg3: en.mob.Stomper);
 }
 
 
@@ -581,13 +468,13 @@ enum __ClosureCtx_11708 {
 
 
 enum __ClosureCtx_13405 {
-    Ctx(arg0: Array<Dynamic>, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.skill.OldMobSkill, arg3: en.mob.Mage360);
+    Ctx(arg0: Array<Dynamic>, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill, arg3: en.mob.Mage360);
 }
 
 
 
 enum __ClosureCtx_12219 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.Archer);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Archer);
 }
 
 
@@ -598,7 +485,7 @@ enum __ClosureCtx_12511 {
 
 
 enum __ClosureCtx_12588 {
-    Ctx(arg0: en.mob.BootlegSwordsman, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; });
+    Ctx(arg0: en.mob.BootlegSwordsman, arg1: Rows.MobSkillRow);
 }
 
 
@@ -613,7 +500,7 @@ enum __ClosureCtx_12692 {
 
 
 enum __ClosureCtx_12740 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.CrossbowMan);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.CrossbowMan);
 }
 
 enum __ClosureCtx_12757 {
@@ -628,7 +515,7 @@ enum __ClosureCtx_12759 {
 
 
 enum __ClosureCtx_13126 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: en.mob.Hammer);
+    Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.Hammer);
 }
 
 
@@ -638,19 +525,19 @@ enum __ClosureCtx_13678 {
 }
 
 enum __ClosureCtx_13686 {
-    Ctx(arg0: String, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: en.mob.Rampager);
+    Ctx(arg0: String, arg1: Rows.MobSkillRow, arg2: en.mob.Rampager);
 }
 
 
 
 
 enum __ClosureCtx_13706 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.Rat);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Rat);
 }
 
 
 enum __ClosureCtx_14183 {
-    Ctx(arg0: en.mob.StompSkeleton, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.skill.OldMobSkill);
+    Ctx(arg0: en.mob.StompSkeleton, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill);
 }
 
 
@@ -721,38 +608,38 @@ enum __ClosureCtx_11276 {
 
 
 enum __ClosureCtx_12192 {
-    Ctx(arg0: Array<Int>, arg1: Array<Dynamic>, arg2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg3: tool.skill.OldMobSkill, arg4: en.mob.Arbiter);
+    Ctx(arg0: Array<Int>, arg1: Array<Dynamic>, arg2: Rows.MobSkillRow, arg3: tool.skill.OldMobSkill, arg4: en.mob.Arbiter);
 }
 
 enum __ClosureCtx_12199 {
-    Ctx(arg0: Array<Int>, arg1: Array<Float>, arg2: Array<Dynamic>, arg3: en.mob.Arbiter, arg4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg5: tool.skill.OldMobSkill);
+    Ctx(arg0: Array<Int>, arg1: Array<Float>, arg2: Array<Dynamic>, arg3: en.mob.Arbiter, arg4: Rows.MobSkillRow, arg5: tool.skill.OldMobSkill);
 }
 
 
 
 enum __ClosureCtx_12498 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: en.mob.BonePillar);
+    Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.BonePillar);
 }
 
 
 
 enum __ClosureCtx_12972 {
-    Ctx(arg0: en.mob.FatZombie, arg1: Array<Float>, arg2: Array<Float>, arg3: Array<Float>, arg4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg5: tool.skill.OldMobSkill);
+    Ctx(arg0: en.mob.FatZombie, arg1: Array<Float>, arg2: Array<Float>, arg3: Array<Float>, arg4: Rows.MobSkillRow, arg5: tool.skill.OldMobSkill);
 }
 
 enum __ClosureCtx_12976 {
-    Ctx(arg0: en.mob.FatZombie, arg1: Array<Float>, arg2: Array<Float>, arg3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg4: tool.skill.OldMobSkill, arg5: Null<Float>);
+    Ctx(arg0: en.mob.FatZombie, arg1: Array<Float>, arg2: Array<Float>, arg3: Rows.MobSkillRow, arg4: tool.skill.OldMobSkill, arg5: Null<Float>);
 }
 
 enum __ClosureCtx_12979 {
-    Ctx(arg0: en.mob.FatZombie, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.skill.OldMobSkill, arg3: Array<Int>);
+    Ctx(arg0: en.mob.FatZombie, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill, arg3: Array<Int>);
 }
 
 
 
 
 enum __ClosureCtx_13472 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.Mimic);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Mimic);
 }
 
 enum __ClosureCtx_13483 {
@@ -775,12 +662,12 @@ enum __ClosureCtx_13935 {
 }
 
 enum __ClosureCtx_13941 {
-    Ctx(arg0: en.mob.Scorpio, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.atk.AttackData);
+    Ctx(arg0: en.mob.Scorpio, arg1: Rows.MobSkillRow, arg2: tool.atk.AttackData);
 }
 
 
 enum __ClosureCtx_14046 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.Shocker);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Shocker);
 }
 
 
@@ -836,15 +723,15 @@ enum __ClosureCtx_6897 {
 
 
 enum __ClosureCtx_14132 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: hxd.res.Sound, arg2: en.mob.SpikedSatyr);
+    Ctx(arg0: Rows.MobSkillRow, arg1: hxd.res.Sound, arg2: en.mob.SpikedSatyr);
 }
 
 enum __ClosureCtx_14137 {
-    Ctx(arg0: en.mob.SpikedSatyr, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.skill.OldMobSkill);
+    Ctx(arg0: en.mob.SpikedSatyr, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill);
 }
 
 enum __ClosureCtx_14140 {
-    Ctx(arg0: en.mob.SpikedSatyr, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: OldSkill);
+    Ctx(arg0: en.mob.SpikedSatyr, arg1: Rows.MobSkillRow, arg2: OldSkill);
 }
 
 enum __ClosureCtx_14142 {
@@ -853,7 +740,7 @@ enum __ClosureCtx_14142 {
 
 
 enum __ClosureCtx_14171 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.Spinner);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Spinner);
 }
 
 
@@ -918,7 +805,7 @@ enum __ClosureCtx_20234 {
 
 
 enum __ClosureCtx_23226 {
-    Ctx(arg0: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }, arg1: tool.Weapon.WeaponSkill, arg2: Array<Dynamic>, arg3: tool.weap.Tombstone);
+    Ctx(arg0: Rows.StrikeRow, arg1: tool.Weapon.WeaponSkill, arg2: Array<Dynamic>, arg3: tool.weap.Tombstone);
 }
 
 
@@ -960,116 +847,17 @@ enum __ClosureCtx_23041 {
 }
 
 
-@:native("tool._Cooldown.CdInst")
-class CdInst implements hxbit.Serializable {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.Cooldown.CdInst);
-
-    public var k: Int;
-    public var frames: Float;
-    public var initial: Float;
-    public var subIndexBits: Int;
-    public var __uid: Int;
-
+private class CdInst implements hxbit.Serializable {
+    @:s public var k: Int;
+    @:s public var frames: Float;
+    @:s public var initial: Float;
+    public var subIndexBits: Int = 21;
     public function new(k: Int, f: Float) {
-        var var7: Int = hxbit.Serializer.SEQ << 24;
-        var var10: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var10;
-        this.__uid = var7 | var10;
-        this.subIndexBits = 21;
         this.k = k;
         this.frames = f;
         this.initial = f;
     }
 
-    public function getCLID(): Int {
-        return tool.Cooldown.CdInst.__clid;
-    }
-
-    public function serialize(__ctx: hxbit.Serializer): Void {
-        var k2: Int = this.k;
-        if (k2 >= 0 && k2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = k2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), k2);
-            @:privateAccess out4.pos += 4;
-        }
-        var frames2: Float = this.frames;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), frames2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, frames2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        var initial2: Float = this.initial;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), initial2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, initial2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-    }
-
-    public function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = new hxbit.Schema();
-        schema.fieldsNames.push("k");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("frames");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("initial");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(tool.Cooldown.CdInst.__clid);
-        return schema;
-    }
-
-    public function unserializeInit(): Void {
-        this.subIndexBits = 21;
-    }
-
-    public function unserialize(__ctx: hxbit.Serializer): Void {
-        var var10: Int = __ctx.input.get(__ctx.inPos++);
-        if (var10 == 128) {
-            var10 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.k = var10;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.frames = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.initial = float2;
-    }
 }
 
 
@@ -1089,34 +877,34 @@ enum __ClosureCtx_14427 {
 }
 
 enum __ClosureCtx_14435 {
-    Ctx(arg0: en.mob.boss.Behemoth, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.skill.OldMobSkill);
+    Ctx(arg0: en.mob.boss.Behemoth, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill);
 }
 
 
 
 enum __ClosureCtx_12165 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: en.mob.AnchorGuy);
+    Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.AnchorGuy);
 }
 
 
 enum __ClosureCtx_13299 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: Array<Float>, arg2: Array<Dynamic>, arg3: en.mob.KunaiMaster);
+    Ctx(arg0: Rows.MobSkillRow, arg1: Array<Float>, arg2: Array<Dynamic>, arg3: en.mob.KunaiMaster);
 }
 
 enum __ClosureCtx_13301 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: Array<Float>, arg2: Array<Float>, arg3: en.mob.KunaiMaster);
+    Ctx(arg0: Rows.MobSkillRow, arg1: Array<Float>, arg2: Array<Float>, arg3: en.mob.KunaiMaster);
 }
 
 enum __ClosureCtx_13308 {
-    Ctx(arg0: Array<Float>, arg1: Array<Float>, arg2: Array<Dynamic>, arg3: en.mob.KunaiMaster, arg4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; });
+    Ctx(arg0: Array<Float>, arg1: Array<Float>, arg2: Array<Dynamic>, arg3: en.mob.KunaiMaster, arg4: Rows.MobSkillRow);
 }
 
 enum __ClosureCtx_13310 {
-    Ctx(arg0: Array<Float>, arg1: Array<Float>, arg2: en.mob.KunaiMaster, arg3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; });
+    Ctx(arg0: Array<Float>, arg1: Array<Float>, arg2: en.mob.KunaiMaster, arg3: Rows.MobSkillRow);
 }
 
 enum __ClosureCtx_13317 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.atk.AttackData, arg2: en.mob.KunaiMaster);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.atk.AttackData, arg2: en.mob.KunaiMaster);
 }
 
 
@@ -1144,7 +932,7 @@ enum __ClosureCtx_6425 {
 
 
 enum __ClosureCtx_23283 {
-    Ctx(arg0: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }, arg1: tool.Weapon.WeaponSkill, arg2: tool.Area, arg3: Array<Dynamic>, arg4: tool.weap.WreckingBall);
+    Ctx(arg0: Rows.StrikeRow, arg1: tool.Weapon.WeaponSkill, arg2: tool.Area, arg3: Array<Dynamic>, arg4: tool.weap.WreckingBall);
 }
 
 enum __ClosureCtx_23287 {
@@ -1161,7 +949,7 @@ enum __ClosureCtx_23287 {
 
 
 enum __ClosureCtx_22037 {
-    Ctx(arg0: Int, arg1: tool.InventItem, arg2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }, arg3: en.gr.GrenadeSkill, arg4: tool.hero.activeSkills.BeheadedActiveSkillsManager);
+    Ctx(arg0: Int, arg1: tool.InventItem, arg2: Rows.ItemRow2, arg3: en.gr.GrenadeSkill, arg4: tool.hero.activeSkills.BeheadedActiveSkillsManager);
 }
 
 
@@ -1191,7 +979,7 @@ enum __ClosureCtx_9705 {
 
 
 enum __ClosureCtx_12410 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: OldSkill, arg2: Array<Dynamic>, arg3: en.mob.BoilerRoom);
+    Ctx(arg0: Rows.MobSkillRow, arg1: OldSkill, arg2: Array<Dynamic>, arg3: en.mob.BoilerRoom);
 }
 
 enum __ClosureCtx_12415 {
@@ -1199,15 +987,15 @@ enum __ClosureCtx_12415 {
 }
 
 enum __ClosureCtx_12419 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: en.mob.BoilerRoom);
+    Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.BoilerRoom);
 }
 
 enum __ClosureCtx_12421 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: OldSkill, arg2: en.mob.BoilerRoom);
+    Ctx(arg0: Rows.MobSkillRow, arg1: OldSkill, arg2: en.mob.BoilerRoom);
 }
 
 enum __ClosureCtx_12423 {
-    Ctx(arg0: en.mob.BoilerRoom, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: OldSkill, arg3: Array<Dynamic>);
+    Ctx(arg0: en.mob.BoilerRoom, arg1: Rows.MobSkillRow, arg2: OldSkill, arg3: Array<Dynamic>);
 }
 
 enum __ClosureCtx_12428 {
@@ -1215,11 +1003,11 @@ enum __ClosureCtx_12428 {
 }
 
 enum __ClosureCtx_12432 {
-    Ctx(arg0: en.mob.BoilerRoom, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; });
+    Ctx(arg0: en.mob.BoilerRoom, arg1: Rows.MobSkillRow);
 }
 
 enum __ClosureCtx_12436 {
-    Ctx(arg0: en.mob.BoilerRoom, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: Array<Dynamic>, arg3: tool.skill.OldMobSkill);
+    Ctx(arg0: en.mob.BoilerRoom, arg1: Rows.MobSkillRow, arg2: Array<Dynamic>, arg3: tool.skill.OldMobSkill);
 }
 
 enum __ClosureCtx_12441 {
@@ -1267,7 +1055,7 @@ enum __ClosureCtx_13511 {
 
 
 class HeroMainSkill implements hxbit.Serializable {
-    public static function create(hero: en.Hero, game: pr.Game, skillInfos: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; }): tool.Cooldown.HeroMainSkill {
+    public static function create(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow): tool.Cooldown.HeroMainSkill {
         var skillInfosSkill: String = skillInfos.skill;
         switch (skillInfosSkill) {
             case "AirJumpBackflip":
@@ -1300,36 +1088,27 @@ class HeroMainSkill implements hxbit.Serializable {
         throw "Unknown main skill:" + skillInfos.skill;
     }
 
-    public var hero: en.Hero;
-    public var skillInfos: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; };
-    public var hold: Bool;
-    public var cd: tool.Cooldown;
-    public var duration: Float;
-    public var cooldown: Float;
-    public var __uid: Int;
-
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; }) {
-        var var12: Int = hxbit.Serializer.SEQ << 24;
-        this.__uid = var12 | (++hxbit.Serializer.UID);
-        this.cooldown = 1.0;
-        this.duration = 1.0;
-        this.hold = false;
+    @:s public var hero: en.Hero;
+    @:s public var skillInfos: CdbRow<{ var cooldown: Float; var duration: Float; var flags: Null<Int>; var forbiddenItem: String; var props: { var affect: Null<Float>; var alpha: Null<Float>; var buff: Null<Float>; var buff2: Null<Float>; var color: Null<Int>; var color2: Null<Int>; var color3: Null<Int>; var count: Null<Int>; var duration2: Null<Float>; var duration3: Null<Float>; var pct: Null<Float>; var pct2: Null<Float>; var pct3: Null<Float>; var power: Null<Float>; var power2: Null<Float>; var power3: Null<Float>; var radius: Null<Float>; var radius2: Null<Float>; var speed: Null<Float>; var threshold: Null<Float>; }; var requiredItem: String; var skill: String; }>;
+    public var hold: Bool = false;
+    @:s public var cd: tool.Cooldown;
+    @:s public var duration: Float = 1.0;
+    @:s public var cooldown: Float = 1.0;
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
         this.hero = hero;
         this.skillInfos = skillInfos;
         this.cd = new tool.Cooldown(60.0, this.onCooldownEnd);
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.Cooldown.HeroMainSkill);
 
     public function secToFrames(v: Float): Float {
         return v * hxd.Timer.wantedFPS;
     }
 
     public function isEnabled(): Bool {
-        if ((this.skillInfos : Data.Hero_skills).requiredItem != null && !this.hero.inventory.hasItem(this.skillInfos.requiredItem)) {
+        if ((cast this.skillInfos : Data.Hero_skills).requiredItem != null && !this.hero.inventory.hasItem(this.skillInfos.requiredItem)) {
             return false;
         }
-        return (this.skillInfos : Data.Hero_skills).forbiddenItem == null || !this.hero.inventory.hasItem(this.skillInfos.forbiddenItem);
+        return (cast this.skillInfos : Data.Hero_skills).forbiddenItem == null || !this.hero.inventory.hasItem(this.skillInfos.forbiddenItem);
     }
 
     public function init(): Void {
@@ -1554,1797 +1333,6 @@ class HeroMainSkill implements hxbit.Serializable {
     public function onOwnerDeath(): Void {
     }
 
-    public function getCLID(): Int {
-        return tool.Cooldown.HeroMainSkill.__clid;
-    }
-
-    public function serialize(__ctx: hxbit.Serializer): Void {
-        __ctx.addKnownRef(this.hero);
-        var v: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; } = this.skillInfos;
-        if (v == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var fbits: Int = 0;
-            if (v.flags != null) {
-                fbits = fbits | 1;
-            }
-            if (v.forbiddenItem != null) {
-                fbits = fbits | 2;
-            }
-            if (v.props != null) {
-                fbits = fbits | 4;
-            }
-            if (v.requiredItem != null) {
-                fbits = fbits | 8;
-            }
-            if (v.skill != null) {
-                fbits = fbits | 16;
-            }
-            var var42: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var42;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var42);
-                @:privateAccess out5.pos += 4;
-            }
-            var vCooldown: Float = v.cooldown;
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-                (@:privateAccess out6.__expand(0));
-            }
-            if ((@:privateAccess out6.pos) & 3 == 0) {
-                (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), vCooldown);
-            } else {
-                var bytesAlignBuffer: hl.Bytes;
-                bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer.setF32(0, vCooldown);
-                ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out6.pos += 4;
-            var vDuration: Float = v.duration;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            if ((@:privateAccess out7.pos) & 3 == 0) {
-                (@:privateAccess out7.b).setF32((@:privateAccess out7.pos), vDuration);
-            } else {
-                var bytesAlignBuffer2: hl.Bytes;
-                bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer2.setF32(0, vDuration);
-                ((@:privateAccess out7.b)).blit((@:privateAccess out7.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out7.pos += 4;
-            if (fbits & 1 != 0) {
-                if (v.flags == null) {
-                    var out8: haxe.io.BytesBuffer;
-                    out8 = __ctx.out;
-                    if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                        (@:privateAccess out8.__expand(0));
-                    }
-                    var b5: hl.Bytes;
-                    b5 = (@:privateAccess out8.b);
-                    var pos5: Int;
-                    pos5 = (@:privateAccess out8.pos);
-                    @:privateAccess out8.pos = pos5 + 1;
-                    b5[pos5] = 0;
-                } else {
-                    var out9: haxe.io.BytesBuffer;
-                    out9 = __ctx.out;
-                    if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                        (@:privateAccess out9.__expand(0));
-                    }
-                    var b6: hl.Bytes;
-                    b6 = (@:privateAccess out9.b);
-                    var pos6: Int;
-                    pos6 = (@:privateAccess out9.pos);
-                    @:privateAccess out9.pos = pos6 + 1;
-                    b6[pos6] = 1;
-                    var vFlags: Int;
-                    vFlags = cast(v.flags, Int);
-                    if (vFlags >= 0 && vFlags < 128) {
-                        var out10: haxe.io.BytesBuffer;
-                        out10 = __ctx.out;
-                        if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                            (@:privateAccess out10.__expand(0));
-                        }
-                        var b7: hl.Bytes;
-                        b7 = (@:privateAccess out10.b);
-                        var pos7: Int;
-                        pos7 = (@:privateAccess out10.pos);
-                        @:privateAccess out10.pos = pos7 + 1;
-                        b7[pos7] = vFlags;
-                    } else {
-                        var out11: haxe.io.BytesBuffer;
-                        out11 = __ctx.out;
-                        if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                            (@:privateAccess out11.__expand(0));
-                        }
-                        var b8: hl.Bytes;
-                        b8 = (@:privateAccess out11.b);
-                        var pos8: Int;
-                        pos8 = (@:privateAccess out11.pos);
-                        @:privateAccess out11.pos = pos8 + 1;
-                        b8[pos8] = 128;
-                        var out12: haxe.io.BytesBuffer;
-                        out12 = __ctx.out;
-                        if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-                            (@:privateAccess out12.__expand(0));
-                        }
-                        (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), vFlags);
-                        @:privateAccess out12.pos += 4;
-                    }
-                }
-            }
-            if (fbits & 2 != 0) {
-                var vForbiddenItem: String;
-                vForbiddenItem = v.forbiddenItem;
-                if (vForbiddenItem == null) {
-                    var out13: haxe.io.BytesBuffer;
-                    out13 = __ctx.out;
-                    if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                        (@:privateAccess out13.__expand(0));
-                    }
-                    var b9: hl.Bytes;
-                    b9 = (@:privateAccess out13.b);
-                    var pos9: Int;
-                    pos9 = (@:privateAccess out13.pos);
-                    @:privateAccess out13.pos = pos9 + 1;
-                    b9[pos9] = 0;
-                } else {
-                    var ofString2: haxe.io.Bytes;
-                    ofString2 = haxe.io.Bytes.ofString(vForbiddenItem, null);
-                    var var190: Int;
-                    var190 = ofString2.length + 1;
-                    if (var190 >= 0 && var190 < 128) {
-                        var out14: haxe.io.BytesBuffer;
-                        out14 = __ctx.out;
-                        if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                            (@:privateAccess out14.__expand(0));
-                        }
-                        var b10: hl.Bytes;
-                        b10 = (@:privateAccess out14.b);
-                        var pos10: Int;
-                        pos10 = (@:privateAccess out14.pos);
-                        @:privateAccess out14.pos = pos10 + 1;
-                        b10[pos10] = var190;
-                    } else {
-                        var out15: haxe.io.BytesBuffer;
-                        out15 = __ctx.out;
-                        if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
-                            (@:privateAccess out15.__expand(0));
-                        }
-                        var b11: hl.Bytes;
-                        b11 = (@:privateAccess out15.b);
-                        var pos11: Int;
-                        pos11 = (@:privateAccess out15.pos);
-                        @:privateAccess out15.pos = pos11 + 1;
-                        b11[pos11] = 128;
-                        var out16: haxe.io.BytesBuffer;
-                        out16 = __ctx.out;
-                        if ((@:privateAccess out16.size) < (@:privateAccess out16.pos) + 4) {
-                            (@:privateAccess out16.__expand(0));
-                        }
-                        (@:privateAccess out16.b).setI32((@:privateAccess out16.pos), var190);
-                        @:privateAccess out16.pos += 4;
-                    }
-                    (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-                }
-            }
-            if (fbits & 4 != 0) {
-                var v1: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; };
-                v1 = v.props;
-                if (v1 == null) {
-                    var out17: haxe.io.BytesBuffer;
-                    out17 = __ctx.out;
-                    if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
-                        (@:privateAccess out17.__expand(0));
-                    }
-                    var b12: hl.Bytes;
-                    b12 = (@:privateAccess out17.b);
-                    var pos12: Int;
-                    pos12 = (@:privateAccess out17.pos);
-                    @:privateAccess out17.pos = pos12 + 1;
-                    b12[pos12] = 0;
-                } else {
-                    var fbits1: Int;
-                    fbits1 = 0;
-                    if (v1.affect != null) {
-                        fbits1 = fbits1 | 1;
-                    }
-                    if (v1.alpha != null) {
-                        fbits1 = fbits1 | 2;
-                    }
-                    if (v1.buff != null) {
-                        fbits1 = fbits1 | 4;
-                    }
-                    if (v1.buff2 != null) {
-                        fbits1 = fbits1 | 8;
-                    }
-                    if (v1.color != null) {
-                        fbits1 = fbits1 | 16;
-                    }
-                    if (v1.color2 != null) {
-                        fbits1 = fbits1 | 32;
-                    }
-                    if (v1.color3 != null) {
-                        fbits1 = fbits1 | 64;
-                    }
-                    if (v1.count != null) {
-                        fbits1 = fbits1 | 128;
-                    }
-                    if (v1.duration2 != null) {
-                        fbits1 = fbits1 | 256;
-                    }
-                    if (v1.duration3 != null) {
-                        fbits1 = fbits1 | 512;
-                    }
-                    if (v1.pct != null) {
-                        fbits1 = fbits1 | 1024;
-                    }
-                    if (v1.pct2 != null) {
-                        fbits1 = fbits1 | 2048;
-                    }
-                    if (v1.pct3 != null) {
-                        fbits1 = fbits1 | 4096;
-                    }
-                    if (v1.power != null) {
-                        fbits1 = fbits1 | 8192;
-                    }
-                    if (v1.power2 != null) {
-                        fbits1 = fbits1 | 16384;
-                    }
-                    if (v1.power3 != null) {
-                        fbits1 = fbits1 | 32768;
-                    }
-                    if (v1.radius != null) {
-                        fbits1 = fbits1 | 65536;
-                    }
-                    if (v1.radius2 != null) {
-                        fbits1 = fbits1 | 131072;
-                    }
-                    if (v1.speed != null) {
-                        fbits1 = fbits1 | 262144;
-                    }
-                    if (v1.threshold != null) {
-                        fbits1 = fbits1 | 524288;
-                    }
-                    var var297: Int;
-                    var297 = fbits1 + 1;
-                    if (fbits1 + 1 >= 0 && fbits1 + 1 < 128) {
-                        var out18: haxe.io.BytesBuffer;
-                        out18 = __ctx.out;
-                        if ((@:privateAccess out18.pos) == (@:privateAccess out18.size)) {
-                            (@:privateAccess out18.__expand(0));
-                        }
-                        var b13: hl.Bytes;
-                        b13 = (@:privateAccess out18.b);
-                        var pos13: Int;
-                        pos13 = (@:privateAccess out18.pos);
-                        @:privateAccess out18.pos = pos13 + 1;
-                        b13[pos13] = var297;
-                    } else {
-                        var out19: haxe.io.BytesBuffer;
-                        out19 = __ctx.out;
-                        if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
-                            (@:privateAccess out19.__expand(0));
-                        }
-                        var b14: hl.Bytes;
-                        b14 = (@:privateAccess out19.b);
-                        var pos14: Int;
-                        pos14 = (@:privateAccess out19.pos);
-                        @:privateAccess out19.pos = pos14 + 1;
-                        b14[pos14] = 128;
-                        var out20: haxe.io.BytesBuffer;
-                        out20 = __ctx.out;
-                        if ((@:privateAccess out20.size) < (@:privateAccess out20.pos) + 4) {
-                            (@:privateAccess out20.__expand(0));
-                        }
-                        (@:privateAccess out20.b).setI32((@:privateAccess out20.pos), var297);
-                        @:privateAccess out20.pos += 4;
-                    }
-                    if (fbits1 & 1 != 0) {
-                        if (v1.affect == null) {
-                            var out21: haxe.io.BytesBuffer;
-                            out21 = __ctx.out;
-                            if ((@:privateAccess out21.pos) == (@:privateAccess out21.size)) {
-                                (@:privateAccess out21.__expand(0));
-                            }
-                            var b15: hl.Bytes;
-                            b15 = (@:privateAccess out21.b);
-                            var pos15: Int;
-                            pos15 = (@:privateAccess out21.pos);
-                            @:privateAccess out21.pos = pos15 + 1;
-                            b15[pos15] = 0;
-                        } else {
-                            var out22: haxe.io.BytesBuffer;
-                            out22 = __ctx.out;
-                            if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
-                                (@:privateAccess out22.__expand(0));
-                            }
-                            var b16: hl.Bytes;
-                            b16 = (@:privateAccess out22.b);
-                            var pos16: Int;
-                            pos16 = (@:privateAccess out22.pos);
-                            @:privateAccess out22.pos = pos16 + 1;
-                            b16[pos16] = 1;
-                            var v1Affect: Float;
-                            v1Affect = cast(v1.affect, Float);
-                            var out23: haxe.io.BytesBuffer;
-                            out23 = __ctx.out;
-                            if ((@:privateAccess out23.size) < (@:privateAccess out23.pos) + 4) {
-                                (@:privateAccess out23.__expand(0));
-                            }
-                            if ((@:privateAccess out23.pos) & 3 == 0) {
-                                (@:privateAccess out23.b).setF32((@:privateAccess out23.pos), v1Affect);
-                            } else {
-                                var bytesAlignBuffer3: hl.Bytes;
-                                bytesAlignBuffer3 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer3.setF32(0, v1Affect);
-                                ((@:privateAccess out23.b)).blit((@:privateAccess out23.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out23.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 2 != 0) {
-                        if (v1.alpha == null) {
-                            var out24: haxe.io.BytesBuffer;
-                            out24 = __ctx.out;
-                            if ((@:privateAccess out24.pos) == (@:privateAccess out24.size)) {
-                                (@:privateAccess out24.__expand(0));
-                            }
-                            var b17: hl.Bytes;
-                            b17 = (@:privateAccess out24.b);
-                            var pos17: Int;
-                            pos17 = (@:privateAccess out24.pos);
-                            @:privateAccess out24.pos = pos17 + 1;
-                            b17[pos17] = 0;
-                        } else {
-                            var out25: haxe.io.BytesBuffer;
-                            out25 = __ctx.out;
-                            if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
-                                (@:privateAccess out25.__expand(0));
-                            }
-                            var b18: hl.Bytes;
-                            b18 = (@:privateAccess out25.b);
-                            var pos18: Int;
-                            pos18 = (@:privateAccess out25.pos);
-                            @:privateAccess out25.pos = pos18 + 1;
-                            b18[pos18] = 1;
-                            var v1Alpha: Float;
-                            v1Alpha = cast(v1.alpha, Float);
-                            var out26: haxe.io.BytesBuffer;
-                            out26 = __ctx.out;
-                            if ((@:privateAccess out26.size) < (@:privateAccess out26.pos) + 4) {
-                                (@:privateAccess out26.__expand(0));
-                            }
-                            if ((@:privateAccess out26.pos) & 3 == 0) {
-                                (@:privateAccess out26.b).setF32((@:privateAccess out26.pos), v1Alpha);
-                            } else {
-                                var bytesAlignBuffer4: hl.Bytes;
-                                bytesAlignBuffer4 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer4.setF32(0, v1Alpha);
-                                ((@:privateAccess out26.b)).blit((@:privateAccess out26.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out26.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 4 != 0) {
-                        if (v1.buff == null) {
-                            var out27: haxe.io.BytesBuffer;
-                            out27 = __ctx.out;
-                            if ((@:privateAccess out27.pos) == (@:privateAccess out27.size)) {
-                                (@:privateAccess out27.__expand(0));
-                            }
-                            var b19: hl.Bytes;
-                            b19 = (@:privateAccess out27.b);
-                            var pos19: Int;
-                            pos19 = (@:privateAccess out27.pos);
-                            @:privateAccess out27.pos = pos19 + 1;
-                            b19[pos19] = 0;
-                        } else {
-                            var out28: haxe.io.BytesBuffer;
-                            out28 = __ctx.out;
-                            if ((@:privateAccess out28.pos) == (@:privateAccess out28.size)) {
-                                (@:privateAccess out28.__expand(0));
-                            }
-                            var b20: hl.Bytes;
-                            b20 = (@:privateAccess out28.b);
-                            var pos20: Int;
-                            pos20 = (@:privateAccess out28.pos);
-                            @:privateAccess out28.pos = pos20 + 1;
-                            b20[pos20] = 1;
-                            var v1Buff: Float;
-                            v1Buff = cast(v1.buff, Float);
-                            var out29: haxe.io.BytesBuffer;
-                            out29 = __ctx.out;
-                            if ((@:privateAccess out29.size) < (@:privateAccess out29.pos) + 4) {
-                                (@:privateAccess out29.__expand(0));
-                            }
-                            if ((@:privateAccess out29.pos) & 3 == 0) {
-                                (@:privateAccess out29.b).setF32((@:privateAccess out29.pos), v1Buff);
-                            } else {
-                                var bytesAlignBuffer5: hl.Bytes;
-                                bytesAlignBuffer5 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer5.setF32(0, v1Buff);
-                                ((@:privateAccess out29.b)).blit((@:privateAccess out29.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out29.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 8 != 0) {
-                        if (v1.buff2 == null) {
-                            var out30: haxe.io.BytesBuffer;
-                            out30 = __ctx.out;
-                            if ((@:privateAccess out30.pos) == (@:privateAccess out30.size)) {
-                                (@:privateAccess out30.__expand(0));
-                            }
-                            var b21: hl.Bytes;
-                            b21 = (@:privateAccess out30.b);
-                            var pos21: Int;
-                            pos21 = (@:privateAccess out30.pos);
-                            @:privateAccess out30.pos = pos21 + 1;
-                            b21[pos21] = 0;
-                        } else {
-                            var out31: haxe.io.BytesBuffer;
-                            out31 = __ctx.out;
-                            if ((@:privateAccess out31.pos) == (@:privateAccess out31.size)) {
-                                (@:privateAccess out31.__expand(0));
-                            }
-                            var b22: hl.Bytes;
-                            b22 = (@:privateAccess out31.b);
-                            var pos22: Int;
-                            pos22 = (@:privateAccess out31.pos);
-                            @:privateAccess out31.pos = pos22 + 1;
-                            b22[pos22] = 1;
-                            var v1Buff2: Float;
-                            v1Buff2 = cast(v1.buff2, Float);
-                            var out32: haxe.io.BytesBuffer;
-                            out32 = __ctx.out;
-                            if ((@:privateAccess out32.size) < (@:privateAccess out32.pos) + 4) {
-                                (@:privateAccess out32.__expand(0));
-                            }
-                            if ((@:privateAccess out32.pos) & 3 == 0) {
-                                (@:privateAccess out32.b).setF32((@:privateAccess out32.pos), v1Buff2);
-                            } else {
-                                var bytesAlignBuffer6: hl.Bytes;
-                                bytesAlignBuffer6 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer6.setF32(0, v1Buff2);
-                                ((@:privateAccess out32.b)).blit((@:privateAccess out32.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out32.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 16 != 0) {
-                        if (v1.color == null) {
-                            var out33: haxe.io.BytesBuffer;
-                            out33 = __ctx.out;
-                            if ((@:privateAccess out33.pos) == (@:privateAccess out33.size)) {
-                                (@:privateAccess out33.__expand(0));
-                            }
-                            var b23: hl.Bytes;
-                            b23 = (@:privateAccess out33.b);
-                            var pos23: Int;
-                            pos23 = (@:privateAccess out33.pos);
-                            @:privateAccess out33.pos = pos23 + 1;
-                            b23[pos23] = 0;
-                        } else {
-                            var out34: haxe.io.BytesBuffer;
-                            out34 = __ctx.out;
-                            if ((@:privateAccess out34.pos) == (@:privateAccess out34.size)) {
-                                (@:privateAccess out34.__expand(0));
-                            }
-                            var b24: hl.Bytes;
-                            b24 = (@:privateAccess out34.b);
-                            var pos24: Int;
-                            pos24 = (@:privateAccess out34.pos);
-                            @:privateAccess out34.pos = pos24 + 1;
-                            b24[pos24] = 1;
-                            var v1Color: Int;
-                            v1Color = cast(v1.color, Int);
-                            if (v1Color >= 0 && v1Color < 128) {
-                                var out35: haxe.io.BytesBuffer;
-                                out35 = __ctx.out;
-                                if ((@:privateAccess out35.pos) == (@:privateAccess out35.size)) {
-                                    (@:privateAccess out35.__expand(0));
-                                }
-                                var b25: hl.Bytes;
-                                b25 = (@:privateAccess out35.b);
-                                var pos25: Int;
-                                pos25 = (@:privateAccess out35.pos);
-                                @:privateAccess out35.pos = pos25 + 1;
-                                b25[pos25] = v1Color;
-                            } else {
-                                var out36: haxe.io.BytesBuffer;
-                                out36 = __ctx.out;
-                                if ((@:privateAccess out36.pos) == (@:privateAccess out36.size)) {
-                                    (@:privateAccess out36.__expand(0));
-                                }
-                                var b26: hl.Bytes;
-                                b26 = (@:privateAccess out36.b);
-                                var pos26: Int;
-                                pos26 = (@:privateAccess out36.pos);
-                                @:privateAccess out36.pos = pos26 + 1;
-                                b26[pos26] = 128;
-                                var out37: haxe.io.BytesBuffer;
-                                out37 = __ctx.out;
-                                if ((@:privateAccess out37.size) < (@:privateAccess out37.pos) + 4) {
-                                    (@:privateAccess out37.__expand(0));
-                                }
-                                (@:privateAccess out37.b).setI32((@:privateAccess out37.pos), v1Color);
-                                @:privateAccess out37.pos += 4;
-                            }
-                        }
-                    }
-                    if (fbits1 & 32 != 0) {
-                        if (v1.color2 == null) {
-                            var out38: haxe.io.BytesBuffer;
-                            out38 = __ctx.out;
-                            if ((@:privateAccess out38.pos) == (@:privateAccess out38.size)) {
-                                (@:privateAccess out38.__expand(0));
-                            }
-                            var b27: hl.Bytes;
-                            b27 = (@:privateAccess out38.b);
-                            var pos27: Int;
-                            pos27 = (@:privateAccess out38.pos);
-                            @:privateAccess out38.pos = pos27 + 1;
-                            b27[pos27] = 0;
-                        } else {
-                            var out39: haxe.io.BytesBuffer;
-                            out39 = __ctx.out;
-                            if ((@:privateAccess out39.pos) == (@:privateAccess out39.size)) {
-                                (@:privateAccess out39.__expand(0));
-                            }
-                            var b28: hl.Bytes;
-                            b28 = (@:privateAccess out39.b);
-                            var pos28: Int;
-                            pos28 = (@:privateAccess out39.pos);
-                            @:privateAccess out39.pos = pos28 + 1;
-                            b28[pos28] = 1;
-                            var v1Color2: Int;
-                            v1Color2 = cast(v1.color2, Int);
-                            if (v1Color2 >= 0 && v1Color2 < 128) {
-                                var out40: haxe.io.BytesBuffer;
-                                out40 = __ctx.out;
-                                if ((@:privateAccess out40.pos) == (@:privateAccess out40.size)) {
-                                    (@:privateAccess out40.__expand(0));
-                                }
-                                var b29: hl.Bytes;
-                                b29 = (@:privateAccess out40.b);
-                                var pos29: Int;
-                                pos29 = (@:privateAccess out40.pos);
-                                @:privateAccess out40.pos = pos29 + 1;
-                                b29[pos29] = v1Color2;
-                            } else {
-                                var out41: haxe.io.BytesBuffer;
-                                out41 = __ctx.out;
-                                if ((@:privateAccess out41.pos) == (@:privateAccess out41.size)) {
-                                    (@:privateAccess out41.__expand(0));
-                                }
-                                var b30: hl.Bytes;
-                                b30 = (@:privateAccess out41.b);
-                                var pos30: Int;
-                                pos30 = (@:privateAccess out41.pos);
-                                @:privateAccess out41.pos = pos30 + 1;
-                                b30[pos30] = 128;
-                                var out42: haxe.io.BytesBuffer;
-                                out42 = __ctx.out;
-                                if ((@:privateAccess out42.size) < (@:privateAccess out42.pos) + 4) {
-                                    (@:privateAccess out42.__expand(0));
-                                }
-                                (@:privateAccess out42.b).setI32((@:privateAccess out42.pos), v1Color2);
-                                @:privateAccess out42.pos += 4;
-                            }
-                        }
-                    }
-                    if (fbits1 & 64 != 0) {
-                        if (v1.color3 == null) {
-                            var out43: haxe.io.BytesBuffer;
-                            out43 = __ctx.out;
-                            if ((@:privateAccess out43.pos) == (@:privateAccess out43.size)) {
-                                (@:privateAccess out43.__expand(0));
-                            }
-                            var b31: hl.Bytes;
-                            b31 = (@:privateAccess out43.b);
-                            var pos31: Int;
-                            pos31 = (@:privateAccess out43.pos);
-                            @:privateAccess out43.pos = pos31 + 1;
-                            b31[pos31] = 0;
-                        } else {
-                            var out44: haxe.io.BytesBuffer;
-                            out44 = __ctx.out;
-                            if ((@:privateAccess out44.pos) == (@:privateAccess out44.size)) {
-                                (@:privateAccess out44.__expand(0));
-                            }
-                            var b32: hl.Bytes;
-                            b32 = (@:privateAccess out44.b);
-                            var pos32: Int;
-                            pos32 = (@:privateAccess out44.pos);
-                            @:privateAccess out44.pos = pos32 + 1;
-                            b32[pos32] = 1;
-                            var v1Color3: Int;
-                            v1Color3 = cast(v1.color3, Int);
-                            if (v1Color3 >= 0 && v1Color3 < 128) {
-                                var out45: haxe.io.BytesBuffer;
-                                out45 = __ctx.out;
-                                if ((@:privateAccess out45.pos) == (@:privateAccess out45.size)) {
-                                    (@:privateAccess out45.__expand(0));
-                                }
-                                var b33: hl.Bytes;
-                                b33 = (@:privateAccess out45.b);
-                                var pos33: Int;
-                                pos33 = (@:privateAccess out45.pos);
-                                @:privateAccess out45.pos = pos33 + 1;
-                                b33[pos33] = v1Color3;
-                            } else {
-                                var out46: haxe.io.BytesBuffer;
-                                out46 = __ctx.out;
-                                if ((@:privateAccess out46.pos) == (@:privateAccess out46.size)) {
-                                    (@:privateAccess out46.__expand(0));
-                                }
-                                var b34: hl.Bytes;
-                                b34 = (@:privateAccess out46.b);
-                                var pos34: Int;
-                                pos34 = (@:privateAccess out46.pos);
-                                @:privateAccess out46.pos = pos34 + 1;
-                                b34[pos34] = 128;
-                                var out47: haxe.io.BytesBuffer;
-                                out47 = __ctx.out;
-                                if ((@:privateAccess out47.size) < (@:privateAccess out47.pos) + 4) {
-                                    (@:privateAccess out47.__expand(0));
-                                }
-                                (@:privateAccess out47.b).setI32((@:privateAccess out47.pos), v1Color3);
-                                @:privateAccess out47.pos += 4;
-                            }
-                        }
-                    }
-                    if (fbits1 & 128 != 0) {
-                        if (v1.count == null) {
-                            var out48: haxe.io.BytesBuffer;
-                            out48 = __ctx.out;
-                            if ((@:privateAccess out48.pos) == (@:privateAccess out48.size)) {
-                                (@:privateAccess out48.__expand(0));
-                            }
-                            var b35: hl.Bytes;
-                            b35 = (@:privateAccess out48.b);
-                            var pos35: Int;
-                            pos35 = (@:privateAccess out48.pos);
-                            @:privateAccess out48.pos = pos35 + 1;
-                            b35[pos35] = 0;
-                        } else {
-                            var out49: haxe.io.BytesBuffer;
-                            out49 = __ctx.out;
-                            if ((@:privateAccess out49.pos) == (@:privateAccess out49.size)) {
-                                (@:privateAccess out49.__expand(0));
-                            }
-                            var b36: hl.Bytes;
-                            b36 = (@:privateAccess out49.b);
-                            var pos36: Int;
-                            pos36 = (@:privateAccess out49.pos);
-                            @:privateAccess out49.pos = pos36 + 1;
-                            b36[pos36] = 1;
-                            var v1Count: Int;
-                            v1Count = cast(v1.count, Int);
-                            if (v1Count >= 0 && v1Count < 128) {
-                                var out50: haxe.io.BytesBuffer;
-                                out50 = __ctx.out;
-                                if ((@:privateAccess out50.pos) == (@:privateAccess out50.size)) {
-                                    (@:privateAccess out50.__expand(0));
-                                }
-                                var b37: hl.Bytes;
-                                b37 = (@:privateAccess out50.b);
-                                var pos37: Int;
-                                pos37 = (@:privateAccess out50.pos);
-                                @:privateAccess out50.pos = pos37 + 1;
-                                b37[pos37] = v1Count;
-                            } else {
-                                var out51: haxe.io.BytesBuffer;
-                                out51 = __ctx.out;
-                                if ((@:privateAccess out51.pos) == (@:privateAccess out51.size)) {
-                                    (@:privateAccess out51.__expand(0));
-                                }
-                                var b38: hl.Bytes;
-                                b38 = (@:privateAccess out51.b);
-                                var pos38: Int;
-                                pos38 = (@:privateAccess out51.pos);
-                                @:privateAccess out51.pos = pos38 + 1;
-                                b38[pos38] = 128;
-                                var out52: haxe.io.BytesBuffer;
-                                out52 = __ctx.out;
-                                if ((@:privateAccess out52.size) < (@:privateAccess out52.pos) + 4) {
-                                    (@:privateAccess out52.__expand(0));
-                                }
-                                (@:privateAccess out52.b).setI32((@:privateAccess out52.pos), v1Count);
-                                @:privateAccess out52.pos += 4;
-                            }
-                        }
-                    }
-                    if (fbits1 & 256 != 0) {
-                        if (v1.duration2 == null) {
-                            var out53: haxe.io.BytesBuffer;
-                            out53 = __ctx.out;
-                            if ((@:privateAccess out53.pos) == (@:privateAccess out53.size)) {
-                                (@:privateAccess out53.__expand(0));
-                            }
-                            var b39: hl.Bytes;
-                            b39 = (@:privateAccess out53.b);
-                            var pos39: Int;
-                            pos39 = (@:privateAccess out53.pos);
-                            @:privateAccess out53.pos = pos39 + 1;
-                            b39[pos39] = 0;
-                        } else {
-                            var out54: haxe.io.BytesBuffer;
-                            out54 = __ctx.out;
-                            if ((@:privateAccess out54.pos) == (@:privateAccess out54.size)) {
-                                (@:privateAccess out54.__expand(0));
-                            }
-                            var b40: hl.Bytes;
-                            b40 = (@:privateAccess out54.b);
-                            var pos40: Int;
-                            pos40 = (@:privateAccess out54.pos);
-                            @:privateAccess out54.pos = pos40 + 1;
-                            b40[pos40] = 1;
-                            var v1Duration2: Float;
-                            v1Duration2 = cast(v1.duration2, Float);
-                            var out55: haxe.io.BytesBuffer;
-                            out55 = __ctx.out;
-                            if ((@:privateAccess out55.size) < (@:privateAccess out55.pos) + 4) {
-                                (@:privateAccess out55.__expand(0));
-                            }
-                            if ((@:privateAccess out55.pos) & 3 == 0) {
-                                (@:privateAccess out55.b).setF32((@:privateAccess out55.pos), v1Duration2);
-                            } else {
-                                var bytesAlignBuffer7: hl.Bytes;
-                                bytesAlignBuffer7 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer7.setF32(0, v1Duration2);
-                                ((@:privateAccess out55.b)).blit((@:privateAccess out55.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out55.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 512 != 0) {
-                        if (v1.duration3 == null) {
-                            var out56: haxe.io.BytesBuffer;
-                            out56 = __ctx.out;
-                            if ((@:privateAccess out56.pos) == (@:privateAccess out56.size)) {
-                                (@:privateAccess out56.__expand(0));
-                            }
-                            var b41: hl.Bytes;
-                            b41 = (@:privateAccess out56.b);
-                            var pos41: Int;
-                            pos41 = (@:privateAccess out56.pos);
-                            @:privateAccess out56.pos = pos41 + 1;
-                            b41[pos41] = 0;
-                        } else {
-                            var out57: haxe.io.BytesBuffer;
-                            out57 = __ctx.out;
-                            if ((@:privateAccess out57.pos) == (@:privateAccess out57.size)) {
-                                (@:privateAccess out57.__expand(0));
-                            }
-                            var b42: hl.Bytes;
-                            b42 = (@:privateAccess out57.b);
-                            var pos42: Int;
-                            pos42 = (@:privateAccess out57.pos);
-                            @:privateAccess out57.pos = pos42 + 1;
-                            b42[pos42] = 1;
-                            var v1Duration3: Float;
-                            v1Duration3 = cast(v1.duration3, Float);
-                            var out58: haxe.io.BytesBuffer;
-                            out58 = __ctx.out;
-                            if ((@:privateAccess out58.size) < (@:privateAccess out58.pos) + 4) {
-                                (@:privateAccess out58.__expand(0));
-                            }
-                            if ((@:privateAccess out58.pos) & 3 == 0) {
-                                (@:privateAccess out58.b).setF32((@:privateAccess out58.pos), v1Duration3);
-                            } else {
-                                var bytesAlignBuffer8: hl.Bytes;
-                                bytesAlignBuffer8 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer8.setF32(0, v1Duration3);
-                                ((@:privateAccess out58.b)).blit((@:privateAccess out58.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out58.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 1024 != 0) {
-                        if (v1.pct == null) {
-                            var out59: haxe.io.BytesBuffer;
-                            out59 = __ctx.out;
-                            if ((@:privateAccess out59.pos) == (@:privateAccess out59.size)) {
-                                (@:privateAccess out59.__expand(0));
-                            }
-                            var b43: hl.Bytes;
-                            b43 = (@:privateAccess out59.b);
-                            var pos43: Int;
-                            pos43 = (@:privateAccess out59.pos);
-                            @:privateAccess out59.pos = pos43 + 1;
-                            b43[pos43] = 0;
-                        } else {
-                            var out60: haxe.io.BytesBuffer;
-                            out60 = __ctx.out;
-                            if ((@:privateAccess out60.pos) == (@:privateAccess out60.size)) {
-                                (@:privateAccess out60.__expand(0));
-                            }
-                            var b44: hl.Bytes;
-                            b44 = (@:privateAccess out60.b);
-                            var pos44: Int;
-                            pos44 = (@:privateAccess out60.pos);
-                            @:privateAccess out60.pos = pos44 + 1;
-                            b44[pos44] = 1;
-                            var v1Pct: Float;
-                            v1Pct = cast(v1.pct, Float);
-                            var out61: haxe.io.BytesBuffer;
-                            out61 = __ctx.out;
-                            if ((@:privateAccess out61.size) < (@:privateAccess out61.pos) + 4) {
-                                (@:privateAccess out61.__expand(0));
-                            }
-                            if ((@:privateAccess out61.pos) & 3 == 0) {
-                                (@:privateAccess out61.b).setF32((@:privateAccess out61.pos), v1Pct);
-                            } else {
-                                var bytesAlignBuffer9: hl.Bytes;
-                                bytesAlignBuffer9 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer9.setF32(0, v1Pct);
-                                ((@:privateAccess out61.b)).blit((@:privateAccess out61.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out61.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 2048 != 0) {
-                        if (v1.pct2 == null) {
-                            var out62: haxe.io.BytesBuffer;
-                            out62 = __ctx.out;
-                            if ((@:privateAccess out62.pos) == (@:privateAccess out62.size)) {
-                                (@:privateAccess out62.__expand(0));
-                            }
-                            var b45: hl.Bytes;
-                            b45 = (@:privateAccess out62.b);
-                            var pos45: Int;
-                            pos45 = (@:privateAccess out62.pos);
-                            @:privateAccess out62.pos = pos45 + 1;
-                            b45[pos45] = 0;
-                        } else {
-                            var out63: haxe.io.BytesBuffer;
-                            out63 = __ctx.out;
-                            if ((@:privateAccess out63.pos) == (@:privateAccess out63.size)) {
-                                (@:privateAccess out63.__expand(0));
-                            }
-                            var b46: hl.Bytes;
-                            b46 = (@:privateAccess out63.b);
-                            var pos46: Int;
-                            pos46 = (@:privateAccess out63.pos);
-                            @:privateAccess out63.pos = pos46 + 1;
-                            b46[pos46] = 1;
-                            var v1Pct2: Float;
-                            v1Pct2 = cast(v1.pct2, Float);
-                            var out64: haxe.io.BytesBuffer;
-                            out64 = __ctx.out;
-                            if ((@:privateAccess out64.size) < (@:privateAccess out64.pos) + 4) {
-                                (@:privateAccess out64.__expand(0));
-                            }
-                            if ((@:privateAccess out64.pos) & 3 == 0) {
-                                (@:privateAccess out64.b).setF32((@:privateAccess out64.pos), v1Pct2);
-                            } else {
-                                var bytesAlignBuffer10: hl.Bytes;
-                                bytesAlignBuffer10 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer10.setF32(0, v1Pct2);
-                                ((@:privateAccess out64.b)).blit((@:privateAccess out64.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out64.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 4096 != 0) {
-                        if (v1.pct3 == null) {
-                            var out65: haxe.io.BytesBuffer;
-                            out65 = __ctx.out;
-                            if ((@:privateAccess out65.pos) == (@:privateAccess out65.size)) {
-                                (@:privateAccess out65.__expand(0));
-                            }
-                            var b47: hl.Bytes;
-                            b47 = (@:privateAccess out65.b);
-                            var pos47: Int;
-                            pos47 = (@:privateAccess out65.pos);
-                            @:privateAccess out65.pos = pos47 + 1;
-                            b47[pos47] = 0;
-                        } else {
-                            var out66: haxe.io.BytesBuffer;
-                            out66 = __ctx.out;
-                            if ((@:privateAccess out66.pos) == (@:privateAccess out66.size)) {
-                                (@:privateAccess out66.__expand(0));
-                            }
-                            var b48: hl.Bytes;
-                            b48 = (@:privateAccess out66.b);
-                            var pos48: Int;
-                            pos48 = (@:privateAccess out66.pos);
-                            @:privateAccess out66.pos = pos48 + 1;
-                            b48[pos48] = 1;
-                            var v1Pct3: Float;
-                            v1Pct3 = cast(v1.pct3, Float);
-                            var out67: haxe.io.BytesBuffer;
-                            out67 = __ctx.out;
-                            if ((@:privateAccess out67.size) < (@:privateAccess out67.pos) + 4) {
-                                (@:privateAccess out67.__expand(0));
-                            }
-                            if ((@:privateAccess out67.pos) & 3 == 0) {
-                                (@:privateAccess out67.b).setF32((@:privateAccess out67.pos), v1Pct3);
-                            } else {
-                                var bytesAlignBuffer11: hl.Bytes;
-                                bytesAlignBuffer11 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer11.setF32(0, v1Pct3);
-                                ((@:privateAccess out67.b)).blit((@:privateAccess out67.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out67.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 8192 != 0) {
-                        if (v1.power == null) {
-                            var out68: haxe.io.BytesBuffer;
-                            out68 = __ctx.out;
-                            if ((@:privateAccess out68.pos) == (@:privateAccess out68.size)) {
-                                (@:privateAccess out68.__expand(0));
-                            }
-                            var b49: hl.Bytes;
-                            b49 = (@:privateAccess out68.b);
-                            var pos49: Int;
-                            pos49 = (@:privateAccess out68.pos);
-                            @:privateAccess out68.pos = pos49 + 1;
-                            b49[pos49] = 0;
-                        } else {
-                            var out69: haxe.io.BytesBuffer;
-                            out69 = __ctx.out;
-                            if ((@:privateAccess out69.pos) == (@:privateAccess out69.size)) {
-                                (@:privateAccess out69.__expand(0));
-                            }
-                            var b50: hl.Bytes;
-                            b50 = (@:privateAccess out69.b);
-                            var pos50: Int;
-                            pos50 = (@:privateAccess out69.pos);
-                            @:privateAccess out69.pos = pos50 + 1;
-                            b50[pos50] = 1;
-                            var v1Power: Float;
-                            v1Power = cast(v1.power, Float);
-                            var out70: haxe.io.BytesBuffer;
-                            out70 = __ctx.out;
-                            if ((@:privateAccess out70.size) < (@:privateAccess out70.pos) + 4) {
-                                (@:privateAccess out70.__expand(0));
-                            }
-                            if ((@:privateAccess out70.pos) & 3 == 0) {
-                                (@:privateAccess out70.b).setF32((@:privateAccess out70.pos), v1Power);
-                            } else {
-                                var bytesAlignBuffer12: hl.Bytes;
-                                bytesAlignBuffer12 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer12.setF32(0, v1Power);
-                                ((@:privateAccess out70.b)).blit((@:privateAccess out70.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out70.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 16384 != 0) {
-                        if (v1.power2 == null) {
-                            var out71: haxe.io.BytesBuffer;
-                            out71 = __ctx.out;
-                            if ((@:privateAccess out71.pos) == (@:privateAccess out71.size)) {
-                                (@:privateAccess out71.__expand(0));
-                            }
-                            var b51: hl.Bytes;
-                            b51 = (@:privateAccess out71.b);
-                            var pos51: Int;
-                            pos51 = (@:privateAccess out71.pos);
-                            @:privateAccess out71.pos = pos51 + 1;
-                            b51[pos51] = 0;
-                        } else {
-                            var out72: haxe.io.BytesBuffer;
-                            out72 = __ctx.out;
-                            if ((@:privateAccess out72.pos) == (@:privateAccess out72.size)) {
-                                (@:privateAccess out72.__expand(0));
-                            }
-                            var b52: hl.Bytes;
-                            b52 = (@:privateAccess out72.b);
-                            var pos52: Int;
-                            pos52 = (@:privateAccess out72.pos);
-                            @:privateAccess out72.pos = pos52 + 1;
-                            b52[pos52] = 1;
-                            var v1Power2: Float;
-                            v1Power2 = cast(v1.power2, Float);
-                            var out73: haxe.io.BytesBuffer;
-                            out73 = __ctx.out;
-                            if ((@:privateAccess out73.size) < (@:privateAccess out73.pos) + 4) {
-                                (@:privateAccess out73.__expand(0));
-                            }
-                            if ((@:privateAccess out73.pos) & 3 == 0) {
-                                (@:privateAccess out73.b).setF32((@:privateAccess out73.pos), v1Power2);
-                            } else {
-                                var bytesAlignBuffer13: hl.Bytes;
-                                bytesAlignBuffer13 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer13.setF32(0, v1Power2);
-                                ((@:privateAccess out73.b)).blit((@:privateAccess out73.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out73.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 32768 != 0) {
-                        if (v1.power3 == null) {
-                            var out74: haxe.io.BytesBuffer;
-                            out74 = __ctx.out;
-                            if ((@:privateAccess out74.pos) == (@:privateAccess out74.size)) {
-                                (@:privateAccess out74.__expand(0));
-                            }
-                            var b53: hl.Bytes;
-                            b53 = (@:privateAccess out74.b);
-                            var pos53: Int;
-                            pos53 = (@:privateAccess out74.pos);
-                            @:privateAccess out74.pos = pos53 + 1;
-                            b53[pos53] = 0;
-                        } else {
-                            var out75: haxe.io.BytesBuffer;
-                            out75 = __ctx.out;
-                            if ((@:privateAccess out75.pos) == (@:privateAccess out75.size)) {
-                                (@:privateAccess out75.__expand(0));
-                            }
-                            var b54: hl.Bytes;
-                            b54 = (@:privateAccess out75.b);
-                            var pos54: Int;
-                            pos54 = (@:privateAccess out75.pos);
-                            @:privateAccess out75.pos = pos54 + 1;
-                            b54[pos54] = 1;
-                            var v1Power3: Float;
-                            v1Power3 = cast(v1.power3, Float);
-                            var out76: haxe.io.BytesBuffer;
-                            out76 = __ctx.out;
-                            if ((@:privateAccess out76.size) < (@:privateAccess out76.pos) + 4) {
-                                (@:privateAccess out76.__expand(0));
-                            }
-                            if ((@:privateAccess out76.pos) & 3 == 0) {
-                                (@:privateAccess out76.b).setF32((@:privateAccess out76.pos), v1Power3);
-                            } else {
-                                var bytesAlignBuffer14: hl.Bytes;
-                                bytesAlignBuffer14 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer14.setF32(0, v1Power3);
-                                ((@:privateAccess out76.b)).blit((@:privateAccess out76.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out76.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 65536 != 0) {
-                        if (v1.radius == null) {
-                            var out77: haxe.io.BytesBuffer;
-                            out77 = __ctx.out;
-                            if ((@:privateAccess out77.pos) == (@:privateAccess out77.size)) {
-                                (@:privateAccess out77.__expand(0));
-                            }
-                            var b55: hl.Bytes;
-                            b55 = (@:privateAccess out77.b);
-                            var pos55: Int;
-                            pos55 = (@:privateAccess out77.pos);
-                            @:privateAccess out77.pos = pos55 + 1;
-                            b55[pos55] = 0;
-                        } else {
-                            var out78: haxe.io.BytesBuffer;
-                            out78 = __ctx.out;
-                            if ((@:privateAccess out78.pos) == (@:privateAccess out78.size)) {
-                                (@:privateAccess out78.__expand(0));
-                            }
-                            var b56: hl.Bytes;
-                            b56 = (@:privateAccess out78.b);
-                            var pos56: Int;
-                            pos56 = (@:privateAccess out78.pos);
-                            @:privateAccess out78.pos = pos56 + 1;
-                            b56[pos56] = 1;
-                            var v1Radius: Float;
-                            v1Radius = cast(v1.radius, Float);
-                            var out79: haxe.io.BytesBuffer;
-                            out79 = __ctx.out;
-                            if ((@:privateAccess out79.size) < (@:privateAccess out79.pos) + 4) {
-                                (@:privateAccess out79.__expand(0));
-                            }
-                            if ((@:privateAccess out79.pos) & 3 == 0) {
-                                (@:privateAccess out79.b).setF32((@:privateAccess out79.pos), v1Radius);
-                            } else {
-                                var bytesAlignBuffer15: hl.Bytes;
-                                bytesAlignBuffer15 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer15.setF32(0, v1Radius);
-                                ((@:privateAccess out79.b)).blit((@:privateAccess out79.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out79.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 131072 != 0) {
-                        if (v1.radius2 == null) {
-                            var out80: haxe.io.BytesBuffer;
-                            out80 = __ctx.out;
-                            if ((@:privateAccess out80.pos) == (@:privateAccess out80.size)) {
-                                (@:privateAccess out80.__expand(0));
-                            }
-                            var b57: hl.Bytes;
-                            b57 = (@:privateAccess out80.b);
-                            var pos57: Int;
-                            pos57 = (@:privateAccess out80.pos);
-                            @:privateAccess out80.pos = pos57 + 1;
-                            b57[pos57] = 0;
-                        } else {
-                            var out81: haxe.io.BytesBuffer;
-                            out81 = __ctx.out;
-                            if ((@:privateAccess out81.pos) == (@:privateAccess out81.size)) {
-                                (@:privateAccess out81.__expand(0));
-                            }
-                            var b58: hl.Bytes;
-                            b58 = (@:privateAccess out81.b);
-                            var pos58: Int;
-                            pos58 = (@:privateAccess out81.pos);
-                            @:privateAccess out81.pos = pos58 + 1;
-                            b58[pos58] = 1;
-                            var v1Radius2: Float;
-                            v1Radius2 = cast(v1.radius2, Float);
-                            var out82: haxe.io.BytesBuffer;
-                            out82 = __ctx.out;
-                            if ((@:privateAccess out82.size) < (@:privateAccess out82.pos) + 4) {
-                                (@:privateAccess out82.__expand(0));
-                            }
-                            if ((@:privateAccess out82.pos) & 3 == 0) {
-                                (@:privateAccess out82.b).setF32((@:privateAccess out82.pos), v1Radius2);
-                            } else {
-                                var bytesAlignBuffer16: hl.Bytes;
-                                bytesAlignBuffer16 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer16.setF32(0, v1Radius2);
-                                ((@:privateAccess out82.b)).blit((@:privateAccess out82.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out82.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 262144 != 0) {
-                        if (v1.speed == null) {
-                            var out83: haxe.io.BytesBuffer;
-                            out83 = __ctx.out;
-                            if ((@:privateAccess out83.pos) == (@:privateAccess out83.size)) {
-                                (@:privateAccess out83.__expand(0));
-                            }
-                            var b59: hl.Bytes;
-                            b59 = (@:privateAccess out83.b);
-                            var pos59: Int;
-                            pos59 = (@:privateAccess out83.pos);
-                            @:privateAccess out83.pos = pos59 + 1;
-                            b59[pos59] = 0;
-                        } else {
-                            var out84: haxe.io.BytesBuffer;
-                            out84 = __ctx.out;
-                            if ((@:privateAccess out84.pos) == (@:privateAccess out84.size)) {
-                                (@:privateAccess out84.__expand(0));
-                            }
-                            var b60: hl.Bytes;
-                            b60 = (@:privateAccess out84.b);
-                            var pos60: Int;
-                            pos60 = (@:privateAccess out84.pos);
-                            @:privateAccess out84.pos = pos60 + 1;
-                            b60[pos60] = 1;
-                            var v1Speed: Float;
-                            v1Speed = cast(v1.speed, Float);
-                            var out85: haxe.io.BytesBuffer;
-                            out85 = __ctx.out;
-                            if ((@:privateAccess out85.size) < (@:privateAccess out85.pos) + 4) {
-                                (@:privateAccess out85.__expand(0));
-                            }
-                            if ((@:privateAccess out85.pos) & 3 == 0) {
-                                (@:privateAccess out85.b).setF32((@:privateAccess out85.pos), v1Speed);
-                            } else {
-                                var bytesAlignBuffer17: hl.Bytes;
-                                bytesAlignBuffer17 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer17.setF32(0, v1Speed);
-                                ((@:privateAccess out85.b)).blit((@:privateAccess out85.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out85.pos += 4;
-                        }
-                    }
-                    if (fbits1 & 524288 != 0) {
-                        if (v1.threshold == null) {
-                            var out86: haxe.io.BytesBuffer;
-                            out86 = __ctx.out;
-                            if ((@:privateAccess out86.pos) == (@:privateAccess out86.size)) {
-                                (@:privateAccess out86.__expand(0));
-                            }
-                            var b61: hl.Bytes;
-                            b61 = (@:privateAccess out86.b);
-                            var pos61: Int;
-                            pos61 = (@:privateAccess out86.pos);
-                            @:privateAccess out86.pos = pos61 + 1;
-                            b61[pos61] = 0;
-                        } else {
-                            var out87: haxe.io.BytesBuffer;
-                            out87 = __ctx.out;
-                            if ((@:privateAccess out87.pos) == (@:privateAccess out87.size)) {
-                                (@:privateAccess out87.__expand(0));
-                            }
-                            var b62: hl.Bytes;
-                            b62 = (@:privateAccess out87.b);
-                            var pos62: Int;
-                            pos62 = (@:privateAccess out87.pos);
-                            @:privateAccess out87.pos = pos62 + 1;
-                            b62[pos62] = 1;
-                            var v1Threshold: Float;
-                            v1Threshold = cast(v1.threshold, Float);
-                            var out88: haxe.io.BytesBuffer;
-                            out88 = __ctx.out;
-                            if ((@:privateAccess out88.size) < (@:privateAccess out88.pos) + 4) {
-                                (@:privateAccess out88.__expand(0));
-                            }
-                            if ((@:privateAccess out88.pos) & 3 == 0) {
-                                (@:privateAccess out88.b).setF32((@:privateAccess out88.pos), v1Threshold);
-                            } else {
-                                var bytesAlignBuffer18: hl.Bytes;
-                                bytesAlignBuffer18 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                bytesAlignBuffer18.setF32(0, v1Threshold);
-                                ((@:privateAccess out88.b)).blit((@:privateAccess out88.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            @:privateAccess out88.pos += 4;
-                        }
-                    }
-                }
-            }
-            if (fbits & 8 != 0) {
-                var vRequiredItem: String;
-                vRequiredItem = v.requiredItem;
-                if (vRequiredItem == null) {
-                    var out89: haxe.io.BytesBuffer;
-                    out89 = __ctx.out;
-                    if ((@:privateAccess out89.pos) == (@:privateAccess out89.size)) {
-                        (@:privateAccess out89.__expand(0));
-                    }
-                    var b63: hl.Bytes;
-                    b63 = (@:privateAccess out89.b);
-                    var pos63: Int;
-                    pos63 = (@:privateAccess out89.pos);
-                    @:privateAccess out89.pos = pos63 + 1;
-                    b63[pos63] = 0;
-                } else {
-                    var ofString3: haxe.io.Bytes;
-                    ofString3 = haxe.io.Bytes.ofString(vRequiredItem, null);
-                    var var1360: Int;
-                    var1360 = ofString3.length + 1;
-                    if (var1360 >= 0 && var1360 < 128) {
-                        var out90: haxe.io.BytesBuffer;
-                        out90 = __ctx.out;
-                        if ((@:privateAccess out90.pos) == (@:privateAccess out90.size)) {
-                            (@:privateAccess out90.__expand(0));
-                        }
-                        var b64: hl.Bytes;
-                        b64 = (@:privateAccess out90.b);
-                        var pos64: Int;
-                        pos64 = (@:privateAccess out90.pos);
-                        @:privateAccess out90.pos = pos64 + 1;
-                        b64[pos64] = var1360;
-                    } else {
-                        var out91: haxe.io.BytesBuffer;
-                        out91 = __ctx.out;
-                        if ((@:privateAccess out91.pos) == (@:privateAccess out91.size)) {
-                            (@:privateAccess out91.__expand(0));
-                        }
-                        var b65: hl.Bytes;
-                        b65 = (@:privateAccess out91.b);
-                        var pos65: Int;
-                        pos65 = (@:privateAccess out91.pos);
-                        @:privateAccess out91.pos = pos65 + 1;
-                        b65[pos65] = 128;
-                        var out92: haxe.io.BytesBuffer;
-                        out92 = __ctx.out;
-                        if ((@:privateAccess out92.size) < (@:privateAccess out92.pos) + 4) {
-                            (@:privateAccess out92.__expand(0));
-                        }
-                        (@:privateAccess out92.b).setI32((@:privateAccess out92.pos), var1360);
-                        @:privateAccess out92.pos += 4;
-                    }
-                    (@:privateAccess __ctx.out.__add((@:privateAccess ofString3.b), 0, ofString3.length));
-                }
-            }
-            if (fbits & 16 != 0) {
-                var vSkill: String;
-                vSkill = v.skill;
-                if (vSkill == null) {
-                    var out93: haxe.io.BytesBuffer;
-                    out93 = __ctx.out;
-                    if ((@:privateAccess out93.pos) == (@:privateAccess out93.size)) {
-                        (@:privateAccess out93.__expand(0));
-                    }
-                    var b66: hl.Bytes;
-                    b66 = (@:privateAccess out93.b);
-                    var pos66: Int;
-                    pos66 = (@:privateAccess out93.pos);
-                    @:privateAccess out93.pos = pos66 + 1;
-                    b66[pos66] = 0;
-                } else {
-                    var ofString4: haxe.io.Bytes;
-                    ofString4 = haxe.io.Bytes.ofString(vSkill, null);
-                    var var1412: Int;
-                    var1412 = ofString4.length + 1;
-                    if (var1412 >= 0 && var1412 < 128) {
-                        var out94: haxe.io.BytesBuffer;
-                        out94 = __ctx.out;
-                        if ((@:privateAccess out94.pos) == (@:privateAccess out94.size)) {
-                            (@:privateAccess out94.__expand(0));
-                        }
-                        var b67: hl.Bytes;
-                        b67 = (@:privateAccess out94.b);
-                        var pos67: Int;
-                        pos67 = (@:privateAccess out94.pos);
-                        @:privateAccess out94.pos = pos67 + 1;
-                        b67[pos67] = var1412;
-                    } else {
-                        var out95: haxe.io.BytesBuffer;
-                        out95 = __ctx.out;
-                        if ((@:privateAccess out95.pos) == (@:privateAccess out95.size)) {
-                            (@:privateAccess out95.__expand(0));
-                        }
-                        var b68: hl.Bytes;
-                        b68 = (@:privateAccess out95.b);
-                        var pos68: Int;
-                        pos68 = (@:privateAccess out95.pos);
-                        @:privateAccess out95.pos = pos68 + 1;
-                        b68[pos68] = 128;
-                        var out96: haxe.io.BytesBuffer;
-                        out96 = __ctx.out;
-                        if ((@:privateAccess out96.size) < (@:privateAccess out96.pos) + 4) {
-                            (@:privateAccess out96.__expand(0));
-                        }
-                        (@:privateAccess out96.b).setI32((@:privateAccess out96.pos), var1412);
-                        @:privateAccess out96.pos += 4;
-                    }
-                    (@:privateAccess __ctx.out.__add((@:privateAccess ofString4.b), 0, ofString4.length));
-                }
-            }
-        }
-        __ctx.addKnownRef(this.cd);
-        var duration4: Float = this.duration;
-        var out97: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out97.size) < (@:privateAccess out97.pos) + 4) {
-            (@:privateAccess out97.__expand(0));
-        }
-        if ((@:privateAccess out97.pos) & 3 == 0) {
-            (@:privateAccess out97.b).setF32((@:privateAccess out97.pos), duration4);
-        } else {
-            var bytesAlignBuffer19: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer19.setF32(0, duration4);
-            ((@:privateAccess out97.b)).blit((@:privateAccess out97.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out97.pos += 4;
-        var cooldown2: Float = this.cooldown;
-        var out98: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out98.size) < (@:privateAccess out98.pos) + 4) {
-            (@:privateAccess out98.__expand(0));
-        }
-        if ((@:privateAccess out98.pos) & 3 == 0) {
-            (@:privateAccess out98.b).setF32((@:privateAccess out98.pos), cooldown2);
-        } else {
-            var bytesAlignBuffer20: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer20.setF32(0, cooldown2);
-            ((@:privateAccess out98.b)).blit((@:privateAccess out98.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out98.pos += 4;
-    }
-
-    public function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = new hxbit.Schema();
-        schema.fieldsNames.push("hero");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.Hero"));
-        schema.fieldsNames.push("skillInfos");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "cooldown", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "duration", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "flags", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) }, { name: "forbiddenItem", opt: false, type: hxbit.PropTypeDesc.PString }, { name: "props", opt: false, type: hxbit.PropTypeDesc.PObj(([{ name: "affect", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "alpha", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "buff", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "buff2", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "color", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) }, { name: "color2", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) }, { name: "color3", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) }, { name: "count", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)) }, { name: "duration2", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "duration3", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "pct", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "pct2", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "pct3", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "power", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "power2", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "power3", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "radius", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "radius2", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "speed", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }, { name: "threshold", opt: false, type: hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)) }])) }, { name: "requiredItem", opt: false, type: hxbit.PropTypeDesc.PString }, { name: "skill", opt: false, type: hxbit.PropTypeDesc.PString }]));
-        schema.fieldsNames.push("cd");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.Cooldown"));
-        schema.fieldsNames.push("duration");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("cooldown");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(tool.Cooldown.HeroMainSkill.__clid);
-        return schema;
-    }
-
-    public function unserializeInit(): Void {
-        this.hold = false;
-        this.duration = 1.0;
-        this.cooldown = 1.0;
-    }
-
-    public function unserialize(__ctx: hxbit.Serializer): Void {
-        var var24: String;
-        var fbits1: Int;
-        var var508: String;
-        var var532: String;
-        this.hero = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
-                var var55: Int = __ctx.input.get(__ctx.inPos++);
-        if (var55 == 128) {
-            var55 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var55;
-        var v0: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; };
-        if (var55 == 0) {
-            v0 = null;
-        } else {
-            fbits--;
-            var skill: String = null;
-            var requiredItem: String = null;
-            var threshold: Null<Float>;
-            var speed: Null<Float>;
-            var radius2: Null<Float>;
-            var radius: Null<Float>;
-            var power3: Null<Float>;
-            var power2: Null<Float>;
-            var power: Null<Float>;
-            var pct3: Null<Float>;
-            var pct2: Null<Float>;
-            var pct: Null<Float>;
-            var duration3: Null<Float>;
-            var duration2: Null<Float>;
-            var count: Null<Int>;
-            var color3: Null<Int>;
-            var color2: Null<Int>;
-            var color: Null<Int>;
-            var buff2: Null<Float>;
-            var buff: Null<Float>;
-            var alpha: Null<Float>;
-            var affect: Null<Float>;
-            var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; } = null;
-            var forbiddenItem: String = null;
-            var flags: Null<Int> = null;
-            var cooldown: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            var duration: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            if (fbits & 1 != 0) {
-                                var get2: Int;
-                                get2 = __ctx.input.get(__ctx.inPos++);
-                if (get2 == 0) {
-                    flags = null;
-                } else {
-                                        var var85: Int;
-                                        var85 = __ctx.input.get(__ctx.inPos++);
-                    if (var85 == 128) {
-                        var85 = __ctx.input.getInt32(__ctx.inPos);
-                        __ctx.inPos += 4;
-                    }
-                    flags = var85;
-                }
-            }
-            if (fbits & 2 != 0) {
-                                var var100: Int;
-                                var100 = __ctx.input.get(__ctx.inPos++);
-                if (var100 == 128) {
-                    var100 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                if (var100 == 0) {
-                    var24 = null;
-                } else {
-                    var24 = __ctx.input.getString(__ctx.inPos, var100 - 1, null);
-                    __ctx.inPos += var100 - 1;
-                }
-                forbiddenItem = var24;
-            }
-            if (fbits & 4 != 0) {
-                                var var121: Int;
-                                var121 = __ctx.input.get(__ctx.inPos++);
-                if (var121 == 128) {
-                    var121 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                fbits1 = var121;
-                if (var121 == 0) {
-                    props = null;
-                } else {
-                    fbits1--;
-                    threshold = null;
-                    speed = null;
-                    radius2 = null;
-                    radius = null;
-                    power3 = null;
-                    power2 = null;
-                    power = null;
-                    pct3 = null;
-                    pct2 = null;
-                    pct = null;
-                    duration3 = null;
-                    duration2 = null;
-                    count = null;
-                    color3 = null;
-                    color2 = null;
-                    color = null;
-                    buff2 = null;
-                    buff = null;
-                    alpha = null;
-                    affect = null;
-                    if (fbits1 & 1 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            affect = null;
-                        } else {
-                            var float3: Float;
-                            float3 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            affect = float3;
-                        }
-                    }
-                    if (fbits1 & 2 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            alpha = null;
-                        } else {
-                            var float4: Float;
-                            float4 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            alpha = float4;
-                        }
-                    }
-                    if (fbits1 & 4 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            buff = null;
-                        } else {
-                            var float5: Float;
-                            float5 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            buff = float5;
-                        }
-                    }
-                    if (fbits1 & 8 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            buff2 = null;
-                        } else {
-                            var float6: Float;
-                            float6 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            buff2 = float6;
-                        }
-                    }
-                    if (fbits1 & 16 != 0) {
-                                                var get3: Int;
-                                                get3 = __ctx.input.get(__ctx.inPos++);
-                        if (get3 == 0) {
-                            color = null;
-                        } else {
-                                                        var var209: Int;
-                                                        var209 = __ctx.input.get(__ctx.inPos++);
-                            if (var209 == 128) {
-                                var209 = __ctx.input.getInt32(__ctx.inPos);
-                                __ctx.inPos += 4;
-                            }
-                            color = var209;
-                        }
-                    }
-                    if (fbits1 & 32 != 0) {
-                                                var get4: Int;
-                                                get4 = __ctx.input.get(__ctx.inPos++);
-                        if (get4 == 0) {
-                            color2 = null;
-                        } else {
-                                                        var var231: Int;
-                                                        var231 = __ctx.input.get(__ctx.inPos++);
-                            if (var231 == 128) {
-                                var231 = __ctx.input.getInt32(__ctx.inPos);
-                                __ctx.inPos += 4;
-                            }
-                            color2 = var231;
-                        }
-                    }
-                    if (fbits1 & 64 != 0) {
-                                                var get5: Int;
-                                                get5 = __ctx.input.get(__ctx.inPos++);
-                        if (get5 == 0) {
-                            color3 = null;
-                        } else {
-                                                        var var254: Int;
-                                                        var254 = __ctx.input.get(__ctx.inPos++);
-                            if (var254 == 128) {
-                                var254 = __ctx.input.getInt32(__ctx.inPos);
-                                __ctx.inPos += 4;
-                            }
-                            color3 = var254;
-                        }
-                    }
-                    if (fbits1 & 128 != 0) {
-                                                var get6: Int;
-                                                get6 = __ctx.input.get(__ctx.inPos++);
-                        if (get6 == 0) {
-                            count = null;
-                        } else {
-                                                        var var277: Int;
-                                                        var277 = __ctx.input.get(__ctx.inPos++);
-                            if (var277 == 128) {
-                                var277 = __ctx.input.getInt32(__ctx.inPos);
-                                __ctx.inPos += 4;
-                            }
-                            count = var277;
-                        }
-                    }
-                    if (fbits1 & 256 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            duration2 = null;
-                        } else {
-                            var float7: Float;
-                            float7 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            duration2 = float7;
-                        }
-                    }
-                    if (fbits1 & 512 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            duration3 = null;
-                        } else {
-                            var float8: Float;
-                            float8 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            duration3 = float8;
-                        }
-                    }
-                    if (fbits1 & 1024 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            pct = null;
-                        } else {
-                            var float9: Float;
-                            float9 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            pct = float9;
-                        }
-                    }
-                    if (fbits1 & 2048 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            pct2 = null;
-                        } else {
-                            var float10: Float;
-                            float10 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            pct2 = float10;
-                        }
-                    }
-                    if (fbits1 & 4096 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            pct3 = null;
-                        } else {
-                            var float11: Float;
-                            float11 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            pct3 = float11;
-                        }
-                    }
-                    if (fbits1 & 8192 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            power = null;
-                        } else {
-                            var float12: Float;
-                            float12 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            power = float12;
-                        }
-                    }
-                    if (fbits1 & 16384 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            power2 = null;
-                        } else {
-                            var float13: Float;
-                            float13 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            power2 = float13;
-                        }
-                    }
-                    if (fbits1 & 32768 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            power3 = null;
-                        } else {
-                            var float14: Float;
-                            float14 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            power3 = float14;
-                        }
-                    }
-                    if (fbits1 & 65536 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            radius = null;
-                        } else {
-                            var float15: Float;
-                            float15 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            radius = float15;
-                        }
-                    }
-                    if (fbits1 & 131072 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            radius2 = null;
-                        } else {
-                            var float16: Float;
-                            float16 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            radius2 = float16;
-                        }
-                    }
-                    if (fbits1 & 262144 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            speed = null;
-                        } else {
-                            var float17: Float;
-                            float17 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            speed = float17;
-                        }
-                    }
-                    if (fbits1 & 524288 != 0) {
-                                                if (__ctx.input.get(__ctx.inPos++) == 0) {
-                            threshold = null;
-                        } else {
-                            var float18: Float;
-                            float18 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            threshold = float18;
-                        }
-                    }
-                    props = { affect: affect, alpha: alpha, buff: buff, buff2: buff2, color: color, color2: color2, color3: color3, count: count, duration2: duration2, duration3: duration3, pct: pct, pct2: pct2, pct3: pct3, power: power, power2: power2, power3: power3, radius: radius, radius2: radius2, speed: speed, threshold: threshold };
-                }
-            }
-            if (fbits & 8 != 0) {
-                                var var498: Int;
-                                var498 = __ctx.input.get(__ctx.inPos++);
-                if (var498 == 128) {
-                    var498 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                if (var498 == 0) {
-                    var508 = null;
-                } else {
-                    var508 = __ctx.input.getString(__ctx.inPos, var498 - 1, null);
-                    __ctx.inPos += var498 - 1;
-                }
-                requiredItem = var508;
-            }
-            if (fbits & 16 != 0) {
-                                var var522: Int;
-                                var522 = __ctx.input.get(__ctx.inPos++);
-                if (var522 == 128) {
-                    var522 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                if (var522 == 0) {
-                    var532 = null;
-                } else {
-                    var532 = __ctx.input.getString(__ctx.inPos, var522 - 1, null);
-                    __ctx.inPos += var522 - 1;
-                }
-                skill = var532;
-            }
-            v0 = { cooldown: cooldown, duration: duration, flags: flags, forbiddenItem: forbiddenItem, props: props, requiredItem: requiredItem, skill: skill };
-        }
-        this.skillInfos = v0;
-        this.cd = (cast __ctx.getRef(tool.Cooldown, tool.Cooldown.__clid) : tool.Cooldown);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.duration = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.cooldown = float2;
-    }
 }
 
 
@@ -3377,15 +1365,15 @@ enum __ClosureCtx_7503 {
 
 
 enum __ClosureCtx_12108 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.AmazonTactic);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.AmazonTactic);
 }
 
 enum __ClosureCtx_12121 {
-    Ctx(arg0: en.mob.AmazonTactic, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.skill.OldMobSkill);
+    Ctx(arg0: en.mob.AmazonTactic, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill);
 }
 
 enum __ClosureCtx_12125 {
-    Ctx(arg0: en.mob.AmazonTactic, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.atk.AttackData);
+    Ctx(arg0: en.mob.AmazonTactic, arg1: Rows.MobSkillRow, arg2: tool.atk.AttackData);
 }
 
 enum __ClosureCtx_12139 {
@@ -3414,27 +1402,25 @@ enum __ClosureCtx_10467 {
 
 class TwitchVote implements hxbit.Serializable {
     public static var uniqIDGlobal: Int = 0;
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.Cooldown.TwitchVote);
-
-    public var uniqID: Int;
-    public var dt: Float;
-    public var destroyed: Bool;
+    @:s public var uniqID: Int;
+    @:s public var dt: Float;
+    @:s public var destroyed: Bool = false;
     public var tw: Tweenie;
-    public var cd: tool.Cooldown;
-    public var desc: String;
-    public var votes: Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }>;
-    public var userVotes: haxe.ds.StringMap<Bool>;
-    public var userDisplayNames: haxe.ds.StringMap<String>;
-    public var firstVoter: String;
-    public var visible: Bool;
-    public var wasSuspended: Bool;
-    public var oneVotePerUser: Bool;
-    public var keepOnNextLevel: Bool;
-    public var longVoteLabels: Bool;
-    public var onlyChoiceCmd: Bool;
-    public var showPct: Bool;
-    public var blinkOnVote: Bool;
-    public var locksTwitchDoor: Bool;
+    @:s public var cd: tool.Cooldown;
+    @:s public var desc: String;
+    @:s public var votes: Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }>;
+    @:s public var userVotes: haxe.ds.StringMap<Bool>;
+    @:s public var userDisplayNames: haxe.ds.StringMap<String>;
+    @:s public var firstVoter: String;
+    @:s public var visible: Bool;
+    @:s public var wasSuspended: Bool;
+    @:s public var oneVotePerUser(default, set): Bool;
+    @:s public var keepOnNextLevel: Bool = false;
+    @:s public var longVoteLabels: Bool = false;
+    @:s public var onlyChoiceCmd: Bool = false;
+    @:s public var showPct: Bool = false;
+    @:s public var blinkOnVote: Bool = true;
+    @:s public var locksTwitchDoor: Bool = true;
     public var window: FlowBox;
     public var descFlow: h2d.Flow;
     public var voteFlow: h2d.Flow;
@@ -3443,24 +1429,10 @@ class TwitchVote implements hxbit.Serializable {
     public var descText: Text;
     public var timeText: Text;
     public var voteTexts: Array<Text>;
-    public var isClosing: Bool;
-    public var lastDebug: Bool;
+    @:s public var isClosing: Bool;
+    public var lastDebug: Bool = false;
     public var oldTime: Float;
-    public var __uid: Int;
-
     public function new() {
-        var var16: Int = hxbit.Serializer.SEQ << 24;
-        var var19: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var19;
-        this.__uid = var16 | var19;
-        this.lastDebug = false;
-        this.locksTwitchDoor = true;
-        this.blinkOnVote = true;
-        this.showPct = false;
-        this.onlyChoiceCmd = false;
-        this.longVoteLabels = false;
-        this.keepOnNextLevel = false;
-        this.destroyed = false;
         this.uniqID = tool.Cooldown.TwitchVote.uniqIDGlobal++;
         this.visible = true;
         pr.Game.ME.twitchVotes.push(this);
@@ -3585,11 +1557,11 @@ class TwitchVote implements hxbit.Serializable {
         var spacing: Int = Std.int(this.get_pixelScale() * 15.0);
         this.window = FlowBox.createBoxValidationWithBiomeParam(pr.Game.ME.voteWinMan.root, cast 8, cast 6);
         this.window.set_isVertical(false);
-        this.window.set_horizontalAlign(h2d.FlowAlign.Middle);
-        this.window.set_verticalAlign(h2d.FlowAlign.Middle);
+        this.window.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.window.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var left: h2d.Flow = new h2d.Flow(this.window);
         left.set_isVertical(true);
-        left.set_horizontalAlign(h2d.FlowAlign.Middle);
+        left.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.descFlow = new h2d.Flow(left);
         this.descFlow.set_isVertical(true);
         this.window.addSpacing(spacing * 2);
@@ -3618,14 +1590,12 @@ class TwitchVote implements hxbit.Serializable {
         var wid2: Int = windowBox.wid;
         var var16: Int = Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2;
         var var21: Int = Std.int(windowBox.get_pixelScale() * (wid2 + var16));
-        arg0BlinkFx.posChanged = true;
         arg0BlinkFx.scaleX = var21;
         var arg0BlinkFx2: h2d.Bitmap = this.blinkFx;
         var windowBox2: UIBox = this.window.box;
         var hei2: Int = windowBox2.hei;
         var var33: Int = Std.int(windowBox2.padV * windowBox2.get_pixelScale()) * 2;
         var var39: Int = Std.int(windowBox2.get_pixelScale() * (hei2 + var33));
-        arg0BlinkFx2.posChanged = true;
         arg0BlinkFx2.scaleY = var39;
     };
         this.onResize();
@@ -3785,16 +1755,16 @@ class TwitchVote implements hxbit.Serializable {
             return;
         }
         this.timeFlow.removeChildren();
-        this.timeFlow.set_horizontalAlign(h2d.FlowAlign.Right);
+        this.timeFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
         this.timeText = new Text(this.timeFlow, null, null, (null : Null<Float>), null, null);
-        var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(159383552);
+        var get2: CdInst = this.cd.fastCheck.get(159383552);
         var var15: Float = (get2 == null ? 0.0 : get2.frames);
         if (var15 / this.cd.baseFps > 600.0) {
             this.timeText.set_text(GetText.inlineL113(Lang.t, "Attente...", null));
             this.timeText.set_textColor(11765868);
         } else {
             var timeText2: Text = this.timeText;
-            var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(159383552);
+            var get3: CdInst = this.cd.fastCheck.get(159383552);
             var var45: Float = (get3 == null ? 0.0 : get3.frames);
             var var48: Float = var45 / this.cd.baseFps;
             var var22: Int;
@@ -3954,7 +1924,6 @@ class TwitchVote implements hxbit.Serializable {
             } else {
                 var26 = Std.int(this.get_pixelScale());
             }
-            window2.posChanged = true;
             window2.x = var26;
         }
     }
@@ -4025,7 +1994,6 @@ class TwitchVote implements hxbit.Serializable {
             var windowBox: UIBox = this.window.box;
             var31 = -(windowBox.wid + Std.int(windowBox.padH * windowBox.get_pixelScale()) * 2);
         }
-        window2.posChanged = true;
         window2.x = var31;
     }
 
@@ -4040,7 +2008,7 @@ class TwitchVote implements hxbit.Serializable {
             this.onResize();
         } else {
             var oldTime2: Float = this.oldTime;
-            var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(159383552);
+            var get3: CdInst = this.cd.fastCheck.get(159383552);
             var var48: Float = (get3 == null ? 0.0 : get3.frames);
             var var51: Float = var48 / this.cd.baseFps;
             var var17: Int;
@@ -4058,7 +2026,7 @@ class TwitchVote implements hxbit.Serializable {
                 }
             }
             if (oldTime2 != var17) {
-                var get4: tool.Cooldown.CdInst;
+                var get4: CdInst;
                 get4 = this.cd.fastCheck.get(159383552);
                 var var70: Float = (get4 == null ? 0.0 : get4.frames);
                 var var73: Float;
@@ -4141,929 +2109,6 @@ class TwitchVote implements hxbit.Serializable {
         }
     }
 
-    public function getCLID(): Int {
-        return tool.Cooldown.TwitchVote.__clid;
-    }
-
-    public function serialize(__ctx: hxbit.Serializer): Void {
-        var uniqID2 = this.uniqID;
-        if (uniqID2 >= 0 && uniqID2 < 128) {
-            var out2 = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            @:privateAccess {
-                out2.b[out2.pos++] = uniqID2;
-            }
-        } else {
-            var out3 = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            @:privateAccess {
-                out3.b[out3.pos++] = 128;
-            }
-            var out4 = __ctx.out;
-            if ((@:privateAccess out4.pos) + 4 > (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), uniqID2);
-            @:privateAccess out4.pos += 4;
-        }
-        var dt2 = this.dt;
-        var out5 = __ctx.out;
-        if ((@:privateAccess out5.pos) + 4 > (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), dt2);
-        } else {
-            var bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, dt2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        var var79 = (this.destroyed ? 1 : 0);
-        var out6 = __ctx.out;
-        if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-            (@:privateAccess out6.__expand(0));
-        }
-        @:privateAccess {
-            out6.b[out6.pos++] = var79;
-        }
-        __ctx.addKnownRef(this.cd);
-        var desc2 = this.desc;
-        if (desc2 == null) {
-            var out7 = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            @:privateAccess {
-                out7.b[out7.pos++] = 0;
-            }
-        } else {
-            var ofString2 = haxe.io.Bytes.ofString(desc2, null);
-            var var99 = ofString2.length + 1;
-            if (var99 >= 0 && var99 < 128) {
-                var out8 = __ctx.out;
-                if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                @:privateAccess {
-                    out8.b[out8.pos++] = var99;
-                }
-            } else {
-                var out9 = __ctx.out;
-                if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                    (@:privateAccess out9.__expand(0));
-                }
-                @:privateAccess {
-                    out9.b[out9.pos++] = 128;
-                }
-                var out10 = __ctx.out;
-                if ((@:privateAccess out10.pos) + 4 > (@:privateAccess out10.size)) {
-                    (@:privateAccess out10.__expand(0));
-                }
-                (@:privateAccess out10.b).setI32((@:privateAccess out10.pos), var99);
-                @:privateAccess out10.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-        var votes2: Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }> = cast this.votes;
-        if (votes2 == null) {
-            var out11 = __ctx.out;
-            if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                (@:privateAccess out11.__expand(0));
-            }
-            @:privateAccess {
-                out11.b[out11.pos++] = 0;
-            }
-        } else {
-            var var145 = votes2.length + 1;
-            if (var145 >= 0 && var145 < 128) {
-                var out12 = __ctx.out;
-                if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                    (@:privateAccess out12.__expand(0));
-                }
-                @:privateAccess {
-                    out12.b[out12.pos++] = var145;
-                }
-            } else {
-                var out13 = __ctx.out;
-                if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                    (@:privateAccess out13.__expand(0));
-                }
-                @:privateAccess {
-                    out13.b[out13.pos++] = 128;
-                }
-                var out14 = __ctx.out;
-                if ((@:privateAccess out14.pos) + 4 > (@:privateAccess out14.size)) {
-                    (@:privateAccess out14.__expand(0));
-                }
-                (@:privateAccess out14.b).setI32((@:privateAccess out14.pos), var145);
-                @:privateAccess out14.pos += 4;
-            }
-            for (var22 in votes2) {
-                if (var22 == null) {
-                    var out15 = __ctx.out;
-                    if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
-                        (@:privateAccess out15.__expand(0));
-                    }
-                    @:privateAccess {
-                        out15.b[out15.pos++] = 0;
-                    }
-                } else {
-                    var var188: Int;
-                    var var188 = 0;
-                    if (var22.aliasOf != null) {
-                        var188 = var188 | 1;
-                    }
-                    if (var22.cmdId != null) {
-                        var188 = var188 | 2;
-                    }
-                    if (var22.label != null) {
-                        var188 = var188 | 4;
-                    }
-                    if (var22.value != null) {
-                        var188 = var188 | 8;
-                    }
-                    var var202: Int;
-                    var var202 = var188 + 1;
-                    if (var202 >= 0 && var202 < 128) {
-                        var out16 = __ctx.out;
-                        if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-                            (@:privateAccess out16.__expand(0));
-                        }
-                        @:privateAccess {
-                            out16.b[out16.pos++] = var202;
-                        }
-                    } else {
-                        var out17 = __ctx.out;
-                        if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
-                            (@:privateAccess out17.__expand(0));
-                        }
-                        @:privateAccess {
-                            out17.b[out17.pos++] = 128;
-                        }
-                        var out18 = __ctx.out;
-                        if ((@:privateAccess out18.pos) + 4 > (@:privateAccess out18.size)) {
-                            (@:privateAccess out18.__expand(0));
-                        }
-                        (@:privateAccess out18.b).setI32((@:privateAccess out18.pos), var202);
-                        @:privateAccess out18.pos += 4;
-                    }
-                    if (var188 & 1 != 0) {
-                        var aliasOf2 = var22.aliasOf;
-                        if (aliasOf2 == null) {
-                            var out19 = __ctx.out;
-                            if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
-                                (@:privateAccess out19.__expand(0));
-                            }
-                            @:privateAccess {
-                                out19.b[out19.pos++] = 0;
-                            }
-                        } else {
-                            var ofString3 = haxe.io.Bytes.ofString(aliasOf2, null);
-                            var var248 = ofString3.length + 1;
-                            if (var248 >= 0 && var248 < 128) {
-                                var out20 = __ctx.out;
-                                if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
-                                    (@:privateAccess out20.__expand(0));
-                                }
-                                @:privateAccess {
-                                    out20.b[out20.pos++] = var248;
-                                }
-                            } else {
-                                var out21 = __ctx.out;
-                                if ((@:privateAccess out21.pos) == (@:privateAccess out21.size)) {
-                                    (@:privateAccess out21.__expand(0));
-                                }
-                                @:privateAccess {
-                                    out21.b[out21.pos++] = 128;
-                                }
-                                var out22 = __ctx.out;
-                                if ((@:privateAccess out22.pos) + 4 > (@:privateAccess out22.size)) {
-                                    (@:privateAccess out22.__expand(0));
-                                }
-                                (@:privateAccess out22.b).setI32((@:privateAccess out22.pos), var248);
-                                @:privateAccess out22.pos += 4;
-                            }
-                            (@:privateAccess __ctx.out.__add((@:privateAccess ofString3.b), 0, ofString3.length));
-                        }
-                    }
-                    if (var188 & 2 != 0) {
-                        var cmdId2 = var22.cmdId;
-                        if (cmdId2 == null) {
-                            var out23 = __ctx.out;
-                            if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
-                                (@:privateAccess out23.__expand(0));
-                            }
-                            @:privateAccess {
-                                out23.b[out23.pos++] = 0;
-                            }
-                        } else {
-                            var ofString4 = haxe.io.Bytes.ofString(cmdId2, null);
-                            var var300 = ofString4.length + 1;
-                            if (var300 >= 0 && var300 < 128) {
-                                var out24 = __ctx.out;
-                                if ((@:privateAccess out24.pos) == (@:privateAccess out24.size)) {
-                                    (@:privateAccess out24.__expand(0));
-                                }
-                                @:privateAccess {
-                                    out24.b[out24.pos++] = var300;
-                                }
-                            } else {
-                                var out25 = __ctx.out;
-                                if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
-                                    (@:privateAccess out25.__expand(0));
-                                }
-                                @:privateAccess {
-                                    out25.b[out25.pos++] = 128;
-                                }
-                                var out26 = __ctx.out;
-                                if ((@:privateAccess out26.pos) + 4 > (@:privateAccess out26.size)) {
-                                    (@:privateAccess out26.__expand(0));
-                                }
-                                (@:privateAccess out26.b).setI32((@:privateAccess out26.pos), var300);
-                                @:privateAccess out26.pos += 4;
-                            }
-                            (@:privateAccess __ctx.out.__add((@:privateAccess ofString4.b), 0, ofString4.length));
-                        }
-                    }
-                    var count2 = var22.count;
-                    if (count2 >= 0 && count2 < 128) {
-                        var out27 = __ctx.out;
-                        if ((@:privateAccess out27.pos) == (@:privateAccess out27.size)) {
-                            (@:privateAccess out27.__expand(0));
-                        }
-                        @:privateAccess {
-                            out27.b[out27.pos++] = count2;
-                        }
-                    } else {
-                        var out28 = __ctx.out;
-                        if ((@:privateAccess out28.pos) == (@:privateAccess out28.size)) {
-                            (@:privateAccess out28.__expand(0));
-                        }
-                        @:privateAccess {
-                            out28.b[out28.pos++] = 128;
-                        }
-                        var out29 = __ctx.out;
-                        if ((@:privateAccess out29.pos) + 4 > (@:privateAccess out29.size)) {
-                            (@:privateAccess out29.__expand(0));
-                        }
-                        (@:privateAccess out29.b).setI32((@:privateAccess out29.pos), count2);
-                        @:privateAccess out29.pos += 4;
-                    }
-                    if (var188 & 4 != 0) {
-                        var label2 = var22.label;
-                        if (label2 == null) {
-                            var out30 = __ctx.out;
-                            if ((@:privateAccess out30.pos) == (@:privateAccess out30.size)) {
-                                (@:privateAccess out30.__expand(0));
-                            }
-                            @:privateAccess {
-                                out30.b[out30.pos++] = 0;
-                            }
-                        } else {
-                            var ofString5 = haxe.io.Bytes.ofString(label2, null);
-                            var var383 = ofString5.length + 1;
-                            if (var383 >= 0 && var383 < 128) {
-                                var out31 = __ctx.out;
-                                if ((@:privateAccess out31.pos) == (@:privateAccess out31.size)) {
-                                    (@:privateAccess out31.__expand(0));
-                                }
-                                @:privateAccess {
-                                    out31.b[out31.pos++] = var383;
-                                }
-                            } else {
-                                var out32 = __ctx.out;
-                                if ((@:privateAccess out32.pos) == (@:privateAccess out32.size)) {
-                                    (@:privateAccess out32.__expand(0));
-                                }
-                                @:privateAccess {
-                                    out32.b[out32.pos++] = 128;
-                                }
-                                var out33 = __ctx.out;
-                                if ((@:privateAccess out33.pos) + 4 > (@:privateAccess out33.size)) {
-                                    (@:privateAccess out33.__expand(0));
-                                }
-                                (@:privateAccess out33.b).setI32((@:privateAccess out33.pos), var383);
-                                @:privateAccess out33.pos += 4;
-                            }
-                            (@:privateAccess __ctx.out.__add((@:privateAccess ofString5.b), 0, ofString5.length));
-                        }
-                    }
-                    if (var188 & 8 != 0) {
-                        __ctx.addDynamic(var22.value);
-                    }
-                }
-            }
-        }
-        var userVotes2 = this.userVotes;
-        if (userVotes2 == null) {
-            var out34 = __ctx.out;
-            if ((@:privateAccess out34.pos) == (@:privateAccess out34.size)) {
-                (@:privateAccess out34.__expand(0));
-            }
-            @:privateAccess {
-                out34.b[out34.pos++] = 0;
-            }
-        } else {
-            var var433 = ([] : Array<String>);
-            var keys2: { function hasNext(): Bool; function next(): String; } = userVotes2.keys();
-            while (keys2.hasNext()) {
-                var nextKey = keys2.next();
-                var433.push(nextKey);
-            }
-            var var433Copy = var433;
-            var var439 = var433.length + 1;
-            if (var439 >= 0 && var439 < 128) {
-                var out35 = __ctx.out;
-                if ((@:privateAccess out35.pos) == (@:privateAccess out35.size)) {
-                    (@:privateAccess out35.__expand(0));
-                }
-                @:privateAccess {
-                    out35.b[out35.pos++] = var439;
-                }
-            } else {
-                var out36 = __ctx.out;
-                if ((@:privateAccess out36.pos) == (@:privateAccess out36.size)) {
-                    (@:privateAccess out36.__expand(0));
-                }
-                @:privateAccess {
-                    out36.b[out36.pos++] = 128;
-                }
-                var out37 = __ctx.out;
-                if ((@:privateAccess out37.pos) + 4 > (@:privateAccess out37.size)) {
-                    (@:privateAccess out37.__expand(0));
-                }
-                (@:privateAccess out37.b).setI32((@:privateAccess out37.pos), var439);
-                @:privateAccess out37.pos += 4;
-            }
-            for (var473 in var433Copy) {
-                if (var473 == null) {
-                    var out38 = __ctx.out;
-                    if ((@:privateAccess out38.pos) == (@:privateAccess out38.size)) {
-                        (@:privateAccess out38.__expand(0));
-                    }
-                    @:privateAccess {
-                        out38.b[out38.pos++] = 0;
-                    }
-                } else {
-                    var ofString6 = haxe.io.Bytes.ofString(var473, null);
-                    var var489 = ofString6.length + 1;
-                    if (var489 >= 0 && var489 < 128) {
-                        var out39 = __ctx.out;
-                        if ((@:privateAccess out39.pos) == (@:privateAccess out39.size)) {
-                            (@:privateAccess out39.__expand(0));
-                        }
-                        @:privateAccess {
-                            out39.b[out39.pos++] = var489;
-                        }
-                    } else {
-                        var out40 = __ctx.out;
-                        if ((@:privateAccess out40.pos) == (@:privateAccess out40.size)) {
-                            (@:privateAccess out40.__expand(0));
-                        }
-                        @:privateAccess {
-                            out40.b[out40.pos++] = 128;
-                        }
-                        var out41 = __ctx.out;
-                        if ((@:privateAccess out41.pos) + 4 > (@:privateAccess out41.size)) {
-                            (@:privateAccess out41.__expand(0));
-                        }
-                        (@:privateAccess out41.b).setI32((@:privateAccess out41.pos), var489);
-                        @:privateAccess out41.pos += 4;
-                    }
-                    (@:privateAccess __ctx.out.__add((@:privateAccess ofString6.b), 0, ofString6.length));
-                }
-                var var526 = (cast(userVotes2.get(var473), Bool) ? 1 : 0);
-                var out42 = __ctx.out;
-                if ((@:privateAccess out42.pos) == (@:privateAccess out42.size)) {
-                    (@:privateAccess out42.__expand(0));
-                }
-                @:privateAccess {
-                    out42.b[out42.pos++] = var526;
-                }
-            }
-        }
-        var userDisplayNames2 = this.userDisplayNames;
-        if (userDisplayNames2 == null) {
-            var out43 = __ctx.out;
-            if ((@:privateAccess out43.pos) == (@:privateAccess out43.size)) {
-                (@:privateAccess out43.__expand(0));
-            }
-            @:privateAccess {
-                out43.b[out43.pos++] = 0;
-            }
-        } else {
-            var var548 = ([] : Array<String>);
-            var keys3: { function hasNext(): Bool; function next(): String; } = userDisplayNames2.keys();
-            while (keys3.hasNext()) {
-                var nextKey = keys3.next();
-                var548.push(nextKey);
-            }
-            var var548Copy = var548;
-            var var556 = var548.length + 1;
-            if (var556 >= 0 && var556 < 128) {
-                var out44 = __ctx.out;
-                if ((@:privateAccess out44.pos) == (@:privateAccess out44.size)) {
-                    (@:privateAccess out44.__expand(0));
-                }
-                @:privateAccess {
-                    out44.b[out44.pos++] = var556;
-                }
-            } else {
-                var out45 = __ctx.out;
-                if ((@:privateAccess out45.pos) == (@:privateAccess out45.size)) {
-                    (@:privateAccess out45.__expand(0));
-                }
-                @:privateAccess {
-                    out45.b[out45.pos++] = 128;
-                }
-                var out46 = __ctx.out;
-                if ((@:privateAccess out46.pos) + 4 > (@:privateAccess out46.size)) {
-                    (@:privateAccess out46.__expand(0));
-                }
-                (@:privateAccess out46.b).setI32((@:privateAccess out46.pos), var556);
-                @:privateAccess out46.pos += 4;
-            }
-            for (var590 in var548Copy) {
-                if (var590 == null) {
-                    var out47 = __ctx.out;
-                    if ((@:privateAccess out47.pos) == (@:privateAccess out47.size)) {
-                        (@:privateAccess out47.__expand(0));
-                    }
-                    @:privateAccess {
-                        out47.b[out47.pos++] = 0;
-                    }
-                } else {
-                    var ofString7 = haxe.io.Bytes.ofString(var590, null);
-                    var var606 = ofString7.length + 1;
-                    if (var606 >= 0 && var606 < 128) {
-                        var out48 = __ctx.out;
-                        if ((@:privateAccess out48.pos) == (@:privateAccess out48.size)) {
-                            (@:privateAccess out48.__expand(0));
-                        }
-                        @:privateAccess {
-                            out48.b[out48.pos++] = var606;
-                        }
-                    } else {
-                        var out49 = __ctx.out;
-                        if ((@:privateAccess out49.pos) == (@:privateAccess out49.size)) {
-                            (@:privateAccess out49.__expand(0));
-                        }
-                        @:privateAccess {
-                            out49.b[out49.pos++] = 128;
-                        }
-                        var out50 = __ctx.out;
-                        if ((@:privateAccess out50.pos) + 4 > (@:privateAccess out50.size)) {
-                            (@:privateAccess out50.__expand(0));
-                        }
-                        (@:privateAccess out50.b).setI32((@:privateAccess out50.pos), var606);
-                        @:privateAccess out50.pos += 4;
-                    }
-                    (@:privateAccess __ctx.out.__add((@:privateAccess ofString7.b), 0, ofString7.length));
-                }
-                var get2 = userDisplayNames2.get(var590);
-                if (get2 == null) {
-                    var out51 = __ctx.out;
-                    if ((@:privateAccess out51.pos) == (@:privateAccess out51.size)) {
-                        (@:privateAccess out51.__expand(0));
-                    }
-                    @:privateAccess {
-                        out51.b[out51.pos++] = 0;
-                    }
-                } else {
-                    var ofString8 = haxe.io.Bytes.ofString(get2, null);
-                    var var655 = ofString8.length + 1;
-                    if (var655 >= 0 && var655 < 128) {
-                        var out52 = __ctx.out;
-                        if ((@:privateAccess out52.pos) == (@:privateAccess out52.size)) {
-                            (@:privateAccess out52.__expand(0));
-                        }
-                        @:privateAccess {
-                            out52.b[out52.pos++] = var655;
-                        }
-                    } else {
-                        var out53 = __ctx.out;
-                        if ((@:privateAccess out53.pos) == (@:privateAccess out53.size)) {
-                            (@:privateAccess out53.__expand(0));
-                        }
-                        @:privateAccess {
-                            out53.b[out53.pos++] = 128;
-                        }
-                        var out54 = __ctx.out;
-                        if ((@:privateAccess out54.pos) + 4 > (@:privateAccess out54.size)) {
-                            (@:privateAccess out54.__expand(0));
-                        }
-                        (@:privateAccess out54.b).setI32((@:privateAccess out54.pos), var655);
-                        @:privateAccess out54.pos += 4;
-                    }
-                    (@:privateAccess __ctx.out.__add((@:privateAccess ofString8.b), 0, ofString8.length));
-                }
-            }
-        }
-        var firstVoter2 = this.firstVoter;
-        if (firstVoter2 == null) {
-            var out55 = __ctx.out;
-            if ((@:privateAccess out55.pos) == (@:privateAccess out55.size)) {
-                (@:privateAccess out55.__expand(0));
-            }
-            @:privateAccess {
-                out55.b[out55.pos++] = 0;
-            }
-        } else {
-            var ofString9 = haxe.io.Bytes.ofString(firstVoter2, null);
-            var var704 = ofString9.length + 1;
-            if (var704 >= 0 && var704 < 128) {
-                var out56 = __ctx.out;
-                if ((@:privateAccess out56.pos) == (@:privateAccess out56.size)) {
-                    (@:privateAccess out56.__expand(0));
-                }
-                @:privateAccess {
-                    out56.b[out56.pos++] = var704;
-                }
-            } else {
-                var out57 = __ctx.out;
-                if ((@:privateAccess out57.pos) == (@:privateAccess out57.size)) {
-                    (@:privateAccess out57.__expand(0));
-                }
-                @:privateAccess {
-                    out57.b[out57.pos++] = 128;
-                }
-                var out58 = __ctx.out;
-                if ((@:privateAccess out58.pos) + 4 > (@:privateAccess out58.size)) {
-                    (@:privateAccess out58.__expand(0));
-                }
-                (@:privateAccess out58.b).setI32((@:privateAccess out58.pos), var704);
-                @:privateAccess out58.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString9.b), 0, ofString9.length));
-        }
-        var var740 = (this.visible ? 1 : 0);
-        var out59 = __ctx.out;
-        if ((@:privateAccess out59.pos) == (@:privateAccess out59.size)) {
-            (@:privateAccess out59.__expand(0));
-        }
-        @:privateAccess {
-            out59.b[out59.pos++] = var740;
-        }
-        var var750 = (this.wasSuspended ? 1 : 0);
-        var out60 = __ctx.out;
-        if ((@:privateAccess out60.pos) == (@:privateAccess out60.size)) {
-            (@:privateAccess out60.__expand(0));
-        }
-        @:privateAccess {
-            out60.b[out60.pos++] = var750;
-        }
-        var var760 = (this.oneVotePerUser ? 1 : 0);
-        var out61 = __ctx.out;
-        if ((@:privateAccess out61.pos) == (@:privateAccess out61.size)) {
-            (@:privateAccess out61.__expand(0));
-        }
-        @:privateAccess {
-            out61.b[out61.pos++] = var760;
-        }
-        var var770 = (this.keepOnNextLevel ? 1 : 0);
-        var out62 = __ctx.out;
-        if ((@:privateAccess out62.pos) == (@:privateAccess out62.size)) {
-            (@:privateAccess out62.__expand(0));
-        }
-        @:privateAccess {
-            out62.b[out62.pos++] = var770;
-        }
-        var var780 = (this.longVoteLabels ? 1 : 0);
-        var out63 = __ctx.out;
-        if ((@:privateAccess out63.pos) == (@:privateAccess out63.size)) {
-            (@:privateAccess out63.__expand(0));
-        }
-        @:privateAccess {
-            out63.b[out63.pos++] = var780;
-        }
-        var var790 = (this.onlyChoiceCmd ? 1 : 0);
-        var out64 = __ctx.out;
-        if ((@:privateAccess out64.pos) == (@:privateAccess out64.size)) {
-            (@:privateAccess out64.__expand(0));
-        }
-        @:privateAccess {
-            out64.b[out64.pos++] = var790;
-        }
-        var var800 = (this.showPct ? 1 : 0);
-        var out65 = __ctx.out;
-        if ((@:privateAccess out65.pos) == (@:privateAccess out65.size)) {
-            (@:privateAccess out65.__expand(0));
-        }
-        @:privateAccess {
-            out65.b[out65.pos++] = var800;
-        }
-        var var810 = (this.blinkOnVote ? 1 : 0);
-        var out66 = __ctx.out;
-        if ((@:privateAccess out66.pos) == (@:privateAccess out66.size)) {
-            (@:privateAccess out66.__expand(0));
-        }
-        @:privateAccess {
-            out66.b[out66.pos++] = var810;
-        }
-        var var820 = (this.locksTwitchDoor ? 1 : 0);
-        var out67 = __ctx.out;
-        if ((@:privateAccess out67.pos) == (@:privateAccess out67.size)) {
-            (@:privateAccess out67.__expand(0));
-        }
-        @:privateAccess {
-            out67.b[out67.pos++] = var820;
-        }
-        var var830 = (this.isClosing ? 1 : 0);
-        var out68 = __ctx.out;
-        if ((@:privateAccess out68.pos) == (@:privateAccess out68.size)) {
-            (@:privateAccess out68.__expand(0));
-        }
-        @:privateAccess {
-            out68.b[out68.pos++] = var830;
-        }
-    }
-
-    public function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = new hxbit.Schema();
-        schema.fieldsNames.push("uniqID");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("dt");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("destroyed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("cd");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.Cooldown"));
-        schema.fieldsNames.push("desc");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.fieldsNames.push("votes");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "aliasOf", opt: false, type: hxbit.PropTypeDesc.PString }, { name: "cmdId", opt: false, type: hxbit.PropTypeDesc.PString }, { name: "count", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "label", opt: false, type: hxbit.PropTypeDesc.PString }, { name: "value", opt: false, type: hxbit.PropTypeDesc.PDynamic }]) : Dynamic)));
-        schema.fieldsNames.push("userVotes");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PMap((hxbit.PropTypeDesc.PString : Dynamic), (hxbit.PropTypeDesc.PBool : Dynamic)));
-        schema.fieldsNames.push("userDisplayNames");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PMap((hxbit.PropTypeDesc.PString : Dynamic), (hxbit.PropTypeDesc.PString : Dynamic)));
-        schema.fieldsNames.push("firstVoter");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.fieldsNames.push("visible");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("wasSuspended");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("oneVotePerUser");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("keepOnNextLevel");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("longVoteLabels");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("onlyChoiceCmd");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("showPct");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("blinkOnVote");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("locksTwitchDoor");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("isClosing");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(tool.Cooldown.TwitchVote.__clid);
-        return schema;
-    }
-
-    public function unserializeInit(): Void {
-        this.destroyed = false;
-        this.keepOnNextLevel = false;
-        this.longVoteLabels = false;
-        this.onlyChoiceCmd = false;
-        this.showPct = false;
-        this.blinkOnVote = true;
-        this.locksTwitchDoor = true;
-        this.lastDebug = false;
-    }
-
-    public function unserialize(__ctx: hxbit.Serializer): Void {
-        var v0: String;
-        var var19: Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }>;
-        var e0: { var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; };
-        var var30: String;
-        var var141: String;
-        var var152: Int;
-        var var175: String;
-        var var34: haxe.ds.StringMap<Bool>;
-        var var206: Int;
-        var get2: Int;
-        var var243: haxe.ds.StringMap<String>;
-        var var249: Int;
-        var var269: Int;
-        var var299: String;
-                var var37: Int = __ctx.input.get(__ctx.inPos++);
-        if (var37 == 128) {
-            var37 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.uniqID = var37;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.dt = float;
-                this.destroyed = __ctx.input.get(__ctx.inPos++) != 0;
-        this.cd = (cast __ctx.getRef(tool.Cooldown, tool.Cooldown.__clid) : tool.Cooldown);
-                var var60: Int = __ctx.input.get(__ctx.inPos++);
-        if (var60 == 128) {
-            var60 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var60 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var60 - 1, null);
-            __ctx.inPos += var60 - 1;
-        }
-        this.desc = v0;
-                var var77: Int = __ctx.input.get(__ctx.inPos++);
-        if (var77 == 128) {
-            var77 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var77 == 0) {
-            var19 = null;
-        } else {
-            var19 = ([] : Array<{ var aliasOf: String; var cmdId: String; var count: Int; var label: String; var value: Dynamic; }>);
-            var var90: Int = var77 - 1;
-            for (var22 in 0...var90) {
-                                var var93: Int;
-                                var93 = __ctx.input.get(__ctx.inPos++);
-                if (var93 == 128) {
-                    var93 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                if (var93 == 0) {
-                    e0 = null;
-                } else {
-                    var var101: Int;
-                    var101 = var93 - 1;
-                    var var102: Dynamic;
-                    var102 = null;
-                    var var15: String;
-                    var15 = null;
-                    var var16: String;
-                    var16 = null;
-                    var var18: String;
-                    var18 = null;
-                    if (var101 & 1 != 0) {
-                                                var var110: Int;
-                                                var110 = __ctx.input.get(__ctx.inPos++);
-                        if (var110 == 128) {
-                            var110 = __ctx.input.getInt32(__ctx.inPos);
-                            __ctx.inPos += 4;
-                        }
-                        if (var110 == 0) {
-                            var30 = null;
-                        } else {
-                            var30 = __ctx.input.getString(__ctx.inPos, var110 - 1, null);
-                            __ctx.inPos += var110 - 1;
-                        }
-                        var18 = var30;
-                    }
-                    if (var101 & 2 != 0) {
-                                                var var131: Int;
-                                                var131 = __ctx.input.get(__ctx.inPos++);
-                        if (var131 == 128) {
-                            var131 = __ctx.input.getInt32(__ctx.inPos);
-                            __ctx.inPos += 4;
-                        }
-                        if (var131 == 0) {
-                            var141 = null;
-                        } else {
-                            var141 = __ctx.input.getString(__ctx.inPos, var131 - 1, null);
-                            __ctx.inPos += var131 - 1;
-                        }
-                        var16 = var141;
-                    }
-                                        var152 = __ctx.input.get(__ctx.inPos++);
-                    if (var152 == 128) {
-                        var152 = __ctx.input.getInt32(__ctx.inPos);
-                        __ctx.inPos += 4;
-                    }
-                    if (var101 & 4 != 0) {
-                                                var var167: Int;
-                                                var167 = __ctx.input.get(__ctx.inPos++);
-                        if (var167 == 128) {
-                            var167 = __ctx.input.getInt32(__ctx.inPos);
-                            __ctx.inPos += 4;
-                        }
-                        if (var167 == 0) {
-                            var175 = null;
-                        } else {
-                            var175 = __ctx.input.getString(__ctx.inPos, var167 - 1, null);
-                            __ctx.inPos += var167 - 1;
-                        }
-                        var15 = var175;
-                    }
-                    if (var101 & 8 != 0) {
-                        var102 = __ctx.getDynamic();
-                    }
-                    e0 = { aliasOf: var18, cmdId: var16, count: var152, label: var15, value: var102 };
-                }
-                var19[var22] = e0;
-            }
-        }
-        this.votes = var19;
-                var k0: String;
-                var var191: Int = __ctx.input.get(__ctx.inPos++);
-        if (var191 == 128) {
-            var191 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var199: Int = var191;
-        if (var191 == 0) {
-            var34 = null;
-        } else {
-            var34 = new haxe.ds.StringMap<Bool>();
-            while (true) {
-                var199--;
-                if (var199 <= 0) {
-                    break;
-                }
-                                var206 = __ctx.input.get(__ctx.inPos++);
-                if (var206 == 128) {
-                    var206 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                if (var206 == 0) {
-                    k0 = null;
-                } else {
-                    k0 = __ctx.input.getString(__ctx.inPos, var206 - 1, null);
-                    __ctx.inPos += var206 - 1;
-                }
-                                get2 = __ctx.input.get(__ctx.inPos++);
-                var v01: Bool;
-                v01 = get2 != 0;
-                var34.set(k0, v01);
-            }
-        }
-        this.userVotes = var34;
-                var var233: Int = __ctx.input.get(__ctx.inPos++);
-        if (var233 == 128) {
-            var233 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var241: Int = var233;
-        if (var233 == 0) {
-            var243 = null;
-        } else {
-            var243 = new haxe.ds.StringMap<String>();
-            while (true) {
-                var241--;
-                if (var241 <= 0) {
-                    break;
-                }
-                                var249 = __ctx.input.get(__ctx.inPos++);
-                if (var249 == 128) {
-                    var249 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                if (var249 == 0) {
-                    k0 = null;
-                } else {
-                    k0 = __ctx.input.getString(__ctx.inPos, var249 - 1, null);
-                    __ctx.inPos += var249 - 1;
-                }
-                                var269 = __ctx.input.get(__ctx.inPos++);
-                if (var269 == 128) {
-                    var269 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                if (var269 == 0) {
-                    v0 = null;
-                } else {
-                    v0 = __ctx.input.getString(__ctx.inPos, var269 - 1, null);
-                    __ctx.inPos += var269 - 1;
-                }
-                var243.set(k0, v0);
-            }
-        }
-        this.userDisplayNames = var243;
-                var var289: Int = __ctx.input.get(__ctx.inPos++);
-        if (var289 == 128) {
-            var289 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var289 == 0) {
-            var299 = null;
-        } else {
-            var299 = __ctx.input.getString(__ctx.inPos, var289 - 1, null);
-            __ctx.inPos += var289 - 1;
-        }
-        this.firstVoter = var299;
-                this.visible = __ctx.input.get(__ctx.inPos++) != 0;
-                this.wasSuspended = __ctx.input.get(__ctx.inPos++) != 0;
-                this.set_oneVotePerUser(__ctx.input.get(__ctx.inPos++) != 0);
-                this.keepOnNextLevel = __ctx.input.get(__ctx.inPos++) != 0;
-                this.longVoteLabels = __ctx.input.get(__ctx.inPos++) != 0;
-                this.onlyChoiceCmd = __ctx.input.get(__ctx.inPos++) != 0;
-                this.showPct = __ctx.input.get(__ctx.inPos++) != 0;
-                this.blinkOnVote = __ctx.input.get(__ctx.inPos++) != 0;
-                this.locksTwitchDoor = __ctx.input.get(__ctx.inPos++) != 0;
-                this.isClosing = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }
 
 
@@ -5071,7 +2116,7 @@ class TwitchVote implements hxbit.Serializable {
 
 
 enum __ClosureCtx_21758 {
-    Ctx(arg0: ((tool.Weapon.WeaponSkill, { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }) -> Void), arg1: tool.Weapon.WeaponSkill, arg2: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; });
+    Ctx(arg0: ((tool.Weapon.WeaponSkill, Rows.StrikeRow) -> Void), arg1: tool.Weapon.WeaponSkill, arg2: Rows.StrikeRow);
 }
 
 enum __ClosureCtx_21762 {
@@ -5083,8 +2128,8 @@ class Weapon {
 
     public var owner: en.Hero;
     public var item: tool.InventItem;
-    public var itemInf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-    public var wInfos: { var airControlAlways: Bool; var allowCrouch: Bool; var cannotBeCanceledByWeapon: Bool; var isACancel: Bool; var item: String; var strikeChain: Array<{ @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }>; };
+    public var itemInf: Rows.ItemRow2;
+    public var wInfos: { var airControlAlways: Bool; var allowCrouch: Bool; var cannotBeCanceledByWeapon: Bool; var isACancel: Bool; var item: String; var strikeChain: Array<Rows.StrikeRow>; };
     public var lastFx: HSprite;
     public var cd: tool.Cooldown;
     public var skills: Array<tool.Weapon.WeaponSkill>;
@@ -5201,7 +2246,7 @@ class Weapon {
         var a: tool.Area;
         for (i1 in 0...this.skills.length) {
             var wInfosStrikeChain = this.wInfos.strikeChain;
-            var var26: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = wInfosStrikeChain[i1];
+            var var26: Rows.StrikeRow = wInfosStrikeChain[i1];
             if (var26.area.width <= 0.0) {
                 continue;
             }
@@ -5252,7 +2297,7 @@ class Weapon {
             }
             i._itemData = dataItem.byId.get(var9);
         }
-        var var170: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = i._itemData;
+        var var170: Rows.ItemRow2 = i._itemData;
         if (var170.group != 4 && var170.group != 5 && var170.group != 6) {
             throw Std.string(i) + " is not a weapon";
         }
@@ -5585,7 +2630,7 @@ class Weapon {
         return var4;
     }
 
-    public function get_curSkillInf(): { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } {
+    public function get_curSkillInf(): Rows.StrikeRow {
         return this.wInfos.strikeChain[this.get_cycle()];
     }
 
@@ -5644,7 +2689,7 @@ class Weapon {
         return Std.downcast(this, tool.weap.BaseShield);
     }
 
-    public function initSkill(idx: Int, chainInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }, s: tool.Weapon.WeaponSkill): Void {
+    public function initSkill(idx: Int, chainInf: Rows.StrikeRow, s: tool.Weapon.WeaponSkill): Void {
     }
 
     public function get_shootX(): Float {
@@ -5904,7 +2949,7 @@ class Weapon {
         } else {
             var28 = var88;
         }
-        item3.ammo = var28;
+        @:bypassAccessor item3.ammo = var28;
         var item4: tool.InventItem = this.item;
         var var170: Bool;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
@@ -6469,7 +3514,7 @@ class Weapon {
         if (owner5.onDirChange != null && owner5.dir != var79) {
             owner5.onDirChange(var79);
         }
-        owner5.dir = var79;
+        @:bypassAccessor owner5.dir = var79;
         var owner6: en.Hero = this.owner;
         if (owner6._team == null) {
             e = null;
@@ -6490,7 +3535,7 @@ class Weapon {
         if (owner7.onDirChange != null && owner7.dir != var105) {
             owner7.onDirChange(var105);
         }
-        owner7.dir = var105;
+        @:bypassAccessor owner7.dir = var105;
         return false;
     }
 
@@ -6531,7 +3576,7 @@ class Weapon {
                             var75 = Math.sqrt(var77);
                         }
                         var dataTruelle: cdb.Types.IndexId<Dynamic, Dynamic> = Data.truelle;
-                        var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+                        var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
                         get2 = dataTruelle.byId.get("AutoDestructionDoorRange");
                         var value02: Dynamic = get2.value0;
                         canHitDoor = var75 <= cast(value02, Float);
@@ -6837,7 +3882,7 @@ class Weapon {
             if (owner9.onDirChange != null && owner9.dir != var881) {
                 owner9.onDirChange(var881);
             }
-            owner9.dir = var881;
+            @:bypassAccessor owner9.dir = var881;
             var owner10: en.Hero = this.owner;
             if (owner10._team == null) {
                 e = null;
@@ -6856,7 +3901,7 @@ class Weapon {
             if (owner11.onDirChange != null && owner11.dir != var907) {
                 owner11.onDirChange(var907);
             }
-            owner11.dir = var907;
+            @:bypassAccessor owner11.dir = var907;
         }
         var rpGen: Null<Int> = null;
         var rpLoot: Null<Int> = null;
@@ -6914,7 +3959,7 @@ class Weapon {
                             var975 = Math.sqrt(var977);
                         }
                         var dataTruelle2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.truelle;
-                        var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+                        var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
                         get3 = dataTruelle2.byId.get("AutoDestructionDoorRange");
                         var value03: Dynamic = get3.value0;
                         var1015 = var975 <= cast(value03, Float);
@@ -8111,7 +5156,7 @@ class Weapon {
         return false;
     }
 
-    public function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
+    public function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         if (cinf.animId != null) {
             var a: AnimManager = this.owner.spr.get_anim().play(cinf.animId, null, null).stopOnLastFrame();
             var animSpd: Float;
@@ -8260,7 +5305,7 @@ class Weapon {
         }
     }
 
-    public function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
+    public function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         if (!this.disableSounds && !this.customSoundManagement) {
             this.playReleaseSfx(null, null);
         }
@@ -8286,7 +5331,7 @@ class Weapon {
             return;
         }
         this.affixesDone = true;
-        var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
+        var inf: Rows.AffixRow;
         var a: tool.atk.AttackData;
         var ang: Float;
         var b: en.Bullet;
@@ -9747,7 +6792,7 @@ class Weapon {
             }
         }
         if (this.item.hasAffix("GlobalShieldOnUse") && !this.owner.cd.fastCheck.exists(383778816) && !this.owner.cd._hasSetF(385875968, 0.7 * this.owner.cd.baseFps, false)) {
-            this.owner.setAffectS(28, cast((cast Data.affix.byId.get("GlobalShieldOnUse") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.duration, Float));
+            this.owner.setAffectS(28, cast((cast Data.affix.byId.get("GlobalShieldOnUse") : Rows.AffixRow).props.duration, Float));
         }
     }
 
@@ -10535,7 +7580,7 @@ class Weapon {
             } else {
                 var320 = var264;
             }
-            item5.ammo = var320;
+            @:bypassAccessor item5.ammo = var320;
             this.updateAmmoHud();
         }
     }
@@ -10602,7 +7647,7 @@ enum __ClosureCtx_14543 {
 }
 
 enum __ClosureCtx_14545 {
-    Ctx(arg0: en.mob.boss.Collector, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; });
+    Ctx(arg0: en.mob.boss.Collector, arg1: Rows.MobSkillRow);
 }
 
 enum __ClosureCtx_14560 {
@@ -10615,15 +7660,15 @@ enum __ClosureCtx_14574 {
 
 
 enum __ClosureCtx_15270 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: en.mob.boss.death.Death);
+    Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.boss.death.Death);
 }
 
 enum __ClosureCtx_15276 {
-    Ctx(arg0: en.mob.boss.death.Death, arg1: Int, arg2: Int, arg3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; });
+    Ctx(arg0: en.mob.boss.death.Death, arg1: Int, arg2: Int, arg3: Rows.MobSkillRow);
 }
 
 enum __ClosureCtx_15279 {
-    Ctx(arg0: en.mob.boss.death.Death, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; });
+    Ctx(arg0: en.mob.boss.death.Death, arg1: Rows.MobSkillRow);
 }
 
 enum __ClosureCtx_15290 {
@@ -10645,7 +7690,7 @@ enum __ClosureCtx_15302 {
 
 
 enum __ClosureCtx_15468 {
-    Ctx(arg0: en.mob.boss.giant.HandBase, arg1: Int, arg2: Float, arg3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg4: tool.skill.OldMobSkill);
+    Ctx(arg0: en.mob.boss.giant.HandBase, arg1: Int, arg2: Float, arg3: Rows.MobSkillRow, arg4: tool.skill.OldMobSkill);
 }
 
 
@@ -10653,7 +7698,7 @@ enum __ClosureCtx_15468 {
 
 
 enum __ClosureCtx_21884 {
-    Ctx(arg0: tool.atk.AttackData, arg1: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }, arg2: Dynamic);
+    Ctx(arg0: tool.atk.AttackData, arg1: Rows.AffixRow, arg2: Dynamic);
 }
 
 
@@ -11261,7 +8306,4 @@ class ScarfSegment {
     }
 }
 
-
-
-
-
+typedef ToolCdInst = CdInst;

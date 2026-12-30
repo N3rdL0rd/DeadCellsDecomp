@@ -6,8 +6,7 @@ import ui.HUD;
 import ui.LightTip;
 import libs.data.GetText;
 class TwitchDoor extends en.inter.Door {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.door.TwitchDoor);
-    public static var __eclids: Array<Int> = [30160, 30924, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [30160, 30924, 47977, 38538];
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
@@ -44,7 +43,7 @@ class TwitchDoor extends en.inter.Door {
                 byCd = by.cd;
                 var byCd2: tool.Cooldown;
                 byCd2 = by.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = by.cd.fastCheck.get(226492416);
                 var var20: Float = (get2 == null ? 0.0 : get2.frames);
                 byCd._setF(226492416, var20 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
@@ -78,10 +77,6 @@ class TwitchDoor extends en.inter.Door {
                 super.open(1, null, null);
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.door.TwitchDoor.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

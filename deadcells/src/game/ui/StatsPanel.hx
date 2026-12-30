@@ -47,11 +47,11 @@ class StatsPanel extends Process {
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 5, cast 7);
         this.root.addChildAt(this.fb, 0);
         this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.title = Assets.makeText(GetText.inlineL113(Lang.t, "PROGRESSION", null), null, true, this.fb);
-        this.title.set_textAlign(h2d.Align.MultilineCenter);
+        this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var zzSmooth0: Null<Bool> = null;
-        var fb2: h2d.Object<Dynamic> = this.fb;
+        var fb2: h2d.Object = this.fb;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fb2 != null) {
             fb2.addChild(hSprite);
@@ -71,12 +71,12 @@ class StatsPanel extends Process {
         cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }];
         super.createControlLabel(controls);
         this.fStats = new h2d.Flow(this.fb);
-        this.fStats.set_verticalAlign(h2d.FlowAlign.Top);
+        this.fStats.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         var var156: Null<Int> = 0;
         var var52: Null<Float> = cast 0;
         var var53: Null<Float> = 0.5;
         var zzSmooth1: Null<Bool> = null;
-        var fStats4: h2d.Object<Dynamic> = this.fStats;
+        var fStats4: h2d.Object = this.fStats;
         if (var53 == null) {
             var53 = 0.0;
         }
@@ -143,7 +143,7 @@ class StatsPanel extends Process {
             }
             return;
         };
-        var wrapperContent: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(this.fStats);
+        var wrapperContent: h2d.Object = new h2d.Object(this.fStats);
         var boxContent: UIBox = UIBox.drawBoxMain(0.0, 0.0, 0, 0, 0, null);
         wrapperContent.addChild(boxContent);
         boxContent.alpha = 0.2;
@@ -184,28 +184,23 @@ class StatsPanel extends Process {
                     var box = this.boxScroller;
                     var extent: Float = box.hei + Std.int(box.padV * box.get_pixelScale()) * 2;
                     var position = top + extent * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height));
-                    slider.posChanged = true;
                     slider.y = position;
                     if (e.wheelDelta > 0.0) {
                         var f = this.fContent;
                         var nextY = f.y - Std.int(this.get_pixelScale() * 20.0);
-                        f.posChanged = true;
                         f.y = nextY;
                     } else if (e.wheelDelta < 1.0) {
                         var f = this.fContent;
                         var nextY = f.y + Std.int(this.get_pixelScale() * 20.0);
-                        f.posChanged = true;
                         f.y = nextY;
                     }
                     if (this.fContent.y > 0.0) {
                         var f = this.fContent;
-                        f.posChanged = true;
                         f.y = 0.0;
                     }
                     if (this.fContent.y < -this.fContent.get_outerHeight() + this.contentMask.height) {
                         var f = this.fContent;
                         var clampY: Float = -this.fContent.get_outerHeight() + this.contentMask.height;
-                        f.posChanged = true;
                         f.y = clampY;
                     }
                     this.gt.alpha = (this.fContent.y < 0.0 ? 1.0 : 0.0);
@@ -218,7 +213,6 @@ class StatsPanel extends Process {
                     var padding = bounds.padV * bounds.get_pixelScale();
                     var tween = manager.create_(function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
                         var marker = this.sliderScroller;
-                        marker.posChanged = true;
                         marker.y = cast(_setV, Float);
                     }, null, from + (base + Std.int(padding) * 2) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), null, 200.0);
                 }
@@ -229,7 +223,7 @@ class StatsPanel extends Process {
         var var195: Null<Float> = 0.5;
         var var72: Null<Float> = 0.5;
         var zzSmooth2: Null<Bool> = null;
-        var contentMask2: h2d.Object<Dynamic> = this.contentMask;
+        var contentMask2: h2d.Object = this.contentMask;
         if (var72 == null) {
             var72 = 0.0;
         }
@@ -253,7 +247,7 @@ class StatsPanel extends Process {
         var var214: Null<Float> = cast 0;
         var var77: Null<Float> = cast 0;
         var zzSmooth3: Null<Bool> = null;
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         if (var77 == null) {
             var77 = 0.0;
         }
@@ -277,7 +271,6 @@ class StatsPanel extends Process {
         }
         this.gb = hSprite2;
         var gb7: HSprite = this.gb;
-        gb7.posChanged = true;
         gb7.rotation = -Math.PI / 2.0;
         var gbColor: h3d.Vector = this.gb.color;
         var var237: Null<Float> = 1.0;
@@ -293,7 +286,7 @@ class StatsPanel extends Process {
         var var268: Null<Float> = cast 0;
         var var270: Null<Float> = cast 0;
         var zzSmooth4: Null<Bool> = null;
-        var zzParent1: h2d.Object<Dynamic> = null;
+        var zzParent1: h2d.Object = null;
         if (var270 == null) {
             var270 = 0.0;
         }
@@ -317,7 +310,6 @@ class StatsPanel extends Process {
         }
         this.gt = hSprite5;
         var gt5: HSprite = this.gt;
-        gt5.posChanged = true;
         gt5.rotation = Math.PI / 2.0;
         var gtColor: h3d.Vector = this.gt.color;
         var var294: Null<Float> = 1.0;
@@ -377,7 +369,6 @@ class StatsPanel extends Process {
             }
             var gb2: HSprite = this.gb;
             var contentMaskHeight: Float = this.contentMask.height;
-            gb2.posChanged = true;
             gb2.y = contentMaskHeight;
             var gb4: HSprite = this.gb;
             var contentMaskWidth: Int = this.contentMask.width;
@@ -421,15 +412,12 @@ class StatsPanel extends Process {
             }
             gb3.rawTile.dx = var46.x;
             gb3.rawTile.dy = var46.y;
-            gb4.posChanged = true;
             gb4.scaleY = contentMaskWidth / gb3.rawTile.height;
             var gb5: HSprite = this.gb;
             var var208: Float = this.get_pixelScale() * 0.15;
-            gb5.posChanged = true;
             gb5.scaleX = var208;
             var gt2: HSprite = this.gt;
             var var216: Float = this.get_pixelScale() * 0.15;
-            gt2.posChanged = true;
             gt2.scaleX = var216;
             var gt3: HSprite = this.gt;
             var contentMaskWidth2: Int = this.contentMask.width;
@@ -473,11 +461,9 @@ class StatsPanel extends Process {
             }
             gb6.rawTile.dx = var244.x;
             gb6.rawTile.dy = var244.y;
-            gt3.posChanged = true;
             gt3.scaleY = contentMaskWidth2 / gb6.rawTile.height;
             var gt4: HSprite = this.gt;
             var contentMaskWidth3: Float = this.contentMask.width;
-            gt4.posChanged = true;
             gt4.x = contentMaskWidth3;
             return;
         };
@@ -501,13 +487,11 @@ class StatsPanel extends Process {
         var fb3: FlowBox = this.fb;
         var y2: Float = fb3.y;
         var var345: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fb3.posChanged = true;
         fb3.y = y2 - var345;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
             var arg0Fb: FlowBox = this.fb;
-            arg0Fb.posChanged = true;
             arg0Fb.y = cast(_setV, Float);
         }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
@@ -518,7 +502,7 @@ class StatsPanel extends Process {
 
     public function showMetaUpgrade(): Void {
         var b: Bool = false;
-        var item: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var item: Rows.ItemRow2;
         var var9: Int;
         for (meta in pr.Game.ME.user.itemMeta.getAllMetaKeys()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -537,14 +521,12 @@ class StatsPanel extends Process {
             var flow: h2d.Flow;
             flow = new h2d.Flow(this.fContent);
             flow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow.set_verticalAlign(h2d.FlowAlign.Top);
+            flow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             var bitmap: h2d.Bitmap;
             bitmap = new h2d.Bitmap(item3, flow);
             var pixelScale: Float;
             pixelScale = this.get_pixelScale();
-            bitmap.posChanged = true;
             bitmap.scaleX = pixelScale;
-            bitmap.posChanged = true;
             bitmap.scaleY = pixelScale;
             var flow2: h2d.Flow;
             flow2 = new h2d.Flow(flow);
@@ -572,7 +554,7 @@ class StatsPanel extends Process {
             b = true;
         }
         var zzSmooth5: Null<Bool> = null;
-        var fContent2: h2d.Object<Dynamic> = this.fContent;
+        var fContent2: h2d.Object = this.fContent;
         var line1: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fContent2 != null) {
             fContent2.addChild(line1);
@@ -585,10 +567,8 @@ class StatsPanel extends Process {
         if (zzSmooth5 != null) {
             line1.smooth = zzSmooth5;
         }
-        line1.posChanged = true;
         line1.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale2: Float = this.get_pixelScale();
-        line1.posChanged = true;
         line1.scaleY = pixelScale2;
         var layoutKey: String = "co_alphaLine";
         var v02: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -612,12 +592,10 @@ class StatsPanel extends Process {
             var gameplayDesc2: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow3: h2d.Flow = new h2d.Flow(this.fContent);
             flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow3.set_verticalAlign(h2d.FlowAlign.Top);
+            flow3.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             var bitmap2: h2d.Bitmap = new h2d.Bitmap(item4, flow3);
             var pixelScale3: Float = this.get_pixelScale();
-            bitmap2.posChanged = true;
             bitmap2.scaleX = pixelScale3;
-            bitmap2.posChanged = true;
             bitmap2.scaleY = pixelScale3;
             var flow4: h2d.Flow = new h2d.Flow(flow3);
             var9 = Std.int(this.get_pixelScale() * 3.0);
@@ -649,12 +627,10 @@ class StatsPanel extends Process {
             var gameplayDesc3: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow5: h2d.Flow = new h2d.Flow(this.fContent);
             flow5.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow5.set_verticalAlign(h2d.FlowAlign.Top);
+            flow5.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             var bitmap3: h2d.Bitmap = new h2d.Bitmap(item5, flow5);
             var pixelScale4: Float = this.get_pixelScale();
-            bitmap3.posChanged = true;
             bitmap3.scaleX = pixelScale4;
-            bitmap3.posChanged = true;
             bitmap3.scaleY = pixelScale4;
             var flow6: h2d.Flow = new h2d.Flow(flow5);
             var9 = Std.int(this.get_pixelScale() * 3.0);
@@ -683,12 +659,10 @@ class StatsPanel extends Process {
             var gameplayDesc4: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow7: h2d.Flow = new h2d.Flow(this.fContent);
             flow7.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow7.set_verticalAlign(h2d.FlowAlign.Top);
+            flow7.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             var bitmap4: h2d.Bitmap = new h2d.Bitmap(item6, flow7);
             var pixelScale5: Float = this.get_pixelScale();
-            bitmap4.posChanged = true;
             bitmap4.scaleX = pixelScale5;
-            bitmap4.posChanged = true;
             bitmap4.scaleY = pixelScale5;
             var flow8: h2d.Flow = new h2d.Flow(flow7);
             var9 = Std.int(this.get_pixelScale() * 3.0);
@@ -706,7 +680,7 @@ class StatsPanel extends Process {
             b = true;
         }
         var zzSmooth6: Null<Bool> = null;
-        var fContent3: h2d.Object<Dynamic> = this.fContent;
+        var fContent3: h2d.Object = this.fContent;
         var line2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fContent3 != null) {
             fContent3.addChild(line2);
@@ -719,10 +693,8 @@ class StatsPanel extends Process {
         if (zzSmooth6 != null) {
             line2.smooth = zzSmooth6;
         }
-        line2.posChanged = true;
         line2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale6: Float = this.get_pixelScale();
-        line2.posChanged = true;
         line2.scaleY = pixelScale6;
         var layoutKey2: String = "co_alphaLine";
         var v03: Null<Float> = (cast Data.gui.byId.get(layoutKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -740,12 +712,10 @@ class StatsPanel extends Process {
             var gameplayDesc5: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow9: h2d.Flow = new h2d.Flow(this.fContent);
             flow9.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow9.set_verticalAlign(h2d.FlowAlign.Top);
+            flow9.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             var bitmap5: h2d.Bitmap = new h2d.Bitmap(item7, flow9);
             var pixelScale7: Float = this.get_pixelScale();
-            bitmap5.posChanged = true;
             bitmap5.scaleX = pixelScale7;
-            bitmap5.posChanged = true;
             bitmap5.scaleY = pixelScale7;
             var flow10: h2d.Flow = new h2d.Flow(flow9);
             var10 = Std.int(this.get_pixelScale() * 3.0);
@@ -769,12 +739,10 @@ class StatsPanel extends Process {
             var gameplayDesc6: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow11: h2d.Flow = new h2d.Flow(this.fContent);
             flow11.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow11.set_verticalAlign(h2d.FlowAlign.Top);
+            flow11.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             var bitmap6: h2d.Bitmap = new h2d.Bitmap(item8, flow11);
             var pixelScale8: Float = this.get_pixelScale();
-            bitmap6.posChanged = true;
             bitmap6.scaleX = pixelScale8;
-            bitmap6.posChanged = true;
             bitmap6.scaleY = pixelScale8;
             var flow12: h2d.Flow = new h2d.Flow(flow11);
             var10 = Std.int(this.get_pixelScale() * 3.0);
@@ -798,12 +766,10 @@ class StatsPanel extends Process {
             var gameplayDesc7: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow13: h2d.Flow = new h2d.Flow(this.fContent);
             flow13.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow13.set_verticalAlign(h2d.FlowAlign.Top);
+            flow13.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             var bitmap7: h2d.Bitmap = new h2d.Bitmap(item9, flow13);
             var pixelScale9: Float = this.get_pixelScale();
-            bitmap7.posChanged = true;
             bitmap7.scaleX = pixelScale9;
-            bitmap7.posChanged = true;
             bitmap7.scaleY = pixelScale9;
             var flow14: h2d.Flow = new h2d.Flow(flow13);
             var10 = Std.int(this.get_pixelScale() * 3.0);
@@ -821,7 +787,7 @@ class StatsPanel extends Process {
             b = true;
         }
         var zzSmooth7: Null<Bool> = null;
-        var fContent4: h2d.Object<Dynamic> = this.fContent;
+        var fContent4: h2d.Object = this.fContent;
         var line3: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fContent4 != null) {
             fContent4.addChild(line3);
@@ -834,10 +800,8 @@ class StatsPanel extends Process {
         if (zzSmooth7 != null) {
             line3.smooth = zzSmooth7;
         }
-        line3.posChanged = true;
         line3.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale10: Float = this.get_pixelScale();
-        line3.posChanged = true;
         line3.scaleY = pixelScale10;
         var layoutKey3: String = "co_alphaLine";
         var v04: Null<Float> = (cast Data.gui.byId.get(layoutKey3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -853,12 +817,10 @@ class StatsPanel extends Process {
             var gameplayDesc8: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow15: h2d.Flow = new h2d.Flow(this.fContent);
             flow15.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow15.set_verticalAlign(h2d.FlowAlign.Top);
+            flow15.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             var bitmap8: h2d.Bitmap = new h2d.Bitmap(item10, flow15);
             var pixelScale11: Float = this.get_pixelScale();
-            bitmap8.posChanged = true;
             bitmap8.scaleX = pixelScale11;
-            bitmap8.posChanged = true;
             bitmap8.scaleY = pixelScale11;
             var flow16: h2d.Flow = new h2d.Flow(flow15);
             flow16.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -879,12 +841,10 @@ class StatsPanel extends Process {
             var gameplayDesc9: String = tool.InventItem.fromItem(item.id, null).getGameplayDesc(null);
             var flow17: h2d.Flow = new h2d.Flow(this.fContent);
             flow17.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow17.set_verticalAlign(h2d.FlowAlign.Top);
+            flow17.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             var bitmap9: h2d.Bitmap = new h2d.Bitmap(item11, flow17);
             var pixelScale12: Float = this.get_pixelScale();
-            bitmap9.posChanged = true;
             bitmap9.scaleX = pixelScale12;
-            bitmap9.posChanged = true;
             bitmap9.scaleY = pixelScale12;
             var flow18: h2d.Flow = new h2d.Flow(flow17);
             flow18.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -945,7 +905,7 @@ class StatsPanel extends Process {
         Assets.makeText(Lang.t.untranslated("{" + Std.string(weaponsUnlocked) + "@PE}"), null, true, flow2);
         }
         var zzSmooth8: Null<Bool> = null;
-        var fContent2: h2d.Object<Dynamic> = this.fContent;
+        var fContent2: h2d.Object = this.fContent;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fContent2 != null) {
             fContent2.addChild(hSprite);
@@ -958,10 +918,8 @@ class StatsPanel extends Process {
         if (zzSmooth8 != null) {
             hSprite.smooth = zzSmooth8;
         }
-        hSprite.posChanged = true;
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale: Float = this.get_pixelScale();
-        hSprite.posChanged = true;
         hSprite.scaleY = pixelScale;
         var guiKey_3: String = "co_alphaLine";
         var v04: Null<Float> = (cast Data.gui.byId.get(guiKey_3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -972,7 +930,7 @@ class StatsPanel extends Process {
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedWeapons()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
-            var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+            var get2: Rows.ItemRow2;
             get2 = dataItem.byId.get(i);
             var fromItem2: tool.InventItem;
             fromItem2 = tool.InventItem.fromItem(i, null);
@@ -980,7 +938,7 @@ class StatsPanel extends Process {
             flow3 = new h2d.Flow(this.fContent);
             flow3.set_paddingLeft(Std.int(this.get_pixelScale() * 2.0));
             flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow3.set_verticalAlign(h2d.FlowAlign.Top);
+            flow3.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             var skill: Skill;
             skill = new Skill(null, flow3, false);
             skill.disableAmmo = true;
@@ -1062,7 +1020,7 @@ class StatsPanel extends Process {
         Assets.makeText(Lang.t.untranslated("{" + Std.string(activesUnlocked) + "@PE}"), null, true, flow2);
         }
         var zzSmooth9: Null<Bool> = null;
-        var fContent2: h2d.Object<Dynamic> = this.fContent;
+        var fContent2: h2d.Object = this.fContent;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fContent2 != null) {
             fContent2.addChild(hSprite);
@@ -1075,10 +1033,8 @@ class StatsPanel extends Process {
         if (zzSmooth9 != null) {
             hSprite.smooth = zzSmooth9;
         }
-        hSprite.posChanged = true;
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale: Float = this.get_pixelScale();
-        hSprite.posChanged = true;
         hSprite.scaleY = pixelScale;
         var guiKey_3: String = "co_alphaLine";
         var v04: Null<Float> = (cast Data.gui.byId.get(guiKey_3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1089,7 +1045,7 @@ class StatsPanel extends Process {
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedSkills()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
-            var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+            var get2: Rows.ItemRow2;
             get2 = dataItem.byId.get(i);
             var fromItem2: tool.InventItem;
             fromItem2 = tool.InventItem.fromItem(i, null);
@@ -1097,7 +1053,7 @@ class StatsPanel extends Process {
             flow3 = new h2d.Flow(this.fContent);
             flow3.set_paddingLeft(Std.int(this.get_pixelScale() * 2.0));
             flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-            flow3.set_verticalAlign(h2d.FlowAlign.Top);
+            flow3.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             var skill: Skill;
             skill = new Skill(null, flow3, false);
             skill.disableAmmo = true;
@@ -1179,7 +1135,7 @@ class StatsPanel extends Process {
         Assets.makeText(Lang.t.untranslated("{" + Std.string(perksUnlocked) + "@PE}"), null, true, flow2);
         }
         var zzSmooth10: Null<Bool> = null;
-        var fContent2: h2d.Object<Dynamic> = this.fContent;
+        var fContent2: h2d.Object = this.fContent;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fContent2 != null) {
             fContent2.addChild(hSprite);
@@ -1192,10 +1148,8 @@ class StatsPanel extends Process {
         if (zzSmooth10 != null) {
             hSprite.smooth = zzSmooth10;
         }
-        hSprite.posChanged = true;
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale: Float = this.get_pixelScale();
-        hSprite.posChanged = true;
         hSprite.scaleY = pixelScale;
         var guiKey_3: String = "co_alphaLine";
         var v04: Null<Float> = (cast Data.gui.byId.get(guiKey_3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1206,8 +1160,8 @@ class StatsPanel extends Process {
         for (i in pr.Game.ME.user.itemMeta.getAllUnlockedPerks()) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             dataItem = Data.item;
-            if ((cast dataItem.byId.get(i) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).droppable) {
-                var get2: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+            if ((cast dataItem.byId.get(i) : Rows.ItemRow2).droppable) {
+                var get2: Rows.ItemRow2;
                 get2 = Data.item.byId.get(i);
                 var fromItem2: tool.InventItem;
                 fromItem2 = tool.InventItem.fromItem(i, null);
@@ -1215,7 +1169,7 @@ class StatsPanel extends Process {
                 flow3 = new h2d.Flow(this.fContent);
                 flow3.set_paddingLeft(Std.int(this.get_pixelScale() * 2.0));
                 flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-                flow3.set_verticalAlign(h2d.FlowAlign.Top);
+                flow3.set_verticalAlign(h2d.Flow.FlowAlign.Top);
                 var skill: Skill;
                 skill = new Skill(null, flow3, false);
                 skill.disableAmmo = true;
@@ -1317,7 +1271,7 @@ class StatsPanel extends Process {
         }
         {
             var zzSmooth12: Null<Bool> = null;
-            var fContent3: h2d.Object<Dynamic> = this.fContent;
+            var fContent3: h2d.Object = this.fContent;
             var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
             if (fContent3 != null) {
                 fContent3.addChild(hSprite2);
@@ -1330,10 +1284,8 @@ class StatsPanel extends Process {
             if (zzSmooth12 != null) {
                 hSprite2.smooth = zzSmooth12;
             }
-            hSprite2.posChanged = true;
             hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale2: Float = this.get_pixelScale();
-            hSprite2.posChanged = true;
             hSprite2.scaleY = pixelScale2;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1410,7 +1362,7 @@ class StatsPanel extends Process {
         }
         {
             var zzSmooth12: Null<Bool> = null;
-            var fContent3: h2d.Object<Dynamic> = this.fContent;
+            var fContent3: h2d.Object = this.fContent;
             var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
             if (fContent3 != null) {
                 fContent3.addChild(hSprite2);
@@ -1423,10 +1375,8 @@ class StatsPanel extends Process {
             if (zzSmooth12 != null) {
                 hSprite2.smooth = zzSmooth12;
             }
-            hSprite2.posChanged = true;
             hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale2: Float = this.get_pixelScale();
-            hSprite2.posChanged = true;
             hSprite2.scaleY = pixelScale2;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1503,7 +1453,7 @@ class StatsPanel extends Process {
         }
         {
             var zzSmooth12: Null<Bool> = null;
-            var fContent3: h2d.Object<Dynamic> = this.fContent;
+            var fContent3: h2d.Object = this.fContent;
             var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
             if (fContent3 != null) {
                 fContent3.addChild(hSprite2);
@@ -1516,10 +1466,8 @@ class StatsPanel extends Process {
             if (zzSmooth12 != null) {
                 hSprite2.smooth = zzSmooth12;
             }
-            hSprite2.posChanged = true;
             hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale2: Float = this.get_pixelScale();
-            hSprite2.posChanged = true;
             hSprite2.scaleY = pixelScale2;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1643,7 +1591,7 @@ class StatsPanel extends Process {
         }
         {
             var zzSmooth12: Null<Bool> = null;
-            var fContent3: h2d.Object<Dynamic> = this.fContent;
+            var fContent3: h2d.Object = this.fContent;
             var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
             if (fContent3 != null) {
                 fContent3.addChild(hSprite2);
@@ -1656,10 +1604,8 @@ class StatsPanel extends Process {
             if (zzSmooth12 != null) {
                 hSprite2.smooth = zzSmooth12;
             }
-            hSprite2.posChanged = true;
             hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale2: Float = this.get_pixelScale();
-            hSprite2.posChanged = true;
             hSprite2.scaleY = pixelScale2;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1777,7 +1723,7 @@ class StatsPanel extends Process {
         }
         {
             var zzSmooth12: Null<Bool> = null;
-            var fContent3: h2d.Object<Dynamic> = this.fContent;
+            var fContent3: h2d.Object = this.fContent;
             var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
             if (fContent3 != null) {
                 fContent3.addChild(hSprite2);
@@ -1790,10 +1736,8 @@ class StatsPanel extends Process {
             if (zzSmooth12 != null) {
                 hSprite2.smooth = zzSmooth12;
             }
-            hSprite2.posChanged = true;
             hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale2: Float = this.get_pixelScale();
-            hSprite2.posChanged = true;
             hSprite2.scaleY = pixelScale2;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1889,7 +1833,7 @@ class StatsPanel extends Process {
         }
         {
             var zzSmooth12: Null<Bool> = null;
-            var fContent3: h2d.Object<Dynamic> = this.fContent;
+            var fContent3: h2d.Object = this.fContent;
             var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
             if (fContent3 != null) {
                 fContent3.addChild(hSprite2);
@@ -1902,10 +1846,8 @@ class StatsPanel extends Process {
             if (zzSmooth12 != null) {
                 hSprite2.smooth = zzSmooth12;
             }
-            hSprite2.posChanged = true;
             hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale2: Float = this.get_pixelScale();
-            hSprite2.posChanged = true;
             hSprite2.scaleY = pixelScale2;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -2003,7 +1945,7 @@ class StatsPanel extends Process {
 
     public function showBiomes(): Void {
         for (b in pr.Game.ME.user.userStats.biomes) {
-            var l: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
+            var l: Rows.LevelRow2;
             l = Data.level.byId.get(b.id);
             if (l == null) {
                 continue;
@@ -2011,7 +1953,7 @@ class StatsPanel extends Process {
             if (l.group != 0) {
                 continue;
             }
-            var name: String = Lang.t.get((cast Data.level.byId.get(b.id) : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).name, null);
+            var name: String = Lang.t.get((cast Data.level.byId.get(b.id) : Rows.LevelRow2).name, null);
             var bReached: Dynamic = b.reached;
             var flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
@@ -2081,7 +2023,7 @@ class StatsPanel extends Process {
         makeText3.onResize();
         Assets.makeText(Lang.t.untranslated("{" + Std.string(var103) + "@PE}"), null, true, flow3);
         }
-        var rtIterator2629Rows = (cast (cast (Data.mob.all)) : Array<{ var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }>);
+        var rtIterator2629Rows = (cast (cast (Data.mob.all)) : Array<Rows.MobRow>);
         var rtIterator2629Index: Int = 0;
         while (rtIterator2629Index < rtIterator2629Rows.length) {
             var m = rtIterator2629Rows[rtIterator2629Index++];
@@ -2095,7 +2037,7 @@ class StatsPanel extends Process {
                         try {
                             var zzSmooth17: Null<Bool> = null;
                             hSprite = new HSprite(Assets.lib.get("atlas/monsters.atlas"), msId, 0);
-                            var zzParent2: h2d.Object<Dynamic> = null;
+                            var zzParent2: h2d.Object = null;
                             if (zzParent2 != null) {
                                 zzParent2.addChild(hSprite);
                             }
@@ -2111,7 +2053,7 @@ class StatsPanel extends Process {
                         } catch (var103:Dynamic) {
                         }
                         var zzSmooth18: Null<Bool> = null;
-                        var fContent2: h2d.Object<Dynamic> = this.fContent;
+                        var fContent2: h2d.Object = this.fContent;
                         var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
                         if (fContent2 != null) {
                             fContent2.addChild(hSprite2);
@@ -2124,10 +2066,8 @@ class StatsPanel extends Process {
                         if (zzSmooth18 != null) {
                             hSprite2.smooth = zzSmooth18;
                         }
-                        hSprite2.posChanged = true;
                         hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
                         var pixelScale: Float = this.get_pixelScale();
-                        hSprite2.posChanged = true;
                         hSprite2.scaleY = pixelScale;
                         layoutKey = "co_alphaLine";
                         var v04: Null<Float> = (cast Data.gui.byId.get(layoutKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -2136,15 +2076,13 @@ class StatsPanel extends Process {
                         }
                         hSprite2.alpha = cast(v04, Float);
                         var flow4: h2d.Flow = new h2d.Flow(this.fContent);
-                        flow4.set_verticalAlign(h2d.FlowAlign.Middle);
+                        flow4.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         var flow5: h2d.Flow = new h2d.Flow(flow4);
-                        flow5.set_horizontalAlign(h2d.FlowAlign.Middle);
-                        flow5.set_verticalAlign(h2d.FlowAlign.Middle);
+                        flow5.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+                        flow5.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                         if (var44 != null) {
                             var var238: Float = this.get_pixelScale() * 0.5;
-                            var44.posChanged = true;
                             var44.scaleX = var238;
-                            var44.posChanged = true;
                             var44.scaleY = var238;
                             flow5.addChild(var44);
                         }
@@ -2154,7 +2092,7 @@ class StatsPanel extends Process {
                         var flow6: h2d.Flow = new h2d.Flow(flow4);
                         flow6.set_isVertical(true);
                         flow6.set_verticalSpacing(Std.int(this.get_pixelScale() * 3.0));
-                        Assets.makeText(Lang.t.get((cast Data.mob.byId.get(msId) : { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }).name, null), Text.COLORS.get("MO"), true, flow6);
+                        Assets.makeText(Lang.t.get((cast Data.mob.byId.get(msId) : Rows.MobRow).name, null), Text.COLORS.get("MO"), true, flow6);
                         var get2: String = Lang.t.get("Que vous avez tué", null);
                         var minWidth2: Int = cast(flow5.minWidth, Int);
                         var flow2: h2d.Flow = new h2d.Flow((flow6 != null ? flow6 : this.fContent));
@@ -2438,7 +2376,7 @@ class StatsPanel extends Process {
         }
         {
             var zzSmooth12: Null<Bool> = null;
-            var fContent3: h2d.Object<Dynamic> = this.fContent;
+            var fContent3: h2d.Object = this.fContent;
             var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
             if (fContent3 != null) {
                 fContent3.addChild(hSprite2);
@@ -2451,10 +2389,8 @@ class StatsPanel extends Process {
             if (zzSmooth12 != null) {
                 hSprite2.smooth = zzSmooth12;
             }
-            hSprite2.posChanged = true;
             hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
             var pixelScale2: Float = this.get_pixelScale();
-            hSprite2.posChanged = true;
             hSprite2.scaleY = pixelScale2;
             var rpGuiKey7 = "co_alphaLine";
             var v08: Null<Float> = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -2493,7 +2429,7 @@ class StatsPanel extends Process {
         var hasAchievement2: Bool = Achievements.hasAchievement(var1);
         var flow: h2d.Flow = new h2d.Flow(this.fContent);
         flow.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var11: h2d.Tile;
         switch (var1) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2509,9 +2445,7 @@ class StatsPanel extends Process {
         }
         var bitmap: h2d.Bitmap = new h2d.Bitmap(var11, flow);
         var var565: Float = this.get_pixelScale() * 0.5;
-        bitmap.posChanged = true;
         bitmap.scaleX = var565;
-        bitmap.posChanged = true;
         bitmap.scaleY = var565;
         var flow2: h2d.Flow = new h2d.Flow(flow);
         flow2.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -2535,7 +2469,7 @@ class StatsPanel extends Process {
         var hasAchievement3: Bool = Achievements.hasAchievement(var605);
         var flow3: h2d.Flow = new h2d.Flow(this.fContent);
         flow3.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow3.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow3.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var624: h2d.Tile;
         switch (var605) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2551,9 +2485,7 @@ class StatsPanel extends Process {
         }
         var bitmap2: h2d.Bitmap = new h2d.Bitmap(var624, flow3);
         var var657: Float = this.get_pixelScale() * 0.5;
-        bitmap2.posChanged = true;
         bitmap2.scaleX = var657;
-        bitmap2.posChanged = true;
         bitmap2.scaleY = var657;
         var flow4: h2d.Flow = new h2d.Flow(flow3);
         flow4.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -2577,7 +2509,7 @@ class StatsPanel extends Process {
         var hasAchievement4: Bool = Achievements.hasAchievement(var710);
         var flow5: h2d.Flow = new h2d.Flow(this.fContent);
         flow5.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow5.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow5.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var729: h2d.Tile;
         switch (var710) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2593,9 +2525,7 @@ class StatsPanel extends Process {
         }
         var bitmap3: h2d.Bitmap = new h2d.Bitmap(var729, flow5);
         var var762: Float = this.get_pixelScale() * 0.5;
-        bitmap3.posChanged = true;
         bitmap3.scaleX = var762;
-        bitmap3.posChanged = true;
         bitmap3.scaleY = var762;
         var flow6: h2d.Flow = new h2d.Flow(flow5);
         flow6.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -2619,7 +2549,7 @@ class StatsPanel extends Process {
         var hasAchievement5: Bool = Achievements.hasAchievement(var815);
         var flow7: h2d.Flow = new h2d.Flow(this.fContent);
         flow7.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow7.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow7.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var834: h2d.Tile;
         switch (var815) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2635,9 +2565,7 @@ class StatsPanel extends Process {
         }
         var bitmap4: h2d.Bitmap = new h2d.Bitmap(var834, flow7);
         var var867: Float = this.get_pixelScale() * 0.5;
-        bitmap4.posChanged = true;
         bitmap4.scaleX = var867;
-        bitmap4.posChanged = true;
         bitmap4.scaleY = var867;
         var flow8: h2d.Flow = new h2d.Flow(flow7);
         flow8.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -2661,7 +2589,7 @@ class StatsPanel extends Process {
         var hasAchievement6: Bool = Achievements.hasAchievement(var920);
         var flow9: h2d.Flow = new h2d.Flow(this.fContent);
         flow9.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow9.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow9.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var939: h2d.Tile;
         switch (var920) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2677,9 +2605,7 @@ class StatsPanel extends Process {
         }
         var bitmap5: h2d.Bitmap = new h2d.Bitmap(var939, flow9);
         var var972: Float = this.get_pixelScale() * 0.5;
-        bitmap5.posChanged = true;
         bitmap5.scaleX = var972;
-        bitmap5.posChanged = true;
         bitmap5.scaleY = var972;
         var flow10: h2d.Flow = new h2d.Flow(flow9);
         flow10.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -2703,7 +2629,7 @@ class StatsPanel extends Process {
         var hasAchievement7: Bool = Achievements.hasAchievement(var1025);
         var flow11: h2d.Flow = new h2d.Flow(this.fContent);
         flow11.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow11.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow11.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var1044: h2d.Tile;
         switch (var1025) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2719,9 +2645,7 @@ class StatsPanel extends Process {
         }
         var bitmap6: h2d.Bitmap = new h2d.Bitmap(var1044, flow11);
         var var1077: Float = this.get_pixelScale() * 0.5;
-        bitmap6.posChanged = true;
         bitmap6.scaleX = var1077;
-        bitmap6.posChanged = true;
         bitmap6.scaleY = var1077;
         var flow12: h2d.Flow = new h2d.Flow(flow11);
         flow12.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -2745,7 +2669,7 @@ class StatsPanel extends Process {
         var hasAchievement8: Bool = Achievements.hasAchievement(var1130);
         var flow13: h2d.Flow = new h2d.Flow(this.fContent);
         flow13.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow13.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow13.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var1149: h2d.Tile;
         switch (var1130) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2761,9 +2685,7 @@ class StatsPanel extends Process {
         }
         var bitmap7: h2d.Bitmap = new h2d.Bitmap(var1149, flow13);
         var var1182: Float = this.get_pixelScale() * 0.5;
-        bitmap7.posChanged = true;
         bitmap7.scaleX = var1182;
-        bitmap7.posChanged = true;
         bitmap7.scaleY = var1182;
         var flow14: h2d.Flow = new h2d.Flow(flow13);
         flow14.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -2787,7 +2709,7 @@ class StatsPanel extends Process {
         var hasAchievement9: Bool = Achievements.hasAchievement(var1235);
         var flow15: h2d.Flow = new h2d.Flow(this.fContent);
         flow15.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow15.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow15.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var1254: h2d.Tile;
         switch (var1235) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2803,9 +2725,7 @@ class StatsPanel extends Process {
         }
         var bitmap8: h2d.Bitmap = new h2d.Bitmap(var1254, flow15);
         var var1287: Float = this.get_pixelScale() * 0.5;
-        bitmap8.posChanged = true;
         bitmap8.scaleX = var1287;
-        bitmap8.posChanged = true;
         bitmap8.scaleY = var1287;
         var flow16: h2d.Flow = new h2d.Flow(flow15);
         flow16.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -2829,7 +2749,7 @@ class StatsPanel extends Process {
         var hasAchievement10: Bool = Achievements.hasAchievement(var1340);
         var flow17: h2d.Flow = new h2d.Flow(this.fContent);
         flow17.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow17.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow17.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var1359: h2d.Tile;
         switch (var1340) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2845,9 +2765,7 @@ class StatsPanel extends Process {
         }
         var bitmap9: h2d.Bitmap = new h2d.Bitmap(var1359, flow17);
         var var1392: Float = this.get_pixelScale() * 0.5;
-        bitmap9.posChanged = true;
         bitmap9.scaleX = var1392;
-        bitmap9.posChanged = true;
         bitmap9.scaleY = var1392;
         var flow18: h2d.Flow = new h2d.Flow(flow17);
         flow18.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -2871,7 +2789,7 @@ class StatsPanel extends Process {
         var hasAchievement11: Bool = Achievements.hasAchievement(var1445);
         var flow19: h2d.Flow = new h2d.Flow(this.fContent);
         flow19.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow19.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow19.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var1464: h2d.Tile;
         switch (var1445) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2887,9 +2805,7 @@ class StatsPanel extends Process {
         }
         var bitmap10: h2d.Bitmap = new h2d.Bitmap(var1464, flow19);
         var var1497: Float = this.get_pixelScale() * 0.5;
-        bitmap10.posChanged = true;
         bitmap10.scaleX = var1497;
-        bitmap10.posChanged = true;
         bitmap10.scaleY = var1497;
         var flow20: h2d.Flow = new h2d.Flow(flow19);
         flow20.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -2913,7 +2829,7 @@ class StatsPanel extends Process {
         var hasAchievement12: Bool = Achievements.hasAchievement(var1550);
         var flow21: h2d.Flow = new h2d.Flow(this.fContent);
         flow21.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow21.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow21.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var1569: h2d.Tile;
         switch (var1550) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2929,9 +2845,7 @@ class StatsPanel extends Process {
         }
         var bitmap11: h2d.Bitmap = new h2d.Bitmap(var1569, flow21);
         var var1602: Float = this.get_pixelScale() * 0.5;
-        bitmap11.posChanged = true;
         bitmap11.scaleX = var1602;
-        bitmap11.posChanged = true;
         bitmap11.scaleY = var1602;
         var flow22: h2d.Flow = new h2d.Flow(flow21);
         flow22.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -2955,7 +2869,7 @@ class StatsPanel extends Process {
         var hasAchievement13: Bool = Achievements.hasAchievement(var1655);
         var flow23: h2d.Flow = new h2d.Flow(this.fContent);
         flow23.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow23.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow23.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var1674: h2d.Tile;
         switch (var1655) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -2971,9 +2885,7 @@ class StatsPanel extends Process {
         }
         var bitmap12: h2d.Bitmap = new h2d.Bitmap(var1674, flow23);
         var var1707: Float = this.get_pixelScale() * 0.5;
-        bitmap12.posChanged = true;
         bitmap12.scaleX = var1707;
-        bitmap12.posChanged = true;
         bitmap12.scaleY = var1707;
         var flow24: h2d.Flow = new h2d.Flow(flow23);
         flow24.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -2997,7 +2909,7 @@ class StatsPanel extends Process {
         var hasAchievement14: Bool = Achievements.hasAchievement(var1760);
         var flow25: h2d.Flow = new h2d.Flow(this.fContent);
         flow25.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow25.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow25.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var1779: h2d.Tile;
         switch (var1760) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3013,9 +2925,7 @@ class StatsPanel extends Process {
         }
         var bitmap13: h2d.Bitmap = new h2d.Bitmap(var1779, flow25);
         var var1812: Float = this.get_pixelScale() * 0.5;
-        bitmap13.posChanged = true;
         bitmap13.scaleX = var1812;
-        bitmap13.posChanged = true;
         bitmap13.scaleY = var1812;
         var flow26: h2d.Flow = new h2d.Flow(flow25);
         flow26.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3039,7 +2949,7 @@ class StatsPanel extends Process {
         var hasAchievement15: Bool = Achievements.hasAchievement(var1865);
         var flow27: h2d.Flow = new h2d.Flow(this.fContent);
         flow27.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow27.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow27.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var1884: h2d.Tile;
         switch (var1865) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3055,9 +2965,7 @@ class StatsPanel extends Process {
         }
         var bitmap14: h2d.Bitmap = new h2d.Bitmap(var1884, flow27);
         var var1917: Float = this.get_pixelScale() * 0.5;
-        bitmap14.posChanged = true;
         bitmap14.scaleX = var1917;
-        bitmap14.posChanged = true;
         bitmap14.scaleY = var1917;
         var flow28: h2d.Flow = new h2d.Flow(flow27);
         flow28.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3081,7 +2989,7 @@ class StatsPanel extends Process {
         var hasAchievement16: Bool = Achievements.hasAchievement(var1970);
         var flow29: h2d.Flow = new h2d.Flow(this.fContent);
         flow29.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow29.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow29.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var1989: h2d.Tile;
         switch (var1970) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3097,9 +3005,7 @@ class StatsPanel extends Process {
         }
         var bitmap15: h2d.Bitmap = new h2d.Bitmap(var1989, flow29);
         var var2022: Float = this.get_pixelScale() * 0.5;
-        bitmap15.posChanged = true;
         bitmap15.scaleX = var2022;
-        bitmap15.posChanged = true;
         bitmap15.scaleY = var2022;
         var flow30: h2d.Flow = new h2d.Flow(flow29);
         flow30.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3123,7 +3029,7 @@ class StatsPanel extends Process {
         var hasAchievement17: Bool = Achievements.hasAchievement(var2075);
         var flow31: h2d.Flow = new h2d.Flow(this.fContent);
         flow31.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow31.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow31.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var2094: h2d.Tile;
         switch (var2075) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3139,9 +3045,7 @@ class StatsPanel extends Process {
         }
         var bitmap16: h2d.Bitmap = new h2d.Bitmap(var2094, flow31);
         var var2127: Float = this.get_pixelScale() * 0.5;
-        bitmap16.posChanged = true;
         bitmap16.scaleX = var2127;
-        bitmap16.posChanged = true;
         bitmap16.scaleY = var2127;
         var flow32: h2d.Flow = new h2d.Flow(flow31);
         flow32.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3165,7 +3069,7 @@ class StatsPanel extends Process {
         var hasAchievement18: Bool = Achievements.hasAchievement(var2180);
         var flow33: h2d.Flow = new h2d.Flow(this.fContent);
         flow33.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow33.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow33.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var2199: h2d.Tile;
         switch (var2180) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3181,9 +3085,7 @@ class StatsPanel extends Process {
         }
         var bitmap17: h2d.Bitmap = new h2d.Bitmap(var2199, flow33);
         var var2232: Float = this.get_pixelScale() * 0.5;
-        bitmap17.posChanged = true;
         bitmap17.scaleX = var2232;
-        bitmap17.posChanged = true;
         bitmap17.scaleY = var2232;
         var flow34: h2d.Flow = new h2d.Flow(flow33);
         flow34.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3207,7 +3109,7 @@ class StatsPanel extends Process {
         var hasAchievement19: Bool = Achievements.hasAchievement(var2285);
         var flow35: h2d.Flow = new h2d.Flow(this.fContent);
         flow35.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow35.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow35.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var2304: h2d.Tile;
         switch (var2285) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3223,9 +3125,7 @@ class StatsPanel extends Process {
         }
         var bitmap18: h2d.Bitmap = new h2d.Bitmap(var2304, flow35);
         var var2337: Float = this.get_pixelScale() * 0.5;
-        bitmap18.posChanged = true;
         bitmap18.scaleX = var2337;
-        bitmap18.posChanged = true;
         bitmap18.scaleY = var2337;
         var flow36: h2d.Flow = new h2d.Flow(flow35);
         flow36.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3249,7 +3149,7 @@ class StatsPanel extends Process {
         var hasAchievement20: Bool = Achievements.hasAchievement(var2390);
         var flow37: h2d.Flow = new h2d.Flow(this.fContent);
         flow37.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow37.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow37.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var2409: h2d.Tile;
         switch (var2390) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3265,9 +3165,7 @@ class StatsPanel extends Process {
         }
         var bitmap19: h2d.Bitmap = new h2d.Bitmap(var2409, flow37);
         var var2442: Float = this.get_pixelScale() * 0.5;
-        bitmap19.posChanged = true;
         bitmap19.scaleX = var2442;
-        bitmap19.posChanged = true;
         bitmap19.scaleY = var2442;
         var flow38: h2d.Flow = new h2d.Flow(flow37);
         flow38.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3291,7 +3189,7 @@ class StatsPanel extends Process {
         var hasAchievement21: Bool = Achievements.hasAchievement(var2495);
         var flow39: h2d.Flow = new h2d.Flow(this.fContent);
         flow39.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow39.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow39.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var2514: h2d.Tile;
         switch (var2495) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3307,9 +3205,7 @@ class StatsPanel extends Process {
         }
         var bitmap20: h2d.Bitmap = new h2d.Bitmap(var2514, flow39);
         var var2547: Float = this.get_pixelScale() * 0.5;
-        bitmap20.posChanged = true;
         bitmap20.scaleX = var2547;
-        bitmap20.posChanged = true;
         bitmap20.scaleY = var2547;
         var flow40: h2d.Flow = new h2d.Flow(flow39);
         flow40.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3333,7 +3229,7 @@ class StatsPanel extends Process {
         var hasAchievement22: Bool = Achievements.hasAchievement(var2600);
         var flow41: h2d.Flow = new h2d.Flow(this.fContent);
         flow41.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow41.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow41.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var2619: h2d.Tile;
         switch (var2600) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3349,9 +3245,7 @@ class StatsPanel extends Process {
         }
         var bitmap21: h2d.Bitmap = new h2d.Bitmap(var2619, flow41);
         var var2652: Float = this.get_pixelScale() * 0.5;
-        bitmap21.posChanged = true;
         bitmap21.scaleX = var2652;
-        bitmap21.posChanged = true;
         bitmap21.scaleY = var2652;
         var flow42: h2d.Flow = new h2d.Flow(flow41);
         flow42.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3375,7 +3269,7 @@ class StatsPanel extends Process {
         var hasAchievement23: Bool = Achievements.hasAchievement(var2705);
         var flow43: h2d.Flow = new h2d.Flow(this.fContent);
         flow43.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow43.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow43.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var2724: h2d.Tile;
         switch (var2705) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3391,9 +3285,7 @@ class StatsPanel extends Process {
         }
         var bitmap22: h2d.Bitmap = new h2d.Bitmap(var2724, flow43);
         var var2757: Float = this.get_pixelScale() * 0.5;
-        bitmap22.posChanged = true;
         bitmap22.scaleX = var2757;
-        bitmap22.posChanged = true;
         bitmap22.scaleY = var2757;
         var flow44: h2d.Flow = new h2d.Flow(flow43);
         flow44.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3417,7 +3309,7 @@ class StatsPanel extends Process {
         var hasAchievement24: Bool = Achievements.hasAchievement(var2810);
         var flow45: h2d.Flow = new h2d.Flow(this.fContent);
         flow45.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow45.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow45.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var2829: h2d.Tile;
         switch (var2810) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3433,9 +3325,7 @@ class StatsPanel extends Process {
         }
         var bitmap23: h2d.Bitmap = new h2d.Bitmap(var2829, flow45);
         var var2862: Float = this.get_pixelScale() * 0.5;
-        bitmap23.posChanged = true;
         bitmap23.scaleX = var2862;
-        bitmap23.posChanged = true;
         bitmap23.scaleY = var2862;
         var flow46: h2d.Flow = new h2d.Flow(flow45);
         flow46.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3459,7 +3349,7 @@ class StatsPanel extends Process {
         var hasAchievement25: Bool = Achievements.hasAchievement(var2915);
         var flow47: h2d.Flow = new h2d.Flow(this.fContent);
         flow47.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow47.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow47.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var2934: h2d.Tile;
         switch (var2915) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3475,9 +3365,7 @@ class StatsPanel extends Process {
         }
         var bitmap24: h2d.Bitmap = new h2d.Bitmap(var2934, flow47);
         var var2967: Float = this.get_pixelScale() * 0.5;
-        bitmap24.posChanged = true;
         bitmap24.scaleX = var2967;
-        bitmap24.posChanged = true;
         bitmap24.scaleY = var2967;
         var flow48: h2d.Flow = new h2d.Flow(flow47);
         flow48.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3501,7 +3389,7 @@ class StatsPanel extends Process {
         var hasAchievement26: Bool = Achievements.hasAchievement(var3020);
         var flow49: h2d.Flow = new h2d.Flow(this.fContent);
         flow49.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow49.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow49.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var3039: h2d.Tile;
         switch (var3020) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3517,9 +3405,7 @@ class StatsPanel extends Process {
         }
         var bitmap25: h2d.Bitmap = new h2d.Bitmap(var3039, flow49);
         var var3072: Float = this.get_pixelScale() * 0.5;
-        bitmap25.posChanged = true;
         bitmap25.scaleX = var3072;
-        bitmap25.posChanged = true;
         bitmap25.scaleY = var3072;
         var flow50: h2d.Flow = new h2d.Flow(flow49);
         flow50.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3543,7 +3429,7 @@ class StatsPanel extends Process {
         var hasAchievement27: Bool = Achievements.hasAchievement(var3125);
         var flow51: h2d.Flow = new h2d.Flow(this.fContent);
         flow51.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow51.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow51.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var3144: h2d.Tile;
         switch (var3125) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3559,9 +3445,7 @@ class StatsPanel extends Process {
         }
         var bitmap26: h2d.Bitmap = new h2d.Bitmap(var3144, flow51);
         var var3177: Float = this.get_pixelScale() * 0.5;
-        bitmap26.posChanged = true;
         bitmap26.scaleX = var3177;
-        bitmap26.posChanged = true;
         bitmap26.scaleY = var3177;
         var flow52: h2d.Flow = new h2d.Flow(flow51);
         flow52.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3585,7 +3469,7 @@ class StatsPanel extends Process {
         var hasAchievement28: Bool = Achievements.hasAchievement(var3230);
         var flow53: h2d.Flow = new h2d.Flow(this.fContent);
         flow53.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow53.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow53.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var3249: h2d.Tile;
         switch (var3230) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3601,9 +3485,7 @@ class StatsPanel extends Process {
         }
         var bitmap27: h2d.Bitmap = new h2d.Bitmap(var3249, flow53);
         var var3282: Float = this.get_pixelScale() * 0.5;
-        bitmap27.posChanged = true;
         bitmap27.scaleX = var3282;
-        bitmap27.posChanged = true;
         bitmap27.scaleY = var3282;
         var flow54: h2d.Flow = new h2d.Flow(flow53);
         flow54.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3627,7 +3509,7 @@ class StatsPanel extends Process {
         var hasAchievement29: Bool = Achievements.hasAchievement(var3333);
         var flow55: h2d.Flow = new h2d.Flow(this.fContent);
         flow55.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow55.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow55.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var3352: h2d.Tile;
         switch (var3333) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3643,9 +3525,7 @@ class StatsPanel extends Process {
         }
         var bitmap28: h2d.Bitmap = new h2d.Bitmap(var3352, flow55);
         var var3385: Float = this.get_pixelScale() * 0.5;
-        bitmap28.posChanged = true;
         bitmap28.scaleX = var3385;
-        bitmap28.posChanged = true;
         bitmap28.scaleY = var3385;
         var flow56: h2d.Flow = new h2d.Flow(flow55);
         flow56.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3669,7 +3549,7 @@ class StatsPanel extends Process {
         var hasAchievement30: Bool = Achievements.hasAchievement(var3436);
         var flow57: h2d.Flow = new h2d.Flow(this.fContent);
         flow57.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow57.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow57.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var3455: h2d.Tile;
         switch (var3436) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3685,9 +3565,7 @@ class StatsPanel extends Process {
         }
         var bitmap29: h2d.Bitmap = new h2d.Bitmap(var3455, flow57);
         var var3488: Float = this.get_pixelScale() * 0.5;
-        bitmap29.posChanged = true;
         bitmap29.scaleX = var3488;
-        bitmap29.posChanged = true;
         bitmap29.scaleY = var3488;
         var flow58: h2d.Flow = new h2d.Flow(flow57);
         flow58.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3711,7 +3589,7 @@ class StatsPanel extends Process {
         var hasAchievement31: Bool = Achievements.hasAchievement(var3541);
         var flow59: h2d.Flow = new h2d.Flow(this.fContent);
         flow59.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow59.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow59.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var3560: h2d.Tile;
         switch (var3541) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3727,9 +3605,7 @@ class StatsPanel extends Process {
         }
         var bitmap30: h2d.Bitmap = new h2d.Bitmap(var3560, flow59);
         var var3593: Float = this.get_pixelScale() * 0.5;
-        bitmap30.posChanged = true;
         bitmap30.scaleX = var3593;
-        bitmap30.posChanged = true;
         bitmap30.scaleY = var3593;
         var flow60: h2d.Flow = new h2d.Flow(flow59);
         flow60.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3753,7 +3629,7 @@ class StatsPanel extends Process {
         var hasAchievement32: Bool = Achievements.hasAchievement(var3646);
         var flow61: h2d.Flow = new h2d.Flow(this.fContent);
         flow61.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow61.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow61.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var3665: h2d.Tile;
         switch (var3646) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3769,9 +3645,7 @@ class StatsPanel extends Process {
         }
         var bitmap31: h2d.Bitmap = new h2d.Bitmap(var3665, flow61);
         var var3698: Float = this.get_pixelScale() * 0.5;
-        bitmap31.posChanged = true;
         bitmap31.scaleX = var3698;
-        bitmap31.posChanged = true;
         bitmap31.scaleY = var3698;
         var flow62: h2d.Flow = new h2d.Flow(flow61);
         flow62.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3795,7 +3669,7 @@ class StatsPanel extends Process {
         var hasAchievement33: Bool = Achievements.hasAchievement(var3751);
         var flow63: h2d.Flow = new h2d.Flow(this.fContent);
         flow63.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow63.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow63.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var3770: h2d.Tile;
         switch (var3751) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3811,9 +3685,7 @@ class StatsPanel extends Process {
         }
         var bitmap32: h2d.Bitmap = new h2d.Bitmap(var3770, flow63);
         var var3803: Float = this.get_pixelScale() * 0.5;
-        bitmap32.posChanged = true;
         bitmap32.scaleX = var3803;
-        bitmap32.posChanged = true;
         bitmap32.scaleY = var3803;
         var flow64: h2d.Flow = new h2d.Flow(flow63);
         flow64.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3837,7 +3709,7 @@ class StatsPanel extends Process {
         var hasAchievement34: Bool = Achievements.hasAchievement(var3856);
         var flow65: h2d.Flow = new h2d.Flow(this.fContent);
         flow65.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow65.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow65.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var3875: h2d.Tile;
         switch (var3856) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3853,9 +3725,7 @@ class StatsPanel extends Process {
         }
         var bitmap33: h2d.Bitmap = new h2d.Bitmap(var3875, flow65);
         var var3908: Float = this.get_pixelScale() * 0.5;
-        bitmap33.posChanged = true;
         bitmap33.scaleX = var3908;
-        bitmap33.posChanged = true;
         bitmap33.scaleY = var3908;
         var flow66: h2d.Flow = new h2d.Flow(flow65);
         flow66.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3879,7 +3749,7 @@ class StatsPanel extends Process {
         var hasAchievement35: Bool = Achievements.hasAchievement(var3961);
         var flow67: h2d.Flow = new h2d.Flow(this.fContent);
         flow67.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow67.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow67.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var3980: h2d.Tile;
         switch (var3961) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3895,9 +3765,7 @@ class StatsPanel extends Process {
         }
         var bitmap34: h2d.Bitmap = new h2d.Bitmap(var3980, flow67);
         var var4013: Float = this.get_pixelScale() * 0.5;
-        bitmap34.posChanged = true;
         bitmap34.scaleX = var4013;
-        bitmap34.posChanged = true;
         bitmap34.scaleY = var4013;
         var flow68: h2d.Flow = new h2d.Flow(flow67);
         flow68.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3921,7 +3789,7 @@ class StatsPanel extends Process {
         var hasAchievement36: Bool = Achievements.hasAchievement(var4064);
         var flow69: h2d.Flow = new h2d.Flow(this.fContent);
         flow69.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow69.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow69.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var4083: h2d.Tile;
         switch (var4064) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3937,9 +3805,7 @@ class StatsPanel extends Process {
         }
         var bitmap35: h2d.Bitmap = new h2d.Bitmap(var4083, flow69);
         var var4116: Float = this.get_pixelScale() * 0.5;
-        bitmap35.posChanged = true;
         bitmap35.scaleX = var4116;
-        bitmap35.posChanged = true;
         bitmap35.scaleY = var4116;
         var flow70: h2d.Flow = new h2d.Flow(flow69);
         flow70.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -3963,7 +3829,7 @@ class StatsPanel extends Process {
         var hasAchievement37: Bool = Achievements.hasAchievement(var4169);
         var flow71: h2d.Flow = new h2d.Flow(this.fContent);
         flow71.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow71.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow71.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var4188: h2d.Tile;
         switch (var4169) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -3979,9 +3845,7 @@ class StatsPanel extends Process {
         }
         var bitmap36: h2d.Bitmap = new h2d.Bitmap(var4188, flow71);
         var var4221: Float = this.get_pixelScale() * 0.5;
-        bitmap36.posChanged = true;
         bitmap36.scaleX = var4221;
-        bitmap36.posChanged = true;
         bitmap36.scaleY = var4221;
         var flow72: h2d.Flow = new h2d.Flow(flow71);
         flow72.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4005,7 +3869,7 @@ class StatsPanel extends Process {
         var hasAchievement38: Bool = Achievements.hasAchievement(var4274);
         var flow73: h2d.Flow = new h2d.Flow(this.fContent);
         flow73.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow73.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow73.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var4293: h2d.Tile;
         switch (var4274) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4021,9 +3885,7 @@ class StatsPanel extends Process {
         }
         var bitmap37: h2d.Bitmap = new h2d.Bitmap(var4293, flow73);
         var var4326: Float = this.get_pixelScale() * 0.5;
-        bitmap37.posChanged = true;
         bitmap37.scaleX = var4326;
-        bitmap37.posChanged = true;
         bitmap37.scaleY = var4326;
         var flow74: h2d.Flow = new h2d.Flow(flow73);
         flow74.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4047,7 +3909,7 @@ class StatsPanel extends Process {
         var hasAchievement39: Bool = Achievements.hasAchievement(var4379);
         var flow75: h2d.Flow = new h2d.Flow(this.fContent);
         flow75.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow75.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow75.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var4398: h2d.Tile;
         switch (var4379) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4063,9 +3925,7 @@ class StatsPanel extends Process {
         }
         var bitmap38: h2d.Bitmap = new h2d.Bitmap(var4398, flow75);
         var var4431: Float = this.get_pixelScale() * 0.5;
-        bitmap38.posChanged = true;
         bitmap38.scaleX = var4431;
-        bitmap38.posChanged = true;
         bitmap38.scaleY = var4431;
         var flow76: h2d.Flow = new h2d.Flow(flow75);
         flow76.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4089,7 +3949,7 @@ class StatsPanel extends Process {
         var hasAchievement40: Bool = Achievements.hasAchievement(var4484);
         var flow77: h2d.Flow = new h2d.Flow(this.fContent);
         flow77.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow77.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow77.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var4503: h2d.Tile;
         switch (var4484) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4105,9 +3965,7 @@ class StatsPanel extends Process {
         }
         var bitmap39: h2d.Bitmap = new h2d.Bitmap(var4503, flow77);
         var var4536: Float = this.get_pixelScale() * 0.5;
-        bitmap39.posChanged = true;
         bitmap39.scaleX = var4536;
-        bitmap39.posChanged = true;
         bitmap39.scaleY = var4536;
         var flow78: h2d.Flow = new h2d.Flow(flow77);
         flow78.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4131,7 +3989,7 @@ class StatsPanel extends Process {
         var hasAchievement41: Bool = Achievements.hasAchievement(var4587);
         var flow79: h2d.Flow = new h2d.Flow(this.fContent);
         flow79.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow79.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow79.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var4606: h2d.Tile;
         switch (var4587) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4147,9 +4005,7 @@ class StatsPanel extends Process {
         }
         var bitmap40: h2d.Bitmap = new h2d.Bitmap(var4606, flow79);
         var var4639: Float = this.get_pixelScale() * 0.5;
-        bitmap40.posChanged = true;
         bitmap40.scaleX = var4639;
-        bitmap40.posChanged = true;
         bitmap40.scaleY = var4639;
         var flow80: h2d.Flow = new h2d.Flow(flow79);
         flow80.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4173,7 +4029,7 @@ class StatsPanel extends Process {
         var hasAchievement42: Bool = Achievements.hasAchievement(var4690);
         var flow81: h2d.Flow = new h2d.Flow(this.fContent);
         flow81.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow81.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow81.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var4709: h2d.Tile;
         switch (var4690) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4189,9 +4045,7 @@ class StatsPanel extends Process {
         }
         var bitmap41: h2d.Bitmap = new h2d.Bitmap(var4709, flow81);
         var var4742: Float = this.get_pixelScale() * 0.5;
-        bitmap41.posChanged = true;
         bitmap41.scaleX = var4742;
-        bitmap41.posChanged = true;
         bitmap41.scaleY = var4742;
         var flow82: h2d.Flow = new h2d.Flow(flow81);
         flow82.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4215,7 +4069,7 @@ class StatsPanel extends Process {
         var hasAchievement43: Bool = Achievements.hasAchievement(var4793);
         var flow83: h2d.Flow = new h2d.Flow(this.fContent);
         flow83.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow83.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow83.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var4812: h2d.Tile;
         switch (var4793) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4231,9 +4085,7 @@ class StatsPanel extends Process {
         }
         var bitmap42: h2d.Bitmap = new h2d.Bitmap(var4812, flow83);
         var var4845: Float = this.get_pixelScale() * 0.5;
-        bitmap42.posChanged = true;
         bitmap42.scaleX = var4845;
-        bitmap42.posChanged = true;
         bitmap42.scaleY = var4845;
         var flow84: h2d.Flow = new h2d.Flow(flow83);
         flow84.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4257,7 +4109,7 @@ class StatsPanel extends Process {
         var hasAchievement44: Bool = Achievements.hasAchievement(var4896);
         var flow85: h2d.Flow = new h2d.Flow(this.fContent);
         flow85.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow85.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow85.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var4915: h2d.Tile;
         switch (var4896) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4273,9 +4125,7 @@ class StatsPanel extends Process {
         }
         var bitmap43: h2d.Bitmap = new h2d.Bitmap(var4915, flow85);
         var var4948: Float = this.get_pixelScale() * 0.5;
-        bitmap43.posChanged = true;
         bitmap43.scaleX = var4948;
-        bitmap43.posChanged = true;
         bitmap43.scaleY = var4948;
         var flow86: h2d.Flow = new h2d.Flow(flow85);
         flow86.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4299,7 +4149,7 @@ class StatsPanel extends Process {
         var hasAchievement45: Bool = Achievements.hasAchievement(var4999);
         var flow87: h2d.Flow = new h2d.Flow(this.fContent);
         flow87.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow87.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow87.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var5018: h2d.Tile;
         switch (var4999) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4315,9 +4165,7 @@ class StatsPanel extends Process {
         }
         var bitmap44: h2d.Bitmap = new h2d.Bitmap(var5018, flow87);
         var var5051: Float = this.get_pixelScale() * 0.5;
-        bitmap44.posChanged = true;
         bitmap44.scaleX = var5051;
-        bitmap44.posChanged = true;
         bitmap44.scaleY = var5051;
         var flow88: h2d.Flow = new h2d.Flow(flow87);
         flow88.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4341,7 +4189,7 @@ class StatsPanel extends Process {
         var hasAchievement46: Bool = Achievements.hasAchievement(var5102);
         var flow89: h2d.Flow = new h2d.Flow(this.fContent);
         flow89.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow89.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow89.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var5121: h2d.Tile;
         switch (var5102) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4357,9 +4205,7 @@ class StatsPanel extends Process {
         }
         var bitmap45: h2d.Bitmap = new h2d.Bitmap(var5121, flow89);
         var var5154: Float = this.get_pixelScale() * 0.5;
-        bitmap45.posChanged = true;
         bitmap45.scaleX = var5154;
-        bitmap45.posChanged = true;
         bitmap45.scaleY = var5154;
         var flow90: h2d.Flow = new h2d.Flow(flow89);
         flow90.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4383,7 +4229,7 @@ class StatsPanel extends Process {
         var hasAchievement47: Bool = Achievements.hasAchievement(var5207);
         var flow91: h2d.Flow = new h2d.Flow(this.fContent);
         flow91.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow91.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow91.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var5226: h2d.Tile;
         switch (var5207) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4399,9 +4245,7 @@ class StatsPanel extends Process {
         }
         var bitmap46: h2d.Bitmap = new h2d.Bitmap(var5226, flow91);
         var var5259: Float = this.get_pixelScale() * 0.5;
-        bitmap46.posChanged = true;
         bitmap46.scaleX = var5259;
-        bitmap46.posChanged = true;
         bitmap46.scaleY = var5259;
         var flow92: h2d.Flow = new h2d.Flow(flow91);
         flow92.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4425,7 +4269,7 @@ class StatsPanel extends Process {
         var hasAchievement48: Bool = Achievements.hasAchievement(var5310);
         var flow93: h2d.Flow = new h2d.Flow(this.fContent);
         flow93.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow93.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow93.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var5329: h2d.Tile;
         switch (var5310) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4441,9 +4285,7 @@ class StatsPanel extends Process {
         }
         var bitmap47: h2d.Bitmap = new h2d.Bitmap(var5329, flow93);
         var var5362: Float = this.get_pixelScale() * 0.5;
-        bitmap47.posChanged = true;
         bitmap47.scaleX = var5362;
-        bitmap47.posChanged = true;
         bitmap47.scaleY = var5362;
         var flow94: h2d.Flow = new h2d.Flow(flow93);
         flow94.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4464,7 +4306,7 @@ class StatsPanel extends Process {
         }
         {
         var zzSmooth20: Null<Bool> = null;
-        var fContent2: h2d.Object<Dynamic> = this.fContent;
+        var fContent2: h2d.Object = this.fContent;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
         if (fContent2 != null) {
             fContent2.addChild(hSprite);
@@ -4477,10 +4319,8 @@ class StatsPanel extends Process {
         if (zzSmooth20 != null) {
             hSprite.smooth = zzSmooth20;
         }
-        hSprite.posChanged = true;
         hSprite.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale: Float = this.get_pixelScale();
-        hSprite.posChanged = true;
         hSprite.scaleY = pixelScale;
         var rpGuiKey = "co_alphaLine";
         var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -4494,7 +4334,7 @@ class StatsPanel extends Process {
         var hasAchievement49: Bool = Achievements.hasAchievement(var5439);
         var flow95: h2d.Flow = new h2d.Flow(this.fContent);
         flow95.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow95.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow95.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var5458: h2d.Tile;
         switch (var5439) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4510,9 +4350,7 @@ class StatsPanel extends Process {
         }
         var bitmap48: h2d.Bitmap = new h2d.Bitmap(var5458, flow95);
         var var5491: Float = this.get_pixelScale() * 0.5;
-        bitmap48.posChanged = true;
         bitmap48.scaleX = var5491;
-        bitmap48.posChanged = true;
         bitmap48.scaleY = var5491;
         var flow96: h2d.Flow = new h2d.Flow(flow95);
         flow96.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4536,7 +4374,7 @@ class StatsPanel extends Process {
         var hasAchievement50: Bool = Achievements.hasAchievement(var5544);
         var flow97: h2d.Flow = new h2d.Flow(this.fContent);
         flow97.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow97.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow97.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var5563: h2d.Tile;
         switch (var5544) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4552,9 +4390,7 @@ class StatsPanel extends Process {
         }
         var bitmap49: h2d.Bitmap = new h2d.Bitmap(var5563, flow97);
         var var5596: Float = this.get_pixelScale() * 0.5;
-        bitmap49.posChanged = true;
         bitmap49.scaleX = var5596;
-        bitmap49.posChanged = true;
         bitmap49.scaleY = var5596;
         var flow98: h2d.Flow = new h2d.Flow(flow97);
         flow98.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4578,7 +4414,7 @@ class StatsPanel extends Process {
         var hasAchievement51: Bool = Achievements.hasAchievement(var5649);
         var flow99: h2d.Flow = new h2d.Flow(this.fContent);
         flow99.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow99.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow99.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var5668: h2d.Tile;
         switch (var5649) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4594,9 +4430,7 @@ class StatsPanel extends Process {
         }
         var bitmap50: h2d.Bitmap = new h2d.Bitmap(var5668, flow99);
         var var5701: Float = this.get_pixelScale() * 0.5;
-        bitmap50.posChanged = true;
         bitmap50.scaleX = var5701;
-        bitmap50.posChanged = true;
         bitmap50.scaleY = var5701;
         var flow100: h2d.Flow = new h2d.Flow(flow99);
         flow100.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4620,7 +4454,7 @@ class StatsPanel extends Process {
         var hasAchievement52: Bool = Achievements.hasAchievement(var5754);
         var flow101: h2d.Flow = new h2d.Flow(this.fContent);
         flow101.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow101.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow101.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var5773: h2d.Tile;
         switch (var5754) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4636,9 +4470,7 @@ class StatsPanel extends Process {
         }
         var bitmap51: h2d.Bitmap = new h2d.Bitmap(var5773, flow101);
         var var5806: Float = this.get_pixelScale() * 0.5;
-        bitmap51.posChanged = true;
         bitmap51.scaleX = var5806;
-        bitmap51.posChanged = true;
         bitmap51.scaleY = var5806;
         var flow102: h2d.Flow = new h2d.Flow(flow101);
         flow102.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4662,7 +4494,7 @@ class StatsPanel extends Process {
         var hasAchievement53: Bool = Achievements.hasAchievement(var5859);
         var flow103: h2d.Flow = new h2d.Flow(this.fContent);
         flow103.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow103.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow103.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var5878: h2d.Tile;
         switch (var5859) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4678,9 +4510,7 @@ class StatsPanel extends Process {
         }
         var bitmap52: h2d.Bitmap = new h2d.Bitmap(var5878, flow103);
         var var5911: Float = this.get_pixelScale() * 0.5;
-        bitmap52.posChanged = true;
         bitmap52.scaleX = var5911;
-        bitmap52.posChanged = true;
         bitmap52.scaleY = var5911;
         var flow104: h2d.Flow = new h2d.Flow(flow103);
         flow104.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4701,7 +4531,7 @@ class StatsPanel extends Process {
         }
         {
         var zzSmooth21: Null<Bool> = null;
-        var fContent3: h2d.Object<Dynamic> = this.fContent;
+        var fContent3: h2d.Object = this.fContent;
         var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
         if (fContent3 != null) {
             fContent3.addChild(hSprite2);
@@ -4714,10 +4544,8 @@ class StatsPanel extends Process {
         if (zzSmooth21 != null) {
             hSprite2.smooth = zzSmooth21;
         }
-        hSprite2.posChanged = true;
         hSprite2.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale2: Float = this.get_pixelScale();
-        hSprite2.posChanged = true;
         hSprite2.scaleY = pixelScale2;
         var rpGuiKey2 = "co_alphaLine";
         var v03: Null<Float> = (cast Data.gui.byId.get(rpGuiKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -4731,7 +4559,7 @@ class StatsPanel extends Process {
         var hasAchievement54: Bool = Achievements.hasAchievement(var5995);
         var flow105: h2d.Flow = new h2d.Flow(this.fContent);
         flow105.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow105.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow105.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var6014: h2d.Tile;
         switch (var5995) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4747,9 +4575,7 @@ class StatsPanel extends Process {
         }
         var bitmap53: h2d.Bitmap = new h2d.Bitmap(var6014, flow105);
         var var6047: Float = this.get_pixelScale() * 0.5;
-        bitmap53.posChanged = true;
         bitmap53.scaleX = var6047;
-        bitmap53.posChanged = true;
         bitmap53.scaleY = var6047;
         var flow106: h2d.Flow = new h2d.Flow(flow105);
         flow106.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4773,7 +4599,7 @@ class StatsPanel extends Process {
         var hasAchievement55: Bool = Achievements.hasAchievement(var6100);
         var flow107: h2d.Flow = new h2d.Flow(this.fContent);
         flow107.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow107.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow107.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var6119: h2d.Tile;
         switch (var6100) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4789,9 +4615,7 @@ class StatsPanel extends Process {
         }
         var bitmap54: h2d.Bitmap = new h2d.Bitmap(var6119, flow107);
         var var6152: Float = this.get_pixelScale() * 0.5;
-        bitmap54.posChanged = true;
         bitmap54.scaleX = var6152;
-        bitmap54.posChanged = true;
         bitmap54.scaleY = var6152;
         var flow108: h2d.Flow = new h2d.Flow(flow107);
         flow108.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4815,7 +4639,7 @@ class StatsPanel extends Process {
         var hasAchievement56: Bool = Achievements.hasAchievement(var6203);
         var flow109: h2d.Flow = new h2d.Flow(this.fContent);
         flow109.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow109.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow109.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var6222: h2d.Tile;
         switch (var6203) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4831,9 +4655,7 @@ class StatsPanel extends Process {
         }
         var bitmap55: h2d.Bitmap = new h2d.Bitmap(var6222, flow109);
         var var6255: Float = this.get_pixelScale() * 0.5;
-        bitmap55.posChanged = true;
         bitmap55.scaleX = var6255;
-        bitmap55.posChanged = true;
         bitmap55.scaleY = var6255;
         var flow110: h2d.Flow = new h2d.Flow(flow109);
         flow110.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4857,7 +4679,7 @@ class StatsPanel extends Process {
         var hasAchievement57: Bool = Achievements.hasAchievement(var6306);
         var flow111: h2d.Flow = new h2d.Flow(this.fContent);
         flow111.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow111.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow111.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var6325: h2d.Tile;
         switch (var6306) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4873,9 +4695,7 @@ class StatsPanel extends Process {
         }
         var bitmap56: h2d.Bitmap = new h2d.Bitmap(var6325, flow111);
         var var6358: Float = this.get_pixelScale() * 0.5;
-        bitmap56.posChanged = true;
         bitmap56.scaleX = var6358;
-        bitmap56.posChanged = true;
         bitmap56.scaleY = var6358;
         var flow112: h2d.Flow = new h2d.Flow(flow111);
         flow112.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4899,7 +4719,7 @@ class StatsPanel extends Process {
         var hasAchievement58: Bool = Achievements.hasAchievement(var6409);
         var flow113: h2d.Flow = new h2d.Flow(this.fContent);
         flow113.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow113.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow113.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var6428: h2d.Tile;
         switch (var6409) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4915,9 +4735,7 @@ class StatsPanel extends Process {
         }
         var bitmap57: h2d.Bitmap = new h2d.Bitmap(var6428, flow113);
         var var6461: Float = this.get_pixelScale() * 0.5;
-        bitmap57.posChanged = true;
         bitmap57.scaleX = var6461;
-        bitmap57.posChanged = true;
         bitmap57.scaleY = var6461;
         var flow114: h2d.Flow = new h2d.Flow(flow113);
         flow114.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4941,7 +4759,7 @@ class StatsPanel extends Process {
         var hasAchievement59: Bool = Achievements.hasAchievement(var6514);
         var flow115: h2d.Flow = new h2d.Flow(this.fContent);
         flow115.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow115.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow115.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var6533: h2d.Tile;
         switch (var6514) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4957,9 +4775,7 @@ class StatsPanel extends Process {
         }
         var bitmap58: h2d.Bitmap = new h2d.Bitmap(var6533, flow115);
         var var6566: Float = this.get_pixelScale() * 0.5;
-        bitmap58.posChanged = true;
         bitmap58.scaleX = var6566;
-        bitmap58.posChanged = true;
         bitmap58.scaleY = var6566;
         var flow116: h2d.Flow = new h2d.Flow(flow115);
         flow116.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -4983,7 +4799,7 @@ class StatsPanel extends Process {
         var hasAchievement60: Bool = Achievements.hasAchievement(var6619);
         var flow117: h2d.Flow = new h2d.Flow(this.fContent);
         flow117.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow117.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow117.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var6638: h2d.Tile;
         switch (var6619) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -4999,9 +4815,7 @@ class StatsPanel extends Process {
         }
         var bitmap59: h2d.Bitmap = new h2d.Bitmap(var6638, flow117);
         var var6671: Float = this.get_pixelScale() * 0.5;
-        bitmap59.posChanged = true;
         bitmap59.scaleX = var6671;
-        bitmap59.posChanged = true;
         bitmap59.scaleY = var6671;
         var flow118: h2d.Flow = new h2d.Flow(flow117);
         flow118.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5025,7 +4839,7 @@ class StatsPanel extends Process {
         var hasAchievement61: Bool = Achievements.hasAchievement(var6722);
         var flow119: h2d.Flow = new h2d.Flow(this.fContent);
         flow119.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow119.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow119.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var6741: h2d.Tile;
         switch (var6722) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5041,9 +4855,7 @@ class StatsPanel extends Process {
         }
         var bitmap60: h2d.Bitmap = new h2d.Bitmap(var6741, flow119);
         var var6774: Float = this.get_pixelScale() * 0.5;
-        bitmap60.posChanged = true;
         bitmap60.scaleX = var6774;
-        bitmap60.posChanged = true;
         bitmap60.scaleY = var6774;
         var flow120: h2d.Flow = new h2d.Flow(flow119);
         flow120.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5067,7 +4879,7 @@ class StatsPanel extends Process {
         var hasAchievement62: Bool = Achievements.hasAchievement(var6827);
         var flow121: h2d.Flow = new h2d.Flow(this.fContent);
         flow121.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow121.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow121.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var6846: h2d.Tile;
         switch (var6827) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5083,9 +4895,7 @@ class StatsPanel extends Process {
         }
         var bitmap61: h2d.Bitmap = new h2d.Bitmap(var6846, flow121);
         var var6879: Float = this.get_pixelScale() * 0.5;
-        bitmap61.posChanged = true;
         bitmap61.scaleX = var6879;
-        bitmap61.posChanged = true;
         bitmap61.scaleY = var6879;
         var flow122: h2d.Flow = new h2d.Flow(flow121);
         flow122.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5109,7 +4919,7 @@ class StatsPanel extends Process {
         var hasAchievement63: Bool = Achievements.hasAchievement(var6930);
         var flow123: h2d.Flow = new h2d.Flow(this.fContent);
         flow123.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow123.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow123.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var6949: h2d.Tile;
         switch (var6930) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5125,9 +4935,7 @@ class StatsPanel extends Process {
         }
         var bitmap62: h2d.Bitmap = new h2d.Bitmap(var6949, flow123);
         var var6982: Float = this.get_pixelScale() * 0.5;
-        bitmap62.posChanged = true;
         bitmap62.scaleX = var6982;
-        bitmap62.posChanged = true;
         bitmap62.scaleY = var6982;
         var flow124: h2d.Flow = new h2d.Flow(flow123);
         flow124.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5151,7 +4959,7 @@ class StatsPanel extends Process {
         var hasAchievement64: Bool = Achievements.hasAchievement(var7035);
         var flow125: h2d.Flow = new h2d.Flow(this.fContent);
         flow125.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow125.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow125.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var7054: h2d.Tile;
         switch (var7035) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5167,9 +4975,7 @@ class StatsPanel extends Process {
         }
         var bitmap63: h2d.Bitmap = new h2d.Bitmap(var7054, flow125);
         var var7087: Float = this.get_pixelScale() * 0.5;
-        bitmap63.posChanged = true;
         bitmap63.scaleX = var7087;
-        bitmap63.posChanged = true;
         bitmap63.scaleY = var7087;
         var flow126: h2d.Flow = new h2d.Flow(flow125);
         flow126.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5193,7 +4999,7 @@ class StatsPanel extends Process {
         var hasAchievement65: Bool = Achievements.hasAchievement(var7138);
         var flow127: h2d.Flow = new h2d.Flow(this.fContent);
         flow127.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow127.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow127.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var7157: h2d.Tile;
         switch (var7138) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5209,9 +5015,7 @@ class StatsPanel extends Process {
         }
         var bitmap64: h2d.Bitmap = new h2d.Bitmap(var7157, flow127);
         var var7190: Float = this.get_pixelScale() * 0.5;
-        bitmap64.posChanged = true;
         bitmap64.scaleX = var7190;
-        bitmap64.posChanged = true;
         bitmap64.scaleY = var7190;
         var flow128: h2d.Flow = new h2d.Flow(flow127);
         flow128.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5235,7 +5039,7 @@ class StatsPanel extends Process {
         var hasAchievement66: Bool = Achievements.hasAchievement(var7243);
         var flow129: h2d.Flow = new h2d.Flow(this.fContent);
         flow129.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow129.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow129.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var7262: h2d.Tile;
         switch (var7243) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5251,9 +5055,7 @@ class StatsPanel extends Process {
         }
         var bitmap65: h2d.Bitmap = new h2d.Bitmap(var7262, flow129);
         var var7295: Float = this.get_pixelScale() * 0.5;
-        bitmap65.posChanged = true;
         bitmap65.scaleX = var7295;
-        bitmap65.posChanged = true;
         bitmap65.scaleY = var7295;
         var flow130: h2d.Flow = new h2d.Flow(flow129);
         flow130.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5277,7 +5079,7 @@ class StatsPanel extends Process {
         var hasAchievement67: Bool = Achievements.hasAchievement(var7346);
         var flow131: h2d.Flow = new h2d.Flow(this.fContent);
         flow131.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow131.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow131.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var7365: h2d.Tile;
         switch (var7346) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5293,9 +5095,7 @@ class StatsPanel extends Process {
         }
         var bitmap66: h2d.Bitmap = new h2d.Bitmap(var7365, flow131);
         var var7398: Float = this.get_pixelScale() * 0.5;
-        bitmap66.posChanged = true;
         bitmap66.scaleX = var7398;
-        bitmap66.posChanged = true;
         bitmap66.scaleY = var7398;
         var flow132: h2d.Flow = new h2d.Flow(flow131);
         flow132.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5319,7 +5119,7 @@ class StatsPanel extends Process {
         var hasAchievement68: Bool = Achievements.hasAchievement(var7451);
         var flow133: h2d.Flow = new h2d.Flow(this.fContent);
         flow133.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow133.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow133.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var7470: h2d.Tile;
         switch (var7451) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5335,9 +5135,7 @@ class StatsPanel extends Process {
         }
         var bitmap67: h2d.Bitmap = new h2d.Bitmap(var7470, flow133);
         var var7503: Float = this.get_pixelScale() * 0.5;
-        bitmap67.posChanged = true;
         bitmap67.scaleX = var7503;
-        bitmap67.posChanged = true;
         bitmap67.scaleY = var7503;
         var flow134: h2d.Flow = new h2d.Flow(flow133);
         flow134.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5361,7 +5159,7 @@ class StatsPanel extends Process {
         var hasAchievement69: Bool = Achievements.hasAchievement(var7554);
         var flow135: h2d.Flow = new h2d.Flow(this.fContent);
         flow135.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow135.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow135.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var7573: h2d.Tile;
         switch (var7554) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5377,9 +5175,7 @@ class StatsPanel extends Process {
         }
         var bitmap68: h2d.Bitmap = new h2d.Bitmap(var7573, flow135);
         var var7606: Float = this.get_pixelScale() * 0.5;
-        bitmap68.posChanged = true;
         bitmap68.scaleX = var7606;
-        bitmap68.posChanged = true;
         bitmap68.scaleY = var7606;
         var flow136: h2d.Flow = new h2d.Flow(flow135);
         flow136.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5403,7 +5199,7 @@ class StatsPanel extends Process {
         var hasAchievement70: Bool = Achievements.hasAchievement(var7657);
         var flow137: h2d.Flow = new h2d.Flow(this.fContent);
         flow137.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow137.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow137.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var7676: h2d.Tile;
         switch (var7657) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5419,9 +5215,7 @@ class StatsPanel extends Process {
         }
         var bitmap69: h2d.Bitmap = new h2d.Bitmap(var7676, flow137);
         var var7709: Float = this.get_pixelScale() * 0.5;
-        bitmap69.posChanged = true;
         bitmap69.scaleX = var7709;
-        bitmap69.posChanged = true;
         bitmap69.scaleY = var7709;
         var flow138: h2d.Flow = new h2d.Flow(flow137);
         flow138.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5445,7 +5239,7 @@ class StatsPanel extends Process {
         var hasAchievement71: Bool = Achievements.hasAchievement(var7760);
         var flow139: h2d.Flow = new h2d.Flow(this.fContent);
         flow139.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow139.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow139.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var7779: h2d.Tile;
         switch (var7760) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5461,9 +5255,7 @@ class StatsPanel extends Process {
         }
         var bitmap70: h2d.Bitmap = new h2d.Bitmap(var7779, flow139);
         var var7812: Float = this.get_pixelScale() * 0.5;
-        bitmap70.posChanged = true;
         bitmap70.scaleX = var7812;
-        bitmap70.posChanged = true;
         bitmap70.scaleY = var7812;
         var flow140: h2d.Flow = new h2d.Flow(flow139);
         flow140.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5487,7 +5279,7 @@ class StatsPanel extends Process {
         var hasAchievement72: Bool = Achievements.hasAchievement(var7865);
         var flow141: h2d.Flow = new h2d.Flow(this.fContent);
         flow141.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow141.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow141.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var7884: h2d.Tile;
         switch (var7865) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5503,9 +5295,7 @@ class StatsPanel extends Process {
         }
         var bitmap71: h2d.Bitmap = new h2d.Bitmap(var7884, flow141);
         var var7917: Float = this.get_pixelScale() * 0.5;
-        bitmap71.posChanged = true;
         bitmap71.scaleX = var7917;
-        bitmap71.posChanged = true;
         bitmap71.scaleY = var7917;
         var flow142: h2d.Flow = new h2d.Flow(flow141);
         flow142.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5529,7 +5319,7 @@ class StatsPanel extends Process {
         var hasAchievement73: Bool = Achievements.hasAchievement(var7968);
         var flow143: h2d.Flow = new h2d.Flow(this.fContent);
         flow143.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow143.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow143.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var7987: h2d.Tile;
         switch (var7968) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5545,9 +5335,7 @@ class StatsPanel extends Process {
         }
         var bitmap72: h2d.Bitmap = new h2d.Bitmap(var7987, flow143);
         var var8020: Float = this.get_pixelScale() * 0.5;
-        bitmap72.posChanged = true;
         bitmap72.scaleX = var8020;
-        bitmap72.posChanged = true;
         bitmap72.scaleY = var8020;
         var flow144: h2d.Flow = new h2d.Flow(flow143);
         flow144.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5571,7 +5359,7 @@ class StatsPanel extends Process {
         var hasAchievement74: Bool = Achievements.hasAchievement(var8071);
         var flow145: h2d.Flow = new h2d.Flow(this.fContent);
         flow145.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow145.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow145.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var8090: h2d.Tile;
         switch (var8071) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5587,9 +5375,7 @@ class StatsPanel extends Process {
         }
         var bitmap73: h2d.Bitmap = new h2d.Bitmap(var8090, flow145);
         var var8123: Float = this.get_pixelScale() * 0.5;
-        bitmap73.posChanged = true;
         bitmap73.scaleX = var8123;
-        bitmap73.posChanged = true;
         bitmap73.scaleY = var8123;
         var flow146: h2d.Flow = new h2d.Flow(flow145);
         flow146.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5613,7 +5399,7 @@ class StatsPanel extends Process {
         var hasAchievement75: Bool = Achievements.hasAchievement(var8174);
         var flow147: h2d.Flow = new h2d.Flow(this.fContent);
         flow147.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow147.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow147.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var8193: h2d.Tile;
         switch (var8174) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5629,9 +5415,7 @@ class StatsPanel extends Process {
         }
         var bitmap74: h2d.Bitmap = new h2d.Bitmap(var8193, flow147);
         var var8226: Float = this.get_pixelScale() * 0.5;
-        bitmap74.posChanged = true;
         bitmap74.scaleX = var8226;
-        bitmap74.posChanged = true;
         bitmap74.scaleY = var8226;
         var flow148: h2d.Flow = new h2d.Flow(flow147);
         flow148.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5655,7 +5439,7 @@ class StatsPanel extends Process {
         var hasAchievement76: Bool = Achievements.hasAchievement(var8277);
         var flow149: h2d.Flow = new h2d.Flow(this.fContent);
         flow149.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow149.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow149.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var8296: h2d.Tile;
         switch (var8277) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5671,9 +5455,7 @@ class StatsPanel extends Process {
         }
         var bitmap75: h2d.Bitmap = new h2d.Bitmap(var8296, flow149);
         var var8329: Float = this.get_pixelScale() * 0.5;
-        bitmap75.posChanged = true;
         bitmap75.scaleX = var8329;
-        bitmap75.posChanged = true;
         bitmap75.scaleY = var8329;
         var flow150: h2d.Flow = new h2d.Flow(flow149);
         flow150.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5697,7 +5479,7 @@ class StatsPanel extends Process {
         var hasAchievement77: Bool = Achievements.hasAchievement(var8382);
         var flow151: h2d.Flow = new h2d.Flow(this.fContent);
         flow151.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow151.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow151.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var8401: h2d.Tile;
         switch (var8382) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5713,9 +5495,7 @@ class StatsPanel extends Process {
         }
         var bitmap76: h2d.Bitmap = new h2d.Bitmap(var8401, flow151);
         var var8434: Float = this.get_pixelScale() * 0.5;
-        bitmap76.posChanged = true;
         bitmap76.scaleX = var8434;
-        bitmap76.posChanged = true;
         bitmap76.scaleY = var8434;
         var flow152: h2d.Flow = new h2d.Flow(flow151);
         flow152.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5739,7 +5519,7 @@ class StatsPanel extends Process {
         var hasAchievement78: Bool = Achievements.hasAchievement(var8485);
         var flow153: h2d.Flow = new h2d.Flow(this.fContent);
         flow153.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow153.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow153.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var8504: h2d.Tile;
         switch (var8485) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5755,9 +5535,7 @@ class StatsPanel extends Process {
         }
         var bitmap77: h2d.Bitmap = new h2d.Bitmap(var8504, flow153);
         var var8537: Float = this.get_pixelScale() * 0.5;
-        bitmap77.posChanged = true;
         bitmap77.scaleX = var8537;
-        bitmap77.posChanged = true;
         bitmap77.scaleY = var8537;
         var flow154: h2d.Flow = new h2d.Flow(flow153);
         flow154.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5778,7 +5556,7 @@ class StatsPanel extends Process {
         }
         {
         var zzSmooth22: Null<Bool> = null;
-        var fContent4: h2d.Object<Dynamic> = this.fContent;
+        var fContent4: h2d.Object = this.fContent;
         var hSprite3: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
         if (fContent4 != null) {
             fContent4.addChild(hSprite3);
@@ -5791,10 +5569,8 @@ class StatsPanel extends Process {
         if (zzSmooth22 != null) {
             hSprite3.smooth = zzSmooth22;
         }
-        hSprite3.posChanged = true;
         hSprite3.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale3: Float = this.get_pixelScale();
-        hSprite3.posChanged = true;
         hSprite3.scaleY = pixelScale3;
         var rpGuiKey3 = "co_alphaLine";
         var v04: Null<Float> = (cast Data.gui.byId.get(rpGuiKey3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -5808,7 +5584,7 @@ class StatsPanel extends Process {
         var hasAchievement79: Bool = Achievements.hasAchievement(var8621);
         var flow155: h2d.Flow = new h2d.Flow(this.fContent);
         flow155.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow155.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow155.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var8640: h2d.Tile;
         switch (var8621) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5824,9 +5600,7 @@ class StatsPanel extends Process {
         }
         var bitmap78: h2d.Bitmap = new h2d.Bitmap(var8640, flow155);
         var var8673: Float = this.get_pixelScale() * 0.5;
-        bitmap78.posChanged = true;
         bitmap78.scaleX = var8673;
-        bitmap78.posChanged = true;
         bitmap78.scaleY = var8673;
         var flow156: h2d.Flow = new h2d.Flow(flow155);
         flow156.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5850,7 +5624,7 @@ class StatsPanel extends Process {
         var hasAchievement80: Bool = Achievements.hasAchievement(var8726);
         var flow157: h2d.Flow = new h2d.Flow(this.fContent);
         flow157.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow157.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow157.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var8745: h2d.Tile;
         switch (var8726) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5866,9 +5640,7 @@ class StatsPanel extends Process {
         }
         var bitmap79: h2d.Bitmap = new h2d.Bitmap(var8745, flow157);
         var var8778: Float = this.get_pixelScale() * 0.5;
-        bitmap79.posChanged = true;
         bitmap79.scaleX = var8778;
-        bitmap79.posChanged = true;
         bitmap79.scaleY = var8778;
         var flow158: h2d.Flow = new h2d.Flow(flow157);
         flow158.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5892,7 +5664,7 @@ class StatsPanel extends Process {
         var hasAchievement81: Bool = Achievements.hasAchievement(var8831);
         var flow159: h2d.Flow = new h2d.Flow(this.fContent);
         flow159.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow159.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow159.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var8850: h2d.Tile;
         switch (var8831) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5908,9 +5680,7 @@ class StatsPanel extends Process {
         }
         var bitmap80: h2d.Bitmap = new h2d.Bitmap(var8850, flow159);
         var var8883: Float = this.get_pixelScale() * 0.5;
-        bitmap80.posChanged = true;
         bitmap80.scaleX = var8883;
-        bitmap80.posChanged = true;
         bitmap80.scaleY = var8883;
         var flow160: h2d.Flow = new h2d.Flow(flow159);
         flow160.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5934,7 +5704,7 @@ class StatsPanel extends Process {
         var hasAchievement82: Bool = Achievements.hasAchievement(var8934);
         var flow161: h2d.Flow = new h2d.Flow(this.fContent);
         flow161.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow161.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow161.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var8953: h2d.Tile;
         switch (var8934) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5950,9 +5720,7 @@ class StatsPanel extends Process {
         }
         var bitmap81: h2d.Bitmap = new h2d.Bitmap(var8953, flow161);
         var var8986: Float = this.get_pixelScale() * 0.5;
-        bitmap81.posChanged = true;
         bitmap81.scaleX = var8986;
-        bitmap81.posChanged = true;
         bitmap81.scaleY = var8986;
         var flow162: h2d.Flow = new h2d.Flow(flow161);
         flow162.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -5976,7 +5744,7 @@ class StatsPanel extends Process {
         var hasAchievement83: Bool = Achievements.hasAchievement(var9037);
         var flow163: h2d.Flow = new h2d.Flow(this.fContent);
         flow163.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow163.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow163.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var9056: h2d.Tile;
         switch (var9037) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -5992,9 +5760,7 @@ class StatsPanel extends Process {
         }
         var bitmap82: h2d.Bitmap = new h2d.Bitmap(var9056, flow163);
         var var9089: Float = this.get_pixelScale() * 0.5;
-        bitmap82.posChanged = true;
         bitmap82.scaleX = var9089;
-        bitmap82.posChanged = true;
         bitmap82.scaleY = var9089;
         var flow164: h2d.Flow = new h2d.Flow(flow163);
         flow164.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6018,7 +5784,7 @@ class StatsPanel extends Process {
         var hasAchievement84: Bool = Achievements.hasAchievement(var9142);
         var flow165: h2d.Flow = new h2d.Flow(this.fContent);
         flow165.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow165.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow165.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var9161: h2d.Tile;
         switch (var9142) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6034,9 +5800,7 @@ class StatsPanel extends Process {
         }
         var bitmap83: h2d.Bitmap = new h2d.Bitmap(var9161, flow165);
         var var9194: Float = this.get_pixelScale() * 0.5;
-        bitmap83.posChanged = true;
         bitmap83.scaleX = var9194;
-        bitmap83.posChanged = true;
         bitmap83.scaleY = var9194;
         var flow166: h2d.Flow = new h2d.Flow(flow165);
         flow166.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6060,7 +5824,7 @@ class StatsPanel extends Process {
         var hasAchievement85: Bool = Achievements.hasAchievement(var9247);
         var flow167: h2d.Flow = new h2d.Flow(this.fContent);
         flow167.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow167.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow167.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var9266: h2d.Tile;
         switch (var9247) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6076,9 +5840,7 @@ class StatsPanel extends Process {
         }
         var bitmap84: h2d.Bitmap = new h2d.Bitmap(var9266, flow167);
         var var9299: Float = this.get_pixelScale() * 0.5;
-        bitmap84.posChanged = true;
         bitmap84.scaleX = var9299;
-        bitmap84.posChanged = true;
         bitmap84.scaleY = var9299;
         var flow168: h2d.Flow = new h2d.Flow(flow167);
         flow168.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6102,7 +5864,7 @@ class StatsPanel extends Process {
         var hasAchievement86: Bool = Achievements.hasAchievement(var9352);
         var flow169: h2d.Flow = new h2d.Flow(this.fContent);
         flow169.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow169.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow169.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var9371: h2d.Tile;
         switch (var9352) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6118,9 +5880,7 @@ class StatsPanel extends Process {
         }
         var bitmap85: h2d.Bitmap = new h2d.Bitmap(var9371, flow169);
         var var9404: Float = this.get_pixelScale() * 0.5;
-        bitmap85.posChanged = true;
         bitmap85.scaleX = var9404;
-        bitmap85.posChanged = true;
         bitmap85.scaleY = var9404;
         var flow170: h2d.Flow = new h2d.Flow(flow169);
         flow170.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6144,7 +5904,7 @@ class StatsPanel extends Process {
         var hasAchievement87: Bool = Achievements.hasAchievement(var9455);
         var flow171: h2d.Flow = new h2d.Flow(this.fContent);
         flow171.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow171.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow171.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var9474: h2d.Tile;
         switch (var9455) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6160,9 +5920,7 @@ class StatsPanel extends Process {
         }
         var bitmap86: h2d.Bitmap = new h2d.Bitmap(var9474, flow171);
         var var9507: Float = this.get_pixelScale() * 0.5;
-        bitmap86.posChanged = true;
         bitmap86.scaleX = var9507;
-        bitmap86.posChanged = true;
         bitmap86.scaleY = var9507;
         var flow172: h2d.Flow = new h2d.Flow(flow171);
         flow172.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6186,7 +5944,7 @@ class StatsPanel extends Process {
         var hasAchievement88: Bool = Achievements.hasAchievement(var9558);
         var flow173: h2d.Flow = new h2d.Flow(this.fContent);
         flow173.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow173.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow173.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var9577: h2d.Tile;
         switch (var9558) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6202,9 +5960,7 @@ class StatsPanel extends Process {
         }
         var bitmap87: h2d.Bitmap = new h2d.Bitmap(var9577, flow173);
         var var9610: Float = this.get_pixelScale() * 0.5;
-        bitmap87.posChanged = true;
         bitmap87.scaleX = var9610;
-        bitmap87.posChanged = true;
         bitmap87.scaleY = var9610;
         var flow174: h2d.Flow = new h2d.Flow(flow173);
         flow174.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6228,7 +5984,7 @@ class StatsPanel extends Process {
         var hasAchievement89: Bool = Achievements.hasAchievement(var9661);
         var flow175: h2d.Flow = new h2d.Flow(this.fContent);
         flow175.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow175.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow175.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var9680: h2d.Tile;
         switch (var9661) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6244,9 +6000,7 @@ class StatsPanel extends Process {
         }
         var bitmap88: h2d.Bitmap = new h2d.Bitmap(var9680, flow175);
         var var9713: Float = this.get_pixelScale() * 0.5;
-        bitmap88.posChanged = true;
         bitmap88.scaleX = var9713;
-        bitmap88.posChanged = true;
         bitmap88.scaleY = var9713;
         var flow176: h2d.Flow = new h2d.Flow(flow175);
         flow176.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6270,7 +6024,7 @@ class StatsPanel extends Process {
         var hasAchievement90: Bool = Achievements.hasAchievement(var9764);
         var flow177: h2d.Flow = new h2d.Flow(this.fContent);
         flow177.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow177.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow177.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var9783: h2d.Tile;
         switch (var9764) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6286,9 +6040,7 @@ class StatsPanel extends Process {
         }
         var bitmap89: h2d.Bitmap = new h2d.Bitmap(var9783, flow177);
         var var9816: Float = this.get_pixelScale() * 0.5;
-        bitmap89.posChanged = true;
         bitmap89.scaleX = var9816;
-        bitmap89.posChanged = true;
         bitmap89.scaleY = var9816;
         var flow178: h2d.Flow = new h2d.Flow(flow177);
         flow178.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6309,7 +6061,7 @@ class StatsPanel extends Process {
         }
         {
         var zzSmooth23: Null<Bool> = null;
-        var fContent5: h2d.Object<Dynamic> = this.fContent;
+        var fContent5: h2d.Object = this.fContent;
         var hSprite4: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
         if (fContent5 != null) {
             fContent5.addChild(hSprite4);
@@ -6322,10 +6074,8 @@ class StatsPanel extends Process {
         if (zzSmooth23 != null) {
             hSprite4.smooth = zzSmooth23;
         }
-        hSprite4.posChanged = true;
         hSprite4.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale4: Float = this.get_pixelScale();
-        hSprite4.posChanged = true;
         hSprite4.scaleY = pixelScale4;
         var rpGuiKey4 = "co_alphaLine";
         var v05: Null<Float> = (cast Data.gui.byId.get(rpGuiKey4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -6339,7 +6089,7 @@ class StatsPanel extends Process {
         var hasAchievement91: Bool = Achievements.hasAchievement(var9898);
         var flow179: h2d.Flow = new h2d.Flow(this.fContent);
         flow179.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow179.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow179.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var9917: h2d.Tile;
         switch (var9898) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6355,9 +6105,7 @@ class StatsPanel extends Process {
         }
         var bitmap90: h2d.Bitmap = new h2d.Bitmap(var9917, flow179);
         var var9950: Float = this.get_pixelScale() * 0.5;
-        bitmap90.posChanged = true;
         bitmap90.scaleX = var9950;
-        bitmap90.posChanged = true;
         bitmap90.scaleY = var9950;
         var flow180: h2d.Flow = new h2d.Flow(flow179);
         flow180.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6381,7 +6129,7 @@ class StatsPanel extends Process {
         var hasAchievement92: Bool = Achievements.hasAchievement(var10001);
         var flow181: h2d.Flow = new h2d.Flow(this.fContent);
         flow181.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow181.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow181.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var10020: h2d.Tile;
         switch (var10001) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6397,9 +6145,7 @@ class StatsPanel extends Process {
         }
         var bitmap91: h2d.Bitmap = new h2d.Bitmap(var10020, flow181);
         var var10053: Float = this.get_pixelScale() * 0.5;
-        bitmap91.posChanged = true;
         bitmap91.scaleX = var10053;
-        bitmap91.posChanged = true;
         bitmap91.scaleY = var10053;
         var flow182: h2d.Flow = new h2d.Flow(flow181);
         flow182.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6423,7 +6169,7 @@ class StatsPanel extends Process {
         var hasAchievement93: Bool = Achievements.hasAchievement(var10104);
         var flow183: h2d.Flow = new h2d.Flow(this.fContent);
         flow183.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow183.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow183.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var10123: h2d.Tile;
         switch (var10104) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6439,9 +6185,7 @@ class StatsPanel extends Process {
         }
         var bitmap92: h2d.Bitmap = new h2d.Bitmap(var10123, flow183);
         var var10156: Float = this.get_pixelScale() * 0.5;
-        bitmap92.posChanged = true;
         bitmap92.scaleX = var10156;
-        bitmap92.posChanged = true;
         bitmap92.scaleY = var10156;
         var flow184: h2d.Flow = new h2d.Flow(flow183);
         flow184.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6465,7 +6209,7 @@ class StatsPanel extends Process {
         var hasAchievement94: Bool = Achievements.hasAchievement(var10207);
         var flow185: h2d.Flow = new h2d.Flow(this.fContent);
         flow185.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow185.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow185.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var10226: h2d.Tile;
         switch (var10207) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6481,9 +6225,7 @@ class StatsPanel extends Process {
         }
         var bitmap93: h2d.Bitmap = new h2d.Bitmap(var10226, flow185);
         var var10259: Float = this.get_pixelScale() * 0.5;
-        bitmap93.posChanged = true;
         bitmap93.scaleX = var10259;
-        bitmap93.posChanged = true;
         bitmap93.scaleY = var10259;
         var flow186: h2d.Flow = new h2d.Flow(flow185);
         flow186.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6504,7 +6246,7 @@ class StatsPanel extends Process {
         }
         {
         var zzSmooth24: Null<Bool> = null;
-        var fContent6: h2d.Object<Dynamic> = this.fContent;
+        var fContent6: h2d.Object = this.fContent;
         var hSprite5: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
         if (fContent6 != null) {
             fContent6.addChild(hSprite5);
@@ -6517,10 +6259,8 @@ class StatsPanel extends Process {
         if (zzSmooth24 != null) {
             hSprite5.smooth = zzSmooth24;
         }
-        hSprite5.posChanged = true;
         hSprite5.scaleX = (cast(this.fContent.minWidth, Int) : Int) - this.fContent.paddingLeft * 2;
         var pixelScale5: Float = this.get_pixelScale();
-        hSprite5.posChanged = true;
         hSprite5.scaleY = pixelScale5;
         var rpGuiKey5 = "co_alphaLine";
         var v06: Null<Float> = (cast Data.gui.byId.get(rpGuiKey5) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -6534,7 +6274,7 @@ class StatsPanel extends Process {
         var hasAchievement95: Bool = Achievements.hasAchievement(var10341);
         var flow187: h2d.Flow = new h2d.Flow(this.fContent);
         flow187.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow187.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow187.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var10360: h2d.Tile;
         switch (var10341) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6550,9 +6290,7 @@ class StatsPanel extends Process {
         }
         var bitmap94: h2d.Bitmap = new h2d.Bitmap(var10360, flow187);
         var var10393: Float = this.get_pixelScale() * 0.5;
-        bitmap94.posChanged = true;
         bitmap94.scaleX = var10393;
-        bitmap94.posChanged = true;
         bitmap94.scaleY = var10393;
         var flow188: h2d.Flow = new h2d.Flow(flow187);
         flow188.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6576,7 +6314,7 @@ class StatsPanel extends Process {
         var hasAchievement96: Bool = Achievements.hasAchievement(var10446);
         var flow189: h2d.Flow = new h2d.Flow(this.fContent);
         flow189.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow189.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow189.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var10465: h2d.Tile;
         switch (var10446) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6592,9 +6330,7 @@ class StatsPanel extends Process {
         }
         var bitmap95: h2d.Bitmap = new h2d.Bitmap(var10465, flow189);
         var var10498: Float = this.get_pixelScale() * 0.5;
-        bitmap95.posChanged = true;
         bitmap95.scaleX = var10498;
-        bitmap95.posChanged = true;
         bitmap95.scaleY = var10498;
         var flow190: h2d.Flow = new h2d.Flow(flow189);
         flow190.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6618,7 +6354,7 @@ class StatsPanel extends Process {
         var hasAchievement97: Bool = Achievements.hasAchievement(var10549);
         var flow191: h2d.Flow = new h2d.Flow(this.fContent);
         flow191.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow191.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow191.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var10568: h2d.Tile;
         switch (var10549) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6634,9 +6370,7 @@ class StatsPanel extends Process {
         }
         var bitmap96: h2d.Bitmap = new h2d.Bitmap(var10568, flow191);
         var var10601: Float = this.get_pixelScale() * 0.5;
-        bitmap96.posChanged = true;
         bitmap96.scaleX = var10601;
-        bitmap96.posChanged = true;
         bitmap96.scaleY = var10601;
         var flow192: h2d.Flow = new h2d.Flow(flow191);
         flow192.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6660,7 +6394,7 @@ class StatsPanel extends Process {
         var hasAchievement98: Bool = Achievements.hasAchievement(var10654);
         var flow193: h2d.Flow = new h2d.Flow(this.fContent);
         flow193.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow193.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow193.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var10673: h2d.Tile;
         switch (var10654) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6676,9 +6410,7 @@ class StatsPanel extends Process {
         }
         var bitmap97: h2d.Bitmap = new h2d.Bitmap(var10673, flow193);
         var var10706: Float = this.get_pixelScale() * 0.5;
-        bitmap97.posChanged = true;
         bitmap97.scaleX = var10706;
-        bitmap97.posChanged = true;
         bitmap97.scaleY = var10706;
         var flow194: h2d.Flow = new h2d.Flow(flow193);
         flow194.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6702,7 +6434,7 @@ class StatsPanel extends Process {
         var hasAchievement99: Bool = Achievements.hasAchievement(var10757);
         var flow195: h2d.Flow = new h2d.Flow(this.fContent);
         flow195.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow195.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow195.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var10776: h2d.Tile;
         switch (var10757) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6718,9 +6450,7 @@ class StatsPanel extends Process {
         }
         var bitmap98: h2d.Bitmap = new h2d.Bitmap(var10776, flow195);
         var var10809: Float = this.get_pixelScale() * 0.5;
-        bitmap98.posChanged = true;
         bitmap98.scaleX = var10809;
-        bitmap98.posChanged = true;
         bitmap98.scaleY = var10809;
         var flow196: h2d.Flow = new h2d.Flow(flow195);
         flow196.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6744,7 +6474,7 @@ class StatsPanel extends Process {
         var hasAchievement100: Bool = Achievements.hasAchievement(var10860);
         var flow197: h2d.Flow = new h2d.Flow(this.fContent);
         flow197.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow197.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow197.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var10879: h2d.Tile;
         switch (var10860) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6760,9 +6490,7 @@ class StatsPanel extends Process {
         }
         var bitmap99: h2d.Bitmap = new h2d.Bitmap(var10879, flow197);
         var var10912: Float = this.get_pixelScale() * 0.5;
-        bitmap99.posChanged = true;
         bitmap99.scaleX = var10912;
-        bitmap99.posChanged = true;
         bitmap99.scaleY = var10912;
         var flow198: h2d.Flow = new h2d.Flow(flow197);
         flow198.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6786,7 +6514,7 @@ class StatsPanel extends Process {
         var hasAchievement101: Bool = Achievements.hasAchievement(var10963);
         var flow199: h2d.Flow = new h2d.Flow(this.fContent);
         flow199.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow199.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow199.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var10982: h2d.Tile;
         switch (var10963) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6802,9 +6530,7 @@ class StatsPanel extends Process {
         }
         var bitmap100: h2d.Bitmap = new h2d.Bitmap(var10982, flow199);
         var var11015: Float = this.get_pixelScale() * 0.5;
-        bitmap100.posChanged = true;
         bitmap100.scaleX = var11015;
-        bitmap100.posChanged = true;
         bitmap100.scaleY = var11015;
         var flow200: h2d.Flow = new h2d.Flow(flow199);
         flow200.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6828,7 +6554,7 @@ class StatsPanel extends Process {
         var hasAchievement102: Bool = Achievements.hasAchievement(var11068);
         var flow201: h2d.Flow = new h2d.Flow(this.fContent);
         flow201.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow201.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow201.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var11087: h2d.Tile;
         switch (var11068) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6844,9 +6570,7 @@ class StatsPanel extends Process {
         }
         var bitmap101: h2d.Bitmap = new h2d.Bitmap(var11087, flow201);
         var var11120: Float = this.get_pixelScale() * 0.5;
-        bitmap101.posChanged = true;
         bitmap101.scaleX = var11120;
-        bitmap101.posChanged = true;
         bitmap101.scaleY = var11120;
         var flow202: h2d.Flow = new h2d.Flow(flow201);
         flow202.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6870,7 +6594,7 @@ class StatsPanel extends Process {
         var hasAchievement103: Bool = Achievements.hasAchievement(var11173);
         var flow203: h2d.Flow = new h2d.Flow(this.fContent);
         flow203.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow203.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow203.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var11192: h2d.Tile;
         switch (var11173) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6886,9 +6610,7 @@ class StatsPanel extends Process {
         }
         var bitmap102: h2d.Bitmap = new h2d.Bitmap(var11192, flow203);
         var var11225: Float = this.get_pixelScale() * 0.5;
-        bitmap102.posChanged = true;
         bitmap102.scaleX = var11225;
-        bitmap102.posChanged = true;
         bitmap102.scaleY = var11225;
         var flow204: h2d.Flow = new h2d.Flow(flow203);
         flow204.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6912,7 +6634,7 @@ class StatsPanel extends Process {
         var hasAchievement104: Bool = Achievements.hasAchievement(var11276);
         var flow205: h2d.Flow = new h2d.Flow(this.fContent);
         flow205.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow205.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow205.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var11295: h2d.Tile;
         switch (var11276) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6928,9 +6650,7 @@ class StatsPanel extends Process {
         }
         var bitmap103: h2d.Bitmap = new h2d.Bitmap(var11295, flow205);
         var var11328: Float = this.get_pixelScale() * 0.5;
-        bitmap103.posChanged = true;
         bitmap103.scaleX = var11328;
-        bitmap103.posChanged = true;
         bitmap103.scaleY = var11328;
         var flow206: h2d.Flow = new h2d.Flow(flow205);
         flow206.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6954,7 +6674,7 @@ class StatsPanel extends Process {
         var hasAchievement105: Bool = Achievements.hasAchievement(var11379);
         var flow207: h2d.Flow = new h2d.Flow(this.fContent);
         flow207.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow207.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow207.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var11398: h2d.Tile;
         switch (var11379) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -6970,9 +6690,7 @@ class StatsPanel extends Process {
         }
         var bitmap104: h2d.Bitmap = new h2d.Bitmap(var11398, flow207);
         var var11431: Float = this.get_pixelScale() * 0.5;
-        bitmap104.posChanged = true;
         bitmap104.scaleX = var11431;
-        bitmap104.posChanged = true;
         bitmap104.scaleY = var11431;
         var flow208: h2d.Flow = new h2d.Flow(flow207);
         flow208.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -6996,7 +6714,7 @@ class StatsPanel extends Process {
         var hasAchievement106: Bool = Achievements.hasAchievement(var11484);
         var flow209: h2d.Flow = new h2d.Flow(this.fContent);
         flow209.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow209.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow209.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var11503: h2d.Tile;
         switch (var11484) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7012,9 +6730,7 @@ class StatsPanel extends Process {
         }
         var bitmap105: h2d.Bitmap = new h2d.Bitmap(var11503, flow209);
         var var11536: Float = this.get_pixelScale() * 0.5;
-        bitmap105.posChanged = true;
         bitmap105.scaleX = var11536;
-        bitmap105.posChanged = true;
         bitmap105.scaleY = var11536;
         var flow210: h2d.Flow = new h2d.Flow(flow209);
         flow210.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7038,7 +6754,7 @@ class StatsPanel extends Process {
         var hasAchievement107: Bool = Achievements.hasAchievement(var11587);
         var flow211: h2d.Flow = new h2d.Flow(this.fContent);
         flow211.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow211.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow211.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var11606: h2d.Tile;
         switch (var11587) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7054,9 +6770,7 @@ class StatsPanel extends Process {
         }
         var bitmap106: h2d.Bitmap = new h2d.Bitmap(var11606, flow211);
         var var11639: Float = this.get_pixelScale() * 0.5;
-        bitmap106.posChanged = true;
         bitmap106.scaleX = var11639;
-        bitmap106.posChanged = true;
         bitmap106.scaleY = var11639;
         var flow212: h2d.Flow = new h2d.Flow(flow211);
         flow212.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7080,7 +6794,7 @@ class StatsPanel extends Process {
         var hasAchievement108: Bool = Achievements.hasAchievement(var11692);
         var flow213: h2d.Flow = new h2d.Flow(this.fContent);
         flow213.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow213.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow213.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var11711: h2d.Tile;
         switch (var11692) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7096,9 +6810,7 @@ class StatsPanel extends Process {
         }
         var bitmap107: h2d.Bitmap = new h2d.Bitmap(var11711, flow213);
         var var11744: Float = this.get_pixelScale() * 0.5;
-        bitmap107.posChanged = true;
         bitmap107.scaleX = var11744;
-        bitmap107.posChanged = true;
         bitmap107.scaleY = var11744;
         var flow214: h2d.Flow = new h2d.Flow(flow213);
         flow214.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7122,7 +6834,7 @@ class StatsPanel extends Process {
         var hasAchievement109: Bool = Achievements.hasAchievement(var11797);
         var flow215: h2d.Flow = new h2d.Flow(this.fContent);
         flow215.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow215.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow215.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var11816: h2d.Tile;
         switch (var11797) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7138,9 +6850,7 @@ class StatsPanel extends Process {
         }
         var bitmap108: h2d.Bitmap = new h2d.Bitmap(var11816, flow215);
         var var11849: Float = this.get_pixelScale() * 0.5;
-        bitmap108.posChanged = true;
         bitmap108.scaleX = var11849;
-        bitmap108.posChanged = true;
         bitmap108.scaleY = var11849;
         var flow216: h2d.Flow = new h2d.Flow(flow215);
         flow216.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7164,7 +6874,7 @@ class StatsPanel extends Process {
         var hasAchievement110: Bool = Achievements.hasAchievement(var11902);
         var flow217: h2d.Flow = new h2d.Flow(this.fContent);
         flow217.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow217.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow217.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var11921: h2d.Tile;
         switch (var11902) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7180,9 +6890,7 @@ class StatsPanel extends Process {
         }
         var bitmap109: h2d.Bitmap = new h2d.Bitmap(var11921, flow217);
         var var11954: Float = this.get_pixelScale() * 0.5;
-        bitmap109.posChanged = true;
         bitmap109.scaleX = var11954;
-        bitmap109.posChanged = true;
         bitmap109.scaleY = var11954;
         var flow218: h2d.Flow = new h2d.Flow(flow217);
         flow218.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7206,7 +6914,7 @@ class StatsPanel extends Process {
         var hasAchievement111: Bool = Achievements.hasAchievement(var12005);
         var flow219: h2d.Flow = new h2d.Flow(this.fContent);
         flow219.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow219.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow219.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var12024: h2d.Tile;
         switch (var12005) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7222,9 +6930,7 @@ class StatsPanel extends Process {
         }
         var bitmap110: h2d.Bitmap = new h2d.Bitmap(var12024, flow219);
         var var12057: Float = this.get_pixelScale() * 0.5;
-        bitmap110.posChanged = true;
         bitmap110.scaleX = var12057;
-        bitmap110.posChanged = true;
         bitmap110.scaleY = var12057;
         var flow220: h2d.Flow = new h2d.Flow(flow219);
         flow220.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7248,7 +6954,7 @@ class StatsPanel extends Process {
         var hasAchievement112: Bool = Achievements.hasAchievement(var12110);
         var flow221: h2d.Flow = new h2d.Flow(this.fContent);
         flow221.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow221.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow221.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var12129: h2d.Tile;
         switch (var12110) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7264,9 +6970,7 @@ class StatsPanel extends Process {
         }
         var bitmap111: h2d.Bitmap = new h2d.Bitmap(var12129, flow221);
         var var12162: Float = this.get_pixelScale() * 0.5;
-        bitmap111.posChanged = true;
         bitmap111.scaleX = var12162;
-        bitmap111.posChanged = true;
         bitmap111.scaleY = var12162;
         var flow222: h2d.Flow = new h2d.Flow(flow221);
         flow222.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7290,7 +6994,7 @@ class StatsPanel extends Process {
         var hasAchievement113: Bool = Achievements.hasAchievement(var12215);
         var flow223: h2d.Flow = new h2d.Flow(this.fContent);
         flow223.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow223.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow223.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var12234: h2d.Tile;
         switch (var12215) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7306,9 +7010,7 @@ class StatsPanel extends Process {
         }
         var bitmap112: h2d.Bitmap = new h2d.Bitmap(var12234, flow223);
         var var12267: Float = this.get_pixelScale() * 0.5;
-        bitmap112.posChanged = true;
         bitmap112.scaleX = var12267;
-        bitmap112.posChanged = true;
         bitmap112.scaleY = var12267;
         var flow224: h2d.Flow = new h2d.Flow(flow223);
         flow224.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7332,7 +7034,7 @@ class StatsPanel extends Process {
         var hasAchievement114: Bool = Achievements.hasAchievement(var12320);
         var flow225: h2d.Flow = new h2d.Flow(this.fContent);
         flow225.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow225.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow225.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var12339: h2d.Tile;
         switch (var12320) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7348,9 +7050,7 @@ class StatsPanel extends Process {
         }
         var bitmap113: h2d.Bitmap = new h2d.Bitmap(var12339, flow225);
         var var12372: Float = this.get_pixelScale() * 0.5;
-        bitmap113.posChanged = true;
         bitmap113.scaleX = var12372;
-        bitmap113.posChanged = true;
         bitmap113.scaleY = var12372;
         var flow226: h2d.Flow = new h2d.Flow(flow225);
         flow226.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7374,7 +7074,7 @@ class StatsPanel extends Process {
         var hasAchievement115: Bool = Achievements.hasAchievement(var12423);
         var flow227: h2d.Flow = new h2d.Flow(this.fContent);
         flow227.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow227.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow227.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var12442: h2d.Tile;
         switch (var12423) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7390,9 +7090,7 @@ class StatsPanel extends Process {
         }
         var bitmap114: h2d.Bitmap = new h2d.Bitmap(var12442, flow227);
         var var12475: Float = this.get_pixelScale() * 0.5;
-        bitmap114.posChanged = true;
         bitmap114.scaleX = var12475;
-        bitmap114.posChanged = true;
         bitmap114.scaleY = var12475;
         var flow228: h2d.Flow = new h2d.Flow(flow227);
         flow228.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7416,7 +7114,7 @@ class StatsPanel extends Process {
         var hasAchievement116: Bool = Achievements.hasAchievement(var12528);
         var flow229: h2d.Flow = new h2d.Flow(this.fContent);
         flow229.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow229.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow229.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var12547: h2d.Tile;
         switch (var12528) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7432,9 +7130,7 @@ class StatsPanel extends Process {
         }
         var bitmap115: h2d.Bitmap = new h2d.Bitmap(var12547, flow229);
         var var12580: Float = this.get_pixelScale() * 0.5;
-        bitmap115.posChanged = true;
         bitmap115.scaleX = var12580;
-        bitmap115.posChanged = true;
         bitmap115.scaleY = var12580;
         var flow230: h2d.Flow = new h2d.Flow(flow229);
         flow230.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7458,7 +7154,7 @@ class StatsPanel extends Process {
         var hasAchievement117: Bool = Achievements.hasAchievement(var12633);
         var flow231: h2d.Flow = new h2d.Flow(this.fContent);
         flow231.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow231.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow231.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var12652: h2d.Tile;
         switch (var12633) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7474,9 +7170,7 @@ class StatsPanel extends Process {
         }
         var bitmap116: h2d.Bitmap = new h2d.Bitmap(var12652, flow231);
         var var12685: Float = this.get_pixelScale() * 0.5;
-        bitmap116.posChanged = true;
         bitmap116.scaleX = var12685;
-        bitmap116.posChanged = true;
         bitmap116.scaleY = var12685;
         var flow232: h2d.Flow = new h2d.Flow(flow231);
         flow232.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7500,7 +7194,7 @@ class StatsPanel extends Process {
         var hasAchievement118: Bool = Achievements.hasAchievement(var12738);
         var flow233: h2d.Flow = new h2d.Flow(this.fContent);
         flow233.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow233.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow233.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var12757: h2d.Tile;
         switch (var12738) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7516,9 +7210,7 @@ class StatsPanel extends Process {
         }
         var bitmap117: h2d.Bitmap = new h2d.Bitmap(var12757, flow233);
         var var12790: Float = this.get_pixelScale() * 0.5;
-        bitmap117.posChanged = true;
         bitmap117.scaleX = var12790;
-        bitmap117.posChanged = true;
         bitmap117.scaleY = var12790;
         var flow234: h2d.Flow = new h2d.Flow(flow233);
         flow234.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7542,7 +7234,7 @@ class StatsPanel extends Process {
         var hasAchievement119: Bool = Achievements.hasAchievement(var12843);
         var flow235: h2d.Flow = new h2d.Flow(this.fContent);
         flow235.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow235.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow235.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var12862: h2d.Tile;
         switch (var12843) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7558,9 +7250,7 @@ class StatsPanel extends Process {
         }
         var bitmap118: h2d.Bitmap = new h2d.Bitmap(var12862, flow235);
         var var12895: Float = this.get_pixelScale() * 0.5;
-        bitmap118.posChanged = true;
         bitmap118.scaleX = var12895;
-        bitmap118.posChanged = true;
         bitmap118.scaleY = var12895;
         var flow236: h2d.Flow = new h2d.Flow(flow235);
         flow236.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7584,7 +7274,7 @@ class StatsPanel extends Process {
         var hasAchievement120: Bool = Achievements.hasAchievement(var12948);
         var flow237: h2d.Flow = new h2d.Flow(this.fContent);
         flow237.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow237.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow237.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var12967: h2d.Tile;
         switch (var12948) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7600,9 +7290,7 @@ class StatsPanel extends Process {
         }
         var bitmap119: h2d.Bitmap = new h2d.Bitmap(var12967, flow237);
         var var13000: Float = this.get_pixelScale() * 0.5;
-        bitmap119.posChanged = true;
         bitmap119.scaleX = var13000;
-        bitmap119.posChanged = true;
         bitmap119.scaleY = var13000;
         var flow238: h2d.Flow = new h2d.Flow(flow237);
         flow238.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7626,7 +7314,7 @@ class StatsPanel extends Process {
         var hasAchievement121: Bool = Achievements.hasAchievement(var13053);
         var flow239: h2d.Flow = new h2d.Flow(this.fContent);
         flow239.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow239.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow239.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var13072: h2d.Tile;
         switch (var13053) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7642,9 +7330,7 @@ class StatsPanel extends Process {
         }
         var bitmap120: h2d.Bitmap = new h2d.Bitmap(var13072, flow239);
         var var13105: Float = this.get_pixelScale() * 0.5;
-        bitmap120.posChanged = true;
         bitmap120.scaleX = var13105;
-        bitmap120.posChanged = true;
         bitmap120.scaleY = var13105;
         var flow240: h2d.Flow = new h2d.Flow(flow239);
         flow240.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7668,7 +7354,7 @@ class StatsPanel extends Process {
         var hasAchievement122: Bool = Achievements.hasAchievement(var13158);
         var flow241: h2d.Flow = new h2d.Flow(this.fContent);
         flow241.set_horizontalSpacing(Std.int(this.get_pixelScale() * 3.0));
-        flow241.set_verticalAlign(h2d.FlowAlign.Middle);
+        flow241.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var13177: h2d.Tile;
         switch (var13158) {
             case FEAT_ENDGAME_BOSSRUNE_1:
@@ -7684,9 +7370,7 @@ class StatsPanel extends Process {
         }
         var bitmap121: h2d.Bitmap = new h2d.Bitmap(var13177, flow241);
         var var13210: Float = this.get_pixelScale() * 0.5;
-        bitmap121.posChanged = true;
         bitmap121.scaleX = var13210;
-        bitmap121.posChanged = true;
         bitmap121.scaleY = var13210;
         var flow242: h2d.Flow = new h2d.Flow(flow241);
         flow242.set_paddingTop(-Std.int(this.get_pixelScale() * 3.0));
@@ -7719,7 +7403,6 @@ class StatsPanel extends Process {
         }
         this.curStatId = id;
         var fContent2: h2d.Flow = this.fContent;
-        fContent2.posChanged = true;
         fContent2.y = 0.0;
         this.fStats.reflow();
         this.updateCursor(id);
@@ -7733,7 +7416,6 @@ class StatsPanel extends Process {
         var boxScroller2: UIBox = this.boxScroller;
         var var25: Float = boxScroller2.hei + Std.int(boxScroller2.padV * boxScroller2.get_pixelScale()) * 2;
         var var71: Float = this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height);
-        sliderScroller2.posChanged = true;
         sliderScroller2.y = boxScrollerY + var25 * -var71;
     }
 
@@ -7743,9 +7425,7 @@ class StatsPanel extends Process {
         var var37: Text = this.stats[id];
         var yCursor: Float = y2 + (Std.int(var37.get_textHeight() * var37.scaleY) >> 1);
         var selection2: HSprite = this.selection;
-        selection2.posChanged = true;
         selection2.x = xCursor;
-        selection2.posChanged = true;
         selection2.y = yCursor;
     }
 
@@ -7757,7 +7437,6 @@ class StatsPanel extends Process {
         var boxY: Float = this.boxScroller.y;
         var boxScroller2: UIBox = this.boxScroller;
         var sliderY: Float = boxY + (boxScroller2.hei + Std.int(boxScroller2.padV * boxScroller2.get_pixelScale()) * 2) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height));
-        slider.posChanged = true;
         slider.y = sliderY;
         if (down) {
             var fContent2: h2d.Flow = this.fContent;
@@ -7786,7 +7465,6 @@ class StatsPanel extends Process {
                 var474 = 5.0;
             }
             var moved1: Float = (y2 - Std.int(this.get_pixelScale() * var474) * this.tmod);
-            fContent2.posChanged = true;
             fContent2.y = moved1;
         } else {
             var fContent3: h2d.Flow = this.fContent;
@@ -7815,18 +7493,15 @@ class StatsPanel extends Process {
                 var914 = 5.0;
             }
             var moved2: Float = (y3 + Std.int(this.get_pixelScale() * var914) * this.tmod);
-            fContent3.posChanged = true;
             fContent3.y = moved2;
         }
         if (this.fContent.y > 0.0) {
             var fContent4: h2d.Flow = this.fContent;
-            fContent4.posChanged = true;
             fContent4.y = 0.0;
         }
         if ((this.fContent.y + this.fContent.get_outerHeight()) < this.contentMask.height) {
             var fContent5: h2d.Flow = this.fContent;
             var moved3: Float = this.contentMask.height - this.fContent.get_outerHeight();
-            fContent5.posChanged = true;
             fContent5.y = moved3;
         }
         this.gt.alpha = (this.fContent.y < 0.0 ? 1.0 : 0.0);
@@ -7838,7 +7513,6 @@ class StatsPanel extends Process {
 
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
     }, null, this.boxScroller.y + ({ var boxScroller3: UIBox = this.boxScroller; boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2; }) * -(this.fContent.y / (this.fContent.get_outerHeight() - this.contentMask.height)), 200.0);
     }
@@ -7893,11 +7567,9 @@ class StatsPanel extends Process {
         }
         line3.rawTile.dx = var25.x;
         line3.rawTile.dy = var25.y;
-        line2.posChanged = true;
         line2.scaleX = var52 / line3.rawTile.width;
         var line4: HSprite = this.line;
         var pixelScale: Float = this.get_pixelScale();
-        line4.posChanged = true;
         line4.scaleY = pixelScale;
         this.fb.reflow();
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
@@ -7906,9 +7578,7 @@ class StatsPanel extends Process {
         var fbBox: UIBox = this.fb.box;
         var var155: Float = Std.int(var142 - (fbBox.wid + Std.int(fbBox.padH * fbBox.get_pixelScale()) * 2)) >> 1;
         var var160: Int = Std.int(this.get_pixelScale() * 20.0);
-        fb2.posChanged = true;
         fb2.x = var155;
-        fb2.posChanged = true;
         fb2.y = var160;
         var interactive2: h2d.Interactive = this.interactive;
         var contentMaskWidth: Int = this.contentMask.width;
@@ -7918,9 +7588,7 @@ class StatsPanel extends Process {
         interactive3.height = contentMaskHeight;
         var selection2: HSprite = this.selection;
         var pixelScale2: Float = this.get_pixelScale();
-        selection2.posChanged = true;
         selection2.scaleX = pixelScale2;
-        selection2.posChanged = true;
         selection2.scaleY = pixelScale2;
         this.select(this.curStatId);
         this.boxScroller.onResize(Std.int(this.get_pixelScale() * 10.0), this.contentMask.height * 0.9);
@@ -7929,23 +7597,17 @@ class StatsPanel extends Process {
         var boxScroller3: UIBox = this.boxScroller;
         var var203: Float = (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2) * 1.5;
         var var204: Float = contentMaskWidth2 - var203;
-        boxScroller2.posChanged = true;
         boxScroller2.x = var204;
-        boxScroller2.posChanged = true;
         boxScroller2.y = this.contentMask.height * 0.05;
         var sliderScroller2: HSprite = this.sliderScroller;
         var pixelScale3: Float = this.get_pixelScale();
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleX = pixelScale3;
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleY = pixelScale3;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller4: UIBox = this.boxScroller;
         var var234: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
-        sliderScroller3.posChanged = true;
         sliderScroller3.x = var234;
-        sliderScroller3.posChanged = true;
         sliderScroller3.y = this.boxScroller.y;
     }
 
@@ -8097,7 +7759,6 @@ class StatsPanel extends Process {
 
                 this.tw.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
         arg0Fb.y = cast(var1, Float);
     }, null, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                 if (pr.Game.ME != null) {

@@ -16,20 +16,18 @@ class Eye extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [35089, 32068, 38538];
-    public var giant: en.mob.boss.Giant;
-    public var poppedOut: Bool;
-    public var stableTime: Float;
-    public var poppingIn: Bool;
-    public var right: Bool;
+    @:s public var giant: en.mob.boss.Giant;
+    @:s public var poppedOut: Bool;
+    @:s public var stableTime: Float;
+    @:s public var poppingIn: Bool;
+    @:s public var right: Bool;
     public var levelUpSteps: Array<{ var cond: (Void -> Bool); var curLB: Int; var lifeStep: Float; }>;
     public var nerve: HSprite;
     public var dropAmmoOnNextUpdate: Bool;
-    public var vx: tool.SmoothDamp.Ref;
-    public var vy: tool.SmoothDamp.Ref;
+    public var vx: tool.SmoothDamp.Ref = new tool.SmoothDamp.Ref(0.0);
+    public var vy: tool.SmoothDamp.Ref = new tool.SmoothDamp.Ref(0.0);
 
     public function new(giant: en.mob.boss.Giant, damageTier: Int, lifeTier: Int) {
-        this.vy = new tool.SmoothDamp.Ref(0.0);
-        this.vx = new tool.SmoothDamp.Ref(0.0);
         super(giant._level, giant.cx, giant.cy, "GiantEye", damageTier, lifeTier);
         this.giant = giant;
         this.radius = 24.0;
@@ -51,8 +49,6 @@ class Eye extends en.Mob {
             super.initLife(this.maxLife * 0.75, null);
         }
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.giant.Eye);
 
     public override function tryToPreventDeath(a: tool.atk.AttackData, prevLife: Float): Bool {
         super.tryToPreventDeath(a, prevLife);
@@ -89,24 +85,20 @@ class Eye extends en.Mob {
             var r: Float = 1.0 - q;
             var r1: Float = 1.0 - r * r;
             var spr2: HSprite = this.spr;
-            spr2.posChanged = true;
             spr2.scaleX = q;
-            spr2.posChanged = true;
             spr2.scaleY = q;
         } else {
             var var3: Float = this.stableTime / 0.5;
             if (var3 > 1.0) { var3 = 1.0; }
             var var17: Float = 1.0 - var3 * var3;
             var spr3: HSprite = this.spr;
-            spr3.posChanged = true;
             spr3.scaleX = var17;
-            spr3.posChanged = true;
             spr3.scaleY = var17;
         }
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/giant.atlas"), "eye", 0.5, 0.5, null, null, null, null);
@@ -280,7 +272,6 @@ class Eye extends en.Mob {
         }
         this.stableTime += super.get_tmod() / 30.0;
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.y -= this.hei * 0.5;
         this.updateScale();
         var orig: h2d.col.Point;
@@ -290,13 +281,10 @@ class Eye extends en.Mob {
             orig = this.giant.leftEyePoint;
         }
         var nerve: HSprite = this.nerve;
-        nerve.posChanged = true;
         nerve.x = orig.x;
-        nerve.posChanged = true;
         nerve.y = orig.y;
         var a: Float = Math.atan2(this.spr.y - orig.y, this.spr.x - orig.x);
         nerve = this.nerve;
-        nerve.posChanged = true;
         nerve.rotation = a - Math.PI * 0.5;
         var orig2: h2d.col.Point;
         if (this.right) {
@@ -350,10 +338,8 @@ class Eye extends en.Mob {
         }
         nerve2.rawTile.dx = var35.x;
         nerve2.rawTile.dy = var35.y;
-        nerve.posChanged = true;
         nerve.scaleY = d / nerve2.rawTile.height;
         nerve = this.nerve;
-        nerve.posChanged = true;
         nerve.scaleX = this.spr.scaleX;
         if (this.poppedOut && !this.poppingIn && !this.cd._hasSetF(-1629487104, 0.03 * this.cd.baseFps, false)) {
             this.giant.fxEyeSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 12847369);
@@ -364,85 +350,4 @@ class Eye extends en.Mob {
         return en.mob.boss.giant.Eye.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.boss.giant.Eye.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.giant);
-        var var5: Int = (this.poppedOut ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var5;
-        var stableTime2: Float = this.stableTime;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), stableTime2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, stableTime2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var var43: Int = (this.poppingIn ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out4.b);
-        var pos3: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos3 + 1;
-        b3[pos3] = var43;
-        var var53: Int = (this.right ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out5.b);
-        var pos4: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos4 + 1;
-        b4[pos4] = var53;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("giant");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.boss.Giant"));
-        schema.fieldsNames.push("poppedOut");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("stableTime");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("poppingIn");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("right");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.giant.Eye.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.vx = new tool.SmoothDamp.Ref(0.0);
-        this.vy = new tool.SmoothDamp.Ref(0.0);
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.giant = (cast __ctx.getRef(en.mob.boss.Giant, en.mob.boss.Giant.__clid) : en.mob.boss.Giant);
-        this.poppedOut = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.stableTime = float;
-        this.poppingIn = __ctx.input.get(__ctx.inPos++) != 0;
-        this.right = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

@@ -11,25 +11,19 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class DookuBatBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [12271, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.DookuBatBullet);
-
-    public var theta: Float;
-    public var splatters: Bool;
-    public var amplitude: Float;
-    public var waveFrequency: Float;
-    public var cleanDx: Float;
-    public var cleanDy: Float;
+    public var theta: Float = 0.0;
+    @:s public var splatters: Bool = true;
+    @:s public var amplitude: Float;
+    @:s public var waveFrequency: Float;
+    @:s public var cleanDx: Float;
+    @:s public var cleanDy: Float;
     public var sprite: HSpriteBE;
-    public var baseAng: Float;
+    public var baseAng: Float = 0.0;
     public var alphaTween: Tween;
     public var parentBatch: HSpriteBatch;
-    public var activated: Bool;
+    public var activated: Bool = false;
 
     public function new(batch: HSpriteBatch, manager: en.DookuBatManager) {
-        this.activated = false;
-        this.baseAng = 0.0;
-        this.splatters = true;
-        this.theta = 0.0;
         super(manager, null, 0.0, cast 0, null);
         this.noCounterBullet = true;
         this.noParry = true;
@@ -61,7 +55,7 @@ class DookuBatBullet extends en.Bullet {
         if (this.onDirChange != null && this.dir != var46) {
             this.onDirChange(var46);
         }
-        this.dir = var46;
+        @:bypassAccessor this.dir = var46;
         this.splatters = splatters;
         this.amplitude = amp;
         this.waveFrequency = frequency;
@@ -257,116 +251,6 @@ class DookuBatBullet extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.DookuBatBullet.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.DookuBatBullet.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.splatters ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var amplitude2: Float = this.amplitude;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), amplitude2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, amplitude2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var waveFrequency2: Float = this.waveFrequency;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), waveFrequency2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, waveFrequency2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var cleanDx2: Float = this.cleanDx;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), cleanDx2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, cleanDx2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        var cleanDy2: Float = this.cleanDy;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), cleanDy2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, cleanDy2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("splatters");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("amplitude");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("waveFrequency");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("cleanDx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("cleanDy");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.bu.DookuBatBullet.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.theta = 0.0;
-        this.splatters = true;
-        this.baseAng = 0.0;
-        this.activated = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.splatters = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.amplitude = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.waveFrequency = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.cleanDx = float3;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.cleanDy = float4;
     }
 
     public override dynamic function onBlock(byEntity: Bool): Void {

@@ -2,8 +2,7 @@
 package en.inter;
 
 class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.LauncherExplosiveBarrel);
-    public static var __eclids: Array<Int> = [18704, 51275, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [18704, 51275, 47977, 38538];
 
     public var shouldCrit: Bool;
     public var attackData: tool.atk.AttackData;
@@ -163,10 +162,6 @@ class LauncherExplosiveBarrel extends en.inter.ExplosiveBarrel {
 
     public override function shouldSave(): Bool {
         return false;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.LauncherExplosiveBarrel.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

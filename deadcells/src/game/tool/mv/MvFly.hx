@@ -2,12 +2,10 @@
 package tool.mv;
 
 class MvFly extends tool.AutoMove {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.mv.MvFly);
-
-    public var target: tool.CPoint;
-    public var linear: Bool;
-    public var tx: Float;
-    public var ty: Float;
+    @:s public var target: tool.CPoint;
+    @:s public var linear: Bool;
+    @:s public var tx: Float;
+    @:s public var ty: Float;
 
     public function new(entity: Entity) {
         super(entity);
@@ -85,76 +83,6 @@ class MvFly extends tool.AutoMove {
         } else {
             this.onTargetReached();
         }
-    }
-
-    public override function getCLID(): Int {
-        return tool.mv.MvFly.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.target);
-        var var5: Int = (this.linear ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var5;
-        var tx2: Float = this.tx;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), tx2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, tx2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var ty2: Float = this.ty;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), ty2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, ty2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("target");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.CPoint"));
-        schema.fieldsNames.push("linear");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("tx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("ty");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(tool.mv.MvFly.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.target = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        this.linear = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.tx = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.ty = float2;
     }
 
     public dynamic function onTargetReached(): Void {

@@ -1,16 +1,14 @@
 // This file has been completely decompiled.
 package en;
 class GuacameleeChicken extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.GuacameleeChicken);
-    public static var __eclids: Array<Int> = [12759, 38538];
+    @:generated public static var __eclids: Array<Int> = [12759, 38538];
 
     public var speed: Float;
     public var hasItem: Bool;
     public var shouldCollide: Bool;
-    public var hasTouched: Bool;
+    public var hasTouched: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dir: Int, hasItem: Null<Bool>) {
-        this.hasTouched = false;
         super(lvl, x, y);
         this.baseWeight = 0.0;
         this.hasGravity = true;
@@ -20,7 +18,7 @@ class GuacameleeChicken extends Entity {
         if (this.onDirChange != null && this.dir != var9) {
             this.onDirChange(var9);
         }
-        this.dir = var9;
+        @:bypassAccessor this.dir = var9;
         var var38: Float = (cast(hasItem, Bool) ? -0.5 : -(0.4 + Math.random() * 0.6));
         this.dy = var38;
         var var43: Float = (cast(hasItem, Bool) ? 0.75 : 0.3 + Math.random() * 0.7);
@@ -29,7 +27,7 @@ class GuacameleeChicken extends Entity {
         var cd3: tool.Cooldown = this.cd;
         var var49: Float = (cast(hasItem, Bool) ? 99999.0 : 1.0 + Math.random());
         var var58: Float = Math.ffloor(var49 * cd3.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(#if deadcells_windows 845152256 #else 843055104 #end);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(#if deadcells_windows 845152256 #else 843055104 #end);
         if (get2 == null || !(var58 < get2.frames) || !false) {
             if (var58 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -41,8 +39,8 @@ class GuacameleeChicken extends Entity {
                 if (get2 != null) {
                     get2.frames = var58;
                 } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(#if deadcells_windows 845152256 #else 843055104 #end, var58);
+                    var cdInst: tool.Cooldown.ToolCdInst;
+                    cdInst = new tool.Cooldown.ToolCdInst(#if deadcells_windows 845152256 #else 843055104 #end, var58);
                     cd2.fastCheck.set(#if deadcells_windows 845152256 #else 843055104 #end, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -78,7 +76,7 @@ class GuacameleeChicken extends Entity {
             if (self.onDirChange != null && self.dir != var26) {
                 self.onDirChange(var26);
             }
-            self.dir = var26;
+            @:bypassAccessor self.dir = var26;
             var var7: Float;
             if (this.hasItem) {
                 var7 = -0.5;
@@ -153,19 +151,6 @@ class GuacameleeChicken extends Entity {
         e.init();
         e.onDropAsLoot();
         e.dx = 0.25 * this._level.game.hero.dir;
-    }
-
-    public override function getCLID(): Int {
-        return en.GuacameleeChicken.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.hasTouched = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -46,10 +46,8 @@ class EnterRoomGardenerBoss extends GameCinematic {
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
             var var82: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var90: Float = Std.int(var82 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-            nameBossTxt.posChanged = true;
             nameBossTxt.x = var90;
             var var96: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            nameBossTxt.posChanged = true;
             nameBossTxt.y = var96 * 0.18;
             nameBossTxt.alpha = 0.0;
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));

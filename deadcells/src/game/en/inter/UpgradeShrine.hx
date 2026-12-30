@@ -21,24 +21,20 @@ import tool.Cooldown.Weapon;
 import en.Active;
 class UpgradeShrine extends en.Interactive {
     public static var __eclids: Array<Int> = [17614, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.UpgradeShrine);
-
-    public var item: tool.InventItem;
-    public var floatCpt: Float;
-    public var landed: Bool;
-    public var dr: Float;
-    public var rspd: Float;
-    public var dxAfterFloat: Null<Float>;
-    public var dyAfterFloat: Null<Float>;
+    @:s public var item: tool.InventItem;
+    @:s public var floatCpt: Float;
+    @:s public var landed: Bool = false;
+    @:s public var dr: Float = 0.0;
+    @:s public var rspd: Float;
+    @:s public var dxAfterFloat: Null<Float>;
+    @:s public var dyAfterFloat: Null<Float>;
     public var glows: Array<HSprite>;
     public var icon: Icon;
-    public var brokenId: String;
+    @:s public var brokenId: String;
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem) {
         var var16: String;
         var var17: String;
-        this.dr = 0.0;
-        this.landed = false;
         this.item = i;
         super(lvl, x, y);
         this.xr = 0.5;
@@ -703,15 +699,11 @@ class UpgradeShrine extends en.Interactive {
             var icon2: Icon = this.icon;
             var sprX: Float = this.spr.x;
             var var43: Float = this.spr.y - 27.0 + Math.sin(this.__uid + this.floatCpt * 0.1) * 2.0;
-            icon2.posChanged = true;
             icon2.x = sprX;
-            icon2.posChanged = true;
             icon2.y = var43;
             var icon3: Icon = this.icon;
-            icon3.posChanged = true;
             icon3.scaleX = this.spr.scaleX;
             var icon4: Icon = this.icon;
-            icon4.posChanged = true;
             icon4.scaleY = this.spr.scaleY;
             var icon5: Icon = this.icon;
             var var54: Float = this.icon.rotation;
@@ -721,7 +713,6 @@ class UpgradeShrine extends en.Interactive {
             while (var54 > 3.141592653589793) {
                 var54 -= 6.283185307179586;
             }
-            icon5.posChanged = true;
             icon5.rotation = var54;
         }
         var glowsLength: Int = this.glows.length;
@@ -731,21 +722,15 @@ class UpgradeShrine extends en.Interactive {
             if (this.item != null) {
                 var var78: Float;
                 var78 = 0.7 + 0.2 * Math.sin(6.28 * i / this.glows.length + pr.Game.ME.ftime * 0.04);
-                e.posChanged = true;
                 e.scaleX = var78;
                 var var99: Float;
                 var99 = 0.8 + 0.3 * Math.sin(0.5 + 3.14 * i / this.glows.length + pr.Game.ME.ftime * 0.04);
-                e.posChanged = true;
                 e.scaleY = var99;
             } else {
-                e.posChanged = true;
                 e.scaleX *= 0.96;
-                e.posChanged = true;
                 e.scaleY *= 0.94;
             }
-            e.posChanged = true;
             e.x = (this.cx + this.xr) * 24.0;
-            e.posChanged = true;
             e.y = (this.cy + this.yr) * 24.0 - 23.0;
         }
         if (this.item != null && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
@@ -1317,243 +1302,4 @@ class UpgradeShrine extends en.Interactive {
         return en.inter.UpgradeShrine.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.UpgradeShrine.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.item);
-        var floatCpt2: Float = this.floatCpt;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), floatCpt2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, floatCpt2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var var38: Int = (this.landed ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out3.b);
-        var pos2: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos2 + 1;
-        b2[pos2] = var38;
-        var dr2: Float = this.dr;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), dr2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, dr2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var rspd2: Float = this.rspd;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), rspd2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, rspd2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        if (this.dxAfterFloat == null) {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out6.b);
-            var pos3: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos3 + 1;
-            b3[pos3] = 0;
-        } else {
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out7.b);
-            var pos4: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos4 + 1;
-            b4[pos4] = 1;
-            var dxAfterFloat2: Float = cast(this.dxAfterFloat, Float);
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                (@:privateAccess out8.__expand(0));
-            }
-            if ((@:privateAccess out8.pos) & 3 == 0) {
-                (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), dxAfterFloat2);
-            } else {
-                var bytesAlignBuffer4: hl.Bytes;
-                bytesAlignBuffer4 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer4.setF32(0, dxAfterFloat2);
-                ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out8.pos += 4;
-        }
-        if (this.dyAfterFloat == null) {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out9.b);
-            var pos5: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos5 + 1;
-            b5[pos5] = 0;
-        } else {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out10.b);
-            var pos6: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos6 + 1;
-            b6[pos6] = 1;
-            var dyAfterFloat2: Float = cast(this.dyAfterFloat, Float);
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.size) < (@:privateAccess out11.pos) + 4) {
-                (@:privateAccess out11.__expand(0));
-            }
-            if ((@:privateAccess out11.pos) & 3 == 0) {
-                (@:privateAccess out11.b).setF32((@:privateAccess out11.pos), dyAfterFloat2);
-            } else {
-                var bytesAlignBuffer5: hl.Bytes;
-                bytesAlignBuffer5 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer5.setF32(0, dyAfterFloat2);
-                ((@:privateAccess out11.b)).blit((@:privateAccess out11.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out11.pos += 4;
-        }
-        var brokenId2: String = this.brokenId;
-        if (brokenId2 == null) {
-            var out12: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                (@:privateAccess out12.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out12.b);
-            var pos7: Int = (@:privateAccess out12.pos);
-            @:privateAccess out12.pos = pos7 + 1;
-            b7[pos7] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(brokenId2, null);
-            var var205: Int = ofString2.length + 1;
-            if (var205 >= 0 && var205 < 128) {
-                var out13: haxe.io.BytesBuffer;
-                out13 = __ctx.out;
-                if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                    (@:privateAccess out13.__expand(0));
-                }
-                var b8: hl.Bytes;
-                b8 = (@:privateAccess out13.b);
-                var pos8: Int;
-                pos8 = (@:privateAccess out13.pos);
-                @:privateAccess out13.pos = pos8 + 1;
-                b8[pos8] = var205;
-            } else {
-                var out14: haxe.io.BytesBuffer;
-                out14 = __ctx.out;
-                if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                    (@:privateAccess out14.__expand(0));
-                }
-                var b9: hl.Bytes;
-                b9 = (@:privateAccess out14.b);
-                var pos9: Int;
-                pos9 = (@:privateAccess out14.pos);
-                @:privateAccess out14.pos = pos9 + 1;
-                b9[pos9] = 128;
-                var out15: haxe.io.BytesBuffer;
-                out15 = __ctx.out;
-                if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
-                    (@:privateAccess out15.__expand(0));
-                }
-                (@:privateAccess out15.b).setI32((@:privateAccess out15.pos), var205);
-                @:privateAccess out15.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.fieldsNames.push("floatCpt");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("landed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("dr");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("rspd");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("dxAfterFloat");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)));
-        schema.fieldsNames.push("dyAfterFloat");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)));
-        schema.fieldsNames.push("brokenId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.UpgradeShrine.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.landed = false;
-        this.dr = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.floatCpt = float;
-        this.landed = __ctx.input.get(__ctx.inPos++) != 0;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.dr = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.rspd = float3;
-        if (__ctx.input.get(__ctx.inPos++) == 0) {
-            this.dxAfterFloat = null;
-        } else {
-            var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            this.dxAfterFloat = float4;
-        }
-        if (__ctx.input.get(__ctx.inPos++) == 0) {
-            this.dyAfterFloat = null;
-        } else {
-            var float5: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            this.dyAfterFloat = float5;
-        }
-        var var69: Int = __ctx.input.get(__ctx.inPos++);
-        if (var69 == 128) {
-            var69 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var18: String;
-        if (var69 == 0) {
-            var18 = null;
-        } else {
-            var18 = __ctx.input.getString(__ctx.inPos, var69 - 1, null);
-            __ctx.inPos += var69 - 1;
-        }
-        this.brokenId = var18;
-    }
 }

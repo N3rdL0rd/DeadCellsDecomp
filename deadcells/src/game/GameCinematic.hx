@@ -143,15 +143,13 @@ class GameCinematic extends Process {
         var t: Text = this.timeText;
         var h: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var y: Float = Std.int(h * 0.95 - this.timeText.get_textHeight() * 0.5);
-        t.posChanged = true;
         t.x = 0.0;
-        t.posChanged = true;
         t.y = y;
         var t2: Text = this.timeText;
         var w: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         t2.maxWidthWanted = w;
         t2.onResize();
-        this.timeText.set_textAlign(h2d.Align.Center);
+        this.timeText.set_textAlign(h2d.Text.Align.Center);
         Main.ME.root.addChildAt(this.timeText, Const.ROOT_DP_MAX);
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.timeText.alpha; }, function(_setV: Dynamic): Void { this.timeText.alpha = cast(_setV, Float); }, cast 0, 1.0, 200.0);
     }, 0.5);
@@ -232,9 +230,7 @@ class GameCinematic extends Process {
             var var19: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var var20: Float = var19 * 0.95;
             var var25: Int = Std.int(var20 - this.timeText.get_textHeight() * 0.5);
-            timeText2.posChanged = true;
             timeText2.x = 0.0;
-            timeText2.posChanged = true;
             timeText2.y = var25;
             var timeText3: Text = this.timeText;
             var var34: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
@@ -346,7 +342,7 @@ class GameCinematic extends Process {
         if (e.onDirChange != null && e.dir != var29) {
             e.onDirChange(var29);
         }
-        e.dir = var29;
+        @:bypassAccessor e.dir = var29;
         var var36: hl.Bytes = new hl.Bytes(8);
         var36.setF64(0 << 3, 0.0);
         var frames: Array<Float> = cast hl.types.ArrayBase.allocF64(var36, 1);
@@ -382,7 +378,7 @@ class GameCinematic extends Process {
                     if (ent.onDirChange != null && ent.dir != dir2) {
                         ent.onDirChange(dir2);
                     }
-                    ent.dir = dir2;
+                    @:bypassAccessor ent.dir = dir2;
                     if (onEnd != null) {
                         onEnd();
                     } else {
@@ -400,21 +396,16 @@ class GameCinematic extends Process {
     public function updateBars(): Void {
         var topBar2: h2d.Bitmap = this.topBar;
         var var12: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        topBar2.posChanged = true;
         topBar2.scaleX = var12;
         var topBar3: h2d.Bitmap = this.topBar;
         var var18: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        topBar3.posChanged = true;
         topBar3.scaleY = var18 * 0.1 * this.bars;
         var bottomBar2: h2d.Bitmap = this.bottomBar;
-        bottomBar2.posChanged = true;
         bottomBar2.scaleX = this.topBar.scaleX;
         var bottomBar3: h2d.Bitmap = this.bottomBar;
-        bottomBar3.posChanged = true;
         bottomBar3.scaleY = this.topBar.scaleY;
         var bottomBar4: h2d.Bitmap = this.bottomBar;
         var var37: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        bottomBar4.posChanged = true;
         bottomBar4.y = var37 - this.bottomBar.scaleY;
     }
 
@@ -427,14 +418,12 @@ class GameCinematic extends Process {
             var var18: Float = var17 * 0.95;
             var var21: Int = Std.int(var18) - this.skipTip.get_outerWidth();
             var pixelScale2: Int = Std.int(Main.ME.pixelScale);
-            skipTip2.posChanged = true;
             skipTip2.x = var21 - pixelScale2;
             var skipTip3: ControlLabel = this.skipTip;
             var var29: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var var33: Float = var29 * 0.95;
             var var37: Int = Std.int(var33) - this.skipTip.get_outerHeight();
             var pixelScale3: Int = Std.int(Main.ME.pixelScale);
-            skipTip3.posChanged = true;
             skipTip3.y = var37 - pixelScale3;
         }
     }
@@ -644,7 +633,7 @@ class GameCinematic extends Process {
         if (var1.onDirChange != null && var1.dir != var12) {
             var1.onDirChange(var12);
         }
-        var1.dir = var12;
+        @:bypassAccessor var1.dir = var12;
         if ((switch (e) { case __ClosureCtx_5499.Ctx(_, _, __param, _, _): __param; }) != null) {
             (switch (e) { case __ClosureCtx_5499.Ctx(_, _, __param, _, _): __param; })();
         } else {

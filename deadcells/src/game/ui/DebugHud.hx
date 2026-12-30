@@ -40,8 +40,8 @@ class DebugHud extends Pkg_libs_Process {
     public var custom: h2d.Text;
     public var joystick: h2d.Text;
     public var fpsAverage: FPSAverage;
-    public var rootGraphicObject: h2d.Object<Dynamic>;
-    public var graphicsObjects: Array<h2d.Object<Dynamic>>;
+    public var rootGraphicObject: h2d.Object;
+    public var graphicsObjects: Array<h2d.Object>;
     public var refreshGraphicsObjectsTimer: haxe.Timer;
 
     public function new() {
@@ -52,7 +52,7 @@ class DebugHud extends Pkg_libs_Process {
         this.root.set_visible(false);
         this.flow = new h2d.Flow(this.root);
         this.flow.set_isVertical(true);
-        this.flow.set_horizontalAlign(h2d.FlowAlign.Left);
+        this.flow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
         this.flow.set_verticalSpacing(6);
         this.flow.set_paddingTop(2);
         this.flow.set_paddingRight(2);
@@ -79,16 +79,16 @@ class DebugHud extends Pkg_libs_Process {
         this.joystick = new h2d.Text(Assets.font12, this.flow);
         this.joystick.set_textColor(16744576);
         this.joystick.set_maxWidth(cast this.flow.maxWidth);
-        this.rootGraphicObject = tool.ObjectHelper.getChildOfType(LightedLayers, new hxd.impl.ArrayIterator.ArrayIterator_h2d_Object(cast Boot.ME.s2d.children));
-        this.graphicsObjects = ([] : Array<h2d.Object<Dynamic>>);
+        this.rootGraphicObject = tool.ObjectHelper.getChildOfType(LightedLayers, new hxd.impl.ArrayIterator<h2d.Object>(cast Boot.ME.s2d.children));
+        this.graphicsObjects = ([] : Array<h2d.Object>);
         this.refreshGraphicsObjectsTimer = new haxe.Timer(5000);
         this.refreshGraphicsObjectsTimer.run = function() {
         if (this.root == null || !this.root.visible) {
             return;
         }
-        var lightedLayer: h2d.Object<Dynamic> = tool.ObjectHelper.getChildOfType(LightedLayers, new hxd.impl.ArrayIterator.ArrayIterator_h2d_Object(cast Boot.ME.s2d.children));
+        var lightedLayer: h2d.Object = tool.ObjectHelper.getChildOfType(LightedLayers, new hxd.impl.ArrayIterator<h2d.Object>(cast Boot.ME.s2d.children));
         if (lightedLayer != null) {
-            this.graphicsObjects = tool.ObjectHelper.getChildren([lightedLayer], ([] : Array<h2d.Object<Dynamic>>));
+            this.graphicsObjects = tool.ObjectHelper.getChildren([lightedLayer], ([] : Array<h2d.Object>));
         }
     };
     }
@@ -97,7 +97,6 @@ class DebugHud extends Pkg_libs_Process {
         super.onResize();
         var flow2: h2d.Flow = this.flow;
         var var15: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        flow2.posChanged = true;
         flow2.x = var15 - cast(this.flow.maxWidth, Int) * this.flow.scaleX;
         var posX: Int = 0;
         if (this.logsFlow != null && this.logsFlow.visible) {
@@ -105,7 +104,6 @@ class DebugHud extends Pkg_libs_Process {
             posX += this.logsFlow.get_outerWidth();
         }
         var shaderCacheErrorFlow2: h2d.Flow = this.shaderCacheErrorFlow;
-        shaderCacheErrorFlow2.posChanged = true;
         shaderCacheErrorFlow2.x = posX;
     }
 
@@ -187,7 +185,7 @@ class DebugHud extends Pkg_libs_Process {
     public function initGraphicTexts(): Void {
         this.graphicFlow = new h2d.Flow(this.flow);
         this.graphicFlow.set_isVertical(true);
-        this.graphicFlow.set_horizontalAlign(h2d.FlowAlign.Left);
+        this.graphicFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
         this.graphicFlow.set_verticalSpacing(6);
         this.graphicFlow.set_paddingTop(2);
         this.graphicFlow.set_paddingRight(2);
@@ -203,7 +201,7 @@ class DebugHud extends Pkg_libs_Process {
     public function initCpuTexts(): Void {
         this.cpuFlow = new h2d.Flow(this.flow);
         this.cpuFlow.set_isVertical(true);
-        this.cpuFlow.set_horizontalAlign(h2d.FlowAlign.Left);
+        this.cpuFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
         this.cpuFlow.set_verticalSpacing(6);
         this.cpuFlow.set_paddingTop(2);
         this.cpuFlow.set_paddingRight(2);
@@ -262,8 +260,8 @@ class DebugHud extends Pkg_libs_Process {
         var shaderCacheErrorFlow2: h2d.Flow = this.shaderCacheErrorFlow;
         shaderCacheErrorFlow2.set_paddingLeft(10);
         shaderCacheErrorFlow2.set_paddingRight(10);
-        this.shaderCacheErrorFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
-        this.shaderCacheErrorFlow.set_verticalAlign(h2d.FlowAlign.Middle);
+        this.shaderCacheErrorFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.shaderCacheErrorFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.shaderCacheErrorFlow.set_backgroundTile(h2d.Tile.fromColor(16711680, null, null, 0.9, null));
         this.shaderCacheErrorFlow.set_visible(false);
         this.shaderCacheErrorText = new h2d.Text(Assets.font18, this.shaderCacheErrorFlow);
@@ -305,8 +303,8 @@ class DebugHud extends Pkg_libs_Process {
         logsFlow2.set_paddingTop(5);
         logsFlow2.set_paddingBottom(5);
         this.logsFlow.set_horizontalSpacing(25);
-        this.logsFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
-        this.logsFlow.set_verticalAlign(h2d.FlowAlign.Middle);
+        this.logsFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.logsFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.logsFlow.set_backgroundTile(h2d.Tile.fromColor(logOutput.bgColor, null, null, 0.9, null));
         this.logsFlow.set_visible(false);
         this.logsTexts = new haxe.ds.EnumValueMap<Dynamic,h2d.Text>();

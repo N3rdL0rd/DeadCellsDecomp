@@ -601,7 +601,7 @@ def build_class_index() -> dict[tuple[Path, str], Path]:
 
 def build_queue(original: Bytecode) -> list[WorkItem]:
     """Game-only functions, excluding: already-perfect matches, functions whose
-    original debug info resolves into a vendor path (hxbit/castle/etc macro
+    original debug info resolves into a library path (hxbit/castle/etc macro
     output - not something to hand-write, see docs/llm_agent_plan.md), and
     EXCLUDED_CLASSES. Sorted easiest (fewest opcodes) first."""
     from diff_opcodes import compare_project
@@ -642,7 +642,7 @@ def build_queue(original: Bytecode) -> list[WorkItem]:
 
     items.sort(key=lambda i: i.difficulty)
     print(
-        f"queued {len(items)} functions ({skipped_macro} skipped as macro/vendor-generated, "
+        f"queued {len(items)} functions ({skipped_macro} skipped as macro/library-generated, "
         f"{relocated} relocated to a class's current file)"
     )
     return items

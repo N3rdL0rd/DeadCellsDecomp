@@ -5,8 +5,7 @@ import level.Room;
 import libs.data.GetText;
 import libs.heaps.slib.HSprite;
 class PlagueDoctor extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.PlagueDoctor);
-    public static var __eclids: Array<Int> = [50773, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [50773, 151, 47977, 38538];
 
     public function new(lvl: pr.Level, r: Room) {
         super(lvl, NpcId.PlagueDoctor);
@@ -21,7 +20,7 @@ class PlagueDoctor extends en.inter.Npc {
         if (this.onDirChange != null && this.dir != -1) {
             this.onDirChange(-1);
         }
-        this.dir = -1;
+        @:bypassAccessor this.dir = -1;
     }
 
     public override function onActivate(by: en.Hero, lp: Bool): Void {
@@ -39,7 +38,7 @@ class PlagueDoctor extends en.inter.Npc {
                     cd3 = this.cd;
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    var get2: tool.Cooldown.CdInst;
+                    var get2: tool.Cooldown.ToolCdInst;
                     get2 = this.cd.fastCheck.get(226492416);
                     var var20: Float = (get2 == null ? 0.0 : get2.frames);
                     cd3._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd2.baseFps, false);
@@ -125,79 +124,74 @@ class PlagueDoctor extends en.inter.Npc {
         if (this.cd.fastCheck.exists(884998144)) {
             var spr2: HSprite = this.spr;
             var var23: Float = tool.Cooldown.inlineL243(spr2.x, (1.0 + Math.random()) * (Std.random(2) * 2 - 1), this.cd, 884998144);
-            spr2.posChanged = true;
             spr2.x = var23;
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.npc.PlagueDoctor.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.PlagueDoctor.__eclids;
     }
 
-    public static function __anon_26006(): Void {
+    @:generated public static function __anon_26006(): Void {
     }
 
-    public static function __anon_26007(): Void {
+    @:generated public static function __anon_26007(): Void {
     }
 
-    public static function __anon_26009(): Void {
+    @:generated public static function __anon_26009(): Void {
     }
 
-    public static function __anon_26011(): Void {
+    @:generated public static function __anon_26011(): Void {
     }
 
-    public static function __anon_26013(): Void {
+    @:generated public static function __anon_26013(): Void {
     }
 
-    public static function __anon_26015(): Void {
+    @:generated public static function __anon_26015(): Void {
     }
 
-    public static function __anon_26017(): Void {
+    @:generated public static function __anon_26017(): Void {
     }
 
-    public static function __anon_26019(): Void {
+    @:generated public static function __anon_26019(): Void {
     }
 
-    public static function __anon_26021(): Void {
+    @:generated public static function __anon_26021(): Void {
     }
 
-    public static function __anon_26023(): Void {
+    @:generated public static function __anon_26023(): Void {
     }
 
-    public static function __anon_26025(): Void {
+    @:generated public static function __anon_26025(): Void {
     }
 
-    public static function __anon_26027(): Void {
+    @:generated public static function __anon_26027(): Void {
     }
 
-    public static function __anon_26034(): Void {
+    @:generated public static function __anon_26034(): Void {
     }
 
-    public static function __anon_26035(): Void {
+    @:generated public static function __anon_26035(): Void {
     }
 
-    public static function __anon_26037(): Void {
+    @:generated public static function __anon_26037(): Void {
     }
 
-    public static function __anon_26039(): Void {
+    @:generated public static function __anon_26039(): Void {
     }
 
-    public static function __anon_26040(): Void {
+    @:generated public static function __anon_26040(): Void {
     }
 
-    public static function __anon_26042(): Void {
+    @:generated public static function __anon_26042(): Void {
     }
 
-    public static function __anon_26044(): Void {
+    @:generated public static function __anon_26044(): Void {
     }
 
-    public static function __anon_26046(): Void {
+    @:generated public static function __anon_26046(): Void {
     }
 
-    public static function __anon_26048(): Void {
+    @:generated public static function __anon_26048(): Void {
     }
 }

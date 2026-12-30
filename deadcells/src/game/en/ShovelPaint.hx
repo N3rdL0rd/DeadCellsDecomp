@@ -4,8 +4,7 @@ package en;
 import level.LevelAudio;
 
 class ShovelPaint extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ShovelPaint);
-    public static var __eclids: Array<Int> = [52640, 38538];
+    @:generated public static var __eclids: Array<Int> = [52640, 38538];
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
@@ -81,10 +80,6 @@ class ShovelPaint extends Entity {
 
     public override function shouldSave(): Bool {
         return true;
-    }
-
-    public override function getCLID(): Int {
-        return en.ShovelPaint.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

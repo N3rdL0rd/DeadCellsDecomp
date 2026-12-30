@@ -8,11 +8,9 @@ import libs.heaps.slib.SpritePivot;
 
 class PressurePlate extends en.Interactive {
     public static var __eclids: Array<Int> = [35861, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.PressurePlate);
-
-    public var active: Bool;
-    public var multiUse: Bool;
-    public var lastTriggerer: Entity;
+    @:s public var active: Bool;
+    @:s public var multiUse: Bool;
+    @:s public var lastTriggerer: Entity;
     public var cogs: HSprite;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -24,7 +22,7 @@ class PressurePlate extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         var var3: Null<Int> = 0;
@@ -83,12 +81,9 @@ class PressurePlate extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var cogs2: HSprite = this.cogs;
-        cogs2.posChanged = true;
         cogs2.x = (this.cx + this.xr) * 24.0;
-        cogs2.posChanged = true;
         cogs2.y = (this.cy + this.yr) * 24.0 - 1.0;
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.y += (this.active ? -1 : 4);
         if (this.active && this.spr.get_colorMatrix() != null) {
             this.spr.set_colorMatrix(null);
@@ -1545,53 +1540,7 @@ class PressurePlate extends en.Interactive {
         return en.inter.PressurePlate.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.PressurePlate.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.active ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var16: Int = (this.multiUse ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var16;
-        __ctx.addKnownRef(this.lastTriggerer);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("active");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("multiUse");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("lastTriggerer");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("Entity"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.PressurePlate.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.active = __ctx.input.get(__ctx.inPos++) != 0;
-        this.multiUse = __ctx.input.get(__ctx.inPos++) != 0;
-        this.lastTriggerer = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-    }
-
-    public static function __anon_24341(all: Array<Dynamic>, x: Int): Bool {
+    @:generated public static function __anon_24341(all: Array<Dynamic>, x: Int): Bool {
         for (e in (cast all : Array<en.ltrap.TriggeredSpikes>)) {
             if (e.cx == x) {
                 e.toggle(false);

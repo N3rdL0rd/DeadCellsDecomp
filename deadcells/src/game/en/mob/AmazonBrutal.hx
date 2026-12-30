@@ -14,7 +14,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 
 enum __ClosureCtx_12019 {
-    Ctx(arg0: en.mob.AmazonBrutal, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; });
+    Ctx(arg0: en.mob.AmazonBrutal, arg1: Rows.MobSkillRow);
 }
 
 enum __ClosureCtx_12022 {
@@ -30,36 +30,26 @@ enum __ClosureCtx_12043 {
 }
 
 class AmazonBrutal extends en.mob.AmazonBase {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.AmazonBrutal);
-    public static var __eclids: Array<Int> = [38651, 31269, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [38651, 31269, 32068, 38538];
 
-    public var tryToPreventDeathBool: Bool;
-    public var forcedTp: Bool;
-    public var earlyDashPhase: Bool;
-    public var skillsPattern: Array<String>;
+    public var tryToPreventDeathBool: Bool = false;
+    @:s public var forcedTp: Bool = false;
+    @:s public var earlyDashPhase: Bool = false;
+    public var skillsPattern: Array<String> = ["dashAtk", "dashAtk", "melee"];
     public var targetWall: { var cx: Int; var cy: Int; var h: Int; };
-    public var targetWallPos: { var x: Int; var y: Int; };
+    @:s public var targetWallPos: { var x: Int; var y: Int; };
     public var cineTargetWallPos: { var x: Int; var y: Int; };
-    public var lastWall: { var cx: Int; var cy: Int; var h: Int; };
-    public var walking: Bool;
-    public var wallSide: String;
-    public var spotInBossRoom: tool.CPoint;
-    public var infTeleport: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-    public var hitCountOnDash: Int;
-    public var stoppedDashFromFrost: Bool;
-    public var brutalBossRushModifiers: { var dashChargeMultiplier: Float; var dashSpeedMultiplier: Float; };
+    public var lastWall: { var cx: Int; var cy: Int; var h: Int; } = null;
+    @:s public var walking: Bool = false;
+    @:s public var wallSide: String = "";
+    @:s public var spotInBossRoom: tool.CPoint;
+    public var infTeleport: Rows.MobSkillRow;
+    public var hitCountOnDash: Int = 0;
+    public var stoppedDashFromFrost: Bool = false;
+    @:s public var brutalBossRushModifiers: { var dashChargeMultiplier: Float; var dashSpeedMultiplier: Float; };
     public var sbFx: HSpriteBatch;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool) {
-        this.stoppedDashFromFrost = false;
-        this.hitCountOnDash = 0;
-        this.wallSide = "";
-        this.walking = false;
-        this.lastWall = null;
-        this.skillsPattern = ["dashAtk", "dashAtk", "melee"];
-        this.earlyDashPhase = false;
-        this.forcedTp = false;
-        this.tryToPreventDeathBool = false;
         super(lvl, x, y, "AmazonBrutal", dmgTier, lifeTier, reveal);
         this.isAlwaysUpdated = true;
         this.hei = 52.800000000000004;
@@ -67,7 +57,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         this.brutalBossRushModifiers = { dashSpeedMultiplier: 1.0, dashChargeMultiplier: 1.0 };
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.AmazonBrutal {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.AmazonBrutal {
         var e: en.mob.AmazonBrutal = new en.mob.AmazonBrutal(lvl, x, y, dmgTier, lifeTier, reveal);
         e.init();
         return e;
@@ -204,14 +194,14 @@ class AmazonBrutal extends en.mob.AmazonBase {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var playCcAtkBump: (({ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }) -> Void) = function(inf) {
-        var cdInst: tool.Cooldown.CdInst;
+        var playCcAtkBump: ((Rows.MobSkillRow) -> Void) = function(inf) {
+        var cdInst: tool.Cooldown.ToolCdInst;
         var speedBump: Null<Float> = inf.props.bump;
         if (this.inBossRoom()) {
             speedBump = cast(inf.props.bump, Float) + 0.4;
             var arg0Cd: tool.Cooldown = this.cd;
             var var31: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1688207360);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1688207360);
             if (!(get2 != null && var31 < get2.frames && false)) {
                 if (var31 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -223,7 +213,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     if (get2 != null) {
                         get2.frames = var31;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(1688207360, var31);
+                        cdInst = new tool.Cooldown.ToolCdInst(1688207360, var31);
                         arg0Cd.fastCheck.set(1688207360, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
@@ -237,7 +227,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         distCoeff = (distCoeff < 0.0 ? 0.0 : (distCoeff > 1.0 ? 1.0 : distCoeff));
         this.bump(cast(speedBump, Float) * this.dir * distCoeff, 0.0, null);
     };
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("atkC");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("atkC");
         var a: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         var w: Float = inf.radius * 24.0;
         var h: Float = 96.0;
@@ -286,7 +276,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power2, var18);
             tool.atk.AttackUtils.hit(a, arg0);
         };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("atkB");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("atkB");
         var a1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         var w = inf1.radius * 24.0;
         var h = 48.0;
@@ -326,7 +316,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         tool.atk.AttackUtils.hit(a, inf);
         return;
     };
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("atkA");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("atkA");
         var a2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         var w = inf2.radius * 24.0;
         var h = 48.0;
@@ -366,7 +356,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         tool.atk.AttackUtils.hit(a, inf);
         return;
     };
-        var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("dashAtk");
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("dashAtk");
         var a3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         var distToTarget: Float = 0.0;
         var angleToTarget: Float = 0.0;
@@ -429,8 +419,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
         s.useSoundsFromMob(this.infTeleport);
         s.setTimers(this.infTeleport.charge, this.infTeleport.coolDown, null);
         s.dynOnCharging = function(r: Float) {
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         if (r > 0.3 && !this.onWall) {
             this.spr.get_anim().play(this.infTeleport.chargeAnim, null, null);
         }
@@ -453,9 +443,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
             var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this, null, 16776960, cast 1, this.infTeleport.charge * 0.8, false);
             var var66: Float = (this.teleportTo.cx + 0.5) * 24.0;
             var var71: Float = (this.teleportTo.cy + 1) * 24;
-            o.posChanged = true;
             o.x = var66;
-            o.posChanged = true;
             o.y = var71;
             this._level.fx.dust_effect((this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 1) * 24 - 15.0, 1.0, 12299659);
         }
@@ -463,7 +451,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     };
         s.dynOnInterrupt = function(_arg): Void { this.tpResistance(false); };
         s.dynOnChargeStart = () -> {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.tpResistance(true);
         this.cd._setF(1061158912, (this.infTeleport.charge + this.infTeleport.coolDown) * this.cd.baseFps, false);
         var audioTmp1 = this._level.lAudio;
@@ -518,7 +506,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         if (this.onDirChange != null && this.dir != var196) {
             this.onDirChange(var196);
         }
-        this.dir = var196;
+        @:bypassAccessor this.dir = var196;
         this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 9711313);
         if (this.inBossRoom()) {
             this.addAfterImage((this.teleportTo.cx + 4 * this.dir * -1) * 24, (this.teleportTo.cy - 4) * 24, this.dir);
@@ -713,13 +701,13 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 if (this.onDirChange != null && this.dir != dir2) {
                     this.onDirChange(dir2);
                 }
-                this.dir = dir2;
+                @:bypassAccessor this.dir = dir2;
             } else if (this.wallSide == "left") {
                 var dir3 = 1;
                 if (this.onDirChange != null && this.dir != dir3) {
                     this.onDirChange(dir3);
                 }
-                this.dir = dir3;
+                @:bypassAccessor this.dir = dir3;
             }
             this.onWall = true;
             if (this.nextIsTPBool) {
@@ -1136,7 +1124,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 if (this.onDirChange != null && this.dir != var267) {
                     this.onDirChange(var267);
                 }
-                this.dir = var267;
+                @:bypassAccessor this.dir = var267;
                 if (Math.abs(this.aTarget.cx - this.cx) < 5.0 && super.hasSkillCharging() == false && this.queuedOldSkill == null) {
                     var oldSkill: OldSkill;
                     oldSkill = super.getOldSkill("atkA");
@@ -1219,13 +1207,13 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     if (this.onDirChange != null && this.dir != rtDirection) {
                         this.onDirChange(rtDirection);
                     }
-                    this.dir = rtDirection;
+                    @:bypassAccessor this.dir = rtDirection;
                 } else {
                     var rtDirection = 1;
                     if (this.onDirChange != null && this.dir != rtDirection) {
                         this.onDirChange(rtDirection);
                     }
-                    this.dir = rtDirection;
+                    @:bypassAccessor this.dir = rtDirection;
                 }
             } else {
                 var var34: Bool;
@@ -1587,7 +1575,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
         }
     }
 
-    public override function applyBossRushModifier(bossRushProps: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void {
+    public override function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
         super.applyBossRushModifier(bossRushProps);
         super.setColorMap("ServanteC", "bossRushHard", null);
         if (bossRushProps.speed != null) {
@@ -1609,373 +1597,11 @@ class AmazonBrutal extends en.mob.AmazonBase {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.mob.AmazonBrutal.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.forcedTp ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var27: Int = (this.earlyDashPhase ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var27;
-        var v: { var x: Int; var y: Int; } = this.targetWallPos;
-        var fbits: Int;
-        if (v == null) {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out4.b);
-            var pos4: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos4 + 1;
-            b4[pos4] = 0;
-        } else {
-            fbits = 0;
-            var var46: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                var b5: hl.Bytes;
-                b5 = (@:privateAccess out5.b);
-                var pos5: Int;
-                pos5 = (@:privateAccess out5.pos);
-                @:privateAccess out5.pos = pos5 + 1;
-                b5[pos5] = var46;
-            } else {
-                var out6: haxe.io.BytesBuffer;
-                out6 = __ctx.out;
-                if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                    (@:privateAccess out6.__expand(0));
-                }
-                var b6: hl.Bytes;
-                b6 = (@:privateAccess out6.b);
-                var pos6: Int;
-                pos6 = (@:privateAccess out6.pos);
-                @:privateAccess out6.pos = pos6 + 1;
-                b6[pos6] = 128;
-                var out7: haxe.io.BytesBuffer;
-                out7 = __ctx.out;
-                if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                    (@:privateAccess out7.__expand(0));
-                }
-                (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), var46);
-                @:privateAccess out7.pos += 4;
-            }
-            var vX: Int = v.x;
-            if (vX >= 0 && vX < 128) {
-                var out8: haxe.io.BytesBuffer;
-                out8 = __ctx.out;
-                if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                var b7: hl.Bytes;
-                b7 = (@:privateAccess out8.b);
-                var pos7: Int;
-                pos7 = (@:privateAccess out8.pos);
-                @:privateAccess out8.pos = pos7 + 1;
-                b7[pos7] = vX;
-            } else {
-                var out9: haxe.io.BytesBuffer;
-                out9 = __ctx.out;
-                if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                    (@:privateAccess out9.__expand(0));
-                }
-                var b8: hl.Bytes;
-                b8 = (@:privateAccess out9.b);
-                var pos8: Int;
-                pos8 = (@:privateAccess out9.pos);
-                @:privateAccess out9.pos = pos8 + 1;
-                b8[pos8] = 128;
-                var out10: haxe.io.BytesBuffer;
-                out10 = __ctx.out;
-                if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                    (@:privateAccess out10.__expand(0));
-                }
-                (@:privateAccess out10.b).setI32((@:privateAccess out10.pos), vX);
-                @:privateAccess out10.pos += 4;
-            }
-            var vY: Int = v.y;
-            if (vY >= 0 && vY < 128) {
-                var out11: haxe.io.BytesBuffer;
-                out11 = __ctx.out;
-                if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                    (@:privateAccess out11.__expand(0));
-                }
-                var b9: hl.Bytes;
-                b9 = (@:privateAccess out11.b);
-                var pos9: Int;
-                pos9 = (@:privateAccess out11.pos);
-                @:privateAccess out11.pos = pos9 + 1;
-                b9[pos9] = vY;
-            } else {
-                var out12: haxe.io.BytesBuffer;
-                out12 = __ctx.out;
-                if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                    (@:privateAccess out12.__expand(0));
-                }
-                var b10: hl.Bytes;
-                b10 = (@:privateAccess out12.b);
-                var pos10: Int;
-                pos10 = (@:privateAccess out12.pos);
-                @:privateAccess out12.pos = pos10 + 1;
-                b10[pos10] = 128;
-                var out13: haxe.io.BytesBuffer;
-                out13 = __ctx.out;
-                if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-                    (@:privateAccess out13.__expand(0));
-                }
-                (@:privateAccess out13.b).setI32((@:privateAccess out13.pos), vY);
-                @:privateAccess out13.pos += 4;
-            }
-        }
-        var var138: Int = (this.walking ? 1 : 0);
-        var out14: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-            (@:privateAccess out14.__expand(0));
-        }
-        var b11: hl.Bytes = (@:privateAccess out14.b);
-        var pos11: Int = (@:privateAccess out14.pos);
-        @:privateAccess out14.pos = pos11 + 1;
-        b11[pos11] = var138;
-        var wallSide2: String = this.wallSide;
-        if (wallSide2 == null) {
-            var out15: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
-                (@:privateAccess out15.__expand(0));
-            }
-            var b12: hl.Bytes = (@:privateAccess out15.b);
-            var pos12: Int = (@:privateAccess out15.pos);
-            @:privateAccess out15.pos = pos12 + 1;
-            b12[pos12] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(wallSide2, null);
-            var var158: Int = ofString2.length + 1;
-            if (var158 >= 0 && var158 < 128) {
-                var out16: haxe.io.BytesBuffer;
-                out16 = __ctx.out;
-                if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-                    (@:privateAccess out16.__expand(0));
-                }
-                var b13: hl.Bytes;
-                b13 = (@:privateAccess out16.b);
-                var pos13: Int;
-                pos13 = (@:privateAccess out16.pos);
-                @:privateAccess out16.pos = pos13 + 1;
-                b13[pos13] = var158;
-            } else {
-                var out17: haxe.io.BytesBuffer;
-                out17 = __ctx.out;
-                if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
-                    (@:privateAccess out17.__expand(0));
-                }
-                var b14: hl.Bytes;
-                b14 = (@:privateAccess out17.b);
-                var pos14: Int;
-                pos14 = (@:privateAccess out17.pos);
-                @:privateAccess out17.pos = pos14 + 1;
-                b14[pos14] = 128;
-                var out18: haxe.io.BytesBuffer;
-                out18 = __ctx.out;
-                if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
-                    (@:privateAccess out18.__expand(0));
-                }
-                (@:privateAccess out18.b).setI32((@:privateAccess out18.pos), var158);
-                @:privateAccess out18.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-        __ctx.addKnownRef(this.spotInBossRoom);
-        var v1: { var dashChargeMultiplier: Float; var dashSpeedMultiplier: Float; } = this.brutalBossRushModifiers;
-        if (v1 == null) {
-            var out19: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
-                (@:privateAccess out19.__expand(0));
-            }
-            var b15: hl.Bytes = (@:privateAccess out19.b);
-            var pos15: Int = (@:privateAccess out19.pos);
-            @:privateAccess out19.pos = pos15 + 1;
-            b15[pos15] = 0;
-        } else {
-            fbits = 0;
-            var var203: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out20: haxe.io.BytesBuffer;
-                out20 = __ctx.out;
-                if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
-                    (@:privateAccess out20.__expand(0));
-                }
-                var b16: hl.Bytes;
-                b16 = (@:privateAccess out20.b);
-                var pos16: Int;
-                pos16 = (@:privateAccess out20.pos);
-                @:privateAccess out20.pos = pos16 + 1;
-                b16[pos16] = var203;
-            } else {
-                var out21: haxe.io.BytesBuffer;
-                out21 = __ctx.out;
-                if ((@:privateAccess out21.pos) == (@:privateAccess out21.size)) {
-                    (@:privateAccess out21.__expand(0));
-                }
-                var b17: hl.Bytes;
-                b17 = (@:privateAccess out21.b);
-                var pos17: Int;
-                pos17 = (@:privateAccess out21.pos);
-                @:privateAccess out21.pos = pos17 + 1;
-                b17[pos17] = 128;
-                var out22: haxe.io.BytesBuffer;
-                out22 = __ctx.out;
-                if ((@:privateAccess out22.size) < (@:privateAccess out22.pos) + 4) {
-                    (@:privateAccess out22.__expand(0));
-                }
-                (@:privateAccess out22.b).setI32((@:privateAccess out22.pos), var203);
-                @:privateAccess out22.pos += 4;
-            }
-            var v1DashChargeMultiplier: Float = v1.dashChargeMultiplier;
-            var out23: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out23.size) < (@:privateAccess out23.pos) + 4) {
-                (@:privateAccess out23.__expand(0));
-            }
-            if ((@:privateAccess out23.pos) & 3 == 0) {
-                (@:privateAccess out23.b).setF32((@:privateAccess out23.pos), v1DashChargeMultiplier);
-            } else {
-                var bytesAlignBuffer: hl.Bytes;
-                bytesAlignBuffer = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer.setF32(0, v1DashChargeMultiplier);
-                ((@:privateAccess out23.b)).blit((@:privateAccess out23.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out23.pos += 4;
-            var v1DashSpeedMultiplier: Float = v1.dashSpeedMultiplier;
-            var out24: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out24.size) < (@:privateAccess out24.pos) + 4) {
-                (@:privateAccess out24.__expand(0));
-            }
-            if ((@:privateAccess out24.pos) & 3 == 0) {
-                (@:privateAccess out24.b).setF32((@:privateAccess out24.pos), v1DashSpeedMultiplier);
-            } else {
-                var bytesAlignBuffer2: hl.Bytes;
-                bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer2.setF32(0, v1DashSpeedMultiplier);
-                ((@:privateAccess out24.b)).blit((@:privateAccess out24.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out24.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("forcedTp");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("earlyDashPhase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("targetWallPos");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "x", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "y", opt: false, type: hxbit.PropTypeDesc.PInt }]));
-        schema.fieldsNames.push("walking");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("wallSide");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.fieldsNames.push("spotInBossRoom");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.CPoint"));
-        schema.fieldsNames.push("brutalBossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "dashChargeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "dashSpeedMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.AmazonBrutal.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.tryToPreventDeathBool = false;
-        this.forcedTp = false;
-        this.earlyDashPhase = false;
-        this.skillsPattern = ["dashAtk", "dashAtk", "melee"];
-        this.lastWall = null;
-        this.walking = false;
-        this.wallSide = "";
-        this.hitCountOnDash = 0;
-        this.stoppedDashFromFrost = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.forcedTp = __ctx.input.get(__ctx.inPos++) != 0;
-        this.earlyDashPhase = __ctx.input.get(__ctx.inPos++) != 0;
-        var var36: Int = __ctx.input.get(__ctx.inPos++);
-        if (var36 == 128) {
-            var36 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var36;
-        if (var36 == 0) {
-            this.targetWallPos = null;
-        } else {
-            fbits--;
-            var x: Int = __ctx.input.get(__ctx.inPos++);
-            if (x == 128) {
-                x = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            var y: Int = __ctx.input.get(__ctx.inPos++);
-            if (y == 128) {
-                y = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            this.targetWallPos = { x: x, y: y };
-        }
-        this.walking = __ctx.input.get(__ctx.inPos++) != 0;
-        var var74: Int = __ctx.input.get(__ctx.inPos++);
-        if (var74 == 128) {
-            var74 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var13: String;
-        if (var74 == 0) {
-            var13 = null;
-        } else {
-            var13 = __ctx.input.getString(__ctx.inPos, var74 - 1, null);
-            __ctx.inPos += var74 - 1;
-        }
-        this.wallSide = var13;
-        this.spotInBossRoom = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        var var94: Int = __ctx.input.get(__ctx.inPos++);
-        if (var94 == 128) {
-            var94 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        fbits = var94;
-        if (var94 == 0) {
-            this.brutalBossRushModifiers = null;
-        } else {
-            fbits--;
-            var dashChargeMultiplier: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            var dashSpeedMultiplier: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            this.brutalBossRushModifiers = { dashChargeMultiplier: dashChargeMultiplier, dashSpeedMultiplier: dashSpeedMultiplier };
-        }
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.AmazonBrutal.__eclids;
     }
 
-    public static function __anon_27037(arg0: __ClosureCtx_12019, inf: Float): Void {
+    @:generated public static function __anon_27037(arg0: __ClosureCtx_12019, inf: Float): Void {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).cd;
         var bossRushModifiers2: { var enabled: Bool; var modifiersEnabled: Bool; } = (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).bossRushModifiers;
         var var27: Float;
@@ -1998,14 +1624,14 @@ class AmazonBrutal extends en.mob.AmazonBase {
         (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).move.stop();
     }
 
-    public static function __anon_27038(arg0: __ClosureCtx_12019, inf: Entity): Void {
+    @:generated public static function __anon_27038(arg0: __ClosureCtx_12019, inf: Entity): Void {
         var power2: Dynamic = (switch (arg0) { case __ClosureCtx_12019.Ctx(_, __param): __param; }).power;
         var var18: Int = Std.int(((switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).brutalityTier + (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).survivalTier + (switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }).tacticTier) / 3.0);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (arg0) { case __ClosureCtx_12019.Ctx(__param, _): __param; }), power2, var18);
         tool.atk.AttackUtils.hit(a, inf);
     }
 
-    public static function __anon_27051(arg0: __ClosureCtx_12022): Void {
+    @:generated public static function __anon_27051(arg0: __ClosureCtx_12022): Void {
         var var5: Bool = (switch (arg0) { case __ClosureCtx_12022.Ctx(_, _, __param): __param; })[0];
         if (var5) {
             return;
@@ -2026,7 +1652,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
     }, true, 0.0, null);
     }
 
-    public static function __anon_27060(arg0: __ClosureCtx_12032): Void {
+    @:generated public static function __anon_27060(arg0: __ClosureCtx_12032): Void {
         (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; })._level.fx.entityTeleport(((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).hei * 0.5, ((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cx + 0.5) * 24.0 * 24.0, (((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).teleportTo.cy + 0.5) * 24.0 + 1.0) * 24.0 - (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).hei * 0.5, 16612096);
         (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).infTeleport.execAnim, null, null).onEnd(() -> (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).spr.get_anim().stopWithStateAnims());
         if (!(switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).tpAwayFromHeroBool) {
@@ -2070,32 +1696,32 @@ class AmazonBrutal extends en.mob.AmazonBase {
         (switch (arg0) { case __ClosureCtx_12032.Ctx(__param, _): __param; }).unlockAi();
     }
 
-    public static function __anon_27067(gc: __ClosureCtx_12043): Void {
+    @:generated public static function __anon_27067(gc: __ClosureCtx_12043): Void {
         (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).spr.get_anim().play("death", null, null).onEnd(() -> (switch (gc) { case __ClosureCtx_12043.Ctx(__param, _): __param; }).cm.signal("deathAnim")).stopOnLastFrame();
     }
 
-    public static function __anon_27069(): Void {
+    @:generated public static function __anon_27069(): Void {
     }
 
-    public static function __anon_27070(gc: __ClosureCtx_12043): Void {
+    @:generated public static function __anon_27070(gc: __ClosureCtx_12043): Void {
         (switch (gc) { case __ClosureCtx_12043.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; })._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
     }
 
-    public static function __anon_27072(gc: __ClosureCtx_12043): Void {
+    @:generated public static function __anon_27072(gc: __ClosureCtx_12043): Void {
         (switch (gc) { case __ClosureCtx_12043.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
     }
 
-    public static function __anon_27076(): Void {
+    @:generated public static function __anon_27076(): Void {
     }
 
-    public static function __anon_27077(gc: __ClosureCtx_12043): Void {
+    @:generated public static function __anon_27077(gc: __ClosureCtx_12043): Void {
         (switch (gc) { case __ClosureCtx_12043.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; })._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
     }
 
-    public static function __anon_27079(gc: __ClosureCtx_12043): Void {
+    @:generated public static function __anon_27079(gc: __ClosureCtx_12043): Void {
         (switch (gc) { case __ClosureCtx_12043.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_12043.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
     }
 
-    public static function __anon_27081(): Void {
+    @:generated public static function __anon_27081(): Void {
     }
 }

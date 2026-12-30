@@ -8,8 +8,6 @@ import light.PointLight;
 
 class SuspendedLight extends en.deco.SuspendedCage {
     public static var __eclids: Array<Int> = [43312, 8152, 23585, 56110, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.SuspendedLight);
-
     public var m_LightKind: String;
     public var m_Light: PointLight;
     public var m_Point: h2d.col.Point;
@@ -68,9 +66,7 @@ class SuspendedLight extends en.deco.SuspendedCage {
         this.m_Point = this.dc.localToGlobal(this.m_Point);
         this.m_Point = this.m_Light.parent.globalToLocal(this.m_Point);
         var m_Light2: PointLight = this.m_Light;
-        m_Light2.posChanged = true;
         m_Light2.x = this.m_Point.x;
-        m_Light2.posChanged = true;
         m_Light2.y = this.m_Point.y;
     }
 
@@ -80,9 +76,5 @@ class SuspendedLight extends en.deco.SuspendedCage {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.SuspendedLight.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.SuspendedLight.__clid;
     }
 }

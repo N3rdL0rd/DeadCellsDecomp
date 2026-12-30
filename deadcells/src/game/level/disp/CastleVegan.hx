@@ -22,7 +22,7 @@ class CastleVegan extends Castle {
                 var var50: Null<Float>;
                 var50 = 0;
                 var smooth: Null<Bool> = null;
-                var parent: h2d.Object<Dynamic> = null;
+                var parent: h2d.Object = null;
                 if (var50 == null) {
                     var50 = 0.0;
                 }
@@ -43,9 +43,7 @@ class CastleVegan extends Castle {
                 if (smooth != null) {
                     glow.smooth = smooth;
                 }
-                glow.posChanged = true;
                 glow.x = (r.x + m.cx) * 24;
-                glow.posChanged = true;
                 glow.y = (r.y + m.cy) * 24;
                 glow.blendMode = h2d.BlendMode.Add;
                 this.level.scroller.addChildAt(glow, Const.DP_ROOM_WALLS_FX);

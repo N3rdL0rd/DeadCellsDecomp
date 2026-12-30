@@ -24,7 +24,7 @@ class PopText extends Process {
         this.startIGX = this.tracked.get_headX();
         this.startIGY = this.tracked.get_headY();
         this.text = new Text(this.root, true, null);
-        this.text.set_textAlign(h2d.Align.Center);
+        this.text.set_textAlign(h2d.Text.Align.Center);
         this.text.set_text(str);
         this.text.set_textColor(col);
         var tw2: Tweenie = this.tw;
@@ -34,7 +34,6 @@ class PopText extends Process {
         var toX: Float = textX + Std.int(pixelScale * var26);
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.text.x; }, function(_setV: Dynamic) {
         var arg0Text: Text = this.text;
-        arg0Text.posChanged = true;
         arg0Text.x = cast(_setV, Float);
     }, null, toX, 200.0);
         var tw3: Tweenie = this.tw;
@@ -44,7 +43,6 @@ class PopText extends Process {
         
         _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.text.y; }, function(_setV: Dynamic) {
         var arg0Text: Text = this.text;
-        arg0Text.posChanged = true;
         arg0Text.y = cast(_setV, Float);
     }, null, toY, 200.0);
         var tw4: Tweenie = this.tw;
@@ -73,9 +71,7 @@ class PopText extends Process {
         var root2: h2d.Layers = this.root;
         var toGlobalX2: Float = this.tracked._level.toGlobalX(this.isTracked ? this.tracked.get_headX() : this.startIGX);
         var toGlobalY2: Float = this.tracked._level.toGlobalY(this.isTracked ? this.tracked.get_headY() : this.startIGY);
-        root2.posChanged = true;
         root2.x = toGlobalX2;
-        root2.posChanged = true;
         root2.y = toGlobalY2;
     }
 }

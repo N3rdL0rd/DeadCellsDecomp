@@ -16,13 +16,12 @@ import tool.Cooldown.Weapon;
 import en.Active;
 class S_Cat extends en.pet.PetMob {
     public static var heroHasCatAttached: Bool;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.S_Cat);
-    public static var __eclids: Array<Int> = [39194, 35936, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [39194, 35936, 32068, 38538];
 
-    public var attached: Bool;
-    public var maxDistFromParent: Float;
+    @:s public var attached: Bool;
+    @:s public var maxDistFromParent: Float;
     public var furySkill: OldSkill;
-    public var furySkillInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var furySkillInf: Rows.MobSkillRow;
     public var furySkillArea: tool.Area;
     public var randomClawSkill: OldSkill;
     public var randomClawSkillFollowUp: OldSkill;
@@ -30,11 +29,10 @@ class S_Cat extends en.pet.PetMob {
     public var randomClawSkillAreaDetect: tool.Area;
     public var randomClawSkillB: OldSkill;
     public var randomClawSkillBArea: tool.Area;
-    public var statusMultiplier: Float;
+    public var statusMultiplier: Float = 1.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem) {
         var var19: String;
-        this.statusMultiplier = 1.0;
         super(lvl, x, y, "S_Cat", dmgTier, lifeTier, parent, item);
         this.hei = 24.0;
         this.radius = 16.32;
@@ -80,7 +78,7 @@ class S_Cat extends en.pet.PetMob {
         this.canBePet = true;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem): en.mob.S_Cat {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem): en.mob.S_Cat {
         var e: en.mob.S_Cat = new en.mob.S_Cat(lvl, x, y, dmgTier, lifeTier, parent, item);
         e.init();
         return e;
@@ -95,7 +93,7 @@ class S_Cat extends en.pet.PetMob {
 
     public override function init(): Void {
         if (this.item.hasAffix("MaineCoon")) {
-            this.statusMultiplier = cast((cast Data.affix.byId.get("MaineCoon") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.multiplier, Float);
+            this.statusMultiplier = cast((cast Data.affix.byId.get("MaineCoon") : Rows.AffixRow).props.multiplier, Float);
             this.hei *= this.statusMultiplier;
             this.radius *= this.statusMultiplier;
         }
@@ -119,7 +117,7 @@ class S_Cat extends en.pet.PetMob {
         }
         this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
             if (this.cd.fastCheck.exists(73400320)) {
-                var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(73400320);
+                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
                 return (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps >= 0.1;
             }
             return false;
@@ -212,7 +210,7 @@ class S_Cat extends en.pet.PetMob {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
                 var var25: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var25 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -480,16 +478,15 @@ class S_Cat extends en.pet.PetMob {
     };
         this.teleJump.onJumpEndCallback = function() {
         var arg0Spr: HSprite = this.spr;
-        arg0Spr.posChanged = true;
         arg0Spr.rotation = 0.0;
         this.spr.get_anim().play("jumpLand", null, null);
         this.lockAiS(0.6);
         this.aTarget = null;
     };
-        var randomClawSkillInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("randomClaw");
+        var randomClawSkillInf: Rows.MobSkillRow = super.getOldSkillInfos("randomClaw");
         this.randomClawSkill = super.createOldSkill(randomClawSkillInf.id, null);
         this.randomClawSkill.useMobSkillInfos(randomClawSkillInf, 1.0);
-        var randomClawSkillFollowUpInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("randomClawFollowUp");
+        var randomClawSkillFollowUpInf: Rows.MobSkillRow = super.getOldSkillInfos("randomClawFollowUp");
         this.randomClawSkillFollowUp = super.createOldSkill(randomClawSkillFollowUpInf.id, null);
         this.randomClawSkillFollowUp.useMobSkillInfos(randomClawSkillFollowUpInf, 1.0);
         this.randomClawSkillArea = new tool.Area(randomClawSkillInf.radius * this.statusMultiplier * 24.0, null);
@@ -650,7 +647,7 @@ class S_Cat extends en.pet.PetMob {
                 }
             }
         };
-        var randomClawSkillBInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("randomClawB");
+        var randomClawSkillBInf: Rows.MobSkillRow = super.getOldSkillInfos("randomClawB");
         this.randomClawSkillB = super.createOldSkill(randomClawSkillBInf.id, null);
         this.randomClawSkillB.useMobSkillInfos(randomClawSkillBInf, 1.0);
         this.randomClawSkillBArea = new tool.Area(randomClawSkillBInf.radius * this.statusMultiplier * 24.0, null);
@@ -904,7 +901,7 @@ class S_Cat extends en.pet.PetMob {
         if (this.onDirChange != null && this.dir != var20) {
             this.onDirChange(var20);
         }
-        this.dir = var20;
+        @:bypassAccessor this.dir = var20;
     }
 
     public override function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -2362,7 +2359,7 @@ class S_Cat extends en.pet.PetMob {
             if (this.onDirChange != null && this.dir != var51) {
                 this.onDirChange(var51);
             }
-            this.dir = var51;
+            @:bypassAccessor this.dir = var51;
         }
         var parent4: Entity = this.parent;
         var var18: Bool;
@@ -2460,7 +2457,7 @@ class S_Cat extends en.pet.PetMob {
                     if (this.onDirChange != null && this.dir != var229) {
                         this.onDirChange(var229);
                     }
-                    this.dir = var229;
+                    @:bypassAccessor this.dir = var229;
                 }
             }
             var var245: Bool;
@@ -2479,7 +2476,7 @@ class S_Cat extends en.pet.PetMob {
                 if (this.onDirChange != null && this.dir != var249) {
                     this.onDirChange(var249);
                 }
-                this.dir = var249;
+                @:bypassAccessor this.dir = var249;
             }
         }
         var move2: tool.AutoMove = this.move;
@@ -2688,7 +2685,6 @@ class S_Cat extends en.pet.PetMob {
             if (Math.abs(angle + 1.57) > 0.1) {
                 var spr2: HSprite;
                 spr2 = this.spr;
-                spr2.posChanged = true;
                 spr2.rotation = angle - catAnimAngle;
             }
         }
@@ -2721,7 +2717,7 @@ class S_Cat extends en.pet.PetMob {
                 cd2 = parent2.cd;
                 var cd3: tool.Cooldown;
                 cd3 = parent2.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = parent2.cd.fastCheck.get(226492416);
                 var var20: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var20 / parent2.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -2741,7 +2737,7 @@ class S_Cat extends en.pet.PetMob {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
                 var var21: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var21 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -2754,64 +2750,11 @@ class S_Cat extends en.pet.PetMob {
         audioTmp4.playEvent((cast loaderTmp4.loadCache("sfx/weapon/purpleDLC_cat_pet.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
     }
 
-    public override function getCLID(): Int {
-        return en.mob.S_Cat.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.attached ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var maxDistFromParent2: Float = this.maxDistFromParent;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), maxDistFromParent2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, maxDistFromParent2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("attached");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("maxDistFromParent");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.S_Cat.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.statusMultiplier = 1.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.attached = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.maxDistFromParent = float;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.S_Cat.__eclids;
     }
 
-    public static function __anon_28489(arg0: __ClosureCtx_13756, randomClawSkillInf: Float): Void {
+    @:generated public static function __anon_28489(arg0: __ClosureCtx_13756, randomClawSkillInf: Float): Void {
         var item2: tool.InventItem = (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).item;
         var power2: Dynamic = (switch (arg0) { case __ClosureCtx_13756.Ctx(_, __param): __param; }).power;
         var var10: Float;
@@ -2900,7 +2843,7 @@ class S_Cat extends en.pet.PetMob {
         cd2._setF(1207959552, 0.5 * (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).cd.baseFps, false);
     }
 
-    public static function __anon_28491(arg0: __ClosureCtx_13756, randomClawSkillFollowUpInf: Float): Void {
+    @:generated public static function __anon_28491(arg0: __ClosureCtx_13756, randomClawSkillFollowUpInf: Float): Void {
         var item2: tool.InventItem = (switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).item;
         var power2: Dynamic = (switch (arg0) { case __ClosureCtx_13756.Ctx(_, __param): __param; }).power;
         var var10: Float;
@@ -2985,7 +2928,7 @@ class S_Cat extends en.pet.PetMob {
         }
     }
 
-    public static function __anon_28494(arg0: __ClosureCtx_13756, randomClawSkillBInf: Float): Void {
+    @:generated public static function __anon_28494(arg0: __ClosureCtx_13756, randomClawSkillBInf: Float): Void {
         var var32: String;
         var var20: Array<Float>;
         var var64: Float;
@@ -3117,13 +3060,13 @@ class S_Cat extends en.pet.PetMob {
         (cast ((switch (arg0) { case __ClosureCtx_13756.Ctx(__param, _): __param; }).parent) : en.Hero).onInvisibilityBreakingAction();
     }
 
-    public static function __anon_28497(arg0: __ClosureCtx_13761, catInitPosX: Float): Void {
+    @:generated public static function __anon_28497(arg0: __ClosureCtx_13761, catInitPosX: Float): Void {
         var posX: Float = (switch (arg0) { case __ClosureCtx_13761.Ctx(_, __param, _, _, _, _): __param; })[0] + ((switch (arg0) { case __ClosureCtx_13761.Ctx(_, _, _, __param, _, _): __param; })[0] - (switch (arg0) { case __ClosureCtx_13761.Ctx(_, __param, _, _, _, _): __param; })[0]) * catInitPosX;
         var posY: Float = (switch (arg0) { case __ClosureCtx_13761.Ctx(_, _, __param, _, _, _): __param; })[0] + ((switch (arg0) { case __ClosureCtx_13761.Ctx(_, _, _, _, __param, _): __param; })[0] - (switch (arg0) { case __ClosureCtx_13761.Ctx(_, _, __param, _, _, _): __param; })[0]) * catInitPosX - (switch (arg0) { case __ClosureCtx_13761.Ctx(_, _, _, _, _, __param): __param; })(catInitPosX) * 24.0;
         (switch (arg0) { case __ClosureCtx_13761.Ctx(__param, _, _, _, _, _): __param; }).setPosPixel(posX, posY);
     }
 
-    public static function __anon_28499(arg0: __ClosureCtx_13763, catTargetPosX: Float): Void {
+    @:generated public static function __anon_28499(arg0: __ClosureCtx_13763, catTargetPosX: Float): Void {
         (switch (arg0) { case __ClosureCtx_13763.Ctx(__param, _, _): __param; }).setPosPixel((switch (arg0) { case __ClosureCtx_13763.Ctx(_, __param, _): __param; })[0], (switch (arg0) { case __ClosureCtx_13763.Ctx(_, _, __param): __param; })[0]);
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_13763.Ctx(__param, _, _): __param; }).cd;
         cd2._setF(1203765248, cast((switch (arg0) { case __ClosureCtx_13763.Ctx(__param, _, _): __param; }).furySkillInf.props.duration, Float) * (switch (arg0) { case __ClosureCtx_13763.Ctx(__param, _, _): __param; }).cd.baseFps, false);

@@ -2,14 +2,14 @@
 package tool.skill;
 
 class SkillProjectile extends tool.skill.SkillEvent {
-    public var type: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; };
+    public var type: { var icon: Rows.ItemRowIcon; var id: String; };
     public var sprite: String;
     public var range: Float;
     public var ang: Float;
     public var speed: Float;
     public var offsetX: Float;
     public var offsetY: Float;
-    public var tailType: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; };
+    public var tailType: { var icon: Rows.ItemRowIcon; var id: String; };
     public var tailColor: Null<Int>;
     public var tailLineAlpha: Float;
     public var tailLineThickness: Null<Float>;
@@ -23,7 +23,7 @@ class SkillProjectile extends tool.skill.SkillEvent {
     public dynamic function customTail(): Void {
     }
 
-    public function new(type: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }, sprite: String, skill: tool.skill.Skill, delay: Float, customId: String, trigger: { var desc: String; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(type: { var icon: Rows.ItemRowIcon; var id: String; }, sprite: String, skill: tool.skill.Skill, delay: Float, customId: String, trigger: { var desc: String; var icon: Rows.ItemRowIcon; var id: String; }, minMaxRatio: { var x: Float; var y: Float; }) {
         super(skill, delay, customId, trigger, minMaxRatio);
         this.type = type;
         this.sprite = sprite;
@@ -40,7 +40,7 @@ class SkillProjectile extends tool.skill.SkillEvent {
         this.offsetY = offset.y;
     }
 
-    public function setTailParams(tailType: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }, tailColor: Null<Int>, tailLineAlpha: Float = 1.0, tailLineThickness: Null<Float>): Void {
+    public function setTailParams(tailType: { var icon: Rows.ItemRowIcon; var id: String; }, tailColor: Null<Int>, tailLineAlpha: Float = 1.0, tailLineThickness: Null<Float>): Void {
         this.tailType = tailType;
         this.tailColor = tailColor;
         this.tailLineAlpha = tailLineAlpha;

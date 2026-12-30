@@ -10,30 +10,20 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
 class LightningWallChallenge extends en.ltrap.LightningWall {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.LightningWallChallenge);
-    public static var __eclids: Array<Int> = [717, 27514, 41441, 38538];
+    @:generated public static var __eclids: Array<Int> = [717, 27514, 41441, 38538];
 
-    public var retractable: Bool;
-    public var useOnChallenge: Bool;
-    public var alive: Bool;
-    public var baseAlpha: Float;
-    public var previewTime: Float;
-    public var retractableBaseColor: Int;
-    public var retractableBaseSecColor: Int;
-    public var previewBaseColor: Int;
+    @:s public var retractable: Bool = false;
+    @:s public var useOnChallenge: Bool = true;
+    public var alive: Bool = true;
+    public var baseAlpha: Float = 0.6;
+    public var previewTime: Float = 0.3;
+    public var retractableBaseColor: Int = 54015;
+    public var retractableBaseSecColor: Int = 16773836;
+    public var previewBaseColor: Int = 7473181;
     public var chains: Array<HSprite>;
-    public var glowShaders: Array<GlowKey>;
+    public var glowShaders: Array<GlowKey> = ([] : Array<GlowKey>);
 
     public function new(lvl: pr.Level, x: Int, y: Int, custId: String, retractable: Bool = false, offset: Float = 0.0, useOnChallenge: Bool = true) {
-        this.glowShaders = ([] : Array<GlowKey>);
-        this.previewBaseColor = 7473181;
-        this.retractableBaseSecColor = 16773836;
-        this.retractableBaseColor = 54015;
-        this.previewTime = 0.3;
-        this.baseAlpha = 0.6;
-        this.alive = true;
-        this.useOnChallenge = true;
-        this.retractable = false;
         this.alive = true;
         this.retractable = retractable;
         this.useOnChallenge = useOnChallenge;
@@ -63,7 +53,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                 }
                 var12 = var14.getRoomAt(this.cx, this.cy);
             }
-            if (var12.flags.value & 4 != 0) {
+            if (var12.flags.toInt() & 4 != 0) {
                 switch (lastRot) {
                     case 1:
                         this.rot = 3;
@@ -74,11 +64,11 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         }
     };
         super(lvl, x, y, custId);
-        this.radius = 24 * (cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value1, Int) : Int);
+        this.radius = 24 * (cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value1, Int) : Int);
         if (retractable) {
             var cd2: tool.Cooldown = this.cd;
             var cd3: tool.Cooldown = this.cd;
-            cd2._setF(788529152, cast(((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0 + offset), Float) * cd3.baseFps, false);
+            cd2._setF(788529152, cast(((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0 + offset), Float) * cd3.baseFps, false);
         }
     }
 
@@ -126,7 +116,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             var assetsGameElements: SpriteLib;
             assetsGameElements = Assets.gameElements;
             var rtSpriteRandom44: ((Int) -> Int) = null;
-            var rtSpriteParent64: h2d.Object<Dynamic> = null;
+            var rtSpriteParent64: h2d.Object = null;
             var rtSpriteZero44: Int = 0;
             if (rtSpriteZero44 < 0 || !assetsGameElements.groups.exists("chainBank") || (assetsGameElements.groups.get("chainBank") : LibGroup).frames.length <= rtSpriteZero44) {
                 throw "Unknown group " + "chainBank";
@@ -155,9 +145,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             }
             var px: Float = (this.cx + (this.rot == 0 || this.rot == 2 ? 1 : 0)) * 24 + Assets.gameElements.getTile("chainBank").width * i * dirX;
             var py: Float = this.cy * 24 + Assets.gameElements.getTile("chainBank").width * i * dirY;
-            e.posChanged = true;
             e.x = px;
-            e.posChanged = true;
             e.y = py;
             e.alpha = this.baseAlpha;
             var loop2: AnimManager;
@@ -165,9 +153,7 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             if (!loop2.destroyed && loop2.stack.length > 0) {
                 loop2.stack[loop2.stack.length - 1].speed = 0.25;
             }
-            e.posChanged = true;
-            var var219: Float = (this.rot == 0 || this.rot == 2 ? Math.PI / 2.0 : 0.0);
-            e.rotation = var219;
+            e.rotation = (this.rot == 0 || this.rot == 2 ? Math.PI / 2.0 : 0.0);
             var glow: GlowKey;
             var colors = ([{ inner: 6619114 }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
             glow = new GlowKey(colors);
@@ -257,14 +243,14 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
             var alive2: Bool = this.alive;
             this.alive = !alive2;
             if (!this.alive) {
-                this.cd._setS(989855744, (cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) - this.previewTime), false);
+                this.cd._setS(989855744, (cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float) - this.previewTime), false);
                 for (c in this.chains) {
                     c.alpha = 0.0;
                 }
             } else {
                 super.initSfx();
             }
-            this.cd._setS(788529152, cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float), false);
+            this.cd._setS(788529152, cast((cast Data.truelle.byId.get("U28_LightningTrapRetractable") : { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; }).value0, Float), false);
             var var128: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
             var128[0] = cast { inner: this.retractableBaseColor };
             var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(var128);
@@ -279,9 +265,9 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                 cd5 = this.cd;
                 var var154: Float;
                 var154 = Math.ffloor(0.4 * this.cd.baseFps * 1000.0) / 1000.0;
-                var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
+                var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                 fastCheck2 = cd5.fastCheck;
-                var get5: tool.Cooldown.CdInst;
+                var get5: tool.Cooldown.ToolCdInst;
                 get5 = cd5.fastCheck.get(979369984);
                 if (get5 != null && var154 < get5.frames && false) {
                     continue;
@@ -296,8 +282,8 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
                     if (get5 != null) {
                         get5.frames = var154;
                     } else {
-                        var cdInst4: tool.Cooldown.CdInst;
-                        cdInst4 = new tool.Cooldown.CdInst(979369984, var154);
+                        var cdInst4: tool.Cooldown.ToolCdInst;
+                        cdInst4 = new tool.Cooldown.ToolCdInst(979369984, var154);
                         cd5.fastCheck.set(979369984, cdInst4);
                         cd5.cdList.push(cdInst4);
                     }
@@ -347,61 +333,6 @@ class LightningWallChallenge extends en.ltrap.LightningWall {
         for (chainSprite in this.chains) {
             chainSprite.set_visible(!this.isOutOfGame && this.visible);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.ltrap.LightningWallChallenge.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.retractable ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var14: Int = (this.useOnChallenge ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var14;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("retractable");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("useOnChallenge");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.LightningWallChallenge.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.retractable = false;
-        this.useOnChallenge = true;
-        this.alive = true;
-        this.baseAlpha = 0.6;
-        this.previewTime = 0.3;
-        this.retractableBaseColor = 54015;
-        this.retractableBaseSecColor = 16773836;
-        this.previewBaseColor = 7473181;
-        this.glowShaders = ([] : Array<GlowKey>);
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.retractable = __ctx.input.get(__ctx.inPos++) != 0;
-        this.useOnChallenge = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -15,20 +15,17 @@ import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.__ClosureCtx_13405;
 class Mage360 extends en.Mob {
     public static var __eclids: Array<Int> = [58131, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Mage360);
-
     public var dodge: OldSkill;
     public var leftHandOrb: HSpriteBE;
     public var rightHandOrb: HSpriteBE;
-    public var distAngMax: Float;
+    @:s public var distAngMax: Float = 1.0471666666666668;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.distAngMax = 1.0471666666666668;
         super(lvl, x, y, "Mage360", dmgTier, lifeTier);
         this.hei = 57.599999999999994;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Mage360 {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Mage360 {
         var e: en.mob.Mage360 = new en.mob.Mage360(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -328,7 +325,7 @@ class Mage360 extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         var shootAng: Null<Float> = 0.0;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(cast 11);
         atk.dynOnAttackAnim = function() {
@@ -436,9 +433,7 @@ class Mage360 extends en.Mob {
             magicBall.maxDist = (cast 11) * 1.5 * 24.0;
             magicBall.tail = en.BulletTail.Line(7819992, 1.0, null);
             var spr2: HSprite = magicBall.spr;
-            spr2.posChanged = true;
             spr2.scaleX = 1.0;
-            spr2.posChanged = true;
             spr2.scaleY = 1.0;
             magicBall.ignoreWalls = true;
             this._level.fx.shoot(this.get_shootX(), this.get_shootY(), cast(shootAng, Float), 7819992);
@@ -494,7 +489,7 @@ class Mage360 extends en.Mob {
         shootAng = (((var71 < 0.0 ? -var71 : var71) < this.distAngMax ? var5 : null) : Null<Float>);
         return shootAng != null;
     };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("dodge");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
         this.dodge = new OldSkill(inf1.id, this, (this_) -> {
         this._level.fx.dash(this, cast(this.dodge.data, Int), 7628951);
         this.get_mvWalk().hJump(cast(this.dodge.data, Int) * cast(inf1.props.distance, Float), 0.5, 2.0, false);
@@ -686,7 +681,7 @@ class Mage360 extends en.Mob {
                     dodge2.prepare(-(aTarget5 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget5.cx + aTarget5.xr) * 24.0 ? -1 : 1)));
                 }
                 this.move.stop();
-                var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                var inf: Rows.MobSkillRow;
                 inf = super.getOldSkillInfos("dodge");
                 var aTarget6: Entity;
                 aTarget6 = this.aTarget;
@@ -785,48 +780,7 @@ class Mage360 extends en.Mob {
         return en.mob.Mage360.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Mage360.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var distAngMax2: Float = this.distAngMax;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), distAngMax2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, distAngMax2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("distAngMax");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Mage360.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.distAngMax = 1.0471666666666668;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.distAngMax = float;
-    }
-
-    public static function __anon_28230(shootAng: __ClosureCtx_13405, inf: Float): Void {
+    @:generated public static function __anon_28230(shootAng: __ClosureCtx_13405, inf: Float): Void {
         (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, __param, _): __param; }).playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; }), (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, __param, _, _): __param; }).power, null);
         var magicBall: en.bu.MagicBall = new en.bu.MagicBall((switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; }), a, cast((switch (shootAng) { case __ClosureCtx_13405.Ctx(__param, _, _, _): __param; })[0], Float), cast((switch (shootAng) { case __ClosureCtx_13405.Ctx(_, __param, _, _): __param; }).props.speed, Float), 7819992);
@@ -835,9 +789,7 @@ class Mage360 extends en.Mob {
         magicBall.maxDist = (cast 11) * 1.5 * 24.0;
         magicBall.tail = en.BulletTail.Line(7819992, 1.0, null);
         var spr2: HSprite = magicBall.spr;
-        spr2.posChanged = true;
         spr2.scaleX = 1.0;
-        spr2.posChanged = true;
         spr2.scaleY = 1.0;
         magicBall.ignoreWalls = true;
         (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; })._level.fx.shoot((switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; }).get_shootX(), (switch (shootAng) { case __ClosureCtx_13405.Ctx(_, _, _, __param): __param; }).get_shootY(), cast((switch (shootAng) { case __ClosureCtx_13405.Ctx(__param, _, _, _): __param; })[0], Float), 7819992);

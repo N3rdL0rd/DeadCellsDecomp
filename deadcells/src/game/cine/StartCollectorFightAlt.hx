@@ -44,7 +44,7 @@ class StartCollectorFightAlt extends GameCinematic {
             var var75: Null<Float> = 0.5;
             var var25: Null<Float> = 0.5;
             var smooth_blueGlow: Null<Bool> = null;
-            var parent_blueGlow: h2d.Object<Dynamic> = null;
+            var parent_blueGlow: h2d.Object = null;
             if (var25 == null) {
                 var25 = 0.0;
             }
@@ -68,9 +68,7 @@ class StartCollectorFightAlt extends GameCinematic {
             }
             blueGlow.alpha = 0.5;
             blueGlow.blendMode = h2d.BlendMode.Add;
-            blueGlow.posChanged = true;
             blueGlow.scaleX = 0.5;
-            blueGlow.posChanged = true;
             blueGlow.scaleY = 0.5;
             c.addChildAt(blueGlow, 0);
         }
@@ -87,10 +85,8 @@ class StartCollectorFightAlt extends GameCinematic {
             var nameBossTxt: Text = Assets.makeMedievalText(langT.get(boss2._infos.name, null), true, null, null);
             pr.Game.ME.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
             var var128: Float = Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-            nameBossTxt.posChanged = true;
             nameBossTxt.x = var128;
             var moved2827: Int = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()));
-            nameBossTxt.posChanged = true;
             nameBossTxt.y = moved2827 * 0.18;
             nameBossTxt.alpha = 0.0;
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
@@ -199,9 +195,7 @@ class StartCollectorFightAlt extends GameCinematic {
         var moved7056: Float = (hero.cx + hero.xr) * 24.0;
         var heroRadius: Float = hero.radius;
         var moved7127: Float = ((hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + Math.random() * heroRadius * (Std.random(2) * 2 - 1));
-        c.posChanged = true;
         c.x = moved7056;
-        c.posChanged = true;
         c.y = moved7127;
     
         }, 0, null);
@@ -216,7 +210,6 @@ class StartCollectorFightAlt extends GameCinematic {
         rtMotion179Target.playEventAt(rtMotion179Loader.loadCache("sfx/cine/upgrade_invest.wav", hxd.res.Sound), c.x, c.y, null, null, null);
         var boss2: en.mob.boss.Collector = this.boss;
         var _tween: Tween = this.tw.create_(function(): Dynamic { return c.x; }, function(c_cap: Dynamic): Void {
-        c.posChanged = true;
         c.x = cast(c_cap, Float);
         }, null, (boss2.cx + boss2.xr) * 24.0 + 25 * this.boss.dir, null, (0.1 + Math.random() * 0.1) * 1000.0);
         var boss3: en.mob.boss.Collector = this.boss;
@@ -225,7 +218,6 @@ class StartCollectorFightAlt extends GameCinematic {
         
 
         _tween = this.tw.create_(function(): Dynamic { return c.y; }, function(c_cap: Dynamic): Void {
-        c.posChanged = true;
         c.y = cast(c_cap, Float);
         }, null, (boss3.cy + boss3.yr) * 24.0 - boss3.hei * 0.5 - 25.0, null, (0.1 + Math.random() * 0.1) * 1000.0);
         _tween.end(function(): Void {
@@ -363,7 +355,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
 
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         ((this).boss.cd)._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
     
         }, 600, null);
@@ -603,7 +595,7 @@ class StartCollectorFightAlt extends GameCinematic {
                 this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
 
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         ((this).boss.cd)._setF(526385152, 99999.0 * (this).boss.cd.baseFps, false);
     
         }, 600, null);

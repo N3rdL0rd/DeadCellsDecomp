@@ -5,17 +5,13 @@ import level.Room;
 import libs.RandDeck;
 
 class PiggyBankKid extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.PiggyBankKid);
-    public static var __eclids: Array<Int> = [47065, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [47065, 151, 47977, 38538];
 
-    public var headFlip: Bool;
-    public var crying: Bool;
-    public var piggy: en.inter.PiggyBank;
+    public var headFlip: Bool = false;
+    @:s public var crying: Bool = false;
+    @:s public var piggy: en.inter.PiggyBank = null;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.piggy = null;
-        this.crying = false;
-        this.headFlip = false;
         super(lvl, NpcId.PiggyBankKid);
         super.autoPlace(r, "PiggyBankKid", 1);
         this.radius = 24.0;
@@ -23,7 +19,7 @@ class PiggyBankKid extends en.inter.Npc {
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
-        this.dir = 1;
+        @:bypassAccessor this.dir = 1;
     }
 
     public override function initSpeechDeck(): Void {
@@ -47,7 +43,7 @@ class PiggyBankKid extends en.inter.Npc {
         if (this.onDirChange != null && this.dir != var44) {
             this.onDirChange(var44);
         }
-        this.dir = var44;
+        @:bypassAccessor this.dir = var44;
         super.initGfx();
         super.initSprite(Assets.lib.get("atlas/bankGuillains.atlas"), "GuillainKidIdle", 0.5, cast 1, Const.DP_ROOM_MAIN, null, null, null);
         this.spr.get_anim().registerStateAnim("GuillainKidCrying", 2, 0.2, () -> this.crying);
@@ -87,7 +83,7 @@ class PiggyBankKid extends en.inter.Npc {
             if (this.onDirChange != null && this.dir != var45) {
                 this.onDirChange(var45);
             }
-            this.dir = var45;
+            @:bypassAccessor this.dir = var45;
             this.headFlip = false;
             return;
         }
@@ -96,47 +92,6 @@ class PiggyBankKid extends en.inter.Npc {
             var var53: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.headFlip = var53 != this.dir;
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.npc.PiggyBankKid.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.crying ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        __ctx.addKnownRef(this.piggy);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("crying");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("piggy");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.PiggyBank"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.npc.PiggyBankKid.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.headFlip = false;
-        this.crying = false;
-        this.piggy = null;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.crying = __ctx.input.get(__ctx.inPos++) != 0;
-        this.piggy = (cast __ctx.getRef(en.inter.PiggyBank, en.inter.PiggyBank.__clid) : en.inter.PiggyBank);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

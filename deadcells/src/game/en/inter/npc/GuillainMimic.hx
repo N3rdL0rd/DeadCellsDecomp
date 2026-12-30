@@ -5,13 +5,11 @@ import level.Room;
 import libs.RandDeck;
 import libs.data.GetText;
 class GuillainMimic extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.GuillainMimic);
-    public static var __eclids: Array<Int> = [53229, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [53229, 151, 47977, 38538];
 
-    public var speechId: Int;
+    @:s public var speechId: Int = 0;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.speechId = 0;
         super(lvl, NpcId.GuillainMimic);
         super.autoPlace(r, "GuillainMimic", 1);
         this.radius = 24.0;
@@ -19,7 +17,7 @@ class GuillainMimic extends en.inter.Npc {
         if (this.onDirChange != null && this.dir != -1) {
             this.onDirChange(-1);
         }
-        this.dir = -1;
+        @:bypassAccessor this.dir = -1;
     }
 
     public override function initSpeechDeck(): Void {
@@ -49,7 +47,7 @@ class GuillainMimic extends en.inter.Npc {
         var var69: String;
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var23: Float;
         super.onActivate(by, lp);
         if (!(this._level.map.id == "Bank")) {
@@ -116,7 +114,7 @@ class GuillainMimic extends en.inter.Npc {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
                 var var20: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -129,63 +127,6 @@ class GuillainMimic extends en.inter.Npc {
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playEventAt((cast loader.loadCache("sfx/npc/npc_guillain_affraid.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.npc.GuillainMimic.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var speechId2: Int = this.speechId;
-        if (speechId2 >= 0 && speechId2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = speechId2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), speechId2);
-            @:privateAccess out4.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("speechId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.npc.GuillainMimic.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.speechId = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var8: Int = __ctx.input.get(__ctx.inPos++);
-        if (var8 == 128) {
-            var8 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.speechId = var8;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

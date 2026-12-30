@@ -5,15 +5,12 @@ import level.Room;
 import libs.data.GetText;
 class InternMerchant extends en.inter.Npc {
     public static var alter: Bool = true;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.InternMerchant);
-    public static var __eclids: Array<Int> = [8600, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [8600, 151, 47977, 38538];
 
-    public var chatId: Int;
-    public var headFlip: Bool;
+    @:s public var chatId: Int = 0;
+    public var headFlip: Bool = false;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.headFlip = false;
-        this.chatId = 0;
         super(lvl, NpcId.InternMerchant);
         super.autoPlace(r, null, null);
         this.hei = 67.19999999999999;
@@ -46,7 +43,7 @@ class InternMerchant extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.CdInst;
+                        var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
                         var var83: Float;
                         if (get4 == null) {
@@ -68,7 +65,7 @@ class InternMerchant extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.CdInst;
+                        var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
                         var var139: Float;
                         if (get6 == null) {
@@ -90,7 +87,7 @@ class InternMerchant extends en.inter.Npc {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var get8: tool.Cooldown.CdInst;
+                        var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
                         var var195: Float;
                         if (get8 == null) {
@@ -112,7 +109,7 @@ class InternMerchant extends en.inter.Npc {
                         cd10 = this.cd;
                         var cd11: tool.Cooldown;
                         cd11 = this.cd;
-                        var get10: tool.Cooldown.CdInst;
+                        var get10: tool.Cooldown.ToolCdInst;
                         get10 = this.cd.fastCheck.get(226492416);
                         var var251: Float;
                         if (get10 == null) {
@@ -134,7 +131,7 @@ class InternMerchant extends en.inter.Npc {
                         cd12 = this.cd;
                         var cd13: tool.Cooldown;
                         cd13 = this.cd;
-                        var get12: tool.Cooldown.CdInst;
+                        var get12: tool.Cooldown.ToolCdInst;
                         get12 = this.cd.fastCheck.get(226492416);
                         var var307: Float;
                         if (get12 == null) {
@@ -156,7 +153,7 @@ class InternMerchant extends en.inter.Npc {
                         cd14 = this.cd;
                         var cd15: tool.Cooldown;
                         cd15 = this.cd;
-                        var get14: tool.Cooldown.CdInst;
+                        var get14: tool.Cooldown.ToolCdInst;
                         get14 = this.cd.fastCheck.get(226492416);
                         var var363: Float;
                         if (get14 == null) {
@@ -178,7 +175,7 @@ class InternMerchant extends en.inter.Npc {
                         cd16 = this.cd;
                         var cd17: tool.Cooldown;
                         cd17 = this.cd;
-                        var get16: tool.Cooldown.CdInst;
+                        var get16: tool.Cooldown.ToolCdInst;
                         get16 = this.cd.fastCheck.get(226492416);
                         var var419: Float;
                         if (get16 == null) {
@@ -200,7 +197,7 @@ class InternMerchant extends en.inter.Npc {
                         cd18 = this.cd;
                         var cd19: tool.Cooldown;
                         cd19 = this.cd;
-                        var get18: tool.Cooldown.CdInst;
+                        var get18: tool.Cooldown.ToolCdInst;
                         get18 = this.cd.fastCheck.get(226492416);
                         var var475: Float;
                         if (get18 == null) {
@@ -222,7 +219,7 @@ class InternMerchant extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.CdInst;
+                        var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
                         var var20: Float;
                         if (get2 == null) {
@@ -246,64 +243,6 @@ class InternMerchant extends en.inter.Npc {
             var var16: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             this.headFlip = var16 != this.dir;
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.npc.InternMerchant.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var chatId2: Int = this.chatId;
-        if (chatId2 >= 0 && chatId2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = chatId2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), chatId2);
-            @:privateAccess out4.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("chatId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.npc.InternMerchant.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.chatId = 0;
-        this.headFlip = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var8: Int = __ctx.input.get(__ctx.inPos++);
-        if (var8 == 128) {
-            var8 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.chatId = var8;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -21,7 +21,7 @@ class Revealed extends GameCinematic {
         if (hero2.onDirChange != null && hero2.dir != rtBatchDir) {
             hero2.onDirChange(rtBatchDir);
         }
-        hero2.dir = rtBatchDir;
+        @:bypassAccessor hero2.dir = rtBatchDir;
         var tw2: Tweenie = this.tw;
         tw2.terminate_(function(): Dynamic { return this.bars; }, function(_setV: Dynamic): Void { this.bars = cast(_setV, Float); }, false);
         this.bars = 1.0;

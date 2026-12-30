@@ -479,11 +479,11 @@ class DynamicBiomeDisp extends BiomeDisp {
         var min2: Float = Math.min(1.0, Math.max(0.0, ratio));
         light_.setColor(Std.int((var54 + (var73 - var54) * min2) * 255.0) << 16 | Std.int((var61 + (var80 - var61) * min2) * 255.0) << 8 | Std.int((var66 + (var85 - var66) * min2) * 255.0));
         var confIntensity: Float = cast(conf.intensity, Float);
-        light_.shader.intensity__ = confIntensity + (cast(conf2.intensity, Float) - confIntensity) * ratio;
+        light_.shader.intensity = confIntensity + (cast(conf2.intensity, Float) - confIntensity) * ratio;
         var confDecayStart: Float = conf.decayStart;
-        light_.shader.decayStart__ = confDecayStart + (conf2.decayStart - confDecayStart) * ratio;
+        light_.shader.decayStart = confDecayStart + (conf2.decayStart - confDecayStart) * ratio;
         var confDecayPower: Float = conf.decayPower;
-        light_.shader.decayPower__ = confDecayPower + (conf2.decayPower - confDecayPower) * ratio;
+        light_.shader.decayPower = confDecayPower + (conf2.decayPower - confDecayPower) * ratio;
         var confRadius: Float = cast(conf.radius, Float);
         light_.set_range(confRadius + (cast(conf2.radius, Float) - confRadius) * ratio);
         var confDepth: Float = conf.depth;
@@ -637,7 +637,7 @@ class DynamicBiomeDisp extends BiomeDisp {
             this.camFog.blendMode = h2d.BlendMode.Add;
             this.level.scroller.addChildAt(this.camFog, Const.DP_FOREGROUND_FX);
             var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
-            t.set_wrap(h3d.mat.Wrap.Repeat);
+            t.set_wrap(h3d.mat.Data.Wrap.Repeat);
             this.camFogShader = new CamFog(t);
             (cast this.camFog.addShader(this.camFogShader) : CamFog);
             this.updateCameraFog();
@@ -649,7 +649,7 @@ class DynamicBiomeDisp extends BiomeDisp {
             return;
         }
         var blend: Float = this.getViewportBlendRatio();
-        var camFogShaderTopColor__: h3d.Vector = this.camFogShader.topColor__;
+        var camFogShaderTopColor__: h3d.Vector = this.camFogShader.topColor;
         var mainCamFogConfTopColor: Int = this.mainCamFogConf.topColor;
         var otherCamFogConfTopColor: Int = this.otherCamFogConf.topColor;
         var var34: Float = ((mainCamFogConfTopColor >>> 16 & 255) : UInt) / (255 : UInt);
@@ -666,7 +666,7 @@ class DynamicBiomeDisp extends BiomeDisp {
         camFogShaderTopColor__.y = (var97 >> 8 & 255) / 255.0;
         camFogShaderTopColor__.z = (var97 & 255) / 255.0;
         camFogShaderTopColor__.w = (var97 >>> 24) / 255.0;
-        var camFogShaderBotColor__: h3d.Vector = this.camFogShader.botColor__;
+        var camFogShaderBotColor__: h3d.Vector = this.camFogShader.botColor;
         var mainCamFogConfBotColor: Int = this.mainCamFogConf.botColor;
         var otherCamFogConfBotColor: Int = this.otherCamFogConf.botColor;
         var var135: Float = ((mainCamFogConfBotColor >>> 16 & 255) : UInt) / (255 : UInt);
@@ -760,7 +760,7 @@ class DynamicBiomeDisp extends BiomeDisp {
         scrollerFogColor.y = (var99 >> 8 & 255) / 255.0;
         scrollerFogColor.z = (var99 & 255) / 255.0;
         scrollerFogColor.w = (var99 >>> 24) / 255.0;
-        var fogColor__2: h3d.Vector = RecoveredField.read(this.level.scroller.lightCombine.shader, (null : CombineLight)).fogColor__;
+        var fogColor__2: h3d.Vector = RecoveredField.read(this.level.scroller.lightCombine.shader, (null : CombineLight)).fogColor;
         var scrollerFogColor2: h3d.Vector = this.level.scroller.fogColor;
         fogColor__2.x = scrollerFogColor2.x;
         fogColor__2.y = scrollerFogColor2.y;

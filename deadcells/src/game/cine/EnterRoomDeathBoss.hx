@@ -38,7 +38,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             var var23: Null<Float> = 0.5;
             var var24: Null<Float> = 0.5;
             var smooth1: Null<Bool> = null;
-            var parent1: h2d.Object<Dynamic> = null;
+            var parent1: h2d.Object = null;
             if (var24 == null) {
                 var24 = 0.0;
             }
@@ -61,7 +61,7 @@ class EnterRoomDeathBoss extends GameCinematic {
             var var103: Null<Float> = 0.5;
             var var36: Null<Float> = 0.5;
             var smooth2: Null<Bool> = null;
-            var parent2: h2d.Object<Dynamic> = null;
+            var parent2: h2d.Object = null;
             if (var36 == null) {
                 var36 = 0.0;
             }
@@ -93,10 +93,8 @@ class EnterRoomDeathBoss extends GameCinematic {
             var nameBossTxt: Text = Assets.makeMedievalText(name, true, null, null);
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
             var var149: Int = Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-            nameBossTxt.posChanged = true;
             nameBossTxt.x = var149;
             var var155: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            nameBossTxt.posChanged = true;
             nameBossTxt.y = var155 * 0.18;
             nameBossTxt.alpha = 0.0;
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
@@ -164,9 +162,7 @@ class EnterRoomDeathBoss extends GameCinematic {
         }, 1500, null);
             this.cm.__add(() -> {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        shadowSprBack.posChanged = true;
         shadowSprBack.x = curLevelViewport.realX + curLevelViewport.wid * 0.5 + 360.0;
-        shadowSprBack.posChanged = true;
         shadowSprBack.y = (moveDestY - 1.5) * 24.0;
         return;
     }, 0, null);
@@ -183,7 +179,6 @@ class EnterRoomDeathBoss extends GameCinematic {
         
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return shadowSprBack.x; }, function(this_: Dynamic) {
-        shadowSprBack.posChanged = true;
         shadowSprBack.x = cast(this_, Float);
     }, null, curLevelViewport.realX - curLevelViewport.wid * 0.5 - 240.0, 600.0);
     
@@ -206,9 +201,7 @@ class EnterRoomDeathBoss extends GameCinematic {
     }, 0, null);
             this.cm.__add(() -> {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        shadowSprFront.posChanged = true;
         shadowSprFront.x = curLevelViewport.realX - curLevelViewport.wid * 0.5 - 360.0;
-        shadowSprFront.posChanged = true;
         shadowSprFront.y = moveDestY * 24;
         return;
     }, 0, null);
@@ -225,7 +218,6 @@ class EnterRoomDeathBoss extends GameCinematic {
         
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return shadowSprFront.x; }, function(this_: Dynamic) {
-        shadowSprFront.posChanged = true;
         shadowSprFront.x = cast(this_, Float);
     }, null, curLevelViewport.realX + curLevelViewport.wid * 0.5 + 240.0, 750.0);
     

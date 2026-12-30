@@ -19,7 +19,7 @@ class MariaCat extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [64573, 32068, 38538];
-    public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
+    @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var teleJump: tool.skill.mobSkill.TeleJump;
     public var lastJumpPos: tool.CPoint;
     public var maria: en.inter.npc.Maria;
@@ -43,8 +43,6 @@ class MariaCat extends en.Mob {
         this.needsLongPress = true;
     }
 
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.MariaCat);
-
     public override function init(): Void {
         super.init();
         this.lastJumpPos = new tool.CPoint(0, 0);
@@ -62,7 +60,7 @@ class MariaCat extends en.Mob {
         this.spr.get_anim().registerStateAnim("jumpFly", 20, null, function(): Bool {
         var var7: Float;
         if (this.cd.fastCheck.exists(73400320)) {
-            var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(73400320);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
             if (get2 == null) {
                 var7 = 0.0;
             } else {
@@ -131,7 +129,7 @@ class MariaCat extends en.Mob {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
                 var var67: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var67 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -154,7 +152,6 @@ class MariaCat extends en.Mob {
         this.teleJump.onJumpEndCallback = function() {
         this.spr.get_anim().stopWithStateAnims();
         var arg0Spr: HSprite = this.spr;
-        arg0Spr.posChanged = true;
         arg0Spr.rotation = 0.0;
     };
         this.maxJumpDistance = cast(this.teleJump.infos.props.distance, Float);
@@ -428,7 +425,7 @@ class MariaCat extends en.Mob {
         if (this.onDirChange != null && this.dir != var54) {
             this.onDirChange(var54);
         }
-        this.dir = var54;
+        @:bypassAccessor this.dir = var54;
         if (this.delayedVolte != null) {
             super.onDelayedVolteCancel();
             this.delayedVolte = null;
@@ -448,7 +445,6 @@ class MariaCat extends en.Mob {
             if (Math.abs(angle + 1.57) > 0.1) {
                 var spr2: HSprite;
                 spr2 = this.spr;
-                spr2.posChanged = true;
                 spr2.rotation = angle - catAnimAngle;
             }
         }
@@ -458,25 +454,4 @@ class MariaCat extends en.Mob {
         return en.mob.MariaCat.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.MariaCat.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.jumpData);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("jumpData");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.skill.mobSkill.TeleJumpData"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.MariaCat.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.jumpData = (cast __ctx.getRef(tool.skill.mobSkill.TeleJump.TeleJumpData, tool.skill.mobSkill.TeleJump.TeleJumpData.__clid) : tool.skill.mobSkill.TeleJump.TeleJumpData);
-    }
 }

@@ -11,8 +11,6 @@ import ui.HUD;
 import ui.LightTip;
 class Skinner extends en.Interactive {
     public static var __eclids: Array<Int> = [29558, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(Skinner);
-
     public function new(lvl: pr.Level, cx: Int, cy: Int) {
         super(lvl, cx, cy);
         this.xr = 0.5;
@@ -86,13 +84,9 @@ class Skinner extends en.Interactive {
         return Skinner.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return Skinner.__clid;
+    @:generated public static function __anon_24552(): Void {
     }
 
-    public static function __anon_24552(): Void {
-    }
-
-    public static function __anon_24561(): Void {
+    @:generated public static function __anon_24561(): Void {
     }
 }

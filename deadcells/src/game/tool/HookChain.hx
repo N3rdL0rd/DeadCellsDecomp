@@ -14,7 +14,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
 class HookChain extends Process {
-    public var wrapper: h2d.Object<Dynamic>;
+    public var wrapper: h2d.Object;
     public var owner: Entity;
     public var parts: Array<HSprite>;
     public var grappling: HSprite;
@@ -68,13 +68,13 @@ class HookChain extends Process {
         this.hookRadius = 5.0;
         this.enableOnionTrail = false;
         this.onions = ([] : Array<HSprite>);
-        this.wrapper = new h2d.Object<Dynamic>(null);
+        this.wrapper = new h2d.Object(null);
         this.owner._level.scroller.addChildAt(this.wrapper, Const.DP_ROOM_BACK);
         var d: Float = this.maxChainLength - this.grapplingWid;
         while (d > 0.0) {
             var assetsGameElements: SpriteLib = Assets.gameElements;
             var rnd: Int->Int = null;
-            var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+            var wrapper2: h2d.Object = this.wrapper;
             var frame0: Int = 0;
             if (k == null || frame0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= frame0) {
                 throw "Unknown group " + k;
@@ -148,7 +148,7 @@ class HookChain extends Process {
         var var55: Null<Float> = cast 1;
         var var56: Null<Float> = 0.5;
         var __dcNs: Null<Bool> = null;
-        var wrapper3: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper3: h2d.Object = this.wrapper;
         if (var56 == null) {
             var56 = 0.0;
         }
@@ -203,7 +203,7 @@ class HookChain extends Process {
 
     public override function onDispose(): Void {
         super.onDispose();
-        var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper2: h2d.Object = this.wrapper;
         if (wrapper2 != null && wrapper2.parent != null) {
             wrapper2.parent.removeChild(wrapper2);
         }
@@ -230,9 +230,9 @@ class HookChain extends Process {
         a.addTag(14);
         a.addTag(10);
         if (dir == null) {
-            this.dir = (this.owner.dir < 0 ? -1 : 1);
+            @:bypassAccessor this.dir = (this.owner.dir < 0 ? -1 : 1);
         } else {
-            this.dir = (cast(dir, Int) < 0 ? -1 : 1);
+            @:bypassAccessor this.dir = (cast(dir, Int) < 0 ? -1 : 1);
         }
         var cd2: Pkg_libs_Cooldown = this.cd;
         for (var12 in cd2.cdList) {
@@ -303,18 +303,14 @@ class HookChain extends Process {
                 return;
             }
             this.wrapper.set_visible(this.ratio > 0.0);
-            var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+            var wrapper2: h2d.Object = this.wrapper;
             var shootX: Float = this.owner.get_shootX();
             var shootY: Float = this.owner.get_shootY();
-            wrapper2.posChanged = true;
             wrapper2.x = shootX;
-            wrapper2.posChanged = true;
             wrapper2.y = shootY;
             var grappling2: HSprite = this.grappling;
-            grappling2.posChanged = true;
             grappling2.x = this.dir * (this.maxChainLength * this.ratio);
             var grappling3: HSprite = this.grappling;
-            grappling3.posChanged = true;
             grappling3.scaleX = this.dir;
             var cr: Null<Float> = this.tensionOverride != null ? this.tensionOverride : ({
                 var var102: Float;
@@ -329,13 +325,11 @@ class HookChain extends Process {
                 cur = this.parts[i];
                 var r: Float;
                 r = i / (this.parts.length - 1);
-                cur.posChanged = true;
                 cur.x = this.dir * (this.maxChainLength * this.ratio - this.grapplingWid) * r;
                 var var134: Float;
                 var134 = Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
                 var var145: Float;
                 var145 = Math.sin(i * (1.0 - cast(cr, Float))) * 13.0 * (1.0 - cast(cr, Float));
-                cur.posChanged = true;
                 cur.y = var134 + var145 * (1.0 - i / this.parts.length);
                 var curX: Float;
                 curX = cur.x;
@@ -391,11 +385,9 @@ class HookChain extends Process {
                 cur.rawTile.dy = var32.y;
                 var var239: Float;
                 var239 = var162 / cur.rawTile.width;
-                cur.posChanged = true;
                 cur.scaleX = (var239 < 0.4 ? 0.4 : var239);
                 var var247: Float;
                 var247 = Math.atan2(cur.y - lastY, cur.x - lastX);
-                cur.posChanged = true;
                 cur.rotation = var247;
                 lastX = cur.x;
                 lastY = cur.y;
@@ -444,24 +436,11 @@ class HookChain extends Process {
                 var grapplingFrame: Int;
                 grapplingFrame = this.grappling.frame;
                                 sp.set(grapplingLib, grapplingGroupName, grapplingFrame);
-                sp.posChanged = true;
-                var grapplingX: Float;
-                grapplingX = this.grappling.x;
-                var wrapperX: Float;
-                wrapperX = this.wrapper.x;
-                sp.x = grapplingX + wrapperX;
-                sp.posChanged = true;
-                var grapplingY: Float;
-                grapplingY = this.grappling.y;
-                var wrapperY: Float;
-                wrapperY = this.wrapper.y;
-                sp.y = grapplingY + wrapperY;
-                sp.posChanged = true;
+                sp.x = this.grappling.x + this.wrapper.x;
+                sp.y = this.grappling.y + this.wrapper.y;
                 sp.scaleX = this.grappling.scaleX;
-                sp.posChanged = true;
                 sp.scaleY = this.grappling.scaleY;
                 sp.alpha = 0.5;
-                sp.posChanged = true;
                 sp.rotation = this.grappling.rotation;
             }
             for (o1 in this.onions) {

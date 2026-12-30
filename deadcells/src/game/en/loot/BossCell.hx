@@ -13,9 +13,7 @@ import libs.misc.Bresenham;
 
 class BossCell extends en.Loot {
     public static var __eclids: Array<Int> = [13790, 35645, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.BossCell);
-
-    public var item: tool.InventItem;
+    @:s public var item: tool.InventItem;
     public var c: Pkg_libs_Cooldown_BossCell;
 
     public function new(lvl: pr.Level, x: Int, y: Int, k: String) {
@@ -28,7 +26,7 @@ class BossCell extends en.Loot {
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;
         }
-        this.floating = true;
+        @:bypassAccessor this.floating = true;
         this.tailColor = 16749082;
         this.magnetMaxDurationS = 1.0;
         this.activationPriority = 9.0;
@@ -46,7 +44,7 @@ class BossCell extends en.Loot {
         this.isAlwaysUpdated = true;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, k: String): en.loot.BossCell {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, k: String): en.loot.BossCell {
         var e: en.loot.BossCell = new en.loot.BossCell(lvl, x, y, k);
         e.init();
         return e;
@@ -455,27 +453,21 @@ class BossCell extends en.Loot {
     public override function postUpdate(): Void {
         super.postUpdate();
         var cRoot: h2d.Layers = this.c.root;
-        cRoot.posChanged = true;
         cRoot.x = (this.cx + this.xr) * 24.0;
         var cRoot2: h2d.Layers = this.c.root;
         var var32: Float = (this.cy + this.yr) * 24.0 - 16.0 + 3.0 * Math.cos(pr.Game.ME.ftime * 0.03);
-        cRoot2.posChanged = true;
         cRoot2.y = var32;
         this.c.root.set_visible(this.visible);
         var cRoot3: h2d.Layers = this.c.root;
         var var44: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
-        cRoot3.posChanged = true;
         cRoot3.scaleX = var44;
-        cRoot3.posChanged = true;
         cRoot3.scaleY = var44;
         if (this.cd.fastCheck.exists(413138944)) {
             var cRoot4: h2d.Layers = this.c.root;
             var var62: Float = cRoot4.x + Math.random() * 2.0 * (Std.random(2) * 2 - 1);
-            cRoot4.posChanged = true;
             cRoot4.x = var62;
             var cRoot5: h2d.Layers = this.c.root;
             var var78: Float = cRoot5.y + Math.random() * 2.0 * (Std.random(2) * 2 - 1);
-            cRoot5.posChanged = true;
             cRoot5.y = var78;
         }
     }
@@ -605,28 +597,6 @@ class BossCell extends en.Loot {
         return en.loot.BossCell.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.loot.BossCell.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.item);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.loot.BossCell.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-    }
-
-    public static function __anon_26607(): Void {
+    @:generated public static function __anon_26607(): Void {
     }
 }

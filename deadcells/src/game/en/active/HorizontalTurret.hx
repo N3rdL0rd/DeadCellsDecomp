@@ -7,14 +7,13 @@ import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.Weapon;
 import en.Active;
 class HorizontalTurret extends en.active.Turret {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.active.HorizontalTurret);
-    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.HorizontalTurret {
+    @:generated public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.HorizontalTurret {
         var e: en.active.HorizontalTurret = new en.active.HorizontalTurret(h, cx, cy, i);
         e.init();
         return e;
     }
 
-    public var rangeCase: Int;
+    @:s public var rangeCase: Int;
     public var bow0: HSprite;
     public var bow1: HSprite;
 
@@ -26,10 +25,10 @@ class HorizontalTurret extends en.active.Turret {
         this.set_rightBow(false);
     }
 
-    public static var __eclids: Array<Int> = [39015, 41031, 30318, 38538];
+    @:generated public static var __eclids: Array<Int> = [39015, 41031, 30318, 38538];
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "horizontalTurret", 0.5, 0.5, null, null, null, null);
@@ -89,7 +88,7 @@ class HorizontalTurret extends en.active.Turret {
         var bow12: HSprite = this.bow1;
         bow12.posChanged = true;
         bow02.posChanged = true;
-        bow02.scaleY = bow12.scaleY = 0.0;
+        @:bypassAccessor bow02.scaleY = @:bypassAccessor bow12.scaleY = 0.0;
     }
 
     public override function onOutOfGameChange(): Void {
@@ -199,7 +198,7 @@ class HorizontalTurret extends en.active.Turret {
         super.shoot(e);
         this.subShoot(e, 1.0);
         var delayer2: Delayer = this.delayer;
-        var var6: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var6: Rows.ItemRow2;
         if (this.item == null) {
             var6 = null;
         } else {
@@ -267,7 +266,7 @@ class HorizontalTurret extends en.active.Turret {
         var var239: String;
         var var148: Float;
         var var178: Float;
-        var var46: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var46: Rows.ItemRow2;
         var var274: Float;
         var var317: Float;
         if (e == null) {
@@ -277,24 +276,20 @@ class HorizontalTurret extends en.active.Turret {
         if (sdir == -1) {
             this.set_leftBow(true);
             var bow02: HSprite = this.bow0;
-            bow02.posChanged = true;
             bow02.scaleX = 0.5;
             var bow03: HSprite = this.bow0;
-            bow03.posChanged = true;
             bow03.scaleY += 0.5;
         }
         if (sdir == 1) {
             this.set_rightBow(true);
             var bow12: HSprite = this.bow1;
-            bow12.posChanged = true;
             bow12.scaleX = 0.5;
             var bow13: HSprite = this.bow1;
-            bow13.posChanged = true;
             bow13.scaleY += 0.5;
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(413138944, 0.2 * this.cd.baseFps, false);
-        var var20: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var20: Rows.ItemRow2;
         if (this.item == null) {
             var20 = null;
         } else {
@@ -439,103 +434,35 @@ class HorizontalTurret extends en.active.Turret {
         super.postUpdate();
         var d: Float = (this.cd.fastCheck.exists(413138944) ? -(Math.random() * 2.0) : 0.0);
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.y += d;
         var bow02: HSprite = this.bow0;
         var var20: Float = this.get_shootX() - 10.0;
         var var22: Float = this.get_shootY() + d;
-        bow02.posChanged = true;
         bow02.x = var20;
-        bow02.posChanged = true;
         bow02.y = var22;
         var bow03: HSprite = this.bow0;
-        bow03.posChanged = true;
         bow03.rotation = 3.14;
         var bow04: HSprite = this.bow0;
-        bow04.posChanged = true;
-        var scaleX2: Float = bow04.scaleX;
-        var var34: Float = (1.0 - this.bow0.scaleX) * 0.6;
-        bow04.scaleX = scaleX2 + var34;
+        bow04.scaleX += ((1.0 - this.bow0.scaleX) * 0.6);
         var bow05: HSprite = this.bow0;
         var scaleY2: Float = bow05.scaleY;
         var var43: Float = (this.get_leftBow() ? (1.0 - this.bow0.scaleY) * 0.5 : (0.0 - this.bow0.scaleY) * 0.35);
-        bow05.posChanged = true;
         bow05.scaleY = scaleY2 + var43;
         var bow12: HSprite = this.bow1;
         var var54: Float = this.get_shootX() + 10.0;
         var var56: Float = this.get_shootY() + d;
-        bow12.posChanged = true;
         bow12.x = var54;
-        bow12.posChanged = true;
         bow12.y = var56;
         var bow13: HSprite = this.bow1;
-        bow13.posChanged = true;
-        var scaleX3: Float = bow13.scaleX;
-        var var67: Float = (1.0 - this.bow1.scaleX) * 0.5;
-        bow13.scaleX = scaleX3 + var67;
+        bow13.scaleX += ((1.0 - this.bow1.scaleX) * 0.5);
         var bow14: HSprite = this.bow1;
         var scaleY3: Float = bow14.scaleY;
         var var72: Int = (this.get_rightBow() ? 1 : 0);
-        bow14.posChanged = true;
-        var bow1ScaleY: Float = this.bow1.scaleY;
-        bow14.scaleY = scaleY3 + (var72 - bow1ScaleY) * 0.5;
+        bow14.scaleY = scaleY3 + (var72 - this.bow1.scaleY) * 0.5;
         var bow15: HSprite = this.bow1;
         var scaleY4: Float = bow15.scaleY;
         var var88: Float = (this.get_rightBow() ? (1.0 - this.bow1.scaleY) * 0.5 : (0.0 - this.bow1.scaleY) * 0.35);
-        bow15.posChanged = true;
         bow15.scaleY = scaleY4 + var88;
-    }
-
-    public override function getCLID(): Int {
-        return en.active.HorizontalTurret.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var rangeCase2: Int = this.rangeCase;
-        if (rangeCase2 >= 0 && rangeCase2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = rangeCase2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), rangeCase2);
-            @:privateAccess out4.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("rangeCase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.active.HorizontalTurret.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var8: Int = __ctx.input.get(__ctx.inPos++);
-        if (var8 == 128) {
-            var8 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.rangeCase = var8;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

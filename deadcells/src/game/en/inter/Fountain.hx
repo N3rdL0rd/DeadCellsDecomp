@@ -15,13 +15,11 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Color;
 class Fountain extends en.Interactive {
     public static var __eclids: Array<Int> = [18807, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Fountain);
-
-    public var used: Bool;
+    @:s public var used: Bool;
     public var liquidFX: HSprite;
     public var darkCol: Int;
-    public var darkPow: Float;
-    public var broken: Bool;
+    @:s public var darkPow: Float;
+    @:s public var broken: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, broken: Bool) {
         super(lvl, x, y);
@@ -74,7 +72,7 @@ class Fountain extends en.Interactive {
         var var118: Null<Float> = 0.238;
         var var120: Null<Float> = 1.0;
         var rtSpriteSmooth25: Null<Bool> = null;
-        var rtSpriteParent25: h2d.Object<Dynamic> = null;
+        var rtSpriteParent25: h2d.Object = null;
         if (var120 == null) {
             var120 = 0.0;
         }
@@ -100,11 +98,9 @@ class Fountain extends en.Interactive {
         this._level.scroller.addChildAt(this.liquidFX, Const.DP_ROOM_BACK);
         var liquidFX2: HSprite = this.liquidFX;
         var var141: Float = Std.int((this.cx + this.xr) * 24.0 - 38.0);
-        liquidFX2.posChanged = true;
         liquidFX2.x = var141;
         var liquidFX3: HSprite = this.liquidFX;
         var var151: Float = Std.int((this.cy + this.yr) * 24.0);
-        liquidFX3.posChanged = true;
         liquidFX3.y = var151;
         this.liquidFX.blendMode = h2d.BlendMode.Add;
         this.liquidFX.get_anim().genSpeed = 0.25;
@@ -314,7 +310,7 @@ class Fountain extends en.Interactive {
                     byCd = by.cd;
                     var byCd2: tool.Cooldown;
                     byCd2 = by.cd;
-                    var get2: tool.Cooldown.CdInst;
+                    var get2: tool.Cooldown.ToolCdInst;
                     get2 = by.cd.fastCheck.get(226492416);
                     var var48: Float = (get2 == null ? 0.0 : get2.frames);
                     byCd._setF(226492416, var48 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
@@ -382,63 +378,4 @@ class Fountain extends en.Interactive {
         return en.inter.Fountain.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.Fountain.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.used ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var darkPow2: Float = this.darkPow;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), darkPow2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, darkPow2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var var41: Int = (this.broken ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out4.b);
-        var pos3: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos3 + 1;
-        b3[pos3] = var41;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("used");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("darkPow");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("broken");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.Fountain.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.used = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.darkPow = float;
-        this.broken = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

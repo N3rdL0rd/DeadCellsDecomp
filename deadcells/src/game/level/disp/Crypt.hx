@@ -403,10 +403,10 @@ class Crypt extends BiomeDisp {
     public override function clear(): Void {
         super.clear();
         if (this.sbAlcovesTorches != null) {
-            var sbAlcovesTorchesChildren: Array<h2d.Object<Dynamic>> = cast this.sbAlcovesTorches.children;
+            var sbAlcovesTorchesChildren: Array<h2d.Object> = cast this.sbAlcovesTorches.children;
             var length2: Int = sbAlcovesTorchesChildren.length;
             for (var6 in 0...length2) {
-                var e: h2d.Object<Dynamic>;
+                var e: h2d.Object;
                 e = sbAlcovesTorchesChildren[var6];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);

@@ -8,16 +8,13 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class BlobbySpit extends en.Bullet {
     public static var __eclids: Array<Int> = [55061, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.BlobbySpit);
-
     public var trailColor1: Int;
     public var trailColor2: Int;
-    public var rotation: Float;
+    public var rotation: Float = 0.0;
     public var subSpr: Array<HSprite>;
 
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float, customSfxName: String) {
         var customSfx: hxd.res.Sound;
-        this.rotation = 0.0;
         super(from, atk, ang, spd, null);
         this.radius = 12.0;
         if (customSfxName != null && customSfxName.length > 0) {
@@ -43,7 +40,7 @@ class BlobbySpit extends en.Bullet {
         {
             var assetsGameElements2: SpriteLib = Assets.gameElements;
             var rtSpriteRandom10: ((Int) -> Int) = Std.random;
-            var rtSpriteParent20: h2d.Object<Dynamic> = null;
+            var rtSpriteParent20: h2d.Object = null;
             var frameZero: Int = 0;
             if (frameZero < 0 || !assetsGameElements2.groups.exists("bodyPart") || frameZero >= (assetsGameElements2.groups.get("bodyPart") : LibGroup).frames.length) {
                 throw "Unknown group " + "bodyPart";
@@ -81,12 +78,9 @@ class BlobbySpit extends en.Bullet {
             subColor.y = (var9 >> 8 & 255) / 255.0;
             subColor.z = (var9 & 255) / 255.0;
             subColor.w = (var9 >>> 24) / 255.0;
-            sub.posChanged = true;
             sub.scaleX = 1.8;
-            sub.posChanged = true;
             sub.scaleY = 1.8;
             var var174: Float = Math.PI * Std.random(10) * 0.2;
-            sub.posChanged = true;
             sub.rotation = var174;
             sub.alpha = 1.0;
             this.subSpr.push(sub);
@@ -94,7 +88,7 @@ class BlobbySpit extends en.Bullet {
         {
             var assetsGameElements3: SpriteLib = Assets.gameElements;
             var rtSpriteRandom58: ((Int) -> Int) = Std.random;
-            var rtSpriteParent68: h2d.Object<Dynamic> = null;
+            var rtSpriteParent68: h2d.Object = null;
             var rtSpriteZero58: Int = 0;
             if (rtSpriteZero58 < 0 || !assetsGameElements3.groups.exists("bodyPart") || rtSpriteZero58 >= (assetsGameElements3.groups.get("bodyPart") : LibGroup).frames.length) {
                 throw "Unknown group " + "bodyPart";
@@ -132,12 +126,9 @@ class BlobbySpit extends en.Bullet {
             sub1Color.y = (var235 >> 8 & 255) / 255.0;
             sub1Color.z = (var235 & 255) / 255.0;
             sub1Color.w = (var235 >>> 24) / 255.0;
-            sub1.posChanged = true;
             sub1.scaleX = 1.8;
-            sub1.posChanged = true;
             sub1.scaleY = 1.8;
             var var268: Float = Math.PI * Std.random(10) * 0.2;
-            sub1.posChanged = true;
             sub1.rotation = var268;
             sub1.alpha = 1.0;
             this.subSpr.push(sub1);
@@ -178,15 +169,11 @@ class BlobbySpit extends en.Bullet {
         super.postUpdate();
         this.rotation += (this.dx + this.bdx) * 0.2 * super.get_tmod();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation = this.rotation;
         for (sub in this.subSpr) {
-            sub.posChanged = true;
             sub.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
-            sub.posChanged = true;
             sub.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
             var var56: Float = sub.rotation + (this.dx + this.bdx) * 0.3 * super.get_tmod();
-            sub.posChanged = true;
             sub.rotation = var56;
         }
         var cd: tool.Cooldown = this.cd;
@@ -199,16 +186,4 @@ class BlobbySpit extends en.Bullet {
         return en.bu.BlobbySpit.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.bu.BlobbySpit.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.rotation = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

@@ -7,8 +7,6 @@ import level.Room;
 import libs.heaps.slib.HSprite;
 
 class AlucardIntroRoom extends LoreManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(AlucardIntroRoom);
-
     public function new(l: pr.Level, r: Room) {
         super(l, r);
     }
@@ -39,9 +37,5 @@ class AlucardIntroRoom extends LoreManager {
 
     public override function onCreateExaminable(custId: String, exam: en.inter.Examinable): Bool {
         return !(custId == "alucoffin" && cast(pr.Game.ME.user.story.getNpcProgress(NpcId.AlucardNpc), Int) > 0);
-    }
-
-    public override function getCLID(): Int {
-        return AlucardIntroRoom.__clid;
     }
 }

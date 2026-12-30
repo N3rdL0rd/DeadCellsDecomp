@@ -5,8 +5,6 @@ import level.LevelAudio;
 
 class LanternSoulBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [2958, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.LanternSoulBullet);
-
     public var soul: en.SmallSoul;
     public var colorTail: Int;
     public var colorLight: Int;
@@ -63,9 +61,5 @@ class LanternSoulBullet extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.LanternSoulBullet.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.LanternSoulBullet.__clid;
     }
 }

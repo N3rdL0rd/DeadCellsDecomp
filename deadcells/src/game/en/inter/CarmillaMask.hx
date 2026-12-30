@@ -23,12 +23,9 @@ enum __ClosureCtx_9656 {
 
 class CarmillaMask extends en.Interactive {
     public static var __eclids: Array<Int> = [12763, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.CarmillaMask);
-
-    public var activated: Bool;
+    @:s public var activated: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.activated = false;
         super(lvl, x, y);
         super.initLife(1000.0, null);
         this.ignoreDetection = true;
@@ -74,7 +71,7 @@ class CarmillaMask extends en.Interactive {
         var blood: HSprite;
         if (var47) {
             var rtSpriteSmooth21: Null<Bool> = null;
-            var spr2: h2d.Object<Dynamic> = this.spr;
+            var spr2: h2d.Object = this.spr;
             blood = new HSprite(loreAtlas, "carmillaPixelAnim_noblood", 0, null);
             if (spr2 != null) {
                 spr2.addChild(blood);
@@ -89,7 +86,7 @@ class CarmillaMask extends en.Interactive {
             }
         } else {
             var rtSpriteSmooth35: Null<Bool> = null;
-            var spr3: h2d.Object<Dynamic> = this.spr;
+            var spr3: h2d.Object = this.spr;
             blood = new HSprite(loreAtlas, "carmillaPixelAnim", 0, null);
             if (spr3 != null) {
                 spr3.addChild(blood);
@@ -130,9 +127,7 @@ class CarmillaMask extends en.Interactive {
         gc.cm.__add(function(): Void {
             var var1: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             var var20: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            blood.posChanged = true;
             blood.x = var1;
-            blood.posChanged = true;
             blood.y = var20;
         }, 0, null);
         gc.cm.__add(function(): Void {
@@ -200,7 +195,7 @@ class CarmillaMask extends en.Interactive {
             }
             var blood: HSprite;
             if (var51) {
-                var spr2: h2d.Object<Dynamic>;
+                var spr2: h2d.Object;
                 spr2 = this.spr;
                 var smooth: Null<Bool> = null;
                 var b: HSprite = new HSprite(loreAtlas, "carmillaPixelAnim_noblood", 0, null);
@@ -218,7 +213,7 @@ class CarmillaMask extends en.Interactive {
                     blood.smooth = smooth;
                 }
             } else {
-                var spr3: h2d.Object<Dynamic>;
+                var spr3: h2d.Object;
                 spr3 = this.spr;
                 var smooth2: Null<Bool> = null;
                 var b2: HSprite = new HSprite(loreAtlas, "carmillaPixelAnim", 0, null);
@@ -242,9 +237,7 @@ class CarmillaMask extends en.Interactive {
             bloodPivot3.usingFactor = true;
             bloodPivot3.isUndefined = false;
             blood.setFrame(blood.group.frames.length - 1);
-            blood.posChanged = true;
             blood.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
-            blood.posChanged = true;
             blood.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
             this._level.scroller.addChildAt(blood, Const.DP_ROOM_BACK_DECO);
             this.startBloodLoop(loreAtlas);
@@ -267,7 +260,7 @@ class CarmillaMask extends en.Interactive {
         }
         var blood: HSprite;
         if (var38) {
-            var spr2: h2d.Object<Dynamic> = this.spr;
+            var spr2: h2d.Object = this.spr;
             var smooth: Null<Bool> = null;
             blood = new HSprite(loreAtlas, "carmillaPixelAnimLoop_noblood", 0, null);
             if (spr2 != null) {
@@ -283,7 +276,7 @@ class CarmillaMask extends en.Interactive {
             }
             blood.get_anim().play("carmillaPixelAnimLoop_noblood", 99999, null);
         } else {
-            var spr3: h2d.Object<Dynamic> = this.spr;
+            var spr3: h2d.Object = this.spr;
             var smooth2: Null<Bool> = null;
             blood = new HSprite(loreAtlas, "carmillaPixelAnimLoop", 0, null);
             if (spr3 != null) {
@@ -305,9 +298,7 @@ class CarmillaMask extends en.Interactive {
         bloodPivot3.usingFactor = true;
         bloodPivot3.isUndefined = false;
         blood.get_anim().stack[0].speed = 0.1;
-        blood.posChanged = true;
         blood.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
-        blood.posChanged = true;
         blood.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
         this._level.scroller.addChildAt(blood, Const.DP_ROOM_BACK_DECO);
     }
@@ -321,68 +312,31 @@ class CarmillaMask extends en.Interactive {
         return en.inter.CarmillaMask.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.CarmillaMask.__clid;
+    @:generated public static function __anon_23431(): Void {
     }
 
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.activated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
+    @:generated public static function __anon_23433(): Void {
     }
 
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("activated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.CarmillaMask.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.activated = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.activated = __ctx.input.get(__ctx.inPos++) != 0;
-    }
-
-    public static function __anon_23431(): Void {
-    }
-
-    public static function __anon_23433(): Void {
-    }
-
-    public static function __anon_23436(loreAtlas: __ClosureCtx_9652): Void {
+    @:generated public static function __anon_23436(loreAtlas: __ClosureCtx_9652): Void {
         (switch (loreAtlas) { case __ClosureCtx_9652.Ctx(_, __param, _): __param; }).get_anim().stack[0].onEnd = () -> (switch (loreAtlas) { case __ClosureCtx_9652.Ctx(_, _, __param): __param; }).startBloodLoop((switch (loreAtlas) { case __ClosureCtx_9652.Ctx(__param, _, _): __param; }));
     }
 
-    public static function __anon_23438(blood: __ClosureCtx_9654): Void {
+    @:generated public static function __anon_23438(blood: __ClosureCtx_9654): Void {
         var var1: Float = ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr != null ? (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr.x : ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).cx + (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).xr) * 24.0);
         var var20: Float = ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr != null ? (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).spr.y : ((switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).cy + (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; }).yr) * 24.0);
-        (switch (blood) { case __ClosureCtx_9654.Ctx(__param, _): __param; }).posChanged = true;
         (switch (blood) { case __ClosureCtx_9654.Ctx(__param, _): __param; }).x = var1;
-        (switch (blood) { case __ClosureCtx_9654.Ctx(__param, _): __param; }).posChanged = true;
         (switch (blood) { case __ClosureCtx_9654.Ctx(__param, _): __param; }).y = var20;
     }
 
-    public static function __anon_23439(blood: __ClosureCtx_9654): Void {
+    @:generated public static function __anon_23439(blood: __ClosureCtx_9654): Void {
         (switch (blood) { case __ClosureCtx_9654.Ctx(_, __param): __param; })._level.scroller.addChildAt((switch (blood) { case __ClosureCtx_9654.Ctx(__param, _): __param; }), Const.DP_ROOM_BACK_DECO);
     }
 
-    public static function __anon_23441(): Void {
+    @:generated public static function __anon_23441(): Void {
     }
 
-    public static function __anon_23443(h: __ClosureCtx_9656): Void {
+    @:generated public static function __anon_23443(h: __ClosureCtx_9656): Void {
         var play2: AnimManager = (switch (h) { case __ClosureCtx_9656.Ctx(__param, _): __param; }).spr.get_anim().play("idleHoulala", null, null);
         var var15: Null<Int> = 2;
         if (var15 == null) {
@@ -393,13 +347,13 @@ class CarmillaMask extends en.Interactive {
         play2.onEnd(() -> (switch (h) { case __ClosureCtx_9656.Ctx(_, __param): __param; }).cm.signal("anim"));
     }
 
-    public static function __anon_23447(): Void {
+    @:generated public static function __anon_23447(): Void {
     }
 
-    public static function __anon_23448(h: __ClosureCtx_9656): Void {
+    @:generated public static function __anon_23448(h: __ClosureCtx_9656): Void {
         (switch (h) { case __ClosureCtx_9656.Ctx(__param, _): __param; }).spr.get_anim().play("lookAtHimself", null, null).onEnd(() -> (switch (h) { case __ClosureCtx_9656.Ctx(_, __param): __param; }).cm.signal("anim1"));
     }
 
-    public static function __anon_23450(): Void {
+    @:generated public static function __anon_23450(): Void {
     }
 }

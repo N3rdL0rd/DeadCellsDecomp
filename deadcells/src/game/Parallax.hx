@@ -1,5 +1,5 @@
 // This file has been completely decompiled.
-class Parallax extends h2d.Object<h2d.TileGroup.ScaleGrid> {
+class Parallax extends h2d.Object {
     public var scrollX: Float;
     public var scrollY: Float;
     public var bounds: h2d.col.Bounds;
@@ -8,7 +8,7 @@ class Parallax extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     public var vhei: Float;
     public var limitBounds: h2d.col.Bounds;
 
-    public function new(bounds: h2d.col.Bounds, viewport: Viewport, p: h2d.Object<Dynamic>, limitBounds: h2d.col.Bounds) {
+    public function new(bounds: h2d.col.Bounds, viewport: Viewport, p: h2d.Object, limitBounds: h2d.col.Bounds) {
         super(p);
         this.scrollX = 1.0;
         this.scrollY = 1.0;
@@ -30,10 +30,10 @@ class Parallax extends h2d.Object<h2d.TileGroup.ScaleGrid> {
         if (this.limitBounds == null) {
             var var12: Int = Math.round((x1 - x0) * this.scrollX + x0);
             this.posChanged = true;
-            this.x = var12;
+            @:bypassAccessor this.x = var12;
             var var45: Int = Math.round((y1 - y0) * this.scrollY + y0);
             this.posChanged = true;
-            this.y = var45;
+            @:bypassAccessor this.y = var45;
         } else {
             var var53: Float = Math.round((x1 - x0) * this.scrollX + x0);
             var limitBoundsXMin: Float = this.limitBounds.xMin;
@@ -49,7 +49,7 @@ class Parallax extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     var16 = var53;
                 }
             }
-            this.x = var16;
+            @:bypassAccessor this.x = var16;
             var var63: Float = Math.round((y1 - y0) * this.scrollY + y0);
             var limitBoundsYMin: Float = this.limitBounds.yMin;
             var limitBoundsYMax: Float = this.limitBounds.yMax;
@@ -64,13 +64,13 @@ class Parallax extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     var69 = var63;
                 }
             }
-            this.y = var69;
+            @:bypassAccessor this.y = var69;
         }
         super.calcAbsPos();
         this.posChanged = true;
-        this.x = x1;
+        @:bypassAccessor this.x = x1;
         this.posChanged = true;
-        this.y = y1;
+        @:bypassAccessor this.y = y1;
         this.posChanged = oldPosChanged;
     }
 }

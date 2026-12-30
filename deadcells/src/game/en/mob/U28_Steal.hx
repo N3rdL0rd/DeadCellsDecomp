@@ -17,35 +17,29 @@ enum __ClosureCtx_14288 {
 }
 
 enum __ClosureCtx_14290 {
-    Ctx(arg0: en.mob.U28_Steal, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; });
+    Ctx(arg0: en.mob.U28_Steal, arg1: Rows.MobSkillRow);
 }
 
 class U28_Steal extends en.Mob {
     public static var __eclids: Array<Int> = [17725, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.U28_Steal);
-
     public var jumpBack: OldSkill;
     public var jumpIn: OldSkill;
     public var runSkl: tool.skill.OldMobSkill;
-    public var nextIsJumpBack: Bool;
-    public var jumpInDir: Int;
-    public var comboHit: Bool;
-    public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
+    public var nextIsJumpBack: Bool = false;
+    public var jumpInDir: Int = 0;
+    public var comboHit: Bool = false;
+    @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var teleJump: tool.skill.mobSkill.TeleJump;
-    public var onGoldPile: Bool;
+    public var onGoldPile: Bool = false;
     public var goldPile: en.inter.PileOfGold;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.onGoldPile = false;
-        this.comboHit = false;
-        this.jumpInDir = 0;
-        this.nextIsJumpBack = false;
         super(lvl, x, y, "U28_Steal", dmgTier, lifeTier);
         this.hei = 48.0;
         this.radius = 16.32;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.U28_Steal {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.U28_Steal {
         var e: en.mob.U28_Steal = new en.mob.U28_Steal(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -119,7 +113,7 @@ class U28_Steal extends en.Mob {
             this.spr.get_anim().play("teleportStart", null, null).stopOnLastFrame();
             teleJumpExec(__lam0);
         };
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("run");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("run");
         this.runSkl = super.createOldMobSkill(inf);
         this.runSkl.dynOnChargeStart = function() {
         this.cancelChain();
@@ -140,7 +134,7 @@ class U28_Steal extends en.Mob {
             this.runSkl.playReleaseSfx(null, null);
             this._level.fx.dispShockWave(this.get_headX(), this.get_headY(), 24.0, cast 1, 0.15);
         };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("cc");
         var atkCCJump: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atkCCJump.addFrontCircle(inf1.radius, false, null);
         atkCCJump.canUse = function(): Bool {
@@ -199,7 +193,7 @@ class U28_Steal extends en.Mob {
         }
         return;
     };
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccWithoutRun");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("ccWithoutRun");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk.addFrontCircle(inf2.radius, false, null);
         atk.canUse = () -> {
@@ -259,7 +253,7 @@ class U28_Steal extends en.Mob {
         }
         return;
     };
-        var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc2");
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("cc2");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk1.addFrontCircle(inf3.radius, false, null);
         atk1.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
@@ -313,7 +307,7 @@ class U28_Steal extends en.Mob {
         }
         return;
     };
-        var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc3");
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("cc3");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk2.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
         atk2.addFrontCircle(inf4.radius, false, null);
@@ -397,7 +391,7 @@ class U28_Steal extends en.Mob {
         }
         return;
     };
-        var inf5: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jumpOut");
+        var inf5: Rows.MobSkillRow = super.getOldSkillInfos("jumpOut");
         this.jumpBack = new OldSkill(inf5.id, this, (inf) -> {
         var var13: LevelMap;
         var var95: LevelMap;
@@ -415,7 +409,7 @@ class U28_Steal extends en.Mob {
         this.setAffectS(63, 0.6);
         var cd2: tool.Cooldown = this.cd;
         var var161: Float = Math.ffloor(0.8 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(618659840);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(618659840);
         if (get2 == null || !(var161 < get2.frames) || !false) {
             if (var161 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -427,7 +421,7 @@ class U28_Steal extends en.Mob {
                 if (get2 != null) {
                     get2.frames = var161;
                 } else {
-                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(618659840, var161);
+                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(618659840, var161);
                     cd2.fastCheck.set(618659840, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -445,7 +439,7 @@ class U28_Steal extends en.Mob {
             if (this.onDirChange != null && this.dir != var19) {
                 this.onDirChange(var19);
             }
-            this.dir = var19;
+            @:bypassAccessor this.dir = var19;
         }
     };
         this.jumpBack.dynOnInterrupt = function(r: Float) {
@@ -455,12 +449,12 @@ class U28_Steal extends en.Mob {
             if (this.onDirChange != null && this.dir != var20) {
                 this.onDirChange(var20);
             }
-            this.dir = var20;
+            @:bypassAccessor this.dir = var20;
         }
     };
         this.jumpBack.useSoundsFromMob(inf5);
         this.jumpBack.setTimers(inf5.charge, inf5.coolDown, null);
-        var inf6: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jumpIn");
+        var inf6: Rows.MobSkillRow = super.getOldSkillInfos("jumpIn");
         this.jumpIn = new OldSkill(inf6.id, this, (inf) -> {
         var var15: Bool;
         this.cd._unsetK(1744830464);
@@ -1191,43 +1185,13 @@ class U28_Steal extends en.Mob {
         return en.mob.U28_Steal.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.U28_Steal.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.jumpData);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("jumpData");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.skill.mobSkill.TeleJumpData"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.U28_Steal.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.nextIsJumpBack = false;
-        this.jumpInDir = 0;
-        this.comboHit = false;
-        this.onGoldPile = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.jumpData = (cast __ctx.getRef(tool.skill.mobSkill.TeleJump.TeleJumpData, tool.skill.mobSkill.TeleJump.TeleJumpData.__clid) : tool.skill.mobSkill.TeleJump.TeleJumpData);
-    }
-
-    public static function __anon_28865(arg0: __ClosureCtx_14288, teleJumpExec: Float): Void {
+    @:generated public static function __anon_28865(arg0: __ClosureCtx_14288, teleJumpExec: Float): Void {
         (switch (arg0) { case __ClosureCtx_14288.Ctx(__param, _): __param; }).cancelChain();
         (switch (arg0) { case __ClosureCtx_14288.Ctx(__param, _): __param; }).spr.get_anim().play("teleportStart", null, null).stopOnLastFrame();
         (switch (arg0) { case __ClosureCtx_14288.Ctx(_, __param): __param; })(teleJumpExec);
     }
 
-    public static function __anon_28868(arg0: __ClosureCtx_14290, inf: Float): Void {
+    @:generated public static function __anon_28868(arg0: __ClosureCtx_14290, inf: Float): Void {
         var cd2: tool.Cooldown = (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).cd;
         cd2._setF(1744830464, (switch (arg0) { case __ClosureCtx_14290.Ctx(_, __param): __param; }).coolDown * (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).cd.baseFps, false);
         (switch (arg0) { case __ClosureCtx_14290.Ctx(__param, _): __param; }).runSkl.playReleaseSfx(null, null);

@@ -5,18 +5,15 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 
 class DookuBatManager extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.DookuBatManager);
-    public static var __eclids: Array<Int> = [10412, 38538];
+    @:generated public static var __eclids: Array<Int> = [10412, 38538];
 
-    public var hero: en.Hero;
+    @:s public var hero: en.Hero;
     public var batBatch: HSpriteBatch;
     public var POOL: Array<en.bu.DookuBatBullet>;
-    public var CURIDX: Int;
-    public var SIZE: Int;
+    public var CURIDX: Int = 0;
+    public var SIZE: Int = 400;
 
     public function new(lvl: pr.Level) {
-        this.SIZE = 400;
-        this.CURIDX = 0;
         super(lvl, 1, 1);
         this.radius = 0.0;
         this.isAlwaysUpdated = true;
@@ -114,34 +111,6 @@ class DookuBatManager extends Entity {
 
     public override function canApplyRepelling(): Bool {
         return false;
-    }
-
-    public override function getCLID(): Int {
-        return en.DookuBatManager.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.hero);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("hero");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.Hero"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.DookuBatManager.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.CURIDX = 0;
-        this.SIZE = 400;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.hero = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

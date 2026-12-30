@@ -10,10 +10,8 @@ import shader.DefLighted;
 import shader.NormalMap;
 class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
     public static var __eclids: Array<Int> = [50608, 62601, 3929, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.zdoor.CliffEnigmaZDoor);
-
-    public var runes: en.inter.zdoor.CliffRuneCombo;
-    public var correctFound: Bool;
+    @:s public var runes: en.inter.zdoor.CliffRuneCombo;
+    @:s public var correctFound: Bool;
     public var hsRune1: HSprite;
     public var hsRune2: HSprite;
 
@@ -114,9 +112,7 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         this.hsRune1 = hSprite2;
         this._level.scroller.addChildAt(this.hsRune1, Const.DP_ROOM_MAIN_FX);
         var hsRune12: HSprite = this.hsRune1;
-        hsRune12.posChanged = true;
         hsRune12.x = (this.cx + this.xr) * 24.0 - 12.0;
-        hsRune12.posChanged = true;
         hsRune12.y = (this.cy + this.yr) * 24.0 - 84.0;
         var var134: Null<Int> = 0;
         var var136: Null<Float> = 0.5;
@@ -145,9 +141,7 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         this.hsRune2 = hSprite3;
         this._level.scroller.addChildAt(this.hsRune2, Const.DP_ROOM_MAIN_FX);
         var hsRune22: HSprite = this.hsRune2;
-        hsRune22.posChanged = true;
         hsRune22.x = (this.cx + this.xr) * 24.0 + 12.0;
-        hsRune22.posChanged = true;
         hsRune22.y = (this.cy + this.yr) * 24.0 - 84.0;
         this.updateRunesGlowColor();
     }
@@ -242,38 +236,4 @@ class CliffEnigmaZDoor extends en.inter.zdoor.ChallengeZDoor {
         return en.inter.zdoor.CliffEnigmaZDoor.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.zdoor.CliffEnigmaZDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        hxbit.enumSer.Macros.En_inter_zdoor_CliffRuneCombo.doSerialize(__ctx, this.runes);
-        var var4: Int = (this.correctFound ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("runes");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("en.inter.zdoor.CliffRuneCombo"));
-        schema.fieldsNames.push("correctFound");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.zdoor.CliffEnigmaZDoor.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var __e: en.inter.zdoor.CliffRuneCombo = hxbit.enumSer.Macros.En_inter_zdoor_CliffRuneCombo.doUnserialize(__ctx);
-        this.runes = __e;
-        this.correctFound = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

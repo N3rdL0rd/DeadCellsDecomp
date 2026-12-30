@@ -4,12 +4,9 @@ package tool.vote;
 import libs.data.GetText;
 
 class BecomeChicken extends tool.Cooldown.TwitchVote {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.vote.BecomeChicken);
-
-    public var prevNumVoter: Int;
+    public var prevNumVoter: Int = 0;
 
     public function new() {
-        this.prevNumVoter = 0;
         super();
         this.onlyChoiceCmd = true;
         this.longVoteLabels = true;
@@ -76,16 +73,4 @@ class BecomeChicken extends tool.Cooldown.TwitchVote {
         }
     }
 
-    public override function getCLID(): Int {
-        return tool.vote.BecomeChicken.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.prevNumVoter = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

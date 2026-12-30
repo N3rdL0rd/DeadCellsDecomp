@@ -5,13 +5,11 @@ import libs.data.GetText;
 import tool.Cooldown.Weapon;
 import en.Active;
 class Pokebomb extends en.gr.GrenadeSkill {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.gr.Pokebomb);
-    public static var __eclids: Array<Int> = [37682, 27854, 27931, 38538];
+    @:generated public static var __eclids: Array<Int> = [37682, 27854, 27931, 38538];
 
-    public var prevDir: Int;
+    public var prevDir: Int = 0;
 
     public function new(h: en.Hero, i: tool.InventItem) {
-        this.prevDir = 0;
         super(h, i);
         this.triggerOnTouchOpponent = true;
         var cd2: tool.Cooldown = this.cd;
@@ -53,19 +51,6 @@ class Pokebomb extends en.gr.GrenadeSkill {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(364904448, 0.05 * this.cd.baseFps, false);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.gr.Pokebomb.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.prevDir = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

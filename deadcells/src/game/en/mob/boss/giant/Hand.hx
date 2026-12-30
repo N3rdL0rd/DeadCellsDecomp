@@ -10,11 +10,10 @@ class Hand extends en.mob.boss.giant.HandBase {
     public static var actionDeck2: RandDeck;
     public static var lastAction: en.mob.boss.giant.GHAction;
     public static var N_CONSECUTIVE_STOMPS: Int = 6;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.giant.Hand);
-    public static var __eclids: Array<Int> = [28913, 44164, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [28913, 44164, 32068, 38538];
 
-    public var superCharges: Int;
-    public var consecutiveStompCount: Int;
+    @:s public var superCharges: Int;
+    @:s public var consecutiveStompCount: Int;
 
     public function new(giant: en.mob.boss.Giant, right: Bool, damageTier: Int, lifeTier: Int) {
         super(giant, right, damageTier, lifeTier);
@@ -22,7 +21,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         this.consecutiveStompCount = 0;
     }
 
-    public static function create(giant: en.mob.boss.Giant, right: Bool, damageTier: Int, lifeTier: Int): en.mob.boss.giant.Hand {
+    @:generated public static function create(giant: en.mob.boss.Giant, right: Bool, damageTier: Int, lifeTier: Int): en.mob.boss.giant.Hand {
         var e: en.mob.boss.giant.Hand = new en.mob.boss.giant.Hand(giant, right, damageTier, lifeTier);
         e.init();
         return e;
@@ -245,7 +244,7 @@ class Hand extends en.mob.boss.giant.HandBase {
             }
         }
         if (this.cd.fastCheck.exists(1080033280)) {
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("doubleStomp");
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("doubleStomp");
             this.dy += cast(inf.props.speed, Float);
             if ((this.cy + this.yr) * 24.0 >= (this.giant.combatZoneCYMax - 1 + 1) * 24) {
                 var keepGoing: Bool;
@@ -288,7 +287,7 @@ class Hand extends en.mob.boss.giant.HandBase {
 
     public override function updateStompHell(): Void {
         this.hasGravity = false;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stompHell");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("stompHell");
         if (this.cd.fastCheck.exists(142606336)) {
             if (this.cd.fastCheck.exists(144703488)) {
                 this.dy += cast(inf.props.speed, Float);
@@ -493,7 +492,7 @@ class Hand extends en.mob.boss.giant.HandBase {
         return false;
     }
 
-    public override function doSuperCharge(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, atk: tool.skill.OldMobSkill): Void {
+    public override function doSuperCharge(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
         this.superCharges++;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(20971520, inf.lockAiAfter * this.cd.baseFps, false);
@@ -502,13 +501,13 @@ class Hand extends en.mob.boss.giant.HandBase {
         atk.playReleaseSfx(null, null);
     }
 
-    public override function doBulletHell(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, atk: tool.skill.OldMobSkill): Void {
+    public override function doBulletHell(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
         this.superCharges = 0;
         this.giant.updateSuperCharges(this.right, this.superCharges);
         super.doBulletHell(inf, atk);
     }
 
-    public override function doStompHell(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, atk: tool.skill.OldMobSkill): Void {
+    public override function doStompHell(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
         super.stopMove();
         this.superCharges = 0;
         this.giant.updateSuperCharges(this.right, this.superCharges);
@@ -562,105 +561,19 @@ class Hand extends en.mob.boss.giant.HandBase {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.mob.boss.giant.Hand.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var superCharges2: Int = this.superCharges;
-        if (superCharges2 >= 0 && superCharges2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = superCharges2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), superCharges2);
-            @:privateAccess out4.pos += 4;
-        }
-        var consecutiveStompCount2: Int = this.consecutiveStompCount;
-        if (consecutiveStompCount2 >= 0 && consecutiveStompCount2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = consecutiveStompCount2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), consecutiveStompCount2);
-            @:privateAccess out7.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("superCharges");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("consecutiveStompCount");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.giant.Hand.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var9: Int = __ctx.input.get(__ctx.inPos++);
-        if (var9 == 128) {
-            var9 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.superCharges = var9;
-        var var20: Int = __ctx.input.get(__ctx.inPos++);
-        if (var20 == 128) {
-            var20 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.consecutiveStompCount = var20;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.giant.Hand.__eclids;
     }
 
-    public static function __anon_30279(f: __ClosureCtx_14185): Void {
+    @:generated public static function __anon_30279(f: __ClosureCtx_14185): Void {
         (switch (f) { case __ClosureCtx_14185.Ctx(__param, _, _, _): __param; })((switch (f) { case __ClosureCtx_14185.Ctx(_, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, _, __param): __param; }));
     }
 
-    public static function __anon_30280(f: __ClosureCtx_14185): Void {
+    @:generated public static function __anon_30280(f: __ClosureCtx_14185): Void {
         (switch (f) { case __ClosureCtx_14185.Ctx(__param, _, _, _): __param; })((switch (f) { case __ClosureCtx_14185.Ctx(_, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, _, __param): __param; }));
     }
 
-    public static function __anon_30281(f: __ClosureCtx_14185): Void {
+    @:generated public static function __anon_30281(f: __ClosureCtx_14185): Void {
         (switch (f) { case __ClosureCtx_14185.Ctx(__param, _, _, _): __param; })((switch (f) { case __ClosureCtx_14185.Ctx(_, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, _, __param): __param; }));
     }
 }

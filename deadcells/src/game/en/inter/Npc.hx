@@ -11,13 +11,11 @@ import libs.data.GetText;
 import libs.heaps.slib.AnimManager.SpriteLib;
 class Npc extends en.Interactive {
     public static var __eclids: Array<Int> = [151, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Npc);
-
     public var h: en.Hero;
-    public var progress: Int;
-    public var npcId: NpcId;
-    public var greetDistance: Int;
-    public var requireNoMobAround: Bool;
+    @:s public var progress: Int;
+    @:s public var npcId: NpcId;
+    @:s public var greetDistance: Int;
+    @:s public var requireNoMobAround: Bool;
 
     public function new(lvl: pr.Level, id: NpcId) {
         super(lvl, 0, 0);
@@ -51,7 +49,7 @@ class Npc extends en.Interactive {
             if (this.onDirChange != null && this.dir != var38) {
                 this.onDirChange(var38);
             }
-            this.dir = var38;
+            @:bypassAccessor this.dir = var38;
         }
         var rawMarkers = r.getMarkersOfType("Npc");
         var markers: Array<Marker> = (rawMarkers : Array<Marker>);
@@ -68,11 +66,11 @@ class Npc extends en.Interactive {
         if (m != null) {
             super.setPosCase(r.x + m.cx, r.y + m.cy, null, null);
             if (m.dir != 0) {
-                var var74: Int = ((r.flags.value & 4 != 0 ? -m.dir : m.dir) >= 0 ? 1 : -1);
+                var var74: Int = ((r.flags.toInt() & 4 != 0 ? -m.dir : m.dir) >= 0 ? 1 : -1);
                 if (this.onDirChange != null && this.dir != var74) {
                     this.onDirChange(var74);
                 }
-                this.dir = var74;
+                @:bypassAccessor this.dir = var74;
             }
         } else {
             var pfs: Array<Platform> = r.map.getRoomPlatforms(r.id, false);
@@ -1010,106 +1008,4 @@ class Npc extends en.Interactive {
         return en.inter.Npc.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.Npc.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var progress2: Int = this.progress;
-        if (progress2 >= 0 && progress2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = progress2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), progress2);
-            @:privateAccess out4.pos += 4;
-        }
-        hxbit.enumSer.Macros.NpcId.doSerialize(__ctx, this.npcId);
-        var greetDistance2: Int = this.greetDistance;
-        if (greetDistance2 >= 0 && greetDistance2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = greetDistance2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), greetDistance2);
-            @:privateAccess out7.pos += 4;
-        }
-        var var67: Int = (this.requireNoMobAround ? 1 : 0);
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-            (@:privateAccess out8.__expand(0));
-        }
-        var b6: hl.Bytes = (@:privateAccess out8.b);
-        var pos6: Int = (@:privateAccess out8.pos);
-        @:privateAccess out8.pos = pos6 + 1;
-        b6[pos6] = var67;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("progress");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("npcId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("NpcId"));
-        schema.fieldsNames.push("greetDistance");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("requireNoMobAround");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.Npc.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var11: Int = __ctx.input.get(__ctx.inPos++);
-        if (var11 == 128) {
-            var11 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.progress = var11;
-        var __e: NpcId = hxbit.enumSer.Macros.NpcId.doUnserialize(__ctx);
-        this.npcId = __e;
-        var var22: Int = __ctx.input.get(__ctx.inPos++);
-        if (var22 == 128) {
-            var22 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.greetDistance = var22;
-        this.requireNoMobAround = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

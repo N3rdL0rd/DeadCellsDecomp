@@ -54,8 +54,7 @@ enum __ClosureCtx_15050 {
 }
 
 class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.MamaTick);
-    public static var __eclids: Array<Int> = [14322, 44161, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [14322, 44161, 32068, 38538];
 
     public var rseed: Rand;
     public var battleground: Array<Int>;
@@ -70,41 +69,35 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var shineSpr: HSprite;
     public var mouthSpr: HSprite;
     public var eyeSB: h2d.SpriteBatch;
-    public var eyes: Array<en.mob.boss.mamaTick.TickEye>;
+    public var eyes: Array<en.mob.boss.mamaTick.TickEye> = ([] : Array<en.mob.boss.mamaTick.TickEye>);
     public var sprOffsetX: Float;
     public var sprOffsetY: Float;
     public var leftArm: en.mob.boss.mamaTick.TickArm;
     public var rightArm: en.mob.boss.mamaTick.TickArm;
-    public var furyArms: Array<en.mob.boss.mamaTick.TickArm>;
+    public var furyArms: Array<en.mob.boss.mamaTick.TickArm> = ([] : Array<en.mob.boss.mamaTick.TickArm>);
     public var leftWall: en.mob.boss.mamaTick.TickWall;
     public var rightWall: en.mob.boss.mamaTick.TickWall;
     public var breathRatio: Float;
     public var breathTween: Tween;
-    public var isOnSide: Bool;
+    public var isOnSide: Bool = false;
     public var furiesAtk: Array<tool.skill.OldMobSkill>;
-    public var bossRushModifiers: { var enabled: Bool; var furiesOnEveryPhase: Bool; };
-    public var impaleInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-    public var slashInf: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }>;
-    public var spitInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-    public var changePosInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-    public var changeSideInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-    public var diagoSlashInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-    public var harvestInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    @:s public var bossRushModifiers: { var enabled: Bool; var furiesOnEveryPhase: Bool; };
+    public var impaleInf: Rows.MobSkillRow;
+    public var slashInf: Array<Rows.MobSkillRow>;
+    public var spitInf: Rows.MobSkillRow;
+    public var changePosInf: Rows.MobSkillRow;
+    public var changeSideInf: Rows.MobSkillRow;
+    public var diagoSlashInf: Rows.MobSkillRow;
+    public var harvestInf: Rows.MobSkillRow;
     public var harvestArea: tool.Area;
     public var changePosSfx: hxd.res.Sound;
     public var changeSideSfx: hxd.res.Sound;
     public var furies: Array<(Void -> Void)>;
-    public var furryDone: Bool;
-    public var slashHit: Int;
-    public var isEmerged: Bool;
+    public var furryDone: Bool = false;
+    public var slashHit: Int = 0;
+    public var isEmerged: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.isEmerged = false;
-        this.slashHit = 0;
-        this.furryDone = false;
-        this.isOnSide = false;
-        this.furyArms = ([] : Array<en.mob.boss.mamaTick.TickArm>);
-        this.eyes = ([] : Array<en.mob.boss.mamaTick.TickEye>);
         super(lvl, x, y, "MamaTick", dmgTier, lifeTier);
         this.hei = 26.400000000000002;
         this.radius = 26.400000000000002;
@@ -124,7 +117,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setAffectResist(91, 0.35);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.MamaTick {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.MamaTick {
         var e: en.mob.boss.MamaTick = new en.mob.boss.MamaTick(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -264,9 +257,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         backSprPivot.usingFactor = true;
         backSprPivot.isUndefined = false;
         var backSpr2: HSprite = this.backSpr;
-        backSpr2.posChanged = true;
         backSpr2.x = 0.0;
-        backSpr2.posChanged = true;
         backSpr2.y = 0.0;
         this.sprOffsetX = 0.0;
         this.sprOffsetY = 510.0;
@@ -278,9 +269,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         eyeSocketSprPivot.usingFactor = true;
         eyeSocketSprPivot.isUndefined = false;
         var eyeSocketSpr2: HSprite = this.eyeSocketSpr;
-        eyeSocketSpr2.posChanged = true;
         eyeSocketSpr2.x = 0.0;
-        eyeSocketSpr2.posChanged = true;
         eyeSocketSpr2.y = socketOffset;
         var eyeSocketSpr3: HSprite = this.eyeSocketSpr;
         var var34: h2d.col.IPoint;
@@ -318,7 +307,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         eyeSocketSpr3.rawTile.dx = var34.x;
         eyeSocketSpr3.rawTile.dy = var34.y;
-        eyeSocketSpr3.rawTile.innerTex.set_filter(h3d.mat.Filter.Linear);
+        eyeSocketSpr3.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
         this.eyeSocketSpr.smooth = true;
         this.blinkSocketSpr = new HSprite(Assets.lib.get("atlas/mamaTick.atlas"), "mamaTick_EyeSocket_Closed", 0, this.spr);
         var blinkSocketSprPivot: SpritePivot = this.blinkSocketSpr.pivot;
@@ -327,9 +316,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         blinkSocketSprPivot.usingFactor = true;
         blinkSocketSprPivot.isUndefined = false;
         var blinkSocketSpr2: HSprite = this.blinkSocketSpr;
-        blinkSocketSpr2.posChanged = true;
         blinkSocketSpr2.x = 0.0;
-        blinkSocketSpr2.posChanged = true;
         blinkSocketSpr2.y = socketOffset;
         this.blinkSocketSpr.set_visible(false);
         this.hitSocketSpr = new HSprite(Assets.lib.get("atlas/mamaTick.atlas"), "mamaTick_EyeSocket_Hit", 0, this.spr);
@@ -339,9 +326,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         hitSocketSprPivot.usingFactor = true;
         hitSocketSprPivot.isUndefined = false;
         var hitSocketSpr2: HSprite = this.hitSocketSpr;
-        hitSocketSpr2.posChanged = true;
         hitSocketSpr2.x = 0.0;
-        hitSocketSpr2.posChanged = true;
         hitSocketSpr2.y = socketOffset;
         this.hitSocketSpr.set_visible(false);
         var backSpr3: HSprite = this.backSpr;
@@ -381,7 +366,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         backSpr3.rawTile.dx = var200.x;
         backSpr3.rawTile.dy = var200.y;
         this.eyeSB = new h2d.SpriteBatch(backSpr3.rawTile, this.spr);
-        this.eyeSB.tile.innerTex.set_filter(h3d.mat.Filter.Linear);
+        this.eyeSB.tile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
         this.eyeSB.smooth = true;
         this.eyeSB.hasRotationScale = true;
         this.shineSpr = new HSprite(Assets.lib.get("atlas/mamaTick.atlas"), "mamaTick_EyeShine", 0, this.spr);
@@ -391,9 +376,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         shineSprPivot.usingFactor = true;
         shineSprPivot.isUndefined = false;
         var shineSpr2: HSprite = this.shineSpr;
-        shineSpr2.posChanged = true;
         shineSpr2.x = 0.0;
-        shineSpr2.posChanged = true;
         shineSpr2.y = 0.0;
         this.frontSpr = new HSprite(Assets.lib.get("atlas/mamaTick.atlas"), "mamaTick_Body", 1, this.spr);
         var frontSprPivot: SpritePivot = this.frontSpr.pivot;
@@ -402,9 +385,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         frontSprPivot.usingFactor = true;
         frontSprPivot.isUndefined = false;
         var frontSpr2: HSprite = this.frontSpr;
-        frontSpr2.posChanged = true;
         frontSpr2.x = 0.0;
-        frontSpr2.posChanged = true;
         frontSpr2.y = 0.0;
         this.initEyes();
         this.leftArm = new en.mob.boss.mamaTick.TickArm(this, 0.0, 0.0);
@@ -445,7 +426,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         frontSpr3.rawTile.dx = var317.x;
         frontSpr3.rawTile.dy = var317.y;
-        frontSpr3.rawTile.innerTex.set_filter(h3d.mat.Filter.Linear);
+        frontSpr3.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
         this.frontSpr.smooth = true;
         var var372: Int = this.battleground.length + 1;
         for (i in -1...var372) {
@@ -499,7 +480,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         mouthSpr2.rawTile.dx = var421.x;
         mouthSpr2.rawTile.dy = var421.y;
-        mouthSpr2.rawTile.innerTex.set_filter(h3d.mat.Filter.Linear);
+        mouthSpr2.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
         this.mouthSpr.smooth = true;
         this.breathRatio = 1.0;
         this.breathIn();
@@ -582,25 +563,25 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.eyeSocketSpr != null) {
             outline = (cast this.eyeSocketSpr.getShader(Outline) : Outline);
             if (outline != null) {
-                outline.color__ = new h3d.Vector((color >>> 16 & 255) * 0.00392156862745098, (color >>> 8 & 255) * 0.00392156862745098, (color & 255) * 0.00392156862745098, (color >>> 24) * 0.00392156862745098);
+                outline.color = new h3d.Vector((color >>> 16 & 255) * 0.00392156862745098, (color >>> 8 & 255) * 0.00392156862745098, (color & 255) * 0.00392156862745098, (color >>> 24) * 0.00392156862745098);
             }
         }
         if (this.blinkSocketSpr != null) {
             outline = (cast this.blinkSocketSpr.getShader(Outline) : Outline);
             if (outline != null) {
-                outline.color__ = new h3d.Vector((color >>> 16 & 255) * 0.00392156862745098, (color >>> 8 & 255) * 0.00392156862745098, (color & 255) * 0.00392156862745098, (color >>> 24) * 0.00392156862745098);
+                outline.color = new h3d.Vector((color >>> 16 & 255) * 0.00392156862745098, (color >>> 8 & 255) * 0.00392156862745098, (color & 255) * 0.00392156862745098, (color >>> 24) * 0.00392156862745098);
             }
         }
         if (this.hitSocketSpr != null) {
             outline = (cast this.hitSocketSpr.getShader(Outline) : Outline);
             if (outline != null) {
-                outline.color__ = new h3d.Vector((color >>> 16 & 255) * 0.00392156862745098, (color >>> 8 & 255) * 0.00392156862745098, (color & 255) * 0.00392156862745098, (color >>> 24) * 0.00392156862745098);
+                outline.color = new h3d.Vector((color >>> 16 & 255) * 0.00392156862745098, (color >>> 8 & 255) * 0.00392156862745098, (color & 255) * 0.00392156862745098, (color >>> 24) * 0.00392156862745098);
             }
         }
         if (this.backSpr != null) {
             outline = (cast this.backSpr.getShader(Outline) : Outline);
             if (outline != null) {
-                outline.color__ = new h3d.Vector((color >>> 16 & 255) * 0.00392156862745098, (color >>> 8 & 255) * 0.00392156862745098, (color & 255) * 0.00392156862745098, (color >>> 24) * 0.00392156862745098);
+                outline.color = new h3d.Vector((color >>> 16 & 255) * 0.00392156862745098, (color >>> 8 & 255) * 0.00392156862745098, (color & 255) * 0.00392156862745098, (color >>> 24) * 0.00392156862745098);
             }
         }
     }
@@ -654,606 +635,14 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function onCooldownEnd(k: String, idx: Int): Void {
         super.onCooldownEnd(k, idx);
-        var var22: spine.AnimationState.TrackEntry;
-        var var154: Float;
-        var var44: spine.AnimationState.TrackEntry;
-        var var336: spine.AnimationState.TrackEntry;
-        var var417: Float;
-        var var451: spine.AnimationState.TrackEntry;
         switch (k) {
             case "craycrayEyes":
                 this.breathIn();
             case "harvest":
                 this.leftArm.stopAnnounce();
                 this.rightArm.stopAnnounce();
-                var animState: spine.AnimationState = this.leftArm.anim.state;
-                var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("idle");
-                if (findAnimation2 == null) {
-                    throw new spine.support.error.IllegalArgumentException("Animation not found: " + "idle");
-                }
-                if (findAnimation2 == null) {
-                    throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-                }
-                var var20: Bool = true;
-                var rtIndexvar22 = 0;
-                var rtEntry = if (animState.tracks.length > rtIndexvar22) {
-                    animState.tracks[0];
-                } else {
-                    var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-                    var rtSizevar22 = 1;
-                    var length2: Int = tracks2.length;
-                    if (length2 > rtSizevar22) {
-                        tracks2.splice(rtSizevar22, rtSizevar22 - length2);
-                    } else {
-                        if (length2 < rtSizevar22) {
-                            tracks2[rtSizevar22 - 1] = null;
-                        }
-                    }
-                    null;
-                };
-                var22 = rtEntry;
-                if (var22 != null) {
-                    if (var22.nextTrackLast == -1.0) {
-                        animState.tracks[0] = var22.mixingFrom;
-                        var queue2: spine.AnimationState.EventQueue;
-                        queue2 = animState.queue;
-                        queue2.objects.push(1);
-                        queue2.objects.push(var22);
-                        var queue3: spine.AnimationState.EventQueue;
-                        queue3 = animState.queue;
-                        queue3.objects.push(2);
-                        queue3.objects.push(var22);
-                        queue3.AnimationState_this.animationsChanged = true;
-                        var var113: spine.AnimationState.TrackEntry;
-                        var113 = var22.next;
-                        while (var113 != null) {
-                            var queue4: spine.AnimationState.EventQueue;
-                            queue4 = animState.queue;
-                            queue4.objects.push(3);
-                            queue4.objects.push(var113);
-                            var113 = var113.next;
-                        }
-                        var22.next = null;
-                        var22 = var22.mixingFrom;
-                        var20 = false;
-                    } else {
-                        var var123: spine.AnimationState.TrackEntry;
-                        var123 = var22.next;
-                        while (var123 != null) {
-                            var queue5: spine.AnimationState.EventQueue;
-                            queue5 = animState.queue;
-                            queue5.objects.push(3);
-                            queue5.objects.push(var123);
-                            var123 = var123.next;
-                        }
-                        var22.next = null;
-                    }
-                }
-                var obtain2: spine.AnimationState.TrackEntry = animState.trackEntryPool.obtain();
-                obtain2.trackIndex = 0;
-                obtain2.animation = findAnimation2;
-                obtain2.loop = true;
-                obtain2.eventThreshold = 0.0;
-                obtain2.attachmentThreshold = 0.0;
-                obtain2.drawOrderThreshold = 0.0;
-                obtain2.animationStart = 0.0;
-                obtain2.animationEnd = findAnimation2.getDuration();
-                obtain2.animationLast = -1.0;
-                obtain2.nextAnimationLast = -1.0;
-                obtain2.delay = 0.0;
-                obtain2.trackTime = 0.0;
-                obtain2.trackLast = -1.0;
-                obtain2.nextTrackLast = -1.0;
-                obtain2.trackEnd = 999999999.0;
-                obtain2.timeScale = 1.0;
-                obtain2.alpha = 1.0;
-                obtain2.interruptAlpha = 1.0;
-                obtain2.mixTime = 0.0;
-                if (var22 == null) {
-                    var154 = 0.0;
-                } else {
-                    var data2: spine.AnimationStateData;
-                    data2 = animState.data;
-                    var animation2: spine.Animation;
-                    animation2 = var22.animation;
-                    if (animation2 == null) {
-                        throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-                    }
-                    if (findAnimation2 == null) {
-                        throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-                    }
-                    data2.tempAnimationStateDataKey.a1 = animation2;
-                    data2.tempAnimationStateDataKey.a2 = findAnimation2;
-                    var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey;
-                    tempAnimationStateDataKey2 = data2.tempAnimationStateDataKey;
-                    var defaultMix2: Float;
-                    defaultMix2 = data2.defaultMix;
-                    var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>>;
-                    get2 = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
-                    var var41: Float;
-                    var41 = defaultMix2;
-                    if (get2 != null) {
-                        for (var168 in 0...get2.length) {
-                            var var42: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-                            var42 = get2[var168];
-                            if ((var42.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
-                                var41 = cast(var42.value, Float);
-                                break;
-                            }
-                        }
-                    }
-                    var154 = var41;
-                }
-                obtain2.mixDuration = var154;
-                var rtIndexvar44 = 0;
-                var rtNext = if (animState.tracks.length > rtIndexvar44) {
-                    animState.tracks[0];
-                } else {
-                    var tracks3: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-                    var rtSizevar44 = 1;
-                    var length4: Int = tracks3.length;
-                    if (length4 > rtSizevar44) {
-                        tracks3.splice(rtSizevar44, rtSizevar44 - length4);
-                    } else {
-                        if (length4 < rtSizevar44) {
-                            tracks3[rtSizevar44 - 1] = null;
-                        }
-                    }
-                    null;
-                };
-                var44 = rtNext;
-                animState.tracks[0] = obtain2;
-                if (var44 != null) {
-                    if (var20) {
-                        var queue6: spine.AnimationState.EventQueue;
-                        queue6 = animState.queue;
-                        queue6.objects.push(1);
-                        queue6.objects.push(var44);
-                    }
-                    obtain2.mixingFrom = var44;
-                    obtain2.mixTime = 0.0;
-                    if (var44.mixingFrom != null && var44.mixDuration > 0.0) {
-                        var rtRatio = var44.mixTime / var44.mixDuration;
-                        obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(rtRatio)));
-                    }
-                    var timelinesRotation2: Array<Float>;
-                    timelinesRotation2 = var44.timelinesRotation;
-                    (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
-                }
-                var queue7: spine.AnimationState.EventQueue = animState.queue;
-                queue7.objects.push(0);
-                queue7.objects.push(obtain2);
-                queue7.AnimationState_this.animationsChanged = true;
-                var queue8: spine.AnimationState.EventQueue = animState.queue;
-                if (!queue8.drainDisabled) {
-                    queue8.drainDisabled = true;
-                    var objects3: Array<Dynamic>;
-                    objects3 = queue8.objects;
-                    var listeners2: Array<spine.AnimationStateListener>;
-                    listeners2 = cast queue8.AnimationState_this.listeners;
-                    var var235: Int;
-                    var235 = 0;
-                    while (var235 < objects3.length) {
-                        var dyn: Dynamic;
-                        dyn = objects3[var235];
-                        var var238: Int;
-                        var238 = cast(dyn, Int);
-                        var dyn2: Dynamic;
-                        dyn2 = objects3[var235 + 1];
-                        var var242: spine.AnimationState.TrackEntry;
-                        var242 = dyn2;
-                        while (true) {
-                            var var246: Int;
-                            var var254: Int;
-                            var var263: Int;
-                            var var271: Int;
-                            var var281: Int;
-                            var var292: Int;
-                            var var299: Int;
-                            var dyn3: Dynamic;
-                            var var53: spine.Event;
-                            var var305: Int;
-                            if (var238 == 0) {
-                                    if (var242.listener != null) {
-                                        var242.listener.start(var242);
-                                    }
-                                    var246 = 0;
-                                    while (true) {
-                                        if (var246 >= listeners2.length) {
-                                            break;
-                                        }
-                                        listeners2[var246].start(var242);
-                                        var246++;
-                                    }
-                                break;
-                            }
-                            if (var238 == 1) {
-                                    if (var242.listener != null) {
-                                        var242.listener.interrupt(var242);
-                                    }
-                                    var254 = 0;
-                                    while (true) {
-                                        if (var254 >= listeners2.length) {
-                                            break;
-                                        }
-                                        listeners2[var254].interrupt(var242);
-                                        var254++;
-                                    }
-                                break;
-                            }
-                            if (var238 == 2) {
-                                    if (var242.listener != null) {
-                                        var242.listener.end(var242);
-                                    }
-                                    var263 = 0;
-                                    while (true) {
-                                        if (var263 >= listeners2.length) {
-                                            break;
-                                        }
-                                        listeners2[var263].end(var242);
-                                        var263++;
-                                    }
-                                    if (var242.listener != null) {
-                                        var242.listener.dispose(var242);
-                                    }
-                                    var271 = 0;
-                                    while (true) {
-                                        if (var271 >= listeners2.length) {
-                                            break;
-                                        }
-                                        listeners2[var271].dispose(var242);
-                                        var271++;
-                                    }
-                                    queue8.AnimationState_this.trackEntryPool.free(var242);
-                                break;
-                            }
-                            if (var238 == 3) {
-                                    if (var242.listener != null) {
-                                        var242.listener.dispose(var242);
-                                    }
-                                    var281 = 0;
-                                    while (true) {
-                                        if (var281 >= listeners2.length) {
-                                            break;
-                                        }
-                                        listeners2[var281].dispose(var242);
-                                        var281++;
-                                    }
-                                    queue8.AnimationState_this.trackEntryPool.free(var242);
-                                break;
-                            }
-                            if (var238 == 4) {
-                                    if (var242.listener != null) {
-                                        var242.listener.complete(var242);
-                                    }
-                                    var292 = 0;
-                                    while (true) {
-                                        if (var292 >= listeners2.length) {
-                                            break;
-                                        }
-                                        listeners2[var292].complete(var242);
-                                        var292++;
-                                    }
-                                break;
-                            }
-                            if (var238 == 5) {
-                                    dyn3 = objects3[var235++ + 2];
-                                    var53 = dyn3;
-                                    if (var242.listener != null) {
-                                        var242.listener.event(var242, var53);
-                                    }
-                                    var305 = 0;
-                                    while (true) {
-                                        if (var305 >= listeners2.length) {
-                                            break;
-                                        }
-                                        listeners2[var305].event(var242, var53);
-                                        var305++;
-                                    }
-                            }
-                            break;
-                        }
-                        var235 += 2;
-                    }
-                    var objects2: Array<Dynamic>;
-                    objects2 = queue8.objects;
-                    objects2.splice(0, objects2.length);
-                    queue8.drainDisabled = false;
-                }
-                var animState2: spine.AnimationState = this.rightArm.anim.state;
-                var findAnimation3: spine.Animation = animState2.data.skeletonData.findAnimation("idle");
-                if (findAnimation3 == null) {
-                    throw new spine.support.error.IllegalArgumentException("Animation not found: " + "idle");
-                }
-                if (findAnimation3 == null) {
-                    throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-                }
-                var var329: Bool = true;
-                var rtIndexvar336 = 0;
-                var rtEntry = if (animState2.tracks.length > rtIndexvar336) {
-                    animState2.tracks[0];
-                } else {
-                    var tracks4: Array<spine.AnimationState.TrackEntry> = cast animState2.tracks;
-                    var rtSizevar336 = 1;
-                    var length5: Int = tracks4.length;
-                    if (length5 > rtSizevar336) {
-                        tracks4.splice(rtSizevar336, rtSizevar336 - length5);
-                    } else {
-                        if (length5 < rtSizevar336) {
-                            tracks4[rtSizevar336 - 1] = null;
-                        }
-                    }
-                    null;
-                };
-                var336 = rtEntry;
-                if (var336 != null) {
-                    if (var336.nextTrackLast == -1.0) {
-                        animState2.tracks[0] = var336.mixingFrom;
-                        var queue9: spine.AnimationState.EventQueue;
-                        queue9 = animState2.queue;
-                        queue9.objects.push(1);
-                        queue9.objects.push(var336);
-                        var queue10: spine.AnimationState.EventQueue;
-                        queue10 = animState2.queue;
-                        queue10.objects.push(2);
-                        queue10.objects.push(var336);
-                        queue10.AnimationState_this.animationsChanged = true;
-                        var var373: spine.AnimationState.TrackEntry;
-                        var373 = var336.next;
-                        while (var373 != null) {
-                            var queue11: spine.AnimationState.EventQueue;
-                            queue11 = animState2.queue;
-                            queue11.objects.push(3);
-                            queue11.objects.push(var373);
-                            var373 = var373.next;
-                        }
-                        var336.next = null;
-                        var336 = var336.mixingFrom;
-                        var329 = false;
-                    } else {
-                        var var385: spine.AnimationState.TrackEntry;
-                        var385 = var336.next;
-                        while (var385 != null) {
-                            var queue12: spine.AnimationState.EventQueue;
-                            queue12 = animState2.queue;
-                            queue12.objects.push(3);
-                            queue12.objects.push(var385);
-                            var385 = var385.next;
-                        }
-                        var336.next = null;
-                    }
-                }
-                var obtain3: spine.AnimationState.TrackEntry = animState2.trackEntryPool.obtain();
-                obtain3.trackIndex = 0;
-                obtain3.animation = findAnimation3;
-                obtain3.loop = true;
-                obtain3.eventThreshold = 0.0;
-                obtain3.attachmentThreshold = 0.0;
-                obtain3.drawOrderThreshold = 0.0;
-                obtain3.animationStart = 0.0;
-                obtain3.animationEnd = findAnimation3.getDuration();
-                obtain3.animationLast = -1.0;
-                obtain3.nextAnimationLast = -1.0;
-                obtain3.delay = 0.0;
-                obtain3.trackTime = 0.0;
-                obtain3.trackLast = -1.0;
-                obtain3.nextTrackLast = -1.0;
-                obtain3.trackEnd = 999999999.0;
-                obtain3.timeScale = 1.0;
-                obtain3.alpha = 1.0;
-                obtain3.interruptAlpha = 1.0;
-                obtain3.mixTime = 0.0;
-                if (var336 == null) {
-                    var417 = 0.0;
-                } else {
-                    var data3: spine.AnimationStateData;
-                    data3 = animState2.data;
-                    var animation3: spine.Animation;
-                    animation3 = var336.animation;
-                    if (animation3 == null) {
-                        throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-                    }
-                    if (findAnimation3 == null) {
-                        throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-                    }
-                    data3.tempAnimationStateDataKey.a1 = animation3;
-                    data3.tempAnimationStateDataKey.a2 = findAnimation3;
-                    var tempAnimationStateDataKey3: spine.AnimationStateData.AnimationStateDataKey;
-                    tempAnimationStateDataKey3 = data3.tempAnimationStateDataKey;
-                    var defaultMix3: Float;
-                    defaultMix3 = data3.defaultMix;
-                    var get3: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>>;
-                    get3 = cast data3.animationToMixTime.get(tempAnimationStateDataKey3.getHashCode());
-                    var var432: Float;
-                    var432 = defaultMix3;
-                    if (get3 != null) {
-                        for (var435 in 0...get3.length) {
-                            var var437: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-                            var437 = get3[var435];
-                            if ((var437.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey3)) {
-                                var432 = cast(var437.value, Float);
-                                break;
-                            }
-                        }
-                    }
-                    var417 = var432;
-                }
-                obtain3.mixDuration = var417;
-                var rtIndexvar451 = 0;
-                var rtNext = if (animState2.tracks.length > rtIndexvar451) {
-                    animState2.tracks[0];
-                } else {
-                    var tracks5: Array<spine.AnimationState.TrackEntry> = cast animState2.tracks;
-                    var rtSizevar451 = 1;
-                    var length7: Int = tracks5.length;
-                    if (length7 > rtSizevar451) {
-                        tracks5.splice(rtSizevar451, rtSizevar451 - length7);
-                    } else {
-                        if (length7 < rtSizevar451) {
-                            tracks5[rtSizevar451 - 1] = null;
-                        }
-                    }
-                    null;
-                };
-                var451 = rtNext;
-                animState2.tracks[0] = obtain3;
-                if (var451 != null) {
-                    if (var329) {
-                        var queue13: spine.AnimationState.EventQueue;
-                        queue13 = animState2.queue;
-                        queue13.objects.push(1);
-                        queue13.objects.push(var451);
-                    }
-                    obtain3.mixingFrom = var451;
-                    obtain3.mixTime = 0.0;
-                    if (var451.mixingFrom != null && var451.mixDuration > 0.0) {
-                        var rtRatio = var451.mixTime / var451.mixDuration;
-                        obtain3.interruptAlpha *= Std.int(Math.min(1.0, Std.int(rtRatio)));
-                    }
-                    var timelinesRotation3: Array<Float>;
-                    timelinesRotation3 = var451.timelinesRotation;
-                    (cast timelinesRotation3.splice(0, timelinesRotation3.length) : Array<Float>);
-                }
-                var queue14: spine.AnimationState.EventQueue = animState2.queue;
-                queue14.objects.push(0);
-                queue14.objects.push(obtain3);
-                queue14.AnimationState_this.animationsChanged = true;
-                var queue15: spine.AnimationState.EventQueue = animState2.queue;
-                if (!queue15.drainDisabled) {
-                    queue15.drainDisabled = true;
-                    var objects4: Array<Dynamic>;
-                    objects4 = queue15.objects;
-                    var listeners3: Array<spine.AnimationStateListener>;
-                    listeners3 = cast queue15.AnimationState_this.listeners;
-                    var var511: Int;
-                    var511 = 0;
-                    while (var511 < objects4.length) {
-                        var dyn4: Dynamic;
-                        dyn4 = objects4[var511];
-                        var var514: Int;
-                        var514 = cast(dyn4, Int);
-                        var dyn5: Dynamic;
-                        dyn5 = objects4[var511 + 1];
-                        var var518: spine.AnimationState.TrackEntry;
-                        var518 = dyn5;
-                        while (true) {
-                            var var523: Int;
-                            var var532: Int;
-                            var var541: Int;
-                            var var549: Int;
-                            var var560: Int;
-                            var var571: Int;
-                            var var578: Int;
-                            var dyn6: Dynamic;
-                            var var582: spine.Event;
-                            var var585: Int;
-                            if (var514 == 0) {
-                                    if (var518.listener != null) {
-                                        var518.listener.start(var518);
-                                    }
-                                    var523 = 0;
-                                    while (true) {
-                                        if (var523 >= listeners3.length) {
-                                            break;
-                                        }
-                                        listeners3[var523].start(var518);
-                                        var523++;
-                                    }
-                                break;
-                            }
-                            if (var514 == 1) {
-                                    if (var518.listener != null) {
-                                        var518.listener.interrupt(var518);
-                                    }
-                                    var532 = 0;
-                                    while (true) {
-                                        if (var532 >= listeners3.length) {
-                                            break;
-                                        }
-                                        listeners3[var532].interrupt(var518);
-                                        var532++;
-                                    }
-                                break;
-                            }
-                            if (var514 == 2) {
-                                    if (var518.listener != null) {
-                                        var518.listener.end(var518);
-                                    }
-                                    var541 = 0;
-                                    while (true) {
-                                        if (var541 >= listeners3.length) {
-                                            break;
-                                        }
-                                        listeners3[var541].end(var518);
-                                        var541++;
-                                    }
-                                    if (var518.listener != null) {
-                                        var518.listener.dispose(var518);
-                                    }
-                                    var549 = 0;
-                                    while (true) {
-                                        if (var549 >= listeners3.length) {
-                                            break;
-                                        }
-                                        listeners3[var549].dispose(var518);
-                                        var549++;
-                                    }
-                                    queue15.AnimationState_this.trackEntryPool.free(var518);
-                                break;
-                            }
-                            if (var514 == 3) {
-                                    if (var518.listener != null) {
-                                        var518.listener.dispose(var518);
-                                    }
-                                    var560 = 0;
-                                    while (true) {
-                                        if (var560 >= listeners3.length) {
-                                            break;
-                                        }
-                                        listeners3[var560].dispose(var518);
-                                        var560++;
-                                    }
-                                    queue15.AnimationState_this.trackEntryPool.free(var518);
-                                break;
-                            }
-                            if (var514 == 4) {
-                                    if (var518.listener != null) {
-                                        var518.listener.complete(var518);
-                                    }
-                                    var571 = 0;
-                                    while (true) {
-                                        if (var571 >= listeners3.length) {
-                                            break;
-                                        }
-                                        listeners3[var571].complete(var518);
-                                        var571++;
-                                    }
-                                break;
-                            }
-                            if (var514 == 5) {
-                                    dyn6 = objects4[var511++ + 2];
-                                    var582 = dyn6;
-                                    if (var518.listener != null) {
-                                        var518.listener.event(var518, var582);
-                                    }
-                                    var585 = 0;
-                                    while (true) {
-                                        if (var585 >= listeners3.length) {
-                                            break;
-                                        }
-                                        listeners3[var585].event(var518, var582);
-                                        var585++;
-                                    }
-                            }
-                            break;
-                        }
-                        var511 += 2;
-                    }
-                    var objects5: Array<Dynamic>;
-                    objects5 = queue15.objects;
-                    objects5.splice(0, objects5.length);
-                    queue15.drainDisabled = false;
-                }
+                this.leftArm.anim.state.setAnimationByName(0, "idle", true);
+                this.rightArm.anim.state.setAnimationByName(0, "idle", true);
             case "blinkSocket", "hitSocket":
                 this.hitSocketSpr.set_visible(false);
                 this.blinkSocketSpr.set_visible(false);
@@ -1421,11 +810,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     @:analyzer(ignore)
     public override function fixedUpdate(): Void {
-        var harvestInf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var harvestInfProps: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
-        var harvestInf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var harvestInf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-        var harvestInfProps2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+        var harvestInf2: Rows.MobSkillRow;
+        var harvestInfProps: Rows.MobSkillRowProps;
+        var harvestInf3: Rows.MobSkillRow;
+        var harvestInf4: Rows.MobSkillRow;
+        var harvestInfProps2: Rows.MobSkillRowProps;
         if (this.isEmerged) {
             var hero2: en.Hero = pr.Game.ME.hero;
             var dist: Float;
@@ -1709,8 +1098,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         var649 = true;
                     } else {
                         var10 = Math.ffloor(var645 * 1000.0) / 1000.0;
-                        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.CdInst> = e1Cd2.fastCheck;
-                        var get2: tool.Cooldown.CdInst = fastCheck3.get(1816133632);
+                        var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = e1Cd2.fastCheck;
+                        var get2: tool.Cooldown.ToolCdInst = fastCheck3.get(1816133632);
                         if (!(get2 != null && var10 < get2.frames && false)) {
                             if (var10 <= 0.0 && get2 != null) {
                                 if (get2 != null) {
@@ -1722,8 +1111,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 if (get2 != null) {
                                     get2.frames = var10;
                                 } else {
-                                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(1816133632, var10);
-                                    var fastCheck4: haxe.ds.IntMap<tool.Cooldown.CdInst> = e1Cd2.fastCheck;
+                                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1816133632, var10);
+                                    var fastCheck4: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = e1Cd2.fastCheck;
                                     fastCheck4.set(1816133632, cdInst);
                                     e1Cd2.cdList.push(cdInst);
                                 }
@@ -1783,14 +1172,14 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.onDirChange != null && this.dir != var754) {
                 this.onDirChange(var754);
             }
-            this.dir = var754;
+            @:bypassAccessor this.dir = var754;
         }
         if (this.isOnSide) {
             var var759: Int = (curDir >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != var759) {
                 this.onDirChange(var759);
             }
-            this.dir = var759;
+            @:bypassAccessor this.dir = var759;
             var hero: en.Hero = pr.Game.ME.hero;
             var var772: Float = (hero.cx + hero.xr) * 24.0 - hero.radius;
             var var780: Float = (hero.cx + hero.xr) * 24.0 + hero.radius;
@@ -1808,22 +1197,17 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.x = (this.cx + this.xr) * 24.0 + this.sprOffsetX;
-        spr2.posChanged = true;
         spr2.y = (this.cy + this.yr) * 24.0 + this.sprOffsetY;
         var spr3: HSprite = this.spr;
-        spr3.posChanged = true;
         spr3.scaleX = this.dir * (1.0 + this.breathRatio * 0.02);
         if (this.isOnSide) {
             var spr4: HSprite = this.spr;
-            spr4.posChanged = true;
             spr4.scaleY = 1.0 + this.breathRatio * 0.02;
         } else {
             if (this.eyeSocketSpr.visible) {
                 var eyeSocketSpr2: HSprite;
                 eyeSocketSpr2 = this.eyeSocketSpr;
-                eyeSocketSpr2.posChanged = true;
                 eyeSocketSpr2.y = -345.0 + this.breathRatio * 24.0 * 0.1;
                 this.socketEye.y = -79.0 + this.breathRatio * 24.0 * 0.1;
             }
@@ -1911,9 +1295,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         frontSpr3.rawTile.dy = var195.y;
         var baseY: Float = -frontSpr3.rawTile.height * this.spr.pivot.centerFactorY;
         var eyeSB2: h2d.SpriteBatch = this.eyeSB;
-        eyeSB2.posChanged = true;
         eyeSB2.x = baseX;
-        eyeSB2.posChanged = true;
         eyeSB2.y = baseY;
         for (eye in this.eyes) {
             eye.target = ((this.cd.fastCheck.exists(1803550720) ? null : this.aTarget));
@@ -1952,7 +1334,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.onDirChange != null && this.dir != var47) {
                     this.onDirChange(var47);
                 }
-                this.dir = var47;
+                @:bypassAccessor this.dir = var47;
                 this.goToSide();
                 super.getOldSkill("change side").startCooldown(null);
             case 4:
@@ -1965,7 +1347,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.onDirChange != null && this.dir != var93) {
                     this.onDirChange(var93);
                 }
-                this.dir = var93;
+                @:bypassAccessor this.dir = var93;
                 this.goToSide();
                 super.getOldSkill("change side").startCooldown(null);
         }
@@ -2084,724 +1466,16 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.hasEntityTouchChecks = false;
         en.loot.Ammo.dropFromEntity(this, null, false);
         if (this.leftArm.anim.visible) {
-            var animState: spine.AnimationState = this.leftArm.anim.state;
-            var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("disappear");
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("Animation not found: " + "disappear");
-            }
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-            }
-            var var85: Bool = true;
-            var var24: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-                var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-                var ctlSize = 1;
-                var length2: Int = tracks2.length;
-                if (ctlSize < length2) {
-                    tracks2.splice(ctlSize, ctlSize - length2);
-                } else {
-                    if (length2 < ctlSize) {
-                        tracks2[ctlSize - 1] = null;
-                    }
-                }
-                null;
-            };
-            if (var24 != null) {
-                if (var24.nextTrackLast == -1.0) {
-                    animState.tracks[0] = var24.mixingFrom;
-                    var queue2: spine.AnimationState.EventQueue = animState.queue;
-                    queue2.objects.push(1);
-                    queue2.objects.push(var24);
-                    var queue3: spine.AnimationState.EventQueue = animState.queue;
-                    queue3.objects.push(2);
-                    queue3.objects.push(var24);
-                    queue3.AnimationState_this.animationsChanged = true;
-                    var var114: spine.AnimationState.TrackEntry = var24.next;
-                    while (var114 != null) {
-                        var queue4: spine.AnimationState.EventQueue = animState.queue;
-                        queue4.objects.push(3);
-                        queue4.objects.push(var114);
-                        var114 = var114.next;
-                    }
-                    var24.next = null;
-                    var24 = var24.mixingFrom;
-                    var85 = false;
-                } else {
-                    var var124: spine.AnimationState.TrackEntry = var24.next;
-                    while (var124 != null) {
-                        var queue5: spine.AnimationState.EventQueue = animState.queue;
-                        queue5.objects.push(3);
-                        queue5.objects.push(var124);
-                        var124 = var124.next;
-                    }
-                    var24.next = null;
-                }
-            }
-            var obtain2: spine.AnimationState.TrackEntry = animState.trackEntryPool.obtain();
-            obtain2.trackIndex = 0;
-            obtain2.animation = findAnimation2;
-            obtain2.loop = false;
-            obtain2.eventThreshold = 0.0;
-            obtain2.attachmentThreshold = 0.0;
-            obtain2.drawOrderThreshold = 0.0;
-            obtain2.animationStart = 0.0;
-            obtain2.animationEnd = findAnimation2.getDuration();
-            obtain2.animationLast = -1.0;
-            obtain2.nextAnimationLast = -1.0;
-            obtain2.delay = 0.0;
-            obtain2.trackTime = 0.0;
-            obtain2.trackLast = -1.0;
-            obtain2.nextTrackLast = -1.0;
-            obtain2.trackEnd = 999999999.0;
-            obtain2.timeScale = 1.0;
-            obtain2.alpha = 1.0;
-            obtain2.interruptAlpha = 1.0;
-            obtain2.mixTime = 0.0;
-            var var155: Float;
-            if (var24 == null) {
-                var155 = 0.0;
-            } else {
-                var data2: spine.AnimationStateData = animState.data;
-                var animation2: spine.Animation = var24.animation;
-                if (animation2 == null) {
-                    throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-                }
-                if (findAnimation2 == null) {
-                    throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-                }
-                data2.tempAnimationStateDataKey.a1 = animation2;
-                data2.tempAnimationStateDataKey.a2 = findAnimation2;
-                var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey = data2.tempAnimationStateDataKey;
-                var defaultMix2: Float = data2.defaultMix;
-                var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
-                var var42: Float = defaultMix2;
-                if (get2 != null) {
-                    var var169 = 0;
-                    var length3 = get2.length;
-                    while (var169 < length3) {
-                        var ctlSlot = var169++;
-                        var var43: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey> = get2[ctlSlot];
-                        if ((var43.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
-                            var42 = cast(var43.value, Float);
-                            break;
-                        }
-                    }
-                }
-                var155 = var42;
-            }
-            obtain2.mixDuration = var155;
-            var var45: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-                var tracks3: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-                var ctlSize = 1;
-                var length4: Int = tracks3.length;
-                if (ctlSize < length4) {
-                    tracks3.splice(ctlSize, ctlSize - length4);
-                } else {
-                    if (length4 < ctlSize) {
-                        tracks3[ctlSize - 1] = null;
-                    }
-                }
-                null;
-            };
-            animState.tracks[0] = obtain2;
-            if (var45 != null) {
-                if (var85) {
-                    var queue6: spine.AnimationState.EventQueue = animState.queue;
-                    queue6.objects.push(1);
-                    queue6.objects.push(var45);
-                }
-                obtain2.mixingFrom = var45;
-                obtain2.mixTime = 0.0;
-                if (var45.mixingFrom != null && var45.mixDuration > 0.0) {
-                    var ctlMix = var45.mixTime / var45.mixDuration;
-                    obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(ctlMix)));
-                }
-                var timelinesRotation2: Array<Float> = var45.timelinesRotation;
-                (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
-            }
-            var queue7: spine.AnimationState.EventQueue = animState.queue;
-            queue7.objects.push(0);
-            queue7.objects.push(obtain2);
-            queue7.AnimationState_this.animationsChanged = true;
-            var queue8: spine.AnimationState.EventQueue = animState.queue;
-            if (!queue8.drainDisabled) {
-                queue8.drainDisabled = true;
-                var objects5: Array<Dynamic> = queue8.objects;
-                var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue8.AnimationState_this.listeners;
-                var var236: Int = 0;
-                while (var236 < objects5.length) {
-                    var dyn: Dynamic = objects5[var236];
-                    var var239: Int = cast(dyn, Int);
-                    var dyn2: Dynamic = objects5[var236 + 1];
-                    var var243: spine.AnimationState.TrackEntry = dyn2;
-                    while (true) {
-                        if (var239 == 0) {
-                            if (var243.listener != null) {
-                                var243.listener.start(var243);
-                            }
-                            var var247: Int = 0;
-                            while (var247 < listeners2.length) {
-                                listeners2[var247].start(var243);
-                                var247++;
-                            }
-                            break;
-                        }
-                        if (var239 == 1) {
-                            if (var243.listener != null) {
-                                var243.listener.interrupt(var243);
-                            }
-                            var var255: Int = 0;
-                            while (var255 < listeners2.length) {
-                                listeners2[var255].interrupt(var243);
-                                var255++;
-                            }
-                            break;
-                        }
-                        if (var239 == 2) {
-                            if (var243.listener != null) {
-                                var243.listener.end(var243);
-                            }
-                            var var264: Int = 0;
-                            while (var264 < listeners2.length) {
-                                listeners2[var264].end(var243);
-                                var264++;
-                            }
-                            if (var243.listener != null) {
-                                var243.listener.dispose(var243);
-                            }
-                            var var272: Int = 0;
-                            while (var272 < listeners2.length) {
-                                listeners2[var272].dispose(var243);
-                                var272++;
-                            }
-                            queue8.AnimationState_this.trackEntryPool.free(var243);
-                            break;
-                        }
-                        if (var239 == 3) {
-                            if (var243.listener != null) {
-                                var243.listener.dispose(var243);
-                            }
-                            var var282: Int = 0;
-                            while (var282 < listeners2.length) {
-                                listeners2[var282].dispose(var243);
-                                var282++;
-                            }
-                            queue8.AnimationState_this.trackEntryPool.free(var243);
-                            break;
-                        }
-                        if (var239 == 4) {
-                            if (var243.listener != null) {
-                                var243.listener.complete(var243);
-                            }
-                            var var293: Int = 0;
-                            while (var293 < listeners2.length) {
-                                listeners2[var293].complete(var243);
-                                var293++;
-                            }
-                            break;
-                        }
-                        if (var239 == 5) {
-                            var dyn3: Dynamic = objects5[var236++ + 2];
-                            var var54: spine.Event = dyn3;
-                            if (var243.listener != null) {
-                                var243.listener.event(var243, var54);
-                            }
-                            var var306: Int = 0;
-                            while (var306 < listeners2.length) {
-                                listeners2[var306].event(var243, var54);
-                                var306++;
-                            }
-                            break;
-                        }
-                        break;
-                    }
-                    var236 += 2;
-                }
-                var objects2: Array<Dynamic> = queue8.objects;
-                objects2.splice(0, objects2.length);
-                queue8.drainDisabled = false;
-            }
+            this.leftArm.anim.state.setAnimationByName(0, "disappear", false);
         }
         if (this.rightArm.anim.visible) {
-            var animState2: spine.AnimationState = this.rightArm.anim.state;
-            var findAnimation3: spine.Animation = animState2.data.skeletonData.findAnimation("disappear");
-            if (findAnimation3 == null) {
-                throw new spine.support.error.IllegalArgumentException("Animation not found: " + "disappear");
-            }
-            if (findAnimation3 == null) {
-                throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-            }
-            var var333: Bool = true;
-            var var340: spine.AnimationState.TrackEntry = 0 < animState2.tracks.length ? animState2.tracks[0] : {
-                var tracks4: Array<spine.AnimationState.TrackEntry> = cast animState2.tracks;
-                var ctlSize = 1;
-                var length5: Int = tracks4.length;
-                if (ctlSize < length5) {
-                    tracks4.splice(ctlSize, ctlSize - length5);
-                } else {
-                    if (length5 < ctlSize) {
-                        tracks4[ctlSize - 1] = null;
-                    }
-                }
-                null;
-            };
-            if (var340 != null) {
-                if (var340.nextTrackLast == -1.0) {
-                    animState2.tracks[0] = var340.mixingFrom;
-                    var queue9: spine.AnimationState.EventQueue = animState2.queue;
-                    queue9.objects.push(1);
-                    queue9.objects.push(var340);
-                    var queue10: spine.AnimationState.EventQueue = animState2.queue;
-                    queue10.objects.push(2);
-                    queue10.objects.push(var340);
-                    queue10.AnimationState_this.animationsChanged = true;
-                    var var377: spine.AnimationState.TrackEntry = var340.next;
-                    while (var377 != null) {
-                        var queue11: spine.AnimationState.EventQueue = animState2.queue;
-                        queue11.objects.push(3);
-                        queue11.objects.push(var377);
-                        var377 = var377.next;
-                    }
-                    var340.next = null;
-                    var340 = var340.mixingFrom;
-                    var333 = false;
-                } else {
-                    var var389: spine.AnimationState.TrackEntry = var340.next;
-                    while (var389 != null) {
-                        var queue12: spine.AnimationState.EventQueue = animState2.queue;
-                        queue12.objects.push(3);
-                        queue12.objects.push(var389);
-                        var389 = var389.next;
-                    }
-                    var340.next = null;
-                }
-            }
-            var obtain3: spine.AnimationState.TrackEntry = animState2.trackEntryPool.obtain();
-            obtain3.trackIndex = 0;
-            obtain3.animation = findAnimation3;
-            obtain3.loop = false;
-            obtain3.eventThreshold = 0.0;
-            obtain3.attachmentThreshold = 0.0;
-            obtain3.drawOrderThreshold = 0.0;
-            obtain3.animationStart = 0.0;
-            obtain3.animationEnd = findAnimation3.getDuration();
-            obtain3.animationLast = -1.0;
-            obtain3.nextAnimationLast = -1.0;
-            obtain3.delay = 0.0;
-            obtain3.trackTime = 0.0;
-            obtain3.trackLast = -1.0;
-            obtain3.nextTrackLast = -1.0;
-            obtain3.trackEnd = 999999999.0;
-            obtain3.timeScale = 1.0;
-            obtain3.alpha = 1.0;
-            obtain3.interruptAlpha = 1.0;
-            obtain3.mixTime = 0.0;
-            var var421: Float;
-            if (var340 == null) {
-                var421 = 0.0;
-            } else {
-                var data3: spine.AnimationStateData = animState2.data;
-                var animation3: spine.Animation = var340.animation;
-                if (animation3 == null) {
-                    throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-                }
-                if (findAnimation3 == null) {
-                    throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-                }
-                data3.tempAnimationStateDataKey.a1 = animation3;
-                data3.tempAnimationStateDataKey.a2 = findAnimation3;
-                var tempAnimationStateDataKey3: spine.AnimationStateData.AnimationStateDataKey = data3.tempAnimationStateDataKey;
-                var defaultMix3: Float = data3.defaultMix;
-                var get3: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data3.animationToMixTime.get(tempAnimationStateDataKey3.getHashCode());
-                var var436: Float = defaultMix3;
-                if (get3 != null) {
-                    var var439 = 0;
-                    var length6 = get3.length;
-                    while (var439 < length6) {
-                        var ctlSlot = var439++;
-                        var var441: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey> = get3[ctlSlot];
-                        if ((var441.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey3)) {
-                            var436 = cast(var441.value, Float);
-                            break;
-                        }
-                    }
-                }
-                var421 = var436;
-            }
-            obtain3.mixDuration = var421;
-            var var455: spine.AnimationState.TrackEntry = 0 < animState2.tracks.length ? animState2.tracks[0] : {
-                var tracks5: Array<spine.AnimationState.TrackEntry> = cast animState2.tracks;
-                var ctlSize = 1;
-                var length7: Int = tracks5.length;
-                if (ctlSize < length7) {
-                    tracks5.splice(ctlSize, ctlSize - length7);
-                } else {
-                    if (length7 < ctlSize) {
-                        tracks5[ctlSize - 1] = null;
-                    }
-                }
-                null;
-            };
-            animState2.tracks[0] = obtain3;
-            if (var455 != null) {
-                if (var333) {
-                    var queue13: spine.AnimationState.EventQueue = animState2.queue;
-                    queue13.objects.push(1);
-                    queue13.objects.push(var455);
-                }
-                obtain3.mixingFrom = var455;
-                obtain3.mixTime = 0.0;
-                if (var455.mixingFrom != null && var455.mixDuration > 0.0) {
-                    var ctlMix = var455.mixTime / var455.mixDuration;
-                    obtain3.interruptAlpha *= Std.int(Math.min(1.0, Std.int(ctlMix)));
-                }
-                var timelinesRotation3: Array<Float> = var455.timelinesRotation;
-                (cast timelinesRotation3.splice(0, timelinesRotation3.length) : Array<Float>);
-            }
-            var queue14: spine.AnimationState.EventQueue = animState2.queue;
-            queue14.objects.push(0);
-            queue14.objects.push(obtain3);
-            queue14.AnimationState_this.animationsChanged = true;
-            var queue15: spine.AnimationState.EventQueue = animState2.queue;
-            if (!queue15.drainDisabled) {
-                queue15.drainDisabled = true;
-                var objects8: Array<Dynamic> = queue15.objects;
-                var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue15.AnimationState_this.listeners;
-                var var515: Int = 0;
-                while (var515 < objects8.length) {
-                    var dyn4: Dynamic = objects8[var515];
-                    var var518: Int = cast(dyn4, Int);
-                    var dyn5: Dynamic = objects8[var515 + 1];
-                    var var522: spine.AnimationState.TrackEntry = dyn5;
-                    while (true) {
-                        if (var518 == 0) {
-                            if (var522.listener != null) {
-                                var522.listener.start(var522);
-                            }
-                            var var527: Int = 0;
-                            while (var527 < listeners3.length) {
-                                listeners3[var527].start(var522);
-                                var527++;
-                            }
-                            break;
-                        }
-                        if (var518 == 1) {
-                            if (var522.listener != null) {
-                                var522.listener.interrupt(var522);
-                            }
-                            var var536: Int = 0;
-                            while (var536 < listeners3.length) {
-                                listeners3[var536].interrupt(var522);
-                                var536++;
-                            }
-                            break;
-                        }
-                        if (var518 == 2) {
-                            if (var522.listener != null) {
-                                var522.listener.end(var522);
-                            }
-                            var var545: Int = 0;
-                            while (var545 < listeners3.length) {
-                                listeners3[var545].end(var522);
-                                var545++;
-                            }
-                            if (var522.listener != null) {
-                                var522.listener.dispose(var522);
-                            }
-                            var var553: Int = 0;
-                            while (var553 < listeners3.length) {
-                                listeners3[var553].dispose(var522);
-                                var553++;
-                            }
-                            queue15.AnimationState_this.trackEntryPool.free(var522);
-                            break;
-                        }
-                        if (var518 == 3) {
-                            if (var522.listener != null) {
-                                var522.listener.dispose(var522);
-                            }
-                            var var564: Int = 0;
-                            while (var564 < listeners3.length) {
-                                listeners3[var564].dispose(var522);
-                                var564++;
-                            }
-                            queue15.AnimationState_this.trackEntryPool.free(var522);
-                            break;
-                        }
-                        if (var518 == 4) {
-                            if (var522.listener != null) {
-                                var522.listener.complete(var522);
-                            }
-                            var var575: Int = 0;
-                            while (var575 < listeners3.length) {
-                                listeners3[var575].complete(var522);
-                                var575++;
-                            }
-                            break;
-                        }
-                        if (var518 == 5) {
-                            var dyn6: Dynamic = objects8[var515++ + 2];
-                            var var586: spine.Event = dyn6;
-                            if (var522.listener != null) {
-                                var522.listener.event(var522, var586);
-                            }
-                            var var589: Int = 0;
-                            while (var589 < listeners3.length) {
-                                listeners3[var589].event(var522, var586);
-                                var589++;
-                            }
-                            break;
-                        }
-                        break;
-                    }
-                    var515 += 2;
-                }
-                var objects9: Array<Dynamic> = queue15.objects;
-                objects9.splice(0, objects9.length);
-                queue15.drainDisabled = false;
-            }
+            this.rightArm.anim.state.setAnimationByName(0, "disappear", false);
         }
         this.leftArm.stopAnnounce();
         this.rightArm.stopAnnounce();
         for (arm in this.furyArms) {
             if (arm.anim.visible) {
-                var animState3: spine.AnimationState = arm.anim.state;
-                var findAnimation4: spine.Animation = animState3.data.skeletonData.findAnimation("disappear");
-                if (findAnimation4 == null) {
-                    throw new spine.support.error.IllegalArgumentException("Animation not found: " + "disappear");
-                }
-                if (findAnimation4 == null) {
-                    throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-                }
-                var var624: Bool = true;
-                var var631: spine.AnimationState.TrackEntry = 0 < animState3.tracks.length ? animState3.tracks[0] : {
-                    var tracks6: Array<spine.AnimationState.TrackEntry> = cast animState3.tracks;
-                    var ctlSize = 1;
-                    var length8: Int = tracks6.length;
-                    if (ctlSize < length8) {
-                        tracks6.splice(ctlSize, ctlSize - length8);
-                    } else {
-                        if (length8 < ctlSize) {
-                            tracks6[ctlSize - 1] = null;
-                        }
-                    }
-                    null;
-                };
-                if (var631 != null) {
-                    if (var631.nextTrackLast == -1.0) {
-                        animState3.tracks[0] = var631.mixingFrom;
-                        var queue16: spine.AnimationState.EventQueue = animState3.queue;
-                        queue16.objects.push(1);
-                        queue16.objects.push(var631);
-                        var queue17: spine.AnimationState.EventQueue = animState3.queue;
-                        queue17.objects.push(2);
-                        queue17.objects.push(var631);
-                        queue17.AnimationState_this.animationsChanged = true;
-                        var var667: spine.AnimationState.TrackEntry = var631.next;
-                        while (var667 != null) {
-                            var queue18: spine.AnimationState.EventQueue = animState3.queue;
-                            queue18.objects.push(3);
-                            queue18.objects.push(var667);
-                            var667 = var667.next;
-                        }
-                        var631.next = null;
-                        var631 = var631.mixingFrom;
-                        var624 = false;
-                    } else {
-                        var var679: spine.AnimationState.TrackEntry = var631.next;
-                        while (var679 != null) {
-                            var queue19: spine.AnimationState.EventQueue = animState3.queue;
-                            queue19.objects.push(3);
-                            queue19.objects.push(var679);
-                            var679 = var679.next;
-                        }
-                        var631.next = null;
-                    }
-                }
-                var obtain4: spine.AnimationState.TrackEntry = animState3.trackEntryPool.obtain();
-                obtain4.trackIndex = 0;
-                obtain4.animation = findAnimation4;
-                obtain4.loop = false;
-                obtain4.eventThreshold = 0.0;
-                obtain4.attachmentThreshold = 0.0;
-                obtain4.drawOrderThreshold = 0.0;
-                obtain4.animationStart = 0.0;
-                obtain4.animationEnd = findAnimation4.getDuration();
-                obtain4.animationLast = -1.0;
-                obtain4.nextAnimationLast = -1.0;
-                obtain4.delay = 0.0;
-                obtain4.trackTime = 0.0;
-                obtain4.trackLast = -1.0;
-                obtain4.nextTrackLast = -1.0;
-                obtain4.trackEnd = 999999999.0;
-                obtain4.timeScale = 1.0;
-                obtain4.alpha = 1.0;
-                obtain4.interruptAlpha = 1.0;
-                obtain4.mixTime = 0.0;
-                var var711: Float;
-                if (var631 == null) {
-                    var711 = 0.0;
-                } else {
-                    var data5: spine.AnimationStateData = animState3.data;
-                    var animation4: spine.Animation = var631.animation;
-                    if (animation4 == null) {
-                        throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-                    }
-                    if (findAnimation4 == null) {
-                        throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-                    }
-                    data5.tempAnimationStateDataKey.a1 = animation4;
-                    data5.tempAnimationStateDataKey.a2 = findAnimation4;
-                    var tempAnimationStateDataKey6: spine.AnimationStateData.AnimationStateDataKey = data5.tempAnimationStateDataKey;
-                    var defaultMix4: Float = data5.defaultMix;
-                    var get4: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data5.animationToMixTime.get(tempAnimationStateDataKey6.getHashCode());
-                    var var726: Float = defaultMix4;
-                    if (get4 != null) {
-                        var var729 = 0;
-                        var length9 = get4.length;
-                        while (var729 < length9) {
-                            var ctlSlot = var729++;
-                            var var731: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey> = get4[ctlSlot];
-                            if ((var731.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey6)) {
-                                var726 = cast(var731.value, Float);
-                                break;
-                            }
-                        }
-                    }
-                    var711 = var726;
-                }
-                obtain4.mixDuration = var711;
-                var var745: spine.AnimationState.TrackEntry = 0 < animState3.tracks.length ? animState3.tracks[0] : {
-                    var tracks8: Array<spine.AnimationState.TrackEntry> = cast animState3.tracks;
-                    var ctlSize = 1;
-                    var length10: Int = tracks8.length;
-                    if (ctlSize < length10) {
-                        tracks8.splice(ctlSize, ctlSize - length10);
-                    } else {
-                        if (length10 < ctlSize) {
-                            tracks8[ctlSize - 1] = null;
-                        }
-                    }
-                    null;
-                };
-                animState3.tracks[0] = obtain4;
-                if (var745 != null) {
-                    if (var624) {
-                        var queue20: spine.AnimationState.EventQueue = animState3.queue;
-                        queue20.objects.push(1);
-                        queue20.objects.push(var745);
-                    }
-                    obtain4.mixingFrom = var745;
-                    obtain4.mixTime = 0.0;
-                    if (var745.mixingFrom != null && var745.mixDuration > 0.0) {
-                        var ctlMix = var745.mixTime / var745.mixDuration;
-                        obtain4.interruptAlpha *= Std.int(Math.min(1.0, Std.int(ctlMix)));
-                    }
-                    var timelinesRotation4: Array<Float> = var745.timelinesRotation;
-                    (cast timelinesRotation4.splice(0, timelinesRotation4.length) : Array<Float>);
-                }
-                var queue21: spine.AnimationState.EventQueue = animState3.queue;
-                queue21.objects.push(0);
-                queue21.objects.push(obtain4);
-                queue21.AnimationState_this.animationsChanged = true;
-                var queue22: spine.AnimationState.EventQueue = animState3.queue;
-                if (!queue22.drainDisabled) {
-                    queue22.drainDisabled = true;
-                    var objects15: Array<Dynamic> = queue22.objects;
-                    var listeners4: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue22.AnimationState_this.listeners;
-                    var var805: Int = 0;
-                    while (var805 < objects15.length) {
-                        var dyn7: Dynamic = objects15[var805];
-                        var var808: Int = cast(dyn7, Int);
-                        var dyn8: Dynamic = objects15[var805 + 1];
-                        var var812: spine.AnimationState.TrackEntry = dyn8;
-                        while (true) {
-                            if (var808 == 0) {
-                                if (var812.listener != null) {
-                                    var812.listener.start(var812);
-                                }
-                                var var817: Int = 0;
-                                while (var817 < listeners4.length) {
-                                    listeners4[var817].start(var812);
-                                    var817++;
-                                }
-                                break;
-                            }
-                            if (var808 == 1) {
-                                if (var812.listener != null) {
-                                    var812.listener.interrupt(var812);
-                                }
-                                var var826: Int = 0;
-                                while (var826 < listeners4.length) {
-                                    listeners4[var826].interrupt(var812);
-                                    var826++;
-                                }
-                                break;
-                            }
-                            if (var808 == 2) {
-                                if (var812.listener != null) {
-                                    var812.listener.end(var812);
-                                }
-                                var var835: Int = 0;
-                                while (var835 < listeners4.length) {
-                                    listeners4[var835].end(var812);
-                                    var835++;
-                                }
-                                if (var812.listener != null) {
-                                    var812.listener.dispose(var812);
-                                }
-                                var var843: Int = 0;
-                                while (var843 < listeners4.length) {
-                                    listeners4[var843].dispose(var812);
-                                    var843++;
-                                }
-                                queue22.AnimationState_this.trackEntryPool.free(var812);
-                                break;
-                            }
-                            if (var808 == 3) {
-                                if (var812.listener != null) {
-                                    var812.listener.dispose(var812);
-                                }
-                                var var853: Int = 0;
-                                while (var853 < listeners4.length) {
-                                    listeners4[var853].dispose(var812);
-                                    var853++;
-                                }
-                                queue22.AnimationState_this.trackEntryPool.free(var812);
-                                break;
-                            }
-                            if (var808 == 4) {
-                                if (var812.listener != null) {
-                                    var812.listener.complete(var812);
-                                }
-                                var var864: Int = 0;
-                                while (var864 < listeners4.length) {
-                                    listeners4[var864].complete(var812);
-                                    var864++;
-                                }
-                                break;
-                            }
-                            if (var808 == 5) {
-                                var dyn9: Dynamic = objects15[var805++ + 2];
-                                var var875: spine.Event = dyn9;
-                                if (var812.listener != null) {
-                                    var812.listener.event(var812, var875);
-                                }
-                                var var878: Int = 0;
-                                while (var878 < listeners4.length) {
-                                    listeners4[var878].event(var812, var875);
-                                    var878++;
-                                }
-                                break;
-                            }
-                            break;
-                        }
-                        var805 += 2;
-                    }
-                    var objects16: Array<Dynamic> = queue22.objects;
-                    objects16.splice(0, objects16.length);
-                    queue22.drainDisabled = false;
-                }
+                arm.anim.state.setAnimationByName(0, "disappear", false);
             }
             arm.stopAnnounce();
         }
@@ -2838,7 +1512,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function initSkillsInf(): Void {
         this.impaleInf = super.getOldSkillInfos("impale");
-        var var3: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }> = ([] : Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }>);
+        var var3: Array<Rows.MobSkillRow> = ([] : Array<Rows.MobSkillRow>);
         var3.push(cast super.getOldSkillInfos("slash " + 1));
         var3.push(cast super.getOldSkillInfos("slash " + 2));
         var3.push(cast super.getOldSkillInfos("slash " + 3));
@@ -2959,7 +1633,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             cd2._setF(1818230784, (1.0 + Math.random() * 4.0) * cd3.baseFps, false);
             var eyeSocketSpr2: HSprite = this.eyeSocketSpr;
-            eyeSocketSpr2.posChanged = true;
             eyeSocketSpr2.y = -345.0;
             this.socketEye.y = -92.0;
             this.sprOffsetX = 0.0;
@@ -3048,496 +1721,20 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.onDirChange != null && this.dir != var110) {
             this.onDirChange(var110);
         }
-        this.dir = var110;
+        @:bypassAccessor this.dir = var110;
         var var114: Int = (side == 1 ? this.rightSide : this.leftSide);
         super.setPosCase(var114, this.cy, null, null);
         this.sprOffsetX = -this.dir * 96.0;
         this.sprOffsetY = 610.0;
         this.leftArm.anim.set_visible(true);
-        var animState2: spine.AnimationState = this.leftArm.anim.state;
-        var findAnimation3: spine.Animation = animState2.data.skeletonData.findAnimation("appear");
-        if (findAnimation3 == null) {
-            throw new spine.support.error.IllegalArgumentException("Animation not found: " + "appear");
-        }
-        if (findAnimation3 == null) {
-            throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-        }
-        var var129: Bool = true;
-        var var33: spine.AnimationState.TrackEntry = 0 < animState2.tracks.length ? animState2.tracks[0] : {
-            var tracks4: Array<spine.AnimationState.TrackEntry> = cast animState2.tracks;
-            var ctlSize = 1;
-            var length5: Int = tracks4.length;
-            if (ctlSize < length5) {
-                tracks4.splice(ctlSize, ctlSize - length5);
-            } else {
-                if (length5 < ctlSize) {
-                    tracks4[ctlSize - 1] = null;
-                }
-            }
-            null;
-        };
-        var queue9: spine.AnimationState.EventQueue;
-        if (var33 != null) {
-            if (var33.nextTrackLast == -1.0) {
-                animState2.tracks[0] = var33.mixingFrom;
-                queue9 = animState2.queue;
-                queue9.objects.push(1);
-                queue9.objects.push(var33);
-                var queue10: spine.AnimationState.EventQueue = animState2.queue;
-                queue10.objects.push(2);
-                queue10.objects.push(var33);
-                queue10.AnimationState_this.animationsChanged = true;
-                var var162: spine.AnimationState.TrackEntry = var33.next;
-                while (var162 != null) {
-                    var queue11: spine.AnimationState.EventQueue = animState2.queue;
-                    queue11.objects.push(3);
-                    queue11.objects.push(var162);
-                    var162 = var162.next;
-                }
-                var33.next = null;
-                var33 = var33.mixingFrom;
-                var129 = false;
-            } else {
-                var var172: spine.AnimationState.TrackEntry = var33.next;
-                while (var172 != null) {
-                    var queue12: spine.AnimationState.EventQueue = animState2.queue;
-                    queue12.objects.push(3);
-                    queue12.objects.push(var172);
-                    var172 = var172.next;
-                }
-                var33.next = null;
-            }
-        }
-        var obtain3: spine.AnimationState.TrackEntry = animState2.trackEntryPool.obtain();
-        obtain3.trackIndex = 0;
-        obtain3.animation = findAnimation3;
-        obtain3.loop = false;
-        obtain3.eventThreshold = 0.0;
-        obtain3.attachmentThreshold = 0.0;
-        obtain3.drawOrderThreshold = 0.0;
-        obtain3.animationStart = 0.0;
-        obtain3.animationEnd = findAnimation3.getDuration();
-        obtain3.animationLast = -1.0;
-        obtain3.nextAnimationLast = -1.0;
-        obtain3.delay = 0.0;
-        obtain3.trackTime = 0.0;
-        obtain3.trackLast = -1.0;
-        obtain3.nextTrackLast = -1.0;
-        obtain3.trackEnd = 999999999.0;
-        obtain3.timeScale = 1.0;
-        obtain3.alpha = 1.0;
-        obtain3.interruptAlpha = 1.0;
-        obtain3.mixTime = 0.0;
-        var var203: Float;
-        if (var33 == null) {
-            var203 = 0.0;
-        } else {
-            var data3: spine.AnimationStateData = animState2.data;
-            var animation3: spine.Animation = var33.animation;
-            if (animation3 == null) {
-                throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-            }
-            if (findAnimation3 == null) {
-                throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-            }
-            data3.tempAnimationStateDataKey.a1 = animation3;
-            data3.tempAnimationStateDataKey.a2 = findAnimation3;
-            var tempAnimationStateDataKey3: spine.AnimationStateData.AnimationStateDataKey = data3.tempAnimationStateDataKey;
-            var defaultMix3: Float = data3.defaultMix;
-            var get5: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data3.animationToMixTime.get(tempAnimationStateDataKey3.getHashCode());
-            var var48: Float = defaultMix3;
-            if (get5 != null) {
-                var var218 = 0;
-                var length6 = get5.length;
-                while (var218 < length6) {
-                    var ctlSlot = var218++;
-                    var var49: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey> = get5[ctlSlot];
-                    if ((var49.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey3)) {
-                        var48 = cast(var49.value, Float);
-                        break;
-                    }
-                }
-            }
-            var203 = var48;
-        }
-        obtain3.mixDuration = var203;
-        var var51: spine.AnimationState.TrackEntry = 0 < animState2.tracks.length ? animState2.tracks[0] : {
-            var tracks5: Array<spine.AnimationState.TrackEntry> = cast animState2.tracks;
-            var ctlSize = 1;
-            var length7: Int = tracks5.length;
-            if (ctlSize < length7) {
-                tracks5.splice(ctlSize, ctlSize - length7);
-            } else {
-                if (length7 < ctlSize) {
-                    tracks5[ctlSize - 1] = null;
-                }
-            }
-            null;
-        };
-        animState2.tracks[0] = obtain3;
-        if (var51 != null) {
-            if (var129) {
-                var queue13: spine.AnimationState.EventQueue = animState2.queue;
-                queue13.objects.push(1);
-                queue13.objects.push(var51);
-            }
-            obtain3.mixingFrom = var51;
-            obtain3.mixTime = 0.0;
-            if (var51.mixingFrom != null && var51.mixDuration > 0.0) {
-                var ctlMix = var51.mixTime / var51.mixDuration;
-                obtain3.interruptAlpha *= Std.int(Math.min(1.0, Std.int(ctlMix)));
-            }
-            var timelinesRotation3: Array<Float> = var51.timelinesRotation;
-            (cast timelinesRotation3.splice(0, timelinesRotation3.length) : Array<Float>);
-        }
-        var queue14: spine.AnimationState.EventQueue = animState2.queue;
-        queue14.objects.push(0);
-        queue14.objects.push(obtain3);
-        queue14.AnimationState_this.animationsChanged = true;
-        var queue15: spine.AnimationState.EventQueue = animState2.queue;
-        if (!queue15.drainDisabled) {
-            queue15.drainDisabled = true;
-            var objects5: Array<Dynamic> = queue15.objects;
-            var listeners3: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue15.AnimationState_this.listeners;
-            var var285: Int = 0;
-            while (var285 < objects5.length) {
-                var dyn4: Dynamic = objects5[var285];
-                var var288: Int = cast(dyn4, Int);
-                var dyn5: Dynamic = objects5[var285 + 1];
-                var var292: spine.AnimationState.TrackEntry = dyn5;
-                while (true) {
-                    if (var288 == 0) {
-                        if (var292.listener != null) {
-                            var292.listener.start(var292);
-                        }
-                        var var296: Int = 0;
-                        while (var296 < listeners3.length) {
-                            listeners3[var296].start(var292);
-                            var296++;
-                        }
-                        break;
-                    }
-                    if (var288 == 1) {
-                        if (var292.listener != null) {
-                            var292.listener.interrupt(var292);
-                        }
-                        var var304: Int = 0;
-                        while (var304 < listeners3.length) {
-                            listeners3[var304].interrupt(var292);
-                            var304++;
-                        }
-                        break;
-                    }
-                    if (var288 == 2) {
-                        if (var292.listener != null) {
-                            var292.listener.end(var292);
-                        }
-                        var var313: Int = 0;
-                        while (var313 < listeners3.length) {
-                            listeners3[var313].end(var292);
-                            var313++;
-                        }
-                        if (var292.listener != null) {
-                            var292.listener.dispose(var292);
-                        }
-                        var var321: Int = 0;
-                        while (var321 < listeners3.length) {
-                            listeners3[var321].dispose(var292);
-                            var321++;
-                        }
-                        queue15.AnimationState_this.trackEntryPool.free(var292);
-                        break;
-                    }
-                    if (var288 == 3) {
-                        if (var292.listener != null) {
-                            var292.listener.dispose(var292);
-                        }
-                        var var331: Int = 0;
-                        while (var331 < listeners3.length) {
-                            listeners3[var331].dispose(var292);
-                            var331++;
-                        }
-                        queue15.AnimationState_this.trackEntryPool.free(var292);
-                        break;
-                    }
-                    if (var288 == 4) {
-                        if (var292.listener != null) {
-                            var292.listener.complete(var292);
-                        }
-                        var var342: Int = 0;
-                        while (var342 < listeners3.length) {
-                            listeners3[var342].complete(var292);
-                            var342++;
-                        }
-                        break;
-                    }
-                    if (var288 == 5) {
-                        var dyn6: Dynamic = objects5[var285++ + 2];
-                        var var60: spine.Event = dyn6;
-                        if (var292.listener != null) {
-                            var292.listener.event(var292, var60);
-                        }
-                        var var355: Int = 0;
-                        while (var355 < listeners3.length) {
-                            listeners3[var355].event(var292, var60);
-                            var355++;
-                        }
-                        break;
-                    }
-                    break;
-                }
-                var285 += 2;
-            }
-            var objects4: Array<Dynamic> = queue15.objects;
-            objects4.splice(0, objects4.length);
-            queue15.drainDisabled = false;
-        }
+        this.leftArm.anim.state.setAnimationByName(0, "appear", false);
         this.leftArm.rx = this.spr.x + this.dir * 2 * 24;
         this.leftArm.ry = 0.0;
         this.rightArm.rx = this.spr.x + this.dir * 4 * 24;
         this.rightArm.ry = 24.0;
         this.delayer.addS(null, function() {
-        var tempAnimationStateDataKey3: Int;
-        var var218: Int;
-        var var49: spine.Event;
         this.rightArm.anim.set_visible(true);
-        var animState: spine.AnimationState = this.rightArm.anim.state;
-        var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("appear");
-        if (findAnimation2 == null) {
-            throw new spine.support.error.IllegalArgumentException("Animation not found: " + "appear");
-        }
-        if (findAnimation2 == null) {
-            throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-        }
-        var var58: Bool = true;
-        var var18: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-            var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-            var ctlSize = 1;
-            var length2: Int = tracks2.length;
-            if (ctlSize < length2) {
-                tracks2.splice(ctlSize, ctlSize - length2);
-            } else {
-                if (length2 < ctlSize) {
-                    tracks2[ctlSize - 1] = null;
-                }
-            }
-            null;
-        };
-        if (var18 != null) {
-            if (var18.nextTrackLast == -1.0) {
-                animState.tracks[0] = var18.mixingFrom;
-                var queue2: spine.AnimationState.EventQueue = animState.queue;
-                queue2.objects.push(1);
-                queue2.objects.push(var18);
-                var queue3: spine.AnimationState.EventQueue = animState.queue;
-                queue3.objects.push(2);
-                queue3.objects.push(var18);
-                queue3.AnimationState_this.animationsChanged = true;
-                var var85: spine.AnimationState.TrackEntry = var18.next;
-                while (var85 != null) {
-                    var queue4: spine.AnimationState.EventQueue = animState.queue;
-                    queue4.objects.push(3);
-                    queue4.objects.push(var85);
-                    var85 = var85.next;
-                }
-                var18.next = null;
-                var18 = var18.mixingFrom;
-                var58 = false;
-            } else {
-                var var95: spine.AnimationState.TrackEntry = var18.next;
-                while (var95 != null) {
-                    var queue5: spine.AnimationState.EventQueue = animState.queue;
-                    queue5.objects.push(3);
-                    queue5.objects.push(var95);
-                    var95 = var95.next;
-                }
-                var18.next = null;
-            }
-        }
-        var obtain2: spine.AnimationState.TrackEntry = animState.trackEntryPool.obtain();
-        obtain2.trackIndex = 0;
-        obtain2.animation = findAnimation2;
-        obtain2.loop = false;
-        obtain2.eventThreshold = 0.0;
-        obtain2.attachmentThreshold = 0.0;
-        obtain2.drawOrderThreshold = 0.0;
-        obtain2.animationStart = 0.0;
-        obtain2.animationEnd = findAnimation2.getDuration();
-        obtain2.animationLast = -1.0;
-        obtain2.nextAnimationLast = -1.0;
-        obtain2.delay = 0.0;
-        obtain2.trackTime = 0.0;
-        obtain2.trackLast = -1.0;
-        obtain2.nextTrackLast = -1.0;
-        obtain2.trackEnd = 999999999.0;
-        obtain2.timeScale = 1.0;
-        obtain2.alpha = 1.0;
-        obtain2.interruptAlpha = 1.0;
-        obtain2.mixTime = 0.0;
-        var var126: Float;
-        if (var18 == null) {
-            var126 = 0.0;
-        } else {
-            var data2: spine.AnimationStateData = animState.data;
-            var animation2: spine.Animation = var18.animation;
-            if (animation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-            }
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-            }
-            data2.tempAnimationStateDataKey.a1 = animation2;
-            data2.tempAnimationStateDataKey.a2 = findAnimation2;
-            var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey = data2.tempAnimationStateDataKey;
-            var defaultMix2: Float = data2.defaultMix;
-            var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
-            var var37: Float = defaultMix2;
-            if (get2 != null) {
-                var var140 = 0;
-                var length3 = get2.length;
-                while (var140 < length3) {
-                    var ctlSlot = var140++;
-                    var var38: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey> = get2[ctlSlot];
-                    if ((var38.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
-                        var37 = cast(var38.value, Float);
-                        break;
-                    }
-                }
-            }
-            var126 = var37;
-        }
-        obtain2.mixDuration = var126;
-        var queue9: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-            var tracks3: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-            var ctlSize = 1;
-            var length4: Int = tracks3.length;
-            if (ctlSize < length4) {
-                tracks3.splice(ctlSize, ctlSize - length4);
-            } else {
-                if (length4 < ctlSize) {
-                    tracks3[ctlSize - 1] = null;
-                }
-            }
-            null;
-        };
-        animState.tracks[0] = obtain2;
-        if (queue9 != null) {
-            if (var58) {
-                var queue6: spine.AnimationState.EventQueue = animState.queue;
-                queue6.objects.push(1);
-                queue6.objects.push(queue9);
-            }
-            obtain2.mixingFrom = queue9;
-            obtain2.mixTime = 0.0;
-            if (queue9.mixingFrom != null && queue9.mixDuration > 0.0) {
-                var ctlMix = queue9.mixTime / queue9.mixDuration;
-                obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(ctlMix)));
-            }
-            var timelinesRotation2: Array<Float> = queue9.timelinesRotation;
-            (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
-        }
-        var queue7: spine.AnimationState.EventQueue = animState.queue;
-        queue7.objects.push(0);
-        queue7.objects.push(obtain2);
-        queue7.AnimationState_this.animationsChanged = true;
-        var queue8: spine.AnimationState.EventQueue = animState.queue;
-        if (!queue8.drainDisabled) {
-            queue8.drainDisabled = true;
-            var objects3: Array<Dynamic> = queue8.objects;
-            var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue8.AnimationState_this.listeners;
-            var var207: Int = 0;
-            while (var207 < objects3.length) {
-                var dyn: Dynamic = objects3[var207];
-                tempAnimationStateDataKey3 = cast(dyn, Int);
-                var dyn2: Dynamic = objects3[var207 + 1];
-                var var214: spine.AnimationState.TrackEntry = dyn2;
-                while (true) {
-                    if (tempAnimationStateDataKey3 == 0) {
-                        if (var214.listener != null) {
-                            var214.listener.start(var214);
-                        }
-                        var218 = 0;
-                        while (var218 < listeners2.length) {
-                            listeners2[var218].start(var214);
-                            var218++;
-                        }
-                        break;
-                    }
-                    if (tempAnimationStateDataKey3 == 1) {
-                        if (var214.listener != null) {
-                            var214.listener.interrupt(var214);
-                        }
-                        var var226: Int = 0;
-                        while (var226 < listeners2.length) {
-                            listeners2[var226].interrupt(var214);
-                            var226++;
-                        }
-                        break;
-                    }
-                    if (tempAnimationStateDataKey3 == 2) {
-                        if (var214.listener != null) {
-                            var214.listener.end(var214);
-                        }
-                        var var235: Int = 0;
-                        while (var235 < listeners2.length) {
-                            listeners2[var235].end(var214);
-                            var235++;
-                        }
-                        if (var214.listener != null) {
-                            var214.listener.dispose(var214);
-                        }
-                        var var243: Int = 0;
-                        while (var243 < listeners2.length) {
-                            listeners2[var243].dispose(var214);
-                            var243++;
-                        }
-                        queue8.AnimationState_this.trackEntryPool.free(var214);
-                        break;
-                    }
-                    if (tempAnimationStateDataKey3 == 3) {
-                        if (var214.listener != null) {
-                            var214.listener.dispose(var214);
-                        }
-                        var var253: Int = 0;
-                        while (var253 < listeners2.length) {
-                            listeners2[var253].dispose(var214);
-                            var253++;
-                        }
-                        queue8.AnimationState_this.trackEntryPool.free(var214);
-                        break;
-                    }
-                    if (tempAnimationStateDataKey3 == 4) {
-                        if (var214.listener != null) {
-                            var214.listener.complete(var214);
-                        }
-                        var var264: Int = 0;
-                        while (var264 < listeners2.length) {
-                            listeners2[var264].complete(var214);
-                            var264++;
-                        }
-                        break;
-                    }
-                    if (tempAnimationStateDataKey3 == 5) {
-                        var dyn3: Dynamic = objects3[var207++ + 2];
-                        var49 = dyn3;
-                        if (var214.listener != null) {
-                            var214.listener.event(var214, var49);
-                        }
-                        var var277: Int = 0;
-                        while (var277 < listeners2.length) {
-                            listeners2[var277].event(var214, var49);
-                            var277++;
-                        }
-                        break;
-                    }
-                    break;
-                }
-                var207 += 2;
-            }
-            var objects2: Array<Dynamic> = queue8.objects;
-            objects2.splice(0, objects2.length);
-            queue8.drainDisabled = false;
-        }
+        this.rightArm.anim.state.setAnimationByName(0, "appear", false);
     }, 0.1);
         if (side == 1) {
             this.rightWall.hide();
@@ -3605,530 +1802,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function onInterrupt(): Void {
-        var animState: spine.AnimationState = this.leftArm.anim.state;
-        var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("idle");
-        if (findAnimation2 == null) {
-            throw new spine.support.error.IllegalArgumentException("Animation not found: " + "idle");
-        }
-        if (findAnimation2 == null) {
-            throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-        }
-        var var14: Bool = true;
-        var var18: spine.AnimationState.TrackEntry;
-        var rtIndexvar18 = 0;
-        var rtEntry = if (animState.tracks.length > rtIndexvar18) {
-            animState.tracks[0];
-        } else {
-            var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-            var rtSizevar18 = 1;
-            var length2: Int = tracks2.length;
-            if (length2 > rtSizevar18) {
-                tracks2.splice(rtSizevar18, rtSizevar18 - length2);
-            } else {
-                if (length2 < rtSizevar18) {
-                    tracks2[rtSizevar18 - 1] = null;
-                }
-            }
-            null;
-        };
-        var18 = rtEntry;
-        if (var18 != null) {
-            if (var18.nextTrackLast == -1.0) {
-                animState.tracks[0] = var18.mixingFrom;
-                var queue2: spine.AnimationState.EventQueue;
-                queue2 = animState.queue;
-                queue2.objects.push(1);
-                queue2.objects.push(var18);
-                var queue3: spine.AnimationState.EventQueue;
-                queue3 = animState.queue;
-                queue3.objects.push(2);
-                queue3.objects.push(var18);
-                queue3.AnimationState_this.animationsChanged = true;
-                var var81: spine.AnimationState.TrackEntry;
-                var81 = var18.next;
-                while (var81 != null) {
-                    var queue4: spine.AnimationState.EventQueue;
-                    queue4 = animState.queue;
-                    queue4.objects.push(3);
-                    queue4.objects.push(var81);
-                    var81 = var81.next;
-                }
-                var18.next = null;
-                var18 = var18.mixingFrom;
-                var14 = false;
-            } else {
-                var var91: spine.AnimationState.TrackEntry;
-                var91 = var18.next;
-                while (var91 != null) {
-                    var queue5: spine.AnimationState.EventQueue;
-                    queue5 = animState.queue;
-                    queue5.objects.push(3);
-                    queue5.objects.push(var91);
-                    var91 = var91.next;
-                }
-                var18.next = null;
-            }
-        }
-        var obtain2: spine.AnimationState.TrackEntry = animState.trackEntryPool.obtain();
-        obtain2.trackIndex = 0;
-        obtain2.animation = findAnimation2;
-        obtain2.loop = true;
-        obtain2.eventThreshold = 0.0;
-        obtain2.attachmentThreshold = 0.0;
-        obtain2.drawOrderThreshold = 0.0;
-        obtain2.animationStart = 0.0;
-        obtain2.animationEnd = findAnimation2.getDuration();
-        obtain2.animationLast = -1.0;
-        obtain2.nextAnimationLast = -1.0;
-        obtain2.delay = 0.0;
-        obtain2.trackTime = 0.0;
-        obtain2.trackLast = -1.0;
-        obtain2.nextTrackLast = -1.0;
-        obtain2.trackEnd = 999999999.0;
-        obtain2.timeScale = 1.0;
-        obtain2.alpha = 1.0;
-        obtain2.interruptAlpha = 1.0;
-        obtain2.mixTime = 0.0;
-        var var122: Float;
-        if (var18 == null) {
-            var122 = 0.0;
-        } else {
-            var data2: spine.AnimationStateData = animState.data;
-            var animation2: spine.Animation = var18.animation;
-            if (animation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-            }
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-            }
-            data2.tempAnimationStateDataKey.a1 = animation2;
-            data2.tempAnimationStateDataKey.a2 = findAnimation2;
-            var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey = data2.tempAnimationStateDataKey;
-            var defaultMix2: Float = data2.defaultMix;
-            var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
-            var var37: Float = defaultMix2;
-            if (get2 != null) {
-                for (var136 in 0...get2.length) {
-                    var var38: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-                    var38 = get2[var136];
-                    if ((var38.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
-                        var37 = cast(var38.value, Float);
-                        break;
-                    }
-                }
-            }
-            var122 = var37;
-        }
-        obtain2.mixDuration = var122;
-        var var40: spine.AnimationState.TrackEntry;
-        var rtIndexvar40 = 0;
-        var rtNext = if (animState.tracks.length > rtIndexvar40) {
-            animState.tracks[0];
-        } else {
-            var tracks3: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-            var rtSizevar40 = 1;
-            var length4: Int = tracks3.length;
-            if (length4 > rtSizevar40) {
-                tracks3.splice(rtSizevar40, rtSizevar40 - length4);
-            } else {
-                if (length4 < rtSizevar40) {
-                    tracks3[rtSizevar40 - 1] = null;
-                }
-            }
-            null;
-        };
-        var40 = rtNext;
-        animState.tracks[0] = obtain2;
-        if (var40 != null) {
-            if (var14) {
-                var queue6: spine.AnimationState.EventQueue;
-                queue6 = animState.queue;
-                queue6.objects.push(1);
-                queue6.objects.push(var40);
-            }
-            obtain2.mixingFrom = var40;
-            obtain2.mixTime = 0.0;
-            if (var40.mixingFrom != null && var40.mixDuration > 0.0) {
-                var rtRatio = var40.mixTime / var40.mixDuration;
-                obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(rtRatio)));
-            }
-            var timelinesRotation2: Array<Float> = var40.timelinesRotation;
-            (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
-        }
-        var queue7: spine.AnimationState.EventQueue = animState.queue;
-        queue7.objects.push(0);
-        queue7.objects.push(obtain2);
-        queue7.AnimationState_this.animationsChanged = true;
-        var queue8: spine.AnimationState.EventQueue = animState.queue;
-        if (!queue8.drainDisabled) {
-            queue8.drainDisabled = true;
-            var objects3: Array<Dynamic> = queue8.objects;
-            var listeners2: Array<spine.AnimationStateListener> = cast queue8.AnimationState_this.listeners;
-            var var203: Int = 0;
-            while (var203 < objects3.length) {
-                var dyn: Dynamic;
-                dyn = objects3[var203];
-                var var206: Int;
-                var206 = cast(dyn, Int);
-                var dyn2: Dynamic;
-                dyn2 = objects3[var203 + 1];
-                var var210: spine.AnimationState.TrackEntry;
-                var210 = dyn2;
-                while (true) {
-                    var var214: Int;
-                    var var267: Int;
-                    var dyn3: Dynamic;
-                    var var49: spine.Event;
-                    if (var206 == 0) {
-                            if (var210.listener != null) {
-                                var210.listener.start(var210);
-                            }
-                            var var214 = 0;
-                            while (var214 < listeners2.length) {
-                                listeners2[var214].start(var210);
-                                var214++;
-                            }
-                        break;
-                    }
-                    if (var206 == 1) {
-                            if (var210.listener != null) {
-                                var210.listener.interrupt(var210);
-                            }
-                            var var214 = 0;
-                            while (var214 < listeners2.length) {
-                                listeners2[var214].interrupt(var210);
-                                var214++;
-                            }
-                        break;
-                    }
-                    if (var206 == 2) {
-                            if (var210.listener != null) {
-                                var210.listener.end(var210);
-                            }
-                            var var214 = 0;
-                            while (var214 < listeners2.length) {
-                                listeners2[var214].end(var210);
-                                var214++;
-                            }
-                            if (var210.listener != null) {
-                                var210.listener.dispose(var210);
-                            }
-                            var var214 = 0;
-                            while (var214 < listeners2.length) {
-                                listeners2[var214].dispose(var210);
-                                var214++;
-                            }
-                            queue8.AnimationState_this.trackEntryPool.free(var210);
-                        break;
-                    }
-                    if (var206 == 3) {
-                            if (var210.listener != null) {
-                                var210.listener.dispose(var210);
-                            }
-                            var var214 = 0;
-                            while (var214 < listeners2.length) {
-                                listeners2[var214].dispose(var210);
-                                var214++;
-                            }
-                            queue8.AnimationState_this.trackEntryPool.free(var210);
-                        break;
-                    }
-                    if (var206 == 4) {
-                            if (var210.listener != null) {
-                                var210.listener.complete(var210);
-                            }
-                            var var214 = 0;
-                            while (var214 < listeners2.length) {
-                                listeners2[var214].complete(var210);
-                                var214++;
-                            }
-                        break;
-                    }
-                    if (var206 == 5) {
-                            dyn3 = objects3[var203++ + 2];
-                            var49 = dyn3;
-                            if (var210.listener != null) {
-                                var210.listener.event(var210, var49);
-                            }
-                            var var214 = 0;
-                            while (var214 < listeners2.length) {
-                                listeners2[var214].event(var210, var49);
-                                var214++;
-                            }
-                    }
-                    break;
-                }
-                var203 += 2;
-            }
-            var objects2: Array<Dynamic> = queue8.objects;
-            objects2.splice(0, objects2.length);
-            queue8.drainDisabled = false;
-        }
-        var animState2: spine.AnimationState = this.rightArm.anim.state;
-        var findAnimation3: spine.Animation = animState2.data.skeletonData.findAnimation("idle");
-        if (findAnimation3 == null) {
-            throw new spine.support.error.IllegalArgumentException("Animation not found: " + "idle");
-        }
-        if (findAnimation3 == null) {
-            throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-        }
-        var var297: Bool = true;
-        var var304: spine.AnimationState.TrackEntry;
-        var rtIndexvar304 = 0;
-        var rtEntry = if (animState2.tracks.length > rtIndexvar304) {
-            animState2.tracks[0];
-        } else {
-            var tracks4: Array<spine.AnimationState.TrackEntry> = cast animState2.tracks;
-            var rtSizevar304 = 1;
-            var length5: Int = tracks4.length;
-            if (length5 > rtSizevar304) {
-                tracks4.splice(rtSizevar304, rtSizevar304 - length5);
-            } else {
-                if (length5 < rtSizevar304) {
-                    tracks4[rtSizevar304 - 1] = null;
-                }
-            }
-            null;
-        };
-        var304 = rtEntry;
-        if (var304 != null) {
-            if (var304.nextTrackLast == -1.0) {
-                animState2.tracks[0] = var304.mixingFrom;
-                var queue9: spine.AnimationState.EventQueue;
-                queue9 = animState2.queue;
-                queue9.objects.push(1);
-                queue9.objects.push(var304);
-                var queue10: spine.AnimationState.EventQueue;
-                queue10 = animState2.queue;
-                queue10.objects.push(2);
-                queue10.objects.push(var304);
-                queue10.AnimationState_this.animationsChanged = true;
-                var var341: spine.AnimationState.TrackEntry;
-                var341 = var304.next;
-                while (var341 != null) {
-                    var queue11: spine.AnimationState.EventQueue;
-                    queue11 = animState2.queue;
-                    queue11.objects.push(3);
-                    queue11.objects.push(var341);
-                    var341 = var341.next;
-                }
-                var304.next = null;
-                var304 = var304.mixingFrom;
-                var297 = false;
-            } else {
-                var var353: spine.AnimationState.TrackEntry;
-                var353 = var304.next;
-                while (var353 != null) {
-                    var queue12: spine.AnimationState.EventQueue;
-                    queue12 = animState2.queue;
-                    queue12.objects.push(3);
-                    queue12.objects.push(var353);
-                    var353 = var353.next;
-                }
-                var304.next = null;
-            }
-        }
-        var obtain3: spine.AnimationState.TrackEntry = animState2.trackEntryPool.obtain();
-        obtain3.trackIndex = 0;
-        obtain3.animation = findAnimation3;
-        obtain3.loop = true;
-        obtain3.eventThreshold = 0.0;
-        obtain3.attachmentThreshold = 0.0;
-        obtain3.drawOrderThreshold = 0.0;
-        obtain3.animationStart = 0.0;
-        obtain3.animationEnd = findAnimation3.getDuration();
-        obtain3.animationLast = -1.0;
-        obtain3.nextAnimationLast = -1.0;
-        obtain3.delay = 0.0;
-        obtain3.trackTime = 0.0;
-        obtain3.trackLast = -1.0;
-        obtain3.nextTrackLast = -1.0;
-        obtain3.trackEnd = 999999999.0;
-        obtain3.timeScale = 1.0;
-        obtain3.alpha = 1.0;
-        obtain3.interruptAlpha = 1.0;
-        obtain3.mixTime = 0.0;
-        var var385: Float;
-        if (var304 == null) {
-            var385 = 0.0;
-        } else {
-            var data3: spine.AnimationStateData = animState2.data;
-            var animation3: spine.Animation = var304.animation;
-            if (animation3 == null) {
-                throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-            }
-            if (findAnimation3 == null) {
-                throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-            }
-            data3.tempAnimationStateDataKey.a1 = animation3;
-            data3.tempAnimationStateDataKey.a2 = findAnimation3;
-            var tempAnimationStateDataKey3: spine.AnimationStateData.AnimationStateDataKey = data3.tempAnimationStateDataKey;
-            var defaultMix3: Float = data3.defaultMix;
-            var get3: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data3.animationToMixTime.get(tempAnimationStateDataKey3.getHashCode());
-            var var400: Float = defaultMix3;
-            if (get3 != null) {
-                for (var403 in 0...get3.length) {
-                    var var405: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-                    var405 = get3[var403];
-                    if ((var405.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey3)) {
-                        var400 = cast(var405.value, Float);
-                        break;
-                    }
-                }
-            }
-            var385 = var400;
-        }
-        obtain3.mixDuration = var385;
-        var var419: spine.AnimationState.TrackEntry;
-        var rtIndexvar419 = 0;
-        var rtNext = if (animState2.tracks.length > rtIndexvar419) {
-            animState2.tracks[0];
-        } else {
-            var tracks5: Array<spine.AnimationState.TrackEntry> = cast animState2.tracks;
-            var rtSizevar419 = 1;
-            var length7: Int = tracks5.length;
-            if (length7 > rtSizevar419) {
-                tracks5.splice(rtSizevar419, rtSizevar419 - length7);
-            } else {
-                if (length7 < rtSizevar419) {
-                    tracks5[rtSizevar419 - 1] = null;
-                }
-            }
-            null;
-        };
-        var419 = rtNext;
-        animState2.tracks[0] = obtain3;
-        if (var419 != null) {
-            if (var297) {
-                var queue13: spine.AnimationState.EventQueue;
-                queue13 = animState2.queue;
-                queue13.objects.push(1);
-                queue13.objects.push(var419);
-            }
-            obtain3.mixingFrom = var419;
-            obtain3.mixTime = 0.0;
-            if (var419.mixingFrom != null && var419.mixDuration > 0.0) {
-                var rtRatio = var419.mixTime / var419.mixDuration;
-                obtain3.interruptAlpha *= Std.int(Math.min(1.0, Std.int(rtRatio)));
-            }
-            var timelinesRotation3: Array<Float> = var419.timelinesRotation;
-            (cast timelinesRotation3.splice(0, timelinesRotation3.length) : Array<Float>);
-        }
-        var queue14: spine.AnimationState.EventQueue = animState2.queue;
-        queue14.objects.push(0);
-        queue14.objects.push(obtain3);
-        queue14.AnimationState_this.animationsChanged = true;
-        var queue15: spine.AnimationState.EventQueue = animState2.queue;
-        if (!queue15.drainDisabled) {
-            queue15.drainDisabled = true;
-            var objects4: Array<Dynamic> = queue15.objects;
-            var listeners3: Array<spine.AnimationStateListener> = cast queue15.AnimationState_this.listeners;
-            var var479: Int = 0;
-            while (var479 < objects4.length) {
-                var dyn4: Dynamic;
-                dyn4 = objects4[var479];
-                var var482: Int;
-                var482 = cast(dyn4, Int);
-                var dyn5: Dynamic;
-                dyn5 = objects4[var479 + 1];
-                var var486: spine.AnimationState.TrackEntry;
-                var486 = dyn5;
-                while (true) {
-                    var var491: Int;
-                    var var500: Int;
-                    var var509: Int;
-                    var var517: Int;
-                    var var528: Int;
-                    var var539: Int;
-                    var var546: Int;
-                    var dyn6: Dynamic;
-                    var var550: spine.Event;
-                    var var553: Int;
-                    if (var482 == 0) {
-                            if (var486.listener != null) {
-                                var486.listener.start(var486);
-                            }
-                            var491 = 0;
-                            while (var491 < listeners3.length) {
-                                listeners3[var491].start(var486);
-                                var491++;
-                            }
-                        break;
-                    }
-                    if (var482 == 1) {
-                            if (var486.listener != null) {
-                                var486.listener.interrupt(var486);
-                            }
-                            var500 = 0;
-                            while (var500 < listeners3.length) {
-                                listeners3[var500].interrupt(var486);
-                                var500++;
-                            }
-                        break;
-                    }
-                    if (var482 == 2) {
-                            if (var486.listener != null) {
-                                var486.listener.end(var486);
-                            }
-                            var509 = 0;
-                            while (var509 < listeners3.length) {
-                                listeners3[var509].end(var486);
-                                var509++;
-                            }
-                            if (var486.listener != null) {
-                                var486.listener.dispose(var486);
-                            }
-                            var517 = 0;
-                            while (var517 < listeners3.length) {
-                                listeners3[var517].dispose(var486);
-                                var517++;
-                            }
-                            queue15.AnimationState_this.trackEntryPool.free(var486);
-                        break;
-                    }
-                    if (var482 == 3) {
-                            if (var486.listener != null) {
-                                var486.listener.dispose(var486);
-                            }
-                            var528 = 0;
-                            while (var528 < listeners3.length) {
-                                listeners3[var528].dispose(var486);
-                                var528++;
-                            }
-                            queue15.AnimationState_this.trackEntryPool.free(var486);
-                        break;
-                    }
-                    if (var482 == 4) {
-                            if (var486.listener != null) {
-                                var486.listener.complete(var486);
-                            }
-                            var539 = 0;
-                            while (var539 < listeners3.length) {
-                                listeners3[var539].complete(var486);
-                                var539++;
-                            }
-                        break;
-                    }
-                    if (var482 == 5) {
-                            dyn6 = objects4[var479++ + 2];
-                            var550 = dyn6;
-                            if (var486.listener != null) {
-                                var486.listener.event(var486, var550);
-                            }
-                            var553 = 0;
-                            while (var553 < listeners3.length) {
-                                listeners3[var553].event(var486, var550);
-                                var553++;
-                            }
-                    }
-                    break;
-                }
-                var479 += 2;
-            }
-            var objects5: Array<Dynamic> = queue15.objects;
-            objects5.splice(0, objects5.length);
-            queue15.drainDisabled = false;
-        }
+        this.leftArm.anim.state.setAnimationByName(0, "idle", true);
+        this.rightArm.anim.state.setAnimationByName(0, "idle", true);
     }
 
     public function impale(arm: en.mob.boss.mamaTick.TickArm, x: Float): Void {
@@ -4312,7 +1987,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
-        this.dir = 1;
+        @:bypassAccessor this.dir = 1;
         return 1;
     };
         var var17: (Void -> Void);
@@ -4333,7 +2008,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.onDirChange != null && this.dir != -1) {
             this.onDirChange(-1);
         }
-        this.dir = -1;
+        @:bypassAccessor this.dir = -1;
         return -1;
     };
         var var18: (Void -> Void);
@@ -4357,7 +2032,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     @:analyzer(ignore) public function initSlash(id: Int, followUp: Int = -1): Void {
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = this.slashInf[id];
+        var inf: Rows.MobSkillRow = this.slashInf[id];
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         var w: Float = inf.radius * 24.0;
         var h: Float = cast(inf.props.height, Float) * 24.0;
@@ -4373,243 +2048,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             var7 = this.rightArm;
         }
-        var animState: spine.AnimationState = var7.anim.state;
-        var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("idleLoadAtk2");
-        if (findAnimation2 == null) {
-            throw new spine.support.error.IllegalArgumentException("Animation not found: " + "idleLoadAtk2");
-        }
-        if (findAnimation2 == null) {
-            throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-        }
-        var var19: Bool = true;
-        var var21: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-            var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-            var ctlSize = 1;
-            var length2: Int = tracks2.length;
-            if (ctlSize < length2) {
-                tracks2.splice(ctlSize, ctlSize - length2);
-            } else {
-                if (length2 < ctlSize) {
-                    tracks2[ctlSize - 1] = null;
-                }
-            }
-            null;
-        };
-        if (var21 != null) {
-            if (var21.nextTrackLast == -1.0) {
-                animState.tracks[0] = var21.mixingFrom;
-                var queue2: spine.AnimationState.EventQueue = animState.queue;
-                queue2.objects.push(1);
-                queue2.objects.push(var21);
-                var queue3: spine.AnimationState.EventQueue = animState.queue;
-                queue3.objects.push(2);
-                queue3.objects.push(var21);
-                queue3.AnimationState_this.animationsChanged = true;
-                var var97: spine.AnimationState.TrackEntry = var21.next;
-                while (var97 != null) {
-                    var queue4: spine.AnimationState.EventQueue = animState.queue;
-                    queue4.objects.push(3);
-                    queue4.objects.push(var97);
-                    var97 = var97.next;
-                }
-                var21.next = null;
-                var21 = var21.mixingFrom;
-                var19 = false;
-            } else {
-                var var107: spine.AnimationState.TrackEntry = var21.next;
-                while (var107 != null) {
-                    var queue5: spine.AnimationState.EventQueue = animState.queue;
-                    queue5.objects.push(3);
-                    queue5.objects.push(var107);
-                    var107 = var107.next;
-                }
-                var21.next = null;
-            }
-        }
-        var obtain2: spine.AnimationState.TrackEntry = animState.trackEntryPool.obtain();
-        obtain2.trackIndex = 0;
-        obtain2.animation = findAnimation2;
-        obtain2.loop = false;
-        obtain2.eventThreshold = 0.0;
-        obtain2.attachmentThreshold = 0.0;
-        obtain2.drawOrderThreshold = 0.0;
-        obtain2.animationStart = 0.0;
-        obtain2.animationEnd = findAnimation2.getDuration();
-        obtain2.animationLast = -1.0;
-        obtain2.nextAnimationLast = -1.0;
-        obtain2.delay = 0.0;
-        obtain2.trackTime = 0.0;
-        obtain2.trackLast = -1.0;
-        obtain2.nextTrackLast = -1.0;
-        obtain2.trackEnd = 999999999.0;
-        obtain2.timeScale = 1.0;
-        obtain2.alpha = 1.0;
-        obtain2.interruptAlpha = 1.0;
-        obtain2.mixTime = 0.0;
-        var var138: Float;
-        if (var21 == null) {
-            var138 = 0.0;
-        } else {
-            var data2: spine.AnimationStateData = animState.data;
-            var animation2: spine.Animation = var21.animation;
-            if (animation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-            }
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-            }
-            data2.tempAnimationStateDataKey.a1 = animation2;
-            data2.tempAnimationStateDataKey.a2 = findAnimation2;
-            var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey = data2.tempAnimationStateDataKey;
-            var defaultMix2: Float = data2.defaultMix;
-            var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
-            var var40: Float = defaultMix2;
-            if (get2 != null) {
-                var var152 = 0;
-                var length3 = get2.length;
-                while (var152 < length3) {
-                    var ctlSlot = var152++;
-                    var var41: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey> = get2[ctlSlot];
-                    if ((var41.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
-                        var40 = cast(var41.value, Float);
-                        break;
-                    }
-                }
-            }
-            var138 = var40;
-        }
-        obtain2.mixDuration = var138;
-        var var43: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-            var tracks3: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-            var ctlSize = 1;
-            var length4: Int = tracks3.length;
-            if (ctlSize < length4) {
-                tracks3.splice(ctlSize, ctlSize - length4);
-            } else {
-                if (length4 < ctlSize) {
-                    tracks3[ctlSize - 1] = null;
-                }
-            }
-            null;
-        };
-        animState.tracks[0] = obtain2;
-        if (var43 != null) {
-            if (var19) {
-                var queue6: spine.AnimationState.EventQueue = animState.queue;
-                queue6.objects.push(1);
-                queue6.objects.push(var43);
-            }
-            obtain2.mixingFrom = var43;
-            obtain2.mixTime = 0.0;
-            if (var43.mixingFrom != null && var43.mixDuration > 0.0) {
-                var ctlMix = var43.mixTime / var43.mixDuration;
-                obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(ctlMix)));
-            }
-            var timelinesRotation2: Array<Float> = var43.timelinesRotation;
-            (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
-        }
-        var queue7: spine.AnimationState.EventQueue = animState.queue;
-        queue7.objects.push(0);
-        queue7.objects.push(obtain2);
-        queue7.AnimationState_this.animationsChanged = true;
-        var queue8: spine.AnimationState.EventQueue = animState.queue;
-        if (!queue8.drainDisabled) {
-            queue8.drainDisabled = true;
-            var objects3: Array<Dynamic> = queue8.objects;
-            var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue8.AnimationState_this.listeners;
-            var var219: Int = 0;
-            while (var219 < objects3.length) {
-                var dyn: Dynamic = objects3[var219];
-                var var222: Int = cast(dyn, Int);
-                var dyn2: Dynamic = objects3[var219 + 1];
-                var var226: spine.AnimationState.TrackEntry = dyn2;
-                while (true) {
-                    if (var222 == 0) {
-                        if (var226.listener != null) {
-                            var226.listener.start(var226);
-                        }
-                        var var230: Int = 0;
-                        while (var230 < listeners2.length) {
-                            listeners2[var230].start(var226);
-                            var230++;
-                        }
-                        break;
-                    }
-                    if (var222 == 1) {
-                        if (var226.listener != null) {
-                            var226.listener.interrupt(var226);
-                        }
-                        var var238: Int = 0;
-                        while (var238 < listeners2.length) {
-                            listeners2[var238].interrupt(var226);
-                            var238++;
-                        }
-                        break;
-                    }
-                    if (var222 == 2) {
-                        if (var226.listener != null) {
-                            var226.listener.end(var226);
-                        }
-                        var var247: Int = 0;
-                        while (var247 < listeners2.length) {
-                            listeners2[var247].end(var226);
-                            var247++;
-                        }
-                        if (var226.listener != null) {
-                            var226.listener.dispose(var226);
-                        }
-                        var var255: Int = 0;
-                        while (var255 < listeners2.length) {
-                            listeners2[var255].dispose(var226);
-                            var255++;
-                        }
-                        queue8.AnimationState_this.trackEntryPool.free(var226);
-                        break;
-                    }
-                    if (var222 == 3) {
-                        if (var226.listener != null) {
-                            var226.listener.dispose(var226);
-                        }
-                        var var265: Int = 0;
-                        while (var265 < listeners2.length) {
-                            listeners2[var265].dispose(var226);
-                            var265++;
-                        }
-                        queue8.AnimationState_this.trackEntryPool.free(var226);
-                        break;
-                    }
-                    if (var222 == 4) {
-                        if (var226.listener != null) {
-                            var226.listener.complete(var226);
-                        }
-                        var var276: Int = 0;
-                        while (var276 < listeners2.length) {
-                            listeners2[var276].complete(var226);
-                            var276++;
-                        }
-                        break;
-                    }
-                    if (var222 == 5) {
-                        var dyn3: Dynamic = objects3[var219++ + 2];
-                        var var52: spine.Event = dyn3;
-                        if (var226.listener != null) {
-                            var226.listener.event(var226, var52);
-                        }
-                        var var289: Int = 0;
-                        while (var289 < listeners2.length) {
-                            listeners2[var289].event(var226, var52);
-                            var289++;
-                        }
-                        break;
-                    }
-                    break;
-                }
-                var219 += 2;
-            }
-            var objects2: Array<Dynamic> = queue8.objects;
-            objects2.splice(0, objects2.length);
-            queue8.drainDisabled = false;
-        }
+        var7.anim.state.setAnimationByName(0, "idleLoadAtk2", false);
         atk.playChargeSfx(null, null);
         return;
     };
@@ -4622,243 +2061,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         } else {
             arm = this.rightArm;
         }
-        var animState: spine.AnimationState = arm.anim.state;
-        var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("atk2");
-        if (findAnimation2 == null) {
-            throw new spine.support.error.IllegalArgumentException("Animation not found: " + "atk2");
-        }
-        if (findAnimation2 == null) {
-            throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-        }
-        var var23: Bool = true;
-        var var25: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-            var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-            var ctlSize = 1;
-            var length2: Int = tracks2.length;
-            if (ctlSize < length2) {
-                tracks2.splice(ctlSize, ctlSize - length2);
-            } else {
-                if (length2 < ctlSize) {
-                    tracks2[ctlSize - 1] = null;
-                }
-            }
-            null;
-        };
-        if (var25 != null) {
-            if (var25.nextTrackLast == -1.0) {
-                animState.tracks[0] = var25.mixingFrom;
-                var queue2: spine.AnimationState.EventQueue = animState.queue;
-                queue2.objects.push(1);
-                queue2.objects.push(var25);
-                var queue3: spine.AnimationState.EventQueue = animState.queue;
-                queue3.objects.push(2);
-                queue3.objects.push(var25);
-                queue3.AnimationState_this.animationsChanged = true;
-                var var107: spine.AnimationState.TrackEntry = var25.next;
-                while (var107 != null) {
-                    var queue4: spine.AnimationState.EventQueue = animState.queue;
-                    queue4.objects.push(3);
-                    queue4.objects.push(var107);
-                    var107 = var107.next;
-                }
-                var25.next = null;
-                var25 = var25.mixingFrom;
-                var23 = false;
-            } else {
-                var var117: spine.AnimationState.TrackEntry = var25.next;
-                while (var117 != null) {
-                    var queue5: spine.AnimationState.EventQueue = animState.queue;
-                    queue5.objects.push(3);
-                    queue5.objects.push(var117);
-                    var117 = var117.next;
-                }
-                var25.next = null;
-            }
-        }
-        var obtain2: spine.AnimationState.TrackEntry = animState.trackEntryPool.obtain();
-        obtain2.trackIndex = 0;
-        obtain2.animation = findAnimation2;
-        obtain2.loop = false;
-        obtain2.eventThreshold = 0.0;
-        obtain2.attachmentThreshold = 0.0;
-        obtain2.drawOrderThreshold = 0.0;
-        obtain2.animationStart = 0.0;
-        obtain2.animationEnd = findAnimation2.getDuration();
-        obtain2.animationLast = -1.0;
-        obtain2.nextAnimationLast = -1.0;
-        obtain2.delay = 0.0;
-        obtain2.trackTime = 0.0;
-        obtain2.trackLast = -1.0;
-        obtain2.nextTrackLast = -1.0;
-        obtain2.trackEnd = 999999999.0;
-        obtain2.timeScale = 1.0;
-        obtain2.alpha = 1.0;
-        obtain2.interruptAlpha = 1.0;
-        obtain2.mixTime = 0.0;
-        var var148: Float;
-        if (var25 == null) {
-            var148 = 0.0;
-        } else {
-            var data2: spine.AnimationStateData = animState.data;
-            var animation2: spine.Animation = var25.animation;
-            if (animation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-            }
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-            }
-            data2.tempAnimationStateDataKey.a1 = animation2;
-            data2.tempAnimationStateDataKey.a2 = findAnimation2;
-            var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey = data2.tempAnimationStateDataKey;
-            var defaultMix2: Float = data2.defaultMix;
-            var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
-            var var44: Float = defaultMix2;
-            if (get2 != null) {
-                var var162 = 0;
-                var length3 = get2.length;
-                while (var162 < length3) {
-                    var ctlSlot = var162++;
-                    var var45: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey> = get2[ctlSlot];
-                    if ((var45.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
-                        var44 = cast(var45.value, Float);
-                        break;
-                    }
-                }
-            }
-            var148 = var44;
-        }
-        obtain2.mixDuration = var148;
-        var var47: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-            var tracks3: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-            var ctlSize = 1;
-            var length4: Int = tracks3.length;
-            if (ctlSize < length4) {
-                tracks3.splice(ctlSize, ctlSize - length4);
-            } else {
-                if (length4 < ctlSize) {
-                    tracks3[ctlSize - 1] = null;
-                }
-            }
-            null;
-        };
-        animState.tracks[0] = obtain2;
-        if (var47 != null) {
-            if (var23) {
-                var queue6: spine.AnimationState.EventQueue = animState.queue;
-                queue6.objects.push(1);
-                queue6.objects.push(var47);
-            }
-            obtain2.mixingFrom = var47;
-            obtain2.mixTime = 0.0;
-            if (var47.mixingFrom != null && var47.mixDuration > 0.0) {
-                var ctlMix = var47.mixTime / var47.mixDuration;
-                obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(ctlMix)));
-            }
-            var timelinesRotation2: Array<Float> = var47.timelinesRotation;
-            (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
-        }
-        var queue7: spine.AnimationState.EventQueue = animState.queue;
-        queue7.objects.push(0);
-        queue7.objects.push(obtain2);
-        queue7.AnimationState_this.animationsChanged = true;
-        var queue8: spine.AnimationState.EventQueue = animState.queue;
-        if (!queue8.drainDisabled) {
-            queue8.drainDisabled = true;
-            var objects3: Array<Dynamic> = queue8.objects;
-            var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue8.AnimationState_this.listeners;
-            var var229: Int = 0;
-            while (var229 < objects3.length) {
-                var dyn: Dynamic = objects3[var229];
-                var var232: Int = cast(dyn, Int);
-                var dyn2: Dynamic = objects3[var229 + 1];
-                var var236: spine.AnimationState.TrackEntry = dyn2;
-                while (true) {
-                    if (var232 == 0) {
-                        if (var236.listener != null) {
-                            var236.listener.start(var236);
-                        }
-                        var var240: Int = 0;
-                        while (var240 < listeners2.length) {
-                            listeners2[var240].start(var236);
-                            var240++;
-                        }
-                        break;
-                    }
-                    if (var232 == 1) {
-                        if (var236.listener != null) {
-                            var236.listener.interrupt(var236);
-                        }
-                        var var248: Int = 0;
-                        while (var248 < listeners2.length) {
-                            listeners2[var248].interrupt(var236);
-                            var248++;
-                        }
-                        break;
-                    }
-                    if (var232 == 2) {
-                        if (var236.listener != null) {
-                            var236.listener.end(var236);
-                        }
-                        var var257: Int = 0;
-                        while (var257 < listeners2.length) {
-                            listeners2[var257].end(var236);
-                            var257++;
-                        }
-                        if (var236.listener != null) {
-                            var236.listener.dispose(var236);
-                        }
-                        var var265: Int = 0;
-                        while (var265 < listeners2.length) {
-                            listeners2[var265].dispose(var236);
-                            var265++;
-                        }
-                        queue8.AnimationState_this.trackEntryPool.free(var236);
-                        break;
-                    }
-                    if (var232 == 3) {
-                        if (var236.listener != null) {
-                            var236.listener.dispose(var236);
-                        }
-                        var var275: Int = 0;
-                        while (var275 < listeners2.length) {
-                            listeners2[var275].dispose(var236);
-                            var275++;
-                        }
-                        queue8.AnimationState_this.trackEntryPool.free(var236);
-                        break;
-                    }
-                    if (var232 == 4) {
-                        if (var236.listener != null) {
-                            var236.listener.complete(var236);
-                        }
-                        var var286: Int = 0;
-                        while (var286 < listeners2.length) {
-                            listeners2[var286].complete(var236);
-                            var286++;
-                        }
-                        break;
-                    }
-                    if (var232 == 5) {
-                        var dyn3: Dynamic = objects3[var229++ + 2];
-                        var var56: spine.Event = dyn3;
-                        if (var236.listener != null) {
-                            var236.listener.event(var236, var56);
-                        }
-                        var var299: Int = 0;
-                        while (var299 < listeners2.length) {
-                            listeners2[var299].event(var236, var56);
-                            var299++;
-                        }
-                        break;
-                    }
-                    break;
-                }
-                var229 += 2;
-            }
-            var objects2: Array<Dynamic> = queue8.objects;
-            objects2.splice(0, objects2.length);
-            queue8.drainDisabled = false;
-        }
+        arm.anim.state.setAnimationByName(0, "atk2", false);
         arm.stopAnnounce();
         var dir3: Int = this.dir;
         var var316: Int;
@@ -5094,19 +2297,19 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         g.throwUsingFakePhysics(cx, cy);
         var mouthSpr2: HSprite = this.mouthSpr;
         mouthSpr2.posChanged = true;
-        mouthSpr2.x -= 10.0;
+        @:bypassAccessor mouthSpr2.x -= 10.0;
         var mouthSpr3: HSprite = this.mouthSpr;
         mouthSpr3.posChanged = true;
-        mouthSpr3.y += 10.0;
+        @:bypassAccessor mouthSpr3.y += 10.0;
         var delayer2: Delayer = this.delayer;
         var var14: (Void -> Float) = function(): Float {
         var arg0MouthSpr: HSprite = this.mouthSpr;
         arg0MouthSpr.posChanged = true;
-        arg0MouthSpr.x += 10.0;
+        @:bypassAccessor arg0MouthSpr.x += 10.0;
         var arg0MouthSpr2: HSprite = this.mouthSpr;
         arg0MouthSpr2.posChanged = true;
         var var10: Float = arg0MouthSpr2.y - 10.0;
-        arg0MouthSpr2.y = var10;
+        @:bypassAccessor arg0MouthSpr2.y = var10;
         return var10;
     };
         delayer2.addS(null, var14, cast(this.spitInf.props.delay, Float) - 0.1);
@@ -5124,10 +2327,8 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk.dynOnChargeStart = function(): Void {
                 this.mouthSpr.set_visible(true);
                 var mouthSpr3: HSprite = this.mouthSpr;
-                mouthSpr3.posChanged = true;
                 mouthSpr3.x = 100.80000000000001;
                 var mouthSpr4: HSprite = this.mouthSpr;
-                mouthSpr4.posChanged = true;
                 mouthSpr4.y = 200.0;
         
         
@@ -5136,7 +2337,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         
                 this.tw.create_(function(): Dynamic { return this.mouthSpr.y; }, function(this_: Dynamic) {
                 var mouthSpr2: HSprite = this.mouthSpr;
-                mouthSpr2.posChanged = true;
                 mouthSpr2.y = cast(this_, Float);
             }, null, 24.0, TType.TElasticEnd, this.spitInf.charge * 1000.0);
                 atk.playChargeSfx(null, null);
@@ -5162,7 +2362,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         
                 var _tween: Tween = tw2.create_(function(): Dynamic { return this.mouthSpr.y; }, function(__lam0: Dynamic) {
                 var mouthSpr2: HSprite = this.mouthSpr;
-                mouthSpr2.posChanged = true;
                 mouthSpr2.y = cast(__lam0, Float);
                 }, null, 200.0, TType.TElasticStart, this.spitInf.charge * 1000.0);
                 _tween.end(function(): Void { this.mouthSpr.set_visible(false); });
@@ -5186,243 +2385,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
             move[0]=true;
             var leftArm2: en.mob.boss.mamaTick.TickArm = this.leftArm;
             leftArm2.ry += cast(this.diagoSlashInf.props.height, Float) * 24.0;
-            var animState: spine.AnimationState = this.leftArm.anim.state;
-            var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("idleLoadAtk3");
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("Animation not found: " + "idleLoadAtk3");
-            }
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-            }
-            var var89: Bool = true;
-            var var30: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-                var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-                var ctlSize = 1;
-                var length2: Int = tracks2.length;
-                if (ctlSize < length2) {
-                    tracks2.splice(ctlSize, ctlSize - length2);
-                } else {
-                    if (length2 < ctlSize) {
-                        tracks2[ctlSize - 1] = null;
-                    }
-                }
-                null;
-            };
-            if (var30 != null) {
-                if (var30.nextTrackLast == -1.0) {
-                    animState.tracks[0] = var30.mixingFrom;
-                    var queue2: spine.AnimationState.EventQueue = animState.queue;
-                    queue2.objects.push(1);
-                    queue2.objects.push(var30);
-                    var queue3: spine.AnimationState.EventQueue = animState.queue;
-                    queue3.objects.push(2);
-                    queue3.objects.push(var30);
-                    queue3.AnimationState_this.animationsChanged = true;
-                    var var123: spine.AnimationState.TrackEntry = var30.next;
-                    while (var123 != null) {
-                        var queue4: spine.AnimationState.EventQueue = animState.queue;
-                        queue4.objects.push(3);
-                        queue4.objects.push(var123);
-                        var123 = var123.next;
-                    }
-                    var30.next = null;
-                    var30 = var30.mixingFrom;
-                    var89 = false;
-                } else {
-                    var var133: spine.AnimationState.TrackEntry = var30.next;
-                    while (var133 != null) {
-                        var queue5: spine.AnimationState.EventQueue = animState.queue;
-                        queue5.objects.push(3);
-                        queue5.objects.push(var133);
-                        var133 = var133.next;
-                    }
-                    var30.next = null;
-                }
-            }
-            var obtain2: spine.AnimationState.TrackEntry = animState.trackEntryPool.obtain();
-            obtain2.trackIndex = 0;
-            obtain2.animation = findAnimation2;
-            obtain2.loop = false;
-            obtain2.eventThreshold = 0.0;
-            obtain2.attachmentThreshold = 0.0;
-            obtain2.drawOrderThreshold = 0.0;
-            obtain2.animationStart = 0.0;
-            obtain2.animationEnd = findAnimation2.getDuration();
-            obtain2.animationLast = -1.0;
-            obtain2.nextAnimationLast = -1.0;
-            obtain2.delay = 0.0;
-            obtain2.trackTime = 0.0;
-            obtain2.trackLast = -1.0;
-            obtain2.nextTrackLast = -1.0;
-            obtain2.trackEnd = 999999999.0;
-            obtain2.timeScale = 1.0;
-            obtain2.alpha = 1.0;
-            obtain2.interruptAlpha = 1.0;
-            obtain2.mixTime = 0.0;
-            var var164: Float;
-            if (var30 == null) {
-                var164 = 0.0;
-            } else {
-                var data2: spine.AnimationStateData = animState.data;
-                var animation2: spine.Animation = var30.animation;
-                if (animation2 == null) {
-                    throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-                }
-                if (findAnimation2 == null) {
-                    throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-                }
-                data2.tempAnimationStateDataKey.a1 = animation2;
-                data2.tempAnimationStateDataKey.a2 = findAnimation2;
-                var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey = data2.tempAnimationStateDataKey;
-                var defaultMix2: Float = data2.defaultMix;
-                var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
-                var var176: Float = defaultMix2;
-                if (get2 != null) {
-                    var var179 = 0;
-                    var length3 = get2.length;
-                    while (var179 < length3) {
-                        var ctlSlot = var179++;
-                        var var46: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey> = get2[ctlSlot];
-                        if ((var46.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
-                            var176 = cast(var46.value, Float);
-                            break;
-                        }
-                    }
-                }
-                var164 = var176;
-            }
-            obtain2.mixDuration = var164;
-            var var48: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-                var tracks3: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-                var ctlSize = 1;
-                var length4: Int = tracks3.length;
-                if (ctlSize < length4) {
-                    tracks3.splice(ctlSize, ctlSize - length4);
-                } else {
-                    if (length4 < ctlSize) {
-                        tracks3[ctlSize - 1] = null;
-                    }
-                }
-                null;
-            };
-            animState.tracks[0] = obtain2;
-            if (var48 != null) {
-                if (var89) {
-                    var queue6: spine.AnimationState.EventQueue = animState.queue;
-                    queue6.objects.push(1);
-                    queue6.objects.push(var48);
-                }
-                obtain2.mixingFrom = var48;
-                obtain2.mixTime = 0.0;
-                if (var48.mixingFrom != null && var48.mixDuration > 0.0) {
-                    var ctlMix = var48.mixTime / var48.mixDuration;
-                    obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(ctlMix)));
-                }
-                var timelinesRotation2: Array<Float> = var48.timelinesRotation;
-                (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
-            }
-            var queue7: spine.AnimationState.EventQueue = animState.queue;
-            queue7.objects.push(0);
-            queue7.objects.push(obtain2);
-            queue7.AnimationState_this.animationsChanged = true;
-            var queue8: spine.AnimationState.EventQueue = animState.queue;
-            if (!queue8.drainDisabled) {
-                queue8.drainDisabled = true;
-                var objects3: Array<Dynamic> = queue8.objects;
-                var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue8.AnimationState_this.listeners;
-                var var247: Int = 0;
-                while (var247 < objects3.length) {
-                    var dyn: Dynamic = objects3[var247];
-                    var var250: Int = cast(dyn, Int);
-                    var dyn2: Dynamic = objects3[var247 + 1];
-                    var var254: spine.AnimationState.TrackEntry = dyn2;
-                    while (true) {
-                        if (var250 == 0) {
-                            if (var254.listener != null) {
-                                var254.listener.start(var254);
-                            }
-                            var var258: Int = 0;
-                            while (var258 < listeners2.length) {
-                                listeners2[var258].start(var254);
-                                var258++;
-                            }
-                            break;
-                        }
-                        if (var250 == 1) {
-                            if (var254.listener != null) {
-                                var254.listener.interrupt(var254);
-                            }
-                            var var266: Int = 0;
-                            while (var266 < listeners2.length) {
-                                listeners2[var266].interrupt(var254);
-                                var266++;
-                            }
-                            break;
-                        }
-                        if (var250 == 2) {
-                            if (var254.listener != null) {
-                                var254.listener.end(var254);
-                            }
-                            var var275: Int = 0;
-                            while (var275 < listeners2.length) {
-                                listeners2[var275].end(var254);
-                                var275++;
-                            }
-                            if (var254.listener != null) {
-                                var254.listener.dispose(var254);
-                            }
-                            var var283: Int = 0;
-                            while (var283 < listeners2.length) {
-                                listeners2[var283].dispose(var254);
-                                var283++;
-                            }
-                            queue8.AnimationState_this.trackEntryPool.free(var254);
-                            break;
-                        }
-                        if (var250 == 3) {
-                            if (var254.listener != null) {
-                                var254.listener.dispose(var254);
-                            }
-                            var var293: Int = 0;
-                            while (var293 < listeners2.length) {
-                                listeners2[var293].dispose(var254);
-                                var293++;
-                            }
-                            queue8.AnimationState_this.trackEntryPool.free(var254);
-                            break;
-                        }
-                        if (var250 == 4) {
-                            if (var254.listener != null) {
-                                var254.listener.complete(var254);
-                            }
-                            var var304: Int = 0;
-                            while (var304 < listeners2.length) {
-                                listeners2[var304].complete(var254);
-                                var304++;
-                            }
-                            break;
-                        }
-                        if (var250 == 5) {
-                            var dyn3: Dynamic = objects3[var247++ + 2];
-                            var var56: spine.Event = dyn3;
-                            if (var254.listener != null) {
-                                var254.listener.event(var254, var56);
-                            }
-                            var var317: Int = 0;
-                            while (var317 < listeners2.length) {
-                                listeners2[var317].event(var254, var56);
-                                var317++;
-                            }
-                            break;
-                        }
-                        break;
-                    }
-                    var247 += 2;
-                }
-                var objects2: Array<Dynamic> = queue8.objects;
-                objects2.splice(0, objects2.length);
-                queue8.drainDisabled = false;
-            }
+            this.leftArm.anim.state.setAnimationByName(0, "idleLoadAtk3", false);
             atk.playChargeSfx(null, null);
             return;
         };
@@ -5438,243 +2401,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         atk.dynOnAttackAnim = () -> {
             atk.playReleaseSfx(null, null);
-            var animState: spine.AnimationState = this.leftArm.anim.state;
-            var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("atk3");
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("Animation not found: " + "atk3");
-            }
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-            }
-            var var21: Bool = true;
-            var var25: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-                var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-                var ctlSize = 1;
-                var length2: Int = tracks2.length;
-                if (ctlSize < length2) {
-                    tracks2.splice(ctlSize, ctlSize - length2);
-                } else {
-                    if (length2 < ctlSize) {
-                        tracks2[ctlSize - 1] = null;
-                    }
-                }
-                null;
-            };
-            if (var25 != null) {
-                if (var25.nextTrackLast == -1.0) {
-                    animState.tracks[0] = var25.mixingFrom;
-                    var queue2: spine.AnimationState.EventQueue = animState.queue;
-                    queue2.objects.push(1);
-                    queue2.objects.push(var25);
-                    var queue3: spine.AnimationState.EventQueue = animState.queue;
-                    queue3.objects.push(2);
-                    queue3.objects.push(var25);
-                    queue3.AnimationState_this.animationsChanged = true;
-                    var var100: spine.AnimationState.TrackEntry = var25.next;
-                    while (var100 != null) {
-                        var queue4: spine.AnimationState.EventQueue = animState.queue;
-                        queue4.objects.push(3);
-                        queue4.objects.push(var100);
-                        var100 = var100.next;
-                    }
-                    var25.next = null;
-                    var25 = var25.mixingFrom;
-                    var21 = false;
-                } else {
-                    var var110: spine.AnimationState.TrackEntry = var25.next;
-                    while (var110 != null) {
-                        var queue5: spine.AnimationState.EventQueue = animState.queue;
-                        queue5.objects.push(3);
-                        queue5.objects.push(var110);
-                        var110 = var110.next;
-                    }
-                    var25.next = null;
-                }
-            }
-            var obtain2: spine.AnimationState.TrackEntry = animState.trackEntryPool.obtain();
-            obtain2.trackIndex = 0;
-            obtain2.animation = findAnimation2;
-            obtain2.loop = false;
-            obtain2.eventThreshold = 0.0;
-            obtain2.attachmentThreshold = 0.0;
-            obtain2.drawOrderThreshold = 0.0;
-            obtain2.animationStart = 0.0;
-            obtain2.animationEnd = findAnimation2.getDuration();
-            obtain2.animationLast = -1.0;
-            obtain2.nextAnimationLast = -1.0;
-            obtain2.delay = 0.0;
-            obtain2.trackTime = 0.0;
-            obtain2.trackLast = -1.0;
-            obtain2.nextTrackLast = -1.0;
-            obtain2.trackEnd = 999999999.0;
-            obtain2.timeScale = 1.0;
-            obtain2.alpha = 1.0;
-            obtain2.interruptAlpha = 1.0;
-            obtain2.mixTime = 0.0;
-            var var141: Float;
-            if (var25 == null) {
-                var141 = 0.0;
-            } else {
-                var data2: spine.AnimationStateData = animState.data;
-                var animation2: spine.Animation = var25.animation;
-                if (animation2 == null) {
-                    throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-                }
-                if (findAnimation2 == null) {
-                    throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-                }
-                data2.tempAnimationStateDataKey.a1 = animation2;
-                data2.tempAnimationStateDataKey.a2 = findAnimation2;
-                var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey = data2.tempAnimationStateDataKey;
-                var defaultMix2: Float = data2.defaultMix;
-                var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
-                var var44: Float = defaultMix2;
-                if (get2 != null) {
-                    var var155 = 0;
-                    var length3 = get2.length;
-                    while (var155 < length3) {
-                        var ctlSlot = var155++;
-                        var var45: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey> = get2[ctlSlot];
-                        if ((var45.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
-                            var44 = cast(var45.value, Float);
-                            break;
-                        }
-                    }
-                }
-                var141 = var44;
-            }
-            obtain2.mixDuration = var141;
-            var var47: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-                var tracks3: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-                var ctlSize = 1;
-                var length4: Int = tracks3.length;
-                if (ctlSize < length4) {
-                    tracks3.splice(ctlSize, ctlSize - length4);
-                } else {
-                    if (length4 < ctlSize) {
-                        tracks3[ctlSize - 1] = null;
-                    }
-                }
-                null;
-            };
-            animState.tracks[0] = obtain2;
-            if (var47 != null) {
-                if (var21) {
-                    var queue6: spine.AnimationState.EventQueue = animState.queue;
-                    queue6.objects.push(1);
-                    queue6.objects.push(var47);
-                }
-                obtain2.mixingFrom = var47;
-                obtain2.mixTime = 0.0;
-                if (var47.mixingFrom != null && var47.mixDuration > 0.0) {
-                    var ctlMix = var47.mixTime / var47.mixDuration;
-                    obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(ctlMix)));
-                }
-                var timelinesRotation2: Array<Float> = var47.timelinesRotation;
-                (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
-            }
-            var queue7: spine.AnimationState.EventQueue = animState.queue;
-            queue7.objects.push(0);
-            queue7.objects.push(obtain2);
-            queue7.AnimationState_this.animationsChanged = true;
-            var queue8: spine.AnimationState.EventQueue = animState.queue;
-            if (!queue8.drainDisabled) {
-                queue8.drainDisabled = true;
-                var objects3: Array<Dynamic> = queue8.objects;
-                var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue8.AnimationState_this.listeners;
-                var var222: Int = 0;
-                while (var222 < objects3.length) {
-                    var dyn: Dynamic = objects3[var222];
-                    var var225: Int = cast(dyn, Int);
-                    var dyn2: Dynamic = objects3[var222 + 1];
-                    var var229: spine.AnimationState.TrackEntry = dyn2;
-                    while (true) {
-                        if (var225 == 0) {
-                            if (var229.listener != null) {
-                                var229.listener.start(var229);
-                            }
-                            var var233: Int = 0;
-                            while (var233 < listeners2.length) {
-                                listeners2[var233].start(var229);
-                                var233++;
-                            }
-                            break;
-                        }
-                        if (var225 == 1) {
-                            if (var229.listener != null) {
-                                var229.listener.interrupt(var229);
-                            }
-                            var var241: Int = 0;
-                            while (var241 < listeners2.length) {
-                                listeners2[var241].interrupt(var229);
-                                var241++;
-                            }
-                            break;
-                        }
-                        if (var225 == 2) {
-                            if (var229.listener != null) {
-                                var229.listener.end(var229);
-                            }
-                            var var250: Int = 0;
-                            while (var250 < listeners2.length) {
-                                listeners2[var250].end(var229);
-                                var250++;
-                            }
-                            if (var229.listener != null) {
-                                var229.listener.dispose(var229);
-                            }
-                            var var258: Int = 0;
-                            while (var258 < listeners2.length) {
-                                listeners2[var258].dispose(var229);
-                                var258++;
-                            }
-                            queue8.AnimationState_this.trackEntryPool.free(var229);
-                            break;
-                        }
-                        if (var225 == 3) {
-                            if (var229.listener != null) {
-                                var229.listener.dispose(var229);
-                            }
-                            var var268: Int = 0;
-                            while (var268 < listeners2.length) {
-                                listeners2[var268].dispose(var229);
-                                var268++;
-                            }
-                            queue8.AnimationState_this.trackEntryPool.free(var229);
-                            break;
-                        }
-                        if (var225 == 4) {
-                            if (var229.listener != null) {
-                                var229.listener.complete(var229);
-                            }
-                            var var279: Int = 0;
-                            while (var279 < listeners2.length) {
-                                listeners2[var279].complete(var229);
-                                var279++;
-                            }
-                            break;
-                        }
-                        if (var225 == 5) {
-                            var dyn3: Dynamic = objects3[var222++ + 2];
-                            var var56: spine.Event = dyn3;
-                            if (var229.listener != null) {
-                                var229.listener.event(var229, var56);
-                            }
-                            var var292: Int = 0;
-                            while (var292 < listeners2.length) {
-                                listeners2[var292].event(var229, var56);
-                                var292++;
-                            }
-                            break;
-                        }
-                        break;
-                    }
-                    var222 += 2;
-                }
-                var objects2: Array<Dynamic> = queue8.objects;
-                objects2.splice(0, objects2.length);
-                queue8.drainDisabled = false;
-            }
+            this.leftArm.anim.state.setAnimationByName(0, "atk3", false);
             var px: Float = this.leftArm.rx + this.dir * (cast(this.diagoSlashInf.props.x, Float) + 5.5) * 24.0;
             var py: Float = this.lastWaterY - (cast(this.diagoSlashInf.props.y, Float) - 2.0) * 24.0;
             this._level.fx.playMamaAnim(Std.downcast(this._level.lDisp, SwampHeart).mTickVfxNormal, "fxMamaTickAtk3", px, py, this.dir, 0.7, 1.0);
@@ -5736,243 +2463,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var _tween: Tween = tw2.create_(function(): Dynamic { return this.leftArm.rx; }, function(v: Dynamic): Void { this.leftArm.rx=cast(v,Float); }, null, originalX[0], TType.TEaseOut, this.diagoSlashInf.lockAiAfter * 0.5 * 1000.0);
                 var tw3: Tweenie = this.tw;
                 _tween = tw3.create_(function(): Dynamic { return this.leftArm.ry; }, function(v: Dynamic): Void { this.leftArm.ry=cast(v,Float); }, null, originalY[0], TType.TEaseOut, this.diagoSlashInf.lockAiAfter * 0.5 * 1000.0);
-                var animState: spine.AnimationState = this.leftArm.anim.state;
-                var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("idle");
-                if (findAnimation2 == null) {
-                    throw new spine.support.error.IllegalArgumentException("Animation not found: " + "idle");
-                }
-                if (findAnimation2 == null) {
-                    throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-                }
-                var var89: Bool = true;
-                var var30: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-                    var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-                    var ctlSize = 1;
-                    var length2: Int = tracks2.length;
-                    if (ctlSize < length2) {
-                        tracks2.splice(ctlSize, ctlSize - length2);
-                    } else {
-                        if (length2 < ctlSize) {
-                            tracks2[ctlSize - 1] = null;
-                        }
-                    }
-                    null;
-                };
-                if (var30 != null) {
-                    if (var30.nextTrackLast == -1.0) {
-                        animState.tracks[0] = var30.mixingFrom;
-                        var queue2: spine.AnimationState.EventQueue = animState.queue;
-                        queue2.objects.push(1);
-                        queue2.objects.push(var30);
-                        var queue3: spine.AnimationState.EventQueue = animState.queue;
-                        queue3.objects.push(2);
-                        queue3.objects.push(var30);
-                        queue3.AnimationState_this.animationsChanged = true;
-                        var var123: spine.AnimationState.TrackEntry = var30.next;
-                        while (var123 != null) {
-                            var queue4: spine.AnimationState.EventQueue = animState.queue;
-                            queue4.objects.push(3);
-                            queue4.objects.push(var123);
-                            var123 = var123.next;
-                        }
-                        var30.next = null;
-                        var30 = var30.mixingFrom;
-                        var89 = false;
-                    } else {
-                        var var133: spine.AnimationState.TrackEntry = var30.next;
-                        while (var133 != null) {
-                            var queue5: spine.AnimationState.EventQueue = animState.queue;
-                            queue5.objects.push(3);
-                            queue5.objects.push(var133);
-                            var133 = var133.next;
-                        }
-                        var30.next = null;
-                    }
-                }
-                var obtain2: spine.AnimationState.TrackEntry = animState.trackEntryPool.obtain();
-                obtain2.trackIndex = 0;
-                obtain2.animation = findAnimation2;
-                obtain2.loop = true;
-                obtain2.eventThreshold = 0.0;
-                obtain2.attachmentThreshold = 0.0;
-                obtain2.drawOrderThreshold = 0.0;
-                obtain2.animationStart = 0.0;
-                obtain2.animationEnd = findAnimation2.getDuration();
-                obtain2.animationLast = -1.0;
-                obtain2.nextAnimationLast = -1.0;
-                obtain2.delay = 0.0;
-                obtain2.trackTime = 0.0;
-                obtain2.trackLast = -1.0;
-                obtain2.nextTrackLast = -1.0;
-                obtain2.trackEnd = 999999999.0;
-                obtain2.timeScale = 1.0;
-                obtain2.alpha = 1.0;
-                obtain2.interruptAlpha = 1.0;
-                obtain2.mixTime = 0.0;
-                var var164: Float;
-                if (var30 == null) {
-                    var164 = 0.0;
-                } else {
-                    var data2: spine.AnimationStateData = animState.data;
-                    var animation2: spine.Animation = var30.animation;
-                    if (animation2 == null) {
-                        throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-                    }
-                    if (findAnimation2 == null) {
-                        throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-                    }
-                    data2.tempAnimationStateDataKey.a1 = animation2;
-                    data2.tempAnimationStateDataKey.a2 = findAnimation2;
-                    var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey = data2.tempAnimationStateDataKey;
-                    var defaultMix2: Float = data2.defaultMix;
-                    var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>> = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
-                    var var176: Float = defaultMix2;
-                    if (get2 != null) {
-                        var var179 = 0;
-                        var length3 = get2.length;
-                        while (var179 < length3) {
-                            var ctlSlot = var179++;
-                            var var46: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey> = get2[ctlSlot];
-                            if ((var46.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
-                                var176 = cast(var46.value, Float);
-                                break;
-                            }
-                        }
-                    }
-                    var164 = var176;
-                }
-                obtain2.mixDuration = var164;
-                var var48: spine.AnimationState.TrackEntry = 0 < animState.tracks.length ? animState.tracks[0] : {
-                    var tracks3: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-                    var ctlSize = 1;
-                    var length4: Int = tracks3.length;
-                    if (ctlSize < length4) {
-                        tracks3.splice(ctlSize, ctlSize - length4);
-                    } else {
-                        if (length4 < ctlSize) {
-                            tracks3[ctlSize - 1] = null;
-                        }
-                    }
-                    null;
-                };
-                animState.tracks[0] = obtain2;
-                if (var48 != null) {
-                    if (var89) {
-                        var queue6: spine.AnimationState.EventQueue = animState.queue;
-                        queue6.objects.push(1);
-                        queue6.objects.push(var48);
-                    }
-                    obtain2.mixingFrom = var48;
-                    obtain2.mixTime = 0.0;
-                    if (var48.mixingFrom != null && var48.mixDuration > 0.0) {
-                        var ctlMix = var48.mixTime / var48.mixDuration;
-                        obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(ctlMix)));
-                    }
-                    var timelinesRotation2: Array<Float> = var48.timelinesRotation;
-                    (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
-                }
-                var queue7: spine.AnimationState.EventQueue = animState.queue;
-                queue7.objects.push(0);
-                queue7.objects.push(obtain2);
-                queue7.AnimationState_this.animationsChanged = true;
-                var queue8: spine.AnimationState.EventQueue = animState.queue;
-                if (!queue8.drainDisabled) {
-                    queue8.drainDisabled = true;
-                    var objects3: Array<Dynamic> = queue8.objects;
-                    var listeners2: Array<{ function start(a0: spine.AnimationState.TrackEntry): Void; function interrupt(a0: spine.AnimationState.TrackEntry): Void; function event(a0: spine.AnimationState.TrackEntry, a1: spine.Event): Void; function end(a0: spine.AnimationState.TrackEntry): Void; function dispose(a0: spine.AnimationState.TrackEntry): Void; function complete(a0: spine.AnimationState.TrackEntry): Void; }> = cast queue8.AnimationState_this.listeners;
-                    var var247: Int = 0;
-                    while (var247 < objects3.length) {
-                        var dyn: Dynamic = objects3[var247];
-                        var var250: Int = cast(dyn, Int);
-                        var dyn2: Dynamic = objects3[var247 + 1];
-                        var var254: spine.AnimationState.TrackEntry = dyn2;
-                        while (true) {
-                            if (var250 == 0) {
-                                if (var254.listener != null) {
-                                    var254.listener.start(var254);
-                                }
-                                var var258: Int = 0;
-                                while (var258 < listeners2.length) {
-                                    listeners2[var258].start(var254);
-                                    var258++;
-                                }
-                                break;
-                            }
-                            if (var250 == 1) {
-                                if (var254.listener != null) {
-                                    var254.listener.interrupt(var254);
-                                }
-                                var var266: Int = 0;
-                                while (var266 < listeners2.length) {
-                                    listeners2[var266].interrupt(var254);
-                                    var266++;
-                                }
-                                break;
-                            }
-                            if (var250 == 2) {
-                                if (var254.listener != null) {
-                                    var254.listener.end(var254);
-                                }
-                                var var275: Int = 0;
-                                while (var275 < listeners2.length) {
-                                    listeners2[var275].end(var254);
-                                    var275++;
-                                }
-                                if (var254.listener != null) {
-                                    var254.listener.dispose(var254);
-                                }
-                                var var283: Int = 0;
-                                while (var283 < listeners2.length) {
-                                    listeners2[var283].dispose(var254);
-                                    var283++;
-                                }
-                                queue8.AnimationState_this.trackEntryPool.free(var254);
-                                break;
-                            }
-                            if (var250 == 3) {
-                                if (var254.listener != null) {
-                                    var254.listener.dispose(var254);
-                                }
-                                var var293: Int = 0;
-                                while (var293 < listeners2.length) {
-                                    listeners2[var293].dispose(var254);
-                                    var293++;
-                                }
-                                queue8.AnimationState_this.trackEntryPool.free(var254);
-                                break;
-                            }
-                            if (var250 == 4) {
-                                if (var254.listener != null) {
-                                    var254.listener.complete(var254);
-                                }
-                                var var304: Int = 0;
-                                while (var304 < listeners2.length) {
-                                    listeners2[var304].complete(var254);
-                                    var304++;
-                                }
-                                break;
-                            }
-                            if (var250 == 5) {
-                                var dyn3: Dynamic = objects3[var247++ + 2];
-                                var var56: spine.Event = dyn3;
-                                if (var254.listener != null) {
-                                    var254.listener.event(var254, var56);
-                                }
-                                var var317: Int = 0;
-                                while (var317 < listeners2.length) {
-                                    listeners2[var317].event(var254, var56);
-                                    var317++;
-                                }
-                                break;
-                            }
-                            break;
-                        }
-                        var247 += 2;
-                    }
-                    var objects2: Array<Dynamic> = queue8.objects;
-                    objects2.splice(0, objects2.length);
-                    queue8.drainDisabled = false;
-                }
+                this.leftArm.anim.state.setAnimationByName(0, "idle", true);
             }, this.diagoSlashInf.lockAiAfter * 0.5);
         };
         atk.dynOnInterrupt = function(ratio:Float):Void {
@@ -6062,7 +2553,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         delayer2.addS(null, var39, 0.2);
     }
 
-    public function applyBossRushModifier(bossRushProps: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void {
+    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
         this.bossRushModifiers.enabled = true;
         if (bossRushProps.extraAtk != null) {
             this.bossRushModifiers.furiesOnEveryPhase = cast(bossRushProps.extraAtk, Bool);
@@ -6071,130 +2562,22 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.furryDone = false;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.boss.MamaTick.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var v: { var enabled: Bool; var furiesOnEveryPhase: Bool; } = this.bossRushModifiers;
-        if (v == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var fbits: Int = 0;
-            var var17: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var17;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var17);
-                @:privateAccess out5.pos += 4;
-            }
-            var var46: Int = (v.enabled ? 1 : 0);
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = var46;
-            var var56: Int = (v.furiesOnEveryPhase ? 1 : 0);
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out7.b);
-            var pos6: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos6 + 1;
-            b6[pos6] = var56;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "furiesOnEveryPhase", opt: false, type: hxbit.PropTypeDesc.PBool }]));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.MamaTick.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.eyes = ([] : Array<en.mob.boss.mamaTick.TickEye>);
-        this.furyArms = ([] : Array<en.mob.boss.mamaTick.TickArm>);
-        this.isOnSide = false;
-        this.furryDone = false;
-        this.slashHit = 0;
-        this.isEmerged = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var12: Int = __ctx.input.get(__ctx.inPos++);
-        if (var12 == 128) {
-            var12 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var12;
-        if (var12 == 0) {
-            this.bossRushModifiers = null;
-        } else {
-            fbits--;
-            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            var furiesOnEveryPhase: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            this.bossRushModifiers = { enabled: enabled, furiesOnEveryPhase: furiesOnEveryPhase };
-        }
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.MamaTick.__eclids;
     }
 
-    public static function __anon_29703(gc: __ClosureCtx_14991): Void {
+    @:generated public static function __anon_29703(gc: __ClosureCtx_14991): Void {
         (switch (gc) { case __ClosureCtx_14991.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_14991.Ctx(_, __param): __param; })._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
     }
 
-    public static function __anon_29705(gc: __ClosureCtx_14991): Void {
+    @:generated public static function __anon_29705(gc: __ClosureCtx_14991): Void {
         (switch (gc) { case __ClosureCtx_14991.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_14991.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_14991.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_14991.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_14991.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_14991.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_14991.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
     }
 
-    public static function __anon_29707(): Void {
+    @:generated public static function __anon_29707(): Void {
     }
 
-    public static function __anon_29722(atk: __ClosureCtx_15003): Void {
+    @:generated public static function __anon_29722(atk: __ClosureCtx_15003): Void {
         var var2: en.mob.boss.MamaTick = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; });
         var var3: Float = ((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).isOnSide ? (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).changeSideInf.charge : (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).changePosInf.charge);
         var2.submerge(var3);
@@ -6202,7 +2585,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playChargeSfx(null, null);
     }
 
-    public static function __anon_29724(atk: __ClosureCtx_15003): Void {
+    @:generated public static function __anon_29724(atk: __ClosureCtx_15003): Void {
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).hei = 48.0;
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).radius = 24.0;
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).eyeSocketSpr.set_visible(true);
@@ -6214,7 +2597,6 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd3: tool.Cooldown = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cd;
         cd2._setF(1818230784, (1.0 + Math.random() * 4.0) * cd3.baseFps, false);
         var eyeSocketSpr2: HSprite = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).eyeSocketSpr;
-        eyeSocketSpr2.posChanged = true;
         eyeSocketSpr2.y = -345.0;
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).socketEye.y = -92.0;
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).sprOffsetX = 0.0;
@@ -6288,14 +2670,14 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public static function __anon_29730(arg0: __ClosureCtx_15005): Void {
+    @:generated public static function __anon_29730(arg0: __ClosureCtx_15005): Void {
         (switch (arg0) { case __ClosureCtx_15005.Ctx(__param, _, _): __param; })._level.fx.waterHeavyHit(((switch (arg0) { case __ClosureCtx_15005.Ctx(_, __param, _): __param; }) + (switch (arg0) { case __ClosureCtx_15005.Ctx(_, _, __param): __param; })) * 24.0, (switch (arg0) { case __ClosureCtx_15005.Ctx(__param, _, _): __param; }).lastWaterY, false);
         (switch (arg0) { case __ClosureCtx_15005.Ctx(__param, _, _): __param; })._level.fx.waterHeavyHit(((switch (arg0) { case __ClosureCtx_15005.Ctx(_, __param, _): __param; }) - (switch (arg0) { case __ClosureCtx_15005.Ctx(_, _, __param): __param; })) * 24.0, (switch (arg0) { case __ClosureCtx_15005.Ctx(__param, _, _): __param; }).lastWaterY, false);
         (switch (arg0) { case __ClosureCtx_15005.Ctx(__param, _, _): __param; })._level.fx.landDirt(((switch (arg0) { case __ClosureCtx_15005.Ctx(_, __param, _): __param; }) + (switch (arg0) { case __ClosureCtx_15005.Ctx(_, _, __param): __param; })) * 24.0, (switch (arg0) { case __ClosureCtx_15005.Ctx(__param, _, _): __param; }).lastWaterY);
         (switch (arg0) { case __ClosureCtx_15005.Ctx(__param, _, _): __param; })._level.fx.landDirt(((switch (arg0) { case __ClosureCtx_15005.Ctx(_, __param, _): __param; }) - (switch (arg0) { case __ClosureCtx_15005.Ctx(_, _, __param): __param; })) * 24.0, (switch (arg0) { case __ClosureCtx_15005.Ctx(__param, _, _): __param; }).lastWaterY);
     }
 
-    public static function __anon_29735(x: __ClosureCtx_15012, this_: Float): Void {
+    @:generated public static function __anon_29735(x: __ClosureCtx_15012, this_: Float): Void {
         if (!(switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).cd._hasSetF(1822425088, 0.2 * (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).cd.baseFps, false)) {
             (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; })._level.fx.waterHeavyHit((switch (x) { case __ClosureCtx_15012.Ctx(__param, _): __param; })[0] + Math.random() * 12.0 * (Std.random(2) * 2 - 1), (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).lastWaterY);
             (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; })._level.fx.landDirt((switch (x) { case __ClosureCtx_15012.Ctx(__param, _): __param; })[0] + Math.random() * 12.0 * (Std.random(2) * 2 - 1), (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).lastWaterY);
@@ -6312,7 +2694,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public static function __anon_29737(x: __ClosureCtx_15012): Void {
+    @:generated public static function __anon_29737(x: __ClosureCtx_15012): Void {
         (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; })._level.fx.attackAnnounceFree((switch (x) { case __ClosureCtx_15012.Ctx(__param, _): __param; })[0], ((switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).cy + (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).yr) * 24.0, null);
         var bossLevel2: Int = (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).bossLevel;
         if (bossLevel2 >= 5) {
@@ -6324,7 +2706,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public static function __anon_29739(x: __ClosureCtx_15012): Void {
+    @:generated public static function __anon_29739(x: __ClosureCtx_15012): Void {
         (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).impale((switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).leftArm, (switch (x) { case __ClosureCtx_15012.Ctx(__param, _): __param; })[0]);
         var bossLevel2: Int = (switch (x) { case __ClosureCtx_15012.Ctx(_, __param): __param; }).bossLevel;
         if (bossLevel2 >= 5) {
@@ -6338,14 +2720,14 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public static function __anon_29743(delays: __ClosureCtx_15015): Void {
+    @:generated public static function __anon_29743(delays: __ClosureCtx_15015): Void {
         var furyArmsLength: Int = (switch (delays) { case __ClosureCtx_15015.Ctx(_, _, __param): __param; }).furyArms.length;
         for (i in 0...furyArmsLength) {
             (switch (delays) { case __ClosureCtx_15015.Ctx(_, _, __param): __param; }).delayer.addS("furyFx", () -> (switch (delays) { case __ClosureCtx_15015.Ctx(_, __param, _): __param; }).playChargeSfx(null, null), (switch (delays) { case __ClosureCtx_15015.Ctx(__param, _, _): __param; })[i]);
         }
     }
 
-    public static function __anon_29749(duration: __ClosureCtx_15019): Void {
+    @:generated public static function __anon_29749(duration: __ClosureCtx_15019): Void {
         (switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).furryDone = true;
         (switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).delayer.addS(null, function() {
         var cd2: tool.Cooldown = (switch (duration) { case __ClosureCtx_15019.Ctx(_, _, __param): __param; }).cd;
@@ -6363,13 +2745,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public static function __anon_29765(atk: __ClosureCtx_15003): Void {
+    @:generated public static function __anon_29765(atk: __ClosureCtx_15003): Void {
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).mouthSpr.set_visible(true);
         var mouthSpr3: HSprite = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).mouthSpr;
-        mouthSpr3.posChanged = true;
         mouthSpr3.x = 100.80000000000001;
         var mouthSpr4: HSprite = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).mouthSpr;
-        mouthSpr4.posChanged = true;
         mouthSpr4.y = 200.0;
         var tw2: Tweenie = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).tw;
         
@@ -6379,13 +2759,12 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).mouthSpr.y; }, function(this_: Dynamic) {
         var mouthSpr2: HSprite = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).mouthSpr;
-        mouthSpr2.posChanged = true;
         mouthSpr2.y = cast(this_, Float);
     }, null, 24.0, TType.TElasticEnd, (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).spitInf.charge * 1000.0);
         (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playChargeSfx(null, null);
     }
 
-    public static function __anon_29768(wid: __ClosureCtx_15040, this_: Float): Void {
+    @:generated public static function __anon_29768(wid: __ClosureCtx_15040, this_: Float): Void {
         var count: Null<Int> = (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).spitInf.props.count;
         var bossLevel2: Int = (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).bossLevel;
         var var210: Null<Int>;
@@ -6407,9 +2786,9 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
     };
             var var29: en.mob.boss.MamaTick;
             var29 = (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; });
-            var spitInf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+            var spitInf2: Rows.MobSkillRow;
             spitInf2 = var29.spitInf;
-            var spitInfProps: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+            var spitInfProps: Rows.MobSkillRowProps;
             spitInfProps = var29.spitInf.props;
             var delay2: Null<Float>;
             delay2 = spitInfProps.delay;
@@ -6427,44 +2806,17 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).mouthSpr.y; }, function(this_: Dynamic) {
         var mouthSpr2: HSprite = (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).mouthSpr;
-        mouthSpr2.posChanged = true;
         mouthSpr2.y = cast(this_, Float);
         }, null, 200.0, TType.TElasticStart, (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).spitInf.charge * 1000.0);
         _tween.end(() -> (switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).mouthSpr.set_visible(false));
     }, cast((switch (wid) { case __ClosureCtx_15040.Ctx(_, __param): __param; }).spitInf.props.delay, Float) * (cast(var210, Int) + 1));
     }
 
-    public static function __anon_29779(originalX: __ClosureCtx_15050): Void {
+    @:generated public static function __anon_29779(originalX: __ClosureCtx_15050): Void {
         (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).delayer.addS(null, function() {
         var var7: ((Float) -> Void);
         var var74: (Void -> Float);
         var var76: ((Float) -> Void);
-        var var36: spine.AnimationState.TrackEntry;
-        var queue2: spine.AnimationState.EventQueue;
-        var queue3: spine.AnimationState.EventQueue;
-        var var130: spine.AnimationState.TrackEntry;
-        var queue4: spine.AnimationState.EventQueue;
-        var var140: spine.AnimationState.TrackEntry;
-        var queue5: spine.AnimationState.EventQueue;
-        var var171: Float;
-        var length3: Int;
-        var var53: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-        var var55: spine.AnimationState.TrackEntry;
-        var queue6: spine.AnimationState.EventQueue;
-        var dyn: Dynamic;
-        var var257: Int;
-        var dyn2: Dynamic;
-        var var261: spine.AnimationState.TrackEntry;
-        var var265: Int;
-        var var273: Int;
-        var var282: Int;
-        var var290: Int;
-        var var300: Int;
-        var var311: Int;
-        var var318: Int;
-        var dyn3: Dynamic;
-        var var63: spine.Event;
-        var var324: Int;
         var tw2: Tweenie = (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).tw;
         
         
@@ -6477,236 +2829,11 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var75: ((Dynamic) -> Void) = (originalY) -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry = cast(originalY, Float);
         var76 = var75;
         _tween = tw3.create_(function(): Dynamic { return (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry; }, var76, null, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, __param, _): __param; })[0], TType.TEaseOut, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).diagoSlashInf.lockAiAfter * 0.5 * 1000.0);
-        var animState: spine.AnimationState = (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.anim.state;
-        var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("idle");
-        if (findAnimation2 == null) {
-            throw new spine.support.error.IllegalArgumentException("Animation not found: " + "idle");
-        }
-        if (findAnimation2 == null) {
-            throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-        }
-        var var34: Bool = true;
-        if (animState.tracks.length > 0) {
-            var36 = animState.tracks[0];
-        } else {
-            var tracks2: Array<Dynamic> = animState.tracks;
-            var length2: Int = tracks2.length;
-            if (length2 > 1) {
-                tracks2.splice(1, 1 - length2);
-            } else {
-                if (length2 < 1) {
-                    tracks2[1 - 1] = null;
-                }
-            }
-            var36 = null;
-        }
-        if (var36 != null) {
-            if (var36.nextTrackLast == -1.0) {
-                animState.tracks[0] = var36.mixingFrom;
-                queue2 = animState.queue;
-                queue2.objects.push(1);
-                queue2.objects.push(var36);
-                queue3 = animState.queue;
-                queue3.objects.push(2);
-                queue3.objects.push(var36);
-                queue3.AnimationState_this.animationsChanged = true;
-                var130 = var36.next;
-                while (var130 != null) {
-                    queue4 = animState.queue;
-                    queue4.objects.push(3);
-                    queue4.objects.push(var130);
-                    var130 = var130.next;
-                }
-                var36.next = null;
-                var36 = var36.mixingFrom;
-                var34 = false;
-            } else {
-                var140 = var36.next;
-                while (var140 != null) {
-                    queue5 = animState.queue;
-                    queue5.objects.push(3);
-                    queue5.objects.push(var140);
-                    var140 = var140.next;
-                }
-                var36.next = null;
-            }
-        }
-        var obtain2: spine.AnimationState.TrackEntry = animState.trackEntryPool.obtain();
-        obtain2.trackIndex = 0;
-        obtain2.animation = findAnimation2;
-        obtain2.loop = true;
-        obtain2.eventThreshold = 0.0;
-        obtain2.attachmentThreshold = 0.0;
-        obtain2.drawOrderThreshold = 0.0;
-        obtain2.animationStart = 0.0;
-        obtain2.animationEnd = findAnimation2.getDuration();
-        obtain2.animationLast = -1.0;
-        obtain2.nextAnimationLast = -1.0;
-        obtain2.delay = 0.0;
-        obtain2.trackTime = 0.0;
-        obtain2.trackLast = -1.0;
-        obtain2.nextTrackLast = -1.0;
-        obtain2.trackEnd = 999999999.0;
-        obtain2.timeScale = 1.0;
-        obtain2.alpha = 1.0;
-        obtain2.interruptAlpha = 1.0;
-        obtain2.mixTime = 0.0;
-        if (var36 == null) {
-            var171 = 0.0;
-        } else {
-            var data2: spine.AnimationStateData = animState.data;
-            var animation2: spine.Animation = var36.animation;
-            if (animation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-            }
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-            }
-            data2.tempAnimationStateDataKey.a1 = animation2;
-            data2.tempAnimationStateDataKey.a2 = findAnimation2;
-            var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey = data2.tempAnimationStateDataKey;
-            var defaultMix2: Float = data2.defaultMix;
-            var get2: Array<Dynamic> = data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
-            var var183: Float = defaultMix2;
-            if (get2 != null) {
-                length3 = get2.length;
-                for (var186 in 0...length3) {
-                    var53 = get2[var186];
-                    if ((var53.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
-                        var183 = cast(var53.value, Float);
-                        break;
-                    }
-                }
-            }
-            var171 = var183;
-        }
-        obtain2.mixDuration = var171;
-        if (animState.tracks.length > 0) {
-            var55 = animState.tracks[0];
-        } else {
-            var tracks3: Array<Dynamic> = animState.tracks;
-            var length4: Int = tracks3.length;
-            if (length4 > 1) {
-                tracks3.splice(1, 1 - length4);
-            } else {
-                if (length4 < 1) {
-                    tracks3[1 - 1] = null;
-                }
-            }
-            var55 = null;
-        }
-        animState.tracks[0] = obtain2;
-        if (var55 != null) {
-            if (var34) {
-                queue6 = animState.queue;
-                queue6.objects.push(1);
-                queue6.objects.push(var55);
-            }
-            obtain2.mixingFrom = var55;
-            obtain2.mixTime = 0.0;
-            if (var55.mixingFrom != null && var55.mixDuration > 0.0) {
-                obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var55.mixTime / var55.mixDuration)));
-            }
-            var timelinesRotation2: Array<Float> = var55.timelinesRotation;
-            (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
-        }
-        var queue7: spine.AnimationState.EventQueue = animState.queue;
-        queue7.objects.push(0);
-        queue7.objects.push(obtain2);
-        queue7.AnimationState_this.animationsChanged = true;
-        var queue8: spine.AnimationState.EventQueue = animState.queue;
-        if (!queue8.drainDisabled) {
-            queue8.drainDisabled = true;
-            var objects3: Array<Dynamic> = queue8.objects;
-            var listeners2: Array<Dynamic> = queue8.AnimationState_this.listeners;
-            var var254: Int = 0;
-            while (var254 < objects3.length) {
-                dyn = objects3[var254];
-                var257 = cast(dyn, Int);
-                dyn2 = objects3[var254 + 1];
-                var261 = dyn2;
-                if (true) {
-                    switch (var257) {
-                        case 0:
-                            if (var261.listener != null) {
-                                var261.listener.start(var261);
-                            }
-                            var265 = 0;
-                            while (var265 < listeners2.length) {
-                                listeners2[var265].start(var261);
-                                var265++;
-                            }
-                        case 1:
-                            if (var261.listener != null) {
-                                var261.listener.interrupt(var261);
-                            }
-                            var273 = 0;
-                            while (var273 < listeners2.length) {
-                                listeners2[var273].interrupt(var261);
-                                var273++;
-                            }
-                        case 2:
-                            if (var261.listener != null) {
-                                var261.listener.end(var261);
-                            }
-                            var282 = 0;
-                            while (var282 < listeners2.length) {
-                                listeners2[var282].end(var261);
-                                var282++;
-                            }
-                            if (var261.listener != null) {
-                                var261.listener.dispose(var261);
-                            }
-                            var290 = 0;
-                            while (var290 < listeners2.length) {
-                                listeners2[var290].dispose(var261);
-                                var290++;
-                            }
-                            queue8.AnimationState_this.trackEntryPool.free(var261);
-                        case 3:
-                            if (var261.listener != null) {
-                                var261.listener.dispose(var261);
-                            }
-                            var300 = 0;
-                            while (var300 < listeners2.length) {
-                                listeners2[var300].dispose(var261);
-                                var300++;
-                            }
-                            queue8.AnimationState_this.trackEntryPool.free(var261);
-                        case 4:
-                            if (var261.listener != null) {
-                                var261.listener.complete(var261);
-                            }
-                            var311 = 0;
-                            while (var311 < listeners2.length) {
-                                listeners2[var311].complete(var261);
-                                var311++;
-                            }
-                        case 5:
-                            var318 = var254;
-                            var254++;
-                            dyn3 = objects3[var318 + 2];
-                            var63 = dyn3;
-                            if (var261.listener != null) {
-                                var261.listener.event(var261, var63);
-                            }
-                            var324 = 0;
-                            while (var324 < listeners2.length) {
-                                listeners2[var324].event(var261, var63);
-                                var324++;
-                            }
-                    }
-                }
-                var254 += 2;
-            }
-            var objects2: Array<Dynamic> = queue8.objects;
-            objects2.splice(0, objects2.length);
-            queue8.drainDisabled = false;
-        }
+        (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.anim.state.setAnimationByName(0, "idle", true);
     }, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).diagoSlashInf.lockAiAfter * 0.5);
     }
 
-    public static function __anon_29785(originalX: __ClosureCtx_15050, originalY: Float): Void {
+    @:generated public static function __anon_29785(originalX: __ClosureCtx_15050, originalY: Float): Void {
         (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).onInterrupt();
         var tw2: Tweenie = (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).tw;
         var var6: (Void -> Dynamic) = () -> (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.rx;
@@ -6719,515 +2846,12 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         _tween = tw3.create_(function(): Dynamic { return (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry; }, function(originalY: Dynamic): Void { (switch (originalX) { case __ClosureCtx_15050.Ctx(_, _, __param): __param; }).leftArm.ry = cast(originalY, Float); }, null, (switch (originalX) { case __ClosureCtx_15050.Ctx(_, __param, _): __param; })[0], TType.TEaseOut, 200.0);
     }
 
-    public static function __anon_29790(atk: __ClosureCtx_15003): Void {
+    @:generated public static function __anon_29790(atk: __ClosureCtx_15003): Void {
         var cd2: tool.Cooldown = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cd;
         cd2._setF(1803550720, ((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).harvestInf.charge + cast((switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).harvestInf.props.duration, Float)) * (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).cd.baseFps, false);
-        var animState2: spine.AnimationState = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).leftArm.anim.state;
-        var findAnimation3: spine.Animation = animState2.data.skeletonData.findAnimation("idleLoadAtk4");
-        if (findAnimation3 == null) {
-            throw new spine.support.error.IllegalArgumentException("Animation not found: " + "idleLoadAtk4");
-        }
-        if (findAnimation3 == null) {
-            throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-        }
-        var var94: Bool = true;
-        var var30: spine.AnimationState.TrackEntry;
-        if (animState2.tracks.length > 0) {
-            var30 = animState2.tracks[0];
-        } else {
-            var tracks4: Array<Dynamic> = animState2.tracks;
-            var length5: Int = tracks4.length;
-            if (length5 > 1) {
-                tracks4.splice(1, 1 - length5);
-            } else {
-                if (length5 < 1) {
-                    tracks4[1 - 1] = null;
-                }
-            }
-            var30 = null;
-        }
-        var queue9: spine.AnimationState.EventQueue;
-        var queue12: spine.AnimationState.EventQueue;
-        if (var30 != null) {
-            if (var30.nextTrackLast == -1.0) {
-                animState2.tracks[0] = var30.mixingFrom;
-                queue9 = animState2.queue;
-                queue9.objects.push(1);
-                queue9.objects.push(var30);
-                var queue10: spine.AnimationState.EventQueue;
-                queue10 = animState2.queue;
-                queue10.objects.push(2);
-                queue10.objects.push(var30);
-                queue10.AnimationState_this.animationsChanged = true;
-                var var126: spine.AnimationState.TrackEntry;
-                var126 = var30.next;
-                while (var126 != null) {
-                    var queue11: spine.AnimationState.EventQueue;
-                    queue11 = animState2.queue;
-                    queue11.objects.push(3);
-                    queue11.objects.push(var126);
-                    var126 = var126.next;
-                }
-                var30.next = null;
-                var30 = var30.mixingFrom;
-                var94 = false;
-            } else {
-                var var136: spine.AnimationState.TrackEntry;
-                var136 = var30.next;
-                while (var136 != null) {
-                    queue12 = animState2.queue;
-                    queue12.objects.push(3);
-                    queue12.objects.push(var136);
-                    var136 = var136.next;
-                }
-                var30.next = null;
-            }
-        }
-        var obtain3: spine.AnimationState.TrackEntry = animState2.trackEntryPool.obtain();
-        obtain3.trackIndex = 0;
-        obtain3.animation = findAnimation3;
-        obtain3.loop = false;
-        obtain3.eventThreshold = 0.0;
-        obtain3.attachmentThreshold = 0.0;
-        obtain3.drawOrderThreshold = 0.0;
-        obtain3.animationStart = 0.0;
-        obtain3.animationEnd = findAnimation3.getDuration();
-        obtain3.animationLast = -1.0;
-        obtain3.nextAnimationLast = -1.0;
-        obtain3.delay = 0.0;
-        obtain3.trackTime = 0.0;
-        obtain3.trackLast = -1.0;
-        obtain3.nextTrackLast = -1.0;
-        obtain3.trackEnd = 999999999.0;
-        obtain3.timeScale = 1.0;
-        obtain3.alpha = 1.0;
-        obtain3.interruptAlpha = 1.0;
-        obtain3.mixTime = 0.0;
-        var var167: Float;
-        if (var30 == null) {
-            var167 = 0.0;
-        } else {
-            var data3: spine.AnimationStateData = animState2.data;
-            var animation3: spine.Animation = var30.animation;
-            if (animation3 == null) {
-                throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-            }
-            if (findAnimation3 == null) {
-                throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-            }
-            data3.tempAnimationStateDataKey.a1 = animation3;
-            data3.tempAnimationStateDataKey.a2 = findAnimation3;
-            var tempAnimationStateDataKey3: spine.AnimationStateData.AnimationStateDataKey = data3.tempAnimationStateDataKey;
-            var defaultMix3: Float = data3.defaultMix;
-            var get4: Array<Dynamic> = data3.animationToMixTime.get(tempAnimationStateDataKey3.getHashCode());
-            var var180: Float = defaultMix3;
-            if (get4 != null) {
-                var length6: Int;
-                length6 = get4.length;
-                for (var183 in 0...length6) {
-                    var var46: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-                    var46 = get4[var183];
-                    if ((var46.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey3)) {
-                        var180 = cast(var46.value, Float);
-                        break;
-                    }
-                }
-            }
-            var167 = var180;
-        }
-        obtain3.mixDuration = var167;
-        var var48: spine.AnimationState.TrackEntry;
-        if (animState2.tracks.length > 0) {
-            var48 = animState2.tracks[0];
-        } else {
-            var tracks5: Array<Dynamic> = animState2.tracks;
-            var length7: Int = tracks5.length;
-            if (length7 > 1) {
-                tracks5.splice(1, 1 - length7);
-            } else {
-                if (length7 < 1) {
-                    tracks5[1 - 1] = null;
-                }
-            }
-            var48 = null;
-        }
-        animState2.tracks[0] = obtain3;
-        if (var48 != null) {
-            if (var94) {
-                var queue13: spine.AnimationState.EventQueue;
-                queue13 = animState2.queue;
-                queue13.objects.push(1);
-                queue13.objects.push(var48);
-            }
-            obtain3.mixingFrom = var48;
-            obtain3.mixTime = 0.0;
-            if (var48.mixingFrom != null && var48.mixDuration > 0.0) {
-                obtain3.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var48.mixTime / var48.mixDuration)));
-            }
-            var timelinesRotation3: Array<Float> = var48.timelinesRotation;
-            (cast timelinesRotation3.splice(0, timelinesRotation3.length) : Array<Float>);
-        }
-        var queue14: spine.AnimationState.EventQueue = animState2.queue;
-        queue14.objects.push(0);
-        queue14.objects.push(obtain3);
-        queue14.AnimationState_this.animationsChanged = true;
-        var queue15: spine.AnimationState.EventQueue = animState2.queue;
-        var var261: Int;
-        if (!queue15.drainDisabled) {
-            queue15.drainDisabled = true;
-            var objects5: Array<Dynamic> = queue15.objects;
-            var listeners3: Array<Dynamic> = queue15.AnimationState_this.listeners;
-            var var250: Int = 0;
-            while (var250 < objects5.length) {
-                var dyn4: Dynamic;
-                dyn4 = objects5[var250];
-                var var253: Int;
-                var253 = cast(dyn4, Int);
-                var dyn5: Dynamic;
-                dyn5 = objects5[var250 + 1];
-                var var257: spine.AnimationState.TrackEntry;
-                var257 = dyn5;
-                if (true) {
-                    var var269: Int;
-                    var var278: Int;
-                    var var286: Int;
-                    var var296: Int;
-                    var var307: Int;
-                    var var314: Int;
-                    var dyn6: Dynamic;
-                    var var57: spine.Event;
-                    var var320: Int;
-                    switch (var253) {
-                        case 0:
-                            if (var257.listener != null) {
-                                var257.listener.start(var257);
-                            }
-                            var261 = 0;
-                            while (var261 < listeners3.length) {
-                                listeners3[var261].start(var257);
-                                var261++;
-                            }
-                        case 1:
-                            if (var257.listener != null) {
-                                var257.listener.interrupt(var257);
-                            }
-                            var269 = 0;
-                            while (var269 < listeners3.length) {
-                                listeners3[var269].interrupt(var257);
-                                var269++;
-                            }
-                        case 2:
-                            if (var257.listener != null) {
-                                var257.listener.end(var257);
-                            }
-                            var278 = 0;
-                            while (var278 < listeners3.length) {
-                                listeners3[var278].end(var257);
-                                var278++;
-                            }
-                            if (var257.listener != null) {
-                                var257.listener.dispose(var257);
-                            }
-                            var286 = 0;
-                            while (var286 < listeners3.length) {
-                                listeners3[var286].dispose(var257);
-                                var286++;
-                            }
-                            queue15.AnimationState_this.trackEntryPool.free(var257);
-                        case 3:
-                            if (var257.listener != null) {
-                                var257.listener.dispose(var257);
-                            }
-                            var296 = 0;
-                            while (var296 < listeners3.length) {
-                                listeners3[var296].dispose(var257);
-                                var296++;
-                            }
-                            queue15.AnimationState_this.trackEntryPool.free(var257);
-                        case 4:
-                            if (var257.listener != null) {
-                                var257.listener.complete(var257);
-                            }
-                            var307 = 0;
-                            while (var307 < listeners3.length) {
-                                listeners3[var307].complete(var257);
-                                var307++;
-                            }
-                        case 5:
-                            var314 = var250;
-                            var250++;
-                            dyn6 = objects5[var314 + 2];
-                            var57 = dyn6;
-                            if (var257.listener != null) {
-                                var257.listener.event(var257, var57);
-                            }
-                            var320 = 0;
-                            while (var320 < listeners3.length) {
-                                listeners3[var320].event(var257, var57);
-                                var320++;
-                            }
-                    }
-                }
-                var250 += 2;
-            }
-            var objects4: Array<Dynamic> = queue15.objects;
-            objects4.splice(0, objects4.length);
-            queue15.drainDisabled = false;
-        }
+        (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).leftArm.anim.state.setAnimationByName(0, "idleLoadAtk4", false);
         (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).delayer.addS(null, function() {
-        var var19: spine.AnimationState.TrackEntry;
-        var queue2: spine.AnimationState.EventQueue;
-        var queue3: spine.AnimationState.EventQueue;
-        var var82: spine.AnimationState.TrackEntry;
-        var queue4: spine.AnimationState.EventQueue;
-        var var92: spine.AnimationState.TrackEntry;
-        var queue5: spine.AnimationState.EventQueue;
-        var var123: Float;
-        var length3: Int;
-        var var39: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-        var var41: spine.AnimationState.TrackEntry;
-        var queue6: spine.AnimationState.EventQueue;
-        var dyn: Dynamic;
-        var var207: Int;
-        var dyn2: Dynamic;
-        var var211: spine.AnimationState.TrackEntry;
-        var var215: Int;
-        var var223: Int;
-        var var232: Int;
-        var var240: Int;
-        var var250: Int;
-        var var261: Int;
-        var var268: Int;
-        var dyn3: Dynamic;
-        var var50: spine.Event;
-        var var274: Int;
-        var animState: spine.AnimationState = (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).rightArm.anim.state;
-        var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("loadAtk4");
-        if (findAnimation2 == null) {
-            throw new spine.support.error.IllegalArgumentException("Animation not found: " + "loadAtk4");
-        }
-        if (findAnimation2 == null) {
-            throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-        }
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst: Bool = true;
-        if (animState.tracks.length > 0) {
-            var19 = animState.tracks[0];
-        } else {
-            var tracks2: Array<Dynamic> = animState.tracks;
-            var length2: Int = tracks2.length;
-            if (length2 > 1) {
-                tracks2.splice(1, 1 - length2);
-            } else {
-                if (length2 < 1) {
-                    tracks2[1 - 1] = null;
-                }
-            }
-            var19 = null;
-        }
-        if (var19 != null) {
-            if (var19.nextTrackLast == -1.0) {
-                animState.tracks[0] = var19.mixingFrom;
-                queue2 = animState.queue;
-                queue2.objects.push(1);
-                queue2.objects.push(var19);
-                queue3 = animState.queue;
-                queue3.objects.push(2);
-                queue3.objects.push(var19);
-                queue3.AnimationState_this.animationsChanged = true;
-                var82 = var19.next;
-                while (var82 != null) {
-                    queue4 = animState.queue;
-                    queue4.objects.push(3);
-                    queue4.objects.push(var82);
-                    var82 = var82.next;
-                }
-                var19.next = null;
-                var19 = var19.mixingFrom;
-                cdInst = false;
-            } else {
-                var92 = var19.next;
-                while (var92 != null) {
-                    queue5 = animState.queue;
-                    queue5.objects.push(3);
-                    queue5.objects.push(var92);
-                    var92 = var92.next;
-                }
-                var19.next = null;
-            }
-        }
-        var obtain2: spine.AnimationState.TrackEntry = animState.trackEntryPool.obtain();
-        obtain2.trackIndex = 0;
-        obtain2.animation = findAnimation2;
-        obtain2.loop = false;
-        obtain2.eventThreshold = 0.0;
-        obtain2.attachmentThreshold = 0.0;
-        obtain2.drawOrderThreshold = 0.0;
-        obtain2.animationStart = 0.0;
-        obtain2.animationEnd = findAnimation2.getDuration();
-        obtain2.animationLast = -1.0;
-        obtain2.nextAnimationLast = -1.0;
-        obtain2.delay = 0.0;
-        obtain2.trackTime = 0.0;
-        obtain2.trackLast = -1.0;
-        obtain2.nextTrackLast = -1.0;
-        obtain2.trackEnd = 999999999.0;
-        obtain2.timeScale = 1.0;
-        obtain2.alpha = 1.0;
-        obtain2.interruptAlpha = 1.0;
-        obtain2.mixTime = 0.0;
-        if (var19 == null) {
-            var123 = 0.0;
-        } else {
-            var data2: spine.AnimationStateData = animState.data;
-            var animation2: spine.Animation = var19.animation;
-            if (animation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-            }
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-            }
-            data2.tempAnimationStateDataKey.a1 = animation2;
-            data2.tempAnimationStateDataKey.a2 = findAnimation2;
-            var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey = data2.tempAnimationStateDataKey;
-            var defaultMix2: Float = data2.defaultMix;
-            var get2: Array<Dynamic> = data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
-            var queue9: Float = defaultMix2;
-            if (get2 != null) {
-                length3 = get2.length;
-                for (queue12 in 0...length3) {
-                    var39 = get2[queue12];
-                    if ((var39.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
-                        queue9 = cast(var39.value, Float);
-                        break;
-                    }
-                }
-            }
-            var123 = queue9;
-        }
-        obtain2.mixDuration = var123;
-        if (animState.tracks.length > 0) {
-            var41 = animState.tracks[0];
-        } else {
-            var tracks3: Array<Dynamic> = animState.tracks;
-            var length4: Int = tracks3.length;
-            if (length4 > 1) {
-                tracks3.splice(1, 1 - length4);
-            } else {
-                if (length4 < 1) {
-                    tracks3[1 - 1] = null;
-                }
-            }
-            var41 = null;
-        }
-        animState.tracks[0] = obtain2;
-        if (var41 != null) {
-            if (cdInst) {
-                queue6 = animState.queue;
-                queue6.objects.push(1);
-                queue6.objects.push(var41);
-            }
-            obtain2.mixingFrom = var41;
-            obtain2.mixTime = 0.0;
-            if (var41.mixingFrom != null && var41.mixDuration > 0.0) {
-                obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(var41.mixTime / var41.mixDuration)));
-            }
-            var timelinesRotation2: Array<Float> = var41.timelinesRotation;
-            (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
-        }
-        var queue7: spine.AnimationState.EventQueue = animState.queue;
-        queue7.objects.push(0);
-        queue7.objects.push(obtain2);
-        queue7.AnimationState_this.animationsChanged = true;
-        var queue8: spine.AnimationState.EventQueue = animState.queue;
-        if (!queue8.drainDisabled) {
-            queue8.drainDisabled = true;
-            var objects3: Array<Dynamic> = queue8.objects;
-            var listeners2: Array<Dynamic> = queue8.AnimationState_this.listeners;
-            var var204: Int = 0;
-            while (var204 < objects3.length) {
-                dyn = objects3[var204];
-                var207 = cast(dyn, Int);
-                dyn2 = objects3[var204 + 1];
-                var211 = dyn2;
-                if (true) {
-                    switch (var207) {
-                        case 0:
-                            if (var211.listener != null) {
-                                var211.listener.start(var211);
-                            }
-                            var215 = 0;
-                            while (var215 < listeners2.length) {
-                                listeners2[var215].start(var211);
-                                var215++;
-                            }
-                        case 1:
-                            if (var211.listener != null) {
-                                var211.listener.interrupt(var211);
-                            }
-                            var223 = 0;
-                            while (var223 < listeners2.length) {
-                                listeners2[var223].interrupt(var211);
-                                var223++;
-                            }
-                        case 2:
-                            if (var211.listener != null) {
-                                var211.listener.end(var211);
-                            }
-                            var232 = 0;
-                            while (var232 < listeners2.length) {
-                                listeners2[var232].end(var211);
-                                var232++;
-                            }
-                            if (var211.listener != null) {
-                                var211.listener.dispose(var211);
-                            }
-                            var240 = 0;
-                            while (var240 < listeners2.length) {
-                                listeners2[var240].dispose(var211);
-                                var240++;
-                            }
-                            queue8.AnimationState_this.trackEntryPool.free(var211);
-                        case 3:
-                            if (var211.listener != null) {
-                                var211.listener.dispose(var211);
-                            }
-                            var250 = 0;
-                            while (var250 < listeners2.length) {
-                                listeners2[var250].dispose(var211);
-                                var250++;
-                            }
-                            queue8.AnimationState_this.trackEntryPool.free(var211);
-                        case 4:
-                            if (var211.listener != null) {
-                                var211.listener.complete(var211);
-                            }
-                            var261 = 0;
-                            while (var261 < listeners2.length) {
-                                listeners2[var261].complete(var211);
-                                var261++;
-                            }
-                        case 5:
-                            var268 = var204;
-                            var204++;
-                            dyn3 = objects3[var268 + 2];
-                            var50 = dyn3;
-                            if (var211.listener != null) {
-                                var211.listener.event(var211, var50);
-                            }
-                            var274 = 0;
-                            while (var274 < listeners2.length) {
-                                listeners2[var274].event(var211, var50);
-                                var274++;
-                            }
-                    }
-                }
-                var204 += 2;
-            }
-            var objects2: Array<Dynamic> = queue8.objects;
-            objects2.splice(0, objects2.length);
-            queue8.drainDisabled = false;
-        }
+        (switch (atk) { case __ClosureCtx_15003.Ctx(_, __param): __param; }).rightArm.anim.state.setAnimationByName(0, "loadAtk4", false);
     }, 0.1);
         (switch (atk) { case __ClosureCtx_15003.Ctx(__param, _): __param; }).playChargeSfx(null, null);
     }

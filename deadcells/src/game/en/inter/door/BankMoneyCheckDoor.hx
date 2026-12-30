@@ -12,17 +12,15 @@ import ui.Text;
 import ui.Tooltip;
 
 class BankMoneyCheckDoor extends en.inter.Door {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.door.BankMoneyCheckDoor);
-    public static var __eclids: Array<Int> = [34025, 30924, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [34025, 30924, 47977, 38538];
 
-    public var baseMoneyValue: Int;
-    public var totalRepaidAmount: Int;
+    @:s public var baseMoneyValue: Int;
+    @:s public var totalRepaidAmount: Int = 0;
     public var repaymentSound: hxd.res.Sound;
     public var fullyRepayedSound: hxd.res.Sound;
     public var cantRepayedSound: hxd.res.Sound;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.totalRepaidAmount = 0;
         super(lvl, x, y);
         this.hei = 96.0;
         this.radius = 24.0;
@@ -148,97 +146,6 @@ class BankMoneyCheckDoor extends en.inter.Door {
         for (atm in this.get_allATMs()) {
             atm.inactivate();
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.door.BankMoneyCheckDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var baseMoneyValue2: Int = this.baseMoneyValue;
-        if (baseMoneyValue2 >= 0 && baseMoneyValue2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = baseMoneyValue2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), baseMoneyValue2);
-            @:privateAccess out4.pos += 4;
-        }
-        var totalRepaidAmount2: Int = this.totalRepaidAmount;
-        if (totalRepaidAmount2 >= 0 && totalRepaidAmount2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = totalRepaidAmount2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), totalRepaidAmount2);
-            @:privateAccess out7.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("baseMoneyValue");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("totalRepaidAmount");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.door.BankMoneyCheckDoor.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.totalRepaidAmount = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var9: Int = __ctx.input.get(__ctx.inPos++);
-        if (var9 == 128) {
-            var9 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.baseMoneyValue = var9;
-        var var20: Int = __ctx.input.get(__ctx.inPos++);
-        if (var20 == 128) {
-            var20 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.totalRepaidAmount = var20;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

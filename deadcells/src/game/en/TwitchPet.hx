@@ -1,10 +1,9 @@
 // This file has been completely decompiled.
 package en;
 class TwitchPet extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.TwitchPet);
-    public static var __eclids: Array<Int> = [584, 38538];
+    @:generated public static var __eclids: Array<Int> = [584, 38538];
 
-    public var target: Entity;
+    @:s public var target: Entity;
 
     public function new(lvl: pr.Level, x: Int, y: Int, p: Entity) {
         super(lvl, x, y);
@@ -69,28 +68,6 @@ class TwitchPet extends Entity {
                 this.initTarget();
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.TwitchPet.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.target);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("target");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("Entity"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.TwitchPet.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.target = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

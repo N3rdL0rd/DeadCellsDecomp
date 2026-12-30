@@ -7,13 +7,10 @@ import level.LevelTypes.SpotFlags;
 import libs.heaps.slib.HSprite;
 class PullBomb extends en.LevelTrap {
     public static var __eclids: Array<Int> = [49418, 41441, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.PullBomb);
-
     public var skill: OldSkill;
-    public var warnLevel: Float;
+    @:s public var warnLevel: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.warnLevel = 0.0;
         super(lvl, x, y);
         this.xr = this.yr = 0.5;
         this.radius = 24.0 * (cast 4);
@@ -37,7 +34,7 @@ class PullBomb extends en.LevelTrap {
     };
         this.skill.dynOnCharging = function(r): Void { this._level.fx.pullTrapCharge((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, r, 4308567); };
         this.skill.dynOnExecute = function(_arg: Float) {
-        var var30: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
+        var var30: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; };
         var var35: Array<Float>;
         var a: tool.atk.AttackData;
         this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/trap_pull_explode.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -166,7 +163,6 @@ class PullBomb extends en.LevelTrap {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.y -= this.hei * 0.5;
         if (this.warnLevel > 0.0 && !this.cd._hasSetF(962592768, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.pullTrapRadius((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius, this.warnLevel, 16711680);
@@ -698,44 +694,4 @@ class PullBomb extends en.LevelTrap {
         return en.ltrap.PullBomb.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.ltrap.PullBomb.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var warnLevel2: Float = this.warnLevel;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), warnLevel2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, warnLevel2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("warnLevel");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.PullBomb.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.warnLevel = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.warnLevel = float;
-    }
 }

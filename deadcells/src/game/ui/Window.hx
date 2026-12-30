@@ -17,7 +17,7 @@ import ui.we.Wrapper as Pkg_ui_we_Wrapper;
 import libs.Cooldown;
 import libs.Cooldown.CdInst;
 class Wrapper extends h2d.Layers {
-    public function new(p: h2d.Object<Dynamic>) {
+    public function new(p: h2d.Object) {
         super(p);
     }
 
@@ -47,7 +47,7 @@ class Window extends Process {
     public var uMaxWid: Float;
     public var uSpacing: Int;
     public var win: Pkg_ui_Window_Wrapper;
-    public var bg: h2d.Object<Dynamic>;
+    public var bg: h2d.Object;
     public var bgColor: Null<Int>;
     public var flow: h2d.Flow;
     public var invalidated: Bool;
@@ -69,7 +69,7 @@ class Window extends Process {
         this.win = new Pkg_ui_Window_Wrapper(this.root);
         this.flow = new h2d.Flow(this.win);
         this.flow.set_isVertical(true);
-        this.flow.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.flow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         Window.ALL.push(this);
     }
 
@@ -108,7 +108,7 @@ class Window extends Process {
         var flow: h2d.Flow = new h2d.Flow(null);
         flow.set_isVertical(true);
         flow.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        flow.set_horizontalAlign(h2d.FlowAlign.Middle);
+        flow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         flow.onBeforeReflow = () -> {
         clTake.reflow();
         clSell.reflow();
@@ -183,7 +183,7 @@ class Window extends Process {
         this.flow.reflow();
         var b: h2d.col.Bounds = this.flow.getSize(null);
         if (this.bg != null) {
-            var bg2: h2d.Object<Dynamic> = this.bg;
+            var bg2: h2d.Object = this.bg;
             if (bg2 != null && bg2.parent != null) {
                 bg2.parent.removeChild(bg2);
             }

@@ -12,25 +12,21 @@ class StompSkeleton extends en.Mob {
     public static var N_CONSECUTIVE_STOMPS: Int = 6;
     public static var STOMP_LEN: Float = 62.4;
     public static var __eclids: Array<Int> = [16423, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.StompSkeleton);
-
-    public var moveTargetX: Float;
-    public var moveTargetY: Float;
-    public var moveTargetTime: Float;
-    public var moveTargetReached: Bool;
-    public var vx: tool.SmoothDamp.Ref;
-    public var vy: tool.SmoothDamp.Ref;
-    public var consecutiveStompCount: Int;
-    public var stompGroundY: Int;
+    @:s public var moveTargetX: Float;
+    @:s public var moveTargetY: Float;
+    @:s public var moveTargetTime: Float;
+    @:s public var moveTargetReached: Bool;
+    public var vx: tool.SmoothDamp.Ref = new tool.SmoothDamp.Ref(0.0);
+    public var vy: tool.SmoothDamp.Ref = new tool.SmoothDamp.Ref(0.0);
+    @:s public var consecutiveStompCount: Int;
+    @:s public var stompGroundY: Int;
     public var stompGroundXMin: Int;
     public var stompGroundXMax: Int;
-    public var stompGroundXStart: Int;
-    public var hellStompInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    @:s public var stompGroundXStart: Int;
+    public var hellStompInf: Rows.MobSkillRow;
     public var hellStomp: tool.skill.OldMobSkill;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.vy = new tool.SmoothDamp.Ref(0.0);
-        this.vx = new tool.SmoothDamp.Ref(0.0);
         super(lvl, x, y, "StompSkeleton", dmgTier, lifeTier);
         this.hei = 48.0;
         this.radius = 16.32;
@@ -41,7 +37,7 @@ class StompSkeleton extends en.Mob {
         this.moveTargetReached = true;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.StompSkeleton {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.StompSkeleton {
         var e: en.mob.StompSkeleton = new en.mob.StompSkeleton(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -140,7 +136,7 @@ class StompSkeleton extends en.Mob {
     };
         this.hellStomp.dynOnInterrupt = function(_arg): Void { this.stopHellStomp(); };
         this.hellStomp.canUse = () -> this.get_pf() != null;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jump");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("jump");
         var a: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         a.addFrontRect(inf.radius, 3.0, null, null, null);
         a.dynOnExecute = function(__lam0: Float): Void {
@@ -378,199 +374,7 @@ class StompSkeleton extends en.Mob {
         return en.mob.StompSkeleton.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.StompSkeleton.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var moveTargetX2: Float = this.moveTargetX;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), moveTargetX2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, moveTargetX2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var moveTargetY2: Float = this.moveTargetY;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), moveTargetY2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, moveTargetY2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var moveTargetTime2: Float = this.moveTargetTime;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), moveTargetTime2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, moveTargetTime2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var var86: Int = (this.moveTargetReached ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out5.b);
-        var pos2: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos2 + 1;
-        b2[pos2] = var86;
-        var consecutiveStompCount2: Int = this.consecutiveStompCount;
-        if (consecutiveStompCount2 >= 0 && consecutiveStompCount2 < 128) {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out6.b);
-            var pos3: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos3 + 1;
-            b3[pos3] = consecutiveStompCount2;
-        } else {
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out7.b);
-            var pos4: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos4 + 1;
-            b4[pos4] = 128;
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                (@:privateAccess out8.__expand(0));
-            }
-            (@:privateAccess out8.b).setI32((@:privateAccess out8.pos), consecutiveStompCount2);
-            @:privateAccess out8.pos += 4;
-        }
-        var stompGroundY2: Int = this.stompGroundY;
-        if (stompGroundY2 >= 0 && stompGroundY2 < 128) {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out9.b);
-            var pos5: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos5 + 1;
-            b5[pos5] = stompGroundY2;
-        } else {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out10.b);
-            var pos6: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos6 + 1;
-            b6[pos6] = 128;
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.size) < (@:privateAccess out11.pos) + 4) {
-                (@:privateAccess out11.__expand(0));
-            }
-            (@:privateAccess out11.b).setI32((@:privateAccess out11.pos), stompGroundY2);
-            @:privateAccess out11.pos += 4;
-        }
-        var stompGroundXStart2: Int = this.stompGroundXStart;
-        if (stompGroundXStart2 >= 0 && stompGroundXStart2 < 128) {
-            var out12: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                (@:privateAccess out12.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out12.b);
-            var pos7: Int = (@:privateAccess out12.pos);
-            @:privateAccess out12.pos = pos7 + 1;
-            b7[pos7] = stompGroundXStart2;
-        } else {
-            var out13: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                (@:privateAccess out13.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out13.b);
-            var pos8: Int = (@:privateAccess out13.pos);
-            @:privateAccess out13.pos = pos8 + 1;
-            b8[pos8] = 128;
-            var out14: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
-                (@:privateAccess out14.__expand(0));
-            }
-            (@:privateAccess out14.b).setI32((@:privateAccess out14.pos), stompGroundXStart2);
-            @:privateAccess out14.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("moveTargetX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("moveTargetY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("moveTargetTime");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("moveTargetReached");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("consecutiveStompCount");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("stompGroundY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("stompGroundXStart");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.StompSkeleton.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.vx = new tool.SmoothDamp.Ref(0.0);
-        this.vy = new tool.SmoothDamp.Ref(0.0);
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.moveTargetX = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.moveTargetY = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.moveTargetTime = float3;
-        this.moveTargetReached = __ctx.input.get(__ctx.inPos++) != 0;
-        var var35: Int = __ctx.input.get(__ctx.inPos++);
-        if (var35 == 128) {
-            var35 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.consecutiveStompCount = var35;
-        var var46: Int = __ctx.input.get(__ctx.inPos++);
-        if (var46 == 128) {
-            var46 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.stompGroundY = var46;
-        var var57: Int = __ctx.input.get(__ctx.inPos++);
-        if (var57 == 128) {
-            var57 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.stompGroundXStart = var57;
-    }
-
-    public static function __anon_28797(arg0: __ClosureCtx_14183, inf: Float): Void {
+    @:generated public static function __anon_28797(arg0: __ClosureCtx_14183, inf: Float): Void {
         (switch (arg0) { case __ClosureCtx_14183.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
         var mvWalk: tool.mv.MobWalk = (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).get_mvWalk();
         var aTarget2: Entity = (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).aTarget;
@@ -588,11 +392,11 @@ class StompSkeleton extends en.Mob {
         (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; })._level.fx.landSmoke(((switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_14183.Ctx(__param, _, _): __param; }).yr) * 24.0, null);
     }
 
-    public static function __anon_28798(f: __ClosureCtx_14185): Void {
+    @:generated public static function __anon_28798(f: __ClosureCtx_14185): Void {
         (switch (f) { case __ClosureCtx_14185.Ctx(__param, _, _, _): __param; })((switch (f) { case __ClosureCtx_14185.Ctx(_, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, _, __param): __param; }));
     }
 
-    public static function __anon_28799(f: __ClosureCtx_14185): Void {
+    @:generated public static function __anon_28799(f: __ClosureCtx_14185): Void {
         (switch (f) { case __ClosureCtx_14185.Ctx(__param, _, _, _): __param; })((switch (f) { case __ClosureCtx_14185.Ctx(_, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_14185.Ctx(_, _, _, __param): __param; }));
     }
 }

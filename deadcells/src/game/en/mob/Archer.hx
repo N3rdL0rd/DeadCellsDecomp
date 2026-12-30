@@ -10,8 +10,6 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import tool.Cooldown.__ClosureCtx_12219;
 class Archer extends en.Mob {
     public static var __eclids: Array<Int> = [57532, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Archer);
-
     public var swap: OldSkill;
     public var dodge: OldSkill;
 
@@ -20,7 +18,7 @@ class Archer extends en.Mob {
         this.hei = 57.599999999999994;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Archer {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Archer {
         var e: en.mob.Archer = new en.mob.Archer(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -921,11 +919,7 @@ class Archer extends en.Mob {
         return en.mob.Archer.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Archer.__clid;
-    }
-
-    public static function __anon_27349(inf: __ClosureCtx_12219, atk: Float): Void {
+    @:generated public static function __anon_27349(inf: __ClosureCtx_12219, atk: Float): Void {
         (switch (inf) { case __ClosureCtx_12219.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12219.Ctx(_, _, __param): __param; }), (switch (inf) { case __ClosureCtx_12219.Ctx(__param, _, _): __param; }).power, null);
         a.onHit = function(atk: Entity, this_: Entity) {

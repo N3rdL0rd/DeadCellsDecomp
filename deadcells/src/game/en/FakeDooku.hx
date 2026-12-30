@@ -6,15 +6,13 @@ import libs.RandDeck;
 import libs.heaps.slib.AnimManager;
 
 class FakeDooku extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.FakeDooku);
-    public static var __eclids: Array<Int> = [9581, 38538];
+    @:generated public static var __eclids: Array<Int> = [9581, 38538];
 
-    public var animSpd: Float;
+    public var animSpd: Float = 0.25;
     public var lvlDisp: DookuArena;
     public var anchorPoint: Parallax;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.animSpd = 0.25;
         super(lvl, x, y);
         this.hei = 50.400000000000006;
         this.radius = 48.0;
@@ -80,19 +78,6 @@ class FakeDooku extends Entity {
             var posY: Int = Math.round((y1 - y0) * this.anchorPoint.scrollY + y0);
             super.setPosPixel(posX + 288, posY + 124.80000000000001);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.FakeDooku.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.animSpd = 0.25;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

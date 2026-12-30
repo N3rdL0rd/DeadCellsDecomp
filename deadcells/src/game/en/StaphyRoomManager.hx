@@ -2,15 +2,13 @@
 package en;
 
 class StaphyRoomManager extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.StaphyRoomManager);
-    public static var __eclids: Array<Int> = [28848, 38538];
+    @:generated public static var __eclids: Array<Int> = [28848, 38538];
 
-    public var hero: en.Hero;
+    @:s public var hero: en.Hero;
     public var staphy: en.mob.BoilerRoom;
-    public var hasStaphy: Bool;
+    public var hasStaphy: Bool = false;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, hero: en.Hero) {
-        this.hasStaphy = false;
         super(lvl, cx, cy);
         this.collisionMode = CollisionMode.None;
         this.hero = hero;
@@ -42,33 +40,6 @@ class StaphyRoomManager extends Entity {
         var3.itemMeta.unlockItem("SpawnLilStaphy");
         this._level.game.user.story.counters.set("seenStaphyCine", 1);
         new cine.StaphyRoomCine(this.hero, this);
-    }
-
-    public override function getCLID(): Int {
-        return en.StaphyRoomManager.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.hero);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("hero");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.Hero"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.StaphyRoomManager.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.hasStaphy = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.hero = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -75,8 +75,8 @@ class RichterPause extends Pause {
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "ÉQUIPEMENT", null), null, null, null);
         this.root.addChildAt(this.title, 0);
         this.botMenu = new h2d.Flow(null);
-        this.botMenu.set_verticalAlign(h2d.FlowAlign.Middle);
-        this.botMenu.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.botMenu.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        this.botMenu.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.root.addChildAt(this.botMenu, 2);
         if (Std.is(pr.Game.ME.hero, en.hero.Richter)) {
             this.heartCounter = new HeartCounter(this.botMenu);
@@ -94,7 +94,7 @@ class RichterPause extends Pause {
         this.options = ([] : Array<{ var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; }>);
         this.curOptionId = 0;
         var makeText5: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Retour", null), null, true, this.botMenu);
-        makeText5.set_textAlign(h2d.Align.Center);
+        makeText5.set_textAlign(h2d.Text.Align.Center);
         var interactive: h2d.Interactive = new h2d.Interactive(makeText5.get_textWidth(), makeText5.get_textHeight(), makeText5, null);
         var var61: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText5, inter: interactive, cb: function() {
                 var var14: (Void -> Float);
@@ -158,16 +158,14 @@ class RichterPause extends Pause {
                 var423.w = (var435 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.posChanged = true;
             selection2.x = var78;
             var selection3: HSprite = this.selection;
-            selection3.posChanged = true;
             selection3.y = var101;
             return;
         };
         this.btnBack = makeText5;
         var makeText2: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Infos", null), null, true, this.botMenu);
-        makeText2.set_textAlign(h2d.Align.Center);
+        makeText2.set_textAlign(h2d.Text.Align.Center);
         var interactive2: h2d.Interactive = new h2d.Interactive(makeText2.get_textWidth(), makeText2.get_textHeight(), makeText2, null);
         var var63: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText2, inter: interactive2, cb: function() {
                 this.root.set_visible(false);
@@ -220,16 +218,14 @@ class RichterPause extends Pause {
                 var423.w = (var435 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.posChanged = true;
             selection2.x = var78;
             var selection3: HSprite = this.selection;
-            selection3.posChanged = true;
             selection3.y = var101;
             return;
         };
         this.btnInfos = makeText2;
         var makeText3: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Options", null), null, true, this.botMenu);
-        makeText3.set_textAlign(h2d.Align.Center);
+        makeText3.set_textAlign(h2d.Text.Align.Center);
         var interactive3: h2d.Interactive = new h2d.Interactive(makeText3.get_textWidth(), makeText3.get_textHeight(), makeText3, null);
         var var68: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText3, inter: interactive3, cb: function() {
                 this.root.set_visible(false);
@@ -282,17 +278,15 @@ class RichterPause extends Pause {
                 var423.w = (var435 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.posChanged = true;
             selection2.x = var78;
             var selection3: HSprite = this.selection;
-            selection3.posChanged = true;
             selection3.y = var101;
             return;
         };
         this.btnOptions = makeText3;
         if (!pr.Game.ME.isScoring() || pr.Game.ME.scoring == null || pr.Game.ME.scoring.startedWithAssistMode != false) {
             var makeText4: Text = Assets.makeText(GetText.inlineL113(Lang.t, "U29_ASSIST_MODE", null), null, true, this.botMenu);
-            makeText4.set_textAlign(h2d.Align.Center);
+            makeText4.set_textAlign(h2d.Text.Align.Center);
             var interactive4: h2d.Interactive = new h2d.Interactive(makeText4.get_textWidth(), makeText4.get_textHeight(), makeText4, null);
             var var71: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText4, inter: interactive4, cb: function() {
                     this.root.set_visible(false);
@@ -345,10 +339,8 @@ class RichterPause extends Pause {
                     var423.w = (var435 >>> 24) / 255.0;
                 }
                 var selection2: HSprite = this.selection;
-                selection2.posChanged = true;
                 selection2.x = var78;
                 var selection3: HSprite = this.selection;
-                selection3.posChanged = true;
                 selection3.y = var101;
                 return;
             };
@@ -358,7 +350,7 @@ class RichterPause extends Pause {
             }
         }
         var makeText6: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Recommencer", null), null, true, this.botMenu);
-        makeText6.set_textAlign(h2d.Align.Center);
+        makeText6.set_textAlign(h2d.Text.Align.Center);
         var interactive6: h2d.Interactive = new h2d.Interactive(makeText6.get_textWidth(), makeText6.get_textHeight(), makeText6, null);
         var var288: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText6, inter: interactive6, cb: function() {
                 var isScoring: Bool = pr.Game.ME != null && pr.Game.ME.isScoring();
@@ -426,16 +418,14 @@ class RichterPause extends Pause {
                 var423.w = (var435 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.posChanged = true;
             selection2.x = var78;
             var selection3: HSprite = this.selection;
-            selection3.posChanged = true;
             selection3.y = var101;
             return;
         };
         this.btnRetry = makeText6;
         var makeText7: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Quitter", null), null, true, this.botMenu);
-        makeText7.set_textAlign(h2d.Align.Center);
+        makeText7.set_textAlign(h2d.Text.Align.Center);
         var interactive5: h2d.Interactive = new h2d.Interactive(makeText7.get_textWidth(), makeText7.get_textHeight(), makeText7, null);
         var var76: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText7, inter: interactive5, cb: function():Void { new Confirmation(this, GetText.inlineL113(Lang.t, "Voulez vous retourner à l'écran titre ?", null), function():Void {
                     Main.ME.writeSave();
@@ -493,10 +483,8 @@ class RichterPause extends Pause {
                 var423.w = (var435 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.posChanged = true;
             selection2.x = var78;
             var selection3: HSprite = this.selection;
-            selection3.posChanged = true;
             selection3.y = var101;
             return;
         };
@@ -505,7 +493,7 @@ class RichterPause extends Pause {
         var var81: Null<Float> = 0.5;
         var var82: Null<Float> = 0.5;
         var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         if (var82 == null) {
             var82 = 0.0;
         }
@@ -531,9 +519,9 @@ class RichterPause extends Pause {
         this.root.addChildAt(this.selection, 1);
         this.iiWeapon = pr.Game.ME.hero.inventory.getEquippedWeaponOn(0);
         this.iiSkill = pr.Game.ME.hero.inventory.getActiveOn(0);
-        this.weapon = new NewItemDesc(this, this.iiWeapon, (null:h2d.Object<Dynamic>));
+        this.weapon = new NewItemDesc(this, this.iiWeapon, (null:h2d.Object));
         this.root.addChildAt(this.weapon, 2);
-        this.skill = new NewItemDesc(this, this.iiSkill, (null:h2d.Object<Dynamic>));
+        this.skill = new NewItemDesc(this, this.iiSkill, (null:h2d.Object));
         this.root.addChildAt(this.skill, 2);
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_character_sheet.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         pr.Game.ME.hero.activeSkillsManager.saveItemCooldowns();
@@ -586,7 +574,6 @@ class RichterPause extends Pause {
         var var98: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var title2: Text = this.title;
         var var105: Float = Std.int(var98 - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
-        title3.posChanged = true;
         title3.x = var105;
         var title4: Text = this.title;
         var bg5: BG = this.bg;
@@ -600,7 +587,6 @@ class RichterPause extends Pause {
         var title5: Text = this.title;
         var var121: Float = title5.get_textHeight() * title5.scaleY;
         var var129: Float = (cast(v02, Float) * 0.01 * var115 - Std.int(var121)) * 0.5;
-        title4.posChanged = true;
         title4.y = var129;
         }
         var rpGuiKey = "pa_paddingLeftRight";
@@ -631,19 +617,14 @@ class RichterPause extends Pause {
         this.weapon.onResize(itemDescWid, itemDescHei);
         var weapon2: NewItemDesc = this.weapon;
         var var199: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        weapon2.posChanged = true;
         weapon2.x = (var199 - this.weapon.wid * 2 - padH) * 0.5;
         var weapon3: NewItemDesc = this.weapon;
         var var209: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        weapon3.posChanged = true;
         weapon3.y = (var209 - this.weapon.hei) * 0.5;
         this.skill.onResize(itemDescWid, itemDescHei);
         var skill2: NewItemDesc = this.skill;
-        skill2.posChanged = true;
-        var weaponX: Float = this.weapon.x;
-        skill2.x = weaponX + this.weapon.wid + padH;
+        skill2.x = this.weapon.x + this.weapon.wid + padH;
         var skill3: NewItemDesc = this.skill;
-        skill3.posChanged = true;
         skill3.y = this.weapon.y;
         if (this.tierBar != null) {
             this.tierBar.onResize();
@@ -704,13 +685,10 @@ class RichterPause extends Pause {
         }
         var process5: Process = bg4.process;
         var var361: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        botMenu5.posChanged = true;
         botMenu5.y = var347 - cast(v06, Float) * 0.01 * var361;
         var selection2: HSprite = this.selection;
         var pixelScale: Float = this.get_pixelScale();
-        selection2.posChanged = true;
         selection2.scaleX = pixelScale;
-        selection2.posChanged = true;
         selection2.scaleY = pixelScale;
         var var373: Int = this.curOptionId;
         if (var373 == this.options.length) {
@@ -755,10 +733,8 @@ class RichterPause extends Pause {
             var497.w = (var509 >>> 24) / 255.0;
         }
         var selection3: HSprite = this.selection;
-        selection3.posChanged = true;
         selection3.x = var410;
         var selection4: HSprite = this.selection;
-        selection4.posChanged = true;
         selection4.y = var430;
     }
 
@@ -828,10 +804,8 @@ class RichterPause extends Pause {
                     var423.w = (var435 >>> 24) / 255.0;
                 }
                 var selection2: HSprite = this.selection;
-                selection2.posChanged = true;
                 selection2.x = var337;
                 var selection3: HSprite = this.selection;
-                selection3.posChanged = true;
                 selection3.y = var356;
                 var cd2: Cooldown = this.cd;
                 var rtTimer4273 = this.cd;
@@ -890,10 +864,8 @@ class RichterPause extends Pause {
                     var917.w = (var929 >>> 24) / 255.0;
                 }
                 var selection4: HSprite = this.selection;
-                selection4.posChanged = true;
                 selection4.x = var819;
                 var selection5: HSprite = this.selection;
-                selection5.posChanged = true;
                 selection5.y = var841;
                 var cd4: Cooldown = this.cd;
                 var rtTimer8653 = this.cd;
@@ -946,17 +918,14 @@ class RichterPause extends Pause {
                 if ((((weapon2.scrollableMask == null ? false : weapon2.scrollableContentHeight > weapon2.scrollableMask.height)) : Bool)) {
                     var scrollableContent2: h2d.Layers = weapon2.scrollableContent;
                     var var1570: Float = scrollableContent2.y - Std.int(weapon2.get_pixelScale() * 5.0);
-                    scrollableContent2.posChanged = true;
                     scrollableContent2.y = var1570;
                     var scrollableContentY: Float = weapon2.scrollableContent.y;
                     if (scrollableContentY > 0.0) {
                         var scrollableContent3: h2d.Layers = weapon2.scrollableContent;
-                        scrollableContent3.posChanged = true;
                         scrollableContent3.y = 0.0;
                     }
                     if (((weapon2.scrollableContent.y + weapon2.scrollableContentHeight) : Float) < weapon2.scrollableMask.height) {
                         var scrollableContent4: h2d.Layers = weapon2.scrollableContent;
-                        scrollableContent4.posChanged = true;
                         scrollableContent4.y = weapon2.scrollableMask.height - weapon2.scrollableContentHeight;
                     }
                 }
@@ -964,17 +933,14 @@ class RichterPause extends Pause {
                 if ((((skill2.scrollableMask == null ? false : skill2.scrollableContentHeight > skill2.scrollableMask.height)) : Bool)) {
                     var scrollableContent5: h2d.Layers = skill2.scrollableContent;
                     var var1606: Float = scrollableContent5.y - Std.int(skill2.get_pixelScale() * 5.0);
-                    scrollableContent5.posChanged = true;
                     scrollableContent5.y = var1606;
                     var scrollableContentY2: Float = skill2.scrollableContent.y;
                     if (scrollableContentY2 > 0.0) {
                         var scrollableContent6: h2d.Layers = skill2.scrollableContent;
-                        scrollableContent6.posChanged = true;
                         scrollableContent6.y = 0.0;
                     }
                     if (((skill2.scrollableContent.y + skill2.scrollableContentHeight) : Float) < skill2.scrollableMask.height) {
                         var scrollableContent7: h2d.Layers = skill2.scrollableContent;
-                        scrollableContent7.posChanged = true;
                         scrollableContent7.y = skill2.scrollableMask.height - skill2.scrollableContentHeight;
                     }
                 }
@@ -1002,17 +968,14 @@ class RichterPause extends Pause {
                 if ((((weapon3.scrollableMask == null ? false : weapon3.scrollableContentHeight > weapon3.scrollableMask.height)) : Bool)) {
                     var scrollableContent8: h2d.Layers = weapon3.scrollableContent;
                     var var1936: Float = scrollableContent8.y + Std.int(weapon3.get_pixelScale() * 5.0);
-                    scrollableContent8.posChanged = true;
                     scrollableContent8.y = var1936;
                     var scrollableContentY3: Float = weapon3.scrollableContent.y;
                     if (scrollableContentY3 > 0.0) {
                         var scrollableContent9: h2d.Layers = weapon3.scrollableContent;
-                        scrollableContent9.posChanged = true;
                         scrollableContent9.y = 0.0;
                     }
                     if (((weapon3.scrollableContent.y + weapon3.scrollableContentHeight) : Float) < weapon3.scrollableMask.height) {
                         var scrollableContent10: h2d.Layers = weapon3.scrollableContent;
-                        scrollableContent10.posChanged = true;
                         scrollableContent10.y = weapon3.scrollableMask.height - weapon3.scrollableContentHeight;
                     }
                 }
@@ -1020,17 +983,14 @@ class RichterPause extends Pause {
                 if ((((skill3.scrollableMask == null ? false : skill3.scrollableContentHeight > skill3.scrollableMask.height)) : Bool)) {
                     var scrollableContent11: h2d.Layers = skill3.scrollableContent;
                     var var1972: Float = scrollableContent11.y + Std.int(skill3.get_pixelScale() * 5.0);
-                    scrollableContent11.posChanged = true;
                     scrollableContent11.y = var1972;
                     var scrollableContentY4: Float = skill3.scrollableContent.y;
                     if (scrollableContentY4 > 0.0) {
                         var scrollableContent12: h2d.Layers = skill3.scrollableContent;
-                        scrollableContent12.posChanged = true;
                         scrollableContent12.y = 0.0;
                     }
                     if (((skill3.scrollableContent.y + skill3.scrollableContentHeight) : Float) < skill3.scrollableMask.height) {
                         var scrollableContent13: h2d.Layers = skill3.scrollableContent;
-                        scrollableContent13.posChanged = true;
                         scrollableContent13.y = skill3.scrollableMask.height - skill3.scrollableContentHeight;
                     }
                 }

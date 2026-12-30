@@ -254,7 +254,6 @@ class Chain {
                 }
             }
             var attachedEntitySpr: HSprite = this.attachedEntity.spr;
-            attachedEntitySpr.posChanged = true;
             attachedEntitySpr.rotation = newRotation;
         }
         if (this.mode == tool.ChainMode.InverseKinematic) {

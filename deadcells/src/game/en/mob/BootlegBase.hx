@@ -22,8 +22,6 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
         }
     }
 
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BootlegBase);
-
     public override function initGfx(): Void {
         super.initGfx();
         if (this._infos == null) {
@@ -176,7 +174,7 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
             if (soulHead2.onDirChange != null && soulHead2.dir != var38) {
                 soulHead2.onDirChange(var38);
             }
-            soulHead2.dir = var38;
+            @:bypassAccessor soulHead2.dir = var38;
         }
         super.postUpdate();
         if (this.hidden) {
@@ -192,9 +190,5 @@ class BootlegBase extends en.Mob implements en.interfaces.INecromancable {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.BootlegBase.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.BootlegBase.__clid;
     }
 }

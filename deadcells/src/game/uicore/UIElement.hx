@@ -4,7 +4,7 @@ package uicore;
 import libs.misc.Tweenie;
 
 class UIElement {
-    public var root: h2d.Object<Dynamic>;
+    public var root: h2d.Object;
     public var parent: uicore.UIElement;
     public var children: Array<uicore.UIElement>;
     public var selected: Bool;
@@ -26,7 +26,7 @@ class UIElement {
     }
 
     public function initRoot(): Void {
-        this.root = new h2d.Object<Dynamic>(null);
+        this.root = new h2d.Object(null);
     }
 
     public function initHighlighter(): Void {

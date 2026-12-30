@@ -10,8 +10,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
 class BasicDoor extends en.inter.Door {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.door.BasicDoor);
-    public static var __eclids: Array<Int> = [7483, 30924, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [7483, 30924, 47977, 38538];
 
     public function new(lvl: pr.Level, x: Int, y: Int, xr: Float) {
         super(lvl, x, y);
@@ -41,10 +40,6 @@ class BasicDoor extends en.inter.Door {
             var e: LightTip = super.createLightTip(null);
             e.addActivate(GetText.inlineL113(Lang.t, "Ouvrir", null), null, null);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.door.BasicDoor.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

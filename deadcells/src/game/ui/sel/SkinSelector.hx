@@ -24,7 +24,7 @@ import ui.icon.Icon;
 
 class SkinSelector extends GridSelector {
     public var group: Null<Int>;
-    public var skinContainer: h2d.Object<Dynamic>;
+    public var skinContainer: h2d.Object;
     public var heroHead: tool.HeroHead;
     public var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;
     public var skins: Array<{ var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; }>;
@@ -62,13 +62,13 @@ class SkinSelector extends GridSelector {
         var incompatibleHeads: Array<String>;
         this.skins = ([] : Array<{ var id: String; var incompatibleHeads: Array<DynElem>; var model: String; var onlyDefaultHead: Bool; var showHead: Bool; var spr: HSprite; }>);
         var i: Int = 0;
-        this.skinContainer = new h2d.Object<Dynamic>(this.root);
+        this.skinContainer = new h2d.Object(this.root);
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.load("atlas/heroSkins_tracks.json"));
         var get2: SpriteLib = Assets.lib.get("atlas/heroSkins.atlas");
         var var16: Null<Float> = 0.5;
         var var17: Null<Float> = 0.5;
         var zzSmooth0: Null<Bool> = null;
-        var skinContainer2: h2d.Object<Dynamic> = this.skinContainer;
+        var skinContainer2: h2d.Object = this.skinContainer;
         if (var17 == null) {
             var17 = 0.0;
         }
@@ -93,8 +93,8 @@ class SkinSelector extends GridSelector {
         (cast this.lockedSprite.addShader(new GradientHiLo(0, 0, null)) : GradientHiLo);
         this.lockedSprite.set_visible(false);
         var noiseTex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbNoise.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-        noiseTex.set_wrap(h3d.mat.Wrap.Repeat);
-        noiseTex.set_filter(h3d.mat.Filter.Nearest);
+        noiseTex.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        noiseTex.set_filter(h3d.mat.Data.Filter.Nearest);
         var lockedSprite2: HSprite = this.lockedSprite;
         var var50: h2d.col.IPoint;
         if (!lockedSprite2.destroyed && lockedSprite2.lib != null && lockedSprite2.groupName != null && lockedSprite2.frameData != null) {
@@ -136,14 +136,14 @@ class SkinSelector extends GridSelector {
         lockedSprite2.rawTile.dx = var50.x;
         lockedSprite2.rawTile.dy = var50.y;
         this.glitchShader = new Glitch(lockedSprite2.rawTile.innerTex, noiseTex);
-        var var200: Array<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; }> = ([] : Array<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; }>);
-        for (var65 in (cast (cast (Data.skin.all)) : Array<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; }>)) {
+        var var200: Array<Rows.SkinRow> = ([] : Array<Rows.SkinRow>);
+        for (var65 in (cast (cast (Data.skin.all)) : Array<Rows.SkinRow>)) {
             var skinDef: Data.Skin = cast var65;
             if (var65.group == self.group && !ItemTools.hasTag(cast skinDef.item, "NotRealItem")) {
                 var200.push(var65);
             }
         }
-        var availableSkins: Array<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; }> = var200;
+        var availableSkins: Array<Rows.SkinRow> = var200;
         for (s in availableSkins) {
             spr = null;
             var var71: pr.Game;
@@ -156,7 +156,7 @@ class SkinSelector extends GridSelector {
                 var var73: Null<Float>;
                 var73 = 0.5;
                 var zzSmooth1: Null<Bool> = null;
-                var skinContainer3: h2d.Object<Dynamic>;
+                var skinContainer3: h2d.Object;
                 skinContainer3 = this.skinContainer;
                 if (var73 == null) {
                     var73 = 0.0;
@@ -184,7 +184,7 @@ class SkinSelector extends GridSelector {
                 (cast spr.addShader(new DirLighted()) : DirLighted);
                 var normalMap: h3d.mat.Texture;
                 normalMap = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/heroSkins0_n.png", hxd.res.Image); }) : hxd.res.Image));
-                normalMap.set_filter(h3d.mat.Filter.Nearest);
+                normalMap.set_filter(h3d.mat.Data.Filter.Nearest);
                 var normalShader: NormalMap;
                 normalShader = new NormalMap(normalMap);
                 (cast spr.addShader(normalShader) : NormalMap);
@@ -208,7 +208,7 @@ class SkinSelector extends GridSelector {
             var curPage: Int = spr.frameData.page;
             if (normalShader != null) {
                 var normal = spr.lib.getNormalMapFromSprite(spr);
-                normalShader.texture__ = normal;
+                normalShader.texture = normal;
             }
         }
         return;
@@ -253,15 +253,15 @@ class SkinSelector extends GridSelector {
     public override function initRightFlow(): Void {
         this.rightFlow = FlowBox.createBoxValidation(null, cast 5, cast 5, false, null);
         this.rightFlow.set_isVertical(true);
-        this.rightFlow.set_verticalAlign(this.rightFlow.set_horizontalAlign(h2d.FlowAlign.Middle));
+        this.rightFlow.set_verticalAlign(this.rightFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle));
         this.mainFlow.addChild(this.rightFlow);
         this.nameText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
         this.nameText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.nameText.set_textAlign(h2d.Align.MultilineCenter);
+        this.nameText.set_textAlign(h2d.Text.Align.MultilineCenter);
         this.root.addChild(this.nameText);
         this.descText = Assets.makeText(Lang.t.untranslated(""), null, null, null);
         this.descText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.descText.set_textAlign(h2d.Align.MultilineCenter);
+        this.descText.set_textAlign(h2d.Text.Align.MultilineCenter);
         this.root.addChild(this.descText);
     }
 
@@ -294,7 +294,7 @@ class SkinSelector extends GridSelector {
         return true;
     }
 
-    public override function getIconBmp(i: Int, p: h2d.Object<Dynamic>): h2d.Object<Dynamic> {
+    public override function getIconBmp(i: Int, p: h2d.Object): h2d.Object {
         var icon: Icon = Icon.createItemIcon(this.skins[i].id, p);
         if (this.isEntryIncompatible(i)) {
             icon.alpha = 0.3;
@@ -3589,25 +3589,19 @@ class SkinSelector extends GridSelector {
         var var51: Float = var46 / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
         var var56: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var65: Float = var56 / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
-        mainFlow2.posChanged = true;
         mainFlow2.x = var51;
-        mainFlow2.posChanged = true;
         mainFlow2.y = var65;
         var globalRightFlow: h2d.col.Point = Main.ME.localToGlobal(this.rightFlow);
         var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.get_outerWidth() / 2.0;
         var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.get_outerHeight() / 2.0;
-        var skinContainer2: h2d.Object<Dynamic> = this.skinContainer;
+        var skinContainer2: h2d.Object = this.skinContainer;
         var pixelScale: Float = this.get_pixelScale();
-        skinContainer2.posChanged = true;
         skinContainer2.scaleX = pixelScale;
-        skinContainer2.posChanged = true;
         skinContainer2.scaleY = pixelScale;
-        var skinContainer3: h2d.Object<Dynamic> = this.skinContainer;
-        skinContainer3.posChanged = true;
+        var skinContainer3: h2d.Object = this.skinContainer;
         skinContainer3.x = globalRightFlowCenterX;
-        var skinContainer4: h2d.Object<Dynamic> = this.skinContainer;
+        var skinContainer4: h2d.Object = this.skinContainer;
         var var92: Float = globalRightFlowCenterY + Std.int(this.get_pixelScale() * 26.0);
-        skinContainer4.posChanged = true;
         skinContainer4.y = var92;
         this.updateTextsPosition(true);
     }
@@ -3631,9 +3625,7 @@ class SkinSelector extends GridSelector {
         var nameText4: Text = this.nameText;
         var var51: Float = globalRightFlowCenterX - Std.int(nameText4.get_textWidth() * nameText4.scaleX) / 2.0;
         var var57: Float = globalRightFlow.y + Std.int(this.get_pixelScale() * 10.0);
-        nameText3.posChanged = true;
         nameText3.x = var51;
-        nameText3.posChanged = true;
         nameText3.y = var57;
         var descText4: Text = this.descText;
         var descText5: Text = this.descText;
@@ -3641,9 +3633,7 @@ class SkinSelector extends GridSelector {
         var var74: Float = globalRightFlow.y + this.rightFlow.get_innerHeight();
         var descText3: Text = this.descText;
         var var86: Float = var74 - Std.int(descText3.get_textHeight() * descText3.scaleY) - Std.int(this.get_pixelScale() * 10.0);
-        descText4.posChanged = true;
         descText4.x = var69;
-        descText4.posChanged = true;
         descText4.y = var86;
     }
 

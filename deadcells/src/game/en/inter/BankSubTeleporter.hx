@@ -6,13 +6,11 @@ import libs.data.GetText;
 import ui.Text;
 
 class BankSubTeleporter extends en.inter.SubTeleporter {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.BankSubTeleporter);
-    public static var __eclids: Array<Int> = [29598, 46206, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [29598, 46206, 47977, 38538];
 
-    public var activated: Bool;
+    public var activated: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int, toRid: Int, id: String) {
-        this.activated = false;
         super(lvl, x, y, toRid, id);
     }
 
@@ -60,23 +58,10 @@ class BankSubTeleporter extends en.inter.SubTeleporter {
         new cine.SubTeleportation(by, this, to.pt, to.isTeleporter, null, null);
     }
 
-    public override function getCLID(): Int {
-        return en.inter.BankSubTeleporter.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.activated = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.BankSubTeleporter.__eclids;
     }
 
-    public static function __anon_23292(): Void {
+    @:generated public static function __anon_23292(): Void {
     }
 }

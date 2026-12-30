@@ -38,10 +38,8 @@ class EnterThroneBossRush extends GameCinematic {
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
         var var79: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var87: Float = Std.int(var79 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-        nameBossTxt.posChanged = true;
         nameBossTxt.x = var87;
         var var93: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        nameBossTxt.posChanged = true;
         nameBossTxt.y = var93 * 0.18;
         nameBossTxt.alpha = 0.0;
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
@@ -52,7 +50,7 @@ class EnterThroneBossRush extends GameCinematic {
         if (arg0Boss.onDirChange != null && arg0Boss.dir != rtBatchDir) {
             arg0Boss.onDirChange(rtBatchDir);
         }
-        arg0Boss.dir = rtBatchDir;
+        @:bypassAccessor arg0Boss.dir = rtBatchDir;
     }, 0, null);
         this.cm.__add(function(): Void {
         this.boss.spr.get_anim().play("land", null, null).loop(null);

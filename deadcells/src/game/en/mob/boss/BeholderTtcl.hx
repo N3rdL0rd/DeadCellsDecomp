@@ -13,44 +13,58 @@ import libs.misc.Tweenie.Tween;
 import ui.LifeBar;
 
 enum __ClosureCtx_14508 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: en.mob.boss.BeholderTtcl);
+    Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.boss.BeholderTtcl);
 }
 
 class BeholderTtcl extends en.Mob {
     public static var __eclids: Array<Int> = [31357, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.BeholderTtcl);
+    @:s public var bldr: en.mob.boss.Beholder;
+    @:s public var _isInGround(default, set): Bool;
 
-    public var bldr: en.mob.boss.Beholder;
-    public var _isInGround: Bool;
-    public var heiC: Int;
-    public var bLevel: Int;
-    public var destX: Null<Int>;
-    public var idLevel: String;
+    @:extern inline function set__isInGround(v: Bool): Bool {
+        @:bypassAccessor this._isInGround = v;
+        if (this._isInGround) {
+            this.removeAllAffects(23);
+            this.removeAllAffects(8);
+            this.removeAllAffects(15);
+            this.setAffectS(5, 99999.0);
+            this.removeAllAffects(88);
+        } else {
+            this.setAffectResist(23, 0.0);
+            this.setAffectResist(46, 0.0);
+            this.setAffectResist(8, this.resistStun);
+            this.setAffectResist(15, this.resistRoot);
+            this.removeAllAffects(5);
+        }
+        return v;
+    }
+    @:s public var heiC: Int;
+    @:s public var bLevel: Int;
+    @:s public var destX: Null<Int>;
+    @:s public var idLevel: String;
     public var fxSweep: HSprite;
     public var fxSweepVisible: Bool;
-    public var timeLeftOffGround: Float;
+    @:s public var timeLeftOffGround: Float;
     public var strokeAtk: tool.skill.OldMobSkill;
     public var isStrokeAttk: Bool;
-    public var sweepEnable: Bool;
+    @:s public var sweepEnable: Bool;
     public var isSweepingAttk: Bool;
     public var shouldCheckSweep: Bool;
     public var sweepArea: tool.Area;
     public var sweepAtk: tool.skill.OldMobSkill;
     public var sweepBeginX: Int;
     public var sweepEndX: Int;
-    public var resistRoot: Float;
-    public var resistStun: Float;
-    public var hurtParent: Float;
+    @:s public var resistRoot: Float = 0.6;
+    @:s public var resistStun: Float = 0.2;
+    @:s public var hurtParent: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.resistStun = 0.2;
-        this.resistRoot = 0.6;
         super(lvl, x, y, "BeholderTtcl", dmgTier, lifeTier);
         this.heiC = 4;
         this.hei = 0.0;
         this.radius = 0.0;
         this.isAlwaysUpdated = true;
-        this._isInGround = true;
+        @:bypassAccessor this._isInGround = true;
         if (this._isInGround) {
             super.removeAllAffects(23);
             super.removeAllAffects(8);
@@ -71,7 +85,7 @@ class BeholderTtcl extends en.Mob {
         super.lockAiS(2.0);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.BeholderTtcl {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.BeholderTtcl {
         var e: en.mob.boss.BeholderTtcl = new en.mob.boss.BeholderTtcl(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -82,7 +96,7 @@ class BeholderTtcl extends en.Mob {
         switch (k) {
             case "endSweeping":
                 if (this.isSweepingAttk) {
-                    this._isInGround = true;
+                    @:bypassAccessor this._isInGround = true;
                     if (this._isInGround) {
                         super.removeAllAffects(23);
                         super.removeAllAffects(8);
@@ -102,7 +116,7 @@ class BeholderTtcl extends en.Mob {
                     this.radius = 0.0;
                     this.hei = this.radius;
                     this.tw.create_(function(): Dynamic { return this.sprScaleY; }, function(var1: Dynamic): Void { this.sprScaleY = cast(var1, Float); }, null, 0.0, null, 50.0);
-                    var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                    var oldSkillInfos: Rows.MobSkillRow;
                     oldSkillInfos = super.getOldSkillInfos("sweep");
                     var var94: Int;
                     var94 = 0;
@@ -156,7 +170,7 @@ class BeholderTtcl extends en.Mob {
             case "offGround":
                 if (this.isStrokeAttk) {
                     this.delayer.cancelEverything();
-                    this._isInGround = true;
+                    @:bypassAccessor this._isInGround = true;
                     if (this._isInGround) {
                         super.removeAllAffects(23);
                         super.removeAllAffects(8);
@@ -204,7 +218,7 @@ class BeholderTtcl extends en.Mob {
         }
         if ((x == 23 || x == 8 || x == 15) && this.isStrokeAttk) {
             if (isActive) {
-                var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(-1675624448);
+                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(-1675624448);
                 this.timeLeftOffGround = (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps;
                 this.cd._unsetK(-1675624448);
                 this.fxSweep.get_anim().genSpeed = 0.0;
@@ -287,7 +301,7 @@ class BeholderTtcl extends en.Mob {
         this.move.stop();
         if (this.isSweepingAttk) {
             if (this.isSweepingAttk) {
-                this._isInGround = true;
+                @:bypassAccessor this._isInGround = true;
                 if (this._isInGround) {
                     super.removeAllAffects(23);
                     super.removeAllAffects(8);
@@ -322,7 +336,7 @@ class BeholderTtcl extends en.Mob {
         } else {
             if (this.isStrokeAttk && this.isStrokeAttk) {
                 this.delayer.cancelEverything();
-                this._isInGround = true;
+                @:bypassAccessor this._isInGround = true;
                 if (this._isInGround) {
                     super.removeAllAffects(23);
                     super.removeAllAffects(8);
@@ -401,7 +415,7 @@ class BeholderTtcl extends en.Mob {
         this.spr.get_anim().registerTransition("groundTentacleAtk" + this.idLevel, "groundTentacleIdle" + this.idLevel, "groundTentacleAtkIdle" + this.idLevel, null, null, null);
         this.sprScaleY = (this._isInGround ? 0.0 : 1.0);
         var rtSpriteSmooth27: Null<Bool> = null;
-        var rtSpriteParent27: h2d.Object<Dynamic> = null;
+        var rtSpriteParent27: h2d.Object = null;
         var hSprite: HSprite = new HSprite(Assets.fxEnemy, "fxDashBeholderA", 0);
         if (rtSpriteParent27 != null) {
             rtSpriteParent27.addChild(hSprite);
@@ -466,12 +480,12 @@ class BeholderTtcl extends en.Mob {
         super.initSkills();
         var strokeArea: tool.Area = new tool.Area(48.0, (this.heiC * 24 : Float));
         strokeArea.setRelativePos(this, 0.0, 0.0);
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stroke");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("stroke");
         this.strokeAtk = super.createOldMobSkill(inf);
         this.strokeAtk.areas.push(strokeArea);
         this.strokeAtk.dynOnChargeStart = function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); };
         this.strokeAtk.dynOnExecute = function(__lam0: Float): Void {
-            this._isInGround = false;
+            @:bypassAccessor this._isInGround = false;
             if (this._isInGround) {
                 this.removeAllAffects(23);
                 this.removeAllAffects(8);
@@ -511,7 +525,7 @@ class BeholderTtcl extends en.Mob {
         var var56: Float;
         if (this.isStrokeAttk) {
             this.delayer.cancelEverything();
-            this._isInGround = true;
+            @:bypassAccessor this._isInGround = true;
             if (this._isInGround) {
                 this.removeAllAffects(23);
                 this.removeAllAffects(8);
@@ -560,7 +574,7 @@ class BeholderTtcl extends en.Mob {
         if (this.sweepEnable) {
             this.sweepArea = new tool.Area(24.0, 0.5 * this.heiC * 24.0);
             this.sweepArea.setRelativePos(this, 0.0, 0.0);
-            var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("sweep");
+            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
             this.sweepAtk = super.createOldMobSkill(inf1);
             this.sweepAtk.dynOnExecute = (inf) -> {
         var var26: Int;
@@ -699,7 +713,7 @@ class BeholderTtcl extends en.Mob {
             this.shouldCheckSweep = true;
             if (super.get_pf() == null) {
                 if (this.isSweepingAttk) {
-                    this._isInGround = true;
+                    @:bypassAccessor this._isInGround = true;
                     if (this._isInGround) {
                         super.removeAllAffects(23);
                         super.removeAllAffects(8);
@@ -728,7 +742,7 @@ class BeholderTtcl extends en.Mob {
                     
 
                     tw2.create_(function(): Dynamic { return this.sprScaleY; }, function(var1: Dynamic): Void { this.sprScaleY = cast(var1, Float); }, null, 0.0, null, 50.0);
-                    var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                    var oldSkillInfos: Rows.MobSkillRow;
                     oldSkillInfos = super.getOldSkillInfos("sweep");
                     for (var29 in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
                         var29.sweepAtk.startCooldown(oldSkillInfos.coolDown * (0.45 + Math.random() * 0.10000000000000003));
@@ -746,7 +760,7 @@ class BeholderTtcl extends en.Mob {
             }
             this.sweepEndX = var95;
             this.move.goto(this.sweepEndX, this.cy);
-            this._isInGround = false;
+            @:bypassAccessor this._isInGround = false;
             if (this._isInGround) {
                 super.removeAllAffects(23);
                 super.removeAllAffects(8);
@@ -772,12 +786,12 @@ class BeholderTtcl extends en.Mob {
             if (this.onDirChange != null && this.dir != var149) {
                 this.onDirChange(var149);
             }
-            this.dir = var149;
+            @:bypassAccessor this.dir = var149;
         } else {
             if (this.cx == this.sweepEndX && !this._isInGround) {
                 this.shouldCheckSweep = false;
                 if (this.isSweepingAttk) {
-                    this._isInGround = true;
+                    @:bypassAccessor this._isInGround = true;
                     if (this._isInGround) {
                         super.removeAllAffects(23);
                         super.removeAllAffects(8);
@@ -806,7 +820,7 @@ class BeholderTtcl extends en.Mob {
                     
 
                     tw4.create_(function(): Dynamic { return this.sprScaleY; }, function(var1: Dynamic): Void { this.sprScaleY = cast(var1, Float); }, null, 0.0, null, 50.0);
-                    var oldSkillInfos2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                    var oldSkillInfos2: Rows.MobSkillRow;
                     oldSkillInfos2 = super.getOldSkillInfos("sweep");
                     for (var204 in (cast this._level.entitiesByClass.get(31357) : Array<en.mob.boss.BeholderTtcl>)) {
                         var204.sweepAtk.startCooldown(oldSkillInfos2.coolDown * (0.45 + Math.random() * 0.10000000000000003));
@@ -1100,7 +1114,7 @@ class BeholderTtcl extends en.Mob {
             var49 = false;
         }
         if (var49 && !e.cd.fastCheck.exists(591396864)) {
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("sweep");
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
             var eCd: tool.Cooldown = e.cd;
             eCd._setF(591396864, 0.3 * e.cd.baseFps, false);
@@ -1136,13 +1150,10 @@ class BeholderTtcl extends en.Mob {
             this._level.fx.dirtSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.dx != 0.0 ? 20.0 : 10.0));
         }
         var fxSweep2: HSprite = this.fxSweep;
-        fxSweep2.posChanged = true;
         fxSweep2.x = this.spr.x;
-        fxSweep2.posChanged = true;
         fxSweep2.y = this.spr.y;
         if (!this._isInGround && this.isSweepingAttk && this.dx != 0.0) {
             var fxSweep3: HSprite = this.fxSweep;
-            fxSweep3.posChanged = true;
             fxSweep3.scaleX = this.dir;
             if (!this.fxSweepVisible) {
                 this.fxSweepVisible = true;
@@ -1180,340 +1191,8 @@ class BeholderTtcl extends en.Mob {
         return en.mob.boss.BeholderTtcl.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.boss.BeholderTtcl.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.bldr);
-        var var5: Int = (this._isInGround ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var5;
-        var heiC2: Int = this.heiC;
-        if (heiC2 >= 0 && heiC2 < 128) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = heiC2;
-        } else {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out4.b);
-            var pos4: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos4 + 1;
-            b4[pos4] = 128;
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                (@:privateAccess out5.__expand(0));
-            }
-            (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), heiC2);
-            @:privateAccess out5.pos += 4;
-        }
-        var bLevel2: Int = this.bLevel;
-        if (bLevel2 >= 0 && bLevel2 < 128) {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = bLevel2;
-        } else {
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out7.b);
-            var pos6: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos6 + 1;
-            b6[pos6] = 128;
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                (@:privateAccess out8.__expand(0));
-            }
-            (@:privateAccess out8.b).setI32((@:privateAccess out8.pos), bLevel2);
-            @:privateAccess out8.pos += 4;
-        }
-        if (this.destX == null) {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out9.b);
-            var pos7: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos7 + 1;
-            b7[pos7] = 0;
-        } else {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out10.b);
-            var pos8: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos8 + 1;
-            b8[pos8] = 1;
-            var destX2: Int = cast(this.destX, Int);
-            if (destX2 >= 0 && destX2 < 128) {
-                var out11: haxe.io.BytesBuffer;
-                out11 = __ctx.out;
-                if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                    (@:privateAccess out11.__expand(0));
-                }
-                var b9: hl.Bytes;
-                b9 = (@:privateAccess out11.b);
-                var pos9: Int;
-                pos9 = (@:privateAccess out11.pos);
-                @:privateAccess out11.pos = pos9 + 1;
-                b9[pos9] = destX2;
-            } else {
-                var out12: haxe.io.BytesBuffer;
-                out12 = __ctx.out;
-                if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                    (@:privateAccess out12.__expand(0));
-                }
-                var b10: hl.Bytes;
-                b10 = (@:privateAccess out12.b);
-                var pos10: Int;
-                pos10 = (@:privateAccess out12.pos);
-                @:privateAccess out12.pos = pos10 + 1;
-                b10[pos10] = 128;
-                var out13: haxe.io.BytesBuffer;
-                out13 = __ctx.out;
-                if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-                    (@:privateAccess out13.__expand(0));
-                }
-                (@:privateAccess out13.b).setI32((@:privateAccess out13.pos), destX2);
-                @:privateAccess out13.pos += 4;
-            }
-        }
-        var idLevel2: String = this.idLevel;
-        if (idLevel2 == null) {
-            var out14: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                (@:privateAccess out14.__expand(0));
-            }
-            var b11: hl.Bytes = (@:privateAccess out14.b);
-            var pos11: Int = (@:privateAccess out14.pos);
-            @:privateAccess out14.pos = pos11 + 1;
-            b11[pos11] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(idLevel2, null);
-            var var146: Int = ofString2.length + 1;
-            if (var146 >= 0 && var146 < 128) {
-                var out15: haxe.io.BytesBuffer;
-                out15 = __ctx.out;
-                if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
-                    (@:privateAccess out15.__expand(0));
-                }
-                var b12: hl.Bytes;
-                b12 = (@:privateAccess out15.b);
-                var pos12: Int;
-                pos12 = (@:privateAccess out15.pos);
-                @:privateAccess out15.pos = pos12 + 1;
-                b12[pos12] = var146;
-            } else {
-                var out16: haxe.io.BytesBuffer;
-                out16 = __ctx.out;
-                if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-                    (@:privateAccess out16.__expand(0));
-                }
-                var b13: hl.Bytes;
-                b13 = (@:privateAccess out16.b);
-                var pos13: Int;
-                pos13 = (@:privateAccess out16.pos);
-                @:privateAccess out16.pos = pos13 + 1;
-                b13[pos13] = 128;
-                var out17: haxe.io.BytesBuffer;
-                out17 = __ctx.out;
-                if ((@:privateAccess out17.size) < (@:privateAccess out17.pos) + 4) {
-                    (@:privateAccess out17.__expand(0));
-                }
-                (@:privateAccess out17.b).setI32((@:privateAccess out17.pos), var146);
-                @:privateAccess out17.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-        var timeLeftOffGround2: Float = this.timeLeftOffGround;
-        var out18: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
-            (@:privateAccess out18.__expand(0));
-        }
-        if ((@:privateAccess out18.pos) & 3 == 0) {
-            (@:privateAccess out18.b).setF32((@:privateAccess out18.pos), timeLeftOffGround2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, timeLeftOffGround2);
-            ((@:privateAccess out18.b)).blit((@:privateAccess out18.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out18.pos += 4;
-        var var205: Int = (this.sweepEnable ? 1 : 0);
-        var out19: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
-            (@:privateAccess out19.__expand(0));
-        }
-        var b14: hl.Bytes = (@:privateAccess out19.b);
-        var pos14: Int = (@:privateAccess out19.pos);
-        @:privateAccess out19.pos = pos14 + 1;
-        b14[pos14] = var205;
-        var resistRoot2: Float = this.resistRoot;
-        var out20: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out20.size) < (@:privateAccess out20.pos) + 4) {
-            (@:privateAccess out20.__expand(0));
-        }
-        if ((@:privateAccess out20.pos) & 3 == 0) {
-            (@:privateAccess out20.b).setF32((@:privateAccess out20.pos), resistRoot2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, resistRoot2);
-            ((@:privateAccess out20.b)).blit((@:privateAccess out20.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out20.pos += 4;
-        var resistStun2: Float = this.resistStun;
-        var out21: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out21.size) < (@:privateAccess out21.pos) + 4) {
-            (@:privateAccess out21.__expand(0));
-        }
-        if ((@:privateAccess out21.pos) & 3 == 0) {
-            (@:privateAccess out21.b).setF32((@:privateAccess out21.pos), resistStun2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, resistStun2);
-            ((@:privateAccess out21.b)).blit((@:privateAccess out21.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out21.pos += 4;
-        var hurtParent2: Float = this.hurtParent;
-        var out22: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out22.size) < (@:privateAccess out22.pos) + 4) {
-            (@:privateAccess out22.__expand(0));
-        }
-        if ((@:privateAccess out22.pos) & 3 == 0) {
-            (@:privateAccess out22.b).setF32((@:privateAccess out22.pos), hurtParent2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, hurtParent2);
-            ((@:privateAccess out22.b)).blit((@:privateAccess out22.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out22.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("bldr");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.boss.Beholder"));
-        schema.fieldsNames.push("_isInGround");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("heiC");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("bLevel");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("destX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)));
-        schema.fieldsNames.push("idLevel");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.fieldsNames.push("timeLeftOffGround");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("sweepEnable");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("resistRoot");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("resistStun");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("hurtParent");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.BeholderTtcl.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.resistRoot = 0.6;
-        this.resistStun = 0.2;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.bldr = (cast __ctx.getRef(en.mob.boss.Beholder, en.mob.boss.Beholder.__clid) : en.mob.boss.Beholder);
-        this._isInGround = __ctx.input.get(__ctx.inPos++) != 0;
-        if (this._isInGround) {
-            super.removeAllAffects(23);
-            super.removeAllAffects(8);
-            super.removeAllAffects(15);
-            super.setAffectS(5, 99999.0);
-            super.removeAllAffects(88);
-        } else {
-            super.setAffectResist(23, 0.0);
-            super.setAffectResist(46, 0.0);
-            super.setAffectResist(8, this.resistStun);
-            super.setAffectResist(15, this.resistRoot);
-            super.removeAllAffects(5);
-        }
-        var var47: Int = __ctx.input.get(__ctx.inPos++);
-        if (var47 == 128) {
-            var47 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.heiC = var47;
-        var var58: Int = __ctx.input.get(__ctx.inPos++);
-        if (var58 == 128) {
-            var58 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.bLevel = var58;
-        var get2: Int = __ctx.input.get(__ctx.inPos++);
-        if (get2 == 0) {
-            this.destX = null;
-        } else {
-            var var75: Int = __ctx.input.get(__ctx.inPos++);
-            if (var75 == 128) {
-                var75 = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            this.destX = var75;
-        }
-        var var87: Int = __ctx.input.get(__ctx.inPos++);
-        if (var87 == 128) {
-            var87 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var19: String;
-        if (var87 == 0) {
-            var19 = null;
-        } else {
-            var19 = __ctx.input.getString(__ctx.inPos, var87 - 1, null);
-            __ctx.inPos += var87 - 1;
-        }
-        this.idLevel = var19;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.timeLeftOffGround = float4;
-        this.sweepEnable = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.resistRoot = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.resistStun = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.hurtParent = float3;
-    }
-
-    public static function __anon_29050(inf: __ClosureCtx_14508, this_: Float): Void {
-        (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._isInGround = false;
+    @:generated public static function __anon_29050(inf: __ClosureCtx_14508, this_: Float): Void {
+        @:bypassAccessor (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._isInGround = false;
         if ((switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; })._isInGround) {
             (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).removeAllAffects(23);
             (switch (inf) { case __ClosureCtx_14508.Ctx(_, __param): __param; }).removeAllAffects(8);

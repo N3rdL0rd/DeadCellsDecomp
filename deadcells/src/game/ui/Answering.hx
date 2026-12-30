@@ -50,9 +50,7 @@ class Answering extends Process {
         var rootY: Float = this.question.root.y;
         var bounds2: h2d.col.Bounds = this.question.root.getBounds(null, null);
         var var39: Float = rootY + Std.int(bounds2.yMax - bounds2.yMin);
-        root2.posChanged = true;
         root2.x = var29;
-        root2.posChanged = true;
         root2.y = var39;
     }
 
@@ -95,7 +93,7 @@ class Answering extends Process {
 class AnswerBox extends Process {
     public var callback: (Void -> Void);
     public var tf: Text;
-    public var box: h2d.Object<Dynamic>;
+    public var box: h2d.Object;
     public var offColor: Int;
     public var selColor: Int;
     public var bgColor: Int;
@@ -127,7 +125,7 @@ class AnswerBox extends Process {
         if (var18 == null) {
             var18 = 0;
         }
-        var parent: h2d.Object<Dynamic> = null;
+        var parent: h2d.Object = null;
         var smooth: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.gameElements, "uiArrow", var18);
         if (parent != null) {
@@ -151,7 +149,6 @@ class AnswerBox extends Process {
         super.postUpdate();
         var arrow2: HSprite = this.arrow;
         var var7: Float = Math.cos(this.ftime * 0.2);
-        arrow2.posChanged = true;
         arrow2.x = var7 * 3.0;
     }
 
@@ -168,27 +165,22 @@ class AnswerBox extends Process {
         var var36: Float = bounds2.yMax - bounds2.yMin;
         var tf3: Text = this.tf;
         var var44: Float = Std.int(var36 - Std.int(tf3.get_textHeight() * tf3.scaleY)) * 0.5;
-        tf4.posChanged = true;
         tf4.x = var31;
-        tf4.posChanged = true;
         tf4.y = var44;
         var arrow2: HSprite = this.arrow;
         var pixelScale: Float = this.get_pixelScale();
-        arrow2.posChanged = true;
         arrow2.scaleX = pixelScale;
-        arrow2.posChanged = true;
         arrow2.scaleY = pixelScale;
         var arrow3: HSprite = this.arrow;
         var tfY: Float = this.tf.y;
         var tf5: Text = this.tf;
         var var61: Float = tfY + Std.int(tf5.get_textHeight() * tf5.scaleY) * 0.5;
-        arrow3.posChanged = true;
         arrow3.y = var61;
     }
 
     public function refreshBg(): Void {
         if (this.box != null) {
-            var box2: h2d.Object<Dynamic> = this.box;
+            var box2: h2d.Object = this.box;
             if (box2 != null && box2.parent != null) {
                 box2.parent.removeChild(box2);
             }

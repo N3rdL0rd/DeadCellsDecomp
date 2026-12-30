@@ -152,7 +152,7 @@ class BossRushStatueSelector extends GridSelector {
     }
 
     public override function createNewSectionText(f: h2d.Flow, sectionName: String): Text {
-        f.set_verticalAlign(h2d.FlowAlign.Top);
+        f.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         return super.createNewSectionText(f, sectionName);
     }
 
@@ -231,7 +231,7 @@ class BossRushStatueSelector extends GridSelector {
         }
     }
 
-    public override function getIconBmp(i: Int, p: h2d.Object<Dynamic>): h2d.Object<Dynamic> {
+    public override function getIconBmp(i: Int, p: h2d.Object): h2d.Object {
         var layer: h2d.Layers = new h2d.Layers(p);
         var sectionIndex: Int = this.getSectionIndex(i);
         if (sectionIndex >= 0) {
@@ -239,7 +239,7 @@ class BossRushStatueSelector extends GridSelector {
             var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile(this.sectionsIconName[sectionIndex] + ("" + itemIndex), 0, 0.0, 0.0, (null : libs.heaps.slib.TileFlipMode)), null);
             layer.addChildAt(bitmap, 1);
         }
-        var bgParent: h2d.Object<Dynamic> = null;
+        var bgParent: h2d.Object = null;
         var smooth: Null<Bool> = null;
         var bg: HSprite = new HSprite(Assets.ui, "iconBRStatueBack", 0, null);
         if (bgParent != null) {
@@ -263,7 +263,7 @@ class BossRushStatueSelector extends GridSelector {
         if (super.getEntryAt(this.curX, this.curY) == null) {
             return;
         }
-        var bgObject: h2d.Object<Dynamic> = super.getEntryAt(this.curX, this.curY).f.getObjectByName("bg");
+        var bgObject: h2d.Object = super.getEntryAt(this.curX, this.curY).f.getObjectByName("bg");
         if (Std.is(bgObject, HSprite)) {
             var bgSpr: HSprite = (cast bgObject : HSprite);
             this.updateBackground(bgSpr, this.isSelected(super.getEntryAt(this.curX, this.curY).i), false);
@@ -275,7 +275,7 @@ class BossRushStatueSelector extends GridSelector {
         if (super.getEntryAt(this.curX, this.curY) == null) {
             return;
         }
-        var bgObject: h2d.Object<Dynamic> = super.getEntryAt(this.curX, this.curY).f.getObjectByName("bg");
+        var bgObject: h2d.Object = super.getEntryAt(this.curX, this.curY).f.getObjectByName("bg");
         if (Std.is(bgObject, HSprite)) {
             var bgSpr: HSprite = (cast bgObject : HSprite);
             this.updateBackground(bgSpr, this.isSelected(super.getEntryAt(this.curX, this.curY).i), true);
@@ -284,7 +284,7 @@ class BossRushStatueSelector extends GridSelector {
 
     public function updateItemBackground(sectionIndex: Int, itemIndex: Int, selected: Bool, hasCursor: Bool): Void {
         var index: Int = this.sections[sectionIndex].firstIndex + itemIndex;
-        var bgObject: h2d.Object<Dynamic> = this.entries[index].f.getObjectByName("bg");
+        var bgObject: h2d.Object = this.entries[index].f.getObjectByName("bg");
         if (Std.is(bgObject, HSprite)) {
             var bgSpr: HSprite = (cast bgObject : HSprite);
             this.updateBackground(bgSpr, selected, hasCursor);
@@ -309,9 +309,7 @@ class BossRushStatueSelector extends GridSelector {
         var var20: Float = var15 / 3.0 - this.mainFlow.get_outerWidth() / 2.0;
         var var25: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var34: Float = var25 / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
-        mainFlow2.posChanged = true;
         mainFlow2.x = var20;
-        mainFlow2.posChanged = true;
         mainFlow2.y = var34;
     }
 

@@ -9,8 +9,6 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 
 class Gift extends en.Interactive {
     public static var __eclids: Array<Int> = [26054, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Gift);
-
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.xr = 0.2 + Math.random() * 0.6000000000000001;
@@ -180,9 +178,5 @@ class Gift extends en.Interactive {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Gift.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.Gift.__clid;
     }
 }

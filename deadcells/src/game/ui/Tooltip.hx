@@ -159,9 +159,7 @@ class Tooltip extends Window {
         if (this.pointer != null) {
             var pointer2: HSprite = this.pointer;
             var var22: Float = this.get_pixelScale() * 0.5;
-            pointer2.posChanged = true;
             pointer2.scaleX = var22;
-            pointer2.posChanged = true;
             pointer2.scaleY = var22;
         }
         super.render();
@@ -236,24 +234,18 @@ class Tooltip extends Window {
         switch (var15) {
             case 2:
                 var win2: Wrapper = this.win;
-                win2.posChanged = true;
                 win2.x = this.x - wid * 0.5;
-                win2.posChanged = true;
                 win2.y = this.y - hei - this.offset;
             case 3:
                 var win3: Wrapper = this.win;
-                win3.posChanged = true;
                 win3.x = this.x - wid * 0.5;
-                win3.posChanged = true;
                 win3.y = this.y + this.offset;
         }
         var win4: Wrapper = this.win;
         var winX: Int = Std.int(this.win.x);
-        win4.posChanged = true;
         win4.x = winX;
         var win5: Wrapper = this.win;
         var winY: Int = Std.int(this.win.y);
-        win5.posChanged = true;
         win5.y = winY;
         var clampOffX: Float = 0.0;
         var clampOffY: Float = 0.0;
@@ -297,15 +289,12 @@ class Tooltip extends Window {
                 clampOffY = var193 - var198 * 0.01 - (this.win.y + hei);
             }
             var win6: Wrapper = this.win;
-            win6.posChanged = true;
             win6.x += clampOffX;
             var win7: Wrapper = this.win;
-            win7.posChanged = true;
             win7.y += clampOffY;
         }
         if (this.pointer != null) {
             var pointer2: HSprite = this.pointer;
-            pointer2.posChanged = true;
             pointer2.scaleY = this.pointer.scaleX;
             var var221: Int = Type.enumIndex(this.pos);
             var pointer3: HSprite;
@@ -317,19 +306,14 @@ class Tooltip extends Window {
                 case 2:
                     pointer3 = this.pointer;
                     var225 = Std.int(wid * 0.5);
-                    pointer3.posChanged = true;
                     pointer3.x = var225;
-                    pointer3.posChanged = true;
                     pointer3.y = hei;
                     pointer4 = this.pointer;
-                    pointer4.posChanged = true;
                     pointer4.scaleY *= -1.0;
                 case 3:
                     pointer5 = this.pointer;
                     var237 = Std.int(wid * 0.5);
-                    pointer5.posChanged = true;
                     pointer5.x = var237;
-                    pointer5.posChanged = true;
                     pointer5.y = 0.0;
             }
             if (this.trackedEnt != null) {
@@ -337,13 +321,11 @@ class Tooltip extends Window {
                 pointer6 = this.pointer;
                 var var248: Float;
                 var248 = pointer6.x + (this.getTrackedX() - this.x);
-                pointer6.posChanged = true;
                 pointer6.x = var248;
                 var pointer7: HSprite;
                 pointer7 = this.pointer;
                 var var255: Float;
                 var255 = pointer7.y + (this.getTrackedY() - this.y);
-                pointer7.posChanged = true;
                 pointer7.y = var255;
             }
         }

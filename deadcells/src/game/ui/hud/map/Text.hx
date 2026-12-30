@@ -9,7 +9,7 @@ class Text extends Pkg_ui_Text {
     public var fow: MapFow;
     public var shader: FowText;
 
-    public function new(p: h2d.Object<Dynamic>, fow: MapFow, str: String) {
+    public function new(p: h2d.Object, fow: MapFow, str: String) {
         super(p, false, null, (null : Null<Float>), null, null);
         super.set_text(str);
         this.fow = fow;

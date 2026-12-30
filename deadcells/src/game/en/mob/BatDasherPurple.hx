@@ -13,8 +13,6 @@ class BatDasherPurple extends en.mob.BatDasher {
         super(lvl, x, y, dmgTier, lifeTier);
     }
 
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BatDasherPurple);
-
     public override function getAnimName(): String {
         return "brigittePurple";
     }
@@ -31,9 +29,5 @@ class BatDasherPurple extends en.mob.BatDasher {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.BatDasherPurple.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.BatDasherPurple.__clid;
     }
 }

@@ -10,9 +10,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class GoldNugget extends en.Interactive {
     public static var __eclids: Array<Int> = [52155, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.GoldNugget);
-
-    public var value: Int;
+    @:s public var value: Int;
     public var shards: Array<HSprite>;
     public var dmgSounds: Array<hxd.res.Sound>;
     public var dieSounds: Array<hxd.res.Sound>;
@@ -56,7 +54,7 @@ class GoldNugget extends en.Interactive {
             var assetsCommon: SpriteLib;
             assetsCommon = Assets.common;
             var rtSpriteRandom11: ((Int) -> Int) = null;
-            var rtSpriteParent31: h2d.Object<Dynamic> = null;
+            var rtSpriteParent31: h2d.Object = null;
             var rtSpriteZero11: Int = 0;
             if (rtSpriteZero11 < 0 || !assetsCommon.groups.exists("goldNugget") || (assetsCommon.groups.get("goldNugget") : LibGroup).frames.length <= rtSpriteZero11) {
                 throw "Unknown group " + "goldNugget";
@@ -198,11 +196,9 @@ class GoldNugget extends en.Interactive {
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var var36: Float = spr2.x + Math.cos(pr.Game.ME.ftime * 0.023);
-        spr2.posChanged = true;
         spr2.x = var36;
         var spr3: HSprite = this.spr;
         var var51: Float = spr3.y + (-this.hei * 0.5 + Math.sin(pr.Game.ME.ftime * 0.04) * 5.0);
-        spr3.posChanged = true;
         spr3.y = var51;
         var rseed: Rand = new Rand(this.__uid);
         var i: Int = 0;
@@ -308,7 +304,6 @@ class GoldNugget extends en.Interactive {
             ftime2 = var201.ftime;
             var var205: Float;
             var205 = Math.sin(off + var201.ftime * 0.032);
-            s.posChanged = true;
             s.x = var199 + var205;
             var var219: Float;
             var219 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + oy;
@@ -318,7 +313,6 @@ class GoldNugget extends en.Interactive {
             ftime3 = var221.ftime;
             var var226: Float;
             var226 = Math.cos(off + var221.ftime * 0.061);
-            s.posChanged = true;
             s.y = var219 + var226 * 3.0;
             var exists2: Bool;
             exists2 = this.cd.fastCheck.exists(868220928 | (i & 2097151));
@@ -341,7 +335,7 @@ class GoldNugget extends en.Interactive {
             var var5: tool.EntityLight = this.cachedLights[0];
             var var24: Float = 0.6 + 0.05 * Math.sin(pr.Game.ME.ftime * 0.06);
             var5.invalidateDebug = true;
-            var5.l.shader.decayStart__ = var24;
+            var5.l.shader.decayStart = var24;
         }
     }
 
@@ -356,55 +350,4 @@ class GoldNugget extends en.Interactive {
         return en.inter.GoldNugget.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.GoldNugget.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var value2: Int = this.value;
-        if (value2 >= 0 && value2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = value2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), value2);
-            @:privateAccess out4.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("value");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.GoldNugget.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var8: Int = __ctx.input.get(__ctx.inPos++);
-        if (var8 == 128) {
-            var8 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.value = var8;
-    }
 }

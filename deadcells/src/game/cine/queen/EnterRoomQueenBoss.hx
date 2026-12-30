@@ -36,10 +36,8 @@ class EnterRoomQueenBoss extends GameCinematic {
         var var74: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var81: Int = Std.int(var74 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
         var rpX: Float = var81;
-        nameBossTxt.posChanged = true;
         nameBossTxt.x = rpX;
         var var87: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        nameBossTxt.posChanged = true;
         nameBossTxt.y = var87 * 0.18;
         nameBossTxt.alpha = 0.0;
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
@@ -124,7 +122,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         if (arg0Queen.onDirChange != null && arg0Queen.dir != 1) {
             arg0Queen.onDirChange(1);
         }
-        arg0Queen.dir = 1;
+        @:bypassAccessor arg0Queen.dir = 1;
     }, 0, null);
             this.cm.__add(function(): Void {
         HUD.ME.hide(null);
@@ -139,7 +137,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         if (arg0Queen.onDirChange != null && arg0Queen.dir != -1) {
             arg0Queen.onDirChange(-1);
         }
-        arg0Queen.dir = -1;
+        @:bypassAccessor arg0Queen.dir = -1;
     }, 0, null);
                 this.cm.__add(function(): Void {
         this.queen.setHeadPosition(en.mob.boss.HeadPosition.LookingUpRight, 0.0);
@@ -348,7 +346,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         if (arg0Queen.onDirChange != null && arg0Queen.dir != 1) {
             arg0Queen.onDirChange(1);
         }
-        arg0Queen.dir = 1;
+        @:bypassAccessor arg0Queen.dir = 1;
     }, 0, null);
             this.cm.__add(function(): Void {
         HUD.ME.hide(null);
@@ -362,7 +360,7 @@ class EnterRoomQueenBoss extends GameCinematic {
         if (arg0Queen.onDirChange != null && arg0Queen.dir != -1) {
             arg0Queen.onDirChange(-1);
         }
-        arg0Queen.dir = -1;
+        @:bypassAccessor arg0Queen.dir = -1;
     }, 0, null);
             this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(queenCineMarker.cx * 24, queenCineMarker.cy * 24, false);

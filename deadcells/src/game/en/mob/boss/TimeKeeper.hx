@@ -22,7 +22,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
 enum __ClosureCtx_15191 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: Array<Float>, arg2: en.mob.boss.TimeKeeper);
+    Ctx(arg0: Rows.MobSkillRow, arg1: Array<Float>, arg2: en.mob.boss.TimeKeeper);
 }
 
 enum __ClosureCtx_15196 {
@@ -30,7 +30,7 @@ enum __ClosureCtx_15196 {
 }
 
 enum __ClosureCtx_15198 {
-    Ctx(arg0: en.mob.boss.TimeKeeper, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; });
+    Ctx(arg0: en.mob.boss.TimeKeeper, arg1: Rows.MobSkillRow);
 }
 
 enum __ClosureCtx_15205 {
@@ -42,18 +42,17 @@ enum __ClosureCtx_15213 {
 }
 
 class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.TimeKeeper);
-    public static var __eclids: Array<Int> = [50113, 44161, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [50113, 44161, 32068, 38538];
 
-    public var resistRoot: Float;
-    public var resistStun: Float;
-    public var shortRangeMax: Int;
-    public var midRangeMin: Int;
-    public var midRangeMax: Int;
-    public var longRangeMin: Int;
-    public var rangeHook: Int;
-    public var dangerRange: Int;
-    public var checkIsDanger: Int;
+    @:s public var resistRoot: Float = 0.6;
+    @:s public var resistStun: Float = 0.8;
+    @:s public var shortRangeMax: Int = 4;
+    @:s public var midRangeMin: Int = 7;
+    @:s public var midRangeMax: Int = 13;
+    @:s public var longRangeMin: Int = 16;
+    @:s public var rangeHook: Int = 30;
+    @:s public var dangerRange: Int = 4;
+    @:s public var checkIsDanger: Int = 6;
     public var hook: tool.HookChainTimeKeeper;
     public var onions: Array<HSprite>;
     public var radiusSwords: Array<RadiusSword>;
@@ -61,8 +60,8 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var isInDanger: Bool;
     public var fxHook: HSprite;
     public var battleVoices: RandDeck;
-    public var isBeaten: Bool;
-    public var bossRushModifiers: { var cdMod: Float; var enabled: Bool; var heal: Float; var lockMod: Float; };
+    @:s public var isBeaten: Bool;
+    @:s public var bossRushModifiers: { var cdMod: Float; var enabled: Bool; var heal: Float; var lockMod: Float; };
     public var frontArea: tool.Area;
     public var frontAttk: OldSkill;
     public var nFrontAttk: Int;
@@ -82,24 +81,13 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var shurikenShootAttk: OldSkill;
     public var nShurikenAttk: Int;
     public var curShurikenAttk: Int;
-    public var prevName: String;
+    public var prevName: String = "";
     public var px: Float;
     public var py: Float;
     public var shuLaunch: HSprite;
-    public var prevSprX: Float;
+    public var prevSprX: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.prevSprX = 0.0;
-        this.prevName = "";
-        this.checkIsDanger = 6;
-        this.dangerRange = 4;
-        this.rangeHook = 30;
-        this.longRangeMin = 16;
-        this.midRangeMax = 13;
-        this.midRangeMin = 7;
-        this.shortRangeMax = 4;
-        this.resistStun = 0.8;
-        this.resistRoot = 0.6;
         super(lvl, x, y, "TimeKeeper", dmgTier, lifeTier);
         this.hei = 72.0;
         this.radius = 26.400000000000002;
@@ -123,7 +111,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.TimeKeeper {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.TimeKeeper {
         var e: en.mob.boss.TimeKeeper = new en.mob.boss.TimeKeeper(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -140,7 +128,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.levelUpSteps.push({ curLB: 1, lifeStep: 0.8, cond: null });
         this.levelUpSteps.push({ curLB: 2, lifeStep: 0.5, cond: function(): Bool {
         var var2: Float;
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var cdInst: Float;
         var var18: Float;
         var var31: Float;
@@ -362,7 +350,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shuriken");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shuriken");
         var ang=0.0;
         this.shurikenShootAttk = super.createOldSkill("shuriken", null);
         this.shurikenShootAttk.setTimers(inf.charge, inf.coolDown * 10.0, null);
@@ -443,7 +431,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.levelUpRadiusAttk.playChargeSfx(null, null);
             var arg0Cd: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1759510528);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1759510528);
             if (get2 != null) {
                 arg0Cd.cdList.remove(get2);
                 get2.frames = 0.0;
@@ -458,7 +446,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().play("idleCast", null, null).stopOnLastFrame();
         };
         this.levelUpRadiusAttk.dynOnExecute = function(r: Float) {
-            var cdInst: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             var var33: (Void -> Float);
             var var35: ((Float) -> Void);
             var o: tool.Team.TeamIterator;
@@ -470,7 +458,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             var arg0Cd: tool.Cooldown = this.cd;
             var var77: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1761607680);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1761607680);
             if (get2 != null && var77 < get2.frames && false) {} else {
                 if (var77 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -482,7 +470,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (get2 != null) {
                         get2.frames = var77;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(1761607680, var77);
+                        cdInst = new tool.Cooldown.ToolCdInst(1761607680, var77);
                         arg0Cd.fastCheck.set(1761607680, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
@@ -491,7 +479,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.bossLevel == 2) {
                 var arg0Cd2: tool.Cooldown = this.cd;
                 var var100: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
-                var get3: tool.Cooldown.CdInst = arg0Cd2.fastCheck.get(1763704832);
+                var get3: tool.Cooldown.ToolCdInst = arg0Cd2.fastCheck.get(1763704832);
                 if (get3 != null && var100 < get3.frames && false) {} else {
                     if (var100 <= 0.0 && get3 != null) {
                         if (get3 != null) {
@@ -503,7 +491,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (get3 != null) {
                             get3.frames = var100;
                         } else {
-                            var cdInst2: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(1763704832, var100);
+                            var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1763704832, var100);
                             arg0Cd2.fastCheck.set(1763704832, cdInst2);
                             arg0Cd2.cdList.push(cdInst2);
                         }
@@ -924,7 +912,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         };
         this.frontAttk.dynOnInterrupt = function(r): Void { this.endFrontAttk(); };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("hook");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("hook");
         var announced1:Bool=false;
         this.hookAttack = super.createOldSkill("hook", null);
         this.hookAttack.setTimers(inf1.charge, this.adaptCDDuration(inf1.coolDown), null);
@@ -1037,9 +1025,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.hook.onHook = (inf) -> {
             var cd2: tool.Cooldown;
             var cd3: tool.Cooldown;
-            var get2: tool.Cooldown.CdInst;
-            var get3: tool.Cooldown.CdInst;
-            var cdInst: tool.Cooldown.CdInst;
+            var get2: tool.Cooldown.ToolCdInst;
+            var get3: tool.Cooldown.ToolCdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             inf.cancelVelocities();
             inf.setAffectS(8, cast(inf1.props.stunTime, Float));
             inf.lookAt(this);
@@ -1070,7 +1058,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (get3 != null) {
                                 get3.frames = var54;
                             } else {
-                                cdInst = new tool.Cooldown.CdInst(226492416, var54);
+                                cdInst = new tool.Cooldown.ToolCdInst(226492416, var54);
                                 cd2.fastCheck.set(226492416, cdInst);
                                 cd2.cdList.push(cdInst);
                             }
@@ -1085,7 +1073,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             return;
         };
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bigFront");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("bigFront");
         var announced2:Bool=false;
         this.bigFrontAttk = super.createOldSkill("bigFront", null);
         this.bigFrontAttk.setTimers(inf2.charge, this.adaptCDDuration(inf2.coolDown), null);
@@ -1386,7 +1374,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lockAiS(adaptLockDuration2);
             return;
         };
-        var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("smokeBomb");
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("smokeBomb");
         this.smokeBombAttk = super.createOldSkill("smokeBomb", null);
         this.smokeBombAttk.setTimers(inf3.charge, this.adaptCDDuration(inf3.coolDown), null);
         this.smokeBombAttk.useSoundsFromMob(inf3);
@@ -1400,8 +1388,8 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var var91: Float;
             var cd2: tool.Cooldown;
             var cd3: tool.Cooldown;
-            var get2: tool.Cooldown.CdInst;
-            var cdInst: tool.Cooldown.CdInst;
+            var get2: tool.Cooldown.ToolCdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             if (this.get_pf() != null) {
                 this._level.fx.smokeBombOpaque((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, 15132390, null);
                 var left2: Int = this.get_pf().left;
@@ -1440,7 +1428,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.bossLevel < 2) {
             return;
         }
-        var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("dash");
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("dash");
         this.dashHitArea = new tool.Area(this.radius * 2.0, this.hei);
         this.dashHitArea.setRelativePos(this, this.radius, 0.0);
         var distance=0.0;
@@ -1457,7 +1445,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.onDirChange != null && this.dir != var41) {
                 this.onDirChange(var41);
             }
-            this.dir = var41;
+            @:bypassAccessor this.dir = var41;
             distance=99.0;
             announced3 = false;
             while (true) {
@@ -1539,9 +1527,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var shuLaunch2: HSprite = this.shuLaunch;
         var var84: Float = this.px + (lp : tool.AnimationTrack.AnimationTrack).x(this.spr.frame) * this.dir;
         var var90: Float = this.py + (lp : tool.AnimationTrack.AnimationTrack).y(this.spr.frame);
-        shuLaunch2.posChanged = true;
         shuLaunch2.x = var84;
-        shuLaunch2.posChanged = true;
         shuLaunch2.y = var90;
     }
 
@@ -1620,7 +1606,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.onDirChange != null && this.dir != var28) {
             this.onDirChange(var28);
         }
-        this.dir = var28;
+        @:bypassAccessor this.dir = var28;
         this.dashAttk.prepare(null);
     }
 
@@ -2655,7 +2641,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }, 0, null);
                             gc.cm.__add(() -> this._level.fx.timeDistorsionStart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 192.0, 3591558), 0, null);
                             gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd._setF(423624704, 5.0 * this.cd.baseFps, false);
     }, 0, null);
@@ -2684,7 +2670,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         /* nop */
     }, 1250, null);
                         gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0Cd: tool.Cooldown = this.cd;
         arg0Cd._setF(1763704832, this.cd.baseFps, false);
     }, 0, null);
@@ -2694,7 +2680,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     if (this.bossRushModifiers.enabled && this.bossRushModifiers.heal > 0.0) {
                         this.delayer.addS(null, function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var duration: Int = 3;
         new pow.Heal(this, Std.int((this.maxLife - this.life) * this.bossRushModifiers.heal), (duration : Float), null);
         var arg0Cd: tool.Cooldown = this.cd;
@@ -3039,7 +3025,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             }
             if (this.cd.fastCheck.exists(1761607680)) {
-                var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                var inf: Rows.MobSkillRow;
                 inf = super.getOldSkillInfos("levelUpRadius");
                 if (ui.Console.ME.flags.exists("area")) {
                     this._level.fx.debugArea(this.levelUpRadiusArea, null);
@@ -3335,7 +3321,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var oldSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                        var oldSkillInfos: Rows.MobSkillRow;
                         oldSkillInfos = super.getOldSkillInfos("swordRain");
                         var cool: Float = oldSkillInfos.coolDown;
                         var var842: Float;
@@ -3458,14 +3444,9 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var sprFrame: Int;
                 sprFrame = this.spr.frame;
                                 sp.set(sprLib, sprGroupName, sprFrame);
-                sp.posChanged = true;
-                var var176: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-                sp.x = var176;
-                sp.posChanged = true;
-                var var185: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-                sp.y = var185;
+                sp.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+                sp.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
                 sp.alpha = 0.5;
-                sp.posChanged = true;
                 sp.rotation = this.spr.rotation;
             }
         }
@@ -3531,7 +3512,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return this.adaptLockDuration(super.getVolteDelay());
     }
 
-    public function applyBossRushModifier(bossRushProps: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void {
+    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
         this.bossRushModifiers.enabled = true;
         if (bossRushProps.cd != null) {
             this.bossRushModifiers.cdMod = cast(bossRushProps.cd, Float);
@@ -3546,448 +3527,11 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setColorMap("timeKeeper", "bossRushHard", null);
     }
 
-    public override function getCLID(): Int {
-        return en.mob.boss.TimeKeeper.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var resistRoot2: Float = this.resistRoot;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), resistRoot2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, resistRoot2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var resistStun2: Float = this.resistStun;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), resistStun2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, resistStun2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var shortRangeMax2: Int = this.shortRangeMax;
-        if (shortRangeMax2 >= 0 && shortRangeMax2 < 128) {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out4.b);
-            var pos2: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos2 + 1;
-            b2[pos2] = shortRangeMax2;
-        } else {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out5.b);
-            var pos3: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-                (@:privateAccess out6.__expand(0));
-            }
-            (@:privateAccess out6.b).setI32((@:privateAccess out6.pos), shortRangeMax2);
-            @:privateAccess out6.pos += 4;
-        }
-        var midRangeMin2: Int = this.midRangeMin;
-        if (midRangeMin2 >= 0 && midRangeMin2 < 128) {
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out7.b);
-            var pos4: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos4 + 1;
-            b4[pos4] = midRangeMin2;
-        } else {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out8.b);
-            var pos5: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                (@:privateAccess out9.__expand(0));
-            }
-            (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), midRangeMin2);
-            @:privateAccess out9.pos += 4;
-        }
-        var midRangeMax2: Int = this.midRangeMax;
-        if (midRangeMax2 >= 0 && midRangeMax2 < 128) {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out10.b);
-            var pos6: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos6 + 1;
-            b6[pos6] = midRangeMax2;
-        } else {
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                (@:privateAccess out11.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out11.b);
-            var pos7: Int = (@:privateAccess out11.pos);
-            @:privateAccess out11.pos = pos7 + 1;
-            b7[pos7] = 128;
-            var out12: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-                (@:privateAccess out12.__expand(0));
-            }
-            (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), midRangeMax2);
-            @:privateAccess out12.pos += 4;
-        }
-        var longRangeMin2: Int = this.longRangeMin;
-        if (longRangeMin2 >= 0 && longRangeMin2 < 128) {
-            var out13: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                (@:privateAccess out13.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out13.b);
-            var pos8: Int = (@:privateAccess out13.pos);
-            @:privateAccess out13.pos = pos8 + 1;
-            b8[pos8] = longRangeMin2;
-        } else {
-            var out14: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                (@:privateAccess out14.__expand(0));
-            }
-            var b9: hl.Bytes = (@:privateAccess out14.b);
-            var pos9: Int = (@:privateAccess out14.pos);
-            @:privateAccess out14.pos = pos9 + 1;
-            b9[pos9] = 128;
-            var out15: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
-                (@:privateAccess out15.__expand(0));
-            }
-            (@:privateAccess out15.b).setI32((@:privateAccess out15.pos), longRangeMin2);
-            @:privateAccess out15.pos += 4;
-        }
-        var rangeHook2: Int = this.rangeHook;
-        if (rangeHook2 >= 0 && rangeHook2 < 128) {
-            var out16: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-                (@:privateAccess out16.__expand(0));
-            }
-            var b10: hl.Bytes = (@:privateAccess out16.b);
-            var pos10: Int = (@:privateAccess out16.pos);
-            @:privateAccess out16.pos = pos10 + 1;
-            b10[pos10] = rangeHook2;
-        } else {
-            var out17: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
-                (@:privateAccess out17.__expand(0));
-            }
-            var b11: hl.Bytes = (@:privateAccess out17.b);
-            var pos11: Int = (@:privateAccess out17.pos);
-            @:privateAccess out17.pos = pos11 + 1;
-            b11[pos11] = 128;
-            var out18: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
-                (@:privateAccess out18.__expand(0));
-            }
-            (@:privateAccess out18.b).setI32((@:privateAccess out18.pos), rangeHook2);
-            @:privateAccess out18.pos += 4;
-        }
-        var dangerRange2: Int = this.dangerRange;
-        if (dangerRange2 >= 0 && dangerRange2 < 128) {
-            var out19: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
-                (@:privateAccess out19.__expand(0));
-            }
-            var b12: hl.Bytes = (@:privateAccess out19.b);
-            var pos12: Int = (@:privateAccess out19.pos);
-            @:privateAccess out19.pos = pos12 + 1;
-            b12[pos12] = dangerRange2;
-        } else {
-            var out20: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
-                (@:privateAccess out20.__expand(0));
-            }
-            var b13: hl.Bytes = (@:privateAccess out20.b);
-            var pos13: Int = (@:privateAccess out20.pos);
-            @:privateAccess out20.pos = pos13 + 1;
-            b13[pos13] = 128;
-            var out21: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out21.size) < (@:privateAccess out21.pos) + 4) {
-                (@:privateAccess out21.__expand(0));
-            }
-            (@:privateAccess out21.b).setI32((@:privateAccess out21.pos), dangerRange2);
-            @:privateAccess out21.pos += 4;
-        }
-        var checkIsDanger2: Int = this.checkIsDanger;
-        if (checkIsDanger2 >= 0 && checkIsDanger2 < 128) {
-            var out22: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
-                (@:privateAccess out22.__expand(0));
-            }
-            var b14: hl.Bytes = (@:privateAccess out22.b);
-            var pos14: Int = (@:privateAccess out22.pos);
-            @:privateAccess out22.pos = pos14 + 1;
-            b14[pos14] = checkIsDanger2;
-        } else {
-            var out23: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
-                (@:privateAccess out23.__expand(0));
-            }
-            var b15: hl.Bytes = (@:privateAccess out23.b);
-            var pos15: Int = (@:privateAccess out23.pos);
-            @:privateAccess out23.pos = pos15 + 1;
-            b15[pos15] = 128;
-            var out24: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out24.size) < (@:privateAccess out24.pos) + 4) {
-                (@:privateAccess out24.__expand(0));
-            }
-            (@:privateAccess out24.b).setI32((@:privateAccess out24.pos), checkIsDanger2);
-            @:privateAccess out24.pos += 4;
-        }
-        var var277: Int = (this.isBeaten ? 1 : 0);
-        var out25: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
-            (@:privateAccess out25.__expand(0));
-        }
-        var b16: hl.Bytes = (@:privateAccess out25.b);
-        var pos16: Int = (@:privateAccess out25.pos);
-        @:privateAccess out25.pos = pos16 + 1;
-        b16[pos16] = var277;
-        var v: { var cdMod: Float; var enabled: Bool; var heal: Float; var lockMod: Float; } = this.bossRushModifiers;
-        if (v == null) {
-            var out26: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out26.pos) == (@:privateAccess out26.size)) {
-                (@:privateAccess out26.__expand(0));
-            }
-            var b17: hl.Bytes = (@:privateAccess out26.b);
-            var pos17: Int = (@:privateAccess out26.pos);
-            @:privateAccess out26.pos = pos17 + 1;
-            b17[pos17] = 0;
-        } else {
-            var fbits: Int = 0;
-            var var296: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out27: haxe.io.BytesBuffer;
-                out27 = __ctx.out;
-                if ((@:privateAccess out27.pos) == (@:privateAccess out27.size)) {
-                    (@:privateAccess out27.__expand(0));
-                }
-                var b18: hl.Bytes;
-                b18 = (@:privateAccess out27.b);
-                var pos18: Int;
-                pos18 = (@:privateAccess out27.pos);
-                @:privateAccess out27.pos = pos18 + 1;
-                b18[pos18] = var296;
-            } else {
-                var out28: haxe.io.BytesBuffer;
-                out28 = __ctx.out;
-                if ((@:privateAccess out28.pos) == (@:privateAccess out28.size)) {
-                    (@:privateAccess out28.__expand(0));
-                }
-                var b19: hl.Bytes;
-                b19 = (@:privateAccess out28.b);
-                var pos19: Int;
-                pos19 = (@:privateAccess out28.pos);
-                @:privateAccess out28.pos = pos19 + 1;
-                b19[pos19] = 128;
-                var out29: haxe.io.BytesBuffer;
-                out29 = __ctx.out;
-                if ((@:privateAccess out29.size) < (@:privateAccess out29.pos) + 4) {
-                    (@:privateAccess out29.__expand(0));
-                }
-                (@:privateAccess out29.b).setI32((@:privateAccess out29.pos), var296);
-                @:privateAccess out29.pos += 4;
-            }
-            var vCdMod: Float = v.cdMod;
-            var out30: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out30.size) < (@:privateAccess out30.pos) + 4) {
-                (@:privateAccess out30.__expand(0));
-            }
-            if ((@:privateAccess out30.pos) & 3 == 0) {
-                (@:privateAccess out30.b).setF32((@:privateAccess out30.pos), vCdMod);
-            } else {
-                var bytesAlignBuffer3: hl.Bytes;
-                bytesAlignBuffer3 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer3.setF32(0, vCdMod);
-                ((@:privateAccess out30.b)).blit((@:privateAccess out30.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out30.pos += 4;
-            var var354: Int = (v.enabled ? 1 : 0);
-            var out31: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out31.pos) == (@:privateAccess out31.size)) {
-                (@:privateAccess out31.__expand(0));
-            }
-            var b20: hl.Bytes = (@:privateAccess out31.b);
-            var pos20: Int = (@:privateAccess out31.pos);
-            @:privateAccess out31.pos = pos20 + 1;
-            b20[pos20] = var354;
-            var vHeal: Float = v.heal;
-            var out32: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out32.size) < (@:privateAccess out32.pos) + 4) {
-                (@:privateAccess out32.__expand(0));
-            }
-            if ((@:privateAccess out32.pos) & 3 == 0) {
-                (@:privateAccess out32.b).setF32((@:privateAccess out32.pos), vHeal);
-            } else {
-                var bytesAlignBuffer4: hl.Bytes;
-                bytesAlignBuffer4 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer4.setF32(0, vHeal);
-                ((@:privateAccess out32.b)).blit((@:privateAccess out32.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out32.pos += 4;
-            var vLockMod: Float = v.lockMod;
-            var out33: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out33.size) < (@:privateAccess out33.pos) + 4) {
-                (@:privateAccess out33.__expand(0));
-            }
-            if ((@:privateAccess out33.pos) & 3 == 0) {
-                (@:privateAccess out33.b).setF32((@:privateAccess out33.pos), vLockMod);
-            } else {
-                var bytesAlignBuffer5: hl.Bytes;
-                bytesAlignBuffer5 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer5.setF32(0, vLockMod);
-                ((@:privateAccess out33.b)).blit((@:privateAccess out33.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out33.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("resistRoot");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("resistStun");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("shortRangeMax");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("midRangeMin");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("midRangeMax");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("longRangeMin");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("rangeHook");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("dangerRange");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("checkIsDanger");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("isBeaten");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "cdMod", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "heal", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "lockMod", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.TimeKeeper.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.resistRoot = 0.6;
-        this.resistStun = 0.8;
-        this.shortRangeMax = 4;
-        this.midRangeMin = 7;
-        this.midRangeMax = 13;
-        this.longRangeMin = 16;
-        this.rangeHook = 30;
-        this.dangerRange = 4;
-        this.checkIsDanger = 6;
-        this.prevName = "";
-        this.prevSprX = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.resistRoot = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.resistStun = float2;
-        var var33: Int = __ctx.input.get(__ctx.inPos++);
-        if (var33 == 128) {
-            var33 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.shortRangeMax = var33;
-        var var44: Int = __ctx.input.get(__ctx.inPos++);
-        if (var44 == 128) {
-            var44 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.midRangeMin = var44;
-        var var55: Int = __ctx.input.get(__ctx.inPos++);
-        if (var55 == 128) {
-            var55 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.midRangeMax = var55;
-        var var66: Int = __ctx.input.get(__ctx.inPos++);
-        if (var66 == 128) {
-            var66 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.longRangeMin = var66;
-        var var77: Int = __ctx.input.get(__ctx.inPos++);
-        if (var77 == 128) {
-            var77 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.rangeHook = var77;
-        var var88: Int = __ctx.input.get(__ctx.inPos++);
-        if (var88 == 128) {
-            var88 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.dangerRange = var88;
-        var var99: Int = __ctx.input.get(__ctx.inPos++);
-        if (var99 == 128) {
-            var99 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.checkIsDanger = var99;
-        this.isBeaten = __ctx.input.get(__ctx.inPos++) != 0;
-        var var116: Int = __ctx.input.get(__ctx.inPos++);
-        if (var116 == 128) {
-            var116 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var116;
-        if (var116 == 0) {
-            this.bossRushModifiers = null;
-        } else {
-            fbits--;
-            var cdMod: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            var heal: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            var lockMod: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            this.bossRushModifiers = { cdMod: cdMod, enabled: enabled, heal: heal, lockMod: lockMod };
-        }
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.TimeKeeper.__eclids;
     }
 
-    public static function __anon_29985(inf: __ClosureCtx_15191, ang: Float): Void {
+    @:generated public static function __anon_29985(inf: __ClosureCtx_15191, ang: Float): Void {
         var p: HSprite = (switch (inf) { case __ClosureCtx_15191.Ctx(_, _, __param): __param; })._level.fx.playTimeKeeperAttack((switch (inf) { case __ClosureCtx_15191.Ctx(_, _, __param): __param; }), "fxThrowShuriken", 1, 16773535, 16530435);
         var anim: AnimManager = p.get_anim();
         var var46: Float = 0.5 * (switch (inf) { case __ClosureCtx_15191.Ctx(_, _, __param): __param; }).shurikenShootAttk.getCastSpeed();
@@ -4107,7 +3651,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public static function __anon_29995(arg0: __ClosureCtx_15196, announced: Float): Void {
+    @:generated public static function __anon_29995(arg0: __ClosureCtx_15196, announced: Float): Void {
         var var6: Bool = (switch (arg0) { case __ClosureCtx_15196.Ctx(_, __param): __param; })[0];
         var var11: Bool;
         if (!var6) {
@@ -4124,7 +3668,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public static function __anon_29998(arg0: __ClosureCtx_15198, inf: Float): Void {
+    @:generated public static function __anon_29998(arg0: __ClosureCtx_15198, inf: Float): Void {
         var fx2: Fx = (switch (arg0) { case __ClosureCtx_15198.Ctx(__param, _): __param; })._level.fx;
         var var50: en.mob.boss.TimeKeeper = (switch (arg0) { case __ClosureCtx_15198.Ctx(__param, _): __param; });
         var var7: Int = cast((switch (arg0) { case __ClosureCtx_15198.Ctx(__param, _): __param; }).curFrontAttk, Int);
@@ -4423,53 +3967,53 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public static function __anon_30018(arg0: __ClosureCtx_15205, distance: Float): Void {
+    @:generated public static function __anon_30018(arg0: __ClosureCtx_15205, distance: Float): Void {
         (switch (arg0) { case __ClosureCtx_15205.Ctx(__param, _): __param; })._level.fx.timeKeeperDash(((switch (arg0) { case __ClosureCtx_15205.Ctx(__param, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_15205.Ctx(__param, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_15205.Ctx(__param, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_15205.Ctx(__param, _): __param; }).yr) * 24.0 - (switch (arg0) { case __ClosureCtx_15205.Ctx(__param, _): __param; }).hei * 0.5, (switch (arg0) { case __ClosureCtx_15205.Ctx(_, __param): __param; })[0] * 24.0, (switch (arg0) { case __ClosureCtx_15205.Ctx(__param, _): __param; }).dir, distance, 15637265);
     }
 
-    public static function __anon_30031(): Void {
+    @:generated public static function __anon_30031(): Void {
     }
 
-    public static function __anon_30034(): Void {
+    @:generated public static function __anon_30034(): Void {
     }
 
-    public static function __anon_30037(): Void {
+    @:generated public static function __anon_30037(): Void {
     }
 
-    public static function __anon_30056(): Void {
+    @:generated public static function __anon_30056(): Void {
     }
 
-    public static function __anon_30058(tpf: __ClosureCtx_15213): Void {
+    @:generated public static function __anon_30058(tpf: __ClosureCtx_15213): Void {
         (switch (tpf) { case __ClosureCtx_15213.Ctx(_, _, __param): __param; }).setPosCase((switch (tpf) { case __ClosureCtx_15213.Ctx(_, __param, _): __param; }), (switch (tpf) { case __ClosureCtx_15213.Ctx(__param, _, _): __param; }).walkY, null, null);
     }
 
-    public static function __anon_30061(): Void {
+    @:generated public static function __anon_30061(): Void {
     }
 
-    public static function __anon_30065(): Void {
+    @:generated public static function __anon_30065(): Void {
     }
 
-    public static function __anon_30072(arg0: en.mob.boss.TimeKeeper): Void {
+    @:generated public static function __anon_30072(arg0: en.mob.boss.TimeKeeper): Void {
         var arg0Cd: tool.Cooldown = arg0.cd;
         arg0Cd._setF(1776287744, 99999.0 * arg0.cd.baseFps, false);
     }
 
-    public static function __anon_30073(): Void {
+    @:generated public static function __anon_30073(): Void {
     }
 
-    public static function __anon_30075(): Void {
+    @:generated public static function __anon_30075(): Void {
     }
 
-    public static function __anon_30078(): Void {
+    @:generated public static function __anon_30078(): Void {
     }
 
-    public static function __anon_30083(): Void {
+    @:generated public static function __anon_30083(): Void {
     }
 
-    public static function __anon_30085(): Void {
+    @:generated public static function __anon_30085(): Void {
     }
 
-    public static function __anon_30087(): Void {
+    @:generated public static function __anon_30087(): Void {
     }
 }
 
@@ -4520,7 +4064,6 @@ private class RadiusSword {
         this.isHidden = true;
         var spr2: libs.heaps.slib.HSprite = this.spr;
         var var52: Float = Math.random() * 3.1415 * (Std.random(2) * 2 - 1);
-        spr2.posChanged = true;
         spr2.rotation = var52;
         this.ots = ([] : Array<libs.heaps.slib.HSprite>);
     }
@@ -4564,16 +4107,13 @@ private class RadiusSword {
         var be2: en.mob.boss.TimeKeeper = this.be;
         var var54: Float = (be2.spr != null ? be2.spr.x : (be2.cx + be2.xr) * 24.0);
         var var63: Float = var54 + Math.cos(this.ang) * this.radius;
-        spr2.posChanged = true;
         spr2.x = var63;
         var spr3: HSprite = this.spr;
         var be4: en.mob.boss.TimeKeeper = this.be;
         var var68: Float = (be4.spr != null ? be4.spr.y : (be4.cy + be4.yr) * 24.0);
         var var82: Float = var68 - this.be.hei * 0.5 + Math.sin(this.ang) * this.radius;
-        spr3.posChanged = true;
         spr3.y = var82;
         var spr4: HSprite = this.spr;
-        spr4.posChanged = true;
         spr4.rotation += 0.1 * dt;
         var beCd: tool.Cooldown = this.be.cd;
         var var92: Int = 1793064960 | (this.idx & 2097151);
@@ -4619,12 +4159,9 @@ private class RadiusSword {
                 this.level.scroller.addChildAt(sp, Const.DP_ROOM_BACK - 1);
                 this.ots.push(sp);
             }
-            sp.posChanged = true;
             sp.x = this.spr.x;
-            sp.posChanged = true;
             sp.y = this.spr.y;
             sp.alpha = 0.4;
-            sp.posChanged = true;
             sp.rotation = this.spr.rotation;
         }
         for (o in this.ots) {

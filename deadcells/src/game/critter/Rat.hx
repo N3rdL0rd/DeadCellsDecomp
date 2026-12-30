@@ -248,7 +248,7 @@ class Rat extends Critter {
                     {
                     var foe2: Entity = this.foe;
                     var var296 = -(((foe2.cx + foe2.xr) * 24.0 > (this.cx + this.xr) * 24.0) ? 1 : -1);
-                    this.dir = var296 > 0 ? 1 : (var296 < 0 ? -1 : this.dir);
+                    @:bypassAccessor this.dir = var296 > 0 ? 1 : (var296 < 0 ? -1 : this.dir);
                     }
                     this.spd = 1.0 + Math.random() * 0.19999999999999996;
                     var var318: Bool;
@@ -268,7 +268,7 @@ class Rat extends Critter {
                     if (var318) {
                     {
                         var dir2: Int = (this : Critter).dir;
-                    (this : Critter).dir = dir2 > 0 ? 1 : (dir2 < 0 ? -1 : (this : Critter).dir);
+                    @:bypassAccessor (this : Critter).dir = dir2 > 0 ? 1 : (dir2 < 0 ? -1 : (this : Critter).dir);
                     }
                         var cd7: Cooldown = this.cd;
                         var cd8: Cooldown = cd7;
@@ -292,7 +292,7 @@ class Rat extends Critter {
             }
             if (var408) {
                 var var411: Int = (this : Critter).dir * -1;
-                    (this : Critter).dir = var411 > 0 ? 1 : (var411 < 0 ? -1 : (this : Critter).dir);
+                    @:bypassAccessor (this : Critter).dir = var411 > 0 ? 1 : (var411 < 0 ? -1 : (this : Critter).dir);
             } else {
                 var var43: Bool;
                 if (this.pf != null) {
@@ -306,7 +306,7 @@ class Rat extends Critter {
                 if (var43) {
                     {
                     var var430: Int = (this : Critter).dir * -1;
-                    (this : Critter).dir = var430 > 0 ? 1 : (var430 < 0 ? -1 : (this : Critter).dir);
+                    @:bypassAccessor (this : Critter).dir = var430 > 0 ? 1 : (var430 < 0 ? -1 : (this : Critter).dir);
                     }
                     var cd9: Cooldown = this.cd;
                     for (var439 in cd9.cdList) {
@@ -323,7 +323,7 @@ class Rat extends Critter {
                     if (!this.cd.fastCheck.exists(335544320)) {
                     {
                         var var457: Int = (this : Critter).dir * -1;
-                    (this : Critter).dir = var457 > 0 ? 1 : (var457 < 0 ? -1 : (this : Critter).dir);
+                    @:bypassAccessor (this : Critter).dir = var457 > 0 ? 1 : (var457 < 0 ? -1 : (this : Critter).dir);
                     }
                         var cd10: Cooldown = this.cd;
                     var rpCd = this.cd;

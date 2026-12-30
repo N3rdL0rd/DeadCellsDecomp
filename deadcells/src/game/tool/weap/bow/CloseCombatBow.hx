@@ -34,9 +34,7 @@ class CloseCombatBow extends tool.weap.BaseBow {
         var bSpr: HSprite = b.spr;
         bSpr.set(null, "smallArrow");
         var bSpr2: HSprite = b.spr;
-        bSpr2.posChanged = true;
         bSpr2.scaleX *= 0.5;
-        bSpr2.posChanged = true;
         bSpr2.scaleY *= 0.5;
         var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.removeAllLights(true);

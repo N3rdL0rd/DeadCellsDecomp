@@ -19,7 +19,7 @@ class SismicBlade extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         this.owner._level.viewport.bumpDir(this.owner.dir, 0.3);
-        var props2: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
+        var props2: Rows.StrikeRowProps = super.get_curSkillInf().props;
         if (props2.bump != null) {
             var owner2: en.Hero = this.owner;
             var ownerDir: Int = this.owner.dir;
@@ -70,13 +70,13 @@ class SismicBlade extends tool.Cooldown.Weapon {
                 anyHit = true;
             }
         }
-        var props3: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; } = super.get_curSkillInf().props;
+        var props3: Rows.StrikeRowProps = super.get_curSkillInf().props;
         if (props3.range != null) {
             this.remain = Std.int(cast(super.get_curSkillInf().props.range, Float));
             var pt2: tool.CPoint = this.pt;
             pt2.cx = this.owner.cx;
             pt2.cy = this.owner.cy;
-            this.dir = this.owner.dir;
+            @:bypassAccessor this.dir = this.owner.dir;
             this.countPerTick = cast(super.get_curSkillInf().props.count, Int);
             this.dmg = super.get_curSkillInf().props.power2;
             this.owner._level.viewport.shakeS(0.0, 0.4, 0.2);

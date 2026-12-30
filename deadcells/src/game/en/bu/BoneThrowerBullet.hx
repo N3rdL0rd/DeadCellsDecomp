@@ -8,8 +8,6 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class BoneThrowerBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [35092, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.BoneThrowerBullet);
-
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float) {
         super(from, atk, ang, spd, null);
         this.radius = 12.0;
@@ -38,7 +36,6 @@ class BoneThrowerBullet extends en.Bullet {
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var var15: Float = spr2.rotation + (0.2 + Math.random() * -0.08000000000000002) * super.get_tmod() * this.dir;
-        spr2.posChanged = true;
         spr2.rotation = var15;
     }
 
@@ -62,9 +59,5 @@ class BoneThrowerBullet extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.BoneThrowerBullet.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.BoneThrowerBullet.__clid;
     }
 }

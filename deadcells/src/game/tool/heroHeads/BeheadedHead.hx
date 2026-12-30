@@ -11,15 +11,13 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Color;
 import libs.misc.Lib;
 class BeheadedHead extends tool.HeroHead {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.heroHeads.BeheadedHead);
-
     public var deal: HSprite;
 
     public function new() {
         super();
     }
 
-    public override function init(level_: pr.Level, parent: h2d.Object<Dynamic>, fromUI: Bool = false): Void {
+    public override function init(level_: pr.Level, parent: h2d.Object, fromUI: Bool = false): Void {
         var __dcNs: Null<Bool> = null;
         super.init(level_, parent, fromUI);
         var dealWithIt: Bool = false;
@@ -63,7 +61,7 @@ class BeheadedHead extends tool.HeroHead {
             var var7: Null<Int> = 0;
             var var9: Null<Float> = 0.5;
             var var10: Null<Float> = 0.5;
-            var parent2: h2d.Object<Dynamic> = this.parent;
+            var parent2: h2d.Object = this.parent;
             if (var10 == null) {
                 var10 = 0.0;
             }
@@ -100,10 +98,8 @@ class BeheadedHead extends tool.HeroHead {
         }
         if (this.deal != null) {
             var deal2: HSprite = this.deal;
-            deal2.posChanged = true;
             deal2.x = this.eye.x;
             var deal3: HSprite = this.deal;
-            deal3.posChanged = true;
             deal3.y = this.eye.y;
         }
         if (this.eye != null) {
@@ -133,7 +129,7 @@ class BeheadedHead extends tool.HeroHead {
     }
 
     public override function mainFireFx(color1: Int, color0: Int): Void {
-        var var9: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+        var var9: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             var9 = null;
         } else {
@@ -148,7 +144,7 @@ class BeheadedHead extends tool.HeroHead {
         }
         var var11: Bool;
         if (var9 != null) {
-            var var10: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+            var var10: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
             if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
                 var10 = null;
             } else {
@@ -420,9 +416,5 @@ class BeheadedHead extends tool.HeroHead {
                 }
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return tool.heroHeads.BeheadedHead.__clid;
     }
 }

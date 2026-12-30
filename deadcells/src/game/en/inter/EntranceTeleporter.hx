@@ -10,8 +10,6 @@ import libs.data.GetText;
 import shader.GlowKey;
 class EntranceTeleporter extends en.Interactive {
     public static var __eclids: Array<Int> = [49753, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.EntranceTeleporter);
-
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.hei = 43.2;
@@ -22,7 +20,7 @@ class EntranceTeleporter extends en.Interactive {
             if (this.onDirChange != null && this.dir != var16) {
                 this.onDirChange(var16);
             }
-            this.dir = var16;
+            @:bypassAccessor this.dir = var16;
         }
     }
 
@@ -101,7 +99,7 @@ class EntranceTeleporter extends en.Interactive {
                 hCd = h.cd;
                 var hCd2: tool.Cooldown;
                 hCd2 = h.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = h.cd.fastCheck.get(226492416);
                 var var19: Float = (get2 == null ? 0.0 : get2.frames);
                 hCd._setF(226492416, var19 / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
@@ -113,9 +111,5 @@ class EntranceTeleporter extends en.Interactive {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.EntranceTeleporter.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.EntranceTeleporter.__clid;
     }
 }

@@ -91,12 +91,10 @@ def game_top_level_names(include_windows: bool = False) -> set[str]:
     """
     Top-level package/class names that are actually ours to decompile, derived
     from what's physically present under deadcells/src/game rather than a
-    hand-maintained list - this is what's left after vendored libraries
-    (h2d/h3d/hxd/hxsl/hxbit/hscript/format/cdb/steam/dx/sdl) were pulled out
-    via -lib (see docs/notes.md), so anything NOT in this set is either one of
-    those libraries or the Haxe/HashLink/SDL standard library - present in
-    both the original and recompiled bytecode "for free," not something this
-    project is decompiling. `include_windows` also counts the classes that only
+    hand-maintained list. Anything NOT in this set comes from a library linked
+    with -lib (see docs/notes.md) or the Haxe/HashLink standard library.
+    `spine` is in the set because the game's Heaps binding lives there, so the
+    spine-hx runtime classes are counted with it. `include_windows` also counts the classes that only
     exist in the Windows flavour (deadcells/src/windows, built with
     `build.windows.hxml`).
     """
@@ -291,7 +289,7 @@ def compare_project(
     stay in-process. Full runs are serialised across processes with a file lock
     because each worker allocates signature state and several concurrent runs
     can exhaust RAM. `name_filter` receives each original name and lets callers
-    (e.g. build_site --game-only) skip vendor/stdlib functions before any
+    (e.g. build_site --game-only) skip library/stdlib functions before any
     opcode/signature work is done.
     """
     with _project_lock():
@@ -451,7 +449,7 @@ def main() -> None:
     parser.add_argument(
         "--game-only",
         action="store_true",
-        help="exclude vendored libraries and the Haxe/HL/SDL standard library from the summary",
+        help="exclude libraries and the Haxe/HL/SDL standard library from the summary",
     )
     parser.add_argument(
         "--no-equivalence",

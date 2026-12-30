@@ -13,12 +13,10 @@ import libs.heaps.slib.SpritePivot;
 
 class MobThrowingAxe extends en.Bullet {
     public static var __eclids: Array<Int> = [55674, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.MobThrowingAxe);
-
     public var rot: Float;
-    public var rotDir: Int;
-    public var accel: Float;
-    public var comingBack: Bool;
+    @:s public var rotDir: Int;
+    @:s public var accel: Float;
+    @:s public var comingBack: Bool;
     public var retinas: Array<HSprite>;
 
     public function new(from: en.Mob, atk: tool.atk.AttackData, throwDir: Int, dCase: Float) {
@@ -35,7 +33,7 @@ class MobThrowingAxe extends en.Bullet {
         if (this.onDirChange != null && this.dir != var26) {
             this.onDirChange(var26);
         }
-        this.dir = var26;
+        @:bypassAccessor this.dir = var26;
         this.rotDir = throwDir;
         this.switchToMagicOnPierce = false;
         super.initOrigin(from.get_shootX(), from.get_shootY());
@@ -103,7 +101,6 @@ class MobThrowingAxe extends en.Bullet {
             }
             this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
             this.retinas[i] = e;
-            e.posChanged = true;
             e.scaleX = this.rotDir;
             e.alpha = 0.2 + 0.35 * (1.0 - i / (this.retinas.length - 1));
             e.blendMode = h2d.BlendMode.Add;
@@ -161,7 +158,7 @@ class MobThrowingAxe extends en.Bullet {
         if (mob.onDirChange != null && mob.dir != var18) {
             mob.onDirChange(var18);
         }
-        mob.dir = var18;
+        @:bypassAccessor mob.dir = var18;
         var cd2: tool.Cooldown = mob.cd;
         cd2._setF(-2078277632, 0.25 * mob.cd.baseFps, false);
         this.comingBack = true;
@@ -174,26 +171,19 @@ class MobThrowingAxe extends en.Bullet {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.scaleX = this.rotDir;
         this.rot += 0.45 * this.rotDir * super.get_tmod();
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
             var var25: HSprite;
             var25 = this.retinas[i];
-            var25.posChanged = true;
-            var var28: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var25.x = var28;
-            var25.posChanged = true;
-            var var36: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var25.y = var36;
+            var25.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var25.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             var var44: HSprite;
             var44 = this.retinas[i];
-            var44.posChanged = true;
             var44.rotation = this.rot - 3 * (i + 1) / this.retinas.length * this.rotDir;
         }
         var spr3: HSprite = this.spr;
-        spr3.posChanged = true;
         spr3.rotation = this.rot;
     }
 
@@ -240,88 +230,6 @@ class MobThrowingAxe extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.MobThrowingAxe.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.MobThrowingAxe.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var rotDir2: Int = this.rotDir;
-        if (rotDir2 >= 0 && rotDir2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = rotDir2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), rotDir2);
-            @:privateAccess out4.pos += 4;
-        }
-        var accel2: Float = this.accel;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), accel2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, accel2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        var var62: Int = (this.comingBack ? 1 : 0);
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-            (@:privateAccess out6.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out6.b);
-        var pos4: Int = (@:privateAccess out6.pos);
-        @:privateAccess out6.pos = pos4 + 1;
-        b4[pos4] = var62;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("rotDir");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("accel");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("comingBack");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.bu.MobThrowingAxe.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var10: Int = __ctx.input.get(__ctx.inPos++);
-        if (var10 == 128) {
-            var10 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.rotDir = var10;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.accel = float;
-        this.comingBack = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {

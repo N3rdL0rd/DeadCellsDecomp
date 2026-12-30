@@ -11,12 +11,12 @@ class LevelCard {
     public static var CARD_MAX_WIDTH: Int = 320;
     public static var CARD_MAX_HEIGHT: Int = 180;
 
-    public var level: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
+    public var level: Rows.LevelRow2;
     public var id: String;
     public var name: String;
     public var levelLogoBitmap: h2d.Bitmap;
 
-    public function new(level_: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }, levelLogoTile: h2d.Tile) {
+    public function new(level_: Rows.LevelRow2, levelLogoTile: h2d.Tile) {
         this.level = level_;
         this.id = level_.id;
         this.name = level_.name;
@@ -24,9 +24,7 @@ class LevelCard {
     }
 
     public static function scaleFrame(frame: HSprite, width: Int, height: Int): Void {
-        frame.posChanged = true;
         frame.scaleX = width / 80.0;
-        frame.posChanged = true;
         frame.scaleY = height / 45.0;
     }
 
@@ -52,7 +50,7 @@ class LevelCard {
         var var13: Null<Float> = 0.5;
         var var14: Null<Float> = 0.5;
         var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         if (var14 == null) {
             var14 = 0.0;
         }
@@ -74,9 +72,7 @@ class LevelCard {
         if (zzSmooth0 != null) {
             frame.smooth = zzSmooth0;
         }
-        frame.posChanged = true;
         frame.x = width * 0.5;
-        frame.posChanged = true;
         frame.y = height * 0.5;
         var levelDlc: String = this.level.dlc;
         if (levelDlc != null) {
@@ -94,23 +90,21 @@ class LevelCard {
         return frame;
     }
 
-    public function getLevelCardObject(width: Int, height: Int, scale: Float, locked: Bool, showTitle: Bool): h2d.Object<Dynamic> {
+    public function getLevelCardObject(width: Int, height: Int, scale: Float, locked: Bool, showTitle: Bool): h2d.Object {
         inline function setX(o: Text, v: Float): Void {
-            o.posChanged = true;
             o.x = v;
         }
         inline function setY(o: Text, v: Float): Void {
-            o.posChanged = true;
             o.y = v;
         }
-        var levelCard: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
+        var levelCard: h2d.Object = new h2d.Object(null);
         var var9: Int = LevelCard.CARD_MAX_WIDTH;
         var var11: Int = LevelCard.CARD_MAX_HEIGHT;
         this.levelLogoBitmap.tile.setSize(((width < var9 ? width : var9)), (height < var11 ? height : var11));
         levelCard.addChild(this.levelLogoBitmap);
         if (locked) {
             var zzSmooth1: Null<Bool> = null;
-            var zzParent1: h2d.Object<Dynamic> = null;
+            var zzParent1: h2d.Object = null;
             var bg: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
             if (zzParent1 != null) {
                 zzParent1.addChild(bg);
@@ -139,22 +133,16 @@ class LevelCard {
             bgColor.z = (var15 & 255) / 255.0;
             bgColor.w = (var15 >>> 24) / 255.0;
             bg.alpha = 0.5;
-            bg.posChanged = true;
             bg.scaleX = width;
-            bg.posChanged = true;
             bg.scaleY = height;
             levelCard.addChild(bg);
             var logo: h2d.Bitmap = this.getLevelLogo();
             if (logo != null) {
                 var var95: Float;
                 var95 = 2.0 * scale;
-                logo.posChanged = true;
                 logo.scaleX = var95;
-                logo.posChanged = true;
                 logo.scaleY = var95;
-                logo.posChanged = true;
                 logo.x = width * 0.5;
-                logo.posChanged = true;
                 logo.y = height * 0.5;
                 levelCard.addChild(logo);
             }
@@ -195,7 +183,7 @@ class LevelCard {
                 var nameBg: HSprite;
                 var zzSmooth2: Null<Bool> = null;
                 nameBg = new HSprite(Assets.ui, "worldMapFrameRamp", var39);
-                var zzParent2: h2d.Object<Dynamic> = null;
+                var zzParent2: h2d.Object = null;
                 if (zzParent2 != null) {
                     zzParent2.addChild(nameBg);
                 }
@@ -209,22 +197,18 @@ class LevelCard {
                     nameBg.smooth = zzSmooth2;
                 }
                 LevelCard.scaleFrame(nameBg, width, height);
-                nameBg.posChanged = true;
                 nameBg.x = width * 0.5;
-                nameBg.posChanged = true;
                 nameBg.y = height * 0.5;
                 levelCard.addChild(nameBg);
                 var levelName: Text;
                 levelName = Assets.makeText(Lang.t.get(this.name, null), null, null, null);
-                levelName.set_textAlign(h2d.Align.MultilineCenter);
+                levelName.set_textAlign(h2d.Text.Align.MultilineCenter);
                 levelName.maxWidthWanted = width * 0.7;
                 levelName.onResize();
                 if (Std.int(levelName.get_textWidth() * levelName.scaleX) > width * 0.9) {
                     var var171: Float;
                     var171 = levelName.scaleX * (width * 0.9 / Std.int((levelName.get_textWidth() * levelName.scaleX)));
-                    levelName.posChanged = true;
                     levelName.scaleX = var171;
-                    levelName.posChanged = true;
                     levelName.scaleY = var171;
                 }
                 setX(levelName, width * 0.5 - Std.int((levelName.get_textWidth() * levelName.scaleX)) * 0.5);

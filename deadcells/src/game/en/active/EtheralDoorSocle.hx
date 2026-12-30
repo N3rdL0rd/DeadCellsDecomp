@@ -11,7 +11,7 @@ class EtheralDoorSocle extends en.Active {
     }
     public static var __eclids: Array<Int> = [58953, 30318, 38538];
 
-    public var door: en.inter.door.EtheralDoor;
+    @:s public var door: en.inter.door.EtheralDoor;
 
     public function new(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem, door: en.inter.door.EtheralDoor) {
         super(h, cx, cy, i);
@@ -21,8 +21,6 @@ class EtheralDoorSocle extends en.Active {
         this.hei = door.hei;
         this.radius = door.radius;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.active.EtheralDoorSocle);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -89,25 +87,4 @@ class EtheralDoorSocle extends en.Active {
         return en.active.EtheralDoorSocle.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.active.EtheralDoorSocle.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.door);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("door");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.door.EtheralDoor"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.active.EtheralDoorSocle.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.door = (cast __ctx.getRef(en.inter.door.EtheralDoor, en.inter.door.EtheralDoor.__clid) : en.inter.door.EtheralDoor);
-    }
 }

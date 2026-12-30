@@ -136,7 +136,7 @@ class BloodFountainTrigger extends GameCinematic {
         if (hero.onDirChange != null && hero.dir != var24) {
             hero.onDirChange(var24);
         }
-        hero.dir = var24;
+        @:bypassAccessor hero.dir = var24;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {

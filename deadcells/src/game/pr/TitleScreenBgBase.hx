@@ -17,10 +17,10 @@ class TitleScreenBgBase extends Process {
     public var fxSbAdd: HSpriteBatch;
     public var fxSbNormal: HSpriteBatch;
     public var pool: ParticlePool;
-    public var wrapper: h2d.Object<Dynamic>;
+    public var wrapper: h2d.Object;
     public var titleLib: SpriteLib;
 
-    public function new(wrapper: h2d.Object<Dynamic>, titleLib: SpriteLib) {
+    public function new(wrapper: h2d.Object, titleLib: SpriteLib) {
         super(null);
         this.wrapper = wrapper;
         this.titleLib = titleLib;

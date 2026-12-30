@@ -250,7 +250,7 @@ class ClockTower extends BiomeDisp {
                 var var19: Null<Float> = 0.0;
                 var var20: Null<Float> = 1.0;
                 var __dcNs: Null<Bool> = null;
-                var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                var __dcNp: Null<h2d.Object> = null;
                 if (var20 == null) {
                     var20 = 0.0;
                 }
@@ -270,17 +270,14 @@ class ClockTower extends BiomeDisp {
                     e.smooth = __dcNs;
                 }
                 e.blendMode = h2d.BlendMode.None;
-                e.posChanged = true;
                 e.x = mcx * 24;
-                e.posChanged = true;
                 e.y = (mcy + 1) * 24;
                 (cast e.addShader(normalShader) : NormalMap);
                 (cast e.addShader(self.glowShader) : GlowKey);
                 self.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG);
                 self.sprites.push(e);
-                e.posChanged = true;
                 e.scaleX = m.dir;
-                (cast e.getShader(NormalMap) : NormalMap).scale__.x = e.scaleX;
+                (cast e.getShader(NormalMap) : NormalMap).scale.x = e.scaleX;
             }
         }
     }
@@ -412,13 +409,11 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         {
         var var16: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
-        sky.posChanged = true;
         sky.scaleX = ((pBounds.xMax - pBounds.xMin - var16) * p.scrollX + var16) / sky.tile.width;
         }
         {
         var var16 = p.vhei;
         var pBounds2: h2d.col.Bounds = p.bounds;
-        sky.posChanged = true;
         sky.scaleY = ((pBounds2.yMax - pBounds2.yMin - var16) * p.scrollY + var16) / sky.tile.height;
         }
         sky.blendMode = h2d.BlendMode.None;
@@ -426,9 +421,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         {
         var lmapBounds6: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
-        p.posChanged = true;
         p.x = (lmapBounds6.xMax - lmapBounds6.xMin) * 0.33;
-        p.posChanged = true;
         p.y = (lmapBounds.yMax - lmapBounds.yMin) * 0.5;
         }
         var scat: Scatterer = new Scatterer(p);
@@ -516,17 +509,13 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var rpSky103 = "bg/" + "linearGradientAlpha";
         var e1: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(rpSky103, rpOwner.rng.random, null), p);
-        e1.posChanged = true;
         e1.y = -1.0;
         var pVwid: Float = p.vwid;
         var pBounds3: h2d.col.Bounds = p.bounds;
-        e1.posChanged = true;
         e1.scaleX = ((pBounds3.xMax - pBounds3.xMin - pVwid) * p.scrollX + pVwid) / e1.tile.width;
         var pVhei: Float = p.vhei;
         var pBounds4: h2d.col.Bounds = p.bounds;
-        e1.posChanged = true;
         e1.scaleY = ((pBounds4.yMax - pBounds4.yMin - pVhei) * p.scrollY + pVhei) / e1.tile.height;
-        e1.posChanged = true;
         e1.scaleY *= 0.33;
         var e1Color: h3d.Vector = e1.color;
         e1Color.x = 0.7843137254901961;
@@ -552,9 +541,7 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         }
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var pBounds5: h2d.col.Bounds = p.bounds;
-        p.posChanged = true;
         p.x = 0.0;
-        p.posChanged = true;
         p.y = pBounds5.yMax - pBounds5.yMin;
         var rpSky146 = "bg/" + "linearGradientAlpha";
         t = atlas.getTileRandom(rpSky146, rpOwner.rng.random, null);
@@ -564,13 +551,10 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         e1 = new h2d.Bitmap(t, p);
         var pVwid2: Float = p.vwid;
         var pBounds6: h2d.col.Bounds = p.bounds;
-        e1.posChanged = true;
         e1.scaleX = ((pBounds6.xMax - pBounds6.xMin - pVwid2) * p.scrollX + pVwid2) / e1.tile.width;
         var pVhei2: Float = p.vhei;
         var pBounds7: h2d.col.Bounds = p.bounds;
-        e1.posChanged = true;
         e1.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei2) * p.scrollY + pVhei2) / e1.tile.height;
-        e1.posChanged = true;
         e1.scaleY *= 0.33;
         var e1Color2: h3d.Vector = e1.color;
         e1Color2.x = 0.0;
@@ -700,10 +684,10 @@ super.addDecoLight(px, floorY - 24, "Lantern");
     public override function clear(): Void {
         super.clear();
         if (this.sbAlcovesTorches != null) {
-            var sbAlcovesTorchesChildren: Array<h2d.Object<Dynamic>> = cast this.sbAlcovesTorches.children;
+            var sbAlcovesTorchesChildren: Array<h2d.Object> = cast this.sbAlcovesTorches.children;
             var length2: Int = sbAlcovesTorchesChildren.length;
             for (var6 in 0...length2) {
-                var e: h2d.Object<Dynamic>;
+                var e: h2d.Object;
                 e = sbAlcovesTorchesChildren[var6];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);

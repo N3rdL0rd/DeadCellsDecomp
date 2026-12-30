@@ -5,12 +5,10 @@ import level.LevelMap;
 import ui.LightTip;
 import libs.data.GetText;
 class JumpDown extends tool.Cooldown.HeroMainSkill {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.mainSkills.JumpDown);
-
     public var holdNormalJumpLock: Float;
     public var blackboard: tool.mainSkills.blackboards.JumpBlackBoard;
 
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; }) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
         super(hero, game, skillInfos);
     }
 
@@ -241,7 +239,7 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
                         if (!this.hero.cd.fastCheck.exists(731906048)) {
                             this.hero.cd._setF(731906048, (0.1 + 0.1) * this.hero.cd.baseFps, false);
                         } else {
-                            var get3: tool.Cooldown.CdInst = this.hero.cd.fastCheck.get(731906048);
+                            var get3: tool.Cooldown.ToolCdInst = this.hero.cd.fastCheck.get(731906048);
                             var var473: Float;
                             if (get3 == null) {
                                 var473 = 0.0;
@@ -382,9 +380,5 @@ class JumpDown extends tool.Cooldown.HeroMainSkill {
         if (k == "holdJumpLock") {
             this.blackboard.isHoldJumpLock = false;
         }
-    }
-
-    public override function getCLID(): Int {
-        return tool.mainSkills.JumpDown.__clid;
     }
 }

@@ -13,25 +13,20 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 class Merchant extends en.Interactive {
     public static var __eclids: Array<Int> = [43886, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Merchant);
-
-    public var type: MerchantType;
-    public var headFlip: Bool;
-    public var panFire: en.inter.MerchantPan;
-    public var hasSaidEasterEgg: Bool;
-    public var sid: Int;
+    @:s public var type: MerchantType;
+    public var headFlip: Bool = false;
+    @:s public var panFire: en.inter.MerchantPan;
+    public var hasSaidEasterEgg: Bool = false;
+    public var sid: Int = 0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, d: Int, type: MerchantType) {
-        this.sid = 0;
-        this.hasSaidEasterEgg = false;
-        this.headFlip = false;
         super(lvl, x, y);
         this.type = type;
         var var46: Int = (d >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var46) {
             this.onDirChange(var46);
         }
-        this.dir = var46;
+        @:bypassAccessor this.dir = var46;
         this.baseWeight = 0.0;
         this.radius = 24.0;
         this.hei = 96.0;
@@ -96,7 +91,7 @@ class Merchant extends en.Interactive {
             if (rtMotionSelf.onDirChange != null && rtMotionSelf.dir != var7) {
                 rtMotionSelf.onDirChange(var7);
             }
-            rtMotionSelf.dir = var7;
+            @:bypassAccessor rtMotionSelf.dir = var7;
             }
             switch (Type.enumIndex(this.type)) {
                 case 2:
@@ -104,7 +99,7 @@ class Merchant extends en.Interactive {
                     this.spr.get_anim().registerStateAnim("npcMerchantLibrarianHealFlip", 2, 0.2, () -> this.headFlip);
                     this.spr.get_anim().registerStateAnim("npcMerchantLibrarianHeal", 1, 0.2, null);
                     var rtSpriteSmooth19: Null<Bool> = null;
-                    var rtSpriteParent19: h2d.Object<Dynamic> = null;
+                    var rtSpriteParent19: h2d.Object = null;
                     desk = new HSprite(Assets.common, "secretShopDeskHealBack", 0, null);
                     if (rtSpriteParent19 != null) {
                         rtSpriteParent19.addChild(desk);
@@ -122,7 +117,7 @@ class Merchant extends en.Interactive {
                     this.spr.get_anim().registerStateAnim("npcMerchantLibrarianWeaponFlip", 2, 0.2, () -> this.headFlip);
                     this.spr.get_anim().registerStateAnim("npcMerchantLibrarianWeapon", 1, 0.2, null);
                     var rtSpriteSmooth35: Null<Bool> = null;
-                    var rtSpriteParent35: h2d.Object<Dynamic> = null;
+                    var rtSpriteParent35: h2d.Object = null;
                     desk = new HSprite(Assets.common, "secretShopDeskWeapon", 0, null);
                     if (rtSpriteParent35 != null) {
                         rtSpriteParent35.addChild(desk);
@@ -140,7 +135,7 @@ class Merchant extends en.Interactive {
                     this.spr.get_anim().registerStateAnim("npcMerchantLibrarianFlip", 2, 0.2, () -> this.headFlip);
                     this.spr.get_anim().registerStateAnim("npcMerchantLibrarian", 1, 0.2, null);
                     var rtSpriteSmooth51: Null<Bool> = null;
-                    var rtSpriteParent51: h2d.Object<Dynamic> = null;
+                    var rtSpriteParent51: h2d.Object = null;
                     desk = new HSprite(Assets.common, "secretShopDesk", 0, null);
                     if (rtSpriteParent51 != null) {
                         rtSpriteParent51.addChild(desk);
@@ -155,11 +150,8 @@ class Merchant extends en.Interactive {
                     }
             }
             super.setPosCase(this.cx - this.dir * 2, this.cy, null, null);
-            desk.posChanged = true;
             desk.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 4 * this.dir * 24;
-            desk.posChanged = true;
             desk.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 72.0 + 3.0;
-            desk.posChanged = true;
             desk.scaleX = -this.dir;
             this._level.scroller.addChildAt(desk, Const.DP_ROOM_BACK_DECO);
         } else {
@@ -245,7 +237,7 @@ class Merchant extends en.Interactive {
                 if (this.lastSay != null) {
                     var cd2: tool.Cooldown = this.cd;
                     var cd3: tool.Cooldown = this.cd;
-                    var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                    var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
                     cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
                     this.lastSay.tf.set_textColor(16777215);
@@ -285,7 +277,7 @@ class Merchant extends en.Interactive {
                     if (this.lastSay != null) {
                         var cd4: tool.Cooldown = this.cd;
                         var cd5: tool.Cooldown = this.cd;
-                        var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                        var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
                         cd4._setF(226492416, (get4 == null ? 0.0 : get4.frames) / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -298,7 +290,7 @@ class Merchant extends en.Interactive {
                     if (this.lastSay != null) {
                         var cd6: tool.Cooldown = this.cd;
                         var cd7: tool.Cooldown = this.cd;
-                        var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
                         cd6._setF(226492416, (get6 == null ? 0.0 : get6.frames) / this.cd.baseFps * 0.7 * cd7.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -1188,37 +1180,4 @@ class Merchant extends en.Interactive {
         return en.inter.Merchant.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.Merchant.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        hxbit.enumSer.Macros.Level_MerchantType.doSerialize(__ctx, this.type);
-        __ctx.addKnownRef(this.panFire);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("type");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("level.MerchantType"));
-        schema.fieldsNames.push("panFire");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.MerchantPan"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.Merchant.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.headFlip = false;
-        this.hasSaidEasterEgg = false;
-        this.sid = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var __e: MerchantType = hxbit.enumSer.Macros.Level_MerchantType.doUnserialize(__ctx);
-        this.type = __e;
-        this.panFire = (cast __ctx.getRef(en.inter.MerchantPan, en.inter.MerchantPan.__clid) : en.inter.MerchantPan);
-    }
 }

@@ -6,7 +6,7 @@ class LightGraphics extends h2d.Drawable {
     public var tile: h2d.Tile;
     public var col: h3d.Vector;
 
-    public function new(parent: h2d.Object<Dynamic>) {
+    public function new(parent: h2d.Object) {
         super(parent);
         this.content = new light.LightGraphics.LightGraphicsContent();
         this.tile = h2d.Tile.fromColor(16777215, null, null, null, null);
@@ -33,9 +33,9 @@ class LightGraphics extends h2d.Drawable {
 }
 
 @:native("light._LightGraphics.LightGraphicsContent")
-class LightGraphicsContent extends hxd.impl.Serializable.Primitive {
-    public var tmp: Array<Single>;
-    public var index: Array<hl.UI16>;
+class LightGraphicsContent extends h3d.prim.Primitive {
+    public var tmp: hxd.FloatBuffer;
+    public var index: hxd.IndexBuffer;
     public var pos: Int;
     public var ipos: Int;
     public var flushNeeded: Bool;
@@ -44,16 +44,9 @@ class LightGraphicsContent extends hxd.impl.Serializable.Primitive {
         this.flushNeeded = false;
         this.ipos = 0;
         this.pos = 0;
-        var arrayBytes_Single: Array<Single> = new Array<Single>();
-        if (0 < 0 && arrayBytes_Single.length < 0) {
-            var var8: Single = 0.0;
-            arrayBytes_Single[0 - 1] = var8;
-        }
+        var arrayBytes_Single: hxd.FloatBuffer = new hxd.FloatBuffer();
         this.tmp = arrayBytes_Single;
-        var arrayBytes_hl_UI16: Array<hl.UI16> = new Array<hl.UI16>();
-        if (0 < 0 && arrayBytes_hl_UI16.length < 0) {
-            arrayBytes_hl_UI16[0 - 1] = 0;
-        }
+        var arrayBytes_hl_UI16: hxd.IndexBuffer = new hxd.IndexBuffer();
         this.index = arrayBytes_hl_UI16;
     }
 
@@ -96,7 +89,7 @@ class LightGraphicsContent extends hxd.impl.Serializable.Primitive {
             this.buffer = null;
         }
         if (this.buffer == null) {
-            this.buffer = h3d.Buffer.ofFloats(this.tmp, 8, [h3d.BufferFlag.RawFormat], null);
+            this.buffer = h3d.Buffer.ofFloats(this.tmp, 8, [h3d.Buffer.BufferFlag.RawFormat], null);
         } else {
             this.buffer.uploadVector(this.tmp, 0, this.pos >> 3);
         }

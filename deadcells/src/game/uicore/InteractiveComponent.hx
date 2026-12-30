@@ -38,10 +38,8 @@ class InteractiveComponent {
         }
         var bounds: h2d.col.Bounds = this.parent.getMouseInteractiveBounds();
         var interactive2: h2d.Interactive = this.interactive;
-        interactive2.posChanged = true;
         interactive2.x = bounds.xMin;
         var interactive3: h2d.Interactive = this.interactive;
-        interactive3.posChanged = true;
         interactive3.y = bounds.yMin;
         this.interactive.width = bounds.xMax - bounds.xMin;
         this.interactive.height = bounds.yMax - bounds.yMin;

@@ -8,8 +8,7 @@ import libs.heaps.slib.SpritePivot;
 import shader.NormalMap;
 
 class TrainingPuppet extends en.deco.Pendulum {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.TrainingPuppet);
-    public static var __eclids: Array<Int> = [6323, 23585, 56110, 38538];
+    @:generated public static var __eclids: Array<Int> = [6323, 23585, 56110, 38538];
 
     public function new(lvl: pr.Level, posX: Float, posY: Float) {
         super(lvl, "chainPuppet", posX, posY);
@@ -22,7 +21,7 @@ class TrainingPuppet extends en.deco.Pendulum {
         super.initGfx();
         var slib2: SpriteLib = this._level.slib;
         var rtChooser:Int->Int = null;
-        var rtParent:Null<h2d.Object<Dynamic>> = null;
+        var rtParent:Null<h2d.Object> = null;
         var rtFirst = 0;
         if (rtFirst < 0 || !slib2.groups.exists("puppet") || (slib2.groups.get("puppet") : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + "puppet";
@@ -63,10 +62,6 @@ class TrainingPuppet extends en.deco.Pendulum {
 
     public override function initChain(offset: Int = 0): Void {
         super.initChain(34);
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.TrainingPuppet.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

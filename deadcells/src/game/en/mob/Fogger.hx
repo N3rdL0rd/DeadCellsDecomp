@@ -14,18 +14,15 @@ class Fogger extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [44092, 32068, 38538];
-    public var da: Float;
+    @:s public var da: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.da = 0.0;
         super(lvl, x, y, "Fogger", dmgTier, lifeTier);
         this.hei = 50.400000000000006;
         this.radius = 19.200000000000003;
         super.setAffectResist(48, 1.0);
         this.onScreenPadding = 550;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Fogger);
 
     public override function init(): Void {
         super.init();
@@ -83,7 +80,6 @@ class Fogger extends en.Mob {
         }
         var spr2:HSprite = this.spr;
         var sprScaleX:Float = this.spr.scaleX;
-        spr2.posChanged = true;
         spr2.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
         this.da = this.da + (0.0 - this.spr.rotation) * 0.1 * super.get_tmod();
         var curDa:Float = this.da;
@@ -93,7 +89,6 @@ class Fogger extends en.Mob {
         }
         var spr3:HSprite = this.spr;
         var rot:Float = this.spr.rotation + this.da * super.get_tmod();
-        spr3.posChanged = true;
         spr3.rotation = (rot < -1.57 ? -1.57 : (rot > 1.57 ? 1.57 : rot));
         this.da *= Math.pow(0.9, super.get_tmod());
     }
@@ -156,44 +151,4 @@ class Fogger extends en.Mob {
         return en.mob.Fogger.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Fogger.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var da2: Float = this.da;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), da2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, da2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("da");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Fogger.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.da = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.da = float;
-    }
 }

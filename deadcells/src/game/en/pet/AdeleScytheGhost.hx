@@ -22,40 +22,32 @@ class AdeleScytheGhost extends en.Mob {
     public static var __eclids: Array<Int> = [62401, 32068, 38538];
 
     public var charge: tool.skill.OldMobSkill;
-    public var chargeInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var chargeInf: Rows.MobSkillRow;
     public var chargeTarget: en.Mob;
-    public var hasChargedOnce: Bool;
+    public var hasChargedOnce: Bool = false;
     public var explosion: tool.skill.OldMobSkill;
-    public var explosionInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var explosionInf: Rows.MobSkillRow;
     public var teleport: tool.skill.OldMobSkill;
-    public var teleportInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var teleportInf: Rows.MobSkillRow;
     public var teleportSpot: { var x: Int; var y: Int; };
     public var item: tool.InventItem;
-    public var minHpMul: Float;
-    public var maxHpMul: Float;
-    public var minDmgMul: Float;
-    public var maxDmgMul: Float;
+    public var minHpMul: Float = 120.0;
+    public var maxHpMul: Float = 300.0;
+    public var minDmgMul: Float = 1.0;
+    public var maxDmgMul: Float = 3.0;
     public var dmgMul: Float;
     public var isFlying: Bool;
-    public var flyingOffsetCy: Int;
+    public var flyingOffsetCy: Int = -2;
     public var sprData: SprData;
     public var copiedNrmShader: NormalMap;
     public var baseAnim: String;
     public var baseAnimSpd: Float;
-    public var chargeAnim: String;
+    public var chargeAnim: String = null;
     public var chargeAnimSpd: Float;
-    public var walkAnim: String;
+    public var walkAnim: String = null;
     public var walkAnimSpd: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem, sprData: SprData) {
-        this.walkAnim = null;
-        this.chargeAnim = null;
-        this.flyingOffsetCy = -2;
-        this.maxDmgMul = 3.0;
-        this.minDmgMul = 1.0;
-        this.maxHpMul = 300.0;
-        this.minHpMul = 120.0;
-        this.hasChargedOnce = false;
         super(lvl, x, y, "AdeleScytheGhost", dmgTier, lifeTier);
         this.parent = parent;
         this.item = item;
@@ -180,8 +172,6 @@ class AdeleScytheGhost extends en.Mob {
             }
         }
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.pet.AdeleScytheGhost);
 
     public override function canBeHit(): Bool {
         return false;
@@ -345,7 +335,7 @@ class AdeleScytheGhost extends en.Mob {
             spr3.rawTile.dy = var169.y;
             var39 = spr3.rawTile.innerTex;
         } else {
-            var39 = this.copiedNrmShader.texture__;
+            var39 = this.copiedNrmShader.texture;
         }
         (cast spr4.addShader(new Ghost(rawTileInnerTex, var39)) : Ghost);
         var sprDataMob: en.Mob = this.sprData.mob;
@@ -364,7 +354,7 @@ class AdeleScytheGhost extends en.Mob {
         this.charge.dynOnChargeStart = function() {
         var var18: Float;
         var var56: Float;
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var259: Int;
         var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper<en.Mob>((cast this.getDangerousMobs() : Array<en.Mob>));
         dh.score(function(element1) {
@@ -414,7 +404,7 @@ class AdeleScytheGhost extends en.Mob {
         if (this.onDirChange != null && this.dir != var273) {
             this.onDirChange(var273);
         }
-        this.dir = var273;
+        @:bypassAccessor this.dir = var273;
         if (!this.hasChargedOnce) {
             this.dx = -this.dir * cast(this.chargeInf.props.bump, Float);
             this.dy = (-1.0 + Math.random() * 2.0) * cast(this.chargeInf.props.bump, Float);
@@ -428,7 +418,7 @@ class AdeleScytheGhost extends en.Mob {
         if (this.onDirChange != null && this.dir != var29) {
             this.onDirChange(var29);
         }
-        this.dir = var29;
+        @:bypassAccessor this.dir = var29;
         var arg0ChargeTarget2: en.Mob = this.chargeTarget;
         if (arg0ChargeTarget2 == null) {
             angToTarget = 0.0;
@@ -485,7 +475,7 @@ class AdeleScytheGhost extends en.Mob {
         this.teleportInf = super.getOldSkillInfos("teleport");
         this.teleport = super.createOldMobSkill(this.teleportInf);
         this.teleport.interruptOnNoTarget = false;
-        var cdInst4: tool.Cooldown.CdInst;
+        var cdInst4: tool.Cooldown.ToolCdInst;
         this.teleport.dynOnChargeStart = function() {
         this.teleportSpot = this.getTeleportSpot();
         if (this.teleportSpot == null) {
@@ -499,7 +489,7 @@ class AdeleScytheGhost extends en.Mob {
     };
         this.teleport.dynOnChargeComplete = function() {
         var cdInst4: Bool;
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.setPosCase(this.teleportSpot.x, this.teleportSpot.y, null, null);
         this.hasGravity = true;
         if (this.sprData.mob != null) {
@@ -1981,7 +1971,7 @@ class AdeleScytheGhost extends en.Mob {
                                             var630 = this._level.map;
                                         }
                                         if (var553 >= 0 && var553 < var630.wid && var566 >= 0 && var566 < var630.hei) {
-                                            var636 = var630.collisions;
+                                            var636 = cast var630.collisions;
                                             var637 = var630.wid;
                                             var639 = var553 + var566 * var637;
                                             var641 = var636[var639];
@@ -2010,7 +2000,7 @@ class AdeleScytheGhost extends en.Mob {
                                     var630 = this._level.map;
                                 }
                                 if (var553 >= 0 && var553 < var630.wid && var566 >= 0 && var566 < var630.hei) {
-                                    var636 = var630.collisions;
+                                    var636 = cast var630.collisions;
                                     var637 = var630.wid;
                                     var639 = var553 + var566 * var637;
                                     var641 = var636[var639];
@@ -2076,7 +2066,7 @@ class AdeleScytheGhost extends en.Mob {
                                                 var744 = this._level.map;
                                             }
                                             if (var575 >= 0 && var575 < var744.wid && var588 >= 0 && var588 < var744.hei) {
-                                                var750 = var744.collisions;
+                                                var750 = cast var744.collisions;
                                                 var751 = var744.wid;
                                                 var753 = var575 + var588 * var751;
                                                 var755 = var750[var753];
@@ -2105,7 +2095,7 @@ class AdeleScytheGhost extends en.Mob {
                                         var744 = this._level.map;
                                     }
                                     if (var575 >= 0 && var575 < var744.wid && var588 >= 0 && var588 < var744.hei) {
-                                        var750 = var744.collisions;
+                                        var750 = cast var744.collisions;
                                         var751 = var744.wid;
                                         var753 = var575 + var588 * var751;
                                         var755 = var750[var753];
@@ -2219,7 +2209,7 @@ class AdeleScytheGhost extends en.Mob {
                                                         var887 = this._level.map;
                                                     }
                                                     if (var843 >= 0 && var843 < var887.wid && var849 >= 0 && var849 < var887.hei) {
-                                                        var893 = var887.collisions;
+                                                        var893 = cast var887.collisions;
                                                         var894 = var887.wid;
                                                         var896 = var843 + var849 * var894;
                                                         var898 = var893[var896];
@@ -2248,7 +2238,7 @@ class AdeleScytheGhost extends en.Mob {
                                                 var887 = this._level.map;
                                             }
                                             if (var843 >= 0 && var843 < var887.wid && var849 >= 0 && var849 < var887.hei) {
-                                                var893 = var887.collisions;
+                                                var893 = cast var887.collisions;
                                                 var894 = var887.wid;
                                                 var896 = var843 + var849 * var894;
                                                 var898 = var893[var896];
@@ -2326,7 +2316,7 @@ class AdeleScytheGhost extends en.Mob {
                                                         var1007 = this._level.map;
                                                     }
                                                     if (var969 >= 0 && var969 < var1007.wid && var843 >= 0 && var843 < var1007.hei) {
-                                                        var1013 = var1007.collisions;
+                                                        var1013 = cast var1007.collisions;
                                                         var1014 = var1007.wid;
                                                         var1016 = var969 + var843 * var1014;
                                                         var1018 = var1013[var1016];
@@ -2355,7 +2345,7 @@ class AdeleScytheGhost extends en.Mob {
                                                 var1007 = this._level.map;
                                             }
                                             if (var969 >= 0 && var969 < var1007.wid && var843 >= 0 && var843 < var1007.hei) {
-                                                var1013 = var1007.collisions;
+                                                var1013 = cast var1007.collisions;
                                                 var1014 = var1007.wid;
                                                 var1016 = var969 + var843 * var1014;
                                                 var1018 = var1013[var1016];
@@ -2558,23 +2548,4 @@ class AdeleScytheGhost extends en.Mob {
         return en.pet.AdeleScytheGhost.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.pet.AdeleScytheGhost.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.hasChargedOnce = false;
-        this.minHpMul = 120.0;
-        this.maxHpMul = 300.0;
-        this.minDmgMul = 1.0;
-        this.maxDmgMul = 3.0;
-        this.flyingOffsetCy = -2;
-        this.chargeAnim = null;
-        this.walkAnim = null;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

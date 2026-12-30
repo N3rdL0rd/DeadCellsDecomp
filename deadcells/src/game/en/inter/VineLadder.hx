@@ -15,21 +15,15 @@ import shader.GlowKey;
 import shader.NormalMap;
 class VineLadder extends en.Interactive {
     public static var __eclids: Array<Int> = [35400, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.VineLadder);
-
-    public var used: Bool;
+    @:s public var used: Bool = false;
     public var parts: Array<HSprite>;
-    public var ladderHei: Int;
-    public var distort: Float;
-    public var color: Int;
-    public var goingUp: Bool;
+    @:s public var ladderHei: Int = 0;
+    @:s public var distort: Float = 0.0;
+    public var color: Int = 10800485;
+    @:s public var goingUp: Bool;
     public var triggerSpot: tool.CPoint;
 
     public function new(lvl: pr.Level, x: Int, y: Int, goUp: Bool) {
-        this.color = 10800485;
-        this.distort = 0.0;
-        this.ladderHei = 0;
-        this.used = false;
         super(lvl, x, y);
         this.xr = 0.5;
         this.goingUp = goUp;
@@ -634,7 +628,7 @@ class VineLadder extends en.Interactive {
                 var var86: String;
                 var86 = (isLast ? "vineTopOn" : "vine");
                 var rpRng2: Int -> Int = null;
-                var rpParent2: h2d.Object<Dynamic> = null;
+                var rpParent2: h2d.Object = null;
                 var rpFrame2: Int = 0;
                 if (var86 == null || rpFrame2 < 0 || !assetsGameElements.groups.exists(var86) || (assetsGameElements.groups.get(var86) : LibGroup).frames.length <= rpFrame2) {
                     throw "Unknown group " + var86;
@@ -675,9 +669,7 @@ class VineLadder extends en.Interactive {
                 ePivot2.usingFactor = true;
                 ePivot2.isUndefined = false;
                 this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
-                e.posChanged = true;
                 e.x = (this.cx + this.xr) * 24.0;
-                e.posChanged = true;
                 e.y = (y + 0.5) * 24.0;
                 this.parts.push(e);
                 y--;
@@ -704,7 +696,7 @@ class VineLadder extends en.Interactive {
                 var var143: String;
                 var143 = (first ? "vineTopOn" : "vine");
                 var rpRng: Int -> Int = null;
-                var rpParent: h2d.Object<Dynamic> = null;
+                var rpParent: h2d.Object = null;
                 var rpFrame: Int = 0;
                 if (var143 == null || rpFrame < 0 || !assetsGameElements2.groups.exists(var143) || (assetsGameElements2.groups.get(var143) : LibGroup).frames.length <= rpFrame) {
                     throw "Unknown group " + var143;
@@ -746,9 +738,7 @@ class VineLadder extends en.Interactive {
                 ePivot4.usingFactor = true;
                 ePivot4.isUndefined = false;
                 this._level.scroller.addChildAt(e, Const.DP_ROOM_BACK);
-                e.posChanged = true;
                 e.x = (this.cx + this.xr) * 24.0;
-                e.posChanged = true;
                 e.y = (y + 0.5) * 24.0;
                 this.parts.push(e);
                 y++;
@@ -772,18 +762,15 @@ class VineLadder extends en.Interactive {
             ftime2 = var15.ftime;
             var var48: Float;
             var48 = Math.cos(var15.ftime * 0.1 + i * 0.3);
-            e.posChanged = true;
             e.x = var40 * 24.0 + d * var48;
             i++;
         }
         this.distort += super.get_tmod() * 0.1 * (this.cd.fastCheck.exists(413138944) ? 3 : 1) * (this.cd.fastCheck.exists(415236096) ? 2 : 1);
         var spr2: HSprite = this.spr;
         var var75: Float = spr2.scaleX * (0.92 + 0.08 * Math.cos(this.distort));
-        spr2.posChanged = true;
         spr2.scaleX = var75;
         var spr3: HSprite = this.spr;
         var var85: Float = spr3.scaleY * (0.92 + 0.08 * Math.sin(this.distort));
-        spr3.posChanged = true;
         spr3.scaleY = var85;
         if (this.used) {
             var p: HSprite = this.parts[Std.random(this.parts.length)];
@@ -841,105 +828,4 @@ class VineLadder extends en.Interactive {
         return en.inter.VineLadder.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.VineLadder.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.used ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var ladderHei2: Int = this.ladderHei;
-        if (ladderHei2 >= 0 && ladderHei2 < 128) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = ladderHei2;
-        } else {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out4.b);
-            var pos4: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos4 + 1;
-            b4[pos4] = 128;
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                (@:privateAccess out5.__expand(0));
-            }
-            (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), ladderHei2);
-            @:privateAccess out5.pos += 4;
-        }
-        var distort2: Float = this.distort;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), distort2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, distort2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-        var var72: Int = (this.goingUp ? 1 : 0);
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-            (@:privateAccess out7.__expand(0));
-        }
-        var b5: hl.Bytes = (@:privateAccess out7.b);
-        var pos5: Int = (@:privateAccess out7.pos);
-        @:privateAccess out7.pos = pos5 + 1;
-        b5[pos5] = var72;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("used");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("ladderHei");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("distort");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("goingUp");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.VineLadder.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.used = false;
-        this.ladderHei = 0;
-        this.distort = 0.0;
-        this.color = 10800485;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.used = __ctx.input.get(__ctx.inPos++) != 0;
-        var var16: Int = __ctx.input.get(__ctx.inPos++);
-        if (var16 == 128) {
-            var16 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.ladderHei = var16;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.distort = float;
-        this.goingUp = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

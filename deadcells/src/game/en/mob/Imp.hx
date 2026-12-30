@@ -15,7 +15,7 @@ class Imp extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [31246, 32068, 38538];
-    public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
+    @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var teleJump: tool.skill.mobSkill.TeleJump;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -31,8 +31,6 @@ class Imp extends en.Mob {
         }
         cd2._setF(176160768, cast(this._infos.props.duration, Float) * cd3.baseFps, false);
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Imp);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -87,7 +85,7 @@ class Imp extends en.Mob {
         }
         var var80: Float;
         if (this.cd.fastCheck.exists(73400320)) {
-            var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(73400320);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
             if (get2 == null) {
                 var80 = 0.0;
             } else {
@@ -402,25 +400,4 @@ class Imp extends en.Mob {
         return en.mob.Imp.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Imp.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.jumpData);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("jumpData");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.skill.mobSkill.TeleJumpData"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Imp.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.jumpData = (cast __ctx.getRef(tool.skill.mobSkill.TeleJump.TeleJumpData, tool.skill.mobSkill.TeleJump.TeleJumpData.__clid) : tool.skill.mobSkill.TeleJump.TeleJumpData);
-    }
 }

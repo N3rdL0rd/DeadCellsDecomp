@@ -12,7 +12,7 @@ class Wrapper extends WindowElement {
         this.element = s;
         this.contentWrapper.addChild(this.element);
         if (center) {
-            this.contentWrapper.set_horizontalAlign(h2d.FlowAlign.Middle);
+            this.contentWrapper.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         }
     }
 

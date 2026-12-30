@@ -14,8 +14,6 @@ import libs.misc.Tweenie.Tween;
 import light.PointLight;
 import ui.Text;
 class RiskOfRainRoom extends LoreManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(level.lore.RiskOfRainRoom);
-
     public var tw: Tweenie;
     public var golemLightSpr: HSprite;
     public var golemLight: PointLight;
@@ -82,13 +80,11 @@ class RiskOfRainRoom extends LoreManager {
                 if (this.stayAliveText == null) {
                     this.stayAliveText = new Text(null, false, false, 1.0, null, null);
                     this.stayAliveText.set_textColor(16777215);
-                    this.stayAliveText.set_textAlign(h2d.Align.Center);
+                    this.stayAliveText.set_textAlign(h2d.Text.Align.Center);
                     this.stayAliveText.set_text(GetText.inlineL113(Lang.t, "U32_ROR_STAY_ALIVE", null));
                     var stayAliveText2: Text;
                     stayAliveText2 = this.stayAliveText;
-                    stayAliveText2.posChanged = true;
                     stayAliveText2.x = (e.cx + e.xr) * 24.0 - 7.199999999999999;
-                    stayAliveText2.posChanged = true;
                     stayAliveText2.y = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - 146.39999999999998;
                     h._level.scroller.addChildAt(this.stayAliveText, Const.DP_FOREGROUND_FX);
                 } else {
@@ -112,16 +108,12 @@ class RiskOfRainRoom extends LoreManager {
         }
         var lightConfDrone: { var animated: Bool; var color: Int; var decayPower: Dynamic; var decayStart: Dynamic; var depth: Dynamic; var disableWallShadows: Bool; var intensity: Dynamic; var name: String; var radius: Dynamic; } = Data.lightConf.byId.get("RiskOfRainDrone");
         var lightConfGolem: { var animated: Bool; var color: Int; var decayPower: Dynamic; var decayStart: Dynamic; var depth: Dynamic; var disableWallShadows: Bool; var intensity: Dynamic; var name: String; var radius: Dynamic; } = Data.lightConf.byId.get("RiskOfRainGolem");
-        this.droneLight.shader.intensity__ = cast(lightConfDrone.intensity, Float) * this.droneLightSpr.alpha;
-        this.golemLight.shader.intensity__ = cast(lightConfGolem.intensity, Float) * this.golemLightSpr.alpha;
+        this.droneLight.shader.intensity = cast(lightConfDrone.intensity, Float) * this.droneLightSpr.alpha;
+        this.golemLight.shader.intensity = cast(lightConfGolem.intensity, Float) * this.golemLightSpr.alpha;
     }
 
     public override function dispose(): Void {
         super.dispose();
         this.tw.destroy();
-    }
-
-    public override function getCLID(): Int {
-        return RiskOfRainRoom.__clid;
     }
 }

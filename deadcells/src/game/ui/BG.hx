@@ -25,7 +25,7 @@ class BG extends h2d.Layers {
         this.exceptionDeMerde = false;
         var biome: { var ambient: Int; @:optional var ambientScale: Null<Float>; @:optional var atlasName: String; @:optional var camEffects: { @:optional var ambianceChangeBufferSize: Null<Float>; @:optional var camFogBotAlpha: Null<Float>; @:optional var camFogBotColor: Null<Int>; @:optional var camFogTopAlpha: Null<Float>; @:optional var camFogTopColor: Null<Int>; @:optional var lensDustBigAlpha: Null<Float>; @:optional var lensDustBigColor: Null<Int>; @:optional var lensDustSmallAlpha: Null<Float>; @:optional var lensDustSmallColor: Null<Int>; }; var celShadow: Int; @:optional var cloud: Null<Int>; @:optional var commonAtlas: Null<Int>; var floorJunkDensity: Float; var floorStamps: Float; var fog: Int; var fogScale: Float; @:optional var glowData: Array<DynElem>; @:optional var id: String; @:optional var lavaBg: Null<Int>; @:optional var lavaSurface: Null<Int>; @:optional var layers: Array<DynElem>; @:optional var lightColors: Array<{ var color: Int; var conf: String; @:optional var decayPower: Null<Float>; @:optional var decayStart: Null<Float>; @:optional var depth: Null<Float>; var intensity: Dynamic; var radius: Dynamic; }>; var oneWayOpaque: Bool; @:optional var reverbKind: Null<Int>; @:optional var reverbMix: Null<Float>; @:optional var scatterConf: String; var smoke: Int; @:optional var smokeShader: { @:optional var alpha: Null<Float>; @:optional var contrib: Null<Float>; @:optional var mode: Null<Int>; @:optional var power: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; }; @:optional var uiProps: { var alphaBlack: Float; var alphaBlue: Float; var alphaGradientBot: Float; }; var vegetation: Float; var vegetationRandScale: Bool; var wallJunkDensity: Float; var water: Int; @:optional var waterLight: Null<Int>; } = (pr.Game.ME != null && pr.Game.ME.curLevel != null ? (cast pr.Game.ME.curLevel.map.biome) : null);
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
         }
@@ -89,7 +89,7 @@ class BG extends h2d.Layers {
             var42 = 0;
         }
         var hSprite2: HSprite = new HSprite(Assets.ui, "logoDeadCells", var42);
-        var zzParent1: h2d.Object<Dynamic> = null;
+        var zzParent1: h2d.Object = null;
         if (zzParent1 != null) {
             zzParent1.addChild(hSprite2);
         }
@@ -117,7 +117,7 @@ class BG extends h2d.Layers {
             var126 = 0;
         }
         var hSprite3: HSprite = new HSprite(Assets.ui, "gradientTop", var126);
-        var zzParent2: h2d.Object<Dynamic> = null;
+        var zzParent2: h2d.Object = null;
         if (zzParent2 != null) {
             zzParent2.addChild(hSprite3);
         }
@@ -132,7 +132,6 @@ class BG extends h2d.Layers {
         }
         this.botGradient = hSprite3;
         var botGradient2: HSprite = this.botGradient;
-        botGradient2.posChanged = true;
         botGradient2.rotation = -Math.PI / 2.0;
         var botGradientColor: h3d.Vector = this.botGradient.color;
         var var151: Null<Float> = 1.0;
@@ -148,7 +147,7 @@ class BG extends h2d.Layers {
         super.addChildAt(this.botGradient, 0);
         if (lines) {
             var hSprite4: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-            var zzParent3: h2d.Object<Dynamic> = null;
+            var zzParent3: h2d.Object = null;
             if (zzParent3 != null) {
                 zzParent3.addChild(hSprite4);
             }
@@ -165,7 +164,7 @@ class BG extends h2d.Layers {
             this.topLine.alpha = 0.2;
             super.addChildAt(this.topLine, 0);
             var hSprite5: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
-            var zzParent4: h2d.Object<Dynamic> = null;
+            var zzParent4: h2d.Object = null;
             if (zzParent4 != null) {
                 zzParent4.addChild(hSprite5);
             }
@@ -195,13 +194,11 @@ class BG extends h2d.Layers {
         var process2: Process = this.process;
         var var68: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var rpvar68: Float = var68;
-        bgBlack2.posChanged = true;
         bgBlack2.scaleX = rpvar68;
         var bgBlack3: HSprite = this.bgBlack;
         var process12: Process = this.process;
         var var75: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var rpvar75: Float = var75;
-        bgBlack3.posChanged = true;
         bgBlack3.scaleY = rpvar75;
         var gUIColor: Int = Cdb.getGUIColor("co_colorBGDark");
         var rpvar88 = gUIColor >> 16 & 255;
@@ -261,7 +258,6 @@ class BG extends h2d.Layers {
             }
             var process15: Process = this.process;
             var var230: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            botGradient3.posChanged = true;
             botGradient3.y = var220 - cast(v02, Float) * 0.01 * var230;
         }
         var botGradient4: HSprite = this.botGradient;
@@ -307,16 +303,13 @@ class BG extends h2d.Layers {
         }
         botGradient2.rawTile.dx = var62.x;
         botGradient2.rawTile.dy = var62.y;
-        botGradient4.posChanged = true;
         botGradient4.scaleY = var246 / botGradient2.rawTile.height;
         var botGradient5: HSprite = this.botGradient;
         var pixelScale: Float = this.get_pixelScale();
-        botGradient5.posChanged = true;
         botGradient5.scaleX = pixelScale;
         if (this.topLine != null) {
             var topLine2: HSprite = this.topLine;
             var var339: Float = 15.0 * this.get_pixelScale();
-            topLine2.posChanged = true;
             topLine2.x = var339;
             var topLine3: HSprite = this.topLine;
             var var343: String = (this.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
@@ -326,53 +319,42 @@ class BG extends h2d.Layers {
             }
             var process17: Process = this.process;
             var var357: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            topLine3.posChanged = true;
             topLine3.y = cast(v03, Float) * 0.01 * var357;
             var topLine4: HSprite = this.topLine;
             var process18: Process = this.process;
             var var371: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            topLine4.posChanged = true;
             topLine4.scaleX = var371 - this.topLine.x * 2.0;
             var topLine5: HSprite = this.topLine;
             var pixelScale2: Float = this.get_pixelScale();
-            topLine5.posChanged = true;
             topLine5.scaleY = pixelScale2;
         }
         if (this.botLine != null) {
             var botLine2: HSprite = this.botLine;
             var var386: Float = 15.0 * this.get_pixelScale();
-            botLine2.posChanged = true;
             botLine2.x = var386;
             var botLine3: HSprite = this.botLine;
-            botLine3.posChanged = true;
             botLine3.y = this.botGradient.y;
             var botLine4: HSprite = this.botLine;
             var process19: Process = this.process;
             var var398: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-            botLine4.posChanged = true;
             botLine4.scaleX = var398 - this.topLine.x * 2.0;
             var botLine5: HSprite = this.botLine;
             var pixelScale3: Float = this.get_pixelScale();
-            botLine5.posChanged = true;
             botLine5.scaleY = pixelScale3;
         }
         var logo2: HSprite = this.logo;
         var pixelScale4: Float = this.get_pixelScale();
-        logo2.posChanged = true;
         logo2.scaleX = pixelScale4;
-        logo2.posChanged = true;
         logo2.scaleY = pixelScale4;
         var logo3: HSprite = this.logo;
         var process20: Process = this.process;
         var var420: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var rpvar420: Float = var420;
-        logo3.posChanged = true;
         logo3.x = rpvar420;
         var logo4: HSprite = this.logo;
         var process21: Process = this.process;
         var var430: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var rpvar430: Float = var430;
-        logo4.posChanged = true;
         logo4.y = rpvar430;
     }
 }

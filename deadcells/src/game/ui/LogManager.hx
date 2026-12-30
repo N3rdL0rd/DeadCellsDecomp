@@ -26,14 +26,14 @@ class LogManager extends Process {
     public var content: Array<{ var e: h2d.Flow; var t: Float; }>;
     public var taunts: Array<{ var e: h2d.Flow; var t: Float; }>;
     public var achievements: Array<(Void -> Void)>;
-    public var tauntWrapper: h2d.Object<Dynamic>;
+    public var tauntWrapper: h2d.Object;
     public var cm: Cinematic;
 
     public function new(p: Pkg_libs_Process) {
         super(p);
         this.cm = new Cinematic(60);
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_CTX_UI);
-        this.tauntWrapper = new h2d.Object<Dynamic>(null);
+        this.tauntWrapper = new h2d.Object(null);
         Main.ME.root.addChildAt(this.tauntWrapper, Const.ROOT_DP_MAX);
         this.content = ([] : Array<{ var e: h2d.Flow; var t: Float; }>);
         this.taunts = ([] : Array<{ var e: h2d.Flow; var t: Float; }>);
@@ -76,7 +76,7 @@ class LogManager extends Process {
 
         var timeDisplay: Float = cast(durationMul, Float) * (1.5 + str.length * 0.09);
         if (this.content.length > 0) {
-            var lastText: h2d.Object<Dynamic> = this.content[0].e.getObjectByName("text");
+            var lastText: h2d.Object = this.content[0].e.getObjectByName("text");
             if (lastText != null) {
                 if (Std.downcast(lastText, Text).text == str) {
                     this.content[0].t = super.secToFrames(timeDisplay);
@@ -87,7 +87,7 @@ class LogManager extends Process {
             }
         }
         var fb: h2d.Flow = new h2d.Flow(this.root);
-        fb.set_verticalAlign(h2d.FlowAlign.Middle);
+        fb.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         if (bmp != null) {
             fb.addChild(bmp);
         }
@@ -129,9 +129,7 @@ class LogManager extends Process {
         tf.onResize();
         if (bmp != null) {
             var pixelScale: Float = this.get_pixelScale();
-            bmp.posChanged = true;
             bmp.scaleX = pixelScale;
-            bmp.posChanged = true;
             bmp.scaleY = pixelScale;
         }
         var var32: Int = Std.int(this.get_pixelScale() * 5.0);
@@ -204,7 +202,6 @@ class LogManager extends Process {
         box.rawTile.dy = var20.y;
         var rawTileWidth: Int = box.rawTile.width;
         var var126: Float = var8 / rawTileWidth;
-        box.posChanged = true;
         box.scaleX = var126;
         var tw4: Int = fb.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
         if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
@@ -247,20 +244,16 @@ class LogManager extends Process {
         box.rawTile.dy = var165.y;
         var rawTileHeight: Int = box.rawTile.height;
         var var253: Float = tw4 / rawTileHeight;
-        box.posChanged = true;
         box.scaleY = var253;
         var var261: Float = fb.get_outerWidth() >> 1;
         var var265: Int = fb.get_outerHeight() >> 1;
         var var271: Int = Std.int(this.get_pixelScale() * (bmp != null ? 0.0 : 1.5));
-        box.posChanged = true;
         box.x = var261;
-        box.posChanged = true;
         box.y = var265 + var271;
         return;
     };
         var rtFlow = fb;
         var rtX: Float = -fb.get_outerWidth();
-        fb.posChanged = true;
         fb.x = rtX;
         var content2: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.content;
         var secToFrames2: Float = super.secToFrames(timeDisplay);
@@ -271,13 +264,12 @@ class LogManager extends Process {
             if (var112 == 0) {
                 e2 = var114.e;
                 var118 = Std.int(var111);
-                e2.posChanged = true;
                 e2.y = var118;
             } else {
                 var126 = var111 - (var114.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 var111 = var126;
                 tw3 = this.tw;
-                tw3.create_(function(): Dynamic { return var114.e.y; }, function(rtV: Dynamic): Void { var rtTile = var114.e; rtTile.posChanged = true; rtTile.y = cast(rtV, Float); }, null, Std.int(var126), TType.TEaseIn, 300.0);
+                tw3.create_(function(): Dynamic { return var114.e.y; }, function(rtV: Dynamic): Void { var rtTile = var114.e; rtTile.y = cast(rtV, Float); }, null, Std.int(var126), TType.TEaseIn, 300.0);
             }
             tw4 = this.tw;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -286,7 +278,7 @@ class LogManager extends Process {
                 var142 = hxd.Window.getInstance().get_width();
             }
             var146 = var142 - var114.e.get_outerWidth();
-            tw4.create_(function(): Dynamic { return var114.e.x; }, function(rtV: Dynamic): Void { var rtTile = var114.e; rtTile.posChanged = true; rtTile.x = cast(rtV, Float); }, null, Std.int(var146) >> 1, TType.TEaseOut, 400.0);
+            tw4.create_(function(): Dynamic { return var114.e.x; }, function(rtV: Dynamic): Void { var rtTile = var114.e; rtTile.x = cast(rtV, Float); }, null, Std.int(var146) >> 1, TType.TEaseOut, 400.0);
             tw5 = this.tw;
             tw5.create_(function(): Dynamic { return var114.e.alpha; }, function(rtV: Dynamic): Void { var114.e.alpha = cast(rtV, Float); }, null, (var112 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             var112++;
@@ -304,7 +296,7 @@ class LogManager extends Process {
     public function titleWithIconList(title: String, iconList: Array<h2d.Tile>, c: Null<Int> = 16760576, icon: h2d.Tile): Void {
         var fb: h2d.Flow = new h2d.Flow(this.root);
         fb.set_isVertical(true);
-        fb.set_horizontalAlign(h2d.FlowAlign.Middle);
+        fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 4.0));
         var var17: Null<Int> = 0;
         var var18: Null<Float> = 0.5;
@@ -334,7 +326,7 @@ class LogManager extends Process {
         var box: HSprite = hSprite;
         fb.getProperties(box).set_isAbsolute(true);
         var line: h2d.Flow = new h2d.Flow(fb);
-        line.set_verticalAlign(h2d.FlowAlign.Middle);
+        line.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var bmp: h2d.Bitmap = (icon != null ? new h2d.Bitmap(icon, line) : null);
         var tf: Text = new Text(line, true, null);
         tf.set_text(title);
@@ -349,14 +341,12 @@ class LogManager extends Process {
             tf.onResize();
             if (bmp != null) {
                 var pixelScale: Float = this.get_pixelScale();
-                bmp.posChanged = true;
                 bmp.scaleX = pixelScale;
-                bmp.posChanged = true;
                 bmp.scaleY = pixelScale;
             }
         };
         var line1: h2d.Flow = new h2d.Flow(fb);
-        line1.set_verticalAlign(h2d.FlowAlign.Middle);
+        line1.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         line1.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
         var bmps: Array<h2d.Bitmap> = ([] : Array<h2d.Bitmap>);
         for (icon1 in iconList) {
@@ -375,9 +365,7 @@ class LogManager extends Process {
             var pixelScale2: (Void -> Float) = var10.get_pixelScale;
             var pixelScale: Float = var10.get_pixelScale();
             var var15: Float = pixelScale * 0.5;
-            bmp.posChanged = true;
             bmp.scaleX = var15;
-            bmp.posChanged = true;
             bmp.scaleY = var15;
         }
         return;
@@ -434,7 +422,6 @@ class LogManager extends Process {
         box.rawTile.dx = var20.x;
         box.rawTile.dy = var20.y;
         var var125: Float = var8 / box.rawTile.width;
-        box.posChanged = true;
         box.scaleX = var125;
         var var137: Int = fb.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
         if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
@@ -477,21 +464,17 @@ class LogManager extends Process {
         box.rawTile.dy = var164.y;
         var rawTileHeight: Int = box.rawTile.height;
         var var252: Float = var137 / rawTileHeight;
-        box.posChanged = true;
         box.scaleY = var252;
         var var260: Float = fb.get_outerWidth() >> 1;
         var var264: Int = fb.get_outerHeight() >> 1;
         var var271: Int = Std.int(this.get_pixelScale() * (icon != null ? 0.0 : 1.5));
-        box.posChanged = true;
         box.x = var260;
-        box.posChanged = true;
         box.y = var264 + var271;
         return;
     };
         var target: h2d.Flow = fb;
         var var115: Float = 1.5 + title.length * 0.09;
         var negWidth: Float = -fb.get_outerWidth();
-        fb.posChanged = true;
         fb.x = negWidth;
         var content2: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.content;
         var secToFrames2: Float = super.secToFrames(var115);
@@ -502,7 +485,6 @@ class LogManager extends Process {
             if (var122 == 0) {
                 var e2: h2d.Flow = var125.e;
                 var var61: Float = Std.int(var121);
-                e2.posChanged = true;
                 e2.y = var61;
             } else {
                 var137 = var121 - (var125.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
@@ -517,7 +499,6 @@ class LogManager extends Process {
 
                 tw2.create_(function(): Dynamic { return var125.e.y; }, function(var1: Dynamic): Void {
                     var eE: h2d.Flow = var125.e;
-                    eE.posChanged = true;
                     eE.y = cast(var1, Float);
                 }, null, Std.int(var137), TType.TEaseIn, 300.0);
             }
@@ -533,7 +514,6 @@ class LogManager extends Process {
 
             tw3.create_(function(): Dynamic { return var125.e.x; }, function(var1: Dynamic): Void {
                 var eE: h2d.Flow = var125.e;
-                eE.posChanged = true;
                 eE.x = cast(var1, Float);
             }, null, Std.int(var151) >> 1, TType.TEaseOut, 400.0);
             var tw4: Tweenie = this.tw;
@@ -562,14 +542,11 @@ class LogManager extends Process {
         var f: h2d.Flow = new h2d.Flow(this.tauntWrapper);
         var var42: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var44: Float = 0.2 + Math.random() * 0.49999999999999994;
-        f.posChanged = true;
         f.x = var42 * var44;
         var var51: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var67: Float = var51 * (0.5 + (0.15 + Math.random() * 0.27) * (Std.random(2) * 2 - 1));
-        f.posChanged = true;
         f.y = var67;
         var var79: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-        f.posChanged = true;
         f.rotation = var79;
         var t: Text = new Text(f, true, true);
         t.set_text(str);
@@ -577,10 +554,8 @@ class LogManager extends Process {
         t.onResize();
         f.getProperties(t).set_isAbsolute(true);
         var var94: Float = -Std.int(t.get_textWidth() * t.scaleX) * 0.5;
-        t.posChanged = true;
         t.x = var94;
         var var104: Float = -Std.int(t.get_textHeight() * t.scaleY) * 0.5;
-        t.posChanged = true;
         t.y = var104;
         var u: Text = new Text(f, null, null);
         u.set_text(user);
@@ -588,10 +563,8 @@ class LogManager extends Process {
         u.onResize();
         f.getProperties(u).set_isAbsolute(true);
         var var125: Float = -Std.int(u.get_textWidth() * u.scaleX) * 0.5;
-        u.posChanged = true;
         u.x = var125;
         var var143: Float = -Std.int(u.get_textHeight() * u.scaleY) * 0.75 - Std.int(t.get_textHeight() * t.scaleY) * 0.5;
-        u.posChanged = true;
         u.y = var143;
         var tw2: Tweenie = this.tw;
         
@@ -600,12 +573,10 @@ class LogManager extends Process {
         
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return f.scaleX; }, function(_setV: Dynamic) {
-        f.posChanged = true;
         f.scaleX = cast(_setV, Float);
     }, 3.0 + Math.random() * -1.0, 1.0, TType.TElasticEnd, 200.0);
         _tween.update(function() {
         var fScaleX: Float = f.scaleX;
-        f.posChanged = true;
         f.scaleY = fScaleX;
     });
         var tw3: Tweenie = this.tw;
@@ -615,7 +586,6 @@ class LogManager extends Process {
         
 
         _tween = tw3.create_(function(): Dynamic { return f.rotation; }, function(_setV: Dynamic) {
-        f.posChanged = true;
         f.rotation = cast(_setV, Float);
     }, null, f.rotation + Math.random() * 0.05 * (Std.random(2) * 2 - 1), TType.TEaseOut, (1.5 + Math.random() * 0.5) * 1000.0);
         var taunts2: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.taunts;
@@ -625,7 +595,7 @@ class LogManager extends Process {
 
     public function twitch(str: String, title: String, c: Null<Int> = 12179450, icon: h2d.Tile): Void {
         var fb: h2d.Flow = new h2d.Flow(this.root);
-        fb.set_verticalAlign(h2d.FlowAlign.Middle);
+        fb.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var11: Null<Int> = 0;
         var var13: Null<Float> = 0.5;
         var var14: Null<Float> = 0.5;
@@ -669,9 +639,7 @@ class LogManager extends Process {
             tf1.onResize();
             if (bmp != null) {
                 var pixelScale: Float = this.get_pixelScale();
-                bmp.posChanged = true;
                 bmp.scaleX = pixelScale;
-                bmp.posChanged = true;
                 bmp.scaleY = pixelScale;
             }
             fb.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
@@ -722,7 +690,6 @@ class LogManager extends Process {
             box.rawTile.dx = var20.x;
             box.rawTile.dy = var20.y;
             var var126: Float = var8 / box.rawTile.width;
-            box.posChanged = true;
             box.scaleX = var126;
             var var138: Int = fb.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
             var var165: h2d.col.IPoint;
@@ -769,20 +736,16 @@ class LogManager extends Process {
             box.rawTile.dx = var165.x;
             box.rawTile.dy = var165.y;
             var var253: Float = var138 / box.rawTile.height;
-            box.posChanged = true;
             box.scaleY = var253;
             var var261: Float = fb.get_outerWidth() >> 1;
             var var265: Int = fb.get_outerHeight() >> 1;
             var var271: Int = Std.int(this.get_pixelScale() * (bmp != null ? 0.0 : 1.5));
-            box.posChanged = true;
             box.x = var261;
-            box.posChanged = true;
             box.y = var265 + var271;
         };
         var target: h2d.Flow = fb;
         var var97: Float = 0.66 * (1.5 + str.length * 0.09);
         var negWidth: Float = -fb.get_outerWidth();
-        fb.posChanged = true;
         fb.x = negWidth;
         var content2: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.content;
         var lifeFrames: Float = super.secToFrames(var97);
@@ -795,7 +758,6 @@ class LogManager extends Process {
                 e2 = var106.e;
                 var var108: Float;
                 var108 = Std.int(var103);
-                e2.posChanged = true;
                 e2.y = var108;
             } else {
                 var var115: Float;
@@ -812,7 +774,6 @@ class LogManager extends Process {
 
                 tw2.create_(function(): Dynamic { return var106.e.y; }, function(var1: Dynamic): Void {
                     var eE: h2d.Flow = var106.e;
-                    eE.posChanged = true;
                     eE.y = cast(var1, Float);
                 }, null, Std.int(var115), TType.TEaseIn, 300.0);
             }
@@ -830,7 +791,6 @@ class LogManager extends Process {
 
             tw3.create_(function(): Dynamic { return var106.e.x; }, function(var1: Dynamic): Void {
                 var eE: h2d.Flow = var106.e;
-                eE.posChanged = true;
                 eE.x = cast(var1, Float);
             }, null, Std.int(var129) >> 1, TType.TEaseOut, 400.0);
             var tw4: Tweenie;
@@ -863,7 +823,7 @@ class LogManager extends Process {
     public function textWithTitle(title: String, str: String, c: Null<Int> = 16760576, icon: h2d.Tile): Void {
         var fb: h2d.Flow = new h2d.Flow(this.root);
         fb.set_isVertical(true);
-        fb.set_horizontalAlign(h2d.FlowAlign.Middle);
+        fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         var var12: Null<Int> = 0;
         var var14: Null<Float> = 0.5;
         var var15: Null<Float> = 0.5;
@@ -891,7 +851,7 @@ class LogManager extends Process {
         }
         fb.getProperties(box).set_isAbsolute(true);
         var line: h2d.Flow = new h2d.Flow(fb);
-        line.set_verticalAlign(h2d.FlowAlign.Middle);
+        line.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var bmp: h2d.Bitmap = (icon != null ? new h2d.Bitmap(icon, line) : null);
         var tf: Text = new Text(line, true, null);
         tf.set_text(title);
@@ -903,9 +863,7 @@ class LogManager extends Process {
             tf.onResize();
             if (bmp != null) {
                 var pixelScale: Float = this.get_pixelScale();
-                bmp.posChanged = true;
                 bmp.scaleX = pixelScale;
-                bmp.posChanged = true;
                 bmp.scaleY = pixelScale;
             }
         };
@@ -972,7 +930,6 @@ class LogManager extends Process {
         box.rawTile.dx = var20.x;
         box.rawTile.dy = var20.y;
         var var125: Float = var8 / box.rawTile.width;
-        box.posChanged = true;
         box.scaleX = var125;
         var var137: Int = fb.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
         if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
@@ -1014,21 +971,17 @@ class LogManager extends Process {
         box.rawTile.dx = var164.x;
         box.rawTile.dy = var164.y;
         var var252: Float = var137 / box.rawTile.height;
-        box.posChanged = true;
         box.scaleY = var252;
         var var260: Float = fb.get_outerWidth() >> 1;
         var var264: Int = fb.get_outerHeight() >> 1;
         var var271: Int = Std.int(this.get_pixelScale() * (icon != null ? 0.0 : 1.5));
-        box.posChanged = true;
         box.x = var260;
-        box.posChanged = true;
         box.y = var264 + var271;
         return;
     };
         var target: h2d.Flow = fb;
         var var101: Float = 1.5 + str.length * 0.09;
         var negWidth: Float = -fb.get_outerWidth();
-        fb.posChanged = true;
         fb.x = negWidth;
         var content2: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.content;
         var lifeFrames: Float = super.secToFrames(var101);
@@ -1039,7 +992,6 @@ class LogManager extends Process {
             if (var108 == 0) {
                 var e2: h2d.Flow = var110.e;
                 var var51: Float = Std.int(var107);
-                e2.posChanged = true;
                 e2.y = var51;
             } else {
                 var var118: Float = var107 - (var110.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
@@ -1054,7 +1006,6 @@ class LogManager extends Process {
 
                 tw2.create_(function(): Dynamic { return var110.e.y; }, function(var1: Dynamic): Void {
                     var eE: h2d.Flow = var110.e;
-                    eE.posChanged = true;
                     eE.y = cast(var1, Float);
                 }, null, Std.int(var118), TType.TEaseIn, 300.0);
             }
@@ -1069,7 +1020,6 @@ class LogManager extends Process {
 
             tw3.create_(function(): Dynamic { return var110.e.x; }, function(var1: Dynamic): Void {
                 var eE: h2d.Flow = var110.e;
-                eE.posChanged = true;
                 eE.x = cast(var1, Float);
             }, null, Std.int(var132) >> 1, TType.TEaseOut, 400.0);
             var tw4: Tweenie = this.tw;
@@ -1094,7 +1044,7 @@ class LogManager extends Process {
     public function displayAchievements(title: String, desc: String, icon: h2d.Tile): Void {
         var fb: h2d.Flow = new h2d.Flow(this.root);
         fb.set_isVertical(false);
-        fb.set_verticalAlign(h2d.FlowAlign.Middle);
+        fb.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var11: Null<Int> = 0;
         var var13: Null<Float> = 0.5;
         var var14: Null<Float> = 0.5;
@@ -1135,9 +1085,7 @@ class LogManager extends Process {
         if (zzSmooth5 != null) {
             outline.smooth = zzSmooth5;
         }
-        outline.posChanged = true;
         outline.scaleX = 2.0;
-        outline.posChanged = true;
         outline.scaleY = 2.0;
         var fText: h2d.Flow = new h2d.Flow(fb);
         fText.set_isVertical(true);
@@ -1151,9 +1099,7 @@ class LogManager extends Process {
         var var30: Int;
         var var42: Int;
         var var17: Float = this.get_pixelScale() * 0.5;
-        bmp.posChanged = true;
         bmp.scaleX = var17;
-        bmp.posChanged = true;
         bmp.scaleY = var17;
         var var8: Int = Std.int(this.get_pixelScale() * 3.0);
         fb.set_horizontalSpacing(var8);
@@ -1246,7 +1192,6 @@ class LogManager extends Process {
         box.rawTile.dy = var20.y;
         var rawTileWidth: Int = box.rawTile.width;
         var var125: Float = var8 / rawTileWidth;
-        box.posChanged = true;
         box.scaleX = var125;
         var var137: Int = fb.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
         if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
@@ -1289,14 +1234,11 @@ class LogManager extends Process {
         box.rawTile.dy = var164.y;
         var rawTileHeight: Int = box.rawTile.height;
         var var252: Float = var137 / rawTileHeight;
-        box.posChanged = true;
         box.scaleY = var252;
         var var260: Float = fb.get_outerWidth() >> 1;
         var var264: Int = fb.get_outerHeight() >> 1;
         var var271: Int = Std.int(this.get_pixelScale() * (icon != null ? 0.0 : 1.5));
-        box.posChanged = true;
         box.x = var260;
-        box.posChanged = true;
         box.y = var264 + var271;
         return;
     };
@@ -1328,7 +1270,6 @@ class LogManager extends Process {
         var rtFlow = fb;
         var var40: Float = 1.0 + desc.length * 0.09;
         var rtX: Float = -var1.get_outerWidth();
-        var1.posChanged = true;
         var1.x = rtX;
         var content2: Array<{var e: h2d.Flow; var t: Float;}> = cast this.content;
         var secToFrames2: Float = this.secToFrames(var40);
@@ -1339,13 +1280,12 @@ class LogManager extends Process {
             if (var47 == 0) {
                 e2 = var50.e;
                 var19 = Std.int(var46);
-                e2.posChanged = true;
                 e2.y = var19;
             } else {
                 var59 = var46 - (var50.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 var46 = var59;
                 tw2 = this.tw;
-                tw2.create_(function(): Dynamic { return var50.e.y; }, function(rtV: Dynamic): Void { var rtTile = var50.e; rtTile.posChanged = true; rtTile.y = cast(rtV, Float); }, null, Std.int(var59), TType.TEaseIn, 300.0);
+                tw2.create_(function(): Dynamic { return var50.e.y; }, function(rtV: Dynamic): Void { var rtTile = var50.e; rtTile.y = cast(rtV, Float); }, null, Std.int(var59), TType.TEaseIn, 300.0);
             }
             tw3 = this.tw;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -1354,7 +1294,7 @@ class LogManager extends Process {
                 var70 = hxd.Window.getInstance().get_width();
             }
             var74 = var70 - var50.e.get_outerWidth();
-            tw3.create_(function(): Dynamic { return var50.e.x; }, function(rtV: Dynamic): Void { var rtTile = var50.e; rtTile.posChanged = true; rtTile.x = cast(rtV, Float); }, null, Std.int(var74) >> 1, TType.TEaseOut, 400.0);
+            tw3.create_(function(): Dynamic { return var50.e.x; }, function(rtV: Dynamic): Void { var rtTile = var50.e; rtTile.x = cast(rtV, Float); }, null, Std.int(var74) >> 1, TType.TEaseOut, 400.0);
             tw4 = this.tw;
             tw4.create_(function(): Dynamic { return var50.e.alpha; }, function(rtV: Dynamic): Void { var50.e.alpha = cast(rtV, Float); }, null, (var47 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             var47++;
@@ -1393,7 +1333,7 @@ class LogManager extends Process {
         var var204: ((Float) -> Void);
         var fb: h2d.Flow = new h2d.Flow(this.root);
         fb.set_isVertical(true);
-        fb.set_horizontalAlign(h2d.FlowAlign.Middle);
+        fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         var var9: Null<Int> = 0;
         var var11: Null<Float> = 0.5;
         var var12: Null<Float> = 0.5;
@@ -1458,9 +1398,9 @@ class LogManager extends Process {
             }
             item._itemData = dataItem.byId.get(var41);
         }
-        var itemInfos: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item._itemData);
+        var itemInfos: Rows.ItemRow2 = (cast item._itemData);
         var itemFlow: h2d.Flow = new h2d.Flow(fb);
-        itemFlow.set_verticalAlign(h2d.FlowAlign.Middle);
+        itemFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var bmp: Icon = Icon.createItemIcon(headKind, itemFlow);
         var itemTextFlow: h2d.Flow = new h2d.Flow(itemFlow);
         itemTextFlow.set_isVertical(true);
@@ -1481,9 +1421,7 @@ class LogManager extends Process {
         var var6: Int = Std.int(this.get_pixelScale() * 4.0);
         itemFlow.set_horizontalSpacing(var6);
         var pixelScale: Float = this.get_pixelScale();
-        bmp.posChanged = true;
         bmp.scaleX = pixelScale;
-        bmp.posChanged = true;
         bmp.scaleY = pixelScale;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var27 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
@@ -1588,7 +1526,6 @@ class LogManager extends Process {
         box.rawTile.dy = var20.y;
         var rawTileWidth: Int = box.rawTile.width;
         var var126: Float = var8 / rawTileWidth;
-        box.posChanged = true;
         box.scaleX = var126;
         var var138: Int = fb.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
         if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
@@ -1631,20 +1568,16 @@ class LogManager extends Process {
         box.rawTile.dy = var165.y;
         var rawTileHeight: Int = box.rawTile.height;
         var var253: Float = var138 / rawTileHeight;
-        box.posChanged = true;
         box.scaleY = var253;
         var var261: Float = fb.get_outerWidth() >> 1;
         var var265: Int = fb.get_outerHeight() >> 1;
         var var271: Int = Std.int(this.get_pixelScale() * (bmp != null ? 0.0 : 1.5));
-        box.posChanged = true;
         box.x = var261;
-        box.posChanged = true;
         box.y = var265 + var271;
         return;
     };
         var rtFlow = fb;
         var rtX: Float = -fb.get_outerWidth();
-        fb.posChanged = true;
         fb.x = rtX;
         var content2: Array<{ var e: h2d.Flow; var t: Float; }> = cast this.content;
         var secToFrames2: Float = super.secToFrames(5.0);
@@ -1655,13 +1588,12 @@ class LogManager extends Process {
             if (var147 == 0) {
                 e2 = var149.e;
                 var62 = Std.int(var54);
-                e2.posChanged = true;
                 e2.y = var62;
             } else {
                 var158 = var54 - (var149.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 var54 = var158;
                 tw2 = this.tw;
-                tw2.create_(function(): Dynamic { return var149.e.y; }, function(rtV: Dynamic): Void { var rtTile = var149.e; rtTile.posChanged = true; rtTile.y = cast(rtV, Float); }, null, Std.int(var158), TType.TEaseIn, 300.0);
+                tw2.create_(function(): Dynamic { return var149.e.y; }, function(rtV: Dynamic): Void { var rtTile = var149.e; rtTile.y = cast(rtV, Float); }, null, Std.int(var158), TType.TEaseIn, 300.0);
             }
             tw3 = this.tw;
             if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -1670,7 +1602,7 @@ class LogManager extends Process {
                 var168 = hxd.Window.getInstance().get_width();
             }
             var172 = var168 - var149.e.get_outerWidth();
-            tw3.create_(function(): Dynamic { return var149.e.x; }, function(rtV: Dynamic): Void { var rtTile = var149.e; rtTile.posChanged = true; rtTile.x = cast(rtV, Float); }, null, Std.int(var172) >> 1, TType.TEaseOut, 400.0);
+            tw3.create_(function(): Dynamic { return var149.e.x; }, function(rtV: Dynamic): Void { var rtTile = var149.e; rtTile.x = cast(rtV, Float); }, null, Std.int(var172) >> 1, TType.TEaseOut, 400.0);
             tw4 = this.tw;
             tw4.create_(function(): Dynamic { return var149.e.alpha; }, function(rtV: Dynamic): Void { var149.e.alpha = cast(rtV, Float); }, null, (var147 == 0 ? 1.0 : 0.45), TType.TEaseIn, 300.0);
             var147++;
@@ -1686,7 +1618,7 @@ class LogManager extends Process {
     public function blueprint(k: String, baseRarity: String, isRevealed: Bool, isScoring: Bool): Void {
         var fb: h2d.Flow = new h2d.Flow(this.root);
         fb.set_isVertical(true);
-        fb.set_horizontalAlign(h2d.FlowAlign.Middle);
+        fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         var rarity: String = (baseRarity == null ? "Always" : baseRarity);
         var var14: Null<Int> = 0;
         var var16: Null<Float> = 0.5;
@@ -1745,7 +1677,7 @@ class LogManager extends Process {
             }
         }
         var l: h2d.Flow = new h2d.Flow(fb);
-        l.set_verticalAlign(h2d.FlowAlign.Middle);
+        l.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var bmp: Icon = Icon.createItemIcon(k, l);
         var tf: Text = new Text(l, true, null);
         tf.set_textColor(16777156);
@@ -1754,9 +1686,7 @@ class LogManager extends Process {
         var var27: Int;
         l.set_horizontalSpacing((Std.int(this.get_pixelScale() * 4.0)));
         var pixelScale: Float = this.get_pixelScale();
-        bmp.posChanged = true;
         bmp.scaleX = pixelScale;
-        bmp.posChanged = true;
         bmp.scaleY = pixelScale;
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
             var27 = Pkg_libs_Process.CUSTOM_STAGE_WIDTH;
@@ -1836,7 +1766,6 @@ class LogManager extends Process {
         box.rawTile.dx = var20.x;
         box.rawTile.dy = var20.y;
         var bsx: Float = var8 / box.rawTile.width;
-        box.posChanged = true;
         box.scaleX = bsx;
         var var138: Int = fb.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
         if (!box.destroyed && box.lib != null && box.groupName != null && box.frameData != null) {
@@ -1878,20 +1807,16 @@ class LogManager extends Process {
         box.rawTile.dx = var165.x;
         box.rawTile.dy = var165.y;
         var bsy: Float = var138 / box.rawTile.height;
-        box.posChanged = true;
         box.scaleY = bsy;
         var bx: Float = fb.get_outerWidth() >> 1;
         var by1: Int = fb.get_outerHeight() >> 1;
         var by2: Int = Std.int(this.get_pixelScale() * (bmp != null ? 0.0 : 1.5));
-        box.posChanged = true;
         box.x = bx;
-        box.posChanged = true;
         box.y = by1 + by2;
         return;
     };
         var target: h2d.Flow = fb;
         var negWidth: Float = -fb.get_outerWidth();
-        fb.posChanged = true;
         fb.x = negWidth;
         var contentList = this.content;
         var lifeFrames = super.secToFrames(5.0);
@@ -1902,14 +1827,12 @@ class LogManager extends Process {
             if (var169 == 0) {
                 var e2: h2d.Flow = var172.e;
                 var newY: Float = Std.int(var66);
-                e2.posChanged = true;
                 e2.y = newY;
             } else {
                 var var183: Float = var66 - (var172.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0));
                 var66 = var183;
                 this.tw.create_(function(): Dynamic { return var172.e.y; }, function(var1: Dynamic): Void {
                     var eE: h2d.Flow = var172.e;
-                    eE.posChanged = true;
                     eE.y = cast(var1, Float);
                 }, null, Std.int(var183), TType.TEaseIn, 300.0);
             }
@@ -1922,7 +1845,6 @@ class LogManager extends Process {
 
             this.tw.create_(function(): Dynamic { return var172.e.x; }, function(var1: Dynamic): Void {
                 var eE: h2d.Flow = var172.e;
-                eE.posChanged = true;
                 eE.x = cast(var1, Float);
             }, null, Std.int((((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - var172.e.get_outerWidth())) >> 1, TType.TEaseOut, 400.0);
             
@@ -1948,14 +1870,12 @@ class LogManager extends Process {
             var var26: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var16: Float;
             var16 = Std.int(var26 - c.e.get_outerWidth()) >> 1;
-            cE.posChanged = true;
             cE.x = var16;
             if (i > 0) {
                 y -= c.e.get_outerHeight() + Std.int(this.get_pixelScale() * 20.0);
             }
             var cE2: h2d.Flow;
             cE2 = c.e;
-            cE2.posChanged = true;
             cE2.y = y;
             i++;
         }
@@ -1966,7 +1886,6 @@ class LogManager extends Process {
         var var53: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var57: Float = var53 * 0.19;
         var var58: Int = Std.int(var57);
-        root2.posChanged = true;
         root2.y = var58;
     }
 
@@ -1985,7 +1904,7 @@ class LogManager extends Process {
     public override function onDispose(): Void {
         super.onDispose();
         this.cm.destroy();
-        var tauntWrapper2: h2d.Object<Dynamic> = this.tauntWrapper;
+        var tauntWrapper2: h2d.Object = this.tauntWrapper;
         if (tauntWrapper2 != null && tauntWrapper2.parent != null) {
             tauntWrapper2.parent.removeChild(tauntWrapper2);
         }
@@ -2046,13 +1965,11 @@ class LogManager extends Process {
 
     public static function __anon_37025(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.y = cast(var1, Float);
     }
 
     public static function __anon_37027(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.x = cast(var1, Float);
     }
 
@@ -2066,22 +1983,18 @@ class LogManager extends Process {
         (switch (line) { case __ClosureCtx_24101.Ctx(_, _, __param, _): __param; }).onResize();
         if ((switch (line) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }) != null) {
             var pixelScale: Float = (switch (line) { case __ClosureCtx_24101.Ctx(_, _, _, __param): __param; }).get_pixelScale();
-            (switch (line) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }).posChanged = true;
             (switch (line) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }).scaleX = pixelScale;
-            (switch (line) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }).posChanged = true;
             (switch (line) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }).scaleY = pixelScale;
         }
     }
 
     public static function __anon_37036(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.y = cast(var1, Float);
     }
 
     public static function __anon_37038(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.x = cast(var1, Float);
     }
 
@@ -2093,9 +2006,7 @@ class LogManager extends Process {
         (switch (fb) { case __ClosureCtx_24101.Ctx(_, _, __param, _): __param; }).onResize();
         if ((switch (fb) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }) != null) {
             var pixelScale: Float = (switch (fb) { case __ClosureCtx_24101.Ctx(_, _, _, __param): __param; }).get_pixelScale();
-            (switch (fb) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }).posChanged = true;
             (switch (fb) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }).scaleX = pixelScale;
-            (switch (fb) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }).posChanged = true;
             (switch (fb) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }).scaleY = pixelScale;
         }
         var var32: Int = Std.int((switch (fb) { case __ClosureCtx_24101.Ctx(_, _, _, __param): __param; }).get_pixelScale() * 5.0);
@@ -2207,7 +2118,6 @@ class LogManager extends Process {
         (switch (fb) { case __ClosureCtx_24109.Ctx(_, __param, _, _): __param; }).rawTile.dy = var20.y;
         var rawTileWidth: Int = (switch (fb) { case __ClosureCtx_24109.Ctx(_, __param, _, _): __param; }).rawTile.width;
         var var126: Float = var8 / rawTileWidth;
-        (switch (fb) { case __ClosureCtx_24109.Ctx(_, __param, _, _): __param; }).posChanged = true;
         (switch (fb) { case __ClosureCtx_24109.Ctx(_, __param, _, _): __param; }).scaleX = var126;
         var var138: Int = (switch (fb) { case __ClosureCtx_24109.Ctx(__param, _, _, _): __param; }).get_outerHeight() + Std.int((switch (fb) { case __ClosureCtx_24109.Ctx(_, _, _, __param): __param; }).get_pixelScale() * 10.0);
         var var165: h2d.col.IPoint;
@@ -2313,26 +2223,21 @@ class LogManager extends Process {
         (switch (fb) { case __ClosureCtx_24109.Ctx(_, __param, _, _): __param; }).rawTile.dy = var165.y;
         var rawTileHeight: Int = (switch (fb) { case __ClosureCtx_24109.Ctx(_, __param, _, _): __param; }).rawTile.height;
         var var253: Float = var138 / rawTileHeight;
-        (switch (fb) { case __ClosureCtx_24109.Ctx(_, __param, _, _): __param; }).posChanged = true;
         (switch (fb) { case __ClosureCtx_24109.Ctx(_, __param, _, _): __param; }).scaleY = var253;
         var var261: Float = (switch (fb) { case __ClosureCtx_24109.Ctx(__param, _, _, _): __param; }).get_outerWidth() >> 1;
         var var265: Int = (switch (fb) { case __ClosureCtx_24109.Ctx(__param, _, _, _): __param; }).get_outerHeight() >> 1;
         var var271: Int = Std.int((switch (fb) { case __ClosureCtx_24109.Ctx(_, _, _, __param): __param; }).get_pixelScale() * ((switch (fb) { case __ClosureCtx_24109.Ctx(_, _, __param, _): __param; }) != null ? 0.0 : 1.5));
-        (switch (fb) { case __ClosureCtx_24109.Ctx(_, __param, _, _): __param; }).posChanged = true;
         (switch (fb) { case __ClosureCtx_24109.Ctx(_, __param, _, _): __param; }).x = var261;
-        (switch (fb) { case __ClosureCtx_24109.Ctx(_, __param, _, _): __param; }).posChanged = true;
         (switch (fb) { case __ClosureCtx_24109.Ctx(_, __param, _, _): __param; }).y = var265 + var271;
     }
 
     public static function __anon_37051(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.y = cast(var1, Float);
     }
 
     public static function __anon_37053(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.x = cast(var1, Float);
     }
 
@@ -2346,34 +2251,28 @@ class LogManager extends Process {
         (switch (line) { case __ClosureCtx_24101.Ctx(_, _, __param, _): __param; }).onResize();
         if ((switch (line) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }) != null) {
             var pixelScale: Float = (switch (line) { case __ClosureCtx_24101.Ctx(_, _, _, __param): __param; }).get_pixelScale();
-            (switch (line) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }).posChanged = true;
             (switch (line) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }).scaleX = pixelScale;
-            (switch (line) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }).posChanged = true;
             (switch (line) { case __ClosureCtx_24101.Ctx(_, __param, _, _): __param; }).scaleY = pixelScale;
         }
     }
 
     public static function __anon_37062(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.y = cast(var1, Float);
     }
 
     public static function __anon_37064(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.x = cast(var1, Float);
     }
 
     public static function __anon_37073(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.y = cast(var1, Float);
     }
 
     public static function __anon_37075(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.x = cast(var1, Float);
     }
 
@@ -2383,25 +2282,21 @@ class LogManager extends Process {
 
     public static function __anon_37085(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.y = cast(var1, Float);
     }
 
     public static function __anon_37087(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.x = cast(var1, Float);
     }
 
     public static function __anon_37096(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.y = cast(var1, Float);
     }
 
     public static function __anon_37098(e: { var e: h2d.Flow; var t: Float; }, var1: Dynamic): Void {
         var eE: h2d.Flow = e.e;
-        eE.posChanged = true;
         eE.x = cast(var1, Float);
     }
 }

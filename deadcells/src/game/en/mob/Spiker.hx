@@ -18,13 +18,13 @@ class Spiker extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [43653, 32068, 38538];
-    public var left: Int;
-    public var right: Int;
-    public var tcy: Int;
+    @:s public var left: Int;
+    @:s public var right: Int;
+    @:s public var tcy: Int;
     public var skewTimer: Float;
     public var spikes: Array<{ var e: HSprite; var s: Float; var t: Float; }>;
     public var squash: Float;
-    public var spikePt: tool.CPoint;
+    @:s public var spikePt: tool.CPoint;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "Spiker", dmgTier, lifeTier);
@@ -37,8 +37,6 @@ class Spiker extends en.Mob {
         this.onScreenPadding = 550;
         this.spikePt = new tool.CPoint(0, 0);
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Spiker);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -96,7 +94,7 @@ class Spiker extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         var ccDist: Int = 7;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("spikes");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("spikes");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius);
         atk.canUseOn = (this_) -> {
@@ -648,7 +646,7 @@ class Spiker extends en.Mob {
             var10 = true;
         } else {
             var var31: Float = Math.ffloor(var28 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(473956352);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(473956352);
             if (get2 == null || !(var31 < get2.frames) || !false) {
                 if (var31 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -660,7 +658,7 @@ class Spiker extends en.Mob {
                     if (get2 != null) {
                         get2.frames = var31;
                     } else {
-                        var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(473956352, var31);
+                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(473956352, var31);
                         arg0Cd.fastCheck.set(473956352, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
@@ -738,7 +736,7 @@ class Spiker extends en.Mob {
                         if (var111) {
                         var var41:Null<Int> = eFrame;
                         var rpSmooth:Null<Bool> = null;
-                            var rpParent:h2d.Object<Dynamic> = null;
+                            var rpParent:h2d.Object = null;
                             if (var41 == null) {
                             var41 = 0;
                         }
@@ -757,7 +755,7 @@ class Spiker extends en.Mob {
                     } else {
                         var var125: Null<Int> = eFrame;
                         var rpSmooth:Null<Bool> = null;
-                            var rpParent:h2d.Object<Dynamic> = null;
+                            var rpParent:h2d.Object = null;
                             if (var125 == null) {
                             var125 = 0;
                         }
@@ -782,21 +780,16 @@ class Spiker extends en.Mob {
                     var var143: en.mob.Spiker = this;
                     var var144: pr.Level = var143._level;
                     var144.scroller.addChildAt(e, Const.DP_ROOM_FRONT);
-                    e.posChanged = true;
                     e.x = (tcx + 0.2 + 0.6 * i / n) * 24.0;
                     var var155: en.mob.Spiker = this;
                     tcy3 = var155.tcy;
                     var var160: Float = (tcy3 + 1) * 24;
-                    e.posChanged = true;
                     e.y = var160;
                     var rpRot = -1.57 + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-                    e.posChanged = true;
                     e.rotation = rpRot;
                     var s: Float = 0.5 + Math.random() * 0.5;
                     var var181: Float = s * 1.5;
-                    e.posChanged = true;
                     e.scaleX = var181;
-                    e.posChanged = true;
                     e.scaleY = var181;
                     this.spikes.push({ e: e, s: s, t: -0.2 + Math.random() * 0.2 });
                 }
@@ -828,62 +821,32 @@ class Spiker extends en.Mob {
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
-        this.dir = 1;
+        @:bypassAccessor this.dir = 1;
         for (e in this.spikes) {
             e.e.set_visible(e.t >= 0.0);
             e.t += 0.01 * super.get_tmod();
             if (e.t < 0.4) {
                 var eE: HSprite;
                 eE = e.e;
-                eE.posChanged = true;
-                var scaleX2: Float;
-                scaleX2 = eE.scaleX;
-                var var38: Float;
-                var38 = (e.s - e.e.scaleX) * 0.15;
-                eE.scaleX = scaleX2 + var38;
+                eE.scaleX += ((e.s - e.e.scaleX) * 0.15);
                 var eE2: HSprite;
                 eE2 = e.e;
-                eE2.posChanged = true;
-                var scaleY2: Float;
-                scaleY2 = eE2.scaleY;
-                var var48: Float;
-                var48 = (e.s - e.e.scaleY) * 0.15;
-                eE2.scaleY = scaleY2 + var48;
+                eE2.scaleY += ((e.s - e.e.scaleY) * 0.15);
             } else {
                 if (e.t >= 0.7 && e.t < 1.0) {
                     var eE3: HSprite;
                     eE3 = e.e;
-                    eE3.posChanged = true;
-                    var scaleX3: Float;
-                    scaleX3 = eE3.scaleX;
-                    var var62: Float;
-                    var62 = e.s * 1.5 - e.e.scaleX;
-                    eE3.scaleX = scaleX3 + var62 * 0.1;
+                    eE3.scaleX += (e.s * 1.5 - e.e.scaleX) * 0.1;
                     var eE4: HSprite;
                     eE4 = e.e;
-                    eE4.posChanged = true;
-                    var scaleY3: Float;
-                    scaleY3 = eE4.scaleY;
-                    var var74: Float;
-                    var74 = e.s * 1.5 - e.e.scaleY;
-                    eE4.scaleY = scaleY3 + var74 * 0.1;
+                    eE4.scaleY += (e.s * 1.5 - e.e.scaleY) * 0.1;
                 } else {
                     var eE5: HSprite;
                     eE5 = e.e;
-                    eE5.posChanged = true;
-                    var scaleX4: Float;
-                    scaleX4 = eE5.scaleX;
-                    var var86: Float;
-                    var86 = (0.0 - e.e.scaleX) * 0.25;
-                    eE5.scaleX = scaleX4 + var86;
+                    eE5.scaleX += ((0.0 - e.e.scaleX) * 0.25);
                     var eE6: HSprite;
                     eE6 = e.e;
-                    eE6.posChanged = true;
-                    var scaleY4: Float;
-                    scaleY4 = eE6.scaleY;
-                    var var96: Float;
-                    var96 = (0.0 - e.e.scaleY) * 0.25;
-                    eE6.scaleY = scaleY4 + var96;
+                    eE6.scaleY += ((0.0 - e.e.scaleY) * 0.25);
                     if (e.e.scaleY <= 0.05) {
                         var eE7: HSprite;
                         eE7 = e.e;
@@ -908,20 +871,16 @@ class Spiker extends en.Mob {
             this.skewTimer += super.get_tmod() * (0.1 + 0.3 * r);
             var spr2: HSprite = this.spr;
             var var133: Float = 1.0 + (0.1 - 0.05 * r) * Math.sin(this.skewTimer);
-            spr2.posChanged = true;
             spr2.scaleX = var133;
             var spr3: HSprite = this.spr;
-            spr3.posChanged = true;
             spr3.scaleY = 1.0 / this.spr.scaleX;
         }
         if (this.squash > 0.0) {
             this.skewTimer += super.get_tmod() * 0.5;
             var spr4: HSprite = this.spr;
             var var156: Float = 1.0 + this.squash * 0.5 * Math.sin(this.skewTimer);
-            spr4.posChanged = true;
             spr4.scaleX = var156;
             var spr5: HSprite = this.spr;
-            spr5.posChanged = true;
             spr5.scaleY = 1.0 / this.spr.scaleX;
             this.squash *= Math.pow(0.96, super.get_tmod());
             if (this.squash <= 0.03) {
@@ -938,127 +897,4 @@ class Spiker extends en.Mob {
         return en.mob.Spiker.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Spiker.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var left2: Int = this.left;
-        if (left2 >= 0 && left2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = left2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), left2);
-            @:privateAccess out4.pos += 4;
-        }
-        var right2: Int = this.right;
-        if (right2 >= 0 && right2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = right2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), right2);
-            @:privateAccess out7.pos += 4;
-        }
-        var tcy2: Int = this.tcy;
-        if (tcy2 >= 0 && tcy2 < 128) {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out8.b);
-            var pos6: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos6 + 1;
-            b6[pos6] = tcy2;
-        } else {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out9.b);
-            var pos7: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos7 + 1;
-            b7[pos7] = 128;
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                (@:privateAccess out10.__expand(0));
-            }
-            (@:privateAccess out10.b).setI32((@:privateAccess out10.pos), tcy2);
-            @:privateAccess out10.pos += 4;
-        }
-        __ctx.addKnownRef(this.spikePt);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("left");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("right");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("tcy");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("spikePt");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.CPoint"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Spiker.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var14: Int = __ctx.input.get(__ctx.inPos++);
-        if (var14 == 128) {
-            var14 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.left = var14;
-        var var25: Int = __ctx.input.get(__ctx.inPos++);
-        if (var25 == 128) {
-            var25 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.right = var25;
-        var var36: Int = __ctx.input.get(__ctx.inPos++);
-        if (var36 == 128) {
-            var36 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.tcy = var36;
-        this.spikePt = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-    }
 }

@@ -27,7 +27,7 @@ class Ossuary extends BiomeDisp {
     public function new(p: pr.Level, map: LevelMap) {
         super(p, map, null);
         var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-        tex.set_wrap(h3d.mat.Wrap.Repeat);
+        tex.set_wrap(h3d.mat.Data.Wrap.Repeat);
         this.glowShader = new GlowKey([{ inner: 16744576, outer: 16711680, animationTextureMask: tex }]);
         this.groupBackProps.addShader(this.glowShader);
         this.groupMainProps.addShader(this.glowShader);
@@ -48,7 +48,7 @@ class Ossuary extends BiomeDisp {
         sbBodySmokeColor.z = 0.0;
         sbBodySmokeColor.w = 1.0;
         var s: Foggy = new Foggy(tex);
-        s.speed__ = 0.04;
+        s.speed = 0.04;
         (cast this.sbBodySmoke.addShader(s) : Foggy);
         var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;
         var rx: Float = 0.0;

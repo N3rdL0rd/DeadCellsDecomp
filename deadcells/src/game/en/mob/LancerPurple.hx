@@ -5,8 +5,7 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 
 class LancerPurple extends en.mob.Lancer {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.LancerPurple);
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.LancerPurple {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.LancerPurple {
         var e: en.mob.LancerPurple = new en.mob.LancerPurple(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -16,7 +15,7 @@ class LancerPurple extends en.mob.Lancer {
         super(lvl, x, y, dmgTier, lifeTier);
     }
 
-    public static var __eclids: Array<Int> = [14819, 11727, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [14819, 11727, 32068, 38538];
 
     public override function getKind(): String {
         return "LancerPurple";
@@ -44,10 +43,6 @@ class LancerPurple extends en.mob.Lancer {
         var14.setI32(0 + 1 << 2, cast(this._infos.flesh2, Int));
         bodyPartArray = en.BodyPart.fromEntity(this, cast hl.types.ArrayBase.allocI32(var14, 2), (this.sprScaleX + this.sprScaleY) * 0.5, cast 1, false, null, false, "bodyPartHauntedArmor", null);
         return bodyPartArray;
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.LancerPurple.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

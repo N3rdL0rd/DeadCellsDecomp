@@ -59,7 +59,7 @@ class AlucardDeath extends GameCinematic {
         if (npc.onDirChange != null && npc.dir != var22) {
             npc.onDirChange(var22);
         }
-        npc.dir = var22;
+        @:bypassAccessor npc.dir = var22;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -72,7 +72,6 @@ class AlucardDeath extends GameCinematic {
 
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return npc.spr.x; }, function(basePosX_cap: Dynamic) {
         var spr2: HSprite = npc.spr;
-        spr2.posChanged = true;
         spr2.x = cast(basePosX_cap, Float);
     }, basePosX, (npc.cx + npc.xr) * 24.0, TType.TBurnIn, cast 2000);
 
@@ -87,7 +86,6 @@ class AlucardDeath extends GameCinematic {
 
         var _tween: Tween = curLevelTw.create_(function(): Dynamic { return npc.spr.y; }, function(basePosY_cap: Dynamic) {
         var spr2: HSprite = npc.spr;
-        spr2.posChanged = true;
         spr2.y = cast(basePosY_cap, Float);
     }, basePosY, (npc.cy + npc.yr) * 24.0, TType.TBurnIn, cast 2000);
 

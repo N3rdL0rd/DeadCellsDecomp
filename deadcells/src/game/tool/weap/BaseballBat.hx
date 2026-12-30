@@ -11,8 +11,8 @@ class BaseballBat extends tool.Cooldown.Weapon {
 
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
-        this.legStun = cast((cast Data.affix.byId.get("GraphicViolence") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.duration, Float);
-        this.legRadius = cast((cast Data.affix.byId.get("GraphicViolence") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.radius, Float);
+        this.legStun = cast((cast Data.affix.byId.get("GraphicViolence") : Rows.AffixRow).props.duration, Float);
+        this.legRadius = cast((cast Data.affix.byId.get("GraphicViolence") : Rows.AffixRow).props.radius, Float);
     }
 
     public override function onBeforeCurSkillPrepare(): Void {
@@ -515,7 +515,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                             var35 = owner4._level.map;
                                         }
                                         if (var742 >= 0 && var742 < var35.wid && var755 >= 0 && var755 < var35.hei) {
-                                            var818 = var35.collisions;
+                                            var818 = cast var35.collisions;
                                             var819 = var35.wid;
                                             var821 = var742 + var755 * var819;
                                             var823 = var818[var821];
@@ -548,7 +548,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     var35 = owner4._level.map;
                                 }
                                 if (var742 >= 0 && var742 < var35.wid && var755 >= 0 && var755 < var35.hei) {
-                                    var818 = var35.collisions;
+                                    var818 = cast var35.collisions;
                                     var819 = var35.wid;
                                     var821 = var742 + var755 * var819;
                                     var823 = var818[var821];
@@ -612,7 +612,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                                 var48 = owner4._level.map;
                                             }
                                             if (var764 >= 0 && var764 < var48.wid && var777 >= 0 && var777 < var48.hei) {
-                                                var926 = var48.collisions;
+                                                var926 = cast var48.collisions;
                                                 var927 = var48.wid;
                                                 var929 = var764 + var777 * var927;
                                                 var931 = var926[var929];
@@ -645,7 +645,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                         var48 = owner4._level.map;
                                     }
                                     if (var764 >= 0 && var764 < var48.wid && var777 >= 0 && var777 < var48.hei) {
-                                        var926 = var48.collisions;
+                                        var926 = cast var48.collisions;
                                         var927 = var48.wid;
                                         var929 = var764 + var777 * var927;
                                         var931 = var926[var929];
@@ -757,7 +757,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                                         var1051 = owner4._level.map;
                                                     }
                                                     if (var59 >= 0 && var59 < var1051.wid && var1016 >= 0 && var1016 < var1051.hei) {
-                                                        var1057 = var1051.collisions;
+                                                        var1057 = cast var1051.collisions;
                                                         var1058 = var1051.wid;
                                                         var1060 = var59 + var1016 * var1058;
                                                         var1062 = var1057[var1060];
@@ -790,7 +790,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                                 var1051 = owner4._level.map;
                                             }
                                             if (var59 >= 0 && var59 < var1051.wid && var1016 >= 0 && var1016 < var1051.hei) {
-                                                var1057 = var1051.collisions;
+                                                var1057 = cast var1051.collisions;
                                                 var1058 = var1051.wid;
                                                 var1060 = var59 + var1016 * var1058;
                                                 var1062 = var1057[var1060];
@@ -866,7 +866,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                                         var1170 = owner4._level.map;
                                                     }
                                                     if (var1132 >= 0 && var1132 < var1170.wid && var59 >= 0 && var59 < var1170.hei) {
-                                                        var1176 = var1170.collisions;
+                                                        var1176 = cast var1170.collisions;
                                                         var1177 = var1170.wid;
                                                         var1179 = var1132 + var59 * var1177;
                                                         var1181 = var1176[var1179];
@@ -899,7 +899,7 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                                 var1170 = owner4._level.map;
                                             }
                                             if (var1132 >= 0 && var1132 < var1170.wid && var59 >= 0 && var59 < var1170.hei) {
-                                                var1176 = var1170.collisions;
+                                                var1176 = cast var1170.collisions;
                                                 var1177 = var1170.wid;
                                                 var1179 = var1132 + var59 * var1177;
                                                 var1181 = var1176[var1179];

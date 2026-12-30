@@ -10,15 +10,12 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_11316;
 class Knight extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.Knight);
-    public static var __eclids: Array<Int> = [63758, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [63758, 151, 47977, 38538];
 
-    public var headFlip: Bool;
-    public var hasDroppedKey: Bool;
+    public var headFlip: Bool = false;
+    public var hasDroppedKey: Bool = false;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.hasDroppedKey = false;
-        this.headFlip = false;
         super(lvl, NpcId.Knight);
         var progress2: Int = this.progress;
         switch (progress2) {
@@ -89,7 +86,7 @@ class Knight extends en.inter.Npc {
                     if (h2.lastSay != null) {
                         var cd2: tool.Cooldown = h2.cd;
                         var cd3: tool.Cooldown = h2.cd;
-                        var get4: tool.Cooldown.CdInst = h2.cd.fastCheck.get(226492416);
+                        var get4: tool.Cooldown.ToolCdInst = h2.cd.fastCheck.get(226492416);
                         cd2._setF(226492416, (get4 == null ? 0.0 : get4.frames) / h2.cd.baseFps * 0.7 * cd3.baseFps, false);
                         h2.lastSay.hideBg();
                         h2.lastSay.tf.set_textColor(16777215);
@@ -102,7 +99,7 @@ class Knight extends en.inter.Npc {
                     if (this.lastSay != null) {
                         var cd2: tool.Cooldown = this.cd;
                         var cd3: tool.Cooldown = this.cd;
-                        var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                        var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
                         cd2._setF(226492416, (get6 == null ? 0.0 : get6.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                         this.lastSay.hideBg();
                         this.lastSay.tf.set_textColor(16777215);
@@ -211,7 +208,7 @@ class Knight extends en.inter.Npc {
                 if (arg0H.onDirChange != null && arg0H.dir != var8) {
                     arg0H.onDirChange(var8);
                 }
-                arg0H.dir = var8;
+                @:bypassAccessor arg0H.dir = var8;
             }, 0, null);
             gc1.cm.__add(function() {}, 700, null);
             gc1.cm.__add(function() {
@@ -220,7 +217,7 @@ class Knight extends en.inter.Npc {
                 if (arg0H.onDirChange != null && arg0H.dir != var8) {
                     arg0H.onDirChange(var8);
                 }
-                arg0H.dir = var8;
+                @:bypassAccessor arg0H.dir = var8;
             }, 0, null);
             gc1.cm.__add(function() {}, 500, null);
             gc1.cm.__add(function() {
@@ -288,8 +285,8 @@ class Knight extends en.inter.Npc {
             gc3.cm.__add(function() {}, 500, null);
             gc3.cm.__add(function() {
                 var var38: Float;
-                var get3: tool.Cooldown.CdInst;
-                var cdInst: tool.Cooldown.CdInst;
+                var get3: tool.Cooldown.ToolCdInst;
+                var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
                 var text: String = GetText.inlineL113(Lang.t, "Elle est MORTE.", null);
                 if (arg0H.life > 0 && !arg0H.destroyed) {
@@ -297,7 +294,7 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var get2: tool.Cooldown.CdInst = arg0H.cd.fastCheck.get(226492416);
+                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(226492416);
                         cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
@@ -314,13 +311,13 @@ class Knight extends en.inter.Npc {
                 if (arg0H.onDirChange != null && arg0H.dir != var8) {
                     arg0H.onDirChange(var8);
                 }
-                arg0H.dir = var8;
+                @:bypassAccessor arg0H.dir = var8;
             }, 0, null);
             gc3.cm.__add(function() {}, 500, null);
             gc3.cm.__add(function() {
                 var var38: Float;
-                var get3: tool.Cooldown.CdInst;
-                var cdInst: tool.Cooldown.CdInst;
+                var get3: tool.Cooldown.ToolCdInst;
+                var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
                 var text: String = GetText.inlineL113(Lang.t, "Et c'est récent...", null);
                 if (arg0H.life > 0 && !arg0H.destroyed) {
@@ -328,7 +325,7 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var get2: tool.Cooldown.CdInst = arg0H.cd.fastCheck.get(226492416);
+                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(226492416);
                         cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
@@ -343,7 +340,7 @@ class Knight extends en.inter.Npc {
                 if (arg0H.onDirChange != null && arg0H.dir != var8) {
                     arg0H.onDirChange(var8);
                 }
-                arg0H.dir = var8;
+                @:bypassAccessor arg0H.dir = var8;
             }, 0, null);
             gc3.cm.__add(function() {}, 700, null);
             gc3.cm.__add(function() { this.h.spr.get_anim().play("what", null, null); }, 0, null);
@@ -372,8 +369,8 @@ class Knight extends en.inter.Npc {
             gc3.cm.__add(function() {}, 800, null);
             gc3.cm.__add(function() {
                 var var38: Float;
-                var get3: tool.Cooldown.CdInst;
-                var cdInst: tool.Cooldown.CdInst;
+                var get3: tool.Cooldown.ToolCdInst;
+                var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
                 var text: String = GetText.inlineL113(Lang.t, "Oh... Intéressant !", null);
                 if (arg0H.life > 0 && !arg0H.destroyed) {
@@ -381,7 +378,7 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var get2: tool.Cooldown.CdInst = arg0H.cd.fastCheck.get(226492416);
+                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(226492416);
                         cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
@@ -409,8 +406,8 @@ class Knight extends en.inter.Npc {
             gc4.cm.__add(function() {}, 500, null);
             gc4.cm.__add(function() {
                 var var38: Float;
-                var get3: tool.Cooldown.CdInst;
-                var cdInst: tool.Cooldown.CdInst;
+                var get3: tool.Cooldown.ToolCdInst;
+                var cdInst: tool.Cooldown.ToolCdInst;
                 var arg0H: Entity = this.h;
                 var text: String = GetText.inlineL113(Lang.t, "Morte depuis un moment.", null);
                 if (arg0H.life > 0 && !arg0H.destroyed) {
@@ -418,7 +415,7 @@ class Knight extends en.inter.Npc {
                     if (arg0H.lastSay != null) {
                         var cd2: tool.Cooldown = arg0H.cd;
                         var cd3: tool.Cooldown = arg0H.cd;
-                        var get2: tool.Cooldown.CdInst = arg0H.cd.fastCheck.get(226492416);
+                        var get2: tool.Cooldown.ToolCdInst = arg0H.cd.fastCheck.get(226492416);
                         cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / arg0H.cd.baseFps * 0.7 * cd3.baseFps, false);
                         arg0H.lastSay.hideBg();
                         arg0H.lastSay.tf.set_textColor(16777215);
@@ -469,7 +466,6 @@ class Knight extends en.inter.Npc {
         if (this.cd.fastCheck.exists(884998144)) {
             var spr2: HSprite = this.spr;
             var var35: Float = tool.Cooldown.inlineL243(spr2.x, (1.0 + Math.random()) * (Std.random(2) * 2 - 1), this.cd, 884998144);
-            spr2.posChanged = true;
             spr2.x = var35;
         }
         if (this.gotKilled() && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
@@ -893,85 +889,71 @@ class Knight extends en.inter.Npc {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.inter.npc.Knight.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.headFlip = false;
-        this.hasDroppedKey = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.Knight.__eclids;
     }
 
-    public static function __anon_25761(): Void {
+    @:generated public static function __anon_25761(): Void {
     }
 
-    public static function __anon_25762(): Void {
+    @:generated public static function __anon_25762(): Void {
     }
 
-    public static function __anon_25764(): Void {
+    @:generated public static function __anon_25764(): Void {
     }
 
-    public static function __anon_25766(): Void {
+    @:generated public static function __anon_25766(): Void {
     }
 
-    public static function __anon_25768(): Void {
+    @:generated public static function __anon_25768(): Void {
     }
 
-    public static function __anon_25770(): Void {
+    @:generated public static function __anon_25770(): Void {
     }
 
-    public static function __anon_25772(): Void {
+    @:generated public static function __anon_25772(): Void {
     }
 
-    public static function __anon_25774(): Void {
+    @:generated public static function __anon_25774(): Void {
     }
 
-    public static function __anon_25776(): Void {
+    @:generated public static function __anon_25776(): Void {
     }
 
-    public static function __anon_25778(): Void {
+    @:generated public static function __anon_25778(): Void {
     }
 
-    public static function __anon_25780(): Void {
+    @:generated public static function __anon_25780(): Void {
     }
 
-    public static function __anon_25782(): Void {
+    @:generated public static function __anon_25782(): Void {
     }
 
-    public static function __anon_25785(): Void {
+    @:generated public static function __anon_25785(): Void {
     }
 
-    public static function __anon_25787(): Void {
+    @:generated public static function __anon_25787(): Void {
     }
 
-    public static function __anon_25789(): Void {
+    @:generated public static function __anon_25789(): Void {
     }
 
-    public static function __anon_25791(): Void {
+    @:generated public static function __anon_25791(): Void {
     }
 
-    public static function __anon_25793(): Void {
+    @:generated public static function __anon_25793(): Void {
     }
 
-    public static function __anon_25795(): Void {
+    @:generated public static function __anon_25795(): Void {
     }
 
-    public static function __anon_25797(): Void {
+    @:generated public static function __anon_25797(): Void {
     }
 
-    public static function __anon_25799(): Void {
+    @:generated public static function __anon_25799(): Void {
     }
 
-    public static function __anon_25801(arg0: __ClosureCtx_11316): Void {
+    @:generated public static function __anon_25801(arg0: __ClosureCtx_11316): Void {
         var play2: AnimManager = (switch (arg0) { case __ClosureCtx_11316.Ctx(__param, _): __param; }).h.spr.get_anim().play("travolta", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.75;
@@ -979,156 +961,156 @@ class Knight extends en.inter.Npc {
         play2.onEnd(() -> (switch (arg0) { case __ClosureCtx_11316.Ctx(_, __param): __param; }).cm.signal("anim"));
     }
 
-    public static function __anon_25803(): Void {
+    @:generated public static function __anon_25803(): Void {
     }
 
-    public static function __anon_25808(): Void {
+    @:generated public static function __anon_25808(): Void {
     }
 
-    public static function __anon_25809(): Void {
+    @:generated public static function __anon_25809(): Void {
     }
 
-    public static function __anon_25811(): Void {
+    @:generated public static function __anon_25811(): Void {
     }
 
-    public static function __anon_25813(): Void {
+    @:generated public static function __anon_25813(): Void {
     }
 
-    public static function __anon_25815(): Void {
+    @:generated public static function __anon_25815(): Void {
     }
 
-    public static function __anon_25817(): Void {
+    @:generated public static function __anon_25817(): Void {
     }
 
-    public static function __anon_25819(): Void {
+    @:generated public static function __anon_25819(): Void {
     }
 
-    public static function __anon_25821(): Void {
+    @:generated public static function __anon_25821(): Void {
     }
 
-    public static function __anon_25823(): Void {
+    @:generated public static function __anon_25823(): Void {
     }
 
-    public static function __anon_25825(): Void {
+    @:generated public static function __anon_25825(): Void {
     }
 
-    public static function __anon_25828(): Void {
+    @:generated public static function __anon_25828(): Void {
     }
 
-    public static function __anon_25830(): Void {
+    @:generated public static function __anon_25830(): Void {
     }
 
-    public static function __anon_25832(): Void {
+    @:generated public static function __anon_25832(): Void {
     }
 
-    public static function __anon_25834(): Void {
+    @:generated public static function __anon_25834(): Void {
     }
 
-    public static function __anon_25836(): Void {
+    @:generated public static function __anon_25836(): Void {
     }
 
-    public static function __anon_25841(): Void {
+    @:generated public static function __anon_25841(): Void {
     }
 
-    public static function __anon_25842(): Void {
+    @:generated public static function __anon_25842(): Void {
     }
 
-    public static function __anon_25844(): Void {
+    @:generated public static function __anon_25844(): Void {
     }
 
-    public static function __anon_25846(): Void {
+    @:generated public static function __anon_25846(): Void {
     }
 
-    public static function __anon_25848(): Void {
+    @:generated public static function __anon_25848(): Void {
     }
 
-    public static function __anon_25849(): Void {
+    @:generated public static function __anon_25849(): Void {
     }
 
-    public static function __anon_25851(): Void {
+    @:generated public static function __anon_25851(): Void {
     }
 
-    public static function __anon_25853(): Void {
+    @:generated public static function __anon_25853(): Void {
     }
 
-    public static function __anon_25855(): Void {
+    @:generated public static function __anon_25855(): Void {
     }
 
-    public static function __anon_25857(): Void {
+    @:generated public static function __anon_25857(): Void {
     }
 
-    public static function __anon_25859(): Void {
+    @:generated public static function __anon_25859(): Void {
     }
 
-    public static function __anon_25861(): Void {
+    @:generated public static function __anon_25861(): Void {
     }
 
-    public static function __anon_25863(): Void {
+    @:generated public static function __anon_25863(): Void {
     }
 
-    public static function __anon_25865(): Void {
+    @:generated public static function __anon_25865(): Void {
     }
 
-    public static function __anon_25867(): Void {
+    @:generated public static function __anon_25867(): Void {
     }
 
-    public static function __anon_25869(): Void {
+    @:generated public static function __anon_25869(): Void {
     }
 
-    public static function __anon_25872(): Void {
+    @:generated public static function __anon_25872(): Void {
     }
 
-    public static function __anon_25877(): Void {
+    @:generated public static function __anon_25877(): Void {
     }
 
-    public static function __anon_25878(): Void {
+    @:generated public static function __anon_25878(): Void {
     }
 
-    public static function __anon_25880(): Void {
+    @:generated public static function __anon_25880(): Void {
     }
 
-    public static function __anon_25882(): Void {
+    @:generated public static function __anon_25882(): Void {
     }
 
-    public static function __anon_25885(): Void {
+    @:generated public static function __anon_25885(): Void {
     }
 
-    public static function __anon_25887(): Void {
+    @:generated public static function __anon_25887(): Void {
     }
 
-    public static function __anon_25889(): Void {
+    @:generated public static function __anon_25889(): Void {
     }
 
-    public static function __anon_25892(): Void {
+    @:generated public static function __anon_25892(): Void {
     }
 
-    public static function __anon_25894(): Void {
+    @:generated public static function __anon_25894(): Void {
     }
 
-    public static function __anon_25896(): Void {
+    @:generated public static function __anon_25896(): Void {
     }
 
-    public static function __anon_25898(): Void {
+    @:generated public static function __anon_25898(): Void {
     }
 
-    public static function __anon_25906(): Void {
+    @:generated public static function __anon_25906(): Void {
     }
 
-    public static function __anon_25908(): Void {
+    @:generated public static function __anon_25908(): Void {
     }
 
-    public static function __anon_25915(): Void {
+    @:generated public static function __anon_25915(): Void {
     }
 
-    public static function __anon_25916(): Void {
+    @:generated public static function __anon_25916(): Void {
     }
 
-    public static function __anon_25918(): Void {
+    @:generated public static function __anon_25918(): Void {
     }
 
-    public static function __anon_25920(): Void {
+    @:generated public static function __anon_25920(): Void {
     }
 
-    public static function __anon_25924(): Void {
+    @:generated public static function __anon_25924(): Void {
     }
 }

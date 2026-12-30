@@ -17,22 +17,18 @@ enum __ClosureCtx_14269 {
 
 class TimeKeeperBot extends en.Mob {
     public static var __eclids: Array<Int> = [62306, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.TimeKeeperBot);
-
-    public var prevSprX: Float;
+    public var prevSprX: Float = 0.0;
     public var dash: OldSkill;
-    public var dashInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var dashInf: Rows.MobSkillRow;
     public var isDashing: Bool;
-    public var dashCount: Int;
+    public var dashCount: Int = 0;
     public var dashArea: tool.Area;
     public var smokebomb: OldSkill;
-    public var smokebombInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var smokebombInf: Rows.MobSkillRow;
     public var smokebombDest: tool.CPoint;
     public var wasStunned: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.dashCount = 0;
-        this.prevSprX = 0.0;
         super(lvl, x, y, "TimeKeeperBot", dmgTier, lifeTier);
         this.hei = 48.0;
         this.radius = 16.32;
@@ -42,7 +38,7 @@ class TimeKeeperBot extends en.Mob {
         this.hide(cast(this._infos.props.delay, Float));
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.TimeKeeperBot {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.TimeKeeperBot {
         var e: en.mob.TimeKeeperBot = new en.mob.TimeKeeperBot(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -631,7 +627,7 @@ class TimeKeeperBot extends en.Mob {
         if (this.onDirChange != null && this.dir != var25) {
             this.onDirChange(var25);
         }
-        this.dir = var25;
+        @:bypassAccessor this.dir = var25;
         this.dash.prepare(null);
     }
 
@@ -647,7 +643,7 @@ class TimeKeeperBot extends en.Mob {
             if (this.onDirChange != null && this.dir != var23) {
                 this.onDirChange(var23);
             }
-            this.dir = var23;
+            @:bypassAccessor this.dir = var23;
             this.dash.prepare(null);
             this.spr.get_anim().play("slashStart", null, null).setPlayRatio(1.0).stopOnLastFrame();
         } else {
@@ -678,7 +674,7 @@ class TimeKeeperBot extends en.Mob {
             if (this.onDirChange != null && this.dir != var27) {
                 this.onDirChange(var27);
             }
-            this.dir = var27;
+            @:bypassAccessor this.dir = var27;
         }
         this.wasStunned = this.wasStunned || this.affects[8].length > 0;
         if (!this.isDashing) {
@@ -1214,7 +1210,7 @@ class TimeKeeperBot extends en.Mob {
         if (this.onDirChange != null && this.dir != var18) {
             this.onDirChange(var18);
         }
-        this.dir = var18;
+        @:bypassAccessor this.dir = var18;
         this.reveal();
     }
 
@@ -1222,21 +1218,7 @@ class TimeKeeperBot extends en.Mob {
         return en.mob.TimeKeeperBot.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.TimeKeeperBot.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.prevSprX = 0.0;
-        this.dashCount = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
-
-    public static function __anon_28849(distance: __ClosureCtx_14269): Void {
+    @:generated public static function __anon_28849(distance: __ClosureCtx_14269): Void {
         if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).get_pf() != null) {
             var var4: Room;
             if ((switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; })._level == null) {
@@ -1372,7 +1354,7 @@ class TimeKeeperBot extends en.Mob {
         (switch (distance) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).dash.interrupt();
     }
 
-    public static function __anon_28852(_arg: __ClosureCtx_14269, distance: Float): Void {
+    @:generated public static function __anon_28852(_arg: __ClosureCtx_14269, distance: Float): Void {
         (switch (_arg) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).isDashing = true;
         (switch (_arg) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).get_mvWalk().hJump((switch (_arg) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).dir * (switch (_arg) { case __ClosureCtx_14269.Ctx(__param, _): __param; })[0], 0.0, cast((switch (_arg) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).dashInf.props.speed, Float), false);
         (switch (_arg) { case __ClosureCtx_14269.Ctx(_, __param): __param; }).spr.get_anim().play("slash", null, null).loop(null);

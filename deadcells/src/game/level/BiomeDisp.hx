@@ -222,11 +222,11 @@ class BiomeDisp extends LevelDisp {
                 mKind = m.kind;
                 switch (mKind) {
                     case "FireDeco":
-                        this.addFireDeco(m, cx, cy, m.xr, m.yr, null, null, null, r.flags.value & 4 != 0, m.dir, 0.5, false);
+                        this.addFireDeco(m, cx, cy, m.xr, m.yr, null, null, null, r.flags.toInt() & 4 != 0, m.dir, 0.5, false);
                     case "GodRayDeco":
-                        this.addGodRayDeco(m, cx, cy, m.xr, m.yr, null, null, null, r.flags.value & 4 != 0, m.dir, 0.5, false);
+                        this.addGodRayDeco(m, cx, cy, m.xr, m.yr, null, null, null, r.flags.toInt() & 4 != 0, m.dir, 0.5, false);
                     case "LoreDeco":
-                        this.addLoreDeco(m, cx, cy, m.xr, m.yr, null, null, null, r.flags.value & 4 != 0, m.dir, 0.5, false);
+                        this.addLoreDeco(m, cx, cy, m.xr, m.yr, null, null, null, r.flags.toInt() & 4 != 0, m.dir, 0.5, false);
                     default:
                         continue;
                 }
@@ -328,19 +328,19 @@ class BiomeDisp extends LevelDisp {
 
     public function initFlasks(sr: Room): Void {
         var var25: Dynamic;
-        var var77: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var77: Rows.ItemRow2;
         var var130: Array<String>;
         var itemsNeeded: Array<String>;
         var p: tool.FPoint;
         var m: tool.ItemMetaManager.ItemProgress;
-        var item: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String;         };
+        var item: Rows.ItemRow2;
         var rseed: Rand = new Rand(this.level.map.seed);
         rseed.initSeed(this.level.game.user.userId, null);
         var var12: String;
         var onlySkin: Bool = sr.rTemplate == "SkinningRoom";
         if (onlySkin) {
-            var var14: Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }> = ([] : Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }>);
-            for (var24 in (cast (cast (Data.item.all)) : Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }>)) {
+            var var14: Array<Rows.ItemRow2> = ([] : Array<Rows.ItemRow2>);
+            for (var24 in (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>)) {
                 var fromItem2: tool.InventItem = tool.InventItem.fromItem(var24.id, null);
                 if (fromItem2._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -597,14 +597,14 @@ class BiomeDisp extends LevelDisp {
         }
     }
 
-    public function initBossParts(sr: Room, list: Array<{ var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }>, forceDisplay: Bool = false): Void {
+    public function initBossParts(sr: Room, list: Array<Rows.MobRow>, forceDisplay: Bool = false): Void {
         var rseed: Rand = new Rand(this.level.map.seed);
         rseed.initSeed(this.level.game.user.userId, null);
         var x: Float;
         var y: Float;
         if (list == null) {
-            var var13: Array<{ var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }> = ([] : Array<{ var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }>);
-            for (var23 in (cast (cast (Data.mob.all)) : Array<{ var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }>)) {
+            var var13: Array<Rows.MobRow> = ([] : Array<Rows.MobRow>);
+            for (var23 in (cast (cast (Data.mob.all)) : Array<Rows.MobRow>)) {
                 if (var23.genTags & 1 << 2 != 0 && var23.genTags & 1 << 6 == 0 && var23.id != "AmazonTactic" && var23.id != "AmazonBrutal" && var23.id != "Collector") {
                     var13.push(var23);
                 }
@@ -2046,9 +2046,7 @@ class BiomeDisp extends LevelDisp {
                 for (i in 0...n) {
                     b = new h2d.Bitmap(waterTile.clone(), null);
                     this.level.scroller.addChildAt(b, this.waterLayer);
-                    b.posChanged = true;
                     b.x = x;
-                    b.posChanged = true;
                     b.y = y;
                     bTile2 = b.tile;
                     var var121: Float = m.width * 24 + padding * 2;
@@ -2095,12 +2093,9 @@ class BiomeDisp extends LevelDisp {
                 this.waterPools.push(bArray);
                 var bitmap: h2d.Bitmap = new h2d.Bitmap(h2d.Tile.fromColor(cast(((this.lmap.biome.waterLight == null ? Color.brightnessInt(this.level.lDisp.lmap.biome.water, 0.25) : this.lmap.biome.waterLight) : Null<Int>), Int), null, null, null, null), null);
                 this.level.scroller.addChildAt(bitmap, this.waterLayer);
-                bitmap.posChanged = true;
                 bitmap.x = x;
-                bitmap.posChanged = true;
                 bitmap.y = y;
                 bitmap.alpha = 0.1;
-                bitmap.posChanged = true;
                 bitmap.scaleX = m.width * 24;
                 for (i in 0...m.width) {
                     var rng2: Rand = this.rng;
@@ -3757,11 +3752,9 @@ class BiomeDisp extends LevelDisp {
         var hei: Int = t.height;
         if (repeat) {
             bmp.set_tileWrap(true);
-            t.innerTex.set_wrap(h3d.mat.Wrap.Repeat);
+            t.innerTex.set_wrap(h3d.mat.Data.Wrap.Repeat);
         }
-        bmp.posChanged = true;
         bmp.x = xmin * 24;
-        bmp.posChanged = true;
         bmp.y = ymin * 24;
         bmp.blendMode = blendMode;
         t.setSize((xmax - xmin) * 24, (ymax - ymin) * 24);
@@ -3910,7 +3903,7 @@ class BiomeDisp extends LevelDisp {
             var var159: LibGroup = (tileName == null ? assetsCommon.currentGroup : assetsCommon.groups.get(tileName));
             if (var159.frames.length > 1) {
                 var rpSmooth: Null<Bool> = null;
-                var rpParent: h2d.Object<Dynamic> = null;
+                var rpParent: h2d.Object = null;
                 var hSprite: HSprite = new HSprite(Assets.common, tileName, 0, null);
                 if (rpParent != null) {
                     rpParent.addChild(hSprite);
@@ -3935,9 +3928,7 @@ class BiomeDisp extends LevelDisp {
                 hsprPivot.centerFactorY = 1.0;
                 hsprPivot.usingFactor = true;
                 hsprPivot.isUndefined = false;
-                hspr.posChanged = true;
                 hspr.x = px;
-                hspr.posChanged = true;
                 hspr.y = py;
                 this.level.scroller.addChildAt(hspr, Const.DP_ROOM_BACK_DECO);
                 var setFlags: Int = 786432;
@@ -4291,7 +4282,7 @@ class BiomeDisp extends LevelDisp {
                                 for (i in 0...3) {
                                     var assetsCommon: SpriteLib = Assets.common;
                                     var randomFn: Int->Int = null;
-                                    var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                    var spriteParent:Null<h2d.Object> = null;
                                     var frameIndex = 0;
                                     if (frameIndex < 0 || !assetsCommon.groups.exists("foundryJunk") || (assetsCommon.groups.get("foundryJunk") : LibGroup).frames.length <= frameIndex) {
                                         throw "Unknown group " + "foundryJunk";
@@ -4326,9 +4317,7 @@ class BiomeDisp extends LevelDisp {
                                     {
                                         var junkX: Float = Std.int((r.x + m.cx + 3 + i) * 24) + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
                                         var junkY: Float = Std.int((r.y + m.cy + m.height) * 24) - 40;
-                                        junk.posChanged = true;
                                         junk.x = junkX;
-                                        junk.posChanged = true;
                                         junk.y = junkY;
                                     }
                                     this.level.scroller.addChildAt(junk, Const.DP_ROOM_BACK_DECO + 1);
@@ -4343,7 +4332,7 @@ class BiomeDisp extends LevelDisp {
                                         var assetsCommon2: SpriteLib = Assets.common;
                                         var var356: String = (Std.random(100) < 20 ? "foundryJunk" : "foundryRock");
                                         var randomFn: Int->Int = null;
-                                        var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                        var spriteParent:Null<h2d.Object> = null;
                                         var frameIndex = 0;
                                         if (var356 == null || frameIndex < 0 || !assetsCommon2.groups.exists(var356) || (assetsCommon2.groups.get(var356) : LibGroup).frames.length <= frameIndex) {
                                             throw "Unknown group " + var356;
@@ -4385,9 +4374,7 @@ class BiomeDisp extends LevelDisp {
                                         {
                                             var junkX: Float = Std.int((r.x + m.cx + i * 0.5) * 24.0) + Math.random() * 12.0 * (Std.random(2) * 2 - 1);
                                             var junkY: Float = Std.int((r.y + m.cy + m.height) * 24);
-                                            junk1.posChanged = true;
                                             junk1.x = junkX;
-                                            junk1.posChanged = true;
                                             junk1.y = junkY;
                                         }
                                         this.level.scroller.addChildAt(junk1, Const.DP_ROOM_BACK_DECO + 1);
@@ -4401,7 +4388,7 @@ class BiomeDisp extends LevelDisp {
                                     var var95: Null<Float> = 0.5;
                                     var var96: Null<Float> = cast 0;
                                     var defaultSmoothing:Null<Bool> = null;
-                                    var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                    var spriteParent:Null<h2d.Object> = null;
                                     if (var96 == null) {
                                         var96 = 0.0;
                                     }
@@ -4429,9 +4416,7 @@ class BiomeDisp extends LevelDisp {
                                     {
                                         var var438: Float = Std.int((r.x + m.cx + 5) * 24);
                                         var var58:Float = Std.int((r.y + m.cy) * 24);
-                                        hammerBot.posChanged = true;
                                         hammerBot.x = var438;
-                                        hammerBot.posChanged = true;
                                         hammerBot.y = var58;
                                     }
                                     this.level.scroller.addChildAt(hammerBot, Const.DP_ROOM_BACK_DECO);
@@ -4439,7 +4424,7 @@ class BiomeDisp extends LevelDisp {
                                     var var447: Null<Float> = 0.5;
                                     var var99: Null<Float> = cast 0;
                                     var defaultSmoothing:Null<Bool> = null;
-                                    var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                    var spriteParent:Null<h2d.Object> = null;
                                     if (var99 == null) {
                                         var99 = 0.0;
                                     }
@@ -4467,16 +4452,14 @@ class BiomeDisp extends LevelDisp {
                                     {
                                         var var466: Float = Std.int((r.x + m.cx + 5) * 24);
                                         var var59:Float = Std.int((r.y + m.cy) * 24);
-                                        hammerTop.posChanged = true;
                                         hammerTop.x = var466;
-                                        hammerTop.posChanged = true;
                                         hammerTop.y = var59;
                                     }
                                     this.level.scroller.addChildAt(hammerTop, Const.DP_ROOM_BACK_DECO);
                                     var var474: Null<Float> = 0.5;
                                     var var104: Null<Float> = cast 1;
                                     var defaultSmoothing:Null<Bool> = null;
-                                    var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                    var spriteParent:Null<h2d.Object> = null;
                                     if (var104 == null) {
                                         var104 = 0.0;
                                     }
@@ -4495,9 +4478,7 @@ class BiomeDisp extends LevelDisp {
                                     if (defaultSmoothing != null) {
                                         light2.smooth = defaultSmoothing;
                                     }
-                                    light2.posChanged = true;
                                     light2.x = px;
-                                    light2.posChanged = true;
                                     light2.y = py;
                                     light2.alpha = 0.0;
                                     light2.blendMode = h2d.BlendMode.Add;
@@ -4544,7 +4525,6 @@ class BiomeDisp extends LevelDisp {
                                         hammerTop.rawTile.dx = var111.x;
                                         hammerTop.rawTile.dy = var111.y;
                                         var var542: Float = var57 - (hammerTop.rawTile.height >> 1);
-                                        hammerTop.posChanged = true;
                                         hammerTop.y = var542;
                                     }
                                     {
@@ -4589,7 +4569,6 @@ class BiomeDisp extends LevelDisp {
                                         hammerTop.rawTile.dx = var555.x;
                                         hammerTop.rawTile.dy = var555.y;
                                         var var604: Float = var57 + hammerTop.rawTile.height;
-                                        hammerBot.posChanged = true;
                                         hammerBot.y = var604;
                                     }
                                     var isAscending = false;
@@ -4697,7 +4676,6 @@ class BiomeDisp extends LevelDisp {
                                                     }
                                                     var var88: HSprite = hammerTop;
                                                     var var95: Float = var88.y - speedUp * this.tmod;
-                                                    var88.posChanged = true;
                                                     var88.y = var95;
                                                     var y2: Float = hammerTop.y;
                                                     var var153: Float;
@@ -4709,7 +4687,6 @@ class BiomeDisp extends LevelDisp {
                                                         var y3: Float = hammerTop.y;
                                                         refreshHammerTop();
                                                         var var321: Float = y3 + hammerTop.rawTile.height;
-                                                        hammerBot.posChanged = true;
                                                         hammerBot.y = var321;
                                                     }
                                                     var var327: Float = speedUp;
@@ -4724,7 +4701,6 @@ class BiomeDisp extends LevelDisp {
                                                     var y4: Float = var353.y;
                                                     var var360: Float = (stopBot ? 2.0 : speedDown);
                                                     var var367: Float = y4 + var360 * this.tmod;
-                                                    var353.posChanged = true;
                                                     var353.y = var367;
                                                     var y5: Float = hammerTop.y;
                                                     refreshHammerTop();
@@ -4744,7 +4720,6 @@ class BiomeDisp extends LevelDisp {
                                                             var var807: Int = var695 - hammerBot.rawTile.height;
                                                             var var808: Int = offsetY;
                                                             var topY:Float = var807 + var808;
-                                                            hammerTop.posChanged = true;
                                                             hammerTop.y = topY;
                                                         }
                                                         var cd3: Cooldown = this.cd;
@@ -4756,7 +4731,6 @@ class BiomeDisp extends LevelDisp {
                                                         var y6: Float = hammerTop.y;
                                                         refreshHammerTop();
                                                         var var948: Float = y6 + hammerTop.rawTile.height;
-                                                        hammerBot.posChanged = true;
                                                         hammerBot.y = var948;
                                                         var y7: Float = hammerBot.y;
                                                         refreshHammerBot();
@@ -4769,14 +4743,13 @@ class BiomeDisp extends LevelDisp {
                                                                 refreshHammerBot();
                                                                 var rawTileHeight: Int = hammerBot.rawTile.height;
                                                                 var botY:Float = var9 - rawTileHeight;
-                                                                hammerBot.posChanged = true;
                                                                 hammerBot.y = botY;
                                                             }
                                                             var dur: Float = 1.0 + Math.random();
                                                             var pxTw: Tweenie = __a0.tw;
                                                             var _tween: Tween = Tweenie.inlineL357(pxTw, function(): Dynamic { return light2.alpha; }, function(__a0: Dynamic): Void { light2.alpha = cast(__a0, Float); }, cast 1, 0.0, dur * 1000.0);
                                                             var pxTw2: Tweenie = __a0.tw;
-                                                            _tween = Tweenie.inlineL357(pxTw2, function(): Dynamic { return lightHammer.shader.intensity__; }, function(__a0: Dynamic): Void { lightHammer.shader.intensity__ = cast(__a0, Float); }, 1.5, 0.0, dur * 1000.0);
+                                                            _tween = Tweenie.inlineL357(pxTw2, function(): Dynamic { return lightHammer.shader.intensity; }, function(__a0: Dynamic): Void { lightHammer.shader.intensity = cast(__a0, Float); }, 1.5, 0.0, dur * 1000.0);
                                                             var levelViewport: Viewport = this.level.viewport;
                                                             var var1191: Float = px - levelViewport.x;
                                                             var var64: Bool;
@@ -4794,17 +4767,17 @@ class BiomeDisp extends LevelDisp {
                                                                         junk = junks[var9];
                                                                         var9++;
                                                                         if (junk.dir == -1 && junk.hs.x - junk.minX < 10.0) {
-                                                                            junk.dir = 1;
+                                                                            @:bypassAccessor junk.dir = 1;
                                                                         } else {
                                                                             if (junk.dir == 1 && junk.maxX - junk.hs.x < 10.0) {
-                                                                                junk.dir = -1;
+                                                                                @:bypassAccessor junk.dir = -1;
                                                                             }
                                                                         }
                                                                         var junkDir2: Float = junk.dir;
                                                                         var random2: Float = Math.random();
                                                                         junk.dx = junkDir2 * random2;
                                                                         var random3: Int = Std.random(2);
-                                                                        junk.dir = random3 * 2 - 1;
+                                                                        @:bypassAccessor junk.dir = random3 * 2 - 1;
                                                                         junk.dy = -(1.5 + Math.random() * 1.5);
                                                                         junk.speedY = 0.2 + Math.random() * 0.09999999999999998;
                                                                     }
@@ -4839,16 +4812,12 @@ class BiomeDisp extends LevelDisp {
                                                 junk = junks[var1481];
                                                 var1481++;
                                                 var junkHs: HSprite = junk.hs;
-                                                junkHs.posChanged = true;
-                                                var var1494: Float = junkHs.x + junk.dx * __a0.tmod;
-                                                junkHs.x = var1494;
+                                                junkHs.x = junkHs.x + junk.dx * __a0.tmod;
                                                 var junkDx: Float = junk.dx;
                                                 var var1498: Float = Math.pow(0.9, __a0.tmod);
                                                 junk.dx = junkDx * var1498;
                                                 var junkHs2: HSprite = junk.hs;
-                                                junkHs2.posChanged = true;
-                                                var var1506: Float = junkHs2.y + junk.dy * __a0.tmod;
-                                                junkHs2.y = var1506;
+                                                junkHs2.y = junkHs2.y + junk.dy * __a0.tmod;
                                                 var var1511: Float = junk.dy + junk.speedY * __a0.tmod;
                                                 junk.dy = var1511;
                                                 var hsY: Float = junk.hs.y;
@@ -4856,7 +4825,6 @@ class BiomeDisp extends LevelDisp {
                                                     junk.dx = 0.0;
                                                     junk.dy = 0.0;
                                                     var junkHs4: HSprite = junk.hs;
-                                                    junkHs4.posChanged = true;
                                                     junkHs4.y = junk.baseY;
                                                 }
                                             }
@@ -4866,7 +4834,7 @@ class BiomeDisp extends LevelDisp {
                                 var var628: Null<Float> = 0.5;
                                 var var629: Null<Float> = cast 1;
                                 var defaultSmoothing:Null<Bool> = null;
-                                var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                var spriteParent:Null<h2d.Object> = null;
                                 if (var629 == null) {
                                     var629 = 0.0;
                                 }
@@ -4887,9 +4855,7 @@ class BiomeDisp extends LevelDisp {
                                 }
                                 var sprLight: HSprite = hSprite;
                                 sprLight.alpha = 0.5;
-                                sprLight.posChanged = true;
                                 sprLight.x = px;
-                                sprLight.posChanged = true;
                                 sprLight.y = py;
                                 sprLight.blendMode = h2d.BlendMode.Add;
                                 var lightHoven1: PointLight = super.addLight(px - 24, py - 96, lightColor, 6.0, 0.0, null, null);
@@ -4898,7 +4864,7 @@ class BiomeDisp extends LevelDisp {
                                 var var659: Null<Float> = 0.5;
                                 var var660: Null<Float> = cast 1;
                                 var defaultSmoothing:Null<Bool> = null;
-                                var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                var spriteParent:Null<h2d.Object> = null;
                                 if (var660 == null) {
                                     var660 = 0.0;
                                 }
@@ -4965,9 +4931,7 @@ class BiomeDisp extends LevelDisp {
                                     bellow.rawTile.dx = var694.x;
                                     bellow.rawTile.dy = var694.y;
                                     var bellowX:Float = var94 + (bellow.rawTile.width >> 1);
-                                    bellow.posChanged = true;
                                     bellow.x = bellowX;
-                                    bellow.posChanged = true;
                                     bellow.y = py - 96 + 3;
                                 }
                                 this.level.scroller.addChildAt(bellow, Const.DP_ROOM_BACK_DECO);
@@ -4975,7 +4939,7 @@ class BiomeDisp extends LevelDisp {
                                 var var750: Null<Float> = 0.5;
                                 var var751: Null<Float> = cast 1;
                                 var defaultSmoothing:Null<Bool> = null;
-                                var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                var spriteParent:Null<h2d.Object> = null;
                                 if (var751 == null) {
                                     var751 = 0.0;
                                 }
@@ -5062,7 +5026,6 @@ class BiomeDisp extends LevelDisp {
                                                 }
                                                 var var70: HSprite = bellow;
                                                 var var79: Float = var70.scaleY + speedUp1 * this.tmod;
-                                                var70.posChanged = true;
                                                 var70.scaleY = var79;
                                                 var var83: Float = speedUp1;
                                                 if (var83 < 0.0) {
@@ -5079,13 +5042,11 @@ class BiomeDisp extends LevelDisp {
                                                 }
                                                 var var142: HSprite = bellow;
                                                 var var153: Float = var142.scaleY - speedDown1 * this.tmod;
-                                                var142.posChanged = true;
                                                 var142.scaleY = var153;
                                                 var scaleY2: Float = bellow.scaleY;
                                                 if (scaleY2 <= 0.2) {
                                                     sfxOutDone = false;
                                                     isAscending1 = true;
-                                                    bellow.posChanged = true;
                                                     bellow.scaleY = 0.2;
                                                     speedUp1 = 0.03;
                                                     var cd3: Cooldown = this.cd;
@@ -5109,17 +5070,15 @@ class BiomeDisp extends LevelDisp {
                                                 speedDown1 += speedDt * this.tmod;
                                             }
                                             hSprite.alpha = 1.2 - bellow.scaleY * 0.75;
-                                            lightHoven1.shader.intensity__ = hSprite.alpha;
-                                            lightHoven2.shader.intensity__ = hSprite.alpha;
+                                            lightHoven1.shader.intensity = hSprite.alpha;
+                                            lightHoven2.shader.intensity = hSprite.alpha;
                                             var x2: Float = bellow.x;
                                             var y2: Float = bellow.y;
                                             var scaleY3: Float = bellow.scaleY;
                                             var var322: Float;
                                             refreshBellow();
                                             var var355: Float = y2 - scaleY3 * bellow.rawTile.height;
-                                            topBellow.posChanged = true;
                                             topBellow.x = x2;
-                                            topBellow.posChanged = true;
                                             topBellow.y = var355;
                                         }
                                     }), null, null);
@@ -5128,7 +5087,7 @@ class BiomeDisp extends LevelDisp {
                                 var var800: Null<Float> = 0.5;
                                 var var801: Null<Float> = cast 1;
                                 var defaultSmoothing:Null<Bool> = null;
-                                var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                var spriteParent:Null<h2d.Object> = null;
                                 if (var801 == null) {
                                     var801 = 0.0;
                                 }
@@ -5148,16 +5107,14 @@ class BiomeDisp extends LevelDisp {
                                     foundry.smooth = defaultSmoothing;
                                 }
                                 foundry.blendMode = h2d.BlendMode.None;
-                                foundry.posChanged = true;
                                 foundry.x = px;
-                                foundry.posChanged = true;
                                 foundry.y = py;
                                 (cast foundry.addShader(new NormalMap(foundry.lib.getNormalMapFromSprite(foundry))) : NormalMap);
                                 (cast foundry.addShader(new GlowKey(colorsData)) : GlowKey);
                                 this.applyLayerConf(foundry, "MainBackProps");
                                 this.level.scroller.addChildAt(foundry, Const.DP_ROOM_BACK_DECO);
                                 var defaultSmoothing:Null<Bool> = null;
-                                var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                var spriteParent:Null<h2d.Object> = null;
                                 var hSprite2: HSprite = new HSprite(Assets.common, "foundryCellsContainer", 0);
                                 if (spriteParent != null) {
                                     spriteParent.addChild(hSprite2);
@@ -5172,9 +5129,7 @@ class BiomeDisp extends LevelDisp {
                                 }
                                 var cellsContainer: HSprite = hSprite2;
                                 cellsContainer.blendMode = h2d.BlendMode.None;
-                                cellsContainer.posChanged = true;
                                 cellsContainer.x = px - 108.0 - 4.0;
-                                cellsContainer.posChanged = true;
                                 cellsContainer.y = py - 204.0;
                                 (cast cellsContainer.addShader(new NormalMap(cellsContainer.lib.getNormalMapFromSprite(cellsContainer))) : NormalMap);
                                 this.applyLayerConf(cellsContainer, "MainBackProps");
@@ -5183,7 +5138,7 @@ class BiomeDisp extends LevelDisp {
                                     var var855: Null<Float> = 0.5;
                                     var var856:Null<Float> = 0.5;
                                     var defaultSmoothing:Null<Bool> = null;
-                                    var spriteParent:Null<h2d.Object<Dynamic>> = null;
+                                    var spriteParent:Null<h2d.Object> = null;
                                     if (var856 == null) {
                                         var856 = 0.0;
                                     }
@@ -5207,9 +5162,7 @@ class BiomeDisp extends LevelDisp {
                                     }
                                     {
                                         var var57 = 0.5 + Math.random() * 0.25;
-                                        cell1.posChanged = true;
                                         cell1.scaleX = var57;
-                                        cell1.posChanged = true;
                                         cell1.scaleY = var57;
                                     }
                                     {
@@ -5253,11 +5206,7 @@ class BiomeDisp extends LevelDisp {
                                         }
                                         cell1.rawTile.dx = var904.x;
                                         cell1.rawTile.dy = var904.y;
-                                        cell1.posChanged = true;
-                                        var cell1RawTile5: h2d.Tile = cell1.rawTile;
-                                        var rawTileWidth5: Float = cell1RawTile5.width;
-                                        var cell1ScaleX: Float = cell1.scaleX;
-                                        cell1.y = cellY - rawTileWidth5 * cell1ScaleX * 0.5;
+                                        cell1.y = cellY - cell1.rawTile.width * cell1.scaleX * 0.5;
                                     }
                                     var level4: pr.Level = this.level;
                                     level4.scroller.addChildAt(cell1, Const.DP_ROOM_BACK_DECO);
@@ -5273,13 +5222,11 @@ class BiomeDisp extends LevelDisp {
                                         var hs2: HSprite = cells[i].hs;
                                         var cellsContainerX: Float = cellsContainer.x;
                                         var var1006: Float = cellsContainerX + 40.8;
-                                        hs2.posChanged = true;
                                         hs2.x = var1006;
                                         var hs3: HSprite = cells[i].hs;
                                         var cellsContainerY: Float = cellsContainer.y;
                                         var var1016: Float = cellsContainerY + 44.400000000000006 - cellOffY;
                                         var nextY = var1016 + cellOffY*2.0*(i / cells.length) + Math.random()*3.0*(Std.random(2)*2-1);
-                                        hs3.posChanged = true;
                                         hs3.y = nextY;
                                         cells[i].baseY = cells[i].hs.y;
                                     }
@@ -5296,20 +5243,15 @@ class BiomeDisp extends LevelDisp {
                                         var cScale: Float = c.scale;
                                         var var20: Float = Math.sin(Std.int(effectTime) / c.speedX);
                                         var var23: Float = cScale + var20 * 0.1;
-                                        cHs.posChanged = true;
                                         cHs.scaleX = var23;
-                                        cHs.posChanged = true;
                                         cHs.scaleY = var23;
                                         var cHs2: HSprite = c.hs;
-                                        cHs2.posChanged = true;
-                                        var var31: Float = cHs2.y + c.dy * __a0.tmod;
-                                        cHs2.y = var31;
+                                        cHs2.y = cHs2.y + c.dy * __a0.tmod;
                                         c.dy += 0.3 * __a0.tmod;
                                         var hsY: Float = c.hs.y;
                                         if (c.baseY < hsY) {
                                             c.dy = 0.0;
                                             var cHs3: HSprite = c.hs;
-                                            cHs3.posChanged = true;
                                             cHs3.y = c.baseY;
                                         }
                                         var cHs4: HSprite = c.hs;
@@ -5317,7 +5259,6 @@ class BiomeDisp extends LevelDisp {
                                         var x2: Float = cellsContainer.x;
                                         var var51: Float = Math.cos(Std.int(cellsContainerFtime) / c.speedX);
                                         var var53: Float = x2 + (var51 * c.rangeX + 1.7) * 24.0;
-                                        cHs4.posChanged = true;
                                         cHs4.x = var53;
                                     }
                                 }), null, null);
@@ -5923,7 +5864,6 @@ class BiomeDisp extends LevelDisp {
                 var88 = __cx6;
                 var var95: Float;
                 var95 = var88.y - __cx16[0] * __cx19.tmod;
-                var88.posChanged = true;
                 var88.y = var95;
                 var y2: Float;
                 y2 = __cx6.y;
@@ -6141,7 +6081,6 @@ class BiomeDisp extends LevelDisp {
                     __cx6.rawTile.dy = var235.y;
                     var var321: Float;
                     var321 = y3 + __cx6.rawTile.height;
-                    __cx5.posChanged = true;
                     __cx5.y = var321;
                 }
                 var var327: Float;
@@ -6176,7 +6115,6 @@ class BiomeDisp extends LevelDisp {
                 var var360: Float = ((0 : UInt) < (var355.length : UInt) && cast(var355[0], Bool) ? 2.0 : __cx17[0]);
                 var var367: Float;
                 var367 = y4 + var360 * __cx19.tmod;
-                var353.posChanged = true;
                 var353.y = var367;
                 var y5: Float;
                 y5 = __cx6.y;
@@ -6648,7 +6586,6 @@ class BiomeDisp extends LevelDisp {
                     var807 = var695 - __cx5.rawTile.height;
                     var var808: Int;
                     var808 = __cx12;
-                    __cx6.posChanged = true;
                     __cx6.y = var807 + var808;
                     var cd3: Cooldown;
                     cd3 = __cx19.cd;
@@ -6804,7 +6741,6 @@ class BiomeDisp extends LevelDisp {
                     __cx6.rawTile.dy = var883.y;
                     var var948: Float;
                     var948 = y6 + __cx6.rawTile.height;
-                    __cx5.posChanged = true;
                     __cx5.y = var948;
                     var y7: Float;
                     y7 = __cx5.y;
@@ -7064,7 +7000,6 @@ class BiomeDisp extends LevelDisp {
                         __cx5.rawTile.dy = var1075.y;
                         var rawTileHeight: Int;
                         rawTileHeight = __cx5.rawTile.height;
-                        __cx5.posChanged = true;
                         __cx5.y = var9 - rawTileHeight;
                         var dur: Float;
                         dur = 1.0 + Math.random();
@@ -7088,7 +7023,7 @@ class BiomeDisp extends LevelDisp {
 
                         
 
-                        _tween = Tweenie.inlineL357(pxTw2, function(): Dynamic { return __cx13.shader.intensity__; }, function(px: Dynamic): Void { __cx13.shader.intensity__ = cast(px, Float); }, 1.5, 0.0, dur * 1000.0);
+                        _tween = Tweenie.inlineL357(pxTw2, function(): Dynamic { return __cx13.shader.intensity; }, function(px: Dynamic): Void { __cx13.shader.intensity = cast(px, Float); }, 1.5, 0.0, dur * 1000.0);
                         var levelViewport: Viewport;
                         levelViewport = __cx19.level.viewport;
                         var var1191: Float;
@@ -7120,10 +7055,10 @@ class BiomeDisp extends LevelDisp {
                                 }
                                 var9++;
                                 if (junk.dir == -1 && junk.hs.x - junk.minX < 10.0) {
-                                    junk.dir = 1;
+                                    @:bypassAccessor junk.dir = 1;
                                 } else {
                                     if (junk.dir == 1 && junk.maxX - junk.hs.x < 10.0) {
-                                        junk.dir = -1;
+                                        @:bypassAccessor junk.dir = -1;
                                     }
                                 }
                                 var junkDir: Int;
@@ -7135,7 +7070,7 @@ class BiomeDisp extends LevelDisp {
                                 junk.dx = junkDir2 * random2;
                                 var random3: Int;
                                 random3 = Std.random(2);
-                                junk.dir = random3 * 2 - 1;
+                                @:bypassAccessor junk.dir = random3 * 2 - 1;
                                 var random4: Float;
                                 random4 = Math.random();
                                 junk.dy = -(1.5 + random4 * 1.5);
@@ -7512,7 +7447,6 @@ class BiomeDisp extends LevelDisp {
                 junk.dx = 0.0;
                 junk.dy = 0.0;
                 var junkHs4: HSprite = junk.hs;
-                junkHs4.posChanged = true;
                 junkHs4.y = junk.baseY;
             }
         }
@@ -7535,7 +7469,6 @@ class BiomeDisp extends LevelDisp {
                 var70 = __cx7;
                 var var79: Float;
                 var79 = var70.scaleY + __cx10[0] * __cx3.tmod;
-                var70.posChanged = true;
                 var70.scaleY = var79;
                 var var83: Float;
                 var83 = __cx10[0];
@@ -7570,7 +7503,6 @@ class BiomeDisp extends LevelDisp {
                 var142 = __cx7;
                 var var153: Float;
                 var153 = var142.scaleY - __cx11[0] * __cx3.tmod;
-                var142.posChanged = true;
                 var142.scaleY = var153;
                 var scaleY2: Float;
                 scaleY2 = __cx7.scaleY;
@@ -7581,7 +7513,6 @@ class BiomeDisp extends LevelDisp {
                     var var163: Array<Dynamic>;
                     var163 = __cx9;
                     var163[0] = true;
-                    __cx7.posChanged = true;
                     __cx7.scaleY = 0.2;
                     var var172: Array<Float>;
                     var172 = __cx10;
@@ -7619,8 +7550,8 @@ class BiomeDisp extends LevelDisp {
                 var252[0] = var257 + var258 * var259.tmod;
             }
             __cx4.alpha = 1.2 - __cx7.scaleY * 0.75;
-            __cx5.shader.intensity__ = __cx4.alpha;
-            __cx6.shader.intensity__ = __cx4.alpha;
+            __cx5.shader.intensity = __cx4.alpha;
+            __cx6.shader.intensity = __cx4.alpha;
             var x2: Float = __cx7.x;
             var y2: Float = __cx7.y;
             var scaleY3: Float = __cx7.scaleY;
@@ -7767,9 +7698,7 @@ class BiomeDisp extends LevelDisp {
             __cx7.rawTile.dx = var48.x;
             __cx7.rawTile.dy = var48.y;
             var var355: Float = y2 - scaleY3 * __cx7.rawTile.height;
-            __cx8.posChanged = true;
             __cx8.x = x2;
-            __cx8.posChanged = true;
             __cx8.y = var355;
         }
     }
@@ -7787,9 +7716,7 @@ class BiomeDisp extends LevelDisp {
             var cScale: Float = c.scale;
             var var20: Float = Math.sin(Std.int(cellsContainer.ftime) / c.speedX);
             var var23: Float = cScale + var20 * 0.1;
-            cHs.posChanged = true;
             cHs.scaleX = var23;
-            cHs.posChanged = true;
             cHs.scaleY = var23;
             var cHs2: HSprite = c.hs;
             cHs2.posChanged = true;
@@ -7801,7 +7728,6 @@ class BiomeDisp extends LevelDisp {
             if (c.baseY < hsY) {
                 c.dy = 0.0;
                 var cHs3: HSprite = c.hs;
-                cHs3.posChanged = true;
                 cHs3.y = c.baseY;
             }
             var cHs4: HSprite = c.hs;
@@ -7809,7 +7735,6 @@ class BiomeDisp extends LevelDisp {
             var x2: Float = __cx1.x;
             var var51: Float = Math.cos(Std.int(cellsContainerFtime) / c.speedX);
             var var53: Float = var51 * c.rangeX;
-            cHs4.posChanged = true;
             cHs4.x = x2 + (var53 + 1.7) * 24.0;
         }
     }

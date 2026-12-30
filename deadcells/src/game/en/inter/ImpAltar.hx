@@ -11,9 +11,7 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 class ImpAltar extends en.Interactive {
     public static var __eclids: Array<Int> = [59559, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ImpAltar);
-
-    public var isActivated: Bool;
+    @:s public var isActivated: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
@@ -33,7 +31,7 @@ class ImpAltar extends en.Interactive {
     public function activateLight(): Void {
         var __dcNs: Null<Bool> = null;
         var loreAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Lore);
-        var spr2: h2d.Object<Dynamic> = this.spr;
+        var spr2: h2d.Object = this.spr;
         var lightSpr: HSprite = new HSprite(loreAtlas, "RoR_impAltar_light", 0, null);
         if (spr2 != null) {
             spr2.addChild(lightSpr);
@@ -51,12 +49,8 @@ class ImpAltar extends en.Interactive {
         lightSprPivot2.centerFactorY = 1.0;
         lightSprPivot2.usingFactor = true;
         lightSprPivot2.isUndefined = false;
-        lightSpr.posChanged = true;
-        var var29: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        lightSpr.x = var29;
-        lightSpr.posChanged = true;
-        var var36: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        lightSpr.y = var36;
+        lightSpr.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        lightSpr.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         this._level.scroller.addChildAt(lightSpr, Const.DP_ROOM_MAIN);
     }
 
@@ -140,33 +134,4 @@ class ImpAltar extends en.Interactive {
         return en.inter.ImpAltar.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.ImpAltar.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isActivated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isActivated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ImpAltar.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isActivated = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

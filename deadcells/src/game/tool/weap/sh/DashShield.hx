@@ -675,7 +675,7 @@ class DashShield extends tool.weap.BaseShield {
                                                 var51 = owner7._level.map;
                                             }
                                             if (var894 >= 0 && var894 < var51.wid && var907 >= 0 && var907 < var51.hei) {
-                                                var970 = var51.collisions;
+                                                var970 = cast var51.collisions;
                                                 var971 = var51.wid;
                                                 var973 = var894 + var907 * var971;
                                                 var975 = var970[var973];
@@ -708,7 +708,7 @@ class DashShield extends tool.weap.BaseShield {
                                         var51 = owner7._level.map;
                                     }
                                     if (var894 >= 0 && var894 < var51.wid && var907 >= 0 && var907 < var51.hei) {
-                                        var970 = var51.collisions;
+                                        var970 = cast var51.collisions;
                                         var971 = var51.wid;
                                         var973 = var894 + var907 * var971;
                                         var975 = var970[var973];
@@ -772,7 +772,7 @@ class DashShield extends tool.weap.BaseShield {
                                                     var63 = owner7._level.map;
                                                 }
                                                 if (var916 >= 0 && var916 < var63.wid && var929 >= 0 && var929 < var63.hei) {
-                                                    var1078 = var63.collisions;
+                                                    var1078 = cast var63.collisions;
                                                     var1079 = var63.wid;
                                                     var1081 = var916 + var929 * var1079;
                                                     var1083 = var1078[var1081];
@@ -805,7 +805,7 @@ class DashShield extends tool.weap.BaseShield {
                                             var63 = owner7._level.map;
                                         }
                                         if (var916 >= 0 && var916 < var63.wid && var929 >= 0 && var929 < var63.hei) {
-                                            var1078 = var63.collisions;
+                                            var1078 = cast var63.collisions;
                                             var1079 = var63.wid;
                                             var1081 = var916 + var929 * var1079;
                                             var1083 = var1078[var1081];
@@ -919,7 +919,7 @@ class DashShield extends tool.weap.BaseShield {
                                                             var1203 = owner7._level.map;
                                                         }
                                                         if (var74 >= 0 && var74 < var1203.wid && var1168 >= 0 && var1168 < var1203.hei) {
-                                                            var1209 = var1203.collisions;
+                                                            var1209 = cast var1203.collisions;
                                                             var1210 = var1203.wid;
                                                             var1212 = var74 + var1168 * var1210;
                                                             var1214 = var1209[var1212];
@@ -952,7 +952,7 @@ class DashShield extends tool.weap.BaseShield {
                                                     var1203 = owner7._level.map;
                                                 }
                                                 if (var74 >= 0 && var74 < var1203.wid && var1168 >= 0 && var1168 < var1203.hei) {
-                                                    var1209 = var1203.collisions;
+                                                    var1209 = cast var1203.collisions;
                                                     var1210 = var1203.wid;
                                                     var1212 = var74 + var1168 * var1210;
                                                     var1214 = var1209[var1212];
@@ -1030,7 +1030,7 @@ class DashShield extends tool.weap.BaseShield {
                                                             var1322 = owner7._level.map;
                                                         }
                                                         if (var1284 >= 0 && var1284 < var1322.wid && var74 >= 0 && var74 < var1322.hei) {
-                                                            var1328 = var1322.collisions;
+                                                            var1328 = cast var1322.collisions;
                                                             var1329 = var1322.wid;
                                                             var1331 = var1284 + var74 * var1329;
                                                             var1333 = var1328[var1331];
@@ -1063,7 +1063,7 @@ class DashShield extends tool.weap.BaseShield {
                                                     var1322 = owner7._level.map;
                                                 }
                                                 if (var1284 >= 0 && var1284 < var1322.wid && var74 >= 0 && var74 < var1322.hei) {
-                                                    var1328 = var1322.collisions;
+                                                    var1328 = cast var1322.collisions;
                                                     var1329 = var1322.wid;
                                                     var1331 = var1284 + var74 * var1329;
                                                     var1333 = var1328[var1331];
@@ -1235,12 +1235,12 @@ class DashShield extends tool.weap.BaseShield {
                         var1472 = var1470 / 1000.0;
                         var get2: Dynamic;
                         get2 = ownerCd2.fastCheck.get(var1460);
-                        var var88: tool.Cooldown.CdInst;
+                        var var88: tool.Cooldown.ToolCdInst;
                         var88 = get2;
                         if (var88 == null || !(var1472 < var88.frames) || !false) {
                             if (var1472 <= 0.0 && var88 != null) {
                                 if (var88 != null) {
-                                    var cdList2: Array<tool.Cooldown.CdInst>;
+                                    var cdList2: Array<tool.Cooldown.ToolCdInst>;
                                     cdList2 = cast ownerCd2.cdList;
                                     ownerCd2.cdList.remove(var88);
                                     var88.frames = 0.0;
@@ -1250,8 +1250,8 @@ class DashShield extends tool.weap.BaseShield {
                                 if (var88 != null) {
                                     var88.frames = var1472;
                                 } else {
-                                    var cdInst: tool.Cooldown.CdInst;
-                                    cdInst = new tool.Cooldown.CdInst(var1460, var1472);
+                                    var cdInst: tool.Cooldown.ToolCdInst;
+                                    cdInst = new tool.Cooldown.ToolCdInst(var1460, var1472);
                                     ownerCd2.fastCheck.set(var1460, cdInst);
                                     ownerCd2.cdList.push(cdInst);
                                 }
@@ -1755,7 +1755,7 @@ class DashShield extends tool.weap.BaseShield {
             this.owner._level.fx.chargeCaster(this.owner, ratio, 16411901);
             if (ratio >= 1.0) {
                 this.hasDashCharged = true;
-                this.dashMul = cast((cast Data.affix.byId.get("ChargedDash") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.multiplier, Float);
+                this.dashMul = cast((cast Data.affix.byId.get("ChargedDash") : Rows.AffixRow).props.multiplier, Float);
                 this.fxColor = 16411901;
                 var owner3: en.Hero;
                 var owner3 = this.owner;

@@ -5,15 +5,12 @@ import libs.heaps.slib.assets.Atlas;
 
 class TrainingBossDoor extends en.inter.exit.BgDoor {
     public static var __eclids: Array<Int> = [57104, 20446, 52268, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.exit.TrainingBossDoor);
-
     public var bossKind: String;
     public var bossName: String;
     public var doorName: String;
-    public var customBossName: Bool;
+    public var customBossName: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int, destLevel: String, _destName: String, _destColor: Null<Int>, shouldServeAsTp: Null<Bool>, bossKind: String, bossName: String, doorName: String, customBossName: Bool = false) {
-        this.customBossName = false;
         super(lvl, x, y, destLevel, _destName, _destColor, shouldServeAsTp);
         this.bossKind = bossKind;
         this.bossName = bossName;
@@ -95,16 +92,4 @@ class TrainingBossDoor extends en.inter.exit.BgDoor {
         return en.inter.exit.TrainingBossDoor.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.exit.TrainingBossDoor.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.customBossName = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

@@ -4,8 +4,7 @@ package en.mob.boss.giant;
 import tool.skill.OldSkill;
 import libs.RandDeck;
 class SecondaryHand extends en.mob.boss.giant.HandBase {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.giant.SecondaryHand);
-    public static function create(giant: en.mob.boss.Giant, right: Bool, damageTier: Int, lifeTier: Int): en.mob.boss.giant.SecondaryHand {
+    @:generated public static function create(giant: en.mob.boss.Giant, right: Bool, damageTier: Int, lifeTier: Int): en.mob.boss.giant.SecondaryHand {
         var e: en.mob.boss.giant.SecondaryHand = new en.mob.boss.giant.SecondaryHand(giant, right, damageTier, lifeTier);
         e.init();
         return e;
@@ -15,7 +14,7 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
         super(giant, right, damageTier, lifeTier);
     }
 
-    public static var __eclids: Array<Int> = [43595, 44164, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [43595, 44164, 32068, 38538];
 
     public override function get_idleX(): Float {
         return (this.giant.combatZoneCXMid + 0.5 + (this.right ? 12 : -12)) * 24.0;
@@ -83,7 +82,7 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
         return false;
     }
 
-    public override function doSuperCharge(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, atk: tool.skill.OldMobSkill): Void {
+    public override function doSuperCharge(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
         var var4: en.mob.boss.giant.Hand;
         if (this.right) {
             var4 = this.giant.rightHand;
@@ -98,7 +97,7 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
         atk.playReleaseSfx(null, null);
     }
 
-    public override function doBulletHell(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, atk: tool.skill.OldMobSkill): Void {
+    public override function doBulletHell(inf: Rows.MobSkillRow, atk: tool.skill.OldMobSkill): Void {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1086324736, inf.lockAiAfter * this.cd.baseFps, false);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
@@ -195,10 +194,6 @@ class SecondaryHand extends en.mob.boss.giant.HandBase {
         }
         super.setAction(newAction);
         return newAction;
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.boss.giant.SecondaryHand.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

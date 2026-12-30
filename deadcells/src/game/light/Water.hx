@@ -10,7 +10,7 @@ class Water extends DeferredSprite {
     public var stepSize: Int;
     public var shader: SSReflection;
 
-    public function new(p: h2d.Object<Dynamic>) {
+    public function new(p: h2d.Object) {
         this.stepSize = 24;
         super(p);
         this.groups = Water.GROUP;
@@ -19,9 +19,9 @@ class Water extends DeferredSprite {
 
     public override function sync(ctx: h2d.RenderContext): Void {
         super.sync(ctx);
-        this.shader.time__ = pr.Game.ME.ftime / hxd.Timer.wantedFPS;
+        this.shader.time = pr.Game.ME.ftime / hxd.Timer.wantedFPS;
         if (this.lightedLayers != null) {
-            this.shader.stepSize__ = this.stepSize / this.lightedLayers.maxHei;
+            this.shader.stepSize = this.stepSize / this.lightedLayers.maxHei;
         }
     }
 }

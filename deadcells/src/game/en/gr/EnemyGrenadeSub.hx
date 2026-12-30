@@ -8,8 +8,6 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class EnemyGrenadeSub extends en.Grenade {
     public static var __eclids: Array<Int> = [42100, 27931, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.gr.EnemyGrenadeSub);
-
     public var glow: HSprite;
 
     public function new(e: Entity) {
@@ -20,7 +18,7 @@ class EnemyGrenadeSub extends en.Grenade {
         super.initGfx();
         this.spr.set(null, "ennemyGrenade");
         this.sprScaleX = this.sprScaleY = 0.7;
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.gameElements, "ennemyGrenadeGlow", 0, __dcNp);
         if (__dcNp != null) {
@@ -63,17 +61,13 @@ class EnemyGrenadeSub extends en.Grenade {
     public override function postUpdate(): Void {
         super.postUpdate();
         var glow2: HSprite = this.glow;
-        glow2.posChanged = true;
         glow2.x = (this.cx + this.xr) * 24.0;
-        glow2.posChanged = true;
         glow2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var var38: Float = 0.7 + Math.random() * 0.30000000000000004;
         this.glow.alpha = var38;
         var glow3: HSprite = this.glow;
         var var45: Float = (this.sprScaleX + this.sprScaleY) * 0.5;
-        glow3.posChanged = true;
         glow3.scaleX = var45;
-        glow3.posChanged = true;
         glow3.scaleY = var45;
         if (super.isAboutToExplode() && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
             this._level.fx.enemyGrenade(this, false);
@@ -82,9 +76,5 @@ class EnemyGrenadeSub extends en.Grenade {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.gr.EnemyGrenadeSub.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.gr.EnemyGrenadeSub.__clid;
     }
 }

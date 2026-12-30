@@ -15,43 +15,40 @@ import libs.heaps.slib.HSprite;
 import libs.misc.Bresenham;
 
 enum __ClosureCtx_12465 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: en.mob.Bomber);
+    Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.Bomber);
 }
 
 enum __ClosureCtx_12468 {
-    Ctx(arg0: en.mob.Bomber, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.skill.OldMobSkill, arg3: Array<Int>, arg4: Array<Int>);
+    Ctx(arg0: en.mob.Bomber, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill, arg3: Array<Int>, arg4: Array<Int>);
 }
 
 enum __ClosureCtx_12470 {
-    Ctx(arg0: en.mob.Bomber, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.skill.OldMobSkill);
+    Ctx(arg0: en.mob.Bomber, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill);
 }
 
 enum __ClosureCtx_12474 {
-    Ctx(arg0: en.mob.Bomber, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: Array<Int>, arg3: Array<Int>);
+    Ctx(arg0: en.mob.Bomber, arg1: Rows.MobSkillRow, arg2: Array<Int>, arg3: Array<Int>);
 }
 
 enum __ClosureCtx_12482 {
-    Ctx(arg0: en.mob.Bomber, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: OldSkill);
+    Ctx(arg0: en.mob.Bomber, arg1: Rows.MobSkillRow, arg2: OldSkill);
 }
 
 class Bomber extends en.Mob {
     public static var __eclids: Array<Int> = [33982, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Bomber);
-
     public var diveSkill: tool.skill.OldMobSkill;
-    public var diveSkillInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var diveSkillInfos: Rows.MobSkillRow;
     public var diveSkillArea: tool.Area;
     public var flySkill: OldSkill;
-    public var flyInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var flyInfos: Rows.MobSkillRow;
     public var onFront: Bool;
-    public var flightTime: Float;
-    public var isFlying: Bool;
-    public var flyTo: tool.CPoint;
-    public var diveHei: Float;
-    public var targetUndercoverS: Float;
+    public var flightTime: Float = 0.0;
+    @:s public var isFlying: Bool;
+    @:s public var flyTo: tool.CPoint;
+    @:s public var diveHei: Float;
+    @:s public var targetUndercoverS: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.flightTime = 0.0;
         super(lvl, x, y, "Bomber", dmgTier, lifeTier);
         this.targetUndercoverS = 0.0;
         this.hei = 72.0;
@@ -60,7 +57,7 @@ class Bomber extends en.Mob {
         this.flyTo = new tool.CPoint(this.cx, this.cy);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Bomber {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Bomber {
         var e: en.mob.Bomber = new en.mob.Bomber(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -161,7 +158,7 @@ class Bomber extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = function(): Bool {
             var var28: Int;
@@ -623,7 +620,7 @@ class Bomber extends en.Mob {
         atk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bomb");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("bomb");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.canUse = () -> !this.isFlying;
         atk1.addFrontRect((cast(inf1.props.range, Int) : Int) * 2, 3.0, inf1.props.distance, null, null);
@@ -792,7 +789,7 @@ class Bomber extends en.Mob {
                 return;
             };
         };
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("skyDive");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("skyDive");
         this.diveHei = cast(inf2.props.distance, Float);
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         this.diveSkill = atk2;
@@ -1279,14 +1276,14 @@ class Bomber extends en.Mob {
             return;
         };
         atk2.dynOnExecute = (inf) -> {
-            var cdInst: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             atk2.playReleaseSfx(null, null);
             this.stopFlight(true);
             this.cancelVelocities();
             this.bump(0.0, cast(inf2.props.bump, Float), true);
             var cd2: tool.Cooldown = this.cd;
             var var37: Float = Math.ffloor(4.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-1556086784);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-1556086784);
             if (get2!=null && var37<get2.frames && false) {} else {
                 if (var37 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -1298,7 +1295,7 @@ class Bomber extends en.Mob {
                     if (get2 != null) {
                         get2.frames = var37;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(-1556086784, var37);
+                        cdInst = new tool.Cooldown.ToolCdInst(-1556086784, var37);
                         cd2.fastCheck.set(-1556086784, cdInst);
                         cd2.cdList.push(cdInst);
                     }
@@ -1325,8 +1322,8 @@ class Bomber extends en.Mob {
             var var40: Float;
             var var48: Float;
             var var64: Float;
-            var get2: tool.Cooldown.CdInst;
-            var cdInst: tool.Cooldown.CdInst;
+            var get2: tool.Cooldown.ToolCdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 33982) : Array<en.mob.Bomber>)) {
                 var var23: Bool;
                 if (e != this && e.life > 0 && !e.destroyed) {
@@ -1363,7 +1360,7 @@ class Bomber extends en.Mob {
                             if (get2 != null) {
                                 get2.frames = var77;
                             } else {
-                                cdInst = new tool.Cooldown.CdInst(-2036334592, var77);
+                                cdInst = new tool.Cooldown.ToolCdInst(-2036334592, var77);
                                 eCd.fastCheck.set(-2036334592, cdInst);
                                 eCd.cdList.push(cdInst);
                             }
@@ -1421,13 +1418,11 @@ class Bomber extends en.Mob {
         if (this.cd.fastCheck.exists(-1553989632)) {
             var spr2: HSprite = this.spr;
             var scaled: Float = spr2.scaleY * (0.5 + 0.5 * (1.0 - this.cd._getRatio(-1553989632)));
-            spr2.posChanged = true;
             spr2.scaleY = scaled;
         }
         if (this.isFlying) {
             var spr3: HSprite = this.spr;
             var bobbed: Float = spr3.y + Math.sin(this.flightTime * 0.2) * 3.0;
-            spr3.posChanged = true;
             spr3.y = bobbed;
             this.flightTime += super.get_tmod();
         }
@@ -1552,7 +1547,7 @@ class Bomber extends en.Mob {
             super.setDepth(Const.DP_ROOM_MAIN);
         }
         if (this.cd.fastCheck.exists(-1556086784)) {
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = this.diveSkillInfos;
+            var inf: Rows.MobSkillRow = this.diveSkillInfos;
             super.enableRepelling();
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(-1556086784);
@@ -2493,7 +2488,7 @@ class Bomber extends en.Mob {
                     var85 = false;
                 }
                 if (var85 && !e1.cd.fastCheck.exists(-1539309568 | (this.__uid & 2097151))) {
-                    var diveSkillInfos2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                    var diveSkillInfos2: Rows.MobSkillRow;
                     diveSkillInfos2 = this.diveSkillInfos;
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this, this.diveSkillInfos.power, null);
@@ -2510,16 +2505,16 @@ class Bomber extends en.Mob {
                         e1Cd2 = e1.cd;
                         var var731: Float;
                         var731 = Math.ffloor(e1.cd.baseFps * 1000.0) / 1000.0;
-                        var fastCheck2: haxe.ds.IntMap<tool.Cooldown.CdInst>;
+                        var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                         fastCheck2 = e1Cd.fastCheck;
-                        var get3: tool.Cooldown.CdInst;
+                        var get3: tool.Cooldown.ToolCdInst;
                         get3 = e1Cd.fastCheck.get(var724);
                         if (get3 != null && var731 < get3.frames && false) {
                             continue;
                         }
                         if (var731 <= 0.0 && get3 != null) {
                             if (get3 != null) {
-                                var cdList2: Array<tool.Cooldown.CdInst>;
+                                var cdList2: Array<tool.Cooldown.ToolCdInst>;
                                 cdList2 = cast e1Cd.cdList;
                                 e1Cd.cdList.remove(get3);
                                 get3.frames = 0.0;
@@ -2529,9 +2524,9 @@ class Bomber extends en.Mob {
                             if (get3 != null) {
                                 get3.frames = var731;
                             } else {
-                                var cdInst2: tool.Cooldown.CdInst;
-                                cdInst2 = new tool.Cooldown.CdInst(var724, var731);
-                                var fastCheck3: haxe.ds.IntMap<tool.Cooldown.CdInst>;
+                                var cdInst2: tool.Cooldown.ToolCdInst;
+                                cdInst2 = new tool.Cooldown.ToolCdInst(var724, var731);
+                                var fastCheck3: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                                 fastCheck3 = e1Cd.fastCheck;
                                 e1Cd.fastCheck.set(var724, cdInst2);
                                 e1Cd.cdList.push(cdInst2);
@@ -2624,86 +2619,11 @@ class Bomber extends en.Mob {
         return en.mob.Bomber.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Bomber.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isFlying ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        __ctx.addKnownRef(this.flyTo);
-        var diveHei2: Float = this.diveHei;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), diveHei2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, diveHei2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var targetUndercoverS2: Float = this.targetUndercoverS;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), targetUndercoverS2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, targetUndercoverS2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isFlying");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("flyTo");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.CPoint"));
-        schema.fieldsNames.push("diveHei");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("targetUndercoverS");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Bomber.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.flightTime = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isFlying = __ctx.input.get(__ctx.inPos++) != 0;
-        this.flyTo = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.diveHei = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.targetUndercoverS = float2;
-    }
-
-    public static function __anon_27540(_arg: __ClosureCtx_12465, inf: Float): Void {
+    @:generated public static function __anon_27540(_arg: __ClosureCtx_12465, inf: Float): Void {
         (switch (_arg) { case __ClosureCtx_12465.Ctx(_, __param): __param; }).bump((switch (_arg) { case __ClosureCtx_12465.Ctx(_, __param): __param; }).dir * cast((switch (_arg) { case __ClosureCtx_12465.Ctx(__param, _): __param; }).props.bump, Float), 0.0, null);
     }
 
-    public static function __anon_27543(arg0: __ClosureCtx_12468): Void {
+    @:generated public static function __anon_27543(arg0: __ClosureCtx_12468): Void {
         var loop2: AnimManager = (switch (arg0) { case __ClosureCtx_12468.Ctx(__param, _, _, _, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_12468.Ctx(_, __param, _, _, _): __param; }).chargeAnim, null, null).loop(null);
         if (!loop2.destroyed && loop2.stack.length > 0) {
             loop2.stack[loop2.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_12468.Ctx(_, __param, _, _, _): __param; }).chargeAnimSpd, Float);
@@ -2716,7 +2636,7 @@ class Bomber extends en.Mob {
         var46[0] = aTargetCy;
     }
 
-    public static function __anon_27544(arg0: __ClosureCtx_12470): Void {
+    @:generated public static function __anon_27544(arg0: __ClosureCtx_12470): Void {
         var play2: AnimManager = (switch (arg0) { case __ClosureCtx_12470.Ctx(__param, _, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_12470.Ctx(_, __param, _): __param; }).execAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_12470.Ctx(_, __param, _): __param; }).execAnimSpd, Float);
@@ -2724,7 +2644,7 @@ class Bomber extends en.Mob {
         (switch (arg0) { case __ClosureCtx_12470.Ctx(_, _, __param): __param; }).playReleaseSfx(null, null);
     }
 
-    public static function __anon_27545(arg0: __ClosureCtx_12474, inf: Float): Void {
+    @:generated public static function __anon_27545(arg0: __ClosureCtx_12474, inf: Float): Void {
         var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade((switch (arg0) { case __ClosureCtx_12474.Ctx(__param, _, _, _): __param; }));
         g.init();
         var gCd: tool.Cooldown = g.cd;
@@ -2900,7 +2820,7 @@ class Bomber extends en.Mob {
     };
     }
 
-    public static function __anon_27554(arg0: __ClosureCtx_12482, inf: Float): Void {
+    @:generated public static function __anon_27554(arg0: __ClosureCtx_12482, inf: Float): Void {
         (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }).startFlight();
         (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; })._level.fx.flightStartJump(((switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }).cx + (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }).xr) * 24.0, ((switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }).cy + (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }).yr) * 24.0, 5674665);
         var aTarget2: Entity = (switch (arg0) { case __ClosureCtx_12482.Ctx(__param, _, _): __param; }).aTarget;

@@ -107,25 +107,21 @@ class AssistMode extends OptionsBase {
 
     public function showTuto(): Void {
         inline function setPos(o: h2d.Flow, x: Float, y: Float): Void {
-            o.posChanged = true;
             o.x = x;
-            o.posChanged = true;
             o.y = y;
         }
         inline function setScaleX(o: HSprite, v: Float): Void {
-            o.posChanged = true;
             o.scaleX = v;
         }
         inline function setScaleY(o: HSprite, v: Float): Void {
-            o.posChanged = true;
             o.scaleY = v;
         }
         Audio.ME.fadeModalEffect(1.0);
         this.title.set_text(GetText.inlineL113(Lang.t, "U29_ASSIST_MODE", null));
         this.tutoBox = FlowBox.createBoxBlueAssist(this.mainFlow, 12, 12, 16777215);
         this.tutoBox.set_isVertical(true);
-        this.tutoBox.set_horizontalAlign(h2d.FlowAlign.Middle);
-        this.tutoBox.set_verticalAlign(h2d.FlowAlign.Middle);
+        this.tutoBox.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.tutoBox.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.tutoBox.set_minWidth(Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.6));
         this.tutoBox.set_maxWidth(Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.6));
         this.tutoBox.set_minHeight(Std.int((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.5));
@@ -142,19 +138,19 @@ class AssistMode extends OptionsBase {
         var process2: Process = bg.process;
         mf.set_minHeight(Std.int((cast(maxH, Int) - (cast(v02, Float) * 0.01) * ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())))));
         var properties: h2d.Flow.FlowProperties = this.mainFlow.getProperties(this.tutoBox);
-        properties.verticalAlign = h2d.FlowAlign.Middle;
-        properties.horizontalAlign = h2d.FlowAlign.Middle;
+        properties.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        properties.horizontalAlign = h2d.Flow.FlowAlign.Middle;
         this.tutoText = Assets.makeText(null, null, true, this.tutoBox);
         this.botFlow = new h2d.Flow(this.tutoBox);
         this.tutoBox.getProperties(this.botFlow).set_isAbsolute(true);
         this.botFlow.set_isVertical(true);
-        this.botFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.botFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.botFlow.onAfterReflow = function() {
         var box: UIBox;
         setPos(this.botFlow, (this.tutoBox.get_outerWidth() - this.botFlow.get_outerWidth() >> 1), ({ box = this.tutoBox.box; box.hei; }) + Std.int(box.padV * box.get_pixelScale()) * 2 - this.botFlow.get_outerHeight() - Std.int(this.get_pixelScale() * 12.0));
     };
         var zzSmooth0: Null<Bool> = null;
-        var botFlow2: h2d.Object<Dynamic> = this.botFlow;
+        var botFlow2: h2d.Object = this.botFlow;
         var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (botFlow2 != null) {
             botFlow2.addChild(line);
@@ -186,7 +182,7 @@ class AssistMode extends OptionsBase {
             case 1:
                 this.tutoText.set_text(GetText.inlineL113(Lang.t, "U29_ASSIST_MODE_ENABLE_TEXT_2", null));
                 var ctrlLabelFlow: h2d.Flow = new h2d.Flow(this.botFlow);
-                ctrlLabelFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
+                ctrlLabelFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
                 ctrlLabelFlow.set_horizontalSpacing(60);
                 var ctrlLabelValidate: ControlLabel = new ControlLabel([14], GetText.inlineL113(Lang.t, "U29_ASSIST_MODE_ACTIVATE", null), null, null, null, null);
                 ctrlLabelFlow.addChild(ctrlLabelValidate);

@@ -236,7 +236,7 @@ class OffHandRanged extends tool.weap.BaseBow {
         } else {
             var27 = var87;
         }
-        mainItem.ammo = var27;
+        @:bypassAccessor mainItem.ammo = var27;
         var var168: Bool;
         if (pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) {
             var168 = false;

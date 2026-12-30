@@ -5,8 +5,7 @@ import ui.HUD;
 import libs.data.GetText;
 
 class ATSwitch extends en.inter.button.Button {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.button.ATSwitch);
-    public static var __eclids: Array<Int> = [54511, 62836, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [54511, 62836, 47977, 38538];
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
@@ -54,10 +53,6 @@ class ATSwitch extends en.inter.button.Button {
     public override function onActivationSuccess(by: en.Hero): Void {
         this._level.atManager.updateState();
         this.minimapTracking();
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.button.ATSwitch.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

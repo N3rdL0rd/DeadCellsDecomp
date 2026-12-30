@@ -6,8 +6,6 @@ import level.Room;
 import libs.heaps.slib.HSprite;
 
 class ShipwreckTridentRoom extends LoreManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(ShipwreckTridentRoom);
-
     public var swordY: Float;
 
     public function new(l: pr.Level, r: Room) {
@@ -20,9 +18,5 @@ class ShipwreckTridentRoom extends LoreManager {
         if (tridentSprite != null && tridentSprite != null && tridentSprite.parent != null) {
             tridentSprite.parent.removeChild(tridentSprite);
         }
-    }
-
-    public override function getCLID(): Int {
-        return ShipwreckTridentRoom.__clid;
     }
 }

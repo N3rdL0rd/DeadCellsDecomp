@@ -28,7 +28,7 @@ import shader.Foggy;
 import shader.GlowKey;
 
 enum __ClosureCtx_18943 {
-    Ctx(arg0: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, arg1: ParallaxEmitter, arg2: Float, arg3: Tumulus);
+    Ctx(arg0: Rows.LevelParallaxRow, arg1: ParallaxEmitter, arg2: Float, arg3: Tumulus);
 }
 
 class Tumulus extends BiomeDisp {
@@ -37,18 +37,18 @@ class Tumulus extends BiomeDisp {
     public var groupAlpha: StaticGeometryGroup;
     public var groupOutsideBackWalls: StaticGeometryGroup;
     public var cloudGroups: Array<ParallaxGroup>;
-    public var godrayLayer: h2d.Object<Dynamic>;
+    public var godrayLayer: h2d.Object;
     public var godrayLayerSb: HSpriteBatch;
-    public var rainLayer: h2d.Object<Dynamic>;
+    public var rainLayer: h2d.Object;
     public var rainLayerSb: HSpriteBatch;
-    public var windLayer: h2d.Object<Dynamic>;
+    public var windLayer: h2d.Object;
     public var windLayerSb: HSpriteBatch;
     public var sbNormalProps: HSpriteBatch;
     public var startingRectTopOutlineTumulus: Array<Rectangle>;
 
     public function new(p: pr.Level, m: LevelMap, biome: String) {
         this.startingRectTopOutlineTumulus = ([] : Array<Rectangle>);
-        super(p, m, (cast Data.level.byId.get("Tumulus") : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).parallax);
+        super(p, m, (cast Data.level.byId.get("Tumulus") : Rows.LevelRow2).parallax);
         this.biome = biome;
         this.junkMode = JunkMode.InsideOutside;
         this.groupOutsideBackWalls = new StaticGeometryGroup([this.level.slib], null);
@@ -65,7 +65,7 @@ class Tumulus extends BiomeDisp {
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [ cast { inner: cast(this.lmap.infos.props.propsInnerGlow, Int), outer: this.lmap.infos.props.propsOuterGlow } ];
         this.glowShader = new GlowKey(colorsData);
         this.groupBackWallProps.addShader(this.glowShader);
-        this.godrayLayer = new h2d.Object<Dynamic>(null);
+        this.godrayLayer = new h2d.Object(null);
         var assetsFx3: SpriteLib = Assets.fx;
         if (assetsFx3.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -73,7 +73,7 @@ class Tumulus extends BiomeDisp {
         this.godrayLayerSb = new HSpriteBatch(assetsFx3.pages[0], this.godrayLayer);
         this.godrayLayerSb.blendMode = h2d.BlendMode.Add;
         this.godrayLayerSb.hasRotationScale = true;
-        this.rainLayer = new h2d.Object<Dynamic>(null);
+        this.rainLayer = new h2d.Object(null);
         var assetsFx: SpriteLib = Assets.fx;
         if (assetsFx.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -83,7 +83,7 @@ class Tumulus extends BiomeDisp {
         this.rainLayerSb.hasRotationScale = true;
         this.level.scroller.addChildAt(this.rainLayer, Const.DP_ROOM_WALLS_BG);
         var fxLevelWind: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelWind);
-        this.windLayer = new h2d.Object<Dynamic>(null);
+        this.windLayer = new h2d.Object(null);
         if (fxLevelWind.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
@@ -131,18 +131,18 @@ class Tumulus extends BiomeDisp {
         super.onDispose();
         this.groupAlpha.dispose();
         this.groupOutsideBackWalls.dispose();
-        var godrayLayer2: h2d.Object<Dynamic> = this.godrayLayer;
+        var godrayLayer2: h2d.Object = this.godrayLayer;
         if (godrayLayer2 != null && godrayLayer2.parent != null) {
             godrayLayer2.parent.removeChild(godrayLayer2);
         }
-        var rainLayer2: h2d.Object<Dynamic> = this.rainLayer;
+        var rainLayer2: h2d.Object = this.rainLayer;
         if (rainLayer2 != null && rainLayer2.parent != null) {
             rainLayer2.parent.removeChild(rainLayer2);
         }
-        var sbNormalPropsChildren: Array<h2d.Object<Dynamic>> = cast this.sbNormalProps.children;
+        var sbNormalPropsChildren: Array<h2d.Object> = cast this.sbNormalProps.children;
         var length2: Int = sbNormalPropsChildren.length;
         for (var9 in 0...length2) {
-            var e: h2d.Object<Dynamic>;
+            var e: h2d.Object;
             e = sbNormalPropsChildren[var9];
             if (e != null && e.parent != null) {
                 e.parent.removeChild(e);
@@ -172,13 +172,12 @@ class Tumulus extends BiomeDisp {
         }
         var t: h2d.Tile = atlas.pages[0];
         var tfog: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
-        tfog.set_wrap(h3d.mat.Wrap.Repeat);
+        tfog.set_wrap(h3d.mat.Data.Wrap.Repeat);
         var cloudShader: Foggy = new Foggy(tfog);
-        cloudShader.speed__ = 0.033;
-        cloudShader.contrib__ = 0.75;
-        cloudShader.constModified = true;
-        cloudShader.mode__ = 2;
-        cloudShader.alpha__ = 1.0;
+        cloudShader.speed = 0.033;
+        cloudShader.contrib = 0.75;
+        cloudShader.mode = 2;
+        cloudShader.alpha = 1.0;
         var p: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 1.0, 1.0);
         p.blendMode = h2d.BlendMode.Add;
         var pColor: h3d.Vector = p.color;
@@ -210,7 +209,7 @@ class Tumulus extends BiomeDisp {
         this.level.scroller.over(this.windLayer);
     }
 
-    public function addGodRays(x: Float, y: Float, wid: Float, hei: Float, infos: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }): ParallaxEmitter {
+    public function addGodRays(x: Float, y: Float, wid: Float, hei: Float, infos: Rows.LevelParallaxRow): ParallaxEmitter {
         var levelFx: Fx = this.level.fx;
         var infosScrollX: Null<Float> = infos.scrollX;
         var infosScrollY: Null<Float> = infos.scrollY;
@@ -786,7 +785,7 @@ class Tumulus extends BiomeDisp {
         super.renderFrontCorner(type, cx, cy, wid, hei, stonePF);
     }
 
-    public override function renderParallax(infos: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, parallaxName: String): Void {
+    public override function renderParallax(infos: Rows.LevelParallaxRow, parallaxName: String): Void {
         if (!(infos.name != "TU_Godrays" && parallaxName != "TU_Godrays")) {
             if (infos.visible) {
                 this.level.scroller.addChildAt(this.godrayLayer, Const.DP_BACKGROUND);
@@ -1477,7 +1476,7 @@ class Tumulus extends BiomeDisp {
         }
     }
 
-    public static function __anon_33419(infos: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, __cx1: ParallaxEmitter, __cx2: Float, __cx3: Tumulus): Void {
+    public static function __anon_33419(infos: Rows.LevelParallaxRow, __cx1: ParallaxEmitter, __cx2: Float, __cx3: Tumulus): Void {
         __cx3.level.fx.godRays(__cx3.godrayLayerSb, __cx1, cast(infos.color, Int), __cx2);
     }
 }

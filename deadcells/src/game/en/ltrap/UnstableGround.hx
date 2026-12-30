@@ -9,13 +9,11 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class UnstableGround extends en.LevelTrap {
     public static var __eclids: Array<Int> = [20588, 41441, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.UnstableGround);
-
-    public var beforeOpenS: Float;
-    public var openedDurationS: Float;
-    public var ready: Bool;
-    public var width: Int;
-    public var unstable: Bool;
+    @:s public var beforeOpenS: Float;
+    @:s public var openedDurationS: Float;
+    @:s public var ready: Bool;
+    @:s public var width: Int;
+    @:s public var unstable: Bool;
     public var sprOffsetY: Float;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, cw: Int) {
@@ -36,7 +34,7 @@ class UnstableGround extends en.LevelTrap {
         var tname: String;
         var var34: Null<Float>;
         var var36: Null<Float>;
-        var spr2: h2d.Object<Dynamic>;
+        var spr2: h2d.Object;
         var spr: HSprite;
         var sprPivot: SpritePivot;
         super.initGfx();
@@ -78,7 +76,6 @@ class UnstableGround extends en.LevelTrap {
             if (__dcNs != null) {
                 spr.smooth = __dcNs;
             }
-            spr.posChanged = true;
             spr.x = i * 24;
         }
         this.sprOffsetY = 0.0;
@@ -138,7 +135,7 @@ class UnstableGround extends en.LevelTrap {
                 var11 = this._level.map;
             }
             var collisions2: Array<Int>;
-            collisions2 = var11.collisions;
+            collisions2 = cast var11.collisions;
             var var38: Int;
             var38 = cx + this.cy * var11.wid;
             collisions2[var38] = c;
@@ -344,16 +341,14 @@ class UnstableGround extends en.LevelTrap {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.y -= 24.0 + this.sprOffsetY;
         if (this.cd.fastCheck.exists(935329792)) {
             var beforeOpenS2: Float = this.beforeOpenS;
-            var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(935329792);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(935329792);
             var var24: Float = (get2 == null ? 0.0 : get2.frames);
             var q: Float = (beforeOpenS2 - var24 / this.cd.baseFps) / this.beforeOpenS;
             var spr3: HSprite = this.spr;
             var var41: Float = spr3.y + Std.random(Std.int(q * 3.0) + 1) * (Std.random(2) * 2 - 1);
-            spr3.posChanged = true;
             spr3.y = var41;
         }
     }
@@ -369,115 +364,4 @@ class UnstableGround extends en.LevelTrap {
         return en.ltrap.UnstableGround.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.ltrap.UnstableGround.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var beforeOpenS2: Float = this.beforeOpenS;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), beforeOpenS2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, beforeOpenS2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var openedDurationS2: Float = this.openedDurationS;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), openedDurationS2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, openedDurationS2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var var59: Int = (this.ready ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out4.b);
-        var pos2: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos2 + 1;
-        b2[pos2] = var59;
-        var width2: Int = this.width;
-        if (width2 >= 0 && width2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out5.b);
-            var pos3: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos3 + 1;
-            b3[pos3] = width2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out6.b);
-            var pos4: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos4 + 1;
-            b4[pos4] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), width2);
-            @:privateAccess out7.pos += 4;
-        }
-        var var99: Int = (this.unstable ? 1 : 0);
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-            (@:privateAccess out8.__expand(0));
-        }
-        var b5: hl.Bytes = (@:privateAccess out8.b);
-        var pos5: Int = (@:privateAccess out8.pos);
-        @:privateAccess out8.pos = pos5 + 1;
-        b5[pos5] = var99;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("beforeOpenS");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("openedDurationS");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("ready");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("width");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("unstable");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.UnstableGround.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.beforeOpenS = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.openedDurationS = float2;
-        this.ready = __ctx.input.get(__ctx.inPos++) != 0;
-        var var27: Int = __ctx.input.get(__ctx.inPos++);
-        if (var27 == 128) {
-            var27 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.width = var27;
-        this.unstable = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

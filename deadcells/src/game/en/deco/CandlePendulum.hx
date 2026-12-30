@@ -10,8 +10,7 @@ import shader.GlowKey;
 import shader.NormalMap;
 class CandlePendulum extends en.deco.Pendulum {
     public static var tingleSounds: Array<hxd.res.Sound>;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.CandlePendulum);
-    public static var __eclids: Array<Int> = [31668, 23585, 56110, 38538];
+    @:generated public static var __eclids: Array<Int> = [31668, 23585, 56110, 38538];
 
     public function new(lvl: pr.Level, posX: Float, posY: Float) {
         super(lvl, "chainTile", posX, posY);
@@ -54,7 +53,7 @@ class CandlePendulum extends en.deco.Pendulum {
         if (var87) {
             var f1: Null<Int> = dcFrame;
             var smoothVal1: Null<Bool> = null;
-            var dcNp1: Null<h2d.Object<Dynamic>> = null;
+            var dcNp1: Null<h2d.Object> = null;
             if (f1 == null) {
                 f1 = 0;
             }
@@ -73,7 +72,7 @@ class CandlePendulum extends en.deco.Pendulum {
         } else {
             var f2: Null<Int> = dcFrame;
             var smoothVal2: Null<Bool> = null;
-            var dcNp2: Null<h2d.Object<Dynamic>> = null;
+            var dcNp2: Null<h2d.Object> = null;
             if (f2 == null) {
                 f2 = 0;
             }
@@ -125,10 +124,6 @@ class CandlePendulum extends en.deco.Pendulum {
             lAudio2.playEventAt(en.deco.CandlePendulum.tingleSounds[Std.random(en.deco.CandlePendulum.tingleSounds.length)], (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
             this.cd._setF(832569344, 0.2 * this.cd.baseFps, false);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.CandlePendulum.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

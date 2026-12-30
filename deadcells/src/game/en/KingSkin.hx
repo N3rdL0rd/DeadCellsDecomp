@@ -9,18 +9,14 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import shader.ColorMap;
 
 class KingSkin extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.KingSkin);
-    public static var __eclids: Array<Int> = [60313, 38538];
+    @:generated public static var __eclids: Array<Int> = [60313, 38538];
 
-    public var runSpd: Float;
-    public var runFrames: Int;
+    @:s public var runSpd: Float = 0.23;
+    @:s public var runFrames: Int = 0;
     public var runAnims: Array<String>;
-    public var hasWineGlass: Bool;
+    public var hasWineGlass: Bool = true;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.hasWineGlass = true;
-        this.runFrames = 0;
-        this.runSpd = 0.23;
         super(lvl, x, y);
         this.hei = 54.0;
     }
@@ -32,8 +28,8 @@ class KingSkin extends Entity {
 
     public override function initGfx(): Void {
         super.initGfx();
-        var skin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; } = null;
-        var rtIterator382Rows = (cast (cast (Data.skin.all)) : Array<{ var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; }>);
+        var skin: Rows.SkinRow = null;
+        var rtIterator382Rows = (cast (cast (Data.skin.all)) : Array<Rows.SkinRow>);
         var rtIterator382Index: Int = 0;
         while (rtIterator382Index < rtIterator382Rows.length) {
             var s = rtIterator382Rows[rtIterator382Index++];
@@ -312,7 +308,7 @@ class KingSkin extends Entity {
         this.initColorMap(skin);
     }
 
-    public function initColorMap(inf: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; }): Void {
+    public function initColorMap(inf: Rows.SkinRow): Void {
         var s: ColorMap = (cast this.spr.getShader(ColorMap) : ColorMap);
         if (s != null) {
             this.spr.removeShader(s);
@@ -356,83 +352,6 @@ class KingSkin extends Entity {
         } else {
             this.runFrames = 0;
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.KingSkin.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var runSpd2: Float = this.runSpd;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), runSpd2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, runSpd2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var runFrames2: Int = this.runFrames;
-        if (runFrames2 >= 0 && runFrames2 < 128) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out3.b);
-            var pos2: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos2 + 1;
-            b2[pos2] = runFrames2;
-        } else {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out4.b);
-            var pos3: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                (@:privateAccess out5.__expand(0));
-            }
-            (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), runFrames2);
-            @:privateAccess out5.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("runSpd");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("runFrames");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.KingSkin.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.runSpd = 0.23;
-        this.runFrames = 0;
-        this.hasWineGlass = true;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.runSpd = float;
-        var var14: Int = __ctx.input.get(__ctx.inPos++);
-        if (var14 == 128) {
-            var14 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.runFrames = var14;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

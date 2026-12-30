@@ -24,7 +24,7 @@ class SaveChoice extends Process {
     public var fb: FlowBox;
     public var title: Text;
     public var line: HSprite;
-    public var selection: h2d.TileGroup.ScaleGrid;
+    public var selection: h2d.ScaleGrid;
     public var saveMask: h2d.Mask;
     public var inter: h2d.Interactive;
     public var fSave: h2d.Flow;
@@ -43,11 +43,11 @@ class SaveChoice extends Process {
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 5, cast 7);
         this.root.addChildAt(this.fb, 0);
         this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "SAUVEGARDES", null), null, this.fb, null);
-        this.title.set_textAlign(h2d.Align.MultilineCenter);
+        this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var zzSmooth0: Null<Bool> = null;
-        var fb2: h2d.Object<Dynamic> = this.fb;
+        var fb2: h2d.Object = this.fb;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fb2 != null) {
             fb2.addChild(hSprite);
@@ -80,11 +80,10 @@ class SaveChoice extends Process {
     } }, { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         this.saveMask = new h2d.Mask(0, 0, this.fb);
         this.fSave = new h2d.Flow(this.saveMask);
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
+        this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.fSave.onBeforeReflow = function(): Void {
         var var33: Int;
         var arg0FSave: h2d.Flow = this.fSave;
-        arg0FSave.posChanged = true;
         arg0FSave.x = 0.0;
         this.fSave.removeChildren();
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -111,7 +110,7 @@ class SaveChoice extends Process {
         var var61: Null<Float> = 0.5;
         var var62: Null<Float> = 0.5;
         var zzSmooth1: Null<Bool> = null;
-        var saveMask2: h2d.Object<Dynamic> = this.saveMask;
+        var saveMask2: h2d.Object = this.saveMask;
         if (var62 == null) {
             var62 = 0.0;
         }
@@ -156,18 +155,15 @@ class SaveChoice extends Process {
             var arg0BoxScroller: UIBox = this.boxScroller;
             var var83: Int = arg0BoxScroller.wid + Std.int(arg0BoxScroller.padH * arg0BoxScroller.get_pixelScale()) * 2;
             var var93: Float = -(this.fSave.x / (this.fSave.get_outerWidth() - this.saveMask.width));
-            arg0SliderScroller2.posChanged = true;
             arg0SliderScroller2.x = boxScrollerX + var83 * (var93 < 0.0 ? 0.0 : (var93 > 1.0 ? 1.0 : var93));
             if (e.wheelDelta > 0.0) {
                 var arg0FSave: h2d.Flow = this.fSave;
                 var var108: Float = arg0FSave.x - Std.int(this.get_pixelScale() * 50.0);
-                arg0FSave.posChanged = true;
                 arg0FSave.x = var108;
             } else {
                 if (e.wheelDelta < 1.0) {
                     var arg0FSave2: h2d.Flow = this.fSave;
                     var var120: Float = arg0FSave2.x + Std.int(this.get_pixelScale() * 50.0);
-                    arg0FSave2.posChanged = true;
                     arg0FSave2.x = var120;
                 }
             }
@@ -175,7 +171,6 @@ class SaveChoice extends Process {
             if (Std.int(this.get_pixelScale() * 10.0) < fSaveX) {
                 var arg0FSave3: h2d.Flow = this.fSave;
                 var var135: Int = Std.int(this.get_pixelScale() * 10.0);
-                arg0FSave3.posChanged = true;
                 arg0FSave3.x = var135;
             }
             var fSaveX2: Float = this.fSave.x;
@@ -184,7 +179,6 @@ class SaveChoice extends Process {
                 var outerWidth: Int = this.fSave.get_outerWidth();
                 var saveMaskWidth: Int = this.saveMask.width;
                 var var163: Int = Std.int(this.get_pixelScale() * 10.0);
-                arg0FSave4.posChanged = true;
                 arg0FSave4.x = -outerWidth + saveMaskWidth - var163;
             }
             var arg0Tw: Tweenie = this.tw;
@@ -199,7 +193,6 @@ class SaveChoice extends Process {
 
             var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sliderScroller.x; }, function(_setV: Dynamic): Void {
                 var arg0SliderScroller: HSprite = this.sliderScroller;
-                arg0SliderScroller.posChanged = true;
                 arg0SliderScroller.x = cast(_setV, Float);
             }, null, boxScrollerX2 + var178 * (var187 < 0.0 ? 0.0 : (var187 > 1.0 ? 1.0 : var187)), TType.TEaseOut, cast(v02, Float) * 1000.0);
         }
@@ -209,7 +202,6 @@ class SaveChoice extends Process {
         var fb3: FlowBox = this.fb;
         var y2: Float = fb3.y;
         var var196: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fb3.posChanged = true;
         fb3.y = y2 - var196;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
@@ -220,7 +212,6 @@ class SaveChoice extends Process {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function(): Void {
@@ -266,7 +257,6 @@ class SaveChoice extends Process {
             if (instant) {
                 var fSave2: h2d.Flow;
                 fSave2 = this.fSave;
-                fSave2.posChanged = true;
                 fSave2.x = newX;
                 var sliderScroller2: HSprite;
                 sliderScroller2 = this.sliderScroller;
@@ -278,7 +268,6 @@ class SaveChoice extends Process {
                 var180 = boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2;
                 var var187: Float;
                 var187 = -(newX / (this.fSave.get_outerWidth() - this.saveMask.width));
-                sliderScroller2.posChanged = true;
                 sliderScroller2.x = boxScrollerX + var180 * (var187 < 0.0 ? 0.0 : (var187 > 1.0 ? 1.0 : var187));
             } else {
                 var tw2: Tweenie;
@@ -307,7 +296,6 @@ class SaveChoice extends Process {
                 var _tween: Tween;
                 _tween = tw2.create_(function(): Dynamic { return this.sliderScroller.x; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
         arg0SliderScroller.x = cast(_setV, Float);
     }, null, boxScrollerX2 + var205 * (var213 < 0.0 ? 0.0 : (var213 > 1.0 ? 1.0 : var213)), TType.TEaseOut, cast(v02, Float) * 1000.0);
                 var tw3: Tweenie;
@@ -327,14 +315,12 @@ class SaveChoice extends Process {
 
                 _tween = tw3.create_(function(): Dynamic { return this.fSave.x; }, function(_setV: Dynamic) {
         var arg0FSave: h2d.Flow = this.fSave;
-        arg0FSave.posChanged = true;
         arg0FSave.x = cast(_setV, Float);
     }, null, newX, TType.TEaseOut, cast(v03, Float) * 1000.0);
             }
         } else {
             var fSave3: h2d.Flow = this.fSave;
             var var256: Int = Std.int(this.saveMask.width - this.fSave.get_innerWidth()) >> 1;
-            fSave3.posChanged = true;
             fSave3.x = var256;
         }
         this.boxScroller.set_visible(this.sliderScroller.set_visible(this.hasScroll()));
@@ -350,19 +336,17 @@ class SaveChoice extends Process {
         if (this.saves[this.curSaveId] == null) {
             return;
         }
-        var selection2: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection2: h2d.ScaleGrid = this.selection;
         var var29: Float = this.saves[this.curSaveId].x - Std.int(this.get_pixelScale() * 4.0);
         var var40: Float = this.saves[this.curSaveId].y - Std.int(this.get_pixelScale() * 4.0);
-        selection2.posChanged = true;
         selection2.x = var29;
-        selection2.posChanged = true;
         selection2.y = var40;
-        var selection4: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection4: h2d.ScaleGrid = this.selection;
         var wid2: Int = this.saves[this.curSaveId].wid;
         var var19: Int = Std.int(this.get_pixelScale() * 7.0);
         var pixelScale: Float = this.get_pixelScale();
         selection4.set_width(Std.int((wid2 + var19) / pixelScale));
-        var selection3: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection3: h2d.ScaleGrid = this.selection;
         var hei2: Int = this.saves[this.curSaveId].hei;
         var var20: Int = Std.int(this.get_pixelScale() * 8.0);
         var pixelScale2: Float = this.get_pixelScale();
@@ -396,7 +380,6 @@ class SaveChoice extends Process {
                 var oldX: Float = this.fSave.x;
                 this.fSave.reflow();
                 var fSave2: h2d.Flow = this.fSave;
-                fSave2.posChanged = true;
                 fSave2.x = oldX;
                 this.moveSelection();
             } else {
@@ -461,7 +444,6 @@ class SaveChoice extends Process {
             var tw3: Tweenie = this.tw;
             tw3.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic): Void {
         var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
         arg0Fb.y = cast(var1, Float);
     }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
             if (this.controller != null) {
@@ -495,7 +477,6 @@ class SaveChoice extends Process {
         this.fSave.reflow();
         var fSave2: h2d.Flow = this.fSave;
         var var6: Float = Std.int(this.get_pixelScale() * 3.0);
-        fSave2.posChanged = true;
         fSave2.y = var6;
         var outerHeight: Int = this.fSave.get_outerHeight();
         var var9: Int = Std.int(this.get_pixelScale() * 30.0);
@@ -512,21 +493,16 @@ class SaveChoice extends Process {
         var boxScroller2: UIBox = this.boxScroller;
         var var84: Float = saveMaskWidth2 - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2) >> 1;
         var var94: Float = this.fSave.y + this.fSave.get_outerHeight() + Std.int(this.get_pixelScale() * 8.0);
-        boxScroller3.posChanged = true;
         boxScroller3.x = var84;
-        boxScroller3.posChanged = true;
         boxScroller3.y = var94;
         var sliderScroller2: HSprite = this.sliderScroller;
         var pixelScale: Float = this.get_pixelScale();
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleX = pixelScale;
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleY = pixelScale;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller4: UIBox = this.boxScroller;
         var var118: Float = boxScrollerY + (boxScroller4.hei + Std.int(boxScroller4.padV * boxScroller4.get_pixelScale()) * 2 >> 1);
-        sliderScroller3.posChanged = true;
         sliderScroller3.y = var118;
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         var var130: Int = Std.int(this.get_pixelScale() * 5.0);
@@ -570,11 +546,9 @@ class SaveChoice extends Process {
         }
         line2.rawTile.dx = var37.x;
         line2.rawTile.dy = var37.y;
-        line3.posChanged = true;
         line3.scaleX = var142 / line2.rawTile.width;
         var line4: HSprite = this.line;
         var pixelScale2: Float = this.get_pixelScale();
-        line4.posChanged = true;
         line4.scaleY = pixelScale2;
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
@@ -584,15 +558,11 @@ class SaveChoice extends Process {
         var fControlLabelY: Float = this.fControlLabel.y;
         var fbBox2: UIBox = this.fb.box;
         var var267: Int = Std.int(fControlLabelY - (fbBox2.hei + Std.int(fbBox2.padV * fbBox2.get_pixelScale()) * 2)) >> 1;
-        fb2.posChanged = true;
         fb2.x = var248;
-        fb2.posChanged = true;
         fb2.y = var267;
-        var selection2: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection2: h2d.ScaleGrid = this.selection;
         var pixelScale3: Float = this.get_pixelScale();
-        selection2.posChanged = true;
         selection2.scaleX = pixelScale3;
-        selection2.posChanged = true;
         selection2.scaleY = pixelScale3;
         this.select(this.curSaveId, true);
     }

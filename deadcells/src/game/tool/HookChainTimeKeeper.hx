@@ -14,7 +14,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
 class HookChainTimeKeeper extends Process {
-    public var wrapper: h2d.Object<Dynamic>;
+    public var wrapper: h2d.Object;
     public var owner: en.Mob;
     public var parts: Array<HSprite>;
     public var grappling: HSprite;
@@ -72,13 +72,13 @@ class HookChainTimeKeeper extends Process {
         this.parts = ([] : Array<HSprite>);
         this.onions = ([] : Array<HSprite>);
         this.isBack = true;
-        this.wrapper = new h2d.Object<Dynamic>(null);
+        this.wrapper = new h2d.Object(null);
         this.owner._level.scroller.addChildAt(this.wrapper, Const.DP_ROOM_BACK);
         var var25: Null<Int> = 0;
         var var26: Null<Float> = cast 1;
         var var27: Null<Float> = 0.5;
         var __dcNs: Null<Bool> = null;
-        var __dcNp: h2d.Object<Dynamic> = null;
+        var __dcNp: h2d.Object = null;
         if (var27 == null) {
             var27 = 0.0;
         }
@@ -147,7 +147,7 @@ class HookChainTimeKeeper extends Process {
         while (d > 0.0) {
             var assetsGameElements: SpriteLib = Assets.gameElements;
             var rnd: Int->Int = null;
-            var par: h2d.Object<Dynamic> = null;
+            var par: h2d.Object = null;
             var frame0: Int = 0;
             if (k == null || frame0 < 0 || !assetsGameElements.groups.exists(k) || (assetsGameElements.groups.get(k) : LibGroup).frames.length <= frame0) {
                 throw "Unknown group " + k;
@@ -332,7 +332,7 @@ class HookChainTimeKeeper extends Process {
             }
             this.hooked = null;
         }
-        var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper2: h2d.Object = this.wrapper;
         if (wrapper2 != null && wrapper2.parent != null) {
             wrapper2.parent.removeChild(wrapper2);
         }
@@ -640,17 +640,13 @@ class HookChainTimeKeeper extends Process {
     public override function postUpdate(): Void {
         super.postUpdate();
         var grappling2: HSprite = this.grappling;
-        grappling2.posChanged = true;
         grappling2.x = this.wx;
-        grappling2.posChanged = true;
         grappling2.y = this.wy;
         var grappling3: HSprite = this.grappling;
-        grappling3.posChanged = true;
         grappling3.scaleY = (this.dx > 0.0 ? 1.0 : -1.0);
         if (!this.cd.fastCheck.exists(637534208)) {
             var grappling4: HSprite = this.grappling;
             var var81: Float = Math.atan2(this.wy - this.owner.shootYHook(), this.wx - this.owner.shootXHook());
-            grappling4.posChanged = true;
             grappling4.rotation = var81;
         }
         this.oscil *= Math.pow(0.9, this.tmod);
@@ -678,13 +674,11 @@ class HookChainTimeKeeper extends Process {
             var142 = r * (this.wx - this.owner.shootXHook()) + this.owner.shootXHook() + Math.cos(i * 0.7 + this.ftime) * 4.0 * this.oscil;
             var var148: Float;
             var148 = Math.cos(i * (1.0 - this.cr));
-            cur.posChanged = true;
             cur.x = var142 + var148 * 13.0 * (1.0 - this.cr) * (1.0 - i / this.parts.length);
             var var182: Float;
             var182 = r * (this.wy - this.owner.shootYHook()) + this.owner.shootYHook() + Math.sin(i * 0.7 + this.ftime) * 4.0 * this.oscil;
             var var188: Float;
             var188 = Math.sin(i * (1.0 - this.cr));
-            cur.posChanged = true;
             cur.y = var182 + var188 * 13.0 * (1.0 - this.cr) * (1.0 - i / this.parts.length);
             if (i > 0) {
                 var curX: Float;
@@ -745,14 +739,11 @@ class HookChainTimeKeeper extends Process {
                 cur.rawTile.dy = var32.y;
                 var var292: Float;
                 var292 = var217 / cur.rawTile.width;
-                cur.posChanged = true;
                 cur.scaleX = (var292 < 0.4 ? 0.4 : var292);
                 var var302: Float;
                 var302 = Math.atan2(cur.y - this.lastY, cur.x - this.lastX);
-                cur.posChanged = true;
                 cur.rotation = var302;
             } else {
-                cur.posChanged = true;
                 cur.rotation = this.ang;
             }
             this.lastX = cur.x;
@@ -796,20 +787,11 @@ class HookChainTimeKeeper extends Process {
             var grapplingGroupName: String = this.grappling.groupName;
             var grapplingFrame: Int = this.grappling.frame;
                         sp.set(grapplingLib, grapplingGroupName, grapplingFrame);
-            sp.posChanged = true;
-            var grapplingX: Float = this.grappling.x;
-            var wrapperX: Float = this.wrapper.x;
-            sp.x = grapplingX + wrapperX;
-            sp.posChanged = true;
-            var grapplingY: Float = this.grappling.y;
-            var wrapperY: Float = this.wrapper.y;
-            sp.y = grapplingY + wrapperY;
-            sp.posChanged = true;
+            sp.x = this.grappling.x + this.wrapper.x;
+            sp.y = this.grappling.y + this.wrapper.y;
             sp.scaleX = this.grappling.scaleX;
-            sp.posChanged = true;
             sp.scaleY = this.grappling.scaleY;
             sp.alpha = 0.5;
-            sp.posChanged = true;
             sp.rotation = this.grappling.rotation;
         }
         for (o1 in this.onions) {
@@ -819,16 +801,12 @@ class HookChainTimeKeeper extends Process {
             }
         }
         var circleDebug3: h2d.Graphics = this.circleDebug;
-        circleDebug3.posChanged = true;
         circleDebug3.x = this.wx;
-        circleDebug3.posChanged = true;
         circleDebug3.y = this.wy;
         var circleDebug22: h2d.Graphics = this.circleDebug2;
         var ownerShootXHook2: Float = this.owner.shootXHook();
         var ownerShootYHook2: Float = this.owner.shootYHook();
-        circleDebug22.posChanged = true;
         circleDebug22.x = ownerShootXHook2;
-        circleDebug22.posChanged = true;
         circleDebug22.y = ownerShootYHook2;
     }
 

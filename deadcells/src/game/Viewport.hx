@@ -22,57 +22,40 @@ class Viewport extends Process implements hxbit.Serializable {
         return (b - a) * (1.0 - Math.exp(-rate * dt)) + a;
     }
 
-    public static var __clid: Int = hxbit.Serializer.registerClass(Viewport);
-
-    public var x: Float;
-    public var y: Float;
-    public var realX: Float;
-    public var realY: Float;
-    public var oldRealX: Float;
-    public var oldRealY: Float;
-    public var wid: Int;
-    public var hei: Int;
-    public var tx: Float;
-    public var ty: Float;
-    public var dx: Float;
-    public var dy: Float;
-    public var tracked: Entity;
+    @:s public var x: Float;
+    @:s public var y: Float;
+    @:s public var realX: Float;
+    @:s public var realY: Float;
+    @:s public var oldRealX: Float;
+    @:s public var oldRealY: Float;
+    @:s public var wid: Int;
+    @:s public var hei: Int;
+    @:s public var tx: Float;
+    @:s public var ty: Float;
+    @:s public var dx: Float;
+    @:s public var dy: Float;
+    @:s public var tracked: Entity;
     public var tiltX: Float;
     public var tiltY: Float;
     public var tiltDistX: Float;
     public var tiltDistY: Float;
     public var combat: tool.FPoint;
     public var poi: tool.FPoint;
-    public var horizontal: Float;
-    public var vertical: Float;
-    public var bAng: Float;
-    public var bDist: Float;
-    public var customSlowSpeed: Float;
-    public var minZoom: Float;
-    public var zoom: Float;
-    public var newVpRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; };
+    public var horizontal: Float = 0.0;
+    public var vertical: Float = 0.0;
+    public var bAng: Float = 0.0;
+    public var bDist: Float = 0.0;
+    public var customSlowSpeed: Float = -1.0;
+    @:s public var minZoom: Float = 1.0;
+    public var zoom(default, set): Float = 1.0;
+    public var newVpRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = { xMin: 0, yMin: 0, xMax: 99999, yMax: 99999 };
     public var debugMarks: haxe.ds.StringMap<Dynamic>;
-    public var level: pr.Level;
-    public var shakeX: Float;
-    public var shakeY: Float;
+    @:s public var level: pr.Level;
+    public var shakeX: Float = 0.0;
+    public var shakeY: Float = 0.0;
     public var bmpFocus: HSprite;
-    public var padding: Int;
-    public var __uid: Int;
-
+    public var padding: Int = 72;
     public function new(lvl: pr.Level) {
-        var var8: Int = hxbit.Serializer.SEQ << 24;
-        this.__uid = var8 | (++hxbit.Serializer.UID);
-        this.padding = 72;
-        this.shakeY = 0.0;
-        this.shakeX = 0.0;
-        this.newVpRect = { xMin: 0, yMin: 0, xMax: 99999, yMax: 99999 };
-        this.zoom = 1.0;
-        this.minZoom = 1.0;
-        this.customSlowSpeed = -1.0;
-        this.bDist = 0.0;
-        this.bAng = 0.0;
-        this.vertical = 0.0;
-        this.horizontal = 0.0;
         this.level = lvl;
         this.x = this.y = 0.0;
         this.realX = this.realY = 0.0;
@@ -176,7 +159,6 @@ class Viewport extends Process implements hxbit.Serializable {
             }
             bmpFocus2.rawTile.dx = offset.x;
             bmpFocus2.rawTile.dy = offset.y;
-            bmpFocus3.posChanged = true;
             bmpFocus3.scaleX = var29 / bmpFocus2.rawTile.width;
             var bmpFocus4: HSprite = this.bmpFocus;
             var var108: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -219,7 +201,6 @@ class Viewport extends Process implements hxbit.Serializable {
             }
             bmpFocus5.rawTile.dx = offset.x;
             bmpFocus5.rawTile.dy = offset.y;
-            bmpFocus4.posChanged = true;
             bmpFocus4.scaleY = var108 / bmpFocus5.rawTile.height;
         }
     }
@@ -454,7 +435,7 @@ class Viewport extends Process implements hxbit.Serializable {
     public function showFocus(x: Float, y: Float, alpha: Float = 1.0): Void {
         if (this.bmpFocus == null) {
             var rtSpriteSmooth2: Null<Bool> = null;
-            var rtSpriteParent2: h2d.Object<Dynamic> = null;
+            var rtSpriteParent2: h2d.Object = null;
             var hSprite: HSprite = new HSprite(Assets.gameElements, "focus", 0);
             if (rtSpriteParent2 != null) {
                 rtSpriteParent2.addChild(hSprite);
@@ -508,7 +489,6 @@ class Viewport extends Process implements hxbit.Serializable {
         }
         bmpFocus2.rawTile.dx = var30.x;
         bmpFocus2.rawTile.dy = var30.y;
-        bmpFocus3.posChanged = true;
         bmpFocus3.scaleX = var20 / bmpFocus2.rawTile.width;
         var bmpFocus4: HSprite = this.bmpFocus;
         }
@@ -551,7 +531,6 @@ class Viewport extends Process implements hxbit.Serializable {
         }
         bmpFocus5.rawTile.dx = var170.x;
         bmpFocus5.rawTile.dy = var170.y;
-        bmpFocus4.posChanged = true;
         bmpFocus4.scaleY = var21 / bmpFocus5.rawTile.height;
         }
         pr.Game.ME.root.addChildAt(this.bmpFocus, Const.ROOT_DP_CTX_UI);
@@ -3689,309 +3668,4 @@ class Viewport extends Process implements hxbit.Serializable {
         this.realY = var90;
     }
 
-    public function getCLID(): Int {
-        return Viewport.__clid;
-    }
-
-    public function serialize(__ctx: hxbit.Serializer): Void {
-        var x2: Float = this.x;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), x2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, x2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var y2: Float = this.y;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), y2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, y2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var realX2: Float = this.realX;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), realX2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, realX2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var realY2: Float = this.realY;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), realY2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, realY2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        var oldRealX2: Float = this.oldRealX;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), oldRealX2);
-        } else {
-            var bytesAlignBuffer5: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer5.setF32(0, oldRealX2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-        var oldRealY2: Float = this.oldRealY;
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-            (@:privateAccess out7.__expand(0));
-        }
-        if ((@:privateAccess out7.pos) & 3 == 0) {
-            (@:privateAccess out7.b).setF32((@:privateAccess out7.pos), oldRealY2);
-        } else {
-            var bytesAlignBuffer6: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer6.setF32(0, oldRealY2);
-            ((@:privateAccess out7.b)).blit((@:privateAccess out7.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out7.pos += 4;
-        var wid2: Int = this.wid;
-        if (wid2 >= 0 && wid2 < 128) {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out8.b);
-            var pos2: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos2 + 1;
-            b2[pos2] = wid2;
-        } else {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out9.b);
-            var pos3: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                (@:privateAccess out10.__expand(0));
-            }
-            (@:privateAccess out10.b).setI32((@:privateAccess out10.pos), wid2);
-            @:privateAccess out10.pos += 4;
-        }
-        var hei2: Int = this.hei;
-        if (hei2 >= 0 && hei2 < 128) {
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                (@:privateAccess out11.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out11.b);
-            var pos4: Int = (@:privateAccess out11.pos);
-            @:privateAccess out11.pos = pos4 + 1;
-            b4[pos4] = hei2;
-        } else {
-            var out12: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                (@:privateAccess out12.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out12.b);
-            var pos5: Int = (@:privateAccess out12.pos);
-            @:privateAccess out12.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out13: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-                (@:privateAccess out13.__expand(0));
-            }
-            (@:privateAccess out13.b).setI32((@:privateAccess out13.pos), hei2);
-            @:privateAccess out13.pos += 4;
-        }
-        var tx2: Float = this.tx;
-        var out14: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
-            (@:privateAccess out14.__expand(0));
-        }
-        if ((@:privateAccess out14.pos) & 3 == 0) {
-            (@:privateAccess out14.b).setF32((@:privateAccess out14.pos), tx2);
-        } else {
-            var bytesAlignBuffer7: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer7.setF32(0, tx2);
-            ((@:privateAccess out14.b)).blit((@:privateAccess out14.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out14.pos += 4;
-        var ty2: Float = this.ty;
-        var out15: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
-            (@:privateAccess out15.__expand(0));
-        }
-        if ((@:privateAccess out15.pos) & 3 == 0) {
-            (@:privateAccess out15.b).setF32((@:privateAccess out15.pos), ty2);
-        } else {
-            var bytesAlignBuffer8: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer8.setF32(0, ty2);
-            ((@:privateAccess out15.b)).blit((@:privateAccess out15.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out15.pos += 4;
-        var dx2: Float = this.dx;
-        var out16: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out16.size) < (@:privateAccess out16.pos) + 4) {
-            (@:privateAccess out16.__expand(0));
-        }
-        if ((@:privateAccess out16.pos) & 3 == 0) {
-            (@:privateAccess out16.b).setF32((@:privateAccess out16.pos), dx2);
-        } else {
-            var bytesAlignBuffer9: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer9.setF32(0, dx2);
-            ((@:privateAccess out16.b)).blit((@:privateAccess out16.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out16.pos += 4;
-        var dy2: Float = this.dy;
-        var out17: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out17.size) < (@:privateAccess out17.pos) + 4) {
-            (@:privateAccess out17.__expand(0));
-        }
-        if ((@:privateAccess out17.pos) & 3 == 0) {
-            (@:privateAccess out17.b).setF32((@:privateAccess out17.pos), dy2);
-        } else {
-            var bytesAlignBuffer10: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer10.setF32(0, dy2);
-            ((@:privateAccess out17.b)).blit((@:privateAccess out17.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out17.pos += 4;
-        __ctx.addKnownRef(this.tracked);
-        var minZoom2: Float = this.minZoom;
-        var out18: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
-            (@:privateAccess out18.__expand(0));
-        }
-        if ((@:privateAccess out18.pos) & 3 == 0) {
-            (@:privateAccess out18.b).setF32((@:privateAccess out18.pos), minZoom2);
-        } else {
-            var bytesAlignBuffer11: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer11.setF32(0, minZoom2);
-            ((@:privateAccess out18.b)).blit((@:privateAccess out18.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out18.pos += 4;
-        __ctx.addKnownRef(this.level);
-    }
-
-    public function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = new hxbit.Schema();
-        schema.fieldsNames.push("x");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("y");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("realX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("realY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("oldRealX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("oldRealY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("wid");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("hei");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("tx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("ty");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("dx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("dy");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("tracked");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("Entity"));
-        schema.fieldsNames.push("minZoom");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("level");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("pr.Level"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(Viewport.__clid);
-        return schema;
-    }
-
-    public function unserializeInit(): Void {
-        this.horizontal = 0.0;
-        this.vertical = 0.0;
-        this.bAng = 0.0;
-        this.bDist = 0.0;
-        this.customSlowSpeed = -1.0;
-        this.minZoom = 1.0;
-        this.set_zoom(1.0);
-        this.newVpRect = { xMin: 0, yMin: 0, xMax: 99999, yMax: 99999 };
-        this.shakeX = 0.0;
-        this.shakeY = 0.0;
-        this.padding = 72;
-    }
-
-    public function unserialize(__ctx: hxbit.Serializer): Void {
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.x = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.y = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.realX = float3;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.realY = float4;
-        var float5: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.oldRealX = float5;
-        var float6: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.oldRealY = float6;
-        var input2: haxe.io.Bytes = __ctx.input;
-        var var57: Int = input2.get(__ctx.inPos++);
-        if (var57 == 128) {
-            var57 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.wid = var57;
-        var input3: haxe.io.Bytes = __ctx.input;
-        var var68: Int = input3.get(__ctx.inPos++);
-        if (var68 == 128) {
-            var68 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.hei = var68;
-        var float7: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.tx = float7;
-        var float8: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.ty = float8;
-        var float9: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.dx = float9;
-        var float10: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.dy = float10;
-        this.tracked = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-        var float11: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.minZoom = float11;
-        this.level = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);
-    }
 }

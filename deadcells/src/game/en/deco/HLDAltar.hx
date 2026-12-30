@@ -12,18 +12,15 @@ import libs.misc.Tweenie.Tween;
 
 class HLDAltar extends en.Deco {
     public static var __eclids: Array<Int> = [36249, 56110, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.HLDAltar);
-
-    public var playSound: Bool;
-    public var transitionTime: Float;
-    public var offTime: Float;
-    public var onTime: Float;
+    @:s public var playSound: Bool;
+    @:s public var transitionTime: Float;
+    @:s public var offTime: Float;
+    @:s public var onTime: Float;
     public var glow: HSprite;
-    public var force: Float;
+    public var force: Float = 1.0;
     public var volume: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.force = 1.0;
         super(lvl, x, y);
     }
 
@@ -47,7 +44,7 @@ class HLDAltar extends en.Deco {
         var var39: Null<Int> = 0;
         var var40: Null<Float> = 0.5;
         var var42: Null<Float> = 1.0;
-        var spr2: h2d.Object<Dynamic> = this.spr;
+        var spr2: h2d.Object = this.spr;
         if (var42 == null) {
             var42 = 0.0;
         }
@@ -106,9 +103,7 @@ class HLDAltar extends en.Deco {
 
     public override function fixedUpdate(): Void {
         var glow2: HSprite = this.glow;
-        glow2.posChanged = true;
         glow2.x = (this.cx + this.xr) * 24.0;
-        glow2.posChanged = true;
         glow2.y = (this.cy + this.yr) * 24.0;
     }
 
@@ -120,92 +115,4 @@ class HLDAltar extends en.Deco {
         return en.deco.HLDAltar.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.deco.HLDAltar.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.playSound ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var transitionTime2: Float = this.transitionTime;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), transitionTime2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, transitionTime2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var offTime2: Float = this.offTime;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), offTime2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, offTime2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var onTime2: Float = this.onTime;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), onTime2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, onTime2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("playSound");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("transitionTime");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("offTime");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("onTime");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.deco.HLDAltar.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.force = 1.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.playSound = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.transitionTime = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.offTime = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.onTime = float3;
-    }
 }

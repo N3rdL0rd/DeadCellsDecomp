@@ -17,17 +17,14 @@ class Beheaded extends en.Hero {
     }
     public static var __eclids: Array<Int> = [65095, 60929, 38538];
 
-    public var debuffedFlyingSwords: Array<en.pet.FlyingSword>;
+    public var debuffedFlyingSwords: Array<en.pet.FlyingSword> = ([] : Array<en.pet.FlyingSword>);
 
     public function new(game: pr.Game) {
-        this.debuffedFlyingSwords = ([] : Array<en.pet.FlyingSword>);
         super(game, "Beheaded");
         this.weaponsManager = new tool.hero.weap.BeheadedWeaponsManager(this);
         this.mainSkillsManager = new tool.hero.mainSkills.BeheadedMainSkillsManager(this, game);
         this.activeSkillsManager = new tool.hero.activeSkills.BeheadedActiveSkillsManager(this);
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.hero.Beheaded);
 
     public override function wakeup(lvl: pr.Level, cx: Int, cy: Int): Void {
         super.wakeup(lvl, cx, cy);
@@ -562,7 +559,7 @@ class Beheaded extends en.Hero {
                 var12 = true;
             } else {
                 var5 = Math.ffloor(var3 * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1577058304);
+                var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1577058304);
                 if (!(get2 != null && var5 < get2.frames && false)) {
                     if (var5 <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -574,7 +571,7 @@ class Beheaded extends en.Hero {
                         if (get2 != null) {
                             get2.frames = var5;
                         } else {
-                            var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(1577058304, var5);
+                            var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1577058304, var5);
                             cd2.fastCheck.set(1577058304, cdInst);
                             cd2.cdList.push(cdInst);
                         }
@@ -647,7 +644,7 @@ class Beheaded extends en.Hero {
     }
 
     public override function displayCursePopup(count: Int, reason: String, hidePopup: Bool = false): Void {
-        var customHeadItem: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get("BlackHoleWhite");
+        var customHeadItem: Rows.ItemRow2 = Data.item.byId.get("BlackHoleWhite");
         var var12: Bool = this._level.game.isTraining();
         if (!var12) {
             var var16: User = (this._level == null ? null : this._level.game.user);
@@ -692,16 +689,4 @@ class Beheaded extends en.Hero {
         return en.hero.Beheaded.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.hero.Beheaded.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.debuffedFlyingSwords = ([] : Array<en.pet.FlyingSword>);
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

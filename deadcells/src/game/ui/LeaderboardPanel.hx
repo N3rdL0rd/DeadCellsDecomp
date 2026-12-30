@@ -26,7 +26,7 @@ class LeaderboardPanel extends Process {
     public var scrollerHnd: HSprite;
     public var scrollPos: Float;
     public var scrollTgt: Float;
-    public var dateCont: h2d.Object<Dynamic>;
+    public var dateCont: h2d.Object;
     public var entryWid: Int;
     public var entryMask: h2d.Mask;
     public var entryFlow: h2d.Flow;
@@ -69,8 +69,8 @@ class LeaderboardPanel extends Process {
         g.drawRect(0.0, 0.0, wid, this.get_pixelScale());
         g.endFill();
         var properties: h2d.Flow.FlowProperties = p.getProperties(g);
-        properties.verticalAlign = h2d.FlowAlign.Middle;
-        properties.horizontalAlign = h2d.FlowAlign.Middle;
+        properties.verticalAlign = h2d.Flow.FlowAlign.Middle;
+        properties.horizontalAlign = h2d.Flow.FlowAlign.Middle;
     }
 
     public function addLine(wid: Int, alt: Bool): h2d.Flow {
@@ -78,7 +78,7 @@ class LeaderboardPanel extends Process {
         line.set_isVertical(false);
         line.set_paddingTop(Std.int(2.0 * this.get_pixelScale()));
         line.set_paddingBottom(Std.int(2.0 * this.get_pixelScale()));
-        line.set_verticalAlign(h2d.FlowAlign.Middle);
+        line.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var var33: Int = Std.int(Std.int(this.get_pixelScale() * 8.0) * 0.5);
         line.set_paddingLeft(var33);
         line.set_paddingRight(var33);
@@ -100,11 +100,9 @@ class LeaderboardPanel extends Process {
         var lblScore: Text = Assets.makeText(Std.string(score), color, true, line);
         var stateIcon: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile(icon, 0, 0.0, 0.0, null), line);
         var var61: Float = this.get_pixelScale() * 0.5;
-        stateIcon.posChanged = true;
         stateIcon.scaleX = var61;
-        stateIcon.posChanged = true;
         stateIcon.scaleY = var61;
-        line.getProperties(stateIcon).verticalAlign = h2d.FlowAlign.Bottom;
+        line.getProperties(stateIcon).verticalAlign = h2d.Flow.FlowAlign.Bottom;
         var var68: Int = Std.int(this.get_pixelScale() * 2.0);
         line.getProperties(stateIcon).paddingLeft = var68;
         line.getProperties(lblRank).minWidth = Std.int(wid * 0.18);
@@ -122,9 +120,9 @@ class LeaderboardPanel extends Process {
             lblName.set_text(cuttedName + "...");
         }
         lblScore.set_maxWidth((Std.int(cast(line.getProperties(lblScore).minWidth, Int) / lblScore.scaleX) : Float));
-        lblRank.set_textAlign(h2d.Align.Left);
-        lblName.set_textAlign(h2d.Align.Left);
-        lblScore.set_textAlign(h2d.Align.Right);
+        lblRank.set_textAlign(h2d.Text.Align.Left);
+        lblName.set_textAlign(h2d.Text.Align.Left);
+        lblScore.set_textAlign(h2d.Text.Align.Right);
         line.reflow();
         return line;
     }
@@ -164,9 +162,7 @@ class LeaderboardPanel extends Process {
             var filler: h2d.Bitmap = new h2d.Bitmap(t, this.entryFlow);
             filler.set_tileWrap(true);
             var pixelScale: Float = this.get_pixelScale();
-            filler.posChanged = true;
             filler.scaleX = pixelScale;
-            filler.posChanged = true;
             filler.scaleY = pixelScale;
             filler.alpha = 0.075;
         }
@@ -237,9 +233,7 @@ class LeaderboardPanel extends Process {
 
     public override function onResize(): Void {
         inline function setPos(o: Text, x: Float, y: Float): Void {
-            o.posChanged = true;
             o.x = x;
-            o.posChanged = true;
             o.y = y;
         }
         super.onResize();
@@ -263,26 +257,26 @@ class LeaderboardPanel extends Process {
         this.mainFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 8.0) >> 1);
         this.root.addChildAt(this.mainFlow, 1);
         var title: Text = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "CLASSEMENT DÉFI QUOTIDIEN", null), null, this.mainFlow, null);
-        title.set_textAlign(h2d.Align.Center);
+        title.set_textAlign(h2d.Text.Align.Center);
         title.maxWidthWanted = wid;
         title.onResize();
         this.addSpacer(this.mainFlow, wid);
         this.daysFlow = new h2d.Flow(this.mainFlow);
-        this.daysFlow.set_verticalAlign(h2d.FlowAlign.Middle);
+        this.daysFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var leftIcon: ControlIcon = new ControlIcon(cast 0, cast 0, this.daysFlow);
         leftIcon.setAction(22);
-        this.dateCont = new h2d.Object<Dynamic>(this.daysFlow);
+        this.dateCont = new h2d.Object(this.daysFlow);
         var rightIcon: ControlIcon = new ControlIcon(cast 0, cast 0, this.daysFlow);
         rightIcon.setAction(23);
-        this.daysFlow.getProperties(leftIcon).horizontalAlign = h2d.FlowAlign.Left;
+        this.daysFlow.getProperties(leftIcon).horizontalAlign = h2d.Flow.FlowAlign.Left;
         var var128: Int = Std.int(this.get_pixelScale() * 50.0);
         this.daysFlow.getProperties(leftIcon).paddingLeft = var128;
-        this.daysFlow.getProperties(this.dateCont).horizontalAlign = h2d.FlowAlign.Middle;
-        this.daysFlow.getProperties(rightIcon).horizontalAlign = h2d.FlowAlign.Right;
+        this.daysFlow.getProperties(this.dateCont).horizontalAlign = h2d.Flow.FlowAlign.Middle;
+        this.daysFlow.getProperties(rightIcon).horizontalAlign = h2d.Flow.FlowAlign.Right;
         var var24: Int = Std.int(this.get_pixelScale() * 50.0);
         this.daysFlow.getProperties(rightIcon).paddingRight = var24;
         this.mainFlow.addSpacing(Std.int(this.get_pixelScale() * 10.0));
-        var cont: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(this.mainFlow);
+        var cont: h2d.Object = new h2d.Object(this.mainFlow);
         var var153: Int = Std.int(this.get_pixelScale() * 10.0);
         var24 = Pkg_libs_Process.CUSTOM_STAGE_HEIGHT;
         var24 = (var24 > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -313,9 +307,7 @@ class LeaderboardPanel extends Process {
         this.scrollerHnd = hSprite;
         var scrollerHnd2: HSprite = this.scrollerHnd;
         var pixelScale: Float = this.get_pixelScale();
-        scrollerHnd2.posChanged = true;
         scrollerHnd2.scaleX = pixelScale;
-        scrollerHnd2.posChanged = true;
         scrollerHnd2.scaleY = pixelScale;
         var scrollerCont3: UIBox = this.scrollerCont;
         this.entryWid = wid - (scrollerCont3.wid + Std.int(scrollerCont3.padH * scrollerCont3.get_pixelScale()) * 2) - (Std.int(this.get_pixelScale() * 8.0) >> 1);
@@ -325,7 +317,6 @@ class LeaderboardPanel extends Process {
         this.entryFlow = new h2d.Flow(this.entryMask);
         this.entryFlow.set_isVertical(true);
         var entryMask2: h2d.Mask = this.entryMask;
-        entryMask2.posChanged = true;
         entryMask2.x = wid - this.entryWid;
         if (!this.loading) {
             this.renderData();
@@ -336,9 +327,7 @@ class LeaderboardPanel extends Process {
         var outerHei: Int = this.mainFlow.get_outerHeight();
         var mainFlow2: FlowBox = this.mainFlow;
         var var224: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        mainFlow2.posChanged = true;
         mainFlow2.x = 0.0;
-        mainFlow2.posChanged = true;
         mainFlow2.y = var224 * 0.44 - (outerHei >> 1);
         var root3: h2d.Layers = this.root;
         var var254: Float;
@@ -349,9 +338,7 @@ class LeaderboardPanel extends Process {
             var var259: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var254 = var259;
         }
-        root3.posChanged = true;
         root3.x = var254;
-        root3.posChanged = true;
         root3.y = 0.0;
         this.loadingLabel = Assets.makeText(GetText.inlineL113(Lang.t, "Chargement...", null), null, true, this.entryMask);
         setPos(this.loadingLabel, this.entryMask.width - Std.int(this.loadingLabel.get_textWidth() * this.loadingLabel.scaleX) >> 1, this.entryMask.height - Std.int(this.loadingLabel.get_textHeight() * this.loadingLabel.scaleY) >> 1);
@@ -498,12 +485,10 @@ class LeaderboardPanel extends Process {
         }
         this.scrollPos = this.scrollPos + ((this.scrollTgt - this.scrollPos) * 0.2) * Math.min(hxd.Timer.wantedFPS / hxd.Timer.fps(), 1.0);
         var entryFlow2: h2d.Flow = this.entryFlow;
-        entryFlow2.posChanged = true;
         entryFlow2.y = -this.scrollPos;
         var scrollerHnd2: HSprite = this.scrollerHnd;
         var scrollerCont2: UIBox = this.scrollerCont;
         var moved6618: Float = (scrollerCont2.wid + Std.int(scrollerCont2.padH * scrollerCont2.get_pixelScale()) * 2 >> 1);
-        scrollerHnd2.posChanged = true;
         scrollerHnd2.x = moved6618;
         var scrollerHnd3: HSprite = this.scrollerHnd;
         var handleY: Float = scrollerHnd3.y;
@@ -514,7 +499,6 @@ class LeaderboardPanel extends Process {
             var scrollerCont3: UIBox = this.scrollerCont;
             var1641 = ((scrollerCont3.hei + Std.int(scrollerCont3.padV * scrollerCont3.get_pixelScale()) * 2) * (this.scrollTgt / scrollMax) - this.scrollerHnd.y) * Math.pow(0.2, this.tmod);
         }
-        scrollerHnd3.posChanged = true;
         scrollerHnd3.y = handleY + var1641;
         var target: Int;
         if (this.visible) {
@@ -524,7 +508,6 @@ class LeaderboardPanel extends Process {
         }
         var root2: h2d.Layers = this.root;
         var moved7765: Float = (root2.x + (target - this.root.x) * 0.2 * Math.min(hxd.Timer.wantedFPS / hxd.Timer.fps(), 1.0));
-        root2.posChanged = true;
         root2.x = moved7765;
         this.loadingFadePos = this.loadingFadePos + ((this.loadingFadeTgt - this.loadingFadePos) * 0.2) * Math.min(hxd.Timer.wantedFPS / hxd.Timer.fps(), 1.0);
         this.loadingLabel.alpha = this.loadingFadePos;

@@ -11,7 +11,7 @@ class Text extends WindowElement {
     public function new(w: Window, str: String, col: Null<Int> = 16777215, big: Null<Bool> = false) {
         super(w);
         this.tf = Assets.makeText(str, col, big, this.contentWrapper);
-        this.contentWrapper.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.contentWrapper.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
     }
 
     public override function beforeReflow(): Void {

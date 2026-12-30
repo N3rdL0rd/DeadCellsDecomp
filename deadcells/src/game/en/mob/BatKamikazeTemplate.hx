@@ -4,7 +4,7 @@ package en.mob;
 import level.LevelMap;
 import level.LevelTypes.SpotFlags;
 class BatKamikazeTemplate extends en.mob.Bat {
-    public static function explode(source: Entity, inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }): Void {
+    public static function explode(source: Entity, inf: Rows.MobSkillRow): Void {
         var pickFlag0: Bool = false;
         var pickLimit: Null<Int> = null;
         var e: tool.Team.TeamIterator;
@@ -68,7 +68,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                 }
                 var9 = Math.sqrt(var77);
             }
-            var infProps: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; } = inf.props;
+            var infProps: Rows.MobSkillRowProps = inf.props;
             var var129: Bool;
             if (cast(inf.props.distance, Float) >= var9) {
                 var var27: Bool;
@@ -695,10 +695,9 @@ class BatKamikazeTemplate extends en.mob.Bat {
         source._level.fx.deflagration((source.cx + source.xr) * 24.0, (source.cy + source.yr) * 24.0 - source.hei * 0.5, cast(inf.props.distance, Float) * 24.0, 16719904, 5687704);
     }
 
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BatKamikazeTemplate);
-    public var offAng: Float;
-    public var offAngDir: Int;
-    public var offDist: Float;
+    @:s public var offAng: Float;
+    @:s public var offAngDir: Int;
+    @:s public var offDist: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, kind: String, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, kind, dmgTier, lifeTier);
@@ -708,7 +707,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
         super.disableRepellingForS(99999.0, true);
     }
 
-    public static var __eclids: Array<Int> = [12619, 7586, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [12619, 7586, 32068, 38538];
 
     public function get_tx(): Float {
         var var12: Float;
@@ -777,7 +776,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
         if (var21) {
             var eCd: tool.Cooldown = e.cd;
             var var65: Float = Math.ffloor((0.7 + Math.random() * 0.20000000000000007) * eCd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = eCd.fastCheck.get(2126512128);
+            var get2: tool.Cooldown.ToolCdInst = eCd.fastCheck.get(2126512128);
             if (get2 != null && var65 < get2.frames && false) {
                 continue;
             }
@@ -791,7 +790,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
                 if (get2 != null) {
                     get2.frames = var65;
                 } else {
-                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(2126512128, var65);
+                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2126512128, var65);
                     eCd.fastCheck.set(2126512128, cdInst);
                     eCd.cdList.push(cdInst);
                 }
@@ -863,94 +862,6 @@ class BatKamikazeTemplate extends en.mob.Bat {
                 }
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.BatKamikazeTemplate.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var offAng2: Float = this.offAng;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), offAng2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, offAng2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var offAngDir2: Int = this.offAngDir;
-        if (offAngDir2 >= 0 && offAngDir2 < 128) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out3.b);
-            var pos2: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos2 + 1;
-            b2[pos2] = offAngDir2;
-        } else {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out4.b);
-            var pos3: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                (@:privateAccess out5.__expand(0));
-            }
-            (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), offAngDir2);
-            @:privateAccess out5.pos += 4;
-        }
-        var offDist2: Float = this.offDist;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), offDist2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, offDist2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("offAng");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("offAngDir");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("offDist");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.BatKamikazeTemplate.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.offAng = float;
-        var var15: Int = __ctx.input.get(__ctx.inPos++);
-        if (var15 == 128) {
-            var15 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.offAngDir = var15;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.offDist = float2;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

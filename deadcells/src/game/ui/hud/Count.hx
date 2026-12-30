@@ -23,15 +23,15 @@ class Count extends h2d.Flow {
     public var lastTick: Float;
     public var lastValue: Int;
 
-    public function new(tile: h2d.Tile, p: h2d.Object<Dynamic>) {
+    public function new(tile: h2d.Tile, p: h2d.Object) {
         this.lastTick = 0.0;
         this.fromValue = 0.0;
         this.lerpTime = 0.0;
         this.lerpFrom = 0.0;
         this.widTile = 14;
         super(p);
-        super.set_verticalAlign(h2d.FlowAlign.Middle);
-        super.set_horizontalAlign(h2d.FlowAlign.Right);
+        super.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        super.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
         this.setIcon(tile);
         this.text = Assets.makeText(null, null, true, this);
         this.text.get_pixelScale = this.get_pixelScale;
@@ -127,7 +127,6 @@ class Count extends h2d.Flow {
         super.sync(ctx);
         var text2: Text = this.text;
         var var57: Float = Math.cos(HUD.ME.ftime * 0.7);
-        text2.posChanged = true;
         text2.y = var57 * 5.0 * (this.lerpTime / this.lerpFrom);
     }
 
@@ -136,9 +135,7 @@ class Count extends h2d.Flow {
         this.text.onResize();
         var icon2: h2d.Bitmap = this.icon;
         var pixelScale: Float = this.get_pixelScale();
-        icon2.posChanged = true;
         icon2.scaleX = pixelScale;
-        icon2.posChanged = true;
         icon2.scaleY = pixelScale;
         var var21: Int = Std.int(this.widTile * this.get_pixelScale());
         super.getProperties(this.icon).minWidth = var21;

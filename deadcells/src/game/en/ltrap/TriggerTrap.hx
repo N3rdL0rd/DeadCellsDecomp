@@ -13,14 +13,12 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class TriggerTrap extends en.LevelTrap {
     public static var __eclids: Array<Int> = [11224, 41441, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.TriggerTrap);
-
-    public var ang: Float;
-    public var bRadius: Float;
-    public var isTemplateFlipped: Bool;
-    public var triggered: Bool;
-    public var hit: Bool;
-    public var end: Bool;
+    @:s public var ang: Float;
+    @:s public var bRadius: Float;
+    @:s public var isTemplateFlipped: Bool;
+    public var triggered: Bool = false;
+    public var hit: Bool = false;
+    public var end: Bool = false;
     public var aVelocity: Float;
     public var aAcceleration: Float;
     public var damping: Float;
@@ -32,9 +30,6 @@ class TriggerTrap extends en.LevelTrap {
     public var chains: Array<HSprite>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, isTemplateFlipped: Bool, dir: Int, radiusCase: Null<Int> = 4) {
-        this.end = false;
-        this.hit = false;
-        this.triggered = false;
         super(lvl, x, y);
         this.bRadius = 21.6;
         this.radius = 24 * cast(radiusCase, Int);
@@ -84,7 +79,7 @@ class TriggerTrap extends en.LevelTrap {
             var var25: Null<Float> = 0;
             var var26: Null<Float> = 0.5;
             var __dcNs: Null<Bool> = null;
-            var __dcNp: Null<h2d.Object<Dynamic>> = null;
+            var __dcNp: Null<h2d.Object> = null;
             if (var26 == null) {
                 var26 = 0.0;
             }
@@ -154,9 +149,7 @@ class TriggerTrap extends en.LevelTrap {
             e.rawTile.dy = var41.y;
             var var163: Float;
             var163 = var85 / e.rawTile.width;
-            e.posChanged = true;
             e.scaleX = var163;
-            e.posChanged = true;
             e.scaleY = var163;
             this._level.scroller.addChildAt(e, this.curLayer);
             this.chains[i] = e;
@@ -165,7 +158,7 @@ class TriggerTrap extends en.LevelTrap {
         var var5: Null<Float> = 0.5;
         var var6: Null<Float> = 0.5;
         var __dcNs2: Null<Bool> = null;
-        var __dcNp2: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp2: Null<h2d.Object> = null;
         if (var6 == null) {
             var6 = 0.0;
         }
@@ -190,15 +183,11 @@ class TriggerTrap extends en.LevelTrap {
         this.ball = hSprite;
         if (!this.isTemplateFlipped) {
             var ball2: HSprite = this.ball;
-            ball2.posChanged = true;
             ball2.scaleX = -1.2;
-            ball2.posChanged = true;
             ball2.scaleY = -1.2;
         } else {
             var ball3: HSprite = this.ball;
-            ball3.posChanged = true;
             ball3.scaleX = 1.2;
-            ball3.posChanged = true;
             ball3.scaleY = 1.2;
         }
         this._level.scroller.addChildAt(this.ball, this.curLayer);
@@ -428,9 +417,7 @@ class TriggerTrap extends en.LevelTrap {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.x = (this.cx + this.xr) * 24.0;
-        spr2.posChanged = true;
         spr2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         if (this.hit) {
             this.updateGlobalAlpha();
@@ -446,24 +433,19 @@ class TriggerTrap extends en.LevelTrap {
             var34 = this.cx + this.xr;
             var var46: Float;
             var46 = Math.cos(this.ang) * i * this.radius / this.chains.length;
-            e.posChanged = true;
             e.x = var34 * 24.0 + var46;
             var var58: Float;
             var58 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var var68: Float;
             var68 = Math.sin(this.ang) * i * this.radius / this.chains.length;
-            e.posChanged = true;
             e.y = var58 + var68;
-            e.posChanged = true;
             e.rotation = this.ang;
         }
         var ball2: HSprite = this.ball;
         var var84: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
-        ball2.posChanged = true;
         ball2.x = var84;
         var ball3: HSprite = this.ball;
         var var101: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
-        ball3.posChanged = true;
         ball3.y = var101;
     }
 
@@ -489,76 +471,4 @@ class TriggerTrap extends en.LevelTrap {
         return en.ltrap.TriggerTrap.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.ltrap.TriggerTrap.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var ang2: Float = this.ang;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), ang2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, ang2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var bRadius2: Float = this.bRadius;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), bRadius2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, bRadius2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var var58: Int = (this.isTemplateFlipped ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out4.b);
-        var pos2: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos2 + 1;
-        b2[pos2] = var58;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("ang");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("bRadius");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("isTemplateFlipped");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.TriggerTrap.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.triggered = false;
-        this.hit = false;
-        this.end = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.ang = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.bRadius = float2;
-        this.isTemplateFlipped = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

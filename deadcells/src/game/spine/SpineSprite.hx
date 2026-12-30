@@ -10,35 +10,13 @@ class SpineSprite extends h2d.Drawable {
     public var _quadTriangles: Array<Int>;
     public var tile: h2d.Tile;
 
-    public function new(skeletonData: spine.SkeletonData, parent: h2d.Object<Dynamic>) {
+    public function new(skeletonData: spine.SkeletonData, parent: h2d.Object) {
         this._isPlay = true;
         this.timeScale = 1.0;
         super(parent);
         this.skeleton = new spine.Skeleton(skeletonData);
         this.skeleton.flipY = true;
-        var skeleton2: spine.Skeleton = this.skeleton;
-        var cacheReset2: Array<spine.Bone> = cast skeleton2.cacheReset;
-        var var8: Int = 0;
-        var length2: Int = cacheReset2.length;
-        while (var8 < length2) {
-            var var13: spine.Bone = cacheReset2[var8];
-            var13.ax = var13.x;
-            var13.ay = var13.y;
-            var13.arotation = var13.rotation;
-            var13.ascaleX = var13.scaleX;
-            var13.ascaleY = var13.scaleY;
-            var13.ashearX = var13.shearX;
-            var13.ashearY = var13.shearY;
-            var13.appliedValid = true;
-            var8++;
-        }
-        var cache2: Array<{ function update(): Void; }> = cast skeleton2.cache;
-        var var11: Int = 0;
-        var length3: Int = cache2.length;
-        while (var11 < length3) {
-            cache2[var11].update();
-            var11++;
-        }
+        this.skeleton.updateWorldTransform();
         this.content = new SpineContent();
         this._quadTriangles = new Array<Int>();
         this._quadTriangles[0] = 0;
@@ -55,8 +33,7 @@ class SpineSprite extends h2d.Drawable {
         if (!this._isPlay) {
             return;
         }
-        var skeleton2: spine.Skeleton = this.skeleton;
-        skeleton2.time += delta * this.timeScale;
+        this.skeleton.update(delta * this.timeScale);
     }
 
     public override function onRemove(): Void {
@@ -145,14 +122,10 @@ class SpineSprite extends h2d.Drawable {
             }
         }
         var content3: SpineContent = this.content;
-        var vertex2: Array<Single> = content3.vertex;
-        if (vertex2.length < vertexLength) {
-            vertex2[vertexLength - 1] = 0.0;
-        }
-        var index2: Array<hl.UI16> = content3.index;
-        if (index2.length < indexLength) {
-            index2[indexLength - 1] = 0;
-        }
+        var vertex2: hxd.FloatBuffer = content3.vertex;
+        vertex2.grow(vertexLength);
+        var index2: hxd.IndexBuffer = content3.index;
+        index2.grow(indexLength);
         var startIndex: Int = 0;
         var verticesLength: Int = 0;
         var indicesLength: Int = 0;
@@ -368,9 +341,9 @@ class SpineSprite extends h2d.Drawable {
 }
 
 @:native("spine._SpineSprite.SpineContent")
-class SpineContent extends hxd.impl.Serializable.Primitive {
-    public var vertex: Array<Single>;
-    public var index: Array<hl.UI16>;
+class SpineContent extends h3d.prim.Primitive {
+    public var vertex: hxd.FloatBuffer;
+    public var index: hxd.IndexBuffer;
     public var verticesCount: Int;
     public var indexCount: Int;
     public var uploadedVertices: Int;
@@ -381,16 +354,9 @@ class SpineContent extends hxd.impl.Serializable.Primitive {
         this.uploadedVertices = 0;
         this.indexCount = 0;
         this.verticesCount = 0;
-        var arrayBytes_Single: Array<Single> = new Array<Single>();
-        if (0 < 0 && arrayBytes_Single.length < 0) {
-            var var7: Single = 0.0;
-            arrayBytes_Single[0 - 1] = var7;
-        }
+        var arrayBytes_Single: hxd.FloatBuffer = new hxd.FloatBuffer();
         this.vertex = arrayBytes_Single;
-        var arrayBytes_hl_UI16: Array<hl.UI16> = new Array<hl.UI16>();
-        if (0 < 0 && arrayBytes_hl_UI16.length < 0) {
-            arrayBytes_hl_UI16[0 - 1] = 0;
-        }
+        var arrayBytes_hl_UI16: hxd.IndexBuffer = new hxd.IndexBuffer();
         this.index = arrayBytes_hl_UI16;
     }
 
@@ -398,7 +364,7 @@ class SpineContent extends hxd.impl.Serializable.Primitive {
         if (this.indexCount <= 0) {
             return;
         }
-        this.buffer = h3d.Buffer.ofFloats(this.vertex, 8, [h3d.BufferFlag.RawFormat], null);
+        this.buffer = h3d.Buffer.ofFloats(this.vertex, 8, [h3d.Buffer.BufferFlag.RawFormat], null);
         this.indexes = h3d.Indexes.alloc(this.index);
         this.uploadedVertices = this.verticesCount;
         this.uploadedIndices = this.indexCount;

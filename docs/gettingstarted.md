@@ -4,7 +4,6 @@
 
 - Dead Cells v35 for PC. For matching, use the original bytecode from the [corresponding platform](platform_differences.md). Linux includes `hlboot.dat` in the game directory. On Windows, extract the OpenGL bytecode from `deadcells_gl.exe` with [alivecells](https://github.com/N3rdL0rd/alivecells).
 - Python 3.13 or later and [uv](https://docs.astral.sh/uv/).
-- [Haxe 4.0.5](https://haxe.org/download/version/4.0.5/). The build and patched libraries target this compiler version.
 - The Neko runtime (`libneko.so.2`), required by Haxe 4.0.5's `haxelib` executable when resolving `-lib` dependencies.
 - Git.
 
@@ -17,15 +16,16 @@
    uv sync
    ```
 
-3. Install Haxe 4.0.5 and put its `haxe` executable on `PATH`. Set `HAXE_STD_PATH` to the compiler's `std` directory if it is not detected automatically.
-4. Clone and patch the required upstream libraries, then point Haxe at them:
+3. Install the compiler and libraries:
 
    ```bash
    bash tools/setup_haxe405_libs.sh
-   export HAXELIB_PATH="$PWD/.haxe405-libs/haxelib"
+   export PATH="$PWD/.haxe-4.0.5:$PATH"
    ```
 
-   The script pins `castle`, `hscript`, and `hlsteam` to known commits in `.haxe405-libs/libs` and applies the patches in `patches/`.
+   The script downloads Haxe 4.0.5 into `.haxe-4.0.5` (Linux and macOS) and installs each [library](notes.md#compile-time-layout) at the version the game was built with. On Windows, install Haxe 4.0.5 yourself.
+
+For editor support, open the repository root in VS Code with the [Haxe extension](https://marketplace.visualstudio.com/items?itemName=nadako.vshaxe). The workspace settings use the compiler and libraries installed above.
 
 ## Build and score
 
@@ -62,7 +62,7 @@ cargo install --locked --git https://github.com/N3rdL0rd/hlbc --rev "$HLBC_REV" 
 
 ## Working on a function
 
-Choose a partial or missing function in the diff report. Edit its source under `deadcells/src/game`, rebuild, and score it again with `--function Class.method`. A match requires identical opcodes or a finding of behavioural equivalence. See [how matching works](matching_pipeline.md) and [common bytecode differences](systemic_issues.md).
+Choose a function in the diff report: a partial or missing one, or one that is proven equivalent but not yet byte-matching. Edit its source under `deadcells/src/game`, rebuild, and score it again with `--function Class.method`. A match requires identical opcodes or a finding of behavioural equivalence; byte-matching requires identical opcodes. See [how matching works](matching_pipeline.md) and [common bytecode differences](systemic_issues.md).
 
 When the whole file is complete, add the [completion marker](notes.md#completion-marker) to its first line.
 

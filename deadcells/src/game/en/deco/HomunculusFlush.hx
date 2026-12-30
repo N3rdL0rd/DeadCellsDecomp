@@ -11,8 +11,6 @@ import libs.heaps.slib.SpritePivot;
 
 class HomunculusFlush extends en.Deco {
     public static var __eclids: Array<Int> = [10492, 56110, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.HomunculusFlush);
-
     public var emit: Emitter;
     public var front: HSprite;
 
@@ -30,7 +28,7 @@ class HomunculusFlush extends en.Deco {
         var var61: Null<Float> = 0.5;
         var var63: Null<Float> = cast 0;
         var rtSpriteSmooth13: Null<Bool> = null;
-        var rtSpriteParent13: h2d.Object<Dynamic> = null;
+        var rtSpriteParent13: h2d.Object = null;
         if (var63 == null) {
             var63 = 0.0;
         }
@@ -169,12 +167,8 @@ class HomunculusFlush extends en.Deco {
     public override function postUpdate(): Void {
         super.postUpdate();
         var front2: HSprite = this.front;
-        front2.posChanged = true;
-        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        front2.x = var4;
-        front2.posChanged = true;
-        var var15: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        front2.y = var15;
+        front2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        front2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
     }
 
     public override function fixedUpdate(): Void {
@@ -288,7 +282,7 @@ class HomunculusFlush extends en.Deco {
                 fastCheck2 = e2Cd.fastCheck;
                 var get5: Dynamic;
                 get5 = e2Cd.fastCheck.get(132120576);
-                var var270: tool.Cooldown.CdInst;
+                var var270: tool.Cooldown.ToolCdInst;
                 var270 = get5;
                 if (var270 == null || !(var266 < var270.frames) || !false) {
                     if (var266 <= 0.0 && var270 != null) {
@@ -301,8 +295,8 @@ class HomunculusFlush extends en.Deco {
                         if (var270 != null) {
                             var270.frames = var266;
                         } else {
-                            var cdInst4: tool.Cooldown.CdInst;
-                            cdInst4 = new tool.Cooldown.CdInst(132120576, var266);
+                            var cdInst4: tool.Cooldown.ToolCdInst;
+                            cdInst4 = new tool.Cooldown.ToolCdInst(132120576, var266);
                             e2Cd.fastCheck.set(132120576, cdInst4);
                             e2Cd.cdList.push(cdInst4);
                         }
@@ -315,9 +309,5 @@ class HomunculusFlush extends en.Deco {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.HomunculusFlush.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.HomunculusFlush.__clid;
     }
 }

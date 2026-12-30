@@ -81,7 +81,7 @@ class Critter {
         this.invalidateBounds = true;
         this.radius = 6.0;
         var var62: Int = Std.random(2) * 2 - 1;
-        this.dir = var62 > 0 ? 1 : (var62 < 0 ? -1 : this.dir);
+        @:bypassAccessor this.dir = var62 > 0 ? 1 : (var62 < 0 ? -1 : this.dir);
         this.scale = 1.0;
         this.frict = 0.7;
         this.onScreenPersistenceS = 0.0;
@@ -181,9 +181,7 @@ class Critter {
         if (this.label != null) {
             var label2: Text = this.label;
             var var40: Float = (this.cx + this.xr) * 24.0 - this.label.get_textWidth() * this.label.scaleX * 0.5;
-            label2.posChanged = true;
             label2.x = var40;
-            label2.posChanged = true;
             label2.y = (this.cy + this.yr) * 24.0 + 8.0;
         }
     }

@@ -4,15 +4,13 @@ package en.inter.door;
 import ui.LightTip;
 import libs.data.GetText;
 class BankNpcDoor extends en.inter.Door {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.door.BankNpcDoor);
-    public static var __eclids: Array<Int> = [28307, 30924, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [28307, 30924, 47977, 38538];
 
     public var isMain: Bool;
-    public var shine: Bool;
+    public var shine: Bool = true;
     public var banker: en.inter.npc.Banker;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, isMain: Bool) {
-        this.shine = true;
         super(lvl, cx, cy);
         this.isMain = isMain;
         this.hei = 96.0;
@@ -61,19 +59,6 @@ class BankNpcDoor extends en.inter.Door {
                 this._level.fx.doorShine(this, 3342335, 0.6, 0.8);
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.door.BankNpcDoor.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.shine = true;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

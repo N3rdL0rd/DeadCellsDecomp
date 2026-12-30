@@ -18,18 +18,17 @@ import shader.NormalMap;
 import UserStats;
 class ChallengeZDoor extends en.inter.ZDoor {
     public static var DEF_TEXT_COLOR: Int = 11122127;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.zdoor.ChallengeZDoor);
-    public static var __eclids: Array<Int> = [62601, 3929, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [62601, 3929, 47977, 38538];
 
     public var hsFront: HSprite;
     public var hsDoor: HSprite;
     public var hsDarkDoor: HSprite;
     public var hsIndicator: HSprite;
-    public var isArrival: Bool;
-    public var isOpen: Bool;
-    public var state: Int;
-    public var type: ZDoorType;
-    public var frozenLabelValue: String;
+    @:s public var isArrival: Bool;
+    @:s public var isOpen: Bool;
+    @:s public var state: Int;
+    @:s public var type: ZDoorType;
+    @:s public var frozenLabelValue: String;
 
     public function new(lvl: pr.Level, x: Int, y: Int, destMap: LevelMap, linkId: Int, isArrival: Bool, type: ZDoorType) {
         super(lvl, x, y, destMap, linkId);
@@ -132,7 +131,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
         var var78: Null<Float> = cast 1;
         var var80: Null<Float> = cast 1;
         var rtSpriteSmooth23: Null<Bool> = null;
-        var rtSpriteParent23: h2d.Object<Dynamic> = null;
+        var rtSpriteParent23: h2d.Object = null;
         if (var80 == null) {
             var80 = 0.0;
         }
@@ -164,7 +163,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
         var var116: Null<Float> = cast 1;
         var var35: Null<Float> = cast 1;
         var rtSpriteSmooth53: Null<Bool> = null;
-        var rtSpriteParent53: h2d.Object<Dynamic> = null;
+        var rtSpriteParent53: h2d.Object = null;
         if (var35 == null) {
             var35 = 0.0;
         }
@@ -189,7 +188,6 @@ class ChallengeZDoor extends en.inter.ZDoor {
         this.hsDarkDoor = hSprite2;
         this.hsDarkDoor.set_visible(false);
         var hsDarkDoor2: HSprite = this.hsDarkDoor;
-        hsDarkDoor2.posChanged = true;
         hsDarkDoor2.x = -1.0;
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.hsDarkDoor, "MainBackWalls");
@@ -198,7 +196,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
         var var149: Null<Float> = 0.5;
         var var42: Null<Float> = cast 1;
         var rtSpriteSmooth85: Null<Bool> = null;
-        var rtSpriteParent85: h2d.Object<Dynamic> = null;
+        var rtSpriteParent85: h2d.Object = null;
         if (var42 == null) {
             var42 = 0.0;
         }
@@ -230,7 +228,7 @@ class ChallengeZDoor extends en.inter.ZDoor {
         var var191: Null<Float> = 0.5;
         var var49: Null<Float> = 0.5;
         var rtSpriteSmooth115: Null<Bool> = null;
-        var rtSpriteParent115: h2d.Object<Dynamic> = null;
+        var rtSpriteParent115: h2d.Object = null;
         if (var49 == null) {
             var49 = 0.0;
         }
@@ -278,7 +276,6 @@ class ChallengeZDoor extends en.inter.ZDoor {
         if (this.isOpen) {
             this.hsDarkDoor.set_visible(true);
             var hsDoor2: HSprite = this.hsDoor;
-            hsDoor2.posChanged = true;
             hsDoor2.scaleX = 0.25 * (this.isArrival ? -1 : 1);
         }
     }
@@ -387,7 +384,6 @@ class ChallengeZDoor extends en.inter.ZDoor {
         this.hsDarkDoor.set_visible(true);
         var _tween: Tween = this.tw.create_(function():Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
-        arg0HsDoor.posChanged = true;
         arg0HsDoor.scaleX = cast(_setV, Float);
     }, null, 0.2 * (this.isArrival ? -1 : 1), TType.TEaseIn, 400.0);
         _tween.end(function() {
@@ -399,7 +395,6 @@ class ChallengeZDoor extends en.inter.ZDoor {
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
-        arg0HsDoor.posChanged = true;
         arg0HsDoor.scaleX = cast(_setV, Float);
         }, null, 0.3 * (this.isArrival ? -1 : 1), TType.TEaseOut, 1700.0);
     });
@@ -414,32 +409,19 @@ class ChallengeZDoor extends en.inter.ZDoor {
     public override function postUpdate(): Void {
         super.postUpdate();
         var hsIndicator2: HSprite = this.hsIndicator;
-        hsIndicator2.posChanged = true;
-        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsIndicator2.x = var4 - 1.0;
-        hsIndicator2.posChanged = true;
-        var var36: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        hsIndicator2.y = var36 - 85.0;
+        hsIndicator2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) - 1.0;
+        hsIndicator2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 85.0;
         var var48: Float = 0.2 * Math.cos(pr.Game.ME.ftime * 0.1);
         this.hsIndicator.alpha = 0.8 + var48;
         this.hsIndicator.set_visible(false);
         var hsFront2: HSprite = this.hsFront;
-        hsFront2.posChanged = true;
-        var var59: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsFront2.x = var59;
-        hsFront2.posChanged = true;
-        var var68: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        hsFront2.y = var68;
+        hsFront2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        hsFront2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var hsFront3: HSprite = this.hsFront;
-        hsFront3.posChanged = true;
         hsFront3.scaleX = this.dir;
         var hsDoor2: HSprite = this.hsDoor;
-        hsDoor2.posChanged = true;
-        var var82: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsDoor2.x = var82 + 27 * (this.isArrival ? -1 : 1);
-        hsDoor2.posChanged = true;
-        var var96: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        hsDoor2.y = var96;
+        hsDoor2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 27 * (this.isArrival ? -1 : 1);
+        hsDoor2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         if (!this.cd._hasSetF(918552576, 0.06 * this.cd.baseFps, false)) {
             if (this.state == 0) {
                 this._level.fx.challengeDoorBrasero((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 6650264);
@@ -912,149 +894,6 @@ class ChallengeZDoor extends en.inter.ZDoor {
         if (var728) {
             this.checkChallengeCondition();
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.zdoor.ChallengeZDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isArrival ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var19: Int = (this.isOpen ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var19;
-        var state2: Int = this.state;
-        if (state2 >= 0 && state2 < 128) {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out4.b);
-            var pos4: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos4 + 1;
-            b4[pos4] = state2;
-        } else {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out5.b);
-            var pos5: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-                (@:privateAccess out6.__expand(0));
-            }
-            (@:privateAccess out6.b).setI32((@:privateAccess out6.pos), state2);
-            @:privateAccess out6.pos += 4;
-        }
-        hxbit.enumSer.Macros.Level_ZDoorType.doSerialize(__ctx, this.type);
-        var frozenLabelValue2: String = this.frozenLabelValue;
-        if (frozenLabelValue2 == null) {
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out7.b);
-            var pos6: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos6 + 1;
-            b6[pos6] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(frozenLabelValue2, null);
-            var var69: Int = ofString2.length + 1;
-            if (var69 >= 0 && var69 < 128) {
-                var out8: haxe.io.BytesBuffer;
-                out8 = __ctx.out;
-                if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                var b7: hl.Bytes;
-                b7 = (@:privateAccess out8.b);
-                var pos7: Int;
-                pos7 = (@:privateAccess out8.pos);
-                @:privateAccess out8.pos = pos7 + 1;
-                b7[pos7] = var69;
-            } else {
-                var out9: haxe.io.BytesBuffer;
-                out9 = __ctx.out;
-                if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                    (@:privateAccess out9.__expand(0));
-                }
-                var b8: hl.Bytes;
-                b8 = (@:privateAccess out9.b);
-                var pos8: Int;
-                pos8 = (@:privateAccess out9.pos);
-                @:privateAccess out9.pos = pos8 + 1;
-                b8[pos8] = 128;
-                var out10: haxe.io.BytesBuffer;
-                out10 = __ctx.out;
-                if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                    (@:privateAccess out10.__expand(0));
-                }
-                (@:privateAccess out10.b).setI32((@:privateAccess out10.pos), var69);
-                @:privateAccess out10.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isArrival");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("isOpen");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("state");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("type");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("level.ZDoorType"));
-        schema.fieldsNames.push("frozenLabelValue");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.zdoor.ChallengeZDoor.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isArrival = __ctx.input.get(__ctx.inPos++) != 0;
-        this.isOpen = __ctx.input.get(__ctx.inPos++) != 0;
-        var var27: Int = __ctx.input.get(__ctx.inPos++);
-        if (var27 == 128) {
-            var27 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.state = var27;
-        var __e: ZDoorType = hxbit.enumSer.Macros.Level_ZDoorType.doUnserialize(__ctx);
-        this.type = __e;
-        var var38: Int = __ctx.input.get(__ctx.inPos++);
-        if (var38 == 128) {
-            var38 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var11: String;
-        if (var38 == 0) {
-            var11 = null;
-        } else {
-            var11 = __ctx.input.getString(__ctx.inPos, var38 - 1, null);
-            __ctx.inPos += var38 - 1;
-        }
-        this.frozenLabelValue = var11;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -11,19 +11,16 @@ import light.Visibility.Wall;
 import shader.Outline;
 class BreakableGround extends en.Interactive {
     public static var __eclids: Array<Int> = [32866, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.BreakableGround);
-
-    public var cwid: Int;
-    public var chei: Int;
-    public var root: h2d.Object<Dynamic>;
+    @:s public var cwid: Int;
+    @:s public var chei: Int;
+    public var root: h2d.Object;
     public var blocks: Array<HSprite>;
     public var rune: HSprite;
     public var shakes: haxe.ds.IntMap<Float>;
     public var lightSegment: Wall;
-    public var int: Float;
+    public var int: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, w: Int, h: Int) {
-        this.int = 0.0;
         super(lvl, x, y);
         this.cwid = w;
         this.chei = h;
@@ -46,7 +43,7 @@ class BreakableGround extends en.Interactive {
                 var lvlMap2: LevelMap;
                 lvlMap2 = lvl.map;
                 var collisions2: Array<Int>;
-                collisions2 = lvlMap2.collisions;
+                collisions2 = cast lvlMap2.collisions;
                 var wid3: Int;
                 wid3 = lvlMap2.wid;
                 collisions2[cx + cy * lvlMap2.wid] = cdat;
@@ -65,7 +62,7 @@ class BreakableGround extends en.Interactive {
     public override function initGfx(): Void {
         super.initGfx();
         this.shakes = new haxe.ds.IntMap<Float>();
-        this.root = new h2d.Object<Dynamic>(null);
+        this.root = new h2d.Object(null);
         var var62: Int = this.cwid * this.chei;
         var var7: Array<HSprite> = ([] : Array<HSprite>);
         if (var62 > 0) {
@@ -77,7 +74,7 @@ class BreakableGround extends en.Interactive {
         var var19: Null<Float> = 0.5;
         var var20: Null<Float> = 0.5;
         var smooth1: Null<Bool> = null;
-        var parent1: h2d.Object<Dynamic> = null;
+        var parent1: h2d.Object = null;
         if (var20 == null) {
             var20 = 0.0;
         }
@@ -102,10 +99,8 @@ class BreakableGround extends en.Interactive {
         this.rune = hSprite;
         this._level.scroller.addChildAt(this.rune, Const.DP_FOREGROUND);
         this.rune.blendMode = h2d.BlendMode.Add;
-        var root2: h2d.Object<Dynamic> = this.root;
-        root2.posChanged = true;
+        var root2: h2d.Object = this.root;
         root2.x = this.cx * 24;
-        root2.posChanged = true;
         root2.y = this.cy * 24;
         this.lightSegment = this._level.scroller.lightVisibility.createDynamicWall();
         var midY: Int = (this.cy + (this.chei >> 1)) * 24;
@@ -115,7 +110,7 @@ class BreakableGround extends en.Interactive {
                 var upper: Bool = y == 0;
                 var lower: Bool = y == this.chei - 1;
                 var smoothB: Null<Bool> = null;
-                var root3: h2d.Object<Dynamic> = this.root;
+                var root3: h2d.Object = this.root;
                 var b: HSprite = new HSprite(this._level.slib, "dirt", 0, null);
                 if (root3 != null) {
                     root3.addChild(b);
@@ -128,9 +123,7 @@ class BreakableGround extends en.Interactive {
                 if (smoothB != null) {
                     b.smooth = smoothB;
                 }
-                b.posChanged = true;
                 b.x = x * 24;
-                b.posChanged = true;
                 b.y = y * 24;
                 b.blendMode = h2d.BlendMode.None;
                 this._level.lDisp.applyLayerConf(b, "MainFrontWalls");
@@ -191,7 +184,7 @@ class BreakableGround extends en.Interactive {
         var var172: Null<Float> = 0.5;
         var var174: Null<Float> = 0.5;
         var smooth2: Null<Bool> = null;
-        var parent2: h2d.Object<Dynamic> = null;
+        var parent2: h2d.Object = null;
         if (var174 == null) {
             var174 = 0.0;
         }
@@ -216,9 +209,7 @@ class BreakableGround extends en.Interactive {
         this.outlineDummy = hSprite2;
         this.outlineDummy.alpha = 0.0;
         var outlineDummy2: HSprite = this.outlineDummy;
-        outlineDummy2.posChanged = true;
         outlineDummy2.x = (this.cx + this.cwid * 0.5) * 24.0;
-        outlineDummy2.posChanged = true;
         outlineDummy2.y = (this.cy + 0.5) * 24.0;
         this._level.scroller.addChildAt(this.outlineDummy, Const.DP_FOREGROUND);
         this.outlineColor = Main.ME.options.outlineSecretsColor;
@@ -271,7 +262,7 @@ class BreakableGround extends en.Interactive {
         outlineDummy2.rawTile.dy = var15.y;
         var curTex: h3d.mat.Texture = outlineDummy2.rawTile.innerTex;
         this.outlineShader = new Outline(curTex, this.outlineColor);
-        this.outlineShader.threshold__ = 0.2;
+        this.outlineShader.threshold = 0.2;
         (cast this.outlineDummy.addShader(this.outlineShader) : Outline);
     }
 
@@ -331,7 +322,7 @@ class BreakableGround extends en.Interactive {
                 var map3: LevelMap;
                 map3 = this._level.map;
                 var collisions2: Array<Int>;
-                collisions2 = map3.collisions;
+                collisions2 = cast map3.collisions;
                 var wid3: Int;
                 wid3 = map3.wid;
                 collisions2[cx + cy * map3.wid] = cdat1;
@@ -373,7 +364,7 @@ class BreakableGround extends en.Interactive {
     }
 
     public override function disposeGfx(): Void {
-        var root2: h2d.Object<Dynamic> = this.root;
+        var root2: h2d.Object = this.root;
         if (root2 != null && root2.parent != null) {
             root2.parent.removeChild(root2);
         }
@@ -464,24 +455,19 @@ class BreakableGround extends en.Interactive {
                 var34 = this.blocks[x];
                 var var140: Float;
                 var140 = Math.random() * cast(this.shakes.get(x), Float);
-                var34.posChanged = true;
                 var34.y = var140;
             }
         }
         var rune2: HSprite = this.rune;
-        rune2.posChanged = true;
         rune2.x = (this.cx + this.cwid * 0.5) * 24.0;
-        rune2.posChanged = true;
         rune2.y = (this.cy + 0.5) * 24.0;
         if (this.cd.fastCheck.exists(394264576)) {
             var r: Float = this.cd._getRatio(394264576);
             var rune3: HSprite = this.rune;
             var var177: Float = rune3.x + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * r;
-            rune3.posChanged = true;
             rune3.x = var177;
             var rune4: HSprite = this.rune;
             var var193: Float = rune4.y + Math.random() * 2.0 * (Std.random(2) * 2 - 1) * r;
-            rune4.posChanged = true;
             rune4.y = var193;
             this.rune.alpha = 0.7;
             var runeColor: h3d.Vector = this.rune.color;
@@ -562,7 +548,7 @@ class BreakableGround extends en.Interactive {
             runeColor2.z = (var436 & 255) / 255.0;
             runeColor2.w = (var436 >>> 24) / 255.0;
             if (this.outlineShader != null) {
-                this.outlineShader.color__.w = this.int;
+                this.outlineShader.color.w = this.int;
             }
         }
         if (this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
@@ -604,94 +590,4 @@ class BreakableGround extends en.Interactive {
         return en.inter.BreakableGround.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.BreakableGround.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var cwid2: Int = this.cwid;
-        if (cwid2 >= 0 && cwid2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = cwid2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), cwid2);
-            @:privateAccess out4.pos += 4;
-        }
-        var chei2: Int = this.chei;
-        if (chei2 >= 0 && chei2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = chei2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), chei2);
-            @:privateAccess out7.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("cwid");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("chei");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.BreakableGround.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.int = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var9: Int = __ctx.input.get(__ctx.inPos++);
-        if (var9 == 128) {
-            var9 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.cwid = var9;
-        var var20: Int = __ctx.input.get(__ctx.inPos++);
-        if (var20 == 128) {
-            var20 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.chei = var20;
-    }
 }

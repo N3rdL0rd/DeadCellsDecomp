@@ -9,8 +9,7 @@ import libs.heaps.slib.SpritePivot;
 import shader.NormalMap;
 class HangedDeadBody extends en.deco.Pendulum {
     public static var tingleSounds: Array<hxd.res.Sound>;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.HangedDeadBody);
-    public static var __eclids: Array<Int> = [37727, 23585, 56110, 38538];
+    @:generated public static var __eclids: Array<Int> = [37727, 23585, 56110, 38538];
 
     public var dc: HSprite;
 
@@ -25,7 +24,7 @@ class HangedDeadBody extends en.deco.Pendulum {
         super.initGfx();
         var slib2: SpriteLib = this._level.slib;
         var rtChooser:Int->Int = null;
-        var rtParent:Null<h2d.Object<Dynamic>> = null;
+        var rtParent:Null<h2d.Object> = null;
         var rtFirst = 0;
         if (rtFirst < 0 || !slib2.groups.exists("cadavre") || (slib2.groups.get("cadavre") : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + "cadavre";
@@ -81,10 +80,6 @@ class HangedDeadBody extends en.deco.Pendulum {
 
     public override function initChain(offset: Int = 0): Void {
         super.initChain(24 + offset);
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.HangedDeadBody.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

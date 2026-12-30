@@ -101,7 +101,7 @@ class DecoTransition {
         this.ymin = cy;
         this.xmax = cx + wid;
         this.ymax = cy + hei;
-        this.dir = dir;
+        @:bypassAccessor this.dir = dir;
     }
 }
 
@@ -111,6 +111,6 @@ class AnimatedLight {
 
     public function new(l: PointLight) {
         this.light = l;
-        this.intensity = l.shader.intensity__;
+        this.intensity = l.shader.intensity;
     }
 }

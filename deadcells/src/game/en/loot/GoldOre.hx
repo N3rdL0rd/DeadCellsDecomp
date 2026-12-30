@@ -17,11 +17,10 @@ class GoldOre extends en.Loot {
     }
     public static var __eclids: Array<Int> = [19532, 35645, 38538];
 
-    public var value: Int;
-    public var fromCombo: Bool;
+    @:s public var value: Int;
+    @:s public var fromCombo: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int, val: Null<Int> = 1, combo: Bool = false) {
-        this.fromCombo = false;
         super(lvl, x, y);
         this.fromCombo = combo;
         this.value = cast(val, Int);
@@ -34,8 +33,6 @@ class GoldOre extends en.Loot {
         this.cd._setF(455081984, (0.2 + Math.random() * 0.2) * cd2.baseFps, false);
         this.canBePickedByEntity = true;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.GoldOre);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -109,72 +106,4 @@ class GoldOre extends en.Loot {
         return en.loot.GoldOre.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.loot.GoldOre.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var value2: Int = this.value;
-        if (value2 >= 0 && value2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = value2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), value2);
-            @:privateAccess out4.pos += 4;
-        }
-        var var35: Int = (this.fromCombo ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out5.b);
-        var pos4: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos4 + 1;
-        b4[pos4] = var35;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("value");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("fromCombo");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.loot.GoldOre.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.fromCombo = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var9: Int = __ctx.input.get(__ctx.inPos++);
-        if (var9 == 128) {
-            var9 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.value = var9;
-        this.fromCombo = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

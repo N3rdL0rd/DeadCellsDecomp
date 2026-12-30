@@ -12,9 +12,7 @@ import libs.heaps.slib.SpritePivot;
 
 class BloodFountain extends en.Interactive {
     public static var __eclids: Array<Int> = [46755, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.BloodFountain);
-
-    public var bloodFlowActive: Bool;
+    @:s public var bloodFlowActive: Bool;
     public var bloodFlow: HSprite;
 
     public function new(_level: pr.Level, _cx: Int, _cy: Int) {
@@ -48,7 +46,7 @@ class BloodFountain extends en.Interactive {
             var var60: Null<Float> = 0.5;
             var var62: Null<Float> = cast 1;
             var smooth = null;
-            var spr2: h2d.Object<Dynamic> = this.spr;
+            var spr2: h2d.Object = this.spr;
             if (var62 == null) {
                 var62 = 0.0;
             }
@@ -76,7 +74,7 @@ class BloodFountain extends en.Interactive {
             var var78: Null<Float> = 0.5;
             var var80: Null<Float> = cast 1;
             var smooth2 = null;
-            var spr3: h2d.Object<Dynamic> = this.spr;
+            var spr3: h2d.Object = this.spr;
             if (var80 == null) {
                 var80 = 0.0;
             }
@@ -201,33 +199,4 @@ class BloodFountain extends en.Interactive {
         return en.inter.BloodFountain.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.BloodFountain.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.bloodFlowActive ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("bloodFlowActive");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.BloodFountain.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.bloodFlowActive = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

@@ -10,16 +10,14 @@ import shader.NormalMap;
 
 class BossPart extends en.deco.Pendulum {
     public static var tingleSounds: Array<hxd.res.Sound>;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.BossPart);
-    public static var __eclids: Array<Int> = [10622, 23585, 56110, 38538];
+    @:generated public static var __eclids: Array<Int> = [10622, 23585, 56110, 38538];
 
     public var dc: HSprite;
     public var bossKind: String;
     public var bossName: String;
-    public var forceDisplay: Bool;
+    @:s public var forceDisplay: Bool = false;
 
     public function new(lvl: pr.Level, posX: Float, posY: Float, bossKind: String, forceDisplay: Bool = false) {
-        this.forceDisplay = false;
         super(lvl, "maillon", posX, posY);
         this.bossKind = bossKind;
         if (bossKind != "AmazonTactic" && bossKind != "AmazonBrutal") {
@@ -51,7 +49,7 @@ class BossPart extends en.deco.Pendulum {
         }
         if (var55) {
             var rtSpriteSmooth18: Null<Bool> = null;
-            var rtSpriteParent18: h2d.Object<Dynamic> = null;
+            var rtSpriteParent18: h2d.Object = null;
             var hSprite: HSprite = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName, 0);
             if (rtSpriteParent18 != null) {
                 rtSpriteParent18.addChild(hSprite);
@@ -76,7 +74,7 @@ class BossPart extends en.deco.Pendulum {
             }
             if (var83) {
                 var rtSpriteSmooth40: Null<Bool> = null;
-                var rtSpriteParent40: h2d.Object<Dynamic> = null;
+                var rtSpriteParent40: h2d.Object = null;
                 var hSprite2: HSprite = new HSprite(Assets.lib.get("atlas/bossRushZone.atlas"), "bossRests" + this.bossName + "Empty", 0);
                 if (rtSpriteParent40 != null) {
                     rtSpriteParent40.addChild(hSprite2);
@@ -140,41 +138,6 @@ class BossPart extends en.deco.Pendulum {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.BossPart.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.forceDisplay ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("forceDisplay");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.deco.BossPart.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.forceDisplay = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.forceDisplay = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

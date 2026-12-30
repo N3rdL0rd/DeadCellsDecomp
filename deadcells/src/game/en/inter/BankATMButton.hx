@@ -12,18 +12,14 @@ import libs.heaps.slib.SpritePivot;
 import ui.Text;
 class BankATMButton extends en.Interactive {
     public static var __eclids: Array<Int> = [1036, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.BankATMButton);
-
-    public var baseMoneyValue: Int;
-    public var useLeft: Int;
+    @:s public var baseMoneyValue: Int;
+    @:s public var useLeft: Int;
     public var borrowSound: hxd.res.Sound;
     public var maxBorrowSound: hxd.res.Sound;
-    public var locked: Bool;
-    public var onShop: Bool;
+    @:s public var locked: Bool = false;
+    @:s public var onShop: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int, onShop: Bool) {
-        this.onShop = false;
-        this.locked = false;
         super(lvl, x, y);
         this.onShop = onShop;
         this.baseMoneyValue = Std.int(cast 2000);
@@ -91,7 +87,7 @@ class BankATMButton extends en.Interactive {
                     cd2 = this.cd;
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    var get2: tool.Cooldown.CdInst;
+                    var get2: tool.Cooldown.ToolCdInst;
                     get2 = this.cd.fastCheck.get(226492416);
                     var var40: Float = (get2 == null ? 0.0 : get2.frames);
                     cd2._setF(226492416, var40 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -122,7 +118,7 @@ class BankATMButton extends en.Interactive {
                         if (this.lastSay != null) {
                             var cd5: tool.Cooldown = this.cd;
                             var cd6: tool.Cooldown = this.cd;
-                            var get5: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
                             var var119: Float = get5 == null ? 0.0 : get5.frames;
                             cd5._setF(226492416, var119 / this.cd.baseFps * 0.7 * cd6.baseFps, false);
                             this.lastSay.hideBg();
@@ -136,7 +132,7 @@ class BankATMButton extends en.Interactive {
                         if (this.lastSay != null) {
                             var cd7: tool.Cooldown = this.cd;
                             var cd8: tool.Cooldown = this.cd;
-                            var get7: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var get7: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
                             var var175: Float = get7 == null ? 0.0 : get7.frames;
                             cd7._setF(226492416, var175 / this.cd.baseFps * 0.7 * cd8.baseFps, false);
                             this.lastSay.hideBg();
@@ -150,7 +146,7 @@ class BankATMButton extends en.Interactive {
                         if (this.lastSay != null) {
                             var cd9: tool.Cooldown = this.cd;
                             var cd10: tool.Cooldown = this.cd;
-                            var get9: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var get9: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
                             var var231: Float = get9 == null ? 0.0 : get9.frames;
                             cd9._setF(226492416, var231 / this.cd.baseFps * 0.7 * cd10.baseFps, false);
                             this.lastSay.hideBg();
@@ -164,7 +160,7 @@ class BankATMButton extends en.Interactive {
                         if (this.lastSay != null) {
                             var cd11: tool.Cooldown = this.cd;
                             var cd12: tool.Cooldown = this.cd;
-                            var get11: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var get11: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
                             var var287: Float = get11 == null ? 0.0 : get11.frames;
                             cd11._setF(226492416, var287 / this.cd.baseFps * 0.7 * cd12.baseFps, false);
                             this.lastSay.hideBg();
@@ -178,7 +174,7 @@ class BankATMButton extends en.Interactive {
                         if (this.lastSay != null) {
                             var cd4: tool.Cooldown = this.cd;
                             var cd3: tool.Cooldown = this.cd;
-                            var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(226492416);
+                            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(226492416);
                             var var65: Float = get3 == null ? 0.0 : get3.frames;
                             cd4._setF(226492416, var65 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                             this.lastSay.hideBg();
@@ -211,119 +207,4 @@ class BankATMButton extends en.Interactive {
         return en.inter.BankATMButton.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.BankATMButton.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var baseMoneyValue2: Int = this.baseMoneyValue;
-        if (baseMoneyValue2 >= 0 && baseMoneyValue2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = baseMoneyValue2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), baseMoneyValue2);
-            @:privateAccess out4.pos += 4;
-        }
-        var useLeft2: Int = this.useLeft;
-        if (useLeft2 >= 0 && useLeft2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = useLeft2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), useLeft2);
-            @:privateAccess out7.pos += 4;
-        }
-        var var66: Int = (this.locked ? 1 : 0);
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-            (@:privateAccess out8.__expand(0));
-        }
-        var b6: hl.Bytes = (@:privateAccess out8.b);
-        var pos6: Int = (@:privateAccess out8.pos);
-        @:privateAccess out8.pos = pos6 + 1;
-        b6[pos6] = var66;
-        var var76: Int = (this.onShop ? 1 : 0);
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-            (@:privateAccess out9.__expand(0));
-        }
-        var b7: hl.Bytes = (@:privateAccess out9.b);
-        var pos7: Int = (@:privateAccess out9.pos);
-        @:privateAccess out9.pos = pos7 + 1;
-        b7[pos7] = var76;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("baseMoneyValue");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("useLeft");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("locked");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("onShop");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.BankATMButton.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.locked = false;
-        this.onShop = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var10: Int = __ctx.input.get(__ctx.inPos++);
-        if (var10 == 128) {
-            var10 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.baseMoneyValue = var10;
-        var var21: Int = __ctx.input.get(__ctx.inPos++);
-        if (var21 == 128) {
-            var21 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.useLeft = var21;
-        this.locked = __ctx.input.get(__ctx.inPos++) != 0;
-        this.onShop = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

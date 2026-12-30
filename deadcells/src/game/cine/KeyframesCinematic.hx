@@ -15,7 +15,7 @@ class KeyframesCinematic extends GameCinematic {
     public var repeatId: Int;
     public var shake: Float;
     public var zoom: Float;
-    public var zoomWrapper: h2d.Object<Dynamic>;
+    public var zoomWrapper: h2d.Object;
     public var zoomPt: { var xr: Float; var yr: Float; };
     public var bg: h2d.Graphics;
     public var mask: h2d.Graphics;
@@ -33,7 +33,7 @@ class KeyframesCinematic extends GameCinematic {
         this.root = new h2d.Layers(null);
         pr.Game.ME.root.addChildAt(this.root, Const.ROOT_DP_MENU);
         this.bg = new h2d.Graphics(this.root);
-        this.zoomWrapper = new h2d.Object<Dynamic>(this.root);
+        this.zoomWrapper = new h2d.Object(this.root);
         this.zoomPt = { xr: 0.5, yr: 0.5 };
         this.kfs = ([] : Array<h2d.KeyFrames>);
         for (file in seq) {
@@ -44,7 +44,7 @@ class KeyframesCinematic extends GameCinematic {
             entry2 = load2.entry;
             var str: String;
             str = load2.entry.getBytes().toString();
-            var data: { var animation_frame_count: Int; var animation_groups: Array<Dynamic>; var canvas_size: Array<Int>; var features: Array<DynElem>; var formatVersion: String; var frame_rate: Float; var key: Int; var name: String; };
+            var data: hxd.fmt.kframes.Data.KeyframesFile;
             data = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(str)).doParse());
             kf = new HKeyFrames(data, path, this.zoomWrapper);
             kf.set_smooth(false);
@@ -174,41 +174,31 @@ class KeyframesCinematic extends GameCinematic {
             bg2.drawRect(0.0, 0.0, ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Int), ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) : Int));
         }
         if (this.zoomWrapper != null) {
-            var zoomWrapper2: h2d.Object<Dynamic> = this.zoomWrapper;
+            var zoomWrapper2: h2d.Object = this.zoomWrapper;
             var var140: Float = x + 1920.0 * scale * this.zoomPt.xr + Math.cos(this.ftime * 1.1) * this.shake * Main.ME.pixelScale;
-            zoomWrapper2.posChanged = true;
             zoomWrapper2.x = var140;
-            var zoomWrapper3: h2d.Object<Dynamic> = this.zoomWrapper;
+            var zoomWrapper3: h2d.Object = this.zoomWrapper;
             var var161: Float = y + 1080.0 * scale * this.zoomPt.yr + Math.sin(0.5 + this.ftime * 0.9) * this.shake * Main.ME.pixelScale;
-            zoomWrapper3.posChanged = true;
             zoomWrapper3.y = var161;
-            var zoomWrapper4: h2d.Object<Dynamic> = this.zoomWrapper;
+            var zoomWrapper4: h2d.Object = this.zoomWrapper;
             var var165: Float = this.zoom * scale;
-            zoomWrapper4.posChanged = true;
             zoomWrapper4.scaleX = var165;
-            zoomWrapper4.posChanged = true;
             zoomWrapper4.scaleY = var165;
         }
         if (this.kfs != null) {
             for (kf in this.kfs) {
-                kf.posChanged = true;
                 kf.x = -1920.0 * this.zoomPt.xr;
-                kf.posChanged = true;
                 kf.y = -1080.0 * this.zoomPt.yr;
             }
         }
         if (this.fxSbAdd != null) {
             var fxSbAdd2: h2d.SpriteBatch = this.fxSbAdd;
             var pixelScale2: Float = Main.ME.pixelScale;
-            fxSbAdd2.posChanged = true;
             fxSbAdd2.scaleX = pixelScale2;
-            fxSbAdd2.posChanged = true;
             fxSbAdd2.scaleY = pixelScale2;
             var fxSbNormal2: h2d.SpriteBatch = this.fxSbNormal;
             var pixelScale3: Float = Main.ME.pixelScale;
-            fxSbNormal2.posChanged = true;
             fxSbNormal2.scaleX = pixelScale3;
-            fxSbNormal2.posChanged = true;
             fxSbNormal2.scaleY = pixelScale3;
         }
     }

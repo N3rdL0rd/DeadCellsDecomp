@@ -1,4 +1,0 @@
-package hxbit;
-
-interface ProxyChild {
-}

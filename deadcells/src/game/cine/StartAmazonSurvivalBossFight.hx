@@ -46,8 +46,8 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var tpSpot: Marker = (hero._level == null ? null : ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy)).getMarker("CustomSpot", "bossTPSpot");
         var servanteCd2: tool.Cooldown = this.servante.cd;
         var var141: Float = Math.ffloor(99999.0 * this.servante.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = servanteCd2.fastCheck.get(1042284544);
-        var cdInst2: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst = servanteCd2.fastCheck.get(1042284544);
+        var cdInst2: tool.Cooldown.ToolCdInst;
         if (get3 != null && var141 < get3.frames && false) {
         } else {
             if (var141 <= 0.0 && get3 != null) {
@@ -60,7 +60,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
                 if (get3 != null) {
                     get3.frames = var141;
                 } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1042284544, var141);
+                    cdInst2 = new tool.Cooldown.ToolCdInst(1042284544, var141);
                     servanteCd2.fastCheck.set(1042284544, cdInst2);
                     servanteCd2.cdList.push(cdInst2);
                 }
@@ -81,7 +81,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         if (servante10.onDirChange != null && servante10.dir != var253) {
             servante10.onDirChange(var253);
         }
-        servante10.dir = var253;
+        @:bypassAccessor servante10.dir = var253;
         this.servante.cleanDOT();
         this.servante.setAffectS(27, 99999.0);
         this.servante.setAffectS(25, 99999.0);
@@ -110,10 +110,8 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         var nameBossTxt: Text = Assets.makeMedievalText(langT.get(servante12._infos.name, null), true, null, null);
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
         var moved5189: Float = (Std.int(((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1);
-        nameBossTxt.posChanged = true;
         nameBossTxt.x = moved5189;
         var moved5432: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())) * 0.18;
-        nameBossTxt.posChanged = true;
         nameBossTxt.y = moved5432;
         nameBossTxt.alpha = 0.0;
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
@@ -282,7 +280,7 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
         }, 0, null);
         if (this.servante != null) {
             this.cm.__add(function(): Void {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.servante.cd._setF(1050673152, 2.5 * this.servante.cd.baseFps, false);
     }, 0, null);
         }

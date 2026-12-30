@@ -14,13 +14,10 @@ import libs.heaps.slib.SpritePivot;
 import level.LevelAudio.Event;
 class PurpleElevatorButton extends en.Interactive {
     public static var __eclids: Array<Int> = [5048, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(PurpleElevatorButton);
-
-    public var isActivated: Bool;
+    @:s public var isActivated(default, set): Bool = false;
     public var elevatorTarget: en.inter.elevator.PurpleElevator;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.isActivated = false;
         super(lvl, x, y);
         this.hei = 31.200000000000003;
     }
@@ -125,38 +122,4 @@ class PurpleElevatorButton extends en.Interactive {
         return PurpleElevatorButton.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return PurpleElevatorButton.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isActivated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isActivated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(PurpleElevatorButton.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.set_isActivated(false);
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.set_isActivated(__ctx.input.get(__ctx.inPos++) != 0);
-    }
 }

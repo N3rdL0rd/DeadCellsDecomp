@@ -16,7 +16,7 @@ class FlyingCrow extends en.Mob {
     public static var __eclids: Array<Int> = [50959, 32068, 38538];
     public var hero: en.Hero;
     public var crowManager: en.CrowManager;
-    public var syncGroup: Float;
+    @:s public var syncGroup: Float;
     public var isNew: Bool;
     public var initDx: Float;
 
@@ -37,13 +37,11 @@ class FlyingCrow extends en.Mob {
         if (this.onDirChange != null && this.dir != var31) {
             this.onDirChange(var31);
         }
-        this.dir = var31;
+        @:bypassAccessor this.dir = var31;
         this.frict = 1.0;
         this.isAlwaysUpdated = true;
         this.syncGroup = Math.random() * 30.0;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.FlyingCrow);
 
     public override function init(): Void {
         super.init();
@@ -231,39 +229,4 @@ class FlyingCrow extends en.Mob {
         return en.mob.FlyingCrow.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.FlyingCrow.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var syncGroup2: Float = this.syncGroup;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), syncGroup2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, syncGroup2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("syncGroup");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.FlyingCrow.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.syncGroup = float;
-    }
 }

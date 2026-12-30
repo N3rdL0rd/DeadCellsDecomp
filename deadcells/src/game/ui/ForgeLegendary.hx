@@ -30,7 +30,7 @@ class ForgeLegendary extends Process {
     public var line: HSprite;
     public var fxSb: h2d.SpriteBatch;
     public var fxPool: ParticlePool;
-    public var cursor: h2d.TileGroup.ScaleGrid;
+    public var cursor: h2d.ScaleGrid;
     public var fBars: h2d.Flow;
     public var fCount: h2d.Flow;
     public var count: Count;
@@ -70,12 +70,12 @@ class ForgeLegendary extends Process {
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 10, cast 10);
         this.root.addChildAt(this.fb, 1);
         this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.fb.padBot = cast 10;
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "FORGE LÉGENDAIRE", null), null, this.fb, null);
-        this.title.set_textAlign(h2d.Align.MultilineCenter);
+        this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var zzSmooth0: Null<Bool> = null;
-        var fb2: h2d.Object<Dynamic> = this.fb;
+        var fb2: h2d.Object = this.fb;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fb2 != null) {
             fb2.addChild(hSprite);
@@ -96,16 +96,16 @@ class ForgeLegendary extends Process {
         }
         this.line.alpha = cast(v02, Float);
         this.subText = Assets.makeText(null, null, true, this.fb);
-        this.cursor = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
+        this.cursor = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         super.createControlLabel(cast ([{ acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         this.fCount = new h2d.Flow(null);
-        this.fCount.set_horizontalAlign(h2d.FlowAlign.Right);
+        this.fCount.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
         this.root.addChildAt(this.fCount, 1);
         this.count = new Count(Assets.ui.getTile("iconCell"), this.fCount);
         this.choices = ([] : Array<{ var bar: Bar; var cb: (Void -> Bool); var f: FlowBox; var previousPrct: Int; var upLevel: Int; }>);
         this.fBars = new h2d.Flow(this.fb);
         this.fBars.set_isVertical(true);
-        this.fBars.set_horizontalAlign(h2d.FlowAlign.Left);
+        this.fBars.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
         this.fBars.onBeforeReflow = function(): Void { this.fBars.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0)); };
         this.count.setValue(pr.Game.ME.hero.cells, false);
         this.title.set_text(GetText.inlineL113(Lang.t, "FORGE LÉGENDAIRE", null));
@@ -133,7 +133,6 @@ class ForgeLegendary extends Process {
         this.onResize();
         var fb3: FlowBox = this.fb;
         var screenHei: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fb3.posChanged = true;
         fb3.y -= screenHei;
         this.fCount.alpha = this.fControlLabel.alpha = 0.0;
         
@@ -143,7 +142,6 @@ class ForgeLegendary extends Process {
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
@@ -168,8 +166,8 @@ class ForgeLegendary extends Process {
             var f: FlowBox = FlowBox.createBoxMain(this.fBars, 10, 10, 0);
             var fBox: UIBox = f.box;
             fBox.alpha = 0.2;
-            f.set_horizontalAlign(h2d.FlowAlign.Left);
-            f.set_verticalAlign(h2d.FlowAlign.Middle);
+            f.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
+            f.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             var lFlow: h2d.Flow = new h2d.Flow(f);
             lFlow.set_isVertical(true);
             var tf: Text = Assets.makeText(null, null, true, lFlow);
@@ -348,9 +346,7 @@ class ForgeLegendary extends Process {
                 var outerHei2: Int = bar2.outerHei;
                 var textHeight: Int = quantityText.get_textHeight();
                 var var37: Float = y2 + (outerHei2 - Std.int(textHeight * quantityText.scaleY) >> 1);
-                quantityText.posChanged = true;
                 quantityText.x = var26;
-                quantityText.posChanged = true;
                 quantityText.y = var37;
                 return;
             };
@@ -387,20 +383,18 @@ class ForgeLegendary extends Process {
             var pt: h2d.col.Point = this.cursor.parent.globalToLocal(this.choices[this.currentIdx].f.localToGlobal(null));
             var var24: h2d.Tile = (Main.ME.user.itemMeta.f_canInvestOn(this.choices[this.currentIdx].upLevel) ? Assets.ui.getTile("boxSelect") : Assets.ui.getTile("boxSelectRed"));
             this.cursor.tile = var24;
-            var cursor3: h2d.TileGroup.ScaleGrid = this.cursor;
+            var cursor3: h2d.ScaleGrid = this.cursor;
             var var86: Float = pt.x - Std.int(this.get_pixelScale() * 3.0);
             var var91: Float = pt.y - Std.int(this.get_pixelScale() * 3.0);
-            cursor3.posChanged = true;
             cursor3.x = var86;
-            cursor3.posChanged = true;
             cursor3.y = var91;
-            var cursor4: h2d.TileGroup.ScaleGrid = this.cursor;
+            var cursor4: h2d.ScaleGrid = this.cursor;
             var fBox: UIBox = this.choices[this.currentIdx].f.box;
             var var109: Int = fBox.wid + Std.int(fBox.padH * fBox.get_pixelScale()) * 2;
             var var114: Int = Std.int(this.get_pixelScale() * 6.0);
             var pixelScale: Float = this.get_pixelScale();
             cursor4.set_width(Std.int((var109 + var114) / pixelScale));
-            var cursor2: h2d.TileGroup.ScaleGrid = this.cursor;
+            var cursor2: h2d.ScaleGrid = this.cursor;
             var fBox2: UIBox = this.choices[this.currentIdx].f.box;
             var var136: Int = fBox2.hei + Std.int(fBox2.padV * fBox2.get_pixelScale()) * 2;
             var var141: Int = Std.int(this.get_pixelScale() * 6.0);
@@ -436,34 +430,26 @@ class ForgeLegendary extends Process {
             var tx: Float = to.x + bar.padX + bar.innerWid * bar.primaryPos.to;
             var icon: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile("iconCell", 0, 0.0, 0.0, null), null);
             var pixelScale2: Float = this.get_pixelScale();
-            icon.posChanged = true;
             icon.scaleX = pixelScale2;
-            icon.posChanged = true;
             icon.scaleY = pixelScale2;
             icon.blendMode = h2d.BlendMode.Add;
             this.root.addChildAt(icon, 10);
-            icon.posChanged = true;
             icon.x = from.x;
-            icon.posChanged = true;
             icon.y = from.y;
             var tw2: Tweenie = this.tw;
             var _tween: Tween = tw2.create_(function(): Dynamic { return icon.scaleX; }, function(_setV: Dynamic) {
-        icon.posChanged = true;
         icon.scaleX = cast(_setV, Float);
     }, null, icon.scaleX * 0.75, null, 100.0);
             var tw3: Tweenie = this.tw;
             _tween = tw3.create_(function(): Dynamic { return icon.scaleY; }, function(_setV: Dynamic) {
-        icon.posChanged = true;
         icon.scaleY = cast(_setV, Float);
     }, null, icon.scaleY * 0.75, null, 100.0);
             var tw4: Tweenie = this.tw;
             _tween = tw4.create_(function(): Dynamic { return icon.x; }, function(_setV: Dynamic) {
-        icon.posChanged = true;
         icon.x = cast(_setV, Float);
     }, null, tx, null, 100.0);
             var tw5: Tweenie = this.tw;
             _tween = tw5.create_(function(): Dynamic { return icon.y; }, function(_setV: Dynamic) {
-        icon.posChanged = true;
         icon.y = cast(_setV, Float);
     }, null, to.y, null, 100.0);
             var tween: Tween = _tween;
@@ -575,7 +561,6 @@ class ForgeLegendary extends Process {
                         this.cd._setCd(75497472, 0.4 * this.cd.baseFps, false, function(): Float {
                             var f2: FlowBox = this.choices[this.currentIdx].f;
                             var x: Float = this.cpBaseX;
-                            f2.posChanged = true;
                             f2.x = x;
                             return x;
                         });
@@ -603,10 +588,8 @@ class ForgeLegendary extends Process {
     }
 
     public override function onResize(): Void {
-        inline function setPos(o: h2d.Object<Dynamic>, x: Float, y: Float): Void {
-            o.posChanged = true;
+        inline function setPos(o: h2d.Object, x: Float, y: Float): Void {
             o.x = x;
-            o.posChanged = true;
             o.y = y;
         }
         super.onResize();
@@ -615,9 +598,7 @@ class ForgeLegendary extends Process {
         var fCount2: h2d.Flow = this.fCount;
         var var61: Float = this.fControlLabel.x + this.fControlLabel.get_outerWidth() - this.fCount.get_outerWidth();
         var var70: Float = this.fControlLabel.y - this.fCount.get_outerHeight() - Std.int(this.get_pixelScale() * 10.0);
-        fCount2.posChanged = true;
         fCount2.x = var61;
-        fCount2.posChanged = true;
         fCount2.y = var70;
         var fb2: FlowBox = this.fb;
         var fb3: FlowBox = this.fb;
@@ -675,22 +656,18 @@ class ForgeLegendary extends Process {
         }
         line3.rawTile.dx = var44.x;
         line3.rawTile.dy = var44.y;
-        line2.posChanged = true;
         line2.scaleX = var106 / line3.rawTile.width;
         var line4: HSprite = this.line;
         var pixelScale: Float = this.get_pixelScale();
-        line4.posChanged = true;
         line4.scaleY = pixelScale;
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         this.fb.reflow();
         var fb4: FlowBox = this.fb;
         var var199: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         setPos(fb4, var199 - this.fb.get_outerWidth() >> 1, Std.int(this.fCount.y - this.fb.get_outerHeight()) >> 1);
-        var cursor2: h2d.TileGroup.ScaleGrid = this.cursor;
+        var cursor2: h2d.ScaleGrid = this.cursor;
         var pixelScale2: Float = this.get_pixelScale();
-        cursor2.posChanged = true;
         cursor2.scaleX = pixelScale2;
-        cursor2.posChanged = true;
         cursor2.scaleY = pixelScale2;
         this.updateCursor(this.currentIdx);
     }
@@ -738,7 +715,6 @@ class ForgeLegendary extends Process {
                     }
                     var f2: FlowBox;
                     f2 = this.choices[this.currentIdx].f;
-                    f2.posChanged = true;
                     f2.x = this.cpBaseX;
                     this.cpBaseX = Math.NaN;
                 }
@@ -774,7 +750,6 @@ class ForgeLegendary extends Process {
                     }
                     var f3: FlowBox;
                     f3 = this.choices[this.currentIdx].f;
-                    f3.posChanged = true;
                     f3.x = this.cpBaseX;
                     this.cpBaseX = Math.NaN;
                 }
@@ -869,7 +844,6 @@ class ForgeLegendary extends Process {
 
                 this.tw.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
         arg0Fb.y = cast(var1, Float);
     }, null, this.fb.y - ((Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height())), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
                 if (pr.Game.ME != null) {
@@ -895,7 +869,6 @@ class ForgeLegendary extends Process {
         if (this.cd.fastCheck.exists(75497472)) {
             var f2: FlowBox = this.choices[this.currentIdx].f;
             var var25: Float = this.cpBaseX + Math.cos(this.ftime / 1.25) * Std.int(this.get_pixelScale() * 5.0);
-            f2.posChanged = true;
             f2.x = var25;
         }
     }

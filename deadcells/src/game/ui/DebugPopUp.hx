@@ -51,7 +51,7 @@ class DebugPopUp extends Window {
         var var127: Null<Float> = 0.25;
         var var129: Null<Float> = 0.5;
         var zzSmooth0: Null<Bool> = null;
-        var win2: h2d.Object<Dynamic> = this.win;
+        var win2: h2d.Object = this.win;
         if (var129 == null) {
             var129 = 0.0;
         }
@@ -75,12 +75,10 @@ class DebugPopUp extends Window {
         }
         this.focusSpr = hSprite;
         var focusSpr2: HSprite = this.focusSpr;
-        focusSpr2.posChanged = true;
         focusSpr2.scaleX *= 2.0;
-        focusSpr2.posChanged = true;
         focusSpr2.scaleY *= 2.0;
         var zzSmooth1: Null<Bool> = null;
-        var win3: h2d.Object<Dynamic> = this.win;
+        var win3: h2d.Object = this.win;
         var hSprite2: HSprite = new HSprite(Assets.gameElements, "uiCorner", 0);
         if (win3 != null) {
             win3.addChild(hSprite2);
@@ -95,12 +93,10 @@ class DebugPopUp extends Window {
         }
         this.fc0 = hSprite2;
         var fc02: HSprite = this.fc0;
-        fc02.posChanged = true;
         fc02.scaleX = 1.0;
-        fc02.posChanged = true;
         fc02.scaleY = 1.0;
         var zzSmooth2: Null<Bool> = null;
-        var win4: h2d.Object<Dynamic> = this.win;
+        var win4: h2d.Object = this.win;
         var hSprite3: HSprite = new HSprite(Assets.gameElements, "uiCorner", 0);
         if (win4 != null) {
             win4.addChild(hSprite3);
@@ -115,15 +111,12 @@ class DebugPopUp extends Window {
         }
         this.fc1 = hSprite3;
         var fc12: HSprite = this.fc1;
-        fc12.posChanged = true;
         fc12.scaleX = 1.0;
-        fc12.posChanged = true;
         fc12.scaleY = 1.0;
         var fc13: HSprite = this.fc1;
-        fc13.posChanged = true;
         fc13.scaleX *= -1.0;
         var zzSmooth3: Null<Bool> = null;
-        var win5: h2d.Object<Dynamic> = this.win;
+        var win5: h2d.Object = this.win;
         var hSprite4: HSprite = new HSprite(Assets.gameElements, "uiCorner", 0);
         if (win5 != null) {
             win5.addChild(hSprite4);
@@ -138,18 +131,14 @@ class DebugPopUp extends Window {
         }
         this.fc2 = hSprite4;
         var fc22: HSprite = this.fc2;
-        fc22.posChanged = true;
         fc22.scaleX = 1.0;
-        fc22.posChanged = true;
         fc22.scaleY = 1.0;
         var fc23: HSprite = this.fc2;
-        fc23.posChanged = true;
         fc23.scaleX *= -1.0;
         var fc24: HSprite = this.fc2;
-        fc24.posChanged = true;
         fc24.scaleY *= -1.0;
         var zzSmooth4: Null<Bool> = null;
-        var win6: h2d.Object<Dynamic> = this.win;
+        var win6: h2d.Object = this.win;
         var hSprite5: HSprite = new HSprite(Assets.gameElements, "uiCorner", 0);
         if (win6 != null) {
             win6.addChild(hSprite5);
@@ -164,12 +153,9 @@ class DebugPopUp extends Window {
         }
         this.fc3 = hSprite5;
         var fc32: HSprite = this.fc3;
-        fc32.posChanged = true;
         fc32.scaleX = 1.0;
-        fc32.posChanged = true;
         fc32.scaleY = 1.0;
         var fc33: HSprite = this.fc3;
-        fc33.posChanged = true;
         fc33.scaleY *= -1.0;
         this.uSpacing = 1;
         super.onResize();
@@ -198,20 +184,16 @@ class DebugPopUp extends Window {
         super.render();
         var ctrap: h2d.Interactive = this.ctrap;
         var var26: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        ctrap.posChanged = true;
         ctrap.scaleX = var26 / this.ctrap.width;
         var ctrap2: h2d.Interactive = this.ctrap;
         var var33: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        ctrap2.posChanged = true;
         ctrap2.scaleY = var33 / this.ctrap.height;
         var b: h2d.col.Bounds = this.flow.getSize(null);
         var win: Wrapper = this.win;
         var var54: Float = Std.int((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.5 - (b.xMax - b.xMin) * 0.5);
-        win.posChanged = true;
         win.x = var54;
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.win.y; }, function(_setV: Dynamic) {
         var win2: Wrapper = this.win;
-        win2.posChanged = true;
         win2.y = cast(_setV, Float);
     }, null, (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.5 - (b.yMax - b.yMin) * 0.5, cast 150);
     }
@@ -319,41 +301,31 @@ class DebugPopUp extends Window {
             var y: Float = this.flow.y + this.focus.root.y;
             var focusSpr2: HSprite = this.focusSpr;
             var var41: Float = Math.cos(this.ftime * 0.3) * 8.0;
-            focusSpr2.posChanged = true;
             focusSpr2.x = x - (var41 < 0.0 ? -var41 : var41);
             var focusSpr3: HSprite = this.focusSpr;
             var focus2: WindowElement = this.focus;
             var var62: Float = focusSpr3.y + (y + (focus2.contentWrapper.get_innerHeight() + focus2.contentWrapper.paddingTop + focus2.contentWrapper.paddingBottom) * 0.5 - this.focusSpr.y) * 0.6;
-            focusSpr3.posChanged = true;
             focusSpr3.y = var62;
             var p: Int = 3;
             var fc02: HSprite = this.fc0;
-            fc02.posChanged = true;
             fc02.x = x - p;
-            fc02.posChanged = true;
             fc02.y = y - p;
             var fc12: HSprite = this.fc1;
             var focus3: WindowElement = this.focus;
             var var83: Float = x + (focus3.contentWrapper.get_innerWidth() + focus3.contentWrapper.paddingLeft + focus3.contentWrapper.paddingRight) + p;
-            fc12.posChanged = true;
             fc12.x = var83;
-            fc12.posChanged = true;
             fc12.y = y - p;
             var fc22: HSprite = this.fc2;
             var focus4: WindowElement = this.focus;
             var var101: Float = x + (focus4.contentWrapper.get_innerWidth() + focus4.contentWrapper.paddingLeft + focus4.contentWrapper.paddingRight) + p;
             var focus5: WindowElement = this.focus;
             var var114: Float = y + (focus5.contentWrapper.get_innerHeight() + focus5.contentWrapper.paddingTop + focus5.contentWrapper.paddingBottom) + p;
-            fc22.posChanged = true;
             fc22.x = var101;
-            fc22.posChanged = true;
             fc22.y = var114;
             var fc32: HSprite = this.fc3;
             var focus6: WindowElement = this.focus;
             var var130: Float = y + (focus6.contentWrapper.get_innerHeight() + focus6.contentWrapper.paddingTop + focus6.contentWrapper.paddingBottom) + p;
-            fc32.posChanged = true;
             fc32.x = x - p;
-            fc32.posChanged = true;
             fc32.y = var130;
             this.win.over(this.fc0);
             this.win.over(this.fc1);

@@ -9,15 +9,12 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpritePivot;
 
 class DookuCastleExit extends en.inter.Exit {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.exit.DookuCastleExit);
-    public static var __eclids: Array<Int> = [57465, 52268, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [57465, 52268, 47977, 38538];
 
-    public var tipOffX: Float;
-    public var tipOffY: Float;
+    public var tipOffX: Float = 0.0;
+    public var tipOffY: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, destLevel: String) {
-        this.tipOffY = 0.0;
-        this.tipOffX = 0.0;
         super(lvl, x, y, destLevel, null, null);
         this.tipOffX = -12.0;
         this.tipOffY = -48.0;
@@ -139,20 +136,6 @@ class DookuCastleExit extends en.inter.Exit {
 
     public override function startExitCinematic(hero: en.Hero): Void {
         new ExitLevelWalk(this._level.game, hero, this, this.destLevel);
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.exit.DookuCastleExit.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.tipOffX = 0.0;
-        this.tipOffY = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

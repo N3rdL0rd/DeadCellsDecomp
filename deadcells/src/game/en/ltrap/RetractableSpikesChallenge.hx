@@ -4,8 +4,6 @@ package en.ltrap;
 import shader.GlowKey;
 class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
     public static var __eclids: Array<Int> = [47022, 19444, 22462, 41441, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.RetractableSpikesChallenge);
-
     public function new(l: pr.Level, x: Int, y: Int, ang: Float = 0.0, spikeDirection: Int, natural: Null<Bool> = false, variable: String, tIn: Float = -1.0, tOut: Float = -1.0) {
         super(l, x, y, ang, spikeDirection, natural, variable, tIn, tOut);
     }
@@ -66,9 +64,5 @@ class RetractableSpikesChallenge extends en.ltrap.RetractableSpikes {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.ltrap.RetractableSpikesChallenge.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.ltrap.RetractableSpikesChallenge.__clid;
     }
 }

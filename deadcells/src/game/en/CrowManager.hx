@@ -6,17 +6,15 @@ import level.Room;
 class CrowManager extends Entity {
     public static var xSpawnPadding: Int = 150;
     public static var ySpawnPadding: Int = 150;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.CrowManager);
-    public static var __eclids: Array<Int> = [51893, 38538];
+    @:generated public static var __eclids: Array<Int> = [51893, 38538];
 
     public var hero: en.Hero;
-    public var crowMaxNb: Int;
-    public var currentCrowNb: Int;
+    public var crowMaxNb: Int = 5;
+    @:s public var currentCrowNb: Int;
     public var lastKnownHeroRoom: Room;
     public var nearbyPlatforms: Array<Platform>;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, hero: en.Hero) {
-        this.crowMaxNb = 5;
         super(lvl, cx, cy);
         this.hero = hero;
         super.disableAllPhysics();
@@ -107,63 +105,6 @@ class CrowManager extends Entity {
         var gameHero: en.Hero = this._level.game.hero;
         var cyHero: Float = (gameHero.cy + gameHero.yr) * 24.0 / 24.0;
         return cyHero - 1.0 == cy;
-    }
-
-    public override function getCLID(): Int {
-        return en.CrowManager.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var currentCrowNb2: Int = this.currentCrowNb;
-        if (currentCrowNb2 >= 0 && currentCrowNb2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = currentCrowNb2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), currentCrowNb2);
-            @:privateAccess out4.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("currentCrowNb");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.CrowManager.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.crowMaxNb = 5;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var8: Int = __ctx.input.get(__ctx.inPos++);
-        if (var8 == 128) {
-            var8 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.currentCrowNb = var8;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

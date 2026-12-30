@@ -7,35 +7,30 @@ import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_14119;
 class Spawnling extends en.Mob {
     public static var __eclids: Array<Int> = [13170, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Spawnling);
-
-    public var arrived: Bool;
-    public var source: en.mob.Spawner;
-    public var oldDir: Int;
-    public var volteAnim: Float;
+    @:s public var arrived: Bool = false;
+    @:s public var source: en.mob.Spawner;
+    @:s public var oldDir: Int = 0;
+    @:s public var volteAnim: Float = 1.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.volteAnim = 1.0;
-        this.oldDir = 0;
-        this.arrived = false;
         super(lvl, x, y, "Spawnling", dmgTier, lifeTier);
         this.hei = 30.0;
         this.radius = 16.799999999999997;
         this.cd._setS(125829120, 0.3, false);
-        var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(125829120);
+        var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(125829120);
         var var56: Float = (get3 == null ? 0.0 : get3.frames);
         super.lockAiS(var56 / this.cd.baseFps);
         this.oldDir = this.dir;
         this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_spawner_pop.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Spawnling {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Spawnling {
         var e: en.mob.Spawnling = new en.mob.Spawnling(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
     }
 
-    public static function preloadGfx(): SpriteLib {
+    @:generated public static function preloadGfx(): SpriteLib {
         return Assets.lib.get("atlas/limon.atlas");
     }
 
@@ -51,7 +46,7 @@ class Spawnling extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(2.0, 1.0, 0.5, null, null);
         atk.dynOnAttackAnim = function(): Void {
@@ -72,10 +67,8 @@ class Spawnling extends en.Mob {
             var r: Float = 1.0 - this.cd._getRatio(125829120);
             this.spr.alpha = 0.5 + 0.5 * r;
             var spr2: HSprite = this.spr;
-            spr2.posChanged = true;
             spr2.scaleX = this.sprScaleX * this.dir * (0.5 + 0.5 * r);
             var spr3: HSprite = this.spr;
-            spr3.posChanged = true;
             spr3.scaleY = this.sprScaleY * r;
         }
         if (this.oldDir != this.dir) {
@@ -86,7 +79,6 @@ class Spawnling extends en.Mob {
             var spr4: HSprite = this.spr;
             var scaleX2: Float = spr4.scaleX;
             var var43: Float = Math.sin(1.57 + this.volteAnim * 3.14);
-            spr4.posChanged = true;
             spr4.scaleX = scaleX2 * -var43;
             this.volteAnim += 0.16 * super.get_tmod();
         }
@@ -196,100 +188,7 @@ class Spawnling extends en.Mob {
         return en.mob.Spawnling.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Spawnling.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.arrived ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        __ctx.addKnownRef(this.source);
-        var oldDir2: Int = this.oldDir;
-        if (oldDir2 >= 0 && oldDir2 < 128) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = oldDir2;
-        } else {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out4.b);
-            var pos4: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos4 + 1;
-            b4[pos4] = 128;
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                (@:privateAccess out5.__expand(0));
-            }
-            (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), oldDir2);
-            @:privateAccess out5.pos += 4;
-        }
-        var volteAnim2: Float = this.volteAnim;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), volteAnim2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, volteAnim2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("arrived");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("source");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.Spawner"));
-        schema.fieldsNames.push("oldDir");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("volteAnim");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Spawnling.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.arrived = false;
-        this.oldDir = 0;
-        this.volteAnim = 1.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.arrived = __ctx.input.get(__ctx.inPos++) != 0;
-        this.source = (cast __ctx.getRef(en.mob.Spawner, en.mob.Spawner.__clid) : en.mob.Spawner);
-        var var21: Int = __ctx.input.get(__ctx.inPos++);
-        if (var21 == 128) {
-            var21 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.oldDir = var21;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.volteAnim = float;
-    }
-
-    public static function __anon_28757(atk: __ClosureCtx_14119): Void {
+    @:generated public static function __anon_28757(atk: __ClosureCtx_14119): Void {
         (switch (atk) { case __ClosureCtx_14119.Ctx(_, __param): __param; }).spr.get_anim().play("atk", null, null);
         (switch (atk) { case __ClosureCtx_14119.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
     }

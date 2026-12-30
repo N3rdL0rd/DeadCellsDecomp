@@ -235,7 +235,7 @@ def main() -> None:
     parser.add_argument("--original", default=str(ORIGINAL_HL))
     parser.add_argument("--recompiled", default=str(RECOMPILED_HL))
     parser.add_argument("--output", default="function-diffs.html")
-    parser.add_argument("--game-only", action="store_true", help="exclude vendored libraries and standard libraries")
+    parser.add_argument("--game-only", action="store_true", help="exclude libraries and standard libraries")
     args = parser.parse_args()
 
     results = compare(args.original, args.recompiled, game_only=args.game_only, diff=True)

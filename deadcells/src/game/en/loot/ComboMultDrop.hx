@@ -13,11 +13,10 @@ class ComboMultDrop extends en.Loot {
     }
     public static var __eclids: Array<Int> = [46918, 35645, 38538];
 
-    public var col: Int;
+    public var col: Int = 895743;
     public var icon: Icon;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.col = 895743;
         super(lvl, x, y);
         this.tailColor = 7412989;
         this.needSightToMagnet = true;
@@ -28,10 +27,8 @@ class ComboMultDrop extends en.Loot {
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;
         }
-        this.floating = false;
+        @:bypassAccessor this.floating = false;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.ComboMultDrop);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -80,9 +77,7 @@ class ComboMultDrop extends en.Loot {
     public override function postUpdate(): Void {
         super.postUpdate();
         var icon: Icon = this.icon;
-        icon.posChanged = true;
         icon.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
-        icon.posChanged = true;
         icon.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
         var onSlope: Bool;
         if (this._level != null) {
@@ -118,16 +113,4 @@ class ComboMultDrop extends en.Loot {
         return en.loot.ComboMultDrop.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.loot.ComboMultDrop.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.col = 895743;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

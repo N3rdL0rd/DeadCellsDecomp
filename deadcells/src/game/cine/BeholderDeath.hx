@@ -308,9 +308,7 @@ class BeholderDeath extends GameCinematic {
         var bEye2: HSprite = this.b.eye;
         var var99: Float = Math.cos(ang) * 10.0;
         var var101: Float = Math.sin(ang) * 10.0;
-        bEye2.posChanged = true;
         bEye2.x = var99;
-        bEye2.posChanged = true;
         bEye2.y = var101;
     }
 
@@ -337,7 +335,6 @@ class BeholderDeath extends GameCinematic {
 
         _tween = tw3.create_(function(): Dynamic { return this.b.cont.scaleX; }, function(_setV: Dynamic) {
         var bCont: h2d.Layers = this.b.cont;
-        bCont.posChanged = true;
         bCont.scaleX = cast(_setV, Float);
     }, null, 2.5, TType.TBurnOut, 200.0);
         var tw4: Tweenie = this.tw;
@@ -348,7 +345,6 @@ class BeholderDeath extends GameCinematic {
 
         _tween = tw4.create_(function(): Dynamic { return this.b.cont.scaleY; }, function(_setV: Dynamic) {
         var bCont: h2d.Layers = this.b.cont;
-        bCont.posChanged = true;
         bCont.scaleY = cast(_setV, Float);
     }, null, 2.5, TType.TBurnOut, 200.0);
         var tw5: Tweenie = this.tw;
@@ -358,8 +354,7 @@ class BeholderDeath extends GameCinematic {
         
 
         _tween = tw5.create_(function(): Dynamic { return this.b.contEye.x; }, function(_setV: Dynamic) {
-        var bContEye: h2d.Object<Dynamic> = this.b.contEye;
-        bContEye.posChanged = true;
+        var bContEye: h2d.Object = this.b.contEye;
         bContEye.x = cast(_setV, Float);
     }, null, 20.0, TType.TBurnOut, 200.0);
         var tw6: Tweenie = this.tw;
@@ -369,8 +364,7 @@ class BeholderDeath extends GameCinematic {
         
 
         _tween = tw6.create_(function(): Dynamic { return this.b.contEye.y; }, function(_setV: Dynamic) {
-        var bContEye: h2d.Object<Dynamic> = this.b.contEye;
-        bContEye.posChanged = true;
+        var bContEye: h2d.Object = this.b.contEye;
         bContEye.y = cast(_setV, Float);
     }, null, -20.0, TType.TBurnOut, 200.0);
         var tw7: Tweenie = this.tw;
@@ -381,7 +375,6 @@ class BeholderDeath extends GameCinematic {
 
         _tween = tw7.create_(function(): Dynamic { return this.b.eye.x; }, function(_setV: Dynamic) {
         var bEye: HSprite = this.b.eye;
-        bEye.posChanged = true;
         bEye.x = cast(_setV, Float);
     }, null, 10.0, TType.TBurnOut, 200.0);
         var tw8: Tweenie = this.tw;
@@ -392,7 +385,6 @@ class BeholderDeath extends GameCinematic {
 
         _tween = tw8.create_(function(): Dynamic { return this.b.eye.y; }, function(_setV: Dynamic) {
         var bEye: HSprite = this.b.eye;
-        bEye.posChanged = true;
         bEye.y = cast(_setV, Float);
     }, null, -10.0, TType.TBurnOut, 200.0);
         var tw9: Tweenie = this.tw;
@@ -403,7 +395,6 @@ class BeholderDeath extends GameCinematic {
 
         _tween = tw9.create_(function(): Dynamic { return this.b.contMandible.scaleX; }, function(_setV: Dynamic) {
         var bContMandible: h2d.Layers = this.b.contMandible;
-        bContMandible.posChanged = true;
         bContMandible.scaleX = cast(_setV, Float);
     }, null, 2.0, TType.TBurnOut, 200.0);
         var tw10: Tweenie = this.tw;
@@ -414,7 +405,6 @@ class BeholderDeath extends GameCinematic {
 
         _tween = tw10.create_(function(): Dynamic { return this.b.contMandible.scaleY; }, function(_setV: Dynamic) {
         var bContMandible: h2d.Layers = this.b.contMandible;
-        bContMandible.posChanged = true;
         bContMandible.scaleY = cast(_setV, Float);
     }, null, 2.0, TType.TBurnOut, 200.0);
         this.b.hei = this.b.radius * 2.0;

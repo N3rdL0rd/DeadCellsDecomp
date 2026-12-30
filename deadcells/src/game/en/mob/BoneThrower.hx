@@ -12,19 +12,16 @@ import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_12511;
 class BoneThrower extends en.Mob {
     public static var __eclids: Array<Int> = [20121, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BoneThrower);
-
-    public var fleeDir: Int;
+    public var fleeDir: Int = 1;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.fleeDir = 1;
         super(lvl, x, y, "BoneThrower", dmgTier, lifeTier);
         this.disableDeathSplatter = true;
         this.hei = 67.19999999999999;
         this.radius = 24.0;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.BoneThrower {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.BoneThrower {
         var e: en.mob.BoneThrower = new en.mob.BoneThrower(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -41,9 +38,7 @@ class BoneThrower extends en.Mob {
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/BoneThrower0_n.png", hxd.res.Image) : hxd.res.Image)));
         var spr2: HSprite = this.spr;
         var var33: Float = 0.9 + Math.random() * 0.09999999999999998;
-        spr2.posChanged = true;
         spr2.scaleX = var33;
-        spr2.posChanged = true;
         spr2.scaleY = var33;
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15);
         this.spr.get_anim().registerStateAnim("fall", 10, null, function(): Bool {
@@ -331,7 +326,7 @@ class BoneThrower extends en.Mob {
         var7[0] = -1;
         var4[0] = -1;
         var tLocked:Bool = false;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ThrowBone");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("ThrowBone");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(maxRange, 3.0, null, null, null);
         atk.addAboveRect(12.0, 8.0, cast 2, true);
@@ -460,7 +455,7 @@ class BoneThrower extends en.Mob {
         b.maxDist = cast(inf.props.distance, Float) * 24.0;
         return;
     };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jump");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("jump");
         var s: OldSkill = super.createOldSkill(inf1.id, null);
         s.setTimers(inf1.charge, inf1.coolDown, null);
         s.useSoundsFromMob(inf1);
@@ -484,7 +479,7 @@ class BoneThrower extends en.Mob {
         if (this.onDirChange != null && this.dir != var111) {
             this.onDirChange(var111);
         }
-        this.dir = var111;
+        @:bypassAccessor this.dir = var111;
         var cd3: tool.Cooldown = this.cd;
         cd3._unsetK(1723858944);
         return;
@@ -788,20 +783,7 @@ class BoneThrower extends en.Mob {
         return en.mob.BoneThrower.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.BoneThrower.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.fleeDir = 1;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
-
-    public static function __anon_27569(tLocked: __ClosureCtx_12511, atk: Float): Void {
+    @:generated public static function __anon_27569(tLocked: __ClosureCtx_12511, atk: Float): Void {
         var var6: Bool = (switch (tLocked) { case __ClosureCtx_12511.Ctx(__param, _, _, _, _): __param; })[0];
         if (!var6 && (switch (tLocked) { case __ClosureCtx_12511.Ctx(_, __param, _, _, _): __param; }).getTouchingAreaFor((switch (tLocked) { case __ClosureCtx_12511.Ctx(_, _, __param, _, _): __param; }).aTarget) != null) {
             var var23: Int = Std.int((switch (tLocked) { case __ClosureCtx_12511.Ctx(_, _, __param, _, _): __param; }).aTarget.get_headX() / 24.0);

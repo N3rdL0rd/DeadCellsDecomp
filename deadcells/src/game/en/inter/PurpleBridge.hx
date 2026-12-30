@@ -14,10 +14,8 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class PurpleBridge extends en.Interactive {
     public static var __eclids: Array<Int> = [4310, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.PurpleBridge);
-
-    public var gapLength: Int;
-    public var isBridgeUp: Bool;
+    @:s public var gapLength: Int;
+    @:s public var isBridgeUp: Bool;
     public var bridgeSpr: HSprite;
     public var mechaSpr: Array<HSprite>;
     public var chain: tool.Chain;
@@ -162,7 +160,6 @@ class PurpleBridge extends en.Interactive {
             middleBridgePivot.centerFactorY = 0.5;
             middleBridgePivot.usingFactor = true;
             middleBridgePivot.isUndefined = false;
-            middleBridge.posChanged = true;
             middleBridge.x = -offsetX;
             var var256: h2d.col.IPoint;
             if (!middleBridge.destroyed && middleBridge.lib != null && middleBridge.groupName != null && middleBridge.frameData != null) {
@@ -201,7 +198,6 @@ class PurpleBridge extends en.Interactive {
             middleBridge.rawTile.dy = var256.y;
             offsetX += middleBridge.rawTile.width;
         }
-        endBridge.posChanged = true;
         endBridge.x = -endPosX;
         var bridgeSpr3: HSprite = this.bridgeSpr;
         var var331: Float = this.cx + this.xr;
@@ -242,17 +238,12 @@ class PurpleBridge extends en.Interactive {
         }
         bridgeSpr4.rawTile.dx = var362.x;
         bridgeSpr4.rawTile.dy = var362.y;
-        bridgeSpr3.posChanged = true;
         bridgeSpr3.x = var331 * 24.0 + 12.0;
-        bridgeSpr3.posChanged = true;
         bridgeSpr3.y = var339 * 24.0 + bridgeSpr4.rawTile.height * 0.4;
         var bridgeSpr5: HSprite = this.bridgeSpr;
-        bridgeSpr5.posChanged = true;
         bridgeSpr5.scaleX = -this.dir;
         var bridgeSpr6: HSprite = this.bridgeSpr;
-        bridgeSpr6.posChanged = true;
-        var var445: Float = (this.isBridgeUp ? Math.PI / 2.0 : 0.0);
-        bridgeSpr6.rotation = var445;
+        bridgeSpr6.rotation = (this.isBridgeUp ? Math.PI / 2.0 : 0.0);
         this.mechaSpr = ([] : Array<HSprite>);
         this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_A_back"));
         this.mechaSpr.push(new HSprite(this._level.slib, "pontLevisMechanismeZ_B"));
@@ -267,9 +258,7 @@ class PurpleBridge extends en.Interactive {
             sprPivot.centerFactorY = 0.5;
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;
-            spr.posChanged = true;
             spr.x = this.bridgeSpr.x;
-            spr.posChanged = true;
             spr.y = this.bridgeSpr.y;
         }
     }
@@ -324,13 +313,13 @@ class PurpleBridge extends en.Interactive {
             if (this.onDirChange != null && this.dir != -1) {
                 this.onDirChange(-1);
             }
-            this.dir = -1;
+            @:bypassAccessor this.dir = -1;
             this.gapLength = leftLength;
         } else {
             if (this.onDirChange != null && this.dir != 1) {
                 this.onDirChange(1);
             }
-            this.dir = 1;
+            @:bypassAccessor this.dir = 1;
             this.gapLength = rightLength;
         }
     }
@@ -399,7 +388,6 @@ class PurpleBridge extends en.Interactive {
 
             var _tween: Tween;
             _tween = tw2.create_(function(): Dynamic { return spr.rotation; }, function(_setV: Dynamic) {
-        spr.posChanged = true;
         spr.rotation = cast(_setV, Float);
     }, null, spr.rotation + rotFactor, TType.TBurnOut, 3000.0);
             i++;
@@ -414,7 +402,6 @@ class PurpleBridge extends en.Interactive {
             var tw2: Tweenie = this.tw;
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.bridgeSpr.rotation; }, function(_setV: Dynamic): Void {
                 var spr2: HSprite = this.bridgeSpr;
-                spr2.posChanged = true;
                 spr2.rotation = cast(_setV, Float);
             }, null, (this.isBridgeUp ? Math.PI / 2.0 : 0.0), TType.TEaseIn, 2000.0);
             _tween.onEnd = function() {
@@ -436,67 +423,4 @@ class PurpleBridge extends en.Interactive {
         return en.inter.PurpleBridge.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.PurpleBridge.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var gapLength2: Int = this.gapLength;
-        if (gapLength2 >= 0 && gapLength2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = gapLength2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), gapLength2);
-            @:privateAccess out4.pos += 4;
-        }
-        var var35: Int = (this.isBridgeUp ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out5.b);
-        var pos4: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos4 + 1;
-        b4[pos4] = var35;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("gapLength");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("isBridgeUp");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.PurpleBridge.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var9: Int = __ctx.input.get(__ctx.inPos++);
-        if (var9 == 128) {
-            var9 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.gapLength = var9;
-        this.isBridgeUp = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

@@ -5,8 +5,7 @@ import level.Room;
 import libs.RandDeck;
 
 class GuillainHidden extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.GuillainHidden);
-    public static var __eclids: Array<Int> = [48257, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [48257, 151, 47977, 38538];
 
     public function new(lvl: pr.Level, r: Room) {
         super(lvl, NpcId.GuillainHidden);
@@ -16,7 +15,7 @@ class GuillainHidden extends en.inter.Npc {
         if (this.onDirChange != null && this.dir != -1) {
             this.onDirChange(-1);
         }
-        this.dir = -1;
+        @:bypassAccessor this.dir = -1;
     }
 
     public override function initSpeechDeck(): Void {
@@ -51,10 +50,6 @@ class GuillainHidden extends en.inter.Npc {
     }
 
     public override function onFocus(): Void {
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.npc.GuillainHidden.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

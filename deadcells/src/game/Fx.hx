@@ -109,7 +109,7 @@ class Fx extends Process {
     public var courtyardSeq: Int;
     public var clockTowerSeq: Int;
 
-    public function new(p: pr.Level, bgCtx: h2d.Object<Dynamic>, midCtx: h2d.Object<Dynamic>, topCtx: h2d.Object<Dynamic>) {
+    public function new(p: pr.Level, bgCtx: h2d.Object, midCtx: h2d.Object, topCtx: h2d.Object) {
         this.clockTowerSeq = 0;
         this.courtyardSeq = 0;
         this.orbAng = 0.0;
@@ -6161,7 +6161,7 @@ class Fx extends Process {
     public function createMask(color: Int, add: Null<Bool> = true): { var proc: Process; var spr: HSprite; } {
         var e: HSprite;
         var smoo: Null<Bool> = null;
-        var parent: h2d.Object<Dynamic> = null;
+        var parent: h2d.Object = null;
         e = new HSprite(Assets.fx, "fxSquareWhite", 0, null);
         if (parent != null) {
             parent.addChild(e);
@@ -6229,7 +6229,6 @@ class Fx extends Process {
         e.rawTile.dx = eColor.x;
         e.rawTile.dy = eColor.y;
         var var99: Float = var27 / e.rawTile.width;
-        e.posChanged = true;
         e.scaleX = var99;
         if (Process.CUSTOM_STAGE_HEIGHT > 0) {
             var105 = Process.CUSTOM_STAGE_HEIGHT;
@@ -6271,7 +6270,6 @@ class Fx extends Process {
         e.rawTile.dx = var126.x;
         e.rawTile.dy = var126.y;
         var var197: Float = var105 / e.rawTile.height;
-        e.posChanged = true;
         e.scaleY = var197;
     }, null, null);
         return { spr: e, proc: proc };
@@ -11868,7 +11866,7 @@ class Fx extends Process {
         return p;
     }
 
-    public function playAnim(id: String, x: Float, y: Float, dir: Int, scaleX: Float = 1.0, scaleY: Float = 1.0, speed: Float = 1.0, allocMode: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }, alpha: Float = 1.0, loop: Bool = false, loopDur: Float = 0.0): HParticle {
+    public function playAnim(id: String, x: Float, y: Float, dir: Int, scaleX: Float = 1.0, scaleY: Float = 1.0, speed: Float = 1.0, allocMode: { var icon: Rows.ItemRowIcon; var id: String; }, alpha: Float = 1.0, loop: Bool = false, loopDur: Float = 0.0): HParticle {
         var allocModeId: String = allocMode.id;
         var p: HParticle = switch (allocModeId) {
             case "Normal": this.allocBgNormal(this.getTile(id), x, y);
@@ -11878,7 +11876,7 @@ class Fx extends Process {
         return this.playParticleAnim(p, Assets.fx, id, dir, scaleX, scaleY, speed, alpha, loop, loopDur);
     }
 
-    public function playMobAnim(id: String, x: Float, y: Float, dir: Int, scaleX: Float = 1.0, scaleY: Float = 1.0, speed: Float = 1.0, allocMode: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }, alpha: Float = 1.0, loop: Bool = false, loopDur: Float = 0.0, whiteColor: Null<Int>): HParticle {
+    public function playMobAnim(id: String, x: Float, y: Float, dir: Int, scaleX: Float = 1.0, scaleY: Float = 1.0, speed: Float = 1.0, allocMode: { var icon: Rows.ItemRowIcon; var id: String; }, alpha: Float = 1.0, loop: Bool = false, loopDur: Float = 0.0, whiteColor: Null<Int>): HParticle {
         var allocModeId: String = allocMode.id;
         var p: HParticle = switch (allocModeId) {
             case "Normal": this.allocMobNormal(this.getEnemyTile(id), x, y);
@@ -11944,11 +11942,11 @@ class Fx extends Process {
         return p;
     }
 
-    public function playWeaponAnim(e: Entity, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }, attackSpeed: Float, customId: String, innerColorOverride: Null<Int>, outerColorOverride: Null<Int>): HSprite {
+    public function playWeaponAnim(e: Entity, cinf: Rows.StrikeRow, attackSpeed: Float, customId: String, innerColorOverride: Null<Int>, outerColorOverride: Null<Int>): HSprite {
         return this.playWeaponAnimFromObject(e.spr, cinf, attackSpeed, null, null, customId, innerColorOverride, outerColorOverride);
     }
 
-    public function playWeaponAnimFromObject(obj: h2d.Object<Dynamic>, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }, attackSpeed: Float, x: Null<Float>, y: Null<Float>, customId: String, innerColorOverride: Null<Int>, outerColorOverride: Null<Int>): HSprite {
+    public function playWeaponAnimFromObject(obj: h2d.Object, cinf: Rows.StrikeRow, attackSpeed: Float, x: Null<Float>, y: Null<Float>, customId: String, innerColorOverride: Null<Int>, outerColorOverride: Null<Int>): HSprite {
         var var9: String = (customId == null ? cinf.fxId : customId);
         var var12: Null<Int> = 1;
         var var14: Null<Bool> = true;
@@ -11976,19 +11974,15 @@ class Fx extends Process {
             p.get_anim().killAfterPlay();
         }
         if (x != null) {
-            p.posChanged = true;
             p.x = cast(x, Float);
         }
         if (y != null) {
-            p.posChanged = true;
             p.y = cast(y, Float);
         }
         if (cinf.fxProps != null && cinf.fxProps.fxOffset != null) {
             var var61: Float = p.x + cast(cinf.fxProps.fxOffset[0], Float);
-            p.posChanged = true;
             p.x = var61;
             var61 = p.y + cast(cinf.fxProps.fxOffset[1], Float);
-            p.posChanged = true;
             p.y = var61;
         }
         var anim: AnimManager = p.get_anim();
@@ -12009,10 +12003,8 @@ class Fx extends Process {
         pPivot2.isUndefined = false;
         if (cinf.fxProps != null && cinf.fxProps.fxScale != null) {
             var dyn: Float = cast(cinf.fxProps.fxScale[0], Float);
-            p.posChanged = true;
             p.scaleX = dyn;
             dyn = cast(cinf.fxProps.fxScale[1], Float);
-            p.posChanged = true;
             p.scaleY = dyn;
         }
         if (innerColorOverride != null || cinf.fxProps != null && cinf.fxProps.fxInnerColor != null) {
@@ -12026,7 +12018,7 @@ class Fx extends Process {
     public function playWeaponFx(e: Entity, id: String, speed: Float = 1.0, offset: Array<Int>, innerColorOverride: Null<Int>, outerColorOverride: Null<Int>): HSprite {
         var var9: Null<Int> = 1;
         var var12: Null<Bool> = true;
-        var eSpr: h2d.Object<Dynamic> = e.spr;
+        var eSpr: h2d.Object = e.spr;
         if (var12 == null) {
             var12 = false;
         }
@@ -12052,10 +12044,8 @@ class Fx extends Process {
         }
         if (offset != null) {
             var var52: Float = p.x + offset[0];
-            p.posChanged = true;
             p.x = var52;
             var var62: Float = p.y + offset[1];
-            p.posChanged = true;
             p.y = var62;
         }
         if (speed < 0.0) {
@@ -12083,7 +12073,7 @@ class Fx extends Process {
         if (fxTimeKeeper != null) {
             var var12: Null<Int> = play;
             var var14: Null<Bool> = true;
-            var eSpr: h2d.Object<Dynamic> = e.spr;
+            var eSpr: h2d.Object = e.spr;
             if (var14 == null) {
                 var14 = false;
             }
@@ -15552,22 +15542,18 @@ class Fx extends Process {
         e.blendMode = h2d.BlendMode.Add;
         this.level.scroller.addChildAt(e, Const.DP_FOREGROUND);
         e.posChanged = true;
-        e.x = px;
+        @:bypassAccessor e.x = px;
         e.posChanged = true;
-        e.y = 0.0;
-        var var54: Float = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * e.tile.height / this.level.scroller.scaleX;
-        e.posChanged = true;
-        e.scaleY = var54;
+        @:bypassAccessor e.y = 0.0;
+        e.scaleY = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * e.tile.height / this.level.scroller.scaleX;
         var scaleX: Float = wid / e.tile.width;
         e.posChanged = true;
-        e.scaleX = scaleX;
+        @:bypassAccessor e.scaleX = scaleX;
         var assetsFxTile: tool.FxTileCache = Assets.fxTile;
-        var var28: hl.NativeArray<h2d.Bitmap> = new hl.NativeArray<h2d.Bitmap>(1);
-        var28[0] = new h2d.Bitmap(assetsFxTile._fxSquareWhite[Std.random(assetsFxTile._fxSquareWhite.length)].tile, null);
-        var e2: Array<h2d.Bitmap> = cast hl.types.ArrayObj.alloc(var28);
-        e2[0].blendMode = h2d.BlendMode.Add;
-        this.level.scroller.addChildAt(e2[0], Const.DP_FOREGROUND);
-        e2[0].alpha = 0.35;
+        var e2: h2d.Bitmap = new h2d.Bitmap(assetsFxTile._fxSquareWhite[Std.random(assetsFxTile._fxSquareWhite.length)].tile, null);
+        e2.blendMode = h2d.BlendMode.Add;
+        this.level.scroller.addChildAt(e2, Const.DP_FOREGROUND);
+        e2.alpha = 0.35;
         var s: Float = Sys.time();
         var mid: Float = s + dur * 0.66;
         var end: Float = mid + dur * 0.34;
@@ -15577,39 +15563,35 @@ class Fx extends Process {
                 p.destroyed = true;
                 return;
             }
-            if (e2[0] != null) {
+            if (e2 != null) {
                 var scrollerScale: Float = this.level.scroller.scaleX;
                 var padding: Int = 30;
                 var nx: Float = -this.level.scroller.x / scrollerScale - padding;
                 var ny: Float = -this.level.scroller.y / scrollerScale - padding;
-                e2[0].posChanged = true;
-                e2[0].x = nx;
-                e2[0].posChanged = true;
-                e2[0].y = ny;
-                var nsx: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) / scrollerScale + padding * 2) / e2[0].tile.width;
-                e2[0].posChanged = true;
-                e2[0].scaleX = nsx;
-                var nsy: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) / scrollerScale + padding * 2) / e2[0].tile.height;
-                e2[0].posChanged = true;
-                e2[0].scaleY = nsy;
-                e2[0].alpha -= 0.1;
-                if (e2[0].alpha <= 0) {
-                    if (e2[0] != null && e2[0].parent != null) e2[0].parent.removeChild(e2[0]);
-                    e2[0] = null;
+                e2.x = nx;
+                e2.y = ny;
+                var nsx: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) / scrollerScale + padding * 2) / e2.tile.width;
+                e2.scaleX = nsx;
+                var nsy: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) / scrollerScale + padding * 2) / e2.tile.height;
+                e2.scaleY = nsy;
+                e2.alpha -= 0.1;
+                if (e2.alpha <= 0) {
+                    if (e2 != null && e2.parent != null) e2.parent.removeChild(e2);
+                    e2 = null;
                 }
             }
             if (t < mid) {
                 e.posChanged = true;
-                e.scaleX = scaleX * (1 - (t - s) / (mid - s));
+                @:bypassAccessor e.scaleX = scaleX * (1 - (t - s) / (mid - s));
             } else {
                 e.posChanged = true;
-                e.scaleX = 2 * scaleX * (t - mid) / (end - mid);
+                @:bypassAccessor e.scaleX = 2 * scaleX * (t - mid) / (end - mid);
             }
             return;
         }, (p: Process) -> {
             if (e != null && e.parent != null) e.parent.removeChild(e);
-            if (e2[0] != null) {
-                if (e2[0] != null && e2[0].parent != null) e2[0].parent.removeChild(e2[0]);
+            if (e2 != null) {
+                if (e2 != null && e2.parent != null) e2.parent.removeChild(e2);
             }
         }, null);
     }
@@ -18842,11 +18824,11 @@ class Fx extends Process {
         var t: tool.FxTileCache.FxTile;
         var var829: Float;
         var c1: Int;
-        var tier13: { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; };
+        var tier13: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
         var var50: Options;
         var var902: Options;
         var c2: Int;
-        var tier22: { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; };
+        var tier22: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; };
         var var954: Options;
         var var959: Options;
         var tierTile: tool.FxTileCache.FxTile;
@@ -20722,7 +20704,7 @@ class Fx extends Process {
                 }
                 item._itemData = dataItem2.byId.get(var11);
             }
-            var tier12: { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; } = (item._itemData : Data.Item).tier1;
+            var tier12: { var color: Int; var icon: Rows.ItemRowIcon; var id: String; } = (item._itemData : Data.Item).tier1;
             if (Main.ME == null) {
                 var16 = null;
             } else {
@@ -34894,14 +34876,10 @@ class Fx extends Process {
 
     public function _linkBmp(p: HParticle): Void {
         var bmp: h2d.Bitmap = p.userData;
-        bmp.posChanged = true;
         bmp.x = p.x;
-        bmp.posChanged = true;
         bmp.y = p.y;
         bmp.alpha = p.a;
-        bmp.posChanged = true;
         bmp.scaleX = p.scaleX;
-        bmp.posChanged = true;
         bmp.scaleY = p.scaleY;
     }
 
@@ -41621,15 +41599,11 @@ class Fx extends Process {
         p.data0 = e.spr.x;
         p.data1 = e.spr.y;
         var bmp: h2d.Bitmap = (p.userData : Dynamic).bmp;
-        bmp.posChanged = true;
         bmp.x = p.x;
-        bmp.posChanged = true;
         bmp.y = p.y;
         bmp.alpha = p.a;
         var pScaleX: Float = p.scaleX;
-        bmp.posChanged = true;
         bmp.scaleX = pScaleX;
-        bmp.posChanged = true;
         bmp.scaleY = pScaleX;
     }
 
@@ -50706,7 +50680,7 @@ class Fx extends Process {
         var GRID: Int = 24;
         var plays: Null<Int> = 1;
         var queueAnim: Null<Bool> = true;
-        var parent: Null<h2d.Object<Dynamic>> = null;
+        var parent: Null<h2d.Object> = null;
         var smooth: Null<Bool> = null;
         var p: HSprite = new HSprite(fxWeap, from, 0, null);
         if (parent != null) {
@@ -50735,11 +50709,8 @@ class Fx extends Process {
         pPivot2.usingFactor = true;
         pPivot2.isUndefined = false;
         p.get_anim().killAfterPlay();
-        p.posChanged = true;
         p.x = (fxId.cx + fxId.xr) * 24.0 + fxId.dir * 40;
-        p.posChanged = true;
         p.y = (fxId.cy + fxId.yr) * 24.0 - fxId.hei * 0.5 + 30.0;
-        p.posChanged = true;
         p.scaleX = fxId.dir;
         var fxSelf: Fx = this;
         fxSelf.level.scroller.addChildAt(p, layer);
@@ -51549,15 +51520,11 @@ class Fx extends Process {
         eColor.z = (var52 & 255) / 255.0;
         eColor.w = (var52 >>> 24 : Int) / 255.0;
         this.level.scroller.addChildAt(e, Const.DP_FOREGROUND);
-        e.posChanged = true;
         e.x = x;
-        e.posChanged = true;
         e.y = 0.0;
         var var82: Int = Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height();
         var var90: Float = var82 * e.tile.height / this.level.scroller.scaleX;
-        e.posChanged = true;
         e.scaleY = var90;
-        e.posChanged = true;
         e.scaleX = 0.0;
         var targetScaleX: Float = wid / e.tile.width;
         var s: Float = Sys.time();
@@ -51590,7 +51557,6 @@ class Fx extends Process {
                     _tween = tw2.create_(function():Dynamic {
                         return e.scaleX;
                     }, function(_setV:Dynamic):Void {
-                        e.posChanged = true;
                         e.scaleX = cast(_setV, Float);
                     }, null, targetScaleX, TType.TEase, openDur * 1000.0);
                 }
@@ -51735,7 +51701,6 @@ class Fx extends Process {
                         _tween = tw3.create_(function():Dynamic {
                             return e.scaleX;
                         }, function(_setV:Dynamic):Void {
-                            e.posChanged = true;
                             e.scaleX = cast(_setV, Float);
                         }, null, 0.0, TType.TEase, closeDur * 1000.0);
                     }
@@ -52825,17 +52790,13 @@ class Fx extends Process {
             var padding: Int = 30;
             var var30: Float = -(switch (e) { case __ClosureCtx_5281.Ctx(_, _, _, _, _, _, __param): __param; }).level.scroller.x / scrollerScale - padding;
             var var37: Float = -(switch (e) { case __ClosureCtx_5281.Ctx(_, _, _, _, _, _, __param): __param; }).level.scroller.y / scrollerScale - padding;
-            (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0].posChanged = true;
             (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0].x = var30;
-            (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0].posChanged = true;
             (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0].y = var37;
             var var66: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var81: Float = (var66 / scrollerScale + padding * 2) / (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0].tile.width;
-            (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0].posChanged = true;
             (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0].scaleX = var81;
             var var99: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var var116: Float = (var99 / scrollerScale + padding * 2) / (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0].tile.height;
-            (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0].posChanged = true;
             (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0].scaleY = var116;
             var var133: h2d.Bitmap = (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0];
             var133.alpha -= 0.1;
@@ -52847,7 +52808,7 @@ class Fx extends Process {
                     var var156: h2d.Bitmap;
                     var156 = (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0];
                     if (var156.parent != null) {
-                        var parent2: h2d.Object<Dynamic>;
+                        var parent2: h2d.Object;
                         parent2 = (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0].parent;
                         var var169: h2d.Bitmap;
                         var169 = (switch (e) { case __ClosureCtx_5281.Ctx(_, _, __param, _, _, _, _): __param; })[0];
@@ -52860,10 +52821,8 @@ class Fx extends Process {
             }
         }
         if (t < (switch (e) { case __ClosureCtx_5281.Ctx(_, _, _, _, __param, _, _): __param; })) {
-            (switch (e) { case __ClosureCtx_5281.Ctx(__param, _, _, _, _, _, _): __param; }).posChanged = true;
             (switch (e) { case __ClosureCtx_5281.Ctx(__param, _, _, _, _, _, _): __param; }).scaleX = (switch (e) { case __ClosureCtx_5281.Ctx(_, __param, _, _, _, _, _): __param; }) * (1.0 - (t - (switch (e) { case __ClosureCtx_5281.Ctx(_, _, _, __param, _, _, _): __param; })) / ((switch (e) { case __ClosureCtx_5281.Ctx(_, _, _, _, __param, _, _): __param; }) - (switch (e) { case __ClosureCtx_5281.Ctx(_, _, _, __param, _, _, _): __param; })));
         } else {
-            (switch (e) { case __ClosureCtx_5281.Ctx(__param, _, _, _, _, _, _): __param; }).posChanged = true;
             (switch (e) { case __ClosureCtx_5281.Ctx(__param, _, _, _, _, _, _): __param; }).scaleX = 2.0 * (switch (e) { case __ClosureCtx_5281.Ctx(_, __param, _, _, _, _, _): __param; }) * (t - (switch (e) { case __ClosureCtx_5281.Ctx(_, _, _, _, __param, _, _): __param; })) / ((switch (e) { case __ClosureCtx_5281.Ctx(_, _, _, _, _, __param, _): __param; }) - (switch (e) { case __ClosureCtx_5281.Ctx(_, _, _, _, __param, _, _): __param; }));
         }
     }
@@ -52879,7 +52838,7 @@ class Fx extends Process {
                 var var24: h2d.Bitmap;
                 var24 = (switch (_arg) { case __ClosureCtx_5283.Ctx(_, __param): __param; })[0];
                 if (var24.parent != null) {
-                    var parent2: h2d.Object<Dynamic>;
+                    var parent2: h2d.Object;
                     parent2 = (switch (_arg) { case __ClosureCtx_5283.Ctx(_, __param): __param; })[0].parent;
                     var var38: h2d.Bitmap;
                     var38 = (switch (_arg) { case __ClosureCtx_5283.Ctx(_, __param): __param; })[0];
@@ -53163,7 +53122,6 @@ class Fx extends Process {
                 _tween = tw2.create_(function():Dynamic {
                     return (switch (x) { case __ClosureCtx_5463.Ctx(_, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; }).scaleX;
                 }, (_setV:Dynamic) -> {
-                    (switch (x) { case __ClosureCtx_5463.Ctx(_, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; }).posChanged = true;
                     (switch (x) { case __ClosureCtx_5463.Ctx(_, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; }).scaleX = cast(_setV, Float);
                 }, null, (switch (x) { case __ClosureCtx_5463.Ctx(_, _, _, _, _, __param, _, _, _, _, _, _, _, _): __param; }), TType.TEase, (switch (x) { case __ClosureCtx_5463.Ctx(_, _, __param, _, _, _, _, _, _, _, _, _, _, _): __param; }) * 1000.0);
             }
@@ -53317,7 +53275,6 @@ class Fx extends Process {
                     _tween = tw3.create_(function():Dynamic {
                         return (switch (x) { case __ClosureCtx_5463.Ctx(_, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; }).scaleX;
                     }, (_setV:Dynamic) -> {
-                        (switch (x) { case __ClosureCtx_5463.Ctx(_, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; }).posChanged = true;
                         (switch (x) { case __ClosureCtx_5463.Ctx(_, _, _, _, __param, _, _, _, _, _, _, _, _, _): __param; }).scaleX = cast(_setV, Float);
                     }, null, 0.0, TType.TEase, (switch (x) { case __ClosureCtx_5463.Ctx(_, _, _, __param, _, _, _, _, _, _, _, _, _, _): __param; }) * 1000.0);
                 }

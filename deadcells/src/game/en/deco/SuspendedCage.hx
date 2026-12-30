@@ -9,8 +9,7 @@ import libs.heaps.slib.SpritePivot;
 import shader.NormalMap;
 class SuspendedCage extends en.deco.Pendulum {
     public static var tingleSounds: Array<hxd.res.Sound>;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.SuspendedCage);
-    public static var __eclids: Array<Int> = [8152, 23585, 56110, 38538];
+    @:generated public static var __eclids: Array<Int> = [8152, 23585, 56110, 38538];
 
     public var dc: HSprite;
     public var bottomName: String;
@@ -62,7 +61,7 @@ class SuspendedCage extends en.deco.Pendulum {
         if (var60) {
             var var191: Null<Int> = (dcFrame == null ? 0 : dcFrame);
             var rtSpriteSmooth33: Null<Bool> = null;
-            var rtSpriteParent33: h2d.Object<Dynamic> = null;
+            var rtSpriteParent33: h2d.Object = null;
             var hSprite: HSprite = new HSprite(this._level.slib, this.bottomName + "_noblood", var191);
             if (rtSpriteParent33 != null) {
                 rtSpriteParent33.addChild(hSprite);
@@ -79,7 +78,7 @@ class SuspendedCage extends en.deco.Pendulum {
         } else {
             var var192: Null<Int> = (dcFrame == null ? 0 : dcFrame);
             var rtSpriteSmooth48: Null<Bool> = null;
-            var rtSpriteParent48: h2d.Object<Dynamic> = null;
+            var rtSpriteParent48: h2d.Object = null;
             var hSprite2: HSprite = new HSprite(this._level.slib, this.bottomName, var192);
             if (rtSpriteParent48 != null) {
                 rtSpriteParent48.addChild(hSprite2);
@@ -101,7 +100,6 @@ class SuspendedCage extends en.deco.Pendulum {
         dcPivot.isUndefined = false;
         if (this.flipX) {
             var dc2: HSprite = this.dc;
-            dc2.posChanged = true;
             dc2.scaleX *= -1.0;
         }
         this.cont.addChild(this.dc);
@@ -132,10 +130,6 @@ class SuspendedCage extends en.deco.Pendulum {
 
     public override function initChain(offset: Int = 0): Void {
         super.initChain(24 + offset);
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.SuspendedCage.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

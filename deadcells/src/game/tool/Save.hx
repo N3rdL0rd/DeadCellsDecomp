@@ -66,8 +66,8 @@ class Save {
         }
         if (s.mainGameData != null) {
             var lvlKind: String = s.mainGameData.mainLevel;
-            var dlc: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var lockByDefault: Bool; var pressHidden: Bool; };
-            var lvl: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = Data.level.byId.get(lvlKind);
+            var dlc: { var icon: Rows.ItemRowIcon; var id: String; var lockByDefault: Bool; var pressHidden: Bool; };
+            var lvl: Rows.LevelRow2 = Data.level.byId.get(lvlKind);
             if (lvl == null) {
                 s.endMainGame();
                 s.onReload();
@@ -237,7 +237,7 @@ class Save {
                 var s: hxbit.Serializer = new hxbit.Serializer();
                 s.refs = new haxe.ds.IntMap<Dynamic>();
                 s.beginLoad(data, tool.Save.getPosition(data, h, tool.SaveContent.S_User));
-                newSlot.user = cast(s.getRef(User, cast((User : Dynamic).__clid, Int)));
+                newSlot.user = cast(s.getKnownRef(User));
                 if (newSlot.user != null) {
                     newSlot.user.onReload();
                 }
@@ -262,8 +262,8 @@ class Save {
         var b: haxe.io.Bytes = s.endSave();
         s = new hxbit.Serializer();
         s.beginLoad(b, 0);
-        var u2: User = (cast s.getRef(User, cast((User : Dynamic).__clid, Int)) : User);
-        user.mainGameData = (cast s.getRef(tool.GameData, cast((tool.GameData : Dynamic).__clid, Int)) : tool.GameData);
+        var u2: User = s.getKnownRef(User);
+        user.mainGameData = (cast s.getKnownRef(tool.GameData) : tool.GameData);
         user.mainGameData.sUser = u2;
         hxbit.Serializer.resetCounters();
         s = new hxbit.Serializer();
@@ -532,7 +532,7 @@ class Save {
         s.refs = new haxe.ds.IntMap<Dynamic>();
         var position: Int = tool.Save.getPosition(data, header, tool.SaveContent.S_User);
         s.beginLoad(data, position);
-        var ref: User = (cast s.getRef(User, cast((User : Dynamic).__clid, Int)) : User);
+        var ref: User = s.getKnownRef(User);
         user = ref;
         s.endLoad();
         return;
@@ -543,7 +543,7 @@ class Save {
             s.refs = new haxe.ds.IntMap<Dynamic>();
             s.beginLoad(data, tool.Save.getPosition(data, header, tool.SaveContent.S_Game));
             var c1: Class<Dynamic> = pr.Game;
-            var ref2: pr.Game = (cast s.getRef(c1, cast((c1 : Dynamic).__clid, Int)) : pr.Game);
+            var ref2: pr.Game = s.getKnownRef(c1);
             user.mainGame = ref2;
             s.endLoad();
             if (user.mainGame != null) {
@@ -554,9 +554,9 @@ class Save {
                 s2.refs = new haxe.ds.IntMap<Dynamic>();
                 s2.beginLoad(data, tool.Save.getPosition(data, header, tool.SaveContent.S_UserAndGameData));
                 var c2: Class<Dynamic> = User;
-                var u2: User = (cast s2.getRef(c2, cast((c2 : Dynamic).__clid, Int)) : User);
+                var u2: User = s2.getKnownRef(c2);
                 var c3: Class<Dynamic> = tool.GameData;
-                var ref3: tool.GameData = (cast s2.getRef(c3, cast((c3 : Dynamic).__clid, Int)) : tool.GameData);
+                var ref3: tool.GameData = s2.getKnownRef(c3);
                 user.mainGameData = ref3;
                 user.mainGameData.sUser = u2;
                 s2.endLoad();
@@ -570,10 +570,10 @@ class Save {
                 s.refs = new haxe.ds.IntMap<Dynamic>();
                 s.beginLoad(data, tool.Save.getPosition(data, header, tool.SaveContent.S_UserAndGameData));
                 var c4: Class<Dynamic> = User;
-                var loaded: User = (cast s.getRef(c4, cast((c4 : Dynamic).__clid, Int)) : User);
+                var loaded: User = s.getKnownRef(c4);
                 user = loaded;
                 var c5: Class<Dynamic> = tool.GameData;
-                var gameData: tool.GameData = (cast s.getRef(c5, cast((c5 : Dynamic).__clid, Int)) : tool.GameData);
+                var gameData: tool.GameData = s.getKnownRef(c5);
                 user.mainGameData = gameData;
                 s.endLoad();
                 user.onReload();

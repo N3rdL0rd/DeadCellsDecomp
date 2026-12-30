@@ -7,10 +7,8 @@ import ui.HUD;
 import libs.data.GetText;
 class ForceField extends en.Interactive {
     public static var __eclids: Array<Int> = [47407, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ForceField);
-
-    public var closed: Bool;
-    public var cHei: Int;
+    @:s public var closed: Bool;
+    @:s public var cHei: Int;
 
     public function new(lvl: pr.Level, x: Int, y: Int, startClosed: Bool) {
         super(lvl, x, y);
@@ -156,7 +154,7 @@ class ForceField extends en.Interactive {
                     cd4 = gameHero2.cd;
                     var cd5: tool.Cooldown;
                     cd5 = gameHero2.cd;
-                    var get4: tool.Cooldown.CdInst;
+                    var get4: tool.Cooldown.ToolCdInst;
                     get4 = gameHero2.cd.fastCheck.get(226492416);
                     var var167: Float = (get4 == null ? 0.0 : get4.frames);
                     cd4._setF(226492416, var167 / gameHero2.cd.baseFps * 0.7 * cd5.baseFps, false);
@@ -194,67 +192,4 @@ class ForceField extends en.Interactive {
         return en.inter.ForceField.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.ForceField.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.closed ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var cHei2: Int = this.cHei;
-        if (cHei2 >= 0 && cHei2 < 128) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = cHei2;
-        } else {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out4.b);
-            var pos4: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos4 + 1;
-            b4[pos4] = 128;
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                (@:privateAccess out5.__expand(0));
-            }
-            (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), cHei2);
-            @:privateAccess out5.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("closed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("cHei");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ForceField.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.closed = __ctx.input.get(__ctx.inPos++) != 0;
-        var var15: Int = __ctx.input.get(__ctx.inPos++);
-        if (var15 == 128) {
-            var15 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.cHei = var15;
-    }
 }

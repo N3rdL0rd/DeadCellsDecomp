@@ -12,10 +12,8 @@ import shader.NormalMap;
 
 class BreakableOneWay extends en.Interactive {
     public static var __eclids: Array<Int> = [22099, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.BreakableOneWay);
-
-    public var cwid: Int;
-    public var chei: Int;
+    @:s public var cwid: Int;
+    @:s public var chei: Int;
     public var cornerSprite: HSprite;
 
     public function new(lvl: pr.Level, x: Int, y: Int, w: Int, h: Int, jumpThroughIt: Bool) {
@@ -45,7 +43,7 @@ class BreakableOneWay extends en.Interactive {
                 var lvlMap2: LevelMap;
                 lvlMap2 = lvl.map;
                 var collisions2: Array<Int>;
-                collisions2 = lvlMap2.collisions;
+                collisions2 = cast lvlMap2.collisions;
                 var wid3: Int;
                 wid3 = lvlMap2.wid;
                 collisions2[cx + cy * lvlMap2.wid] = cdat;
@@ -70,7 +68,7 @@ class BreakableOneWay extends en.Interactive {
                 shader_ = new NormalMap(this._level.lDisp.level.norm);
                 (cast this.spr.addShader(shader_) : NormalMap);
                 var shader_Scale__: h3d.Vector;
-                shader_Scale__ = shader_.scale__;
+                shader_Scale__ = shader_.scale;
                 shader_Scale__.x = (this.spr.scaleX < 0.0 ? -1.0 : 1.0);
                 shader_Scale__.y = 1.0;
                 shader_Scale__.z = 1.0;
@@ -86,7 +84,7 @@ class BreakableOneWay extends en.Interactive {
                     shader_1 = new NormalMap(this._level.lDisp.level.norm);
                     (cast this.cornerSprite.addShader(shader_1) : NormalMap);
                     var shader_1Scale__: h3d.Vector;
-                    shader_1Scale__ = shader_1.scale__;
+                    shader_1Scale__ = shader_1.scale;
                     shader_1Scale__.x = (this.cornerSprite.scaleX < 0.0 ? -1.0 : 1.0);
                     shader_1Scale__.y = 1.0;
                     shader_1Scale__.z = 1.0;
@@ -181,7 +179,7 @@ class BreakableOneWay extends en.Interactive {
             var216 = slib3.groups.get(t);
         }
                 var var34: Null<Int> = (rnd == null ? Std.random : rnd)(var216.frames.length);
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         var var36: Null<Float> = 0.5;
         var var37: Null<Float> = 1.0;
@@ -208,9 +206,7 @@ class BreakableOneWay extends en.Interactive {
         }
         this.spr = hSprite;
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.x = (cx + 0.5) * 24.0;
-        spr2.posChanged = true;
         spr2.y = (cy + 1.0) * 24.0;
     }
 
@@ -261,7 +257,7 @@ class BreakableOneWay extends en.Interactive {
                 var map3: LevelMap;
                 map3 = this._level.map;
                 var collisions2: Array<Int>;
-                collisions2 = map3.collisions;
+                collisions2 = cast map3.collisions;
                 var wid3: Int;
                 wid3 = map3.wid;
                 collisions2[cx + cy * map3.wid] = cdat;
@@ -309,89 +305,4 @@ class BreakableOneWay extends en.Interactive {
         return en.inter.BreakableOneWay.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.BreakableOneWay.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var cwid2: Int = this.cwid;
-        if (cwid2 >= 0 && cwid2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = cwid2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), cwid2);
-            @:privateAccess out4.pos += 4;
-        }
-        var chei2: Int = this.chei;
-        if (chei2 >= 0 && chei2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = chei2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), chei2);
-            @:privateAccess out7.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("cwid");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("chei");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.BreakableOneWay.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var9: Int = __ctx.input.get(__ctx.inPos++);
-        if (var9 == 128) {
-            var9 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.cwid = var9;
-        var var20: Int = __ctx.input.get(__ctx.inPos++);
-        if (var20 == 128) {
-            var20 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.chei = var20;
-    }
 }

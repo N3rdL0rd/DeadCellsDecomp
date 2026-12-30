@@ -14,8 +14,7 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.SpriteLib;
 
 class S_ProtectorMushroom extends en.pet.PetMob {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.S_ProtectorMushroom);
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem): en.mob.S_ProtectorMushroom {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem): en.mob.S_ProtectorMushroom {
         var e: en.mob.S_ProtectorMushroom = new en.mob.S_ProtectorMushroom(lvl, x, y, dmgTier, lifeTier, parent, item);
         e.init();
         return e;
@@ -23,19 +22,13 @@ class S_ProtectorMushroom extends en.pet.PetMob {
 
     public var sacrifice: Bool;
     public var chargingSkill: tool.skill.OldMobSkill;
-    public var chargingSkillInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var chargingSkillInf: Rows.MobSkillRow;
     public var explosion: OldSkill;
     public var chargingDir: Int;
     public var chargingTarget: en.Mob;
-    public var explosionTexts: Array<String>;
+    public var explosionTexts: Array<String> = [Lang.t.get("Pourquoi ?", null), Lang.t.get("Bien maman !", null), Lang.t.get("Je voulais pas...", null), Lang.t.get("Aaah !", null)];
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, parent: Entity, item: tool.InventItem) {
-        var var9: hl.NativeArray<String> = new hl.NativeArray<String>(4);
-        var9[0] = Lang.t.get("Pourquoi ?", null);
-        var9[1] = Lang.t.get("Bien maman !", null);
-        var9[2] = Lang.t.get("Je voulais pas...", null);
-        var9[3] = Lang.t.get("Aaah !", null);
-        this.explosionTexts = cast hl.types.ArrayObj.alloc(var9);
         super(lvl, x, y, "S_ProtectorMushroom", dmgTier, lifeTier, parent, item);
         this.hei = 24.0;
         this.radius = 16.32;
@@ -45,7 +38,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         this.canBePet = true;
     }
 
-    public static var __eclids: Array<Int> = [8604, 35936, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [8604, 35936, 32068, 38538];
 
     public override function getDepopSound(): hxd.res.Sound {
         return (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_sidekick_worm_die.wav", hxd.res.Sound); }) : hxd.res.Sound);
@@ -63,7 +56,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         this.spr.get_anim().registerStateAnim("jump", 20, null, function(): Bool {
         var var7: Float;
         if (this.cd.fastCheck.exists(73400320)) {
-            var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(73400320);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
             if (get2 == null) {
                 var7 = 0.0;
             } else {
@@ -97,7 +90,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         var var8: Float;
         var var7: Bool;
         if (this.cd.fastCheck.exists(780140544)) {
-            var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(780140544);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(780140544);
             if (get2 == null) {
                 var8 = 0.0;
             } else {
@@ -467,7 +460,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             if (this.onDirChange != null && this.dir != var241) {
                 this.onDirChange(var241);
             }
-            this.dir = var241;
+            @:bypassAccessor this.dir = var241;
             this.chargingSkill.playChargeSfx(null, null);
             this._level.fx.wakeUp(this);
             var var51: Array<Float> = startX;
@@ -476,7 +469,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
         };
         this.chargingSkill.dynOnChargeComplete = function() {
             var var30: Int;
-            var cdInst: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             if (this.chargingTarget != null && this.chargingTarget.life > 0) {
                 var arg0ChargingTarget: en.Mob = this.chargingTarget;
                 if (arg0ChargingTarget == null) {
@@ -488,11 +481,11 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 if (this.onDirChange != null && this.dir != var41) {
                     this.onDirChange(var41);
                 }
-                this.dir = var41;
+                @:bypassAccessor this.dir = var41;
                 this.move.goto(this.chargingTarget.cx + this.dir, this.chargingTarget.cy);
                 var arg0Cd: tool.Cooldown = this.cd;
                 var var57: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(134217728);
+                var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(134217728);
                 if (get2 != null && var57 < get2.frames && false) {} else {
                     if (var57 <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -504,7 +497,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                         if (get2 != null) {
                             get2.frames = var57;
                         } else {
-                            cdInst = new tool.Cooldown.CdInst(134217728, var57);
+                            cdInst = new tool.Cooldown.ToolCdInst(134217728, var57);
                             arg0Cd.fastCheck.set(134217728, cdInst);
                             arg0Cd.cdList.push(cdInst);
                         }
@@ -529,7 +522,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             }
         };
         this.teleJump.dynOnExecute = function(ratio: Float) {
-            var cdInst: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             var arg0Parent: Entity = this.parent;
             var var5: Float;
             if (arg0Parent == null) {
@@ -560,7 +553,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 var flesh12: Int = cast(this._infos.flesh1, Int);
                 var arg0Cd: tool.Cooldown = this.cd;
                 var var76: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(377487360);
+                var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(377487360);
                 if (get2 == null || !(var76 < get2.frames)) {
                     if (var76 <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -572,7 +565,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                         if (get2 != null) {
                             get2.frames = var76;
                         } else {
-                            cdInst = new tool.Cooldown.CdInst(377487360, var76);
+                            cdInst = new tool.Cooldown.ToolCdInst(377487360, var76);
                             arg0Cd.fastCheck.set(377487360, cdInst);
                             arg0Cd.cdList.push(cdInst);
                         }
@@ -595,7 +588,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 this.teleJump.resetCoolDown();
             }
         };
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("explosion");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("explosion");
         this.explosion = super.createOldSkill(inf.id, null);
         this.explosion.setTimers(inf.charge, inf.coolDown, null);
         this.explosion.dynOnChargeComplete = () -> {
@@ -623,7 +616,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             var var903: Float;
             var seed3: Float;
             var var911: Float;
-            var var1129: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+            var var1129: Rows.MobSkillRow;
             var typeof4: Type.ValueType;
             var var1263: String;
             var var1146: Array<Float>;
@@ -639,7 +632,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             var var1236: Float;
             var seed5: Float;
             var var1244: Float;
-            var cdInst: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             var range: Float = inf.radius;
             var fullDist: Int = 3;
             this.hei = 48.0;
@@ -1059,7 +1052,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     }
                     var var807: en.mob.S_ProtectorMushroom = this;
                     var item2: tool.InventItem = var807.item;
-                    var var808: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = inf;
+                    var var808: Rows.MobSkillRow = inf;
                     var power3: Dynamic = var808.power;
                     var trR0_var2: libs.Rand = null;
                     var trR0_var3: Bool = false;
@@ -1701,7 +1694,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
                 var var18: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -1720,7 +1713,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
                 var var18: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -1728,28 +1721,6 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 this.lastSay.tf.set_textColor(16777215);
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.S_ProtectorMushroom.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        var var3: hl.NativeArray<String> = new hl.NativeArray<String>(4);
-        var langT: GetText = Lang.t;
-        var3[0] = GetText.inlineL113(langT, "Pourquoi ?", null);
-        var langT2: GetText = Lang.t;
-        var3[1] = GetText.inlineL113(langT2, "Bien maman !", null);
-        var langT3: GetText = Lang.t;
-        var3[2] = GetText.inlineL113(langT3, "Je voulais pas...", null);
-        var langT4: GetText = Lang.t;
-        var3[3] = GetText.inlineL113(langT4, "Aaah !", null);
-        this.explosionTexts = cast hl.types.ArrayObj.alloc(var3);
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

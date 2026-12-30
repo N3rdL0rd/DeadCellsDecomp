@@ -107,11 +107,11 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
         this.cm.__add(function() {
         var heroCd: tool.Cooldown;
         var heroCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var18: Float;
         var var37: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var get4: String = Lang.t.get("Comdemned to protect our dead.", null);
         if (hero.life > 0 && !hero.destroyed) {
             hero.say(get4, null, null, null);
@@ -137,11 +137,11 @@ class CliffEntranceDiscreetDoor extends GameCinematic {
         this.cm.__add(function() {
         var heroCd: tool.Cooldown;
         var heroCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var18: Float;
         var var37: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var get4: String = Lang.t.get("The wardens will recognize their own.", null);
         if (hero.life > 0 && !hero.destroyed) {
             hero.say(get4, null, null, null);

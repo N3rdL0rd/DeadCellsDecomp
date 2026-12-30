@@ -1020,11 +1020,11 @@ class Options extends OptionsBase {
                 tool.MusicManager.refreshMusic();
             }
         };
-        var needScroller: Bool = (cast Data.musicPack.all : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>).length > 5;
+        var needScroller: Bool = (cast Data.musicPack.all : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }>).length > 5;
         if (needScroller) {
             super.createScroller(1.0);
         }
-        var rtIterator2813Rows: Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }> = cast Data.musicPack.all;
+        var rtIterator2813Rows: Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }> = cast Data.musicPack.all;
         var rtIterator2813Index: Int = 0;
         while (rtIterator2813Index < rtIterator2813Rows.length) {
             var pack = rtIterator2813Rows[rtIterator2813Index++];
@@ -1235,7 +1235,7 @@ class Options extends OptionsBase {
         this.title.set_text(GetText.inlineL113(Lang.t, "MODS", null));
         var text: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Les nouveaux abonnement de mod peuvent mettre un peu de temps à s'afficher ici.", null), Text.COLORS.get("ST"), true, this.mainFlow);
         text.set_maxWidth(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) : Int));
-        text.set_textAlign(h2d.Align.Center);
+        text.set_textAlign(h2d.Text.Align.Center);
         super.addRadioWidget(GetText.inlineL113(Lang.t, "Aucun", null), null, function(): Void { this.activatedMods = ([] : Array<haxe.Int64>); }, this.activatedMods.length == 0, this.scrollerFlow);
         for (modState in modStates) {
             var index: Int;
@@ -1321,7 +1321,6 @@ class Options extends OptionsBase {
             var var150: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var pixelScale: Float = this.get_pixelScale();
             var var155: Float = cast(v02, Float) * 0.01 * var150 + Std.int(pixelScale);
-            mainFlow2.posChanged = true;
             mainFlow2.y = var155;
         }
         this.mainFlow.set_verticalSpacing(0);
@@ -1350,7 +1349,7 @@ class Options extends OptionsBase {
         this.creditsFlow.set_paddingLeft(Std.int(this.get_pixelScale() * 20.0));
         this.creditsFlow.set_paddingBottom(Std.int(this.get_pixelScale() * 5.0));
         this.creditsFlow.set_isVertical(false);
-        this.creditsFlow.set_verticalAlign(h2d.FlowAlign.Top);
+        this.creditsFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         var f: h2d.Flow = new h2d.Flow(this.creditsFlow);
         f.set_minWidth(f.set_maxWidth(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1)));
         f.set_isVertical(true);
@@ -1446,9 +1445,7 @@ class Options extends OptionsBase {
         }
         cncLogo.smooth = true;
         var var726: Float = this.get_pixelScale() * 0.4;
-        cncLogo.posChanged = true;
         cncLogo.scaleX = var726;
-        cncLogo.posChanged = true;
         cncLogo.scaleY = var726;
         Assets.makeText(GetText.inlineL113(Lang.t, "Avec la participation du FAJV grâce au Centre National du Cinéma et de l'Image Animé et le Ministère de l'Économie, de l'Industrie et du Numérique.", null), Text.COLORS.get("ST"), true, thanks);
         thanks.addSpacing(Std.int(this.get_pixelScale() * 10.0));
@@ -1461,11 +1458,11 @@ class Options extends OptionsBase {
             var logos = new h2d.Flow(this.mainFlow);
             logos.set_paddingLeft(Std.int(this.get_pixelScale() * 20.0));
             logos.set_minWidth((((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) : Int));
-            logos.set_horizontalAlign(h2d.FlowAlign.Middle);
+            logos.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             logos.set_horizontalSpacing(Std.int(this.get_pixelScale() * 10.0));
             var createWidgetLogo = function(this_:String, text:String, idImg:String):Void {
                 var ow: OptionWidget = new OptionWidget(this, logos);
-                ow.set_verticalAlign(h2d.FlowAlign.Middle);
+                ow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 this.widgets.push(ow);
                 var zzSmooth2: Null<Bool> = null;
                 var fbLogo: HSprite = new HSprite(Assets.ui, text, 0);
@@ -1481,9 +1478,7 @@ class Options extends OptionsBase {
                     fbLogo.smooth = zzSmooth2;
                 }
                 var pixelScale: Float = this.get_pixelScale();
-                fbLogo.posChanged = true;
                 fbLogo.scaleX = pixelScale;
-                fbLogo.posChanged = true;
                 fbLogo.scaleY = pixelScale;
                 ow.set_paddingLeft(0);
                 var text1: Text = Assets.makeText(this_, null, true, ow);
@@ -1541,7 +1536,6 @@ class Options extends OptionsBase {
                     }
                 };
                 var owInteractive: h2d.Interactive = ow.interactive;
-                owInteractive.posChanged = true;
                 owInteractive.x = 0.0;
             };
             createWidgetLogo(GetText.inlineL113(Lang.t, "Motion Twin sur Facebook", null), "logoFacebook", "https://www.facebook.com/motiontwin");
@@ -1563,16 +1557,14 @@ class Options extends OptionsBase {
             var boxScroller2: UIBox = this.boxScroller;
             var var852: Int = var45 - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2);
             var newX:Float = var852 - Std.int(this.get_pixelScale()*20.0);
-            boxScroller3.posChanged = true;
             boxScroller3.x = newX;
-            boxScroller3.posChanged = true;
             boxScroller3.y = this.cbmpScroller.height * 0.05;
         }
         this.cbmpScroller.addChild(this.boxScroller);
         var var868: Null<Float> = 0.5;
         var var136: Null<Float> = 0.5;
         var zzSmooth1: Null<Bool> = null;
-        var cbmpScroller3: h2d.Object<Dynamic> = this.cbmpScroller;
+        var cbmpScroller3: h2d.Object = this.cbmpScroller;
         if (var136 == null) {
             var136 = 0.0;
         }
@@ -1594,17 +1586,13 @@ class Options extends OptionsBase {
         this.sliderScroller = hSprite;
         var sliderScroller2: HSprite = this.sliderScroller;
         var pixelScale2: Float = this.get_pixelScale();
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleX = pixelScale2;
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleY = pixelScale2;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller4: UIBox = this.boxScroller;
         var var905: Float = boxScrollerX + (boxScroller4.wid + Std.int(boxScroller4.padH * boxScroller4.get_pixelScale()) * 2 >> 1);
-        sliderScroller3.posChanged = true;
         sliderScroller3.x = var905;
-        sliderScroller3.posChanged = true;
         sliderScroller3.y = this.boxScroller.y;
         interactive.onWheel = function(e: hxd.Event) {
             var var45: Float;
@@ -1614,27 +1602,23 @@ class Options extends OptionsBase {
                 if (e.wheelDelta > 0.0) {
                     var arg0CreditsFlow: h2d.Flow = this.creditsFlow;
                     var var34: Float = arg0CreditsFlow.y - Std.int(this.get_pixelScale() * 40.0);
-                    arg0CreditsFlow.posChanged = true;
                     arg0CreditsFlow.y = var34;
                 } else {
                     if (e.wheelDelta < 1.0) {
                         var arg0CreditsFlow2: h2d.Flow = this.creditsFlow;
                         var45 = arg0CreditsFlow2.y + Std.int(this.get_pixelScale() * 40.0);
-                        arg0CreditsFlow2.posChanged = true;
                         arg0CreditsFlow2.y = var45;
                     }
                 }
                 var creditsFlowY: Float = this.creditsFlow.y;
                 if (creditsFlowY > 0.0) {
                     var arg0CreditsFlow3: h2d.Flow = this.creditsFlow;
-                    arg0CreditsFlow3.posChanged = true;
                     arg0CreditsFlow3.y = 0.0;
                 }
                 var creditsFlowY2: Float = this.creditsFlow.y;
                 if (creditsFlowY2 < -this.creditsFlow.get_outerHeight() + this.cbmpScroller.height) {
                     var arg0CreditsFlow4: h2d.Flow = this.creditsFlow;
                     var target:Float = -this.creditsFlow.get_outerHeight() + this.cbmpScroller.height;
-                    arg0CreditsFlow4.posChanged = true;
                     arg0CreditsFlow4.y = target;
                 }
                 var arg0Tw: Tweenie = this.tw;
@@ -1644,7 +1628,6 @@ class Options extends OptionsBase {
                 var var74: Float = arg0BoxScroller.padV * arg0BoxScroller.get_pixelScale();
                 var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
                     var arg0SliderScroller: HSprite = this.sliderScroller;
-                    arg0SliderScroller.posChanged = true;
                     arg0SliderScroller.y = cast(_setV, Float);
                 }, null, boxScrollerY + (hei2 + Std.int(var74) * 2) * -(this.creditsFlow.y / (this.creditsFlow.get_outerHeight() - this.cbmpScroller.height)), null, 200.0);
                 this.sliderScroller.set_visible(this.boxScroller.set_visible(true));
@@ -1694,7 +1677,7 @@ class Options extends OptionsBase {
         var titleStr = GetText.inlineL113(Lang.t, "Intégration streaming", null).toUpperCase();
         title.set_text(titleStr);
         if (this.streamStatus == null) {
-            this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
+            this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             this.mainFlow.set_minWidth(this.mainFlow.set_maxWidth(cast((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), Int)));
             Assets.makeText(GetText.inlineL113(Lang.t, "Chargement...", null), null, true, this.mainFlow);
             if (!this.cd.fastCheck.exists(310378496)) {
@@ -1706,7 +1689,7 @@ class Options extends OptionsBase {
             var var144: Int;
             switch (streamStatus2) {
                 case Error(e):
-                    this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
+                    this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
                     this.mainFlow.set_minWidth(this.mainFlow.set_maxWidth(cast((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()), Int)));
                     Assets.makeText(GetText.inlineL113(Lang.t, "Erreur de chargement : ::e::", { _e: e }), null, true, this.mainFlow);
                 case Data(enumParam446):
@@ -1893,8 +1876,7 @@ class Options extends OptionsBase {
     }
 
     public override function update(): Void {
-        inline function setY(o: h2d.Object<Dynamic>, v: Float): Void {
-            o.posChanged = true;
+        inline function setY(o: h2d.Object, v: Float): Void {
             o.y = v;
         }
         super.update();
@@ -1941,7 +1923,6 @@ class Options extends OptionsBase {
                         var138 = this.creditsFlow.y - Std.int(this.get_pixelScale() * 2.0);
                         var var144: Float;
                         var144 = this.cbmpScroller.height - this.creditsFlow.get_outerHeight();
-                        creditsFlow2.posChanged = true;
                         creditsFlow2.y = ((var138 < var144 ? var144 : var138));
                     }
                     var controller3: tool.Controller.ControllerAccess;
@@ -1982,7 +1963,6 @@ class Options extends OptionsBase {
                         creditsFlow3 = this.creditsFlow;
                         var var254: Float;
                         var254 = this.creditsFlow.y + Std.int(this.get_pixelScale() * 2.0);
-                        creditsFlow3.posChanged = true;
                         creditsFlow3.y = (var254 > 0.0 ? 0.0 : var254);
                     }
                     var sliderScroller2: HSprite;
@@ -2521,7 +2501,7 @@ class Options extends OptionsBase {
 
     public static function __anon_37278(f: __ClosureCtx_24180, this_: String, text: String, idImg: String): Void {
         var ow: OptionWidget = new OptionWidget((switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }), (switch (f) { case __ClosureCtx_24180.Ctx(__param, _): __param; }));
-        ow.set_verticalAlign(h2d.FlowAlign.Middle);
+        ow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         (switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).widgets.push(ow);
         var fbLogo: HSprite = new HSprite(Assets.ui, text);
         if (ow != null) {
@@ -2537,9 +2517,7 @@ class Options extends OptionsBase {
             fbLogo.smooth = zzSmooth2;
         }
         var pixelScale: Float = (switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }).get_pixelScale();
-        fbLogo.posChanged = true;
         fbLogo.scaleX = pixelScale;
-        fbLogo.posChanged = true;
         fbLogo.scaleY = pixelScale;
         ow.set_paddingLeft(0);
         var text1: Text = Assets.makeText(this_, null, true, ow);
@@ -2588,7 +2566,6 @@ class Options extends OptionsBase {
         ow.interactive.onClick = (__anon_37282).bind(f, _);
         ow.interactive.onOver = (__lam0: hxd.Event) -> __anon_37283(__ClosureCtx_24182.Ctx((switch (f) { case __ClosureCtx_24180.Ctx(_, __param): __param; }), ow), __lam0);
         var owInteractive: h2d.Interactive = ow.interactive;
-        owInteractive.posChanged = true;
         owInteractive.x = 0.0;
     }
 

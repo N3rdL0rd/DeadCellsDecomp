@@ -21,11 +21,11 @@ import libs.misc.Lib;
 import libs.misc.Tweenie;
 
 enum __ClosureCtx_14922 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.boss.KingsHand);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.boss.KingsHand);
 }
 
 enum __ClosureCtx_14927 {
-    Ctx(arg0: en.mob.boss.KingsHand, arg1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg2: tool.skill.OldMobSkill);
+    Ctx(arg0: en.mob.boss.KingsHand, arg1: Rows.MobSkillRow, arg2: tool.skill.OldMobSkill);
 }
 
 enum __ClosureCtx_14941 {
@@ -33,7 +33,7 @@ enum __ClosureCtx_14941 {
 }
 
 enum __ClosureCtx_14947 {
-    Ctx(arg0: en.mob.boss.KingsHand, arg1: tool.FPoint, arg2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg3: tool.skill.OldMobSkill, arg4: Array<Dynamic>);
+    Ctx(arg0: en.mob.boss.KingsHand, arg1: tool.FPoint, arg2: Rows.MobSkillRow, arg3: tool.skill.OldMobSkill, arg4: Array<Dynamic>);
 }
 
 enum __ClosureCtx_14956 {
@@ -49,32 +49,24 @@ enum __ClosureCtx_14965 {
 }
 
 class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.KingsHand);
-    public static var __eclids: Array<Int> = [50208, 44161, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [50208, 44161, 32068, 38538];
 
-    public var stompStart: Float;
-    public var stompLeft: Float;
-    public var stompRight: Float;
-    public var stompY: Int;
-    public var combatPhase: Int;
-    public var lastActions: Array<en.mob.boss.KHAction>;
-    public var action: en.mob.boss.KHAction;
-    public var curActionTimeF: Float;
-    public var shieldChargeCpt: Int;
-    public var bossRushModifiers: { var chargeChainAttack: Bool; var enabled: Bool; var hasShockers: Bool; var stompChain: Int; var stompChainNumber: Int; var tougherElitePhase: Bool; };
+    @:s public var stompStart: Float = -1.0;
+    @:s public var stompLeft: Float = -1.0;
+    @:s public var stompRight: Float = -1.0;
+    @:s public var stompY: Int = -1;
+    @:s public var combatPhase: Int = 0;
+    @:s public var lastActions: haxe.ds.Vector<en.mob.boss.KHAction>;
+    @:s public var action: en.mob.boss.KHAction;
+    @:s public var curActionTimeF: Float = 0.0;
+    @:s public var shieldChargeCpt: Int = 0;
+    @:s public var bossRushModifiers: { var chargeChainAttack: Bool; var enabled: Bool; var hasShockers: Bool; var stompChain: Int; var stompChainNumber: Int; var tougherElitePhase: Bool; };
     public var headPoint: tool.FPoint;
     public var playZone: Platform;
     public var scarf: tool.ScarfSegment.ScarfManager;
     public var sbFx: HSpriteBatch;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.shieldChargeCpt = 0;
-        this.curActionTimeF = 0.0;
-        this.combatPhase = 0;
-        this.stompY = -1;
-        this.stompRight = -1.0;
-        this.stompLeft = -1.0;
-        this.stompStart = -1.0;
         super(lvl, x, y, "KingsHand", dmgTier, lifeTier);
         this.allowHitOverlapAnims = false;
         this.hei = 79.19999999999999;
@@ -82,7 +74,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.setAction(en.mob.boss.KHAction.KH_HeavyCC);
         var var16: Array<en.mob.boss.KHAction> = ([] : Array<en.mob.boss.KHAction>);
         var16[1] = null;
-        this.lastActions = var16;
+        this.lastActions = cast var16;
         this.offsetCamY = -96;
         this.lootDropDelay = 1.5;
         super.setAffectResist(15, 0.66);
@@ -158,7 +150,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.bossRushModifiers = { enabled: false, hasShockers: false, chargeChainAttack: false, stompChain: 0, stompChainNumber: -1, tougherElitePhase: false };
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.KingsHand {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.KingsHand {
         var e: en.mob.boss.KingsHand = new en.mob.boss.KingsHand(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -396,7 +388,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccCircle1");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("ccCircle1");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         var a: tool.Area = new tool.Area(cast(inf.props.distance, Float) * 24.0, 36.0);
         a.setRelativePos(this, a.widPx * 0.5, 0.0);
@@ -438,7 +430,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this_.bump((this_==null ? this.dir : ((this.cx+this.xr)*24.0 > (this_.cx+this_.xr)*24.0  ? -1:1))*cast(inf.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
         };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccCircle2");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("ccCircle2");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         a = new tool.Area(cast(inf1.props.distance, Float) * 24.0, 36.0);
         a.setRelativePos(this, a.widPx * 0.5, 0.0);
@@ -468,7 +460,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             inf.bump((inf==null ? this.dir : ((this.cx+this.xr)*24.0 > (inf.cx+inf.xr)*24.0  ? -1:1))*cast(inf1.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
         };
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccHeavy1");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("ccHeavy1");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         var area: tool.Area = new tool.Area(cast(inf2.props.distance, Float) * 24.0, cast(inf2.props.height, Float) * 24.0);
         area.setRelativePos(this, area.widPx * 0.5, -area.heiPx * 0.2);
@@ -492,7 +484,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk2.dynOnTouchEntity = function(inf): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf);
         };
-        var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccStomp1");
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("ccStomp1");
         var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atk3.addFrontRect(cast(inf3.props.distance, Float), 3.0, null, null, null);
         atk3.dynOnChargeStart = () -> {
@@ -517,7 +509,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk3.dynOnTouchEntity = function(inf): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, inf);
         };
-        var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccStomp2");
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("ccStomp2");
         var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atk4.dynOnChargeStart = () -> {
             this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null);
@@ -575,7 +567,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.pushScarf(-this.dir * 2);
             this.resetAction();
         };
-        var inf5: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccCharge1");
+        var inf5: Rows.MobSkillRow = super.getOldSkillInfos("ccCharge1");
         var atk5: tool.skill.OldMobSkill = super.createOldMobSkill(inf5);
         atk5.addFrontRect(cast(inf5.props.distance, Float), 2.0, null, null, null);
         atk5.dynOnChargeStart = () -> {
@@ -607,7 +599,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             inf.bump((inf==null ? this.dir : ((this.cx+this.xr)*24.0 > (inf.cx+inf.xr)*24.0  ? -1:1))*cast(inf5.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
         };
-        var inf6: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccCharge2");
+        var inf6: Rows.MobSkillRow = super.getOldSkillInfos("ccCharge2");
         var atk6: tool.skill.OldMobSkill = super.createOldMobSkill(inf6);
         atk6.addFrontRect(cast(inf6.props.distance, Float), 1.5, null, null, null);
         atk6.dynOnChargeStart = () -> {
@@ -645,7 +637,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             inf.bump((inf==null ? this.dir : ((this.cx+this.xr)*24.0 > (inf.cx+inf.xr)*24.0  ? -1:1))*cast(inf6.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
         };
-        var inf7: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccCharge3");
+        var inf7: Rows.MobSkillRow = super.getOldSkillInfos("ccCharge3");
         var atk7: tool.skill.OldMobSkill = super.createOldMobSkill(inf7);
         atk7.addFrontRect(cast(inf7.props.distance, Float), 2.0, null, null, null);
         atk7.dynOnChargeStart = () -> {
@@ -672,7 +664,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             inf.bump((inf==null ? this.dir : ((this.cx+this.xr)*24.0 > (inf.cx+inf.xr)*24.0  ? -1:1))*cast(inf7.props.bump, Float)*(a.isSuccess()?1.0:0.6),0.2,null);
             return;
         };
-        var inf8: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("globalStomp");
+        var inf8: Rows.MobSkillRow = super.getOldSkillInfos("globalStomp");
         var atk8: tool.skill.OldMobSkill = super.createOldMobSkill(inf8);
         atk8.dynOnChargeStart = () -> {
             this.spr.get_anim().play(inf8.chargeAnim, null, null).loop(null);
@@ -694,10 +686,10 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         atk8.dynOnCharging = function(r: Float) {
             var var10: Bool;
             var var35: Float;
-            var get2: tool.Cooldown.CdInst;
-            var cdInst: tool.Cooldown.CdInst;
+            var get2: tool.Cooldown.ToolCdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             var var51: Bool;
-            var cdInst2: tool.Cooldown.CdInst;
+            var cdInst2: tool.Cooldown.ToolCdInst;
             if (r <= 0.6) {
                 var arg0Cd: tool.Cooldown = this.cd;
                 var var32: Float = 0.09 * this.cd.baseFps;
@@ -717,7 +709,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (get2 != null) {
                                 get2.frames = var35;
                             } else {
-                                cdInst = new tool.Cooldown.CdInst(1847590912, var35);
+                                cdInst = new tool.Cooldown.ToolCdInst(1847590912, var35);
                                 arg0Cd.fastCheck.set(1847590912, cdInst);
                                 arg0Cd.cdList.push(cdInst);
                             }
@@ -756,7 +748,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.resetAction();
             return;
         };
-        var inf9: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shieldCharge");
+        var inf9: Rows.MobSkillRow = super.getOldSkillInfos("shieldCharge");
         var atk9: tool.skill.OldMobSkill = super.createOldMobSkill(inf9);
         a = new tool.Area(24 * (cast(inf9.props.range, Int) : Int), cast 72);
         a.setRelativePos(this, a.widPx * 0.5 + cast(inf9.props.distance, Float) * 24.0, 12.0);
@@ -776,7 +768,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk9.dynOnCharging = function(r: Float) {
-            var cdInst: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             this.setAffectS(96, 0.1, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0), null);
             var arg0Cd: tool.Cooldown = this.cd;
             var var34: Float = 0.03 * this.cd.baseFps;
@@ -785,7 +777,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var16 = true;
             } else {
                 var var38: Float = Math.ffloor(var34 * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1851785216);
+                var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1851785216);
                 if (get2 != null && var38 < get2.frames && false) {} else {
                     if (var38 <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -797,7 +789,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (get2 != null) {
                             get2.frames = var38;
                         } else {
-                            cdInst = new tool.Cooldown.CdInst(1851785216, var38);
+                            cdInst = new tool.Cooldown.ToolCdInst(1851785216, var38);
                             arg0Cd.fastCheck.set(1851785216, cdInst);
                             arg0Cd.cdList.push(cdInst);
                         }
@@ -815,12 +807,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             return;
         };
         atk9.dynOnChargeComplete = function() {
-            var cdInst: tool.Cooldown.CdInst;
-            var cdInst2: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
+            var cdInst2: tool.Cooldown.ToolCdInst;
             this.shieldChargeCpt = (this.combatPhase >= 2 ? 2 : 1);
             var arg0Cd: tool.Cooldown = this.cd;
             var var20: Float = Math.ffloor(3.0 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(134217728);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(134217728);
             if (get2 != null && var20 < get2.frames && false) {} else {
                 if (var20 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -832,14 +824,14 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (get2 != null) {
                         get2.frames = var20;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(134217728, var20);
+                        cdInst = new tool.Cooldown.ToolCdInst(134217728, var20);
                         arg0Cd.fastCheck.set(134217728, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
                 }
             }
             this.cd._setS(1853882368, 0.9, false);
-            var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(134217728);
+            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(134217728);
             var var68: Float;
             if (get4 == null) {
                 var68 = 0.0;
@@ -849,11 +841,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.lockAiS(var68 / this.cd.baseFps);
             this.removeAllAffects(15);
         };
-        var inf10: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("parry");
+        var inf10: Rows.MobSkillRow = super.getOldSkillInfos("parry");
         var s: OldSkill = super.createOldSkill(inf10.id, null);
         s.setTimers(inf10.charge, inf10.coolDown, null);
         s.dynOnExecute = (inf) -> {
-            var cdInst: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             if (this.delayedVolte != null) {
                 this.onDelayedVolteCancel();
                 this.delayedVolte = null;
@@ -864,7 +856,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.setAffectS(96, cast(propsDuration, Float), var41, null);
             var cd2: tool.Cooldown = this.cd;
             var var54: Float = Math.ffloor(cast(inf10.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1843396608);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1843396608);
             if (get2 != null && var54 < get2.frames && false) {} else {
                 if (var54 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -876,7 +868,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (get2 != null) {
                         get2.frames = var54;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(1843396608, var54);
+                        cdInst = new tool.Cooldown.ToolCdInst(1843396608, var54);
                         cd2.fastCheck.set(1843396608, cdInst);
                         cd2.cdList.push(cdInst);
                     }
@@ -886,7 +878,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
         var tPoint: tool.FPoint = new tool.FPoint(0.0, 0.0);
         var tLocked=false;
-        var inf11: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("grenade");
+        var inf11: Rows.MobSkillRow = super.getOldSkillInfos("grenade");
         var atk10: tool.skill.OldMobSkill = super.createOldMobSkill(inf11);
         var lastGrenFx: Array<HParticle> = ([] : Array<HParticle>);
         atk10.lockControlsAfterUseS = 0.0;
@@ -981,7 +973,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.onDirChange != null && this.dir != var21) {
                 this.onDirChange(var21);
             }
-            this.dir = var21;
+            @:bypassAccessor this.dir = var21;
             return;
         };
         atk10.dynOnExecute = function(__lam0: Float): Void {
@@ -1024,7 +1016,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.resetAction();
             }
         };
-        var inf12: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("castMegaBomb");
+        var inf12: Rows.MobSkillRow = super.getOldSkillInfos("castMegaBomb");
         var atk11: tool.skill.OldMobSkill = super.createOldMobSkill(inf12);
         atk11.canUse = () -> !this.bossRushModifiers.hasShockers || (pr.Level.inlineL41(this._level.entitiesByClass, 15555) : Array<en.mob.Shocker>).length > 1;
         atk11.dynNeedFacing = () -> false;
@@ -1126,7 +1118,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.resetAction();
             return;
         };
-        var inf13: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("castElites");
+        var inf13: Rows.MobSkillRow = super.getOldSkillInfos("castElites");
         s = super.createOldSkill(inf13.id, null);
         s.setTimers(inf13.charge, inf13.coolDown, inf13.lockAiAfter);
         s.dynOnChargeStart = () -> {
@@ -1142,23 +1134,23 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.onDirChange != null && this.dir != var50) {
                 this.onDirChange(var50);
             }
-            this.dir = var50;
+            @:bypassAccessor this.dir = var50;
             this.setAffectS(5, inf13.charge + 1.0);
             Audio.ME.playUIEvent(hxd.Res.load(inf13.sfxCharge).toSound(), null);
             return;
         };
         s.dynOnCharging = function(r: Float) {
             var var10: Bool;
-            var cdInst: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             var var19: LevelMap;
-            var cdInst2: tool.Cooldown.CdInst;
+            var cdInst2: tool.Cooldown.ToolCdInst;
             var arg0Cd: tool.Cooldown = this.cd;
             var var32: Float = 0.06 * this.cd.baseFps;
             if (arg0Cd.fastCheck.exists(1858076672)) {
                 var10 = true;
             } else {
                 var var35: Float = Math.ffloor(var32 * 1000.0) / 1000.0;
-                var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1858076672);
+                var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1858076672);
                 if (get2 != null && var35 < get2.frames && false) {} else {
                     if (var35 <= 0.0 && get2 != null) {
                         if (get2 != null) {
@@ -1170,7 +1162,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if (get2 != null) {
                             get2.frames = var35;
                         } else {
-                            cdInst = new tool.Cooldown.CdInst(1858076672, var35);
+                            cdInst = new tool.Cooldown.ToolCdInst(1858076672, var35);
                             arg0Cd.fastCheck.set(1858076672, cdInst);
                             arg0Cd.cdList.push(cdInst);
                         }
@@ -1204,7 +1196,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.viewport.shakeS(0.3, 0.3, 0.4);
         };
         s.dynOnExecute = (inf) -> {
-            var cdInst: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             Audio.ME.playUIEvent(hxd.Res.load(inf13.sfxRelease).toSound(), null);
             var var35: Null<Float> = 0.35;
             var var12: Null<Float> = 0.4;
@@ -1232,7 +1224,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         };
     }
 
-    public function globalStomp(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, footX: Float, footY: Float, cx: Int, cy: Int): Void {
+    public function globalStomp(inf: Rows.MobSkillRow, footX: Float, footY: Float, cx: Int, cy: Int): Void {
         this._level.fx.khStompCore(footX, footY, 5840463, 16711680);
         this._level.viewport.bumpAng(-1.57, cast 8);
         this._level.viewport.shakeS(0.2, 2.0, 2.5);
@@ -2175,7 +2167,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         tPoint.x = tPointX + var58;
     }
 
-    public function grenadeExplosion(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, g: en.Grenade, feedBack: Float): Void {
+    public function grenadeExplosion(inf: Rows.MobSkillRow, g: en.Grenade, feedBack: Float): Void {
         var r: Float = inf.radius * 24.0;
         g._level.fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r, 16711680, 6041984);
         g._level.viewport.shakeS(feedBack, feedBack, 0.5 * feedBack);
@@ -2782,7 +2774,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         var face = 1;                                    if (this.onDirChange != null && this.dir != face) {
                                             this.onDirChange(face);
                                         }
-                                        this.dir = face;
+                                        @:bypassAccessor this.dir = face;
                                         var var539: Int = this.playZone.left - this.cx;
                                         var var541: Int = (var539 < 0 ? -var539 : var539);
                                         super.shortCautiousJump(-this.dir, (((var541 > 7 ? 7 : var541):Int):Float), cast 2);
@@ -2804,7 +2796,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         var face = -1;                                    if (this.onDirChange != null && this.dir != face) {
                                             this.onDirChange(face);
                                         }
-                                        this.dir = face;
+                                        @:bypassAccessor this.dir = face;
                                         var playZone2: Platform = this.playZone;
                                         var var585: Int = playZone2.left + playZone2.wid - 1 - this.cx;
                                         var var587: Int = (var585 < 0 ? -var585 : var585);
@@ -2975,7 +2967,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return 1.0;
     }
 
-    public function stompHit(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, scx: Float, scy: Int): Void {
+    public function stompHit(inf: Rows.MobSkillRow, scx: Float, scy: Int): Void {
         var var7: Float = scx - this.stompStart;
         var var8: Float = (inf.props.distance == null ? 1.0 : 1.0 - (var7 < 0.0 ? -var7 : var7) / cast(inf.props.distance, Float));
         this._level.fx.khStomp((scx + 0.5) * 24.0, (scy + 1) * 24, 5840463, 16204843, null, null);
@@ -3060,7 +3052,6 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.postUpdate();
         if (this.spr.groupName == "volteTaunt" || this.spr.groupName == "tauntCrouch") {
             var spr2: HSprite = this.spr;
-            spr2.posChanged = true;
             spr2.scaleX *= -1.0;
         }
         this.curActionTimeF += super.get_tmod();
@@ -3084,7 +3075,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var var205: Bool;
         if (this.action == en.mob.boss.KHAction.KH_OutOfCombat) {
-            var get5: tool.Cooldown.CdInst = this.cd.fastCheck.get(1862270976);
+            var get5: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1862270976);
             var var200: Float = (get5 == null ? 0.0 : get5.frames);
             var205 = var200 / this.cd.baseFps <= 7.0;
         } else {
@@ -3093,11 +3084,11 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (var205) {
             var cd5: tool.Cooldown = this.cd;
             var cd6: tool.Cooldown = this.cd;
-            var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(1862270976);
+            var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1862270976);
             var var212: Float = (get6 == null ? 0.0 : get6.frames);
             if (!cd5._hasSetF(1881145344, (var212 / this.cd.baseFps <= 3.0 ? 0.2 : 1.0) * cd6.baseFps, false)) {
                 super.set_sprAlpha(1.0);
-                var get8: tool.Cooldown.CdInst;
+                var get8: tool.Cooldown.ToolCdInst;
                 get8 = this.cd.fastCheck.get(1862270976);
                 var var253: Float = (get8 == null ? 0.0 : get8.frames);
                 super.colorBlink((var253 / this.cd.baseFps <= 3.0 ? 16726272 : 16757504), cast 1, 0.25);
@@ -3130,7 +3121,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.customMask(16372998, cast(var20, Float), 0.04, cast(var21, Float), cast(var21, Float) * 1.5, null);
         Audio.ME.playUIEvent(hxd.Res.load(super.getOldSkillInfos("castElites").sfxHit).toSound(), null);
         if (this.combatPhase == 1) {
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccHeavy1");
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("ccHeavy1");
             var oldSkill: OldSkill = super.getOldSkill("ccHeavy1");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "ccHeavy1";
@@ -3142,7 +3133,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function nextPhase(): Void {
         var var1: Array<en.mob.boss.KHAction> = ([] : Array<en.mob.boss.KHAction>);
         var1[2] = null;
-        this.lastActions = var1;
+        this.lastActions = cast var1;
         super.cancelVelocities();
         if (this.delayedVolte != null) {
             super.onDelayedVolteCancel();
@@ -3247,7 +3238,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 var430 = !var59;
             } else var430 = false;
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+            var inf: Rows.MobSkillRow;
             var a: tool.atk.AttackData;
             if (var430) {
                 inf = super.getOldSkillInfos("ccStomp2");
@@ -3351,7 +3342,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     if (var657 && e1.cy >= this.cy - 2 && e1.cy <= this.cy + 1) {
                         var e1Cd: tool.Cooldown = e1.cd;
-                        var infProps: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                        var infProps: Rows.MobSkillRowProps;
                         infProps = inf.props;
                         var propsEffectCD: Float = cast(infProps.effectCD, Float);
                         var e1Cd2: tool.Cooldown = e1.cd;
@@ -3383,12 +3374,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     var cd6: tool.Cooldown = this.cd;
                                     var cd3: tool.Cooldown = cd6;
                                     var var744: Float = Math.ffloor(0.1 * this.cd.baseFps * 1000.0) / 1000.0;
-                                    var fastCheck5: haxe.ds.IntMap<tool.Cooldown.CdInst> = cd6.fastCheck;
-                                    var get6: tool.Cooldown.CdInst = fastCheck5.get(1845493760);
+                                    var fastCheck5: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = cd6.fastCheck;
+                                    var get6: tool.Cooldown.ToolCdInst = fastCheck5.get(1845493760);
                                     if (!(get6 != null && var744 < get6.frames && false)) {
                                     if (var744 <= 0.0 && get6 != null) {
                                         if (get6 != null) {
-                                            var cdList3: Array<tool.Cooldown.CdInst> = cast cd6.cdList;
+                                            var cdList3: Array<tool.Cooldown.ToolCdInst> = cast cd6.cdList;
                                             cdList3.remove(get6);
                                             get6.frames = 0.0;
                                             cd6.fastCheck.remove(get6.k);
@@ -3397,8 +3388,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         if (get6 != null) {
                                             get6.frames = var744;
                                         } else {
-                                            var cdInst5: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(1845493760, var744);
-                                            var fastCheck6: haxe.ds.IntMap<tool.Cooldown.CdInst> = cd6.fastCheck;
+                                            var cdInst5: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1845493760, var744);
+                                            var fastCheck6: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = cd6.fastCheck;
                                             fastCheck6.set(1845493760, cdInst5);
                                             cd6.cdList.push(cdInst5);
                                         }
@@ -3440,7 +3431,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         if ((this : en.mob.boss.KingsHand).onDirChange != null && (this : en.mob.boss.KingsHand).dir != var870) {
                             (this : en.mob.boss.KingsHand).onDirChange(var870);
                         }
-                        (this : en.mob.boss.KingsHand).dir = var870;
+                        @:bypassAccessor (this : en.mob.boss.KingsHand).dir = var870;
                         this.dx *= 0.3;
                         this._level.viewport.shakeS(0.5, 0.0, 1.0);
                         this._level.viewport.bumpDir(this.dir, cast 3);
@@ -3489,7 +3480,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.cameraTrackingDisabled = this.action == en.mob.boss.KHAction.KH_NextPhase || this.action == en.mob.boss.KHAction.KH_OutOfCombat;
     }
 
-    public function applyBossRushModifier(bossRushData: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void {
+    public function applyBossRushModifier(bossRushData: Rows.BossRushBossesRowProps): Void {
         this.bossRushModifiers.enabled = true;
         if (bossRushData.extraMob0 != null) {
             this.bossRushModifiers.hasShockers = cast(bossRushData.extraMob0, Bool);
@@ -3526,470 +3517,12 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.mob.boss.KingsHand.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var stompStart2: Float = this.stompStart;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), stompStart2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, stompStart2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var stompLeft2: Float = this.stompLeft;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), stompLeft2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, stompLeft2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var stompRight2: Float = this.stompRight;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), stompRight2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, stompRight2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var stompY2: Int = this.stompY;
-        if (stompY2 >= 0 && stompY2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out5.b);
-            var pos2: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos2 + 1;
-            b2[pos2] = stompY2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out6.b);
-            var pos3: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), stompY2);
-            @:privateAccess out7.pos += 4;
-        }
-        var combatPhase2: Int = this.combatPhase;
-        if (combatPhase2 >= 0 && combatPhase2 < 128) {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out8.b);
-            var pos4: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos4 + 1;
-            b4[pos4] = combatPhase2;
-        } else {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out9.b);
-            var pos5: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                (@:privateAccess out10.__expand(0));
-            }
-            (@:privateAccess out10.b).setI32((@:privateAccess out10.pos), combatPhase2);
-            @:privateAccess out10.pos += 4;
-        }
-        var lastActions2: Array<en.mob.boss.KHAction> = cast this.lastActions;
-        if (lastActions2 == null) {
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                (@:privateAccess out11.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out11.b);
-            var pos6: Int = (@:privateAccess out11.pos);
-            @:privateAccess out11.pos = pos6 + 1;
-            b6[pos6] = 0;
-        } else {
-            var var164: Int = lastActions2.length + 1;
-            if (var164 >= 0 && var164 < 128) {
-                var out12: haxe.io.BytesBuffer;
-                out12 = __ctx.out;
-                if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                    (@:privateAccess out12.__expand(0));
-                }
-                var b7: hl.Bytes;
-                b7 = (@:privateAccess out12.b);
-                var pos7: Int;
-                pos7 = (@:privateAccess out12.pos);
-                @:privateAccess out12.pos = pos7 + 1;
-                b7[pos7] = var164;
-            } else {
-                var out13: haxe.io.BytesBuffer;
-                out13 = __ctx.out;
-                if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                    (@:privateAccess out13.__expand(0));
-                }
-                var b8: hl.Bytes;
-                b8 = (@:privateAccess out13.b);
-                var pos8: Int;
-                pos8 = (@:privateAccess out13.pos);
-                @:privateAccess out13.pos = pos8 + 1;
-                b8[pos8] = 128;
-                var out14: haxe.io.BytesBuffer;
-                out14 = __ctx.out;
-                if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
-                    (@:privateAccess out14.__expand(0));
-                }
-                (@:privateAccess out14.b).setI32((@:privateAccess out14.pos), var164);
-                @:privateAccess out14.pos += 4;
-            }
-            for (var14 in lastActions2) {
-                hxbit.enumSer.Macros.En_mob_boss_KHAction.doSerialize(__ctx, var14);
-            }
-        }
-        hxbit.enumSer.Macros.En_mob_boss_KHAction.doSerialize(__ctx, this.action);
-        var curActionTimeF2: Float = this.curActionTimeF;
-        var out15: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
-            (@:privateAccess out15.__expand(0));
-        }
-        if ((@:privateAccess out15.pos) & 3 == 0) {
-            (@:privateAccess out15.b).setF32((@:privateAccess out15.pos), curActionTimeF2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, curActionTimeF2);
-            ((@:privateAccess out15.b)).blit((@:privateAccess out15.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out15.pos += 4;
-        var shieldChargeCpt2: Int = this.shieldChargeCpt;
-        if (shieldChargeCpt2 >= 0 && shieldChargeCpt2 < 128) {
-            var out16: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-                (@:privateAccess out16.__expand(0));
-            }
-            var b9: hl.Bytes = (@:privateAccess out16.b);
-            var pos9: Int = (@:privateAccess out16.pos);
-            @:privateAccess out16.pos = pos9 + 1;
-            b9[pos9] = shieldChargeCpt2;
-        } else {
-            var out17: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
-                (@:privateAccess out17.__expand(0));
-            }
-            var b10: hl.Bytes = (@:privateAccess out17.b);
-            var pos10: Int = (@:privateAccess out17.pos);
-            @:privateAccess out17.pos = pos10 + 1;
-            b10[pos10] = 128;
-            var out18: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
-                (@:privateAccess out18.__expand(0));
-            }
-            (@:privateAccess out18.b).setI32((@:privateAccess out18.pos), shieldChargeCpt2);
-            @:privateAccess out18.pos += 4;
-        }
-        var v: { var chargeChainAttack: Bool; var enabled: Bool; var hasShockers: Bool; var stompChain: Int; var stompChainNumber: Int; var tougherElitePhase: Bool; } = this.bossRushModifiers;
-        if (v == null) {
-            var out19: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
-                (@:privateAccess out19.__expand(0));
-            }
-            var b11: hl.Bytes = (@:privateAccess out19.b);
-            var pos11: Int = (@:privateAccess out19.pos);
-            @:privateAccess out19.pos = pos11 + 1;
-            b11[pos11] = 0;
-        } else {
-            var fbits: Int = 0;
-            var var267: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out20: haxe.io.BytesBuffer;
-                out20 = __ctx.out;
-                if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
-                    (@:privateAccess out20.__expand(0));
-                }
-                var b12: hl.Bytes;
-                b12 = (@:privateAccess out20.b);
-                var pos12: Int;
-                pos12 = (@:privateAccess out20.pos);
-                @:privateAccess out20.pos = pos12 + 1;
-                b12[pos12] = var267;
-            } else {
-                var out21: haxe.io.BytesBuffer;
-                out21 = __ctx.out;
-                if ((@:privateAccess out21.pos) == (@:privateAccess out21.size)) {
-                    (@:privateAccess out21.__expand(0));
-                }
-                var b13: hl.Bytes;
-                b13 = (@:privateAccess out21.b);
-                var pos13: Int;
-                pos13 = (@:privateAccess out21.pos);
-                @:privateAccess out21.pos = pos13 + 1;
-                b13[pos13] = 128;
-                var out22: haxe.io.BytesBuffer;
-                out22 = __ctx.out;
-                if ((@:privateAccess out22.size) < (@:privateAccess out22.pos) + 4) {
-                    (@:privateAccess out22.__expand(0));
-                }
-                (@:privateAccess out22.b).setI32((@:privateAccess out22.pos), var267);
-                @:privateAccess out22.pos += 4;
-            }
-            var var297: Int = (v.chargeChainAttack ? 1 : 0);
-            var out23: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
-                (@:privateAccess out23.__expand(0));
-            }
-            var b14: hl.Bytes = (@:privateAccess out23.b);
-            var pos14: Int = (@:privateAccess out23.pos);
-            @:privateAccess out23.pos = pos14 + 1;
-            b14[pos14] = var297;
-            var var307: Int = (v.enabled ? 1 : 0);
-            var out24: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out24.pos) == (@:privateAccess out24.size)) {
-                (@:privateAccess out24.__expand(0));
-            }
-            var b15: hl.Bytes = (@:privateAccess out24.b);
-            var pos15: Int = (@:privateAccess out24.pos);
-            @:privateAccess out24.pos = pos15 + 1;
-            b15[pos15] = var307;
-            var var317: Int = (v.hasShockers ? 1 : 0);
-            var out25: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
-                (@:privateAccess out25.__expand(0));
-            }
-            var b16: hl.Bytes = (@:privateAccess out25.b);
-            var pos16: Int = (@:privateAccess out25.pos);
-            @:privateAccess out25.pos = pos16 + 1;
-            b16[pos16] = var317;
-            var vStompChain: Int = v.stompChain;
-            if (vStompChain >= 0 && vStompChain < 128) {
-                var out26: haxe.io.BytesBuffer;
-                out26 = __ctx.out;
-                if ((@:privateAccess out26.pos) == (@:privateAccess out26.size)) {
-                    (@:privateAccess out26.__expand(0));
-                }
-                var b17: hl.Bytes;
-                b17 = (@:privateAccess out26.b);
-                var pos17: Int;
-                pos17 = (@:privateAccess out26.pos);
-                @:privateAccess out26.pos = pos17 + 1;
-                b17[pos17] = vStompChain;
-            } else {
-                var out27: haxe.io.BytesBuffer;
-                out27 = __ctx.out;
-                if ((@:privateAccess out27.pos) == (@:privateAccess out27.size)) {
-                    (@:privateAccess out27.__expand(0));
-                }
-                var b18: hl.Bytes;
-                b18 = (@:privateAccess out27.b);
-                var pos18: Int;
-                pos18 = (@:privateAccess out27.pos);
-                @:privateAccess out27.pos = pos18 + 1;
-                b18[pos18] = 128;
-                var out28: haxe.io.BytesBuffer;
-                out28 = __ctx.out;
-                if ((@:privateAccess out28.size) < (@:privateAccess out28.pos) + 4) {
-                    (@:privateAccess out28.__expand(0));
-                }
-                (@:privateAccess out28.b).setI32((@:privateAccess out28.pos), vStompChain);
-                @:privateAccess out28.pos += 4;
-            }
-            var vStompChainNumber: Int = v.stompChainNumber;
-            if (vStompChainNumber >= 0 && vStompChainNumber < 128) {
-                var out29: haxe.io.BytesBuffer;
-                out29 = __ctx.out;
-                if ((@:privateAccess out29.pos) == (@:privateAccess out29.size)) {
-                    (@:privateAccess out29.__expand(0));
-                }
-                var b19: hl.Bytes;
-                b19 = (@:privateAccess out29.b);
-                var pos19: Int;
-                pos19 = (@:privateAccess out29.pos);
-                @:privateAccess out29.pos = pos19 + 1;
-                b19[pos19] = vStompChainNumber;
-            } else {
-                var out30: haxe.io.BytesBuffer;
-                out30 = __ctx.out;
-                if ((@:privateAccess out30.pos) == (@:privateAccess out30.size)) {
-                    (@:privateAccess out30.__expand(0));
-                }
-                var b20: hl.Bytes;
-                b20 = (@:privateAccess out30.b);
-                var pos20: Int;
-                pos20 = (@:privateAccess out30.pos);
-                @:privateAccess out30.pos = pos20 + 1;
-                b20[pos20] = 128;
-                var out31: haxe.io.BytesBuffer;
-                out31 = __ctx.out;
-                if ((@:privateAccess out31.size) < (@:privateAccess out31.pos) + 4) {
-                    (@:privateAccess out31.__expand(0));
-                }
-                (@:privateAccess out31.b).setI32((@:privateAccess out31.pos), vStompChainNumber);
-                @:privateAccess out31.pos += 4;
-            }
-            var var389: Int = (v.tougherElitePhase ? 1 : 0);
-            var out32: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out32.pos) == (@:privateAccess out32.size)) {
-                (@:privateAccess out32.__expand(0));
-            }
-            var b21: hl.Bytes = (@:privateAccess out32.b);
-            var pos21: Int = (@:privateAccess out32.pos);
-            @:privateAccess out32.pos = pos21 + 1;
-            b21[pos21] = var389;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("stompStart");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("stompLeft");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("stompRight");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("stompY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("combatPhase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("lastActions");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PVector((hxbit.PropTypeDesc.PEnum("en.mob.boss.KHAction") : Dynamic)));
-        schema.fieldsNames.push("action");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("en.mob.boss.KHAction"));
-        schema.fieldsNames.push("curActionTimeF");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("shieldChargeCpt");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "chargeChainAttack", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "hasShockers", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "stompChain", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "stompChainNumber", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "tougherElitePhase", opt: false, type: hxbit.PropTypeDesc.PBool }]));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.KingsHand.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.stompStart = -1.0;
-        this.stompLeft = -1.0;
-        this.stompRight = -1.0;
-        this.stompY = -1;
-        this.combatPhase = 0;
-        this.curActionTimeF = 0.0;
-        this.shieldChargeCpt = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        var var14: Array<en.mob.boss.KHAction>;
-        var e0: en.mob.boss.KHAction;
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.stompStart = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.stompLeft = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.stompRight = float3;
-        var var47: Int = __ctx.input.get(__ctx.inPos++);
-        if (var47 == 128) {
-            var47 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.stompY = var47;
-        var var58: Int = __ctx.input.get(__ctx.inPos++);
-        if (var58 == 128) {
-            var58 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.combatPhase = var58;
-        var var69: Int = __ctx.input.get(__ctx.inPos++);
-        if (var69 == 128) {
-            var69 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var77: Int = var69;
-        var14 = if (var77 == 0) {
-            null;
-        } else {
-            var77--;
-            var var79: Array<en.mob.boss.KHAction> = ([] : Array<en.mob.boss.KHAction>);
-            if (var77 > 0) {
-                var79[var77 - 1] = (cast null : en.mob.boss.KHAction);
-            }
-            var var80: Array<en.mob.boss.KHAction> = var79;
-            for (var21 in 0...var77) {
-                e0 = hxbit.enumSer.Macros.En_mob_boss_KHAction.doUnserialize(__ctx);
-                var80[var21] = e0;
-            }
-            var80;
-        };
-        this.lastActions = var14;
-        var __e: en.mob.boss.KHAction = hxbit.enumSer.Macros.En_mob_boss_KHAction.doUnserialize(__ctx);
-        this.action = __e;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.curActionTimeF = float4;
-        var var97: Int = __ctx.input.get(__ctx.inPos++);
-        if (var97 == 128) {
-            var97 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.shieldChargeCpt = var97;
-        var var109: Int = __ctx.input.get(__ctx.inPos++);
-        if (var109 == 128) {
-            var109 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var109;
-        if (var109 == 0) {
-            this.bossRushModifiers = null;
-        } else {
-            fbits--;
-            var chargeChainAttack: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            var hasShockers: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            var stompChain: Int = __ctx.input.get(__ctx.inPos++);
-            if (stompChain == 128) {
-                stompChain = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            var stompChainNumber: Int = __ctx.input.get(__ctx.inPos++);
-            if (stompChainNumber == 128) {
-                stompChainNumber = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            var tougherElitePhase: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            this.bossRushModifiers = { chargeChainAttack: chargeChainAttack, enabled: enabled, hasShockers: hasShockers, stompChain: stompChain, stompChainNumber: stompChainNumber, tougherElitePhase: tougherElitePhase };
-        }
-    }
-
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.KingsHand.__eclids;
     }
 
-    public static function __anon_29581(inf: __ClosureCtx_14922): Void {
+    @:generated public static function __anon_29581(inf: __ClosureCtx_14922): Void {
         (switch (inf) { case __ClosureCtx_14922.Ctx(_, _, __param): __param; }).pushScarf(-(switch (inf) { case __ClosureCtx_14922.Ctx(_, _, __param): __param; }).dir * 2);
         (switch (inf) { case __ClosureCtx_14922.Ctx(_, _, __param): __param; }).bump((switch (inf) { case __ClosureCtx_14922.Ctx(_, _, __param): __param; }).dir * cast((switch (inf) { case __ClosureCtx_14922.Ctx(__param, _, _): __param; }).props.move, Float), 0.0, true);
         if (ui.Console.ME.flags.exists("area") && (switch (inf) { case __ClosureCtx_14922.Ctx(_, __param, _): __param; }).chargeArea != null) {
@@ -4020,7 +3553,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (inf) { case __ClosureCtx_14922.Ctx(_, _, __param): __param; }).queueAttack(var67, false, null);
     }
 
-    public static function __anon_29605(arg0: __ClosureCtx_14927): Void {
+    @:generated public static function __anon_29605(arg0: __ClosureCtx_14927): Void {
         (switch (arg0) { case __ClosureCtx_14927.Ctx(__param, _, _): __param; }).pushScarf(-(switch (arg0) { case __ClosureCtx_14927.Ctx(__param, _, _): __param; }).dir * 2);
         (switch (arg0) { case __ClosureCtx_14927.Ctx(__param, _, _): __param; }).bump((switch (arg0) { case __ClosureCtx_14927.Ctx(__param, _, _): __param; }).dir * cast((switch (arg0) { case __ClosureCtx_14927.Ctx(_, __param, _): __param; }).props.move, Float), 0.0, true);
         var a: tool.Area = new tool.Area(cast((switch (arg0) { case __ClosureCtx_14927.Ctx(_, __param, _): __param; }).props.distance, Float) * 24.0, 36.0);
@@ -4048,7 +3581,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (switch (arg0) { case __ClosureCtx_14927.Ctx(__param, _, _): __param; }).queueAttack(var54, false, null);
     }
 
-    public static function __anon_29625(arg0: __ClosureCtx_14941, tPoint: Float): Void {
+    @:generated public static function __anon_29625(arg0: __ClosureCtx_14941, tPoint: Float): Void {
         var var6: HParticle = (switch (arg0) { case __ClosureCtx_14941.Ctx(_, _, _, __param): __param; })[0];
         if (var6 != null) {
             (switch (arg0) { case __ClosureCtx_14941.Ctx(_, _, _, __param): __param; })[0].scaleX = (switch (arg0) { case __ClosureCtx_14941.Ctx(__param, _, _, _): __param; }).dir;
@@ -4062,7 +3595,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public static function __anon_29627(arg0: __ClosureCtx_14947, tPoint: Float): Void {
+    @:generated public static function __anon_29627(arg0: __ClosureCtx_14947, tPoint: Float): Void {
         var var2: Array<Dynamic> = (switch (arg0) { case __ClosureCtx_14947.Ctx(_, _, _, _, __param): __param; });
         var2[0] = null;
         var var50: Int = -(switch (arg0) { case __ClosureCtx_14947.Ctx(__param, _, _, _, _): __param; }).dir;
@@ -4112,7 +3645,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public static function __anon_29641(area: __ClosureCtx_14956): Void {
+    @:generated public static function __anon_29641(area: __ClosureCtx_14956): Void {
         if (ui.Console.ME.flags.exists("area")) {
             (switch (area) { case __ClosureCtx_14956.Ctx(_, _, __param): __param; })._level.fx.debugArea((switch (area) { case __ClosureCtx_14956.Ctx(__param, _, _): __param; }), null);
         }
@@ -4379,7 +3912,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public static function __anon_29642(a: __ClosureCtx_14963): Void {
+    @:generated public static function __anon_29642(a: __ClosureCtx_14963): Void {
         var t: Int = 0;
         var bitterHeadItem: String = "Bitter";
         var var6: User = ((switch (a) { case __ClosureCtx_14963.Ctx(_, __param): __param; })._level == null ? null : (switch (a) { case __ClosureCtx_14963.Ctx(_, __param): __param; })._level.game.user);
@@ -4395,24 +3928,24 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public static function __anon_29649(gc: __ClosureCtx_14965): Void {
+    @:generated public static function __anon_29649(gc: __ClosureCtx_14965): Void {
         (switch (gc) { case __ClosureCtx_14965.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_14965.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_stunmace_release3.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.35, null, null), 1500, null);
     }
 
-    public static function __anon_29651(): Void {
+    @:generated public static function __anon_29651(): Void {
     }
 
-    public static function __anon_29656(): Void {
+    @:generated public static function __anon_29656(): Void {
     }
 
-    public static function __anon_29659(arg0: Viewport, var1: Dynamic): Void {
+    @:generated public static function __anon_29659(arg0: Viewport, var1: Dynamic): Void {
         arg0.set_zoom(cast(var1, Float));
     }
 
-    public static function __anon_29663(): Void {
+    @:generated public static function __anon_29663(): Void {
     }
 
-    public static function __anon_29671(arg0: Viewport, var1: Dynamic): Void {
+    @:generated public static function __anon_29671(arg0: Viewport, var1: Dynamic): Void {
         arg0.set_zoom(cast(var1, Float));
     }
 }

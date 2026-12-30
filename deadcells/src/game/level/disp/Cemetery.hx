@@ -78,7 +78,7 @@ class Cemetery extends BiomeDisp {
                 var var17: Null<Float> = 0.0;
                 var var18: Null<Float> = 1.0;
                 var rtSpriteSmooth14: Null<Bool> = null;
-                var rtSpriteParent14: h2d.Object<Dynamic> = null;
+                var rtSpriteParent14: h2d.Object = null;
                 if (var18 == null) {
                     var18 = 0.0;
                 }
@@ -98,9 +98,7 @@ class Cemetery extends BiomeDisp {
                     hSprite.smooth = rtSpriteSmooth14;
                 }
                 hSprite.blendMode = h2d.BlendMode.None;
-                hSprite.posChanged = true;
                 hSprite.x = mcx * 24;
-                hSprite.posChanged = true;
                 hSprite.y = mcy * 24;
                 (cast hSprite.addShader(self.normalShader) : NormalMap);
                 (cast hSprite.addShader(self.glowShader) : GlowKey);
@@ -110,7 +108,7 @@ class Cemetery extends BiomeDisp {
                 var var88: Null<Float> = 0.0;
                 var var90: Null<Float> = 0.0;
                 var rtSpriteSmooth44: Null<Bool> = null;
-                var rtSpriteParent44: h2d.Object<Dynamic> = null;
+                var rtSpriteParent44: h2d.Object = null;
                 if (var90 == null) {
                     var90 = 0.0;
                 }
@@ -130,9 +128,7 @@ class Cemetery extends BiomeDisp {
                     hSprite2.smooth = rtSpriteSmooth44;
                 }
                 hSprite2.blendMode = h2d.BlendMode.None;
-                hSprite2.posChanged = true;
                 hSprite2.x = mcx * 24;
-                hSprite2.posChanged = true;
                 hSprite2.y = mcy * 24;
                 (cast hSprite2.addShader(self.normalShader) : NormalMap);
                 (cast hSprite2.addShader(self.glowShader) : GlowKey);
@@ -143,7 +139,7 @@ class Cemetery extends BiomeDisp {
                 var var139: Null<Float> = 1.0;
                 var var141: Null<Float> = 1.0;
                 var rtSpriteSmooth75: Null<Bool> = null;
-                var rtSpriteParent75: h2d.Object<Dynamic> = null;
+                var rtSpriteParent75: h2d.Object = null;
                 if (var141 == null) {
                     var141 = 0.0;
                 }
@@ -163,23 +159,20 @@ class Cemetery extends BiomeDisp {
                     e.smooth = rtSpriteSmooth75;
                 }
                 e.blendMode = h2d.BlendMode.None;
-                e.posChanged = true;
                 e.x = var137;
-                e.posChanged = true;
                 e.y = mcy * 24;
                 (cast e.addShader(self.normalShader) : NormalMap);
                 (cast e.addShader(self.glowShader) : GlowKey);
                 self.level.lDisp.applyLayerConf(e, "MainBackWalls");
                 self.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG);
                 self.sprites.push(e);
-                e.posChanged = true;
                 e.scaleX = -1.0;
-                (cast e.getShader(NormalMap) : NormalMap).scale__.x = -1.0;
+                (cast e.getShader(NormalMap) : NormalMap).scale.x = -1.0;
                 var var189: Int = Std.int((mcx + m.width - 5) * 24);
                 var var190: Null<Float> = 1.0;
                 var var49: Null<Float> = 0.0;
                 var rtSpriteSmooth109: Null<Bool> = null;
-                var rtSpriteParent109: h2d.Object<Dynamic> = null;
+                var rtSpriteParent109: h2d.Object = null;
                 if (var49 == null) {
                     var49 = 0.0;
                 }
@@ -199,22 +192,19 @@ class Cemetery extends BiomeDisp {
                     e.smooth = rtSpriteSmooth109;
                 }
                 e.blendMode = h2d.BlendMode.None;
-                e.posChanged = true;
                 e.x = var189;
-                e.posChanged = true;
                 e.y = mcy * 24;
                 (cast e.addShader(self.normalShader) : NormalMap);
                 (cast e.addShader(self.glowShader) : GlowKey);
                 self.level.lDisp.applyLayerConf(e, "MainBackWalls");
                 self.level.scroller.addChildAt(e, Const.DP_ROOM_WALLS_BG);
                 self.sprites.push(e);
-                e.posChanged = true;
                 e.scaleX = -1.0;
-                (cast e.getShader(NormalMap) : NormalMap).scale__.x = -1.0;
+                (cast e.getShader(NormalMap) : NormalMap).scale.x = -1.0;
                 var var233: Null<Float> = 0.5;
                 var var56: Null<Float> = 1.0;
                 var rtSpriteSmooth142: Null<Bool> = null;
-                var rtSpriteParent142: h2d.Object<Dynamic> = null;
+                var rtSpriteParent142: h2d.Object = null;
                 if (var56 == null) {
                     var56 = 0.0;
                 }
@@ -235,9 +225,7 @@ class Cemetery extends BiomeDisp {
                 }
                 e.blendMode = h2d.BlendMode.None;
                 var interiorX: Float = Std.int((mcx + m.width * 0.5) * 24.0);
-                e.posChanged = true;
                 e.x = interiorX;
-                e.posChanged = true;
                 e.y = (mcy + m.height) * 24;
                 (cast e.addShader(new NormalMap(this.level.norm)) : NormalMap);
                 this.level.lDisp.applyLayerConf(e, "MainBackWalls");
@@ -601,9 +589,7 @@ class Cemetery extends BiomeDisp {
                 var var87: Float = (rng4.seed * 16807.0) % 2147483647.0;
                 rng4.seed = var87;
                 var rpYP = min2 - (2.0 + ((Std.int(var87) & 1073741823) % 10007) / 10007.0 * 6.0) * 24.0 * (1.0 - scrollX * scrollX);
-                p.posChanged = true;
                 p.x = var78;
-                p.posChanged = true;
                 p.y = rpYP;
                 if (fxLevelFire != null) {
                     var __dcNs: Null<Bool> = null;
@@ -626,9 +612,7 @@ class Cemetery extends BiomeDisp {
                     ePivot2.usingFactor = true;
                     ePivot2.isUndefined = false;
                     var var115: Float = scrollX * scrollX * scrollX;
-                    e.posChanged = true;
                     e.scaleX = var115;
-                    e.posChanged = true;
                     e.scaleY = var115;
                     e.get_anim().unsync();
                     var anim: AnimManager = e.get_anim();
@@ -645,13 +629,12 @@ class Cemetery extends BiomeDisp {
         }
         var t: h2d.Tile = atlas.pages[0];
         var tfog: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-        tfog.set_wrap(h3d.mat.Wrap.Repeat);
+        tfog.set_wrap(h3d.mat.Data.Wrap.Repeat);
         var cloudShader: Foggy = new Foggy(tfog);
-        cloudShader.speed__ = 0.033;
-        cloudShader.contrib__ = 0.75;
-        cloudShader.constModified = true;
-        cloudShader.mode__ = 2;
-        cloudShader.alpha__ = 0.5;
+        cloudShader.speed = 0.033;
+        cloudShader.contrib = 0.75;
+        cloudShader.mode = 2;
+        cloudShader.alpha = 0.5;
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
         var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/sky", 0, cast 0, cast 0, null), p);
         {
@@ -661,17 +644,13 @@ class Cemetery extends BiomeDisp {
         var pVhei: Float = p.vhei;
         var pBounds2: h2d.col.Bounds = p.bounds;
         var hei: Float = (pBounds2.yMax - pBounds2.yMin - pVhei) * p.scrollY + pVhei;
-        sky.posChanged = true;
         sky.scaleX = wid / sky.tile.width;
-        sky.posChanged = true;
         sky.scaleY = hei / sky.tile.height;
         }
         sky.blendMode = h2d.BlendMode.None;
         var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
-        p.posChanged = true;
         p.x = (lmapBounds.xMax - lmapBounds.xMin) * 0.25;
-        p.posChanged = true;
         p.y = horizonY - 312;
         var scat: Scatterer = new Scatterer(p);
         var rpKey140 = "bg/" + "moon";
@@ -794,17 +773,13 @@ class Cemetery extends BiomeDisp {
         {
         var rpKey287 = "bg/" + "linearGradientAlpha";
             e1 = new h2d.Bitmap(atlas.getTile(rpKey287, 0), p);
-            e1.posChanged = true;
             e1.y = -1.0;
             var var114: Float = p.vwid;
             var pBounds3: h2d.col.Bounds = p.bounds;
-            e1.posChanged = true;
             e1.scaleX = ((pBounds3.xMax - pBounds3.xMin - var114) * p.scrollX + var114) / e1.tile.width;
             var114 = p.vhei;
             var pBounds4: h2d.col.Bounds = p.bounds;
-            e1.posChanged = true;
             e1.scaleY = ((pBounds4.yMax - pBounds4.yMin - var114) * p.scrollY + var114) / e1.tile.height;
-            e1.posChanged = true;
             e1.scaleY *= 0.4;
             var e1Color: h3d.Vector = e1.color;
             e1Color.x = 0.0392156862745098;
@@ -855,9 +830,7 @@ class Cemetery extends BiomeDisp {
         if (this.lmap.infos.id == "Cemetery") {
             p = super.createParallax(Const.DP_FOREGROUND, 0.0, 0.0);
             var pBounds5: h2d.col.Bounds = p.bounds;
-            p.posChanged = true;
             p.x = 0.0;
-            p.posChanged = true;
             p.y = pBounds5.yMax - pBounds5.yMin;
         var rpKey352 = "bg/" + "linearGradientAlpha";
             t = atlas.getTile(rpKey352, 0);
@@ -867,13 +840,10 @@ class Cemetery extends BiomeDisp {
             e1 = new h2d.Bitmap(t, p);
             var pVwid2: Float = p.vwid;
             var pBounds6: h2d.col.Bounds = p.bounds;
-            e1.posChanged = true;
             e1.scaleX = ((pBounds6.xMax - pBounds6.xMin - pVwid2) * p.scrollX + pVwid2) / e1.tile.width;
             var pVhei2: Float = p.vhei;
             var pBounds7: h2d.col.Bounds = p.bounds;
-            e1.posChanged = true;
             e1.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei2) * p.scrollY + pVhei2) / e1.tile.height;
-            e1.posChanged = true;
             e1.scaleY *= 0.3;
             var e1Color2: h3d.Vector = e1.color;
             e1Color2.x = 0.9176470588235294;
@@ -908,10 +878,10 @@ class Cemetery extends BiomeDisp {
     public override function clear(): Void {
         super.clear();
         if (this.sbAlcovesTorches != null) {
-            var sbAlcovesTorchesChildren: Array<h2d.Object<Dynamic>> = cast this.sbAlcovesTorches.children;
+            var sbAlcovesTorchesChildren: Array<h2d.Object> = cast this.sbAlcovesTorches.children;
             var length2: Int = sbAlcovesTorchesChildren.length;
             for (var6 in 0...length2) {
-                var e: h2d.Object<Dynamic>;
+                var e: h2d.Object;
                 e = sbAlcovesTorchesChildren[var6];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);
@@ -983,9 +953,7 @@ class Cemetery extends BiomeDisp {
             var9 = var9 & 1073741823;
             var9 = var9 % 10007;
             var var90: Float = var9 / 10007.0;
-            p.posChanged = true;
             p.x = var78;
-            p.posChanged = true;
             p.y = min2 - (2.0 + var90 * 6.0) * 24.0 * (1.0 - scrollX * scrollX);
             if (fxLevelFire != null) {
                 var e: HSprite = new HSprite(fxLevelFire, "fxWillo/fxWillo");
@@ -1007,9 +975,7 @@ class Cemetery extends BiomeDisp {
                 ePivot2.usingFactor = true;
                 ePivot2.isUndefined = false;
                 var var115: Float = scrollX * scrollX * scrollX;
-                e.posChanged = true;
                 e.scaleX = var115;
-                e.posChanged = true;
                 e.scaleY = var115;
                 e.get_anim().unsync();
                 var anim: AnimManager = e.get_anim();

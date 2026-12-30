@@ -8,11 +8,11 @@ class MusicManager {
     public static var defaultFolder: String;
 
     public static function get_defaultFolder(): String {
-        return (cast Data.musicPack.byId.get("Default") : { var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }).folderName;
+        return (cast Data.musicPack.byId.get("Default") : { var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }).folderName;
     }
 
     public static function isMusicFolderDlcUnlock(musicFolder: String): Bool {
-        var packs = (cast (cast Data.musicPack.all) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>);
+        var packs = (cast (cast Data.musicPack.all) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }>);
         var i = 0;
         while (i < packs.length) {
             var idx = i;
@@ -75,7 +75,7 @@ class MusicManager {
 
     public static function getAllMusicFolders(): Array<String> {
         var var0: Array<String> = ([] : Array<String>);
-        for (var10 in (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>)) {
+        for (var10 in (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }>)) {
             var0.push(var10.folderName);
         }
         return var0;

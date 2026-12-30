@@ -17,8 +17,7 @@ import libs.misc.Tweenie.Tween;
 import tool.Cooldown.__ClosureCtx_9656;
 import tool.Cooldown.__ClosureCtx_11199;
 class ChallengeGuy extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.ChallengeGuy);
-    public static var __eclids: Array<Int> = [33630, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [33630, 151, 47977, 38538];
 
     public var glowSpr: HSprite;
     public var light: tool.EntityLight;
@@ -45,9 +44,7 @@ class ChallengeGuy extends en.inter.Npc {
             a.genSpeed = 0.5;
         };
         var glowSpr2: HSprite = this.glowSpr;
-        glowSpr2.posChanged = true;
         glowSpr2.x = (this.cx + this.xr) * 24.0;
-        glowSpr2.posChanged = true;
         glowSpr2.y = (this.cy + this.yr) * 24.0;
         this.glowSpr.blendMode = h2d.BlendMode.Add;
         super.set_sprAlpha(0.0);
@@ -657,12 +654,9 @@ class ChallengeGuy extends en.inter.Npc {
     public override function postUpdate(): Void {
         super.postUpdate();
         var glowSpr2: HSprite = this.glowSpr;
-        glowSpr2.posChanged = true;
         glowSpr2.x = this.spr.x;
-        glowSpr2.posChanged = true;
         glowSpr2.y = this.spr.y;
         var glowSpr3: HSprite = this.glowSpr;
-        glowSpr3.posChanged = true;
         glowSpr3.scaleX = this.spr.scaleX;
         this.glowSpr.alpha = this.sprAlpha;
         var glowSpr4: HSprite = this.glowSpr;
@@ -671,43 +665,39 @@ class ChallengeGuy extends en.inter.Npc {
         this.light.globalAlpha = this.sprAlpha;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.npc.ChallengeGuy.__clid;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.ChallengeGuy.__eclids;
     }
 
-    public static function __anon_25410(gc: __ClosureCtx_11199): Void {
+    @:generated public static function __anon_25410(gc: __ClosureCtx_11199): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha; }, function(this_: Dynamic): Void { (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).set_sprAlpha(cast(this_, Float)); }, null, 1.0, 100.0);
         _tween.end(() -> (switch (gc) { case __ClosureCtx_11199.Ctx(__param, _): __param; }).cm.signal("twAlpha"));
     }
 
-    public static function __anon_25414(): Void {
+    @:generated public static function __anon_25414(): Void {
     }
 
-    public static function __anon_25418(): Void {
+    @:generated public static function __anon_25418(): Void {
     }
 
-    public static function __anon_25419(gc: __ClosureCtx_11199): Void {
+    @:generated public static function __anon_25419(gc: __ClosureCtx_11199): Void {
         (switch (gc) { case __ClosureCtx_11199.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).closeAllSays(), 600, null);
     }
 
-    public static function __anon_25422(): Void {
+    @:generated public static function __anon_25422(): Void {
     }
 
-    public static function __anon_25424(): Void {
+    @:generated public static function __anon_25424(): Void {
     }
 
-    public static function __anon_25426(): Void {
+    @:generated public static function __anon_25426(): Void {
     }
 
-    public static function __anon_25429(): Void {
+    @:generated public static function __anon_25429(): Void {
     }
 
-    public static function __anon_25431(gc: __ClosureCtx_11199): Void {
+    @:generated public static function __anon_25431(gc: __ClosureCtx_11199): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
         var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
@@ -718,14 +708,14 @@ class ChallengeGuy extends en.inter.Npc {
         _tween.end(() -> (switch (gc) { case __ClosureCtx_11199.Ctx(__param, _): __param; }).cm.signal("twAlpha"));
     }
 
-    public static function __anon_25435(): Void {
+    @:generated public static function __anon_25435(): Void {
     }
 
-    public static function __anon_25436(hero: __ClosureCtx_9656): Void {
+    @:generated public static function __anon_25436(hero: __ClosureCtx_9656): Void {
         (switch (hero) { case __ClosureCtx_9656.Ctx(_, __param): __param; }).cm.__addParallel(() -> (switch (hero) { case __ClosureCtx_9656.Ctx(__param, _): __param; }).spr.get_anim().play("remain", null, null).loop(null), 300, null);
     }
 
-    public static function __anon_25440(gc: __ClosureCtx_11199): Void {
+    @:generated public static function __anon_25440(gc: __ClosureCtx_11199): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
         var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
@@ -736,22 +726,22 @@ class ChallengeGuy extends en.inter.Npc {
         _tween.end(() -> (switch (gc) { case __ClosureCtx_11199.Ctx(__param, _): __param; }).cm.signal("twAlpha"));
     }
 
-    public static function __anon_25444(): Void {
+    @:generated public static function __anon_25444(): Void {
     }
 
-    public static function __anon_25445(): Void {
+    @:generated public static function __anon_25445(): Void {
     }
 
-    public static function __anon_25450(): Void {
+    @:generated public static function __anon_25450(): Void {
     }
 
-    public static function __anon_25452(): Void {
+    @:generated public static function __anon_25452(): Void {
     }
 
-    public static function __anon_25454(): Void {
+    @:generated public static function __anon_25454(): Void {
     }
 
-    public static function __anon_25455(gc: __ClosureCtx_11199): Void {
+    @:generated public static function __anon_25455(gc: __ClosureCtx_11199): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
         var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
@@ -762,14 +752,14 @@ class ChallengeGuy extends en.inter.Npc {
         _tween.end(() -> (switch (gc) { case __ClosureCtx_11199.Ctx(__param, _): __param; }).cm.signal("twAlpha"));
     }
 
-    public static function __anon_25459(): Void {
+    @:generated public static function __anon_25459(): Void {
     }
 
-    public static function __anon_25460(hero: __ClosureCtx_9656): Void {
+    @:generated public static function __anon_25460(hero: __ClosureCtx_9656): Void {
         (switch (hero) { case __ClosureCtx_9656.Ctx(_, __param): __param; }).cm.__addParallel(() -> (switch (hero) { case __ClosureCtx_9656.Ctx(__param, _): __param; }).spr.get_anim().play("remain", null, null).loop(null), 300, null);
     }
 
-    public static function __anon_25464(gc: __ClosureCtx_11199): Void {
+    @:generated public static function __anon_25464(gc: __ClosureCtx_11199): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_11199.Ctx(_, __param): __param; }).sprAlpha;
         var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
@@ -780,15 +770,15 @@ class ChallengeGuy extends en.inter.Npc {
         _tween.end(() -> (switch (gc) { case __ClosureCtx_11199.Ctx(__param, _): __param; }).cm.signal("twAlpha"));
     }
 
-    public static function __anon_25468(): Void {
+    @:generated public static function __anon_25468(): Void {
     }
 
-    public static function __anon_25469(): Void {
+    @:generated public static function __anon_25469(): Void {
     }
 
-    public static function __anon_25475(): Void {
+    @:generated public static function __anon_25475(): Void {
     }
 
-    public static function __anon_25481(): Void {
+    @:generated public static function __anon_25481(): Void {
     }
 }

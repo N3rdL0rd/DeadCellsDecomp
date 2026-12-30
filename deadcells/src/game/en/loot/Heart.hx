@@ -18,11 +18,10 @@ class Heart extends en.Loot {
     }
     public static var __eclids: Array<Int> = [35536, 35645, 38538];
 
-    public var big: Bool;
+    public var big: Bool = false;
     public var forbiddenFx: HSprite;
 
     public function new(lvl: pr.Level, x: Int, y: Int, big: Bool = false) {
-        this.big = false;
         super(lvl, x, y);
         this.big = big;
         var cd2: tool.Cooldown = this.cd;
@@ -38,8 +37,6 @@ class Heart extends en.Loot {
         this.gravity = 0.02;
     }
 
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.Heart);
-
     public override function initGfx(): Void {
         var __dcNs: Null<Bool> = null;
         super.initGfx();
@@ -48,7 +45,7 @@ class Heart extends en.Loot {
         this.sprScaleY = var11;
         this.sprScaleX = var11;
         super.setDepth(Const.DP_FOREGROUND);
-        var spr2: h2d.Object<Dynamic> = this.spr;
+        var spr2: h2d.Object = this.spr;
         var hSprite: HSprite = new HSprite(Assets.fx, "forbidden", 0, null);
         if (spr2 != null) {
             spr2.addChild(hSprite);
@@ -68,9 +65,7 @@ class Heart extends en.Loot {
         forbiddenFxPivot.usingFactor = true;
         forbiddenFxPivot.isUndefined = false;
         var forbiddenFx2: HSprite = this.forbiddenFx;
-        forbiddenFx2.posChanged = true;
         forbiddenFx2.scaleX = 0.8;
-        forbiddenFx2.posChanged = true;
         forbiddenFx2.scaleY = 0.8;
         this.forbiddenFx.alpha = 0.8;
         this.forbiddenFx.set_visible(false);
@@ -549,16 +544,4 @@ class Heart extends en.Loot {
         return en.loot.Heart.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.loot.Heart.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.big = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

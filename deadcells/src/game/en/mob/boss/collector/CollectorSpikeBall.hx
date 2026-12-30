@@ -1,16 +1,14 @@
 // This file has been completely decompiled.
 package en.mob.boss.collector;
 class CollectorSpikeBall extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.collector.CollectorSpikeBall);
-    public static var __eclids: Array<Int> = [40219, 38538];
+    @:generated public static var __eclids: Array<Int> = [40219, 38538];
 
-    public var collector: en.mob.boss.Collector;
-    public var ang: Float;
+    @:s public var collector: en.mob.boss.Collector;
+    @:s public var ang: Float;
     public var area: tool.Area;
-    public var speed: Float;
+    public var speed: Float = 0.3;
 
     public function new(collector: en.mob.boss.Collector, cx: Int, cy: Int, ang: Float) {
-        this.speed = 0.3;
         super(collector._level, cx, cy);
         this.collector = collector;
         this.ang = ang;
@@ -319,51 +317,6 @@ class CollectorSpikeBall extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         this._level.fx.tailLineDots(this, 16711680, 1.0, 2.0, cast 1);
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.boss.collector.CollectorSpikeBall.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.collector);
-        var ang2: Float = this.ang;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), ang2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, ang2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("collector");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.boss.Collector"));
-        schema.fieldsNames.push("ang");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.collector.CollectorSpikeBall.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.speed = 0.3;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.collector = (cast __ctx.getRef(en.mob.boss.Collector, en.mob.boss.Collector.__clid) : en.mob.boss.Collector);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.ang = float;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

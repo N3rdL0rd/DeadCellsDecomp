@@ -43,7 +43,7 @@ class Confirmation extends Process {
             from.blur();
         }
         var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -73,10 +73,10 @@ class Confirmation extends Process {
         this.fb.box.addLogoDC();
         this.root.addChildAt(this.fb, 1);
         this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.FlowAlign.Middle);
-        this.fb.set_verticalAlign(h2d.FlowAlign.Middle);
+        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fb.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.text = Assets.makeText(str, null, true, this.fb);
-        this.text.set_textAlign(h2d.Align.MultilineCenter);
+        this.text.set_textAlign(h2d.Text.Align.MultilineCenter);
         this.fControl = new h2d.Flow(null);
         this.clYes = new ControlLabel([14], validateStr == null ? GetText.inlineL113(Lang.t, "Oui", null) : validateStr, null, null, null, null);
         this.clYes.set_enableInteractive(true);
@@ -116,9 +116,7 @@ class Confirmation extends Process {
             var var27: Int = fbBox.hei + Std.int(fbBox.padV * fbBox.get_pixelScale()) * 2 - this.fControl.get_outerHeight();
             var hSprite: Int = Std.int(this.get_pixelScale() * 4.0);
             var varY: Float = var27 - hSprite;
-            arg0FControl.posChanged = true;
             arg0FControl.x = var7;
-            arg0FControl.posChanged = true;
             arg0FControl.y = varY;
         };
         this.fb.addChild(this.fControl);
@@ -127,11 +125,9 @@ class Confirmation extends Process {
         var fb2: FlowBox = this.fb;
         var y2: Float = fb2.y;
         var var191: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fb2.posChanged = true;
         fb2.y = y2 + var191;
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
             var arg0Fb: FlowBox = this.fb;
-            arg0Fb.posChanged = true;
             arg0Fb.y = cast(_setV, Float);
         }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
     }
@@ -140,11 +136,9 @@ class Confirmation extends Process {
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
         var var24: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        blackBG2.posChanged = true;
         blackBG2.scaleX = var24;
         var blackBG3: HSprite = this.blackBG;
         var var30: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        blackBG3.posChanged = true;
         blackBG3.scaleY = var30;
         this.text.onResize();
         var fb2: FlowBox = this.fb;
@@ -161,9 +155,7 @@ class Confirmation extends Process {
         var var68: Float = var62 - this.fb.get_outerWidth() >> 1;
         var var73: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var77: Int = var73 - this.fb.get_outerHeight();
-        fb6.posChanged = true;
         fb6.x = var68;
-        fb6.posChanged = true;
         fb6.y = var77 >> 1;
         this.fControl.set_horizontalSpacing(Std.int(this.get_pixelScale() * 20.0));
         this.fControl.reflow();
@@ -180,7 +172,6 @@ class Confirmation extends Process {
         var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.blackBG.alpha; }, function(_setV: Dynamic): Void { this.blackBG.alpha = cast(_setV, Float); }, null, 0.0, 200.0);
         _tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
             var arg0Fb: FlowBox = this.fb;
-            arg0Fb.posChanged = true;
             arg0Fb.y = cast(_setV, Float);
         }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), 200.0);
         this.cd._setCd(268435456, 0.2 * this.cd.baseFps, false, this.destroy);

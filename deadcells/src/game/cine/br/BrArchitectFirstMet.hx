@@ -74,7 +74,7 @@ class BrArchitectFirstMet extends GameCinematic {
         if (hero.onDirChange != null && hero.dir != var7) {
             hero.onDirChange(var7);
         }
-        hero.dir = var7;
+        @:bypassAccessor hero.dir = var7;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {

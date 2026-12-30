@@ -38,7 +38,7 @@ class GardenerStage extends Cliff {
         this.transitionTime = 2.0;
         this.outsideRatio = 1.0;
         super(p, map, biome, biome_outside);
-        var levelData = (cast Data.level.byId.get("GardenerStage") : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; });
+        var levelData = (cast Data.level.byId.get("GardenerStage") : Rows.LevelRow2);
         this.parallaxInfo = cast levelData.parallax;
         this.speedMult = 1.0;
         this.oldSpeedMult = 1.0;
@@ -107,37 +107,27 @@ class GardenerStage extends Cliff {
         var _capturedThis: level.disp.GardenerStage = this;
         var w: light.Water = new light.Water(null);
         var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
-        t.set_wrap(h3d.mat.Wrap.Repeat);
-        w.shader.normal__ = t;
+        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        w.shader.normal = t;
         var tileBackStretch: h2d.Tile = this.level.slib.getTile("backWater").clone();
         var gStretch: h2d.Bitmap = new h2d.Bitmap(tileBackStretch, w);
-        gStretch.posChanged = true;
         gStretch.x = 0.0;
-        gStretch.posChanged = true;
         gStretch.y = this.horizonY + 24.0 + 2.0;
-        gStretch.posChanged = true;
         gStretch.scaleY = (this.frontY - this.horizonY) / tileBackStretch.height;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         var var66: Int = Math.ceil(lmapBounds.xMax - lmapBounds.xMin);
-        gStretch.posChanged = true;
         gStretch.scaleX = var66;
-        gStretch.posChanged = true;
         gStretch.x = 0.0;
         gStretch.set_tileWrap(true);
         gStretch.blendMode = h2d.BlendMode.None;
         var tile: h2d.Tile = this.level.slib.getTile("bridgeWaterGradient").clone();
         var g: h2d.Bitmap = new h2d.Bitmap(tile, w);
-        g.posChanged = true;
         g.x = 0.0;
-        g.posChanged = true;
         g.y = this.horizonY + 24.0 + 2.0;
-        g.posChanged = true;
         g.scaleY = (this.frontY - this.horizonY) / tile.height;
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
         var var100: Int = Math.ceil(lmapBounds2.xMax - lmapBounds2.xMin);
-        g.posChanged = true;
         g.scaleX = var100;
-        g.posChanged = true;
         g.x = 0.0;
         g.set_tileWrap(true);
         g.blendMode = h2d.BlendMode.None;
@@ -457,14 +447,14 @@ class GardenerStage extends Cliff {
         return this.getCurrentNearBorderRatio();
     }
 
-    public override function getParallaxBounds(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }): h2d.col.Bounds {
+    public override function getParallaxBounds(inf: Rows.LevelParallaxRow): h2d.col.Bounds {
         if (StringTools.startsWith(inf.name, "GS_Cloud")) {
             return this.lmap.bounds;
         }
         return this.customParallaxBounds;
     }
 
-    public override function renderParallax(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, parallaxName: String): Void {
+    public override function renderParallax(inf: Rows.LevelParallaxRow, parallaxName: String): Void {
         var var27: h2d.BlendMode;
         var infName: String;
         var index: Int;
@@ -477,9 +467,7 @@ class GardenerStage extends Cliff {
             var hSpriteBatch: HSpriteBatch = new HSpriteBatch(levelSlib.pages[0], p);
             var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
             var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
-            hSpriteBatch.posChanged = true;
             hSpriteBatch.x = (lmapBounds.xMax - lmapBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int);
-            hSpriteBatch.posChanged = true;
             hSpriteBatch.y = (lmapBounds2.yMax - lmapBounds2.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int);
             hSpriteBatch.hasRotationScale = true;
             var infBlendMode: Int = inf.blendMode;
@@ -529,7 +517,7 @@ class GardenerStage extends Cliff {
         }
     }
 
-    public override function onAddParallax(inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, p: Parallax, pg: ParallaxGroup): Void {
+    public override function onAddParallax(inf: Rows.LevelParallaxRow, p: Parallax, pg: ParallaxGroup): Void {
         if (inf.name != "GS_Cloud1_Lighted" && inf.name != "GS_LighthouseSea1_LightedB" && inf.name != "GS_Cloud2_Lighted" && inf.name != "GS_Cloud3_Lighted") {
             if (inf.name == "GS_Cloud0_Lighted" || inf.name == "GS_BoatsSea0_Lighted" || inf.name == "GS_BoatsSea1_Lighted" || inf.name == "GS_LighthouseSea1_LightedF" || inf.name == "GS_LightningGradient") {
                 if (this.lightningParallaxes[3] == null) {
@@ -627,9 +615,7 @@ class GardenerStage extends Cliff {
             p = super.createParallax(var113, 1.0 + pos[i][1] * 0.08, cast 1);
             {
                 var var26 = this.horizonY + pos[i][1] * 24.0 + 3.0;
-                p.posChanged = true;
                 p.x = pos[i][0];
-                p.posChanged = true;
                 p.y = var26;
             }
             var bmp: h2d.Bitmap;

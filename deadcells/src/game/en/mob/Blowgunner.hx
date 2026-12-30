@@ -14,7 +14,7 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Bresenham;
 
 enum __ClosureCtx_12385 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: Array<Dynamic>, arg2: Array<Float>, arg3: en.mob.Blowgunner);
+    Ctx(arg0: Rows.MobSkillRow, arg1: Array<Dynamic>, arg2: Array<Float>, arg3: en.mob.Blowgunner);
 }
 
 enum __ClosureCtx_12387 {
@@ -23,28 +23,24 @@ enum __ClosureCtx_12387 {
 
 class Blowgunner extends en.Mob {
     public static var __eclids: Array<Int> = [18300, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Blowgunner);
-
     public var shootOffsetDist: Float;
     public var shootOffsetX: Float;
     public var shootOffsetY: Float;
     public var shoot: tool.skill.OldMobSkill;
     public var teleJump: tool.skill.mobSkill.TeleJump;
-    public var teleJumpInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-    public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
-    public var distAngMax: Float;
-    public var shootAng: Null<Float>;
-    public var aimingSpot: tool.CPoint;
+    public var teleJumpInf: Rows.MobSkillRow;
+    @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
+    @:s public var distAngMax: Float = 1.2566000000000002;
+    public var shootAng: Null<Float> = 0.0;
+    @:s public var aimingSpot: tool.CPoint;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.shootAng = 0.0;
-        this.distAngMax = 1.2566000000000002;
         super(lvl, x, y, "Blowgunner", dmgTier, lifeTier);
         this.hei = 48.0;
         this.radius = 16.32;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Blowgunner {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Blowgunner {
         var e: en.mob.Blowgunner = new en.mob.Blowgunner(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -84,7 +80,7 @@ class Blowgunner extends en.Mob {
         super.setGlowColor(16744448, 16711680, null, null);
         this.spr.get_anim().registerStateAnim("jump", 20, null, function(): Bool {
             if (this.cd.fastCheck.exists(73400320)) {
-                var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(73400320);
+                var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
                 var var7: Float = (get2 == null ? 0.0 : get2.frames);
                 return var7 / this.cd.baseFps >= 0.1;
             }
@@ -351,7 +347,7 @@ class Blowgunner extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
         this.shoot = super.createOldMobSkill(inf);
         var announced: Bool = false;
         var lastAngle: Float = 0.0;
@@ -429,7 +425,7 @@ class Blowgunner extends en.Mob {
                 if (this.onDirChange != null && this.dir != var44) {
                     this.onDirChange(var44);
                 }
-                this.dir = var44;
+                @:bypassAccessor this.dir = var44;
                 var aTarget5: Entity = this.aTarget;
                 var ang: Null<Float>;
                 if ((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
@@ -487,7 +483,7 @@ class Blowgunner extends en.Mob {
             if (this.onDirChange != null && this.dir != var43) {
                 this.onDirChange(var43);
             }
-            this.dir = var43;
+            @:bypassAccessor this.dir = var43;
             var aTarget5: Entity = this.aTarget;
             if ((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 < (this.cy + this.yr) * 24.0 - this.hei * 0.5) {
                 ang = null;
@@ -575,9 +571,7 @@ class Blowgunner extends en.Mob {
             var bSpr: HSprite = b.spr;
             bSpr.set(null, "blowdart");
             var bSpr2: HSprite = b.spr;
-            bSpr2.posChanged = true;
             bSpr2.scaleX *= 5.0;
-            bSpr2.posChanged = true;
             bSpr2.scaleY *= 5.0;
             this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
             b.maxDist = (cast 11) * 1.5 * 24.0;
@@ -589,9 +583,7 @@ class Blowgunner extends en.Mob {
             b.removeAllLights(true);
             b.createLight(color, 1.2 * cast(var163, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
             var bSpr3: HSprite = b.spr;
-            bSpr3.posChanged = true;
             bSpr3.scaleX = 1.0;
-            bSpr3.posChanged = true;
             bSpr3.scaleY = 1.0;
             b.ignoreOneWays = true;
             this._level.fx.shoot(this.get_shootX(), this.get_shootY(), cast(this.shootAng, Float), color);
@@ -2059,9 +2051,9 @@ class Blowgunner extends en.Mob {
             }
             if (var208) {
                 if (e1.affects[3].length <= 0) {
-                    var teleJumpInf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                    var teleJumpInf2: Rows.MobSkillRow;
                     teleJumpInf2 = this.teleJumpInf;
-                    var teleJumpInfProps: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                    var teleJumpInfProps: Rows.MobSkillRowProps;
                     teleJumpInfProps = this.teleJumpInf.props;
                     var bump2: Null<Float>;
                     bump2 = teleJumpInfProps.bump;
@@ -2806,57 +2798,7 @@ class Blowgunner extends en.Mob {
         return en.mob.Blowgunner.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Blowgunner.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.jumpData);
-        var distAngMax2: Float = this.distAngMax;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), distAngMax2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, distAngMax2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        __ctx.addKnownRef(this.aimingSpot);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("jumpData");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.skill.mobSkill.TeleJumpData"));
-        schema.fieldsNames.push("distAngMax");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("aimingSpot");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.CPoint"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Blowgunner.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.distAngMax = 1.2566000000000002;
-        this.shootAng = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.jumpData = (cast __ctx.getRef(tool.skill.mobSkill.TeleJump.TeleJumpData, tool.skill.mobSkill.TeleJump.TeleJumpData.__clid) : tool.skill.mobSkill.TeleJump.TeleJumpData);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.distAngMax = float;
-        this.aimingSpot = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-    }
-
-    public static function __anon_27468(inf: __ClosureCtx_12385): Void {
+    @:generated public static function __anon_27468(inf: __ClosureCtx_12385): Void {
         for (e in (cast pr.Level.inlineL41((switch (inf) { case __ClosureCtx_12385.Ctx(_, _, _, __param): __param; })._level.entitiesByClass, 18300) : Array<en.mob.Blowgunner>)) {
             var a: tool.skill.OldMobSkill;
             a = e.shoot;
@@ -2928,7 +2870,7 @@ class Blowgunner extends en.Mob {
         var176[0] = false;
     }
 
-    public static function __anon_27470(announced: __ClosureCtx_12387, lastAngle: Float): Void {
+    @:generated public static function __anon_27470(announced: __ClosureCtx_12387, lastAngle: Float): Void {
         var var6: Bool = (switch (announced) { case __ClosureCtx_12387.Ctx(__param, _, _, _): __param; })[0];
         if (!var6) {
             var aTarget2: Entity = (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).aTarget;
@@ -2944,7 +2886,7 @@ class Blowgunner extends en.Mob {
             if ((switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).onDirChange != null && (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).dir != var44) {
                 (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).onDirChange(var44);
             }
-            (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).dir = var44;
+            @:bypassAccessor (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).dir = var44;
             var aTarget5: Entity = (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).aTarget;
             var ang: Null<Float>;
             if ((aTarget5.cy + aTarget5.yr) * 24.0 - aTarget5.hei * 0.5 < ((switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).cy + (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).yr) * 24.0 - (switch (announced) { case __ClosureCtx_12387.Ctx(_, _, _, __param): __param; }).hei * 0.5) {

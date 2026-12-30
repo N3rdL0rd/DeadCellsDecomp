@@ -17,20 +17,17 @@ import libs.misc.Tweenie.Tween;
 import tool.Cooldown.Weapon;
 import en.Active;
 class EtheralDoor extends en.inter.Door {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.door.EtheralDoor);
-    public static var __eclids: Array<Int> = [19859, 30924, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [19859, 30924, 47977, 38538];
 
-    public var item: tool.InventItem;
-    public var socleRight: en.active.EtheralDoorSocle;
-    public var socleLeft: en.active.EtheralDoorSocle;
-    public var elapsedTime: Float;
-    public var opacity: Float;
+    @:s public var item: tool.InventItem;
+    @:s public var socleRight: en.active.EtheralDoorSocle;
+    @:s public var socleLeft: en.active.EtheralDoorSocle;
+    public var elapsedTime: Float = 0.0;
+    public var opacity: Float = 1.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, xr: Float, ii: tool.InventItem) {
         var var19: String;
         var var72: Float;
-        this.opacity = 1.0;
-        this.elapsedTime = 0.0;
         super(lvl, x, y);
         if (!Math.isNaN(xr)) {
             this.xr = xr;
@@ -74,7 +71,7 @@ class EtheralDoor extends en.inter.Door {
             }
             item3._itemData = dataItem.byId.get(var19);
         }
-        var infos: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast item3._itemData);
+        var infos: Rows.ItemRow2 = (cast item3._itemData);
         var h: en.Hero = pr.Game.ME.hero;
         if (infos != null && infos.props.life != null) {
             var72 = Const.scaleHeroLifeToTier(cast(infos.props.life, Int), null, h.brutalityTier, h.tacticTier, h.survivalTier);
@@ -128,7 +125,7 @@ class EtheralDoor extends en.inter.Door {
             var55 = Math.ffloor(var48 * cd3.baseFps * 1000.0) / 1000.0;
             var fastCheck2: haxe.ds.IntMap<Dynamic>;
             fastCheck2 = cd2.fastCheck;
-            var get2: tool.Cooldown.CdInst;
+            var get2: tool.Cooldown.ToolCdInst;
             get2 = cd2.fastCheck.get(-1983905792);
             if (get2 != null && var55 < get2.frames && false) {
                 continue;
@@ -143,8 +140,8 @@ class EtheralDoor extends en.inter.Door {
                 if (get2 != null) {
                     get2.frames = var55;
                 } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(-1983905792, var55);
+                    var cdInst: tool.Cooldown.ToolCdInst;
+                    cdInst = new tool.Cooldown.ToolCdInst(-1983905792, var55);
                     cd2.fastCheck.set(-1983905792, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -540,7 +537,7 @@ class EtheralDoor extends en.inter.Door {
         if (this.onDirChange != null && this.dir != var236) {
             this.onDirChange(var236);
         }
-        this.dir = var236;
+        @:bypassAccessor this.dir = var236;
         var tw3: Tweenie = this.tw;
         
         
@@ -785,7 +782,7 @@ class EtheralDoor extends en.inter.Door {
         gradient2.posChanged = true;
         side2.posChanged = true;
         face2.posChanged = true;
-        face2.y = side2.y = gradient2.y = this.spr.y - 5.0;
+        @:bypassAccessor face2.y = @:bypassAccessor side2.y = @:bypassAccessor gradient2.y = this.spr.y - 5.0;
         var ratioAlpha: Float = Math.sin(itime2 * Math.PI * 0.8);
         var otherAlpha: Float = 0.8 + 0.19999999999999996 * ratioAlpha;
         var finalAlpha: Float = Math.min(this.opacity, otherAlpha);
@@ -795,42 +792,6 @@ class EtheralDoor extends en.inter.Door {
         this.hinge.alpha = this.opacity;
         this.face.alpha = this.side.alpha = finalAlpha;
         this.gradient.alpha = finalAlpha * 0.5;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.door.EtheralDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.item);
-        __ctx.addKnownRef(this.socleRight);
-        __ctx.addKnownRef(this.socleLeft);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.fieldsNames.push("socleRight");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.active.EtheralDoorSocle"));
-        schema.fieldsNames.push("socleLeft");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.active.EtheralDoorSocle"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.door.EtheralDoor.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.elapsedTime = 0.0;
-        this.opacity = 1.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        this.socleRight = (cast __ctx.getRef(en.active.EtheralDoorSocle, en.active.EtheralDoorSocle.__clid) : en.active.EtheralDoorSocle);
-        this.socleLeft = (cast __ctx.getRef(en.active.EtheralDoorSocle, en.active.EtheralDoorSocle.__clid) : en.active.EtheralDoorSocle);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

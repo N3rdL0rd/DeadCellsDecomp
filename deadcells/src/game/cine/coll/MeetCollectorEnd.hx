@@ -53,7 +53,7 @@ class MeetCollectorEnd extends GameCinematic {
             var var120: Null<Float> = 0.5;
             var var35: Null<Float> = 0.5;
             var smooth_blueGlow: Null<Bool> = null;
-            var parent_blueGlow: h2d.Object<Dynamic> = null;
+            var parent_blueGlow: h2d.Object = null;
             if (var35 == null) {
                 var35 = 0.0;
             }
@@ -77,9 +77,7 @@ class MeetCollectorEnd extends GameCinematic {
             }
             blueGlow.alpha = 0.5;
             blueGlow.blendMode = h2d.BlendMode.Add;
-            blueGlow.posChanged = true;
             blueGlow.scaleX = 0.5;
-            blueGlow.posChanged = true;
             blueGlow.scaleY = 0.5;
             c.addChildAt(blueGlow, 0);
         }
@@ -488,9 +486,7 @@ class MeetCollectorEnd extends GameCinematic {
 
         var moved20283: Float = this.hero.get_headX();
         var moved20349: Float = (this.hero.get_headY() - 48.0);
-        c.posChanged = true;
         c.x = moved20283;
-        c.posChanged = true;
         c.y = moved20349;
     
         }, 0, null);
@@ -504,7 +500,6 @@ class MeetCollectorEnd extends GameCinematic {
         var rtMotion105Loader = hxd.Res.get_loader();
         rtMotion105Target.playEventAt(rtMotion105Loader.loadCache("sfx/cine/upgrade_invest.wav", hxd.res.Sound), c.x, c.y, null, null, null);
         var _tween: Tween = this.tw.create_(function(): Dynamic { return c.x; }, function(this_: Dynamic): Void {
-        c.posChanged = true;
         c.x = cast(this_, Float);
         }, null, posCureMachineHole.x, null, (0.1 + Math.random() * 0.1) * 1000.0);
         
@@ -512,7 +507,6 @@ class MeetCollectorEnd extends GameCinematic {
         
 
         _tween = this.tw.create_(function(): Dynamic { return c.y; }, function(this_: Dynamic): Void {
-        c.posChanged = true;
         c.y = cast(this_, Float);
         }, null, posCureMachineHole.y, null, (0.1 + Math.random() * 0.1) * 1000.0);
         _tween.end(function() {
@@ -558,8 +552,8 @@ class MeetCollectorEnd extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var var119: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var var3: en.inter.CMState = en.inter.CMState.LockHole;
         arg0CureMachine.state = var3;
@@ -597,7 +591,6 @@ class MeetCollectorEnd extends GameCinematic {
                     tw5.create_(function(): Dynamic { return arg0CureMachine.smallTankFill.scaleY; }, function(var1: Dynamic): Void {
 
         var arg0SmallTankFill: HSprite = (arg0CureMachine).smallTankFill;
-        arg0SmallTankFill.posChanged = true;
         arg0SmallTankFill.scaleY = cast(var1, Float);
     
         }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
@@ -625,8 +618,8 @@ class MeetCollectorEnd extends GameCinematic {
         }, 1000, null);
         this.cm.__add(function(): Void {
         var var119: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var var3: en.inter.CMState = en.inter.CMState.ShakeSteam;
         arg0CureMachine.state = var3;
@@ -664,7 +657,6 @@ class MeetCollectorEnd extends GameCinematic {
                     tw5.create_(function(): Dynamic { return arg0CureMachine.smallTankFill.scaleY; }, function(var1: Dynamic): Void {
 
         var arg0SmallTankFill: HSprite = (arg0CureMachine).smallTankFill;
-        arg0SmallTankFill.posChanged = true;
         arg0SmallTankFill.scaleY = cast(var1, Float);
     
         }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
@@ -826,8 +818,8 @@ class MeetCollectorEnd extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         var var119: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var var3: en.inter.CMState = en.inter.CMState.EmptyBigTank;
         arg0CureMachine.state = var3;
@@ -865,7 +857,6 @@ class MeetCollectorEnd extends GameCinematic {
                     tw5.create_(function(): Dynamic { return arg0CureMachine.smallTankFill.scaleY; }, function(var1: Dynamic): Void {
 
         var arg0SmallTankFill: HSprite = (arg0CureMachine).smallTankFill;
-        arg0SmallTankFill.posChanged = true;
         arg0SmallTankFill.scaleY = cast(var1, Float);
     
         }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
@@ -912,8 +903,8 @@ class MeetCollectorEnd extends GameCinematic {
         }, 0, null);
         this.cm.__add(function(): Void {
         var var119: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var var3: en.inter.CMState = en.inter.CMState.Wait1;
         arg0CureMachine.state = var3;
@@ -951,7 +942,6 @@ class MeetCollectorEnd extends GameCinematic {
                     tw5.create_(function(): Dynamic { return arg0CureMachine.smallTankFill.scaleY; }, function(var1: Dynamic): Void {
 
         var arg0SmallTankFill: HSprite = (arg0CureMachine).smallTankFill;
-        arg0SmallTankFill.posChanged = true;
         arg0SmallTankFill.scaleY = cast(var1, Float);
     
         }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
@@ -1024,8 +1014,8 @@ class MeetCollectorEnd extends GameCinematic {
         }, 500, null);
         this.cm.__add(function(): Void {
         var var119: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var var3: en.inter.CMState = en.inter.CMState.EmptyLittleTank;
         arg0CureMachine.state = var3;
@@ -1063,7 +1053,6 @@ class MeetCollectorEnd extends GameCinematic {
                     tw5.create_(function(): Dynamic { return arg0CureMachine.smallTankFill.scaleY; }, function(var1: Dynamic): Void {
 
         var arg0SmallTankFill: HSprite = (arg0CureMachine).smallTankFill;
-        arg0SmallTankFill.posChanged = true;
         arg0SmallTankFill.scaleY = cast(var1, Float);
     
         }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));
@@ -1097,7 +1086,7 @@ class MeetCollectorEnd extends GameCinematic {
     
         }, 500, null);
         this.cm.__add(function(): Void {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.cureMachine.cd._setF(536870912, 0.01 * this.cureMachine.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -1128,8 +1117,8 @@ class MeetCollectorEnd extends GameCinematic {
         }, 0, "anim");
         this.cm.__add(function(): Void {
         var var119: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0CureMachine: en.inter.CureMachine = this.cureMachine;
         var var3: en.inter.CMState = en.inter.CMState.WaitFinal;
         arg0CureMachine.state = var3;
@@ -1167,7 +1156,6 @@ class MeetCollectorEnd extends GameCinematic {
                     tw5.create_(function(): Dynamic { return arg0CureMachine.smallTankFill.scaleY; }, function(var1: Dynamic): Void {
 
         var arg0SmallTankFill: HSprite = (arg0CureMachine).smallTankFill;
-        arg0SmallTankFill.posChanged = true;
         arg0SmallTankFill.scaleY = cast(var1, Float);
     
         }, null, 0.0, null, cast 1000).end(() -> arg0CureMachine.curGC.cm.signal("potionFill"));

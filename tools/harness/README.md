@@ -43,7 +43,7 @@ Transcripts are written when a function finishes.
 
 ## Match criteria and limitations
 
-- The harness queues functions under `deadcells/src/game`, not `src/vendor`.
+- The harness queues functions under `deadcells/src/game`, not the libraries.
   Regression scoring covers all functions.
 - A stripped build screens candidate bodies. Only a full build can accept a change.
   Shared edits, `inline` methods, and methods with inferred return types require

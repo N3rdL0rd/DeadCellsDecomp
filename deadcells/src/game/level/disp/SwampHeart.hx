@@ -53,7 +53,7 @@ class SwampHeart extends BiomeDisp {
 
     public function new(p: pr.Level, map: LevelMap) {
         this.swampSeq = 0;
-        super(p, map, (cast Data.level.byId.get("SwampHeart") : { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }).parallax);
+        super(p, map, (cast Data.level.byId.get("SwampHeart") : Rows.LevelRow2).parallax);
         var levelMap: LevelMap = this.level.map;
         var bounds: h2d.col.Bounds = new h2d.col.Bounds();
         var var15: Bool = true;
@@ -103,7 +103,7 @@ class SwampHeart extends BiomeDisp {
         this.sbWaterFx.hasRotationScale = true;
         this.sbPollenFx = this.level.fx.createExternalBatch();
         this.level.scroller.addChildAt(this.sbPollenFx, Const.DP_ROOM_WALLS_BG);
-        var ctx: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
+        var ctx: h2d.Object = new h2d.Object(null);
         this.level.scroller.addChildAt(ctx, Const.DP_ROOM_WALLS_FX);
         var assetsFxDisplace: SpriteLib = Assets.fxDisplace;
         if (assetsFxDisplace.pages.length > 1) {
@@ -151,17 +151,14 @@ class SwampHeart extends BiomeDisp {
         var _capturedThis: level.disp.SwampHeart = this;
         var w: light.Water = new light.Water(null);
         var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
-        t.set_wrap(h3d.mat.Wrap.Repeat);
-        w.shader.normal__ = t;
+        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        w.shader.normal = t;
         var tile: h2d.Tile = (cast hxd.Res.get_loader().loadCache("textures/swampHeartWaterGradient.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         tile.setSize(Math.ceil(lmapBounds.xMax - lmapBounds.xMin), tile.height);
         var g: h2d.Bitmap = new h2d.Bitmap(tile, w);
-        g.posChanged = true;
         g.x = 0.0;
-        g.posChanged = true;
         g.y = this.horizonY;
-        g.posChanged = true;
         g.scaleY = (this.frontY - this.horizonY) / tile.height;
         g.set_tileWrap(true);
         g.blendMode = h2d.BlendMode.None;
@@ -175,9 +172,7 @@ class SwampHeart extends BiomeDisp {
         this.level.scroller.addChildAt(f, Const.DP_BACKGROUND);
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
-        p.posChanged = true;
         p.x = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.5;
-        p.posChanged = true;
         p.y = this.horizonY;
         f.addChild(p);
         var levelFx: Fx = this.level.fx;
@@ -556,15 +551,15 @@ class SwampHeart extends BiomeDisp {
         }
     }
 
-    public override function parallaxHFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
+    public override function parallaxHFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
         this.parallaxVFillName = inf.name == "SHTreeE" ? null : inf.tileName;
         super.parallaxHFill(p, cast tiles, inf, rng, onAdd, this.horizonY, null);
     }
 
-    public override function getParallaxOnAddCallback(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }): ((Float, Null<Float>, Int) -> Void) {
+    public override function getParallaxOnAddCallback(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow): ((Float, Null<Float>, Int) -> Void) {
         var var4: ((Float, Float, Int) -> Void) = (function(__a0: Float, __a1: Float, __a2: Int): Void {
             var vTiles: Array<h2d.Tile> = cast tiles;
-            var props2: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; } = inf.props;
+            var props2: Rows.LevelParallaxRowProps = inf.props;
             if (props2.vFillAngle != null) {
                 vTiles = [this.level.slib.getTile(this.parallaxVFillName, __a2, 0.0, 1.0, null)];
             } else {
@@ -583,7 +578,7 @@ class SwampHeart extends BiomeDisp {
                     vTiles = cast var68;
                 }
             }
-            var props3: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; } = inf.props;
+            var props3: Rows.LevelParallaxRowProps = inf.props;
             var xOffset: Float = (props3.vFillAngle != null ? -tiles[__a2].height * Math.tan(cast(inf.props.vFillAngle, Float) * 0.01745329238) : 0.0);
             p.vfill(vTiles, __a0, __a1 - tiles[__a2].height, p.bounds.yMin, null, this.rng.random, null, xOffset);
         });
@@ -594,12 +589,11 @@ class SwampHeart extends BiomeDisp {
 
     public override function initCloudShader(): Void {
         super.initCloudShader();
-        this.cloudShader.speed__ = 0.033;
-        this.cloudShader.contrib__ = 0.75;
+        this.cloudShader.speed = 0.033;
+        this.cloudShader.contrib = 0.75;
         var cloudShader2: Foggy = this.cloudShader;
-        cloudShader2.constModified = true;
-        cloudShader2.mode__ = 2;
-        this.cloudShader.alpha__ = 0.5;
+        cloudShader2.mode = 2;
+        this.cloudShader.alpha = 0.5;
     }
 
     public override function updateBiomeFx(): Void {
@@ -969,9 +963,9 @@ class SwampHeart extends BiomeDisp {
         insect.hbe.scaleX = (insect.dx > 0.0 ? -1.0 : 1.0);
     }
 
-    public static function __anon_33376(p: ParallaxGroup, __cx1: Array<Dynamic>, __cx2: { var blendMode: Int; @:optional var color: Null<Int>; @:optional var fill: { @:optional var densityX: Null<Float>; @:optional var densityY: Null<Float>; @:optional var fromX: Null<Float>; @:optional var fromY: Null<Float>; var hfill: Int; @:optional var maxSpaceX: Null<Int>; @:optional var maxSpaceY: Null<Int>; @:optional var minSpaceX: Null<Int>; @:optional var minSpaceY: Null<Int>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var randomAdditionalTile: String; @:optional var scrollX: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var toX: Null<Float>; @:optional var toY: Null<Float>; var vfill: Int; }; @:optional var innerGlow: Null<Int>; var isCloud: Bool; @:optional var layer: String; @:optional var name: String; @:optional var outerGlow: Null<Int>; var pivotX: Float; var pivotY: Float; @:optional var position: { var levelX: Float; var levelY: Float; @:optional var offsetX: Null<Int>; @:optional var offsetY: Null<Int>; }; @:optional var props: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; }; var reflected: Bool; @:optional var scaling: { @:optional var scaleX: Null<Float>; @:optional var scaleY: Null<Float>; var type: Int; }; var scatter: Bool; var scrollX: Float; var scrollY: Float; @:optional var tileName: String; var visible: Bool; }, __cx3: SwampHeart, tiles: Float, inf: Float, this_: Int): Void {
+    public static function __anon_33376(p: ParallaxGroup, __cx1: Array<Dynamic>, __cx2: Rows.LevelParallaxRow, __cx3: SwampHeart, tiles: Float, inf: Float, this_: Int): Void {
         var vTiles: Array<h2d.Tile> = cast __cx1;
-        var props2: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; } = __cx2.props;
+        var props2: Rows.LevelParallaxRowProps = __cx2.props;
         if (props2.vFillAngle != null) {
             var var10: hl.NativeArray<h2d.Tile> = new hl.NativeArray<h2d.Tile>(1);
             var levelSlib: SpriteLib = __cx3.level.slib;
@@ -995,7 +989,7 @@ class SwampHeart extends BiomeDisp {
                 vTiles = cast var68;
             }
         }
-        var props3: { @:optional var aboveSurface: Null<Bool>; @:optional var alpha: Null<Float>; @:optional var angle: Null<Float>; @:optional var count: Null<Int>; @:optional var customCentered: Null<Bool>; @:optional var customDepth: Null<Int>; @:optional var disableInZDoor: Null<Bool>; @:optional var duration: Null<Float>; @:optional var flipX: Null<Bool>; @:optional var flipY: Null<Bool>; @:optional var midDensity: Null<Float>; @:optional var normalMap: Null<Bool>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Dynamic; @:optional var rotation: Null<Float>; @:optional var scrollY: Null<Float>; @:optional var topDensity: Null<Float>; @:optional var vFillAngle: Null<Float>; } = __cx2.props;
+        var props3: Rows.LevelParallaxRowProps = __cx2.props;
         var xOffset: Float = (props3.vFillAngle != null ? -__cx1[this_].height * Math.tan(cast(__cx2.props.vFillAngle, Float) * 0.01745329238) : 0.0);
         p.vfill(vTiles, tiles, inf - __cx1[this_].height, p.bounds.yMin, null, __cx3.rng.random, null, xOffset);
     }

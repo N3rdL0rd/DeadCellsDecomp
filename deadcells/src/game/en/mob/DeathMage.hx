@@ -24,18 +24,15 @@ class DeathMage extends en.Mob {
     public var atk: tool.skill.OldMobSkill;
     public var book: HSprite;
     public var dodge: OldSkill;
-    public var dodgeInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var dodgeInfos: Rows.MobSkillRow;
     public var blink: OldSkill;
-    public var blinkInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-    public var blinkTcx: Int;
+    public var blinkInfos: Rows.MobSkillRow;
+    @:s public var blinkTcx: Int = 0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.blinkTcx = 0;
         super(lvl, x, y, "DeathMage", dmgTier, lifeTier);
         this.hei = 57.599999999999994;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.DeathMage);
 
     public override function init(): Void {
         super.init();
@@ -256,12 +253,8 @@ class DeathMage extends en.Mob {
         this.book = hSprite;
         this._level.scroller.addChildAt(this.book, Const.DP_ROOM_MAIN);
         var book2: HSprite = this.book;
-        book2.posChanged = true;
-        var var176: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        book2.x = var176;
-        book2.posChanged = true;
-        var var184: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        book2.y = var184;
+        book2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        book2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
         }
@@ -296,7 +289,7 @@ class DeathMage extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shoot");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         this.atk = atk;
         atk.canUse = () -> !this.cd.fastCheck.exists(-2143289344);
@@ -306,7 +299,7 @@ class DeathMage extends en.Mob {
         return (var5 < 0.0 ? -var5 : var5) >= cast(inf.props.triggerDistance, Float);
     };
         atk.dynOnChargeStart = () -> {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.lookAt(this.aTarget);
         atk.playChargeSfx(null, null);
         var loop2: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
@@ -315,7 +308,7 @@ class DeathMage extends en.Mob {
         }
         var cd2: tool.Cooldown = this.cd;
         var var52: Float = Math.ffloor(inf.charge * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(-2141192192);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(-2141192192);
         if (get2 == null || !(var52 < get2.frames) || !false) {
             if (var52 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -327,7 +320,7 @@ class DeathMage extends en.Mob {
                 if (get2 != null) {
                     get2.frames = var52;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(-2141192192, var52);
+                    cdInst = new tool.Cooldown.ToolCdInst(-2141192192, var52);
                     cd2.fastCheck.set(-2141192192, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -337,14 +330,14 @@ class DeathMage extends en.Mob {
     };
         atk.dynOnCharging = function(r: Float) {
         var var10: Bool;
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0Cd: tool.Cooldown = this.cd;
         var var21: Float = 0.03 * this.cd.baseFps;
         if (arg0Cd.fastCheck.exists(987758592)) {
             var10 = true;
         } else {
             var var24: Float = Math.ffloor(var21 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(987758592);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(987758592);
             if (get2 == null || !(var24 < get2.frames) || !false) {
                 if (var24 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -356,7 +349,7 @@ class DeathMage extends en.Mob {
                     if (get2 != null) {
                         get2.frames = var24;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(987758592, var24);
+                        cdInst = new tool.Cooldown.ToolCdInst(987758592, var24);
                         arg0Cd.fastCheck.set(987758592, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
@@ -376,7 +369,7 @@ class DeathMage extends en.Mob {
         return;
     };
         atk.dynOnExecute = (this_) -> {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         atk.playReleaseSfx(null, null);
         this.createSkull(this.dir);
         this.createSkull(-this.dir);
@@ -384,7 +377,7 @@ class DeathMage extends en.Mob {
         this.cd._setF(-2136997888, 0.7 * this.cd.baseFps, false);
         return;
     };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("blink");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("blink");
         var s: OldSkill = super.createOldSkill(inf1.id, null);
         this.blink = s;
         this.blinkInfos = inf1;
@@ -491,16 +484,16 @@ class DeathMage extends en.Mob {
     };
         s.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 3569090); };
         s.dynOnExecute = function(_arg: Float) {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.cd._setS(-2143289344, 3.0, false);
         var var42: Int = ((this.cx < this.blinkTcx ? -1 : 1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var42) {
             this.onDirChange(var42);
         }
-        this.dir = var42;
+        @:bypassAccessor this.dir = var42;
         tool.OnionSkin.fromEntity(this, null, 16711680, 0.6, false);
     };
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("dodge");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
         var s1: OldSkill = super.createOldSkill(inf2.id, null);
         this.dodge = s1;
         this.dodgeInfos = inf2;
@@ -539,7 +532,7 @@ class DeathMage extends en.Mob {
         if (this.onDirChange != null && this.dir != var41) {
             this.onDirChange(var41);
         }
-        this.dir = var41;
+        @:bypassAccessor this.dir = var41;
         {
             var aTarget3: Entity = this.aTarget;
             var var6 = cast(inf2.props.bump, Float) * -(aTarget3 == null ? this.dir : ((aTarget3.cx + aTarget3.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
@@ -590,7 +583,7 @@ class DeathMage extends en.Mob {
         if (e.onDirChange != null && e.dir != var34) {
             e.onDirChange(var34);
         }
-        e.dir = var34;
+        @:bypassAccessor e.dir = var34;
         e.setPosPixel(this.book.x, this.book.y - 24.0);
         e.bump(sdir * 0.1, -(0.3 + Math.random() * 0.10000000000000003), null);
         e.floatLineY = (this.cy + this.yr) * 24.0 - 24.0 * (1.1 + Math.random() * 0.19999999999999996);
@@ -649,31 +642,24 @@ class DeathMage extends en.Mob {
         var book3: HSprite = this.book;
         var x2: Float = book3.x;
         var targetX: Float = this.cd.fastCheck.exists(-2136997888) ? this.book.x : (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + this.dir * 25 + Math.cos(pr.Game.ME.ftime * 0.11) * 7.0;
-        book3.posChanged = true;
         book3.x = x2 + (targetX - this.book.x) * 0.07;
         var book4: HSprite = this.book;
         var y2: Float = book4.y;
         var targetY: Float = this.cd.fastCheck.exists(-2136997888) ? this.book.y : (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + Math.sin(pr.Game.ME.ftime * 0.17 + this.__uid) * 4.0;
-        book4.posChanged = true;
         book4.y = y2 + (targetY - this.book.y) * 0.07;
         if (this.cd.fastCheck.exists(-2141192192)) {
             var book5: HSprite = this.book;
             var nx: Float = book5.x + Math.random() * (Std.random(2) * 2 - 1);
-            book5.posChanged = true;
             book5.x = nx;
             var book6: HSprite = this.book;
             var ny: Float = book6.y + Math.random() * 2.0 * (Std.random(2) * 2 - 1);
-            book6.posChanged = true;
             book6.y = ny;
         }
         var book7: HSprite = this.book;
-        book7.posChanged = true;
         book7.scaleX = this.spr.scaleX;
         var book8: HSprite = this.book;
-        book8.posChanged = true;
         book8.scaleY = this.spr.scaleY;
         var book9: HSprite = this.book;
-        book9.posChanged = true;
         book9.rotation = this.spr.rotation;
     }
 
@@ -1210,60 +1196,4 @@ class DeathMage extends en.Mob {
         return en.mob.DeathMage.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.DeathMage.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var blinkTcx2: Int = this.blinkTcx;
-        if (blinkTcx2 >= 0 && blinkTcx2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = blinkTcx2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), blinkTcx2);
-            @:privateAccess out4.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("blinkTcx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.DeathMage.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.blinkTcx = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var8: Int = __ctx.input.get(__ctx.inPos++);
-        if (var8 == 128) {
-            var8 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.blinkTcx = var8;
-    }
 }

@@ -15,10 +15,8 @@ import tool.Cooldown.__ClosureCtx_12976;
 import tool.Cooldown.__ClosureCtx_12979;
 class FatZombie extends en.Mob {
     public static var __eclids: Array<Int> = [45202, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.FatZombie);
-
-    public var atkFrames: Array<Int>;
-    public var jumping: Bool;
+    @:s public var atkFrames: Array<Int>;
+    @:s public var jumping: Bool;
     public var jumpX: Float;
     public var jumpY: Float;
     public var tweens: Array<Tween>;
@@ -31,7 +29,7 @@ class FatZombie extends en.Mob {
         super.setAffectResist(15, 0.25);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.FatZombie {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.FatZombie {
         var e: en.mob.FatZombie = new en.mob.FatZombie(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -209,7 +207,7 @@ class FatZombie extends en.Mob {
     public override function initSkills(): Void {
         super.initSkills();
         this.tweens = new Array();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("rollUp");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("rollUp");
         this.roll = super.createOldMobSkill(inf);
         this.roll.addSurroundingCircle(inf.radius, 12.0);
         this.roll.dynOnChargeStart = function(): Array<Int> {
@@ -279,7 +277,7 @@ class FatZombie extends en.Mob {
         var destX: Float = 0.0;
         var destY: Float = 0.0;
         var peakY: Float = 0.0;
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jump");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("jump");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk.addFrontRect(cast(inf1.props.distance, Float), 3.0, null, null, null);
         atk.canUse = () -> !this.moveBlocked();
@@ -845,7 +843,7 @@ class FatZombie extends en.Mob {
                         }
                         if (var365) {
                             var var944: en.mob.FatZombie = this;
-                            var var945: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = inf1;
+                            var var945: Rows.MobSkillRow = inf1;
                             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(var944, var945.power, null);
                             a.addTag(7);
                             tool.atk.AttackUtils.hit(a, e1);
@@ -943,148 +941,15 @@ class FatZombie extends en.Mob {
         return en.mob.FatZombie.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.FatZombie.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var atkFrames2: Array<Int> = this.atkFrames;
-        if (atkFrames2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var var18: Int = atkFrames2.length + 1;
-            if (var18 >= 0 && var18 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var18;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var18);
-                @:privateAccess out5.pos += 4;
-            }
-            for (var51 in atkFrames2) {
-                if (var51 >= 0 && var51 < 128) {
-                    var out6: haxe.io.BytesBuffer;
-                    out6 = __ctx.out;
-                    if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                        (@:privateAccess out6.__expand(0));
-                    }
-                    var b5: hl.Bytes;
-                    b5 = (@:privateAccess out6.b);
-                    var pos5: Int;
-                    pos5 = (@:privateAccess out6.pos);
-                    @:privateAccess out6.pos = pos5 + 1;
-                    b5[pos5] = var51;
-                } else {
-                    var out7: haxe.io.BytesBuffer;
-                    out7 = __ctx.out;
-                    if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                        (@:privateAccess out7.__expand(0));
-                    }
-                    var b6: hl.Bytes;
-                    b6 = (@:privateAccess out7.b);
-                    var pos6: Int;
-                    pos6 = (@:privateAccess out7.pos);
-                    @:privateAccess out7.pos = pos6 + 1;
-                    b6[pos6] = 128;
-                    var out8: haxe.io.BytesBuffer;
-                    out8 = __ctx.out;
-                    if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                        (@:privateAccess out8.__expand(0));
-                    }
-                    (@:privateAccess out8.b).setI32((@:privateAccess out8.pos), var51);
-                    @:privateAccess out8.pos += 4;
-                }
-            }
-        }
-        var var84: Int = (this.jumping ? 1 : 0);
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-            (@:privateAccess out9.__expand(0));
-        }
-        var b7: hl.Bytes = (@:privateAccess out9.b);
-        var pos7: Int = (@:privateAccess out9.pos);
-        @:privateAccess out9.pos = pos7 + 1;
-        b7[pos7] = var84;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("atkFrames");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PInt : Dynamic)));
-        schema.fieldsNames.push("jumping");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.FatZombie.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var17: Int = __ctx.input.get(__ctx.inPos++);
-        if (var17 == 128) {
-            var17 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var8: Array<Int>;
-        if (var17 == 0) {
-            var8 = null;
-        } else {
-            var8 = ([] : Array<Int>);
-            var var30: Int = var17 - 1;
-            for (var10 in 0...var30) {
-                var e0: Int;
-                e0 = __ctx.input.get(__ctx.inPos++);
-                if (e0 == 128) {
-                    e0 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var8[var10] = e0;
-            }
-        }
-        this.atkFrames = var8;
-        this.jumping = __ctx.input.get(__ctx.inPos++) != 0;
-    }
-
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
+    @:generated public static function __anon_6276(var0: (Void -> Dynamic)): Float {
         return cast(var0(), Float);
     }
 
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
+    @:generated public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
         var0(var1);
     }
 
-    public static function __anon_27915(arg0: __ClosureCtx_12972): (Void -> Void) {
+    @:generated public static function __anon_27915(arg0: __ClosureCtx_12972): (Void -> Void) {
         var play2: AnimManager = (switch (arg0) { case __ClosureCtx_12972.Ctx(__param, _, _, _, _, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, _, _, __param, _): __param; }).chargeAnim, null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast((switch (arg0) { case __ClosureCtx_12972.Ctx(_, _, _, _, __param, _): __param; }).chargeAnimSpd, Float);
@@ -1114,7 +979,7 @@ class FatZombie extends en.Mob {
         return var46;
     }
 
-    public static function __anon_27920(arg0: __ClosureCtx_12976): (Void -> Void) {
+    @:generated public static function __anon_27920(arg0: __ClosureCtx_12976): (Void -> Void) {
         var play2: AnimManager = (switch (arg0) { case __ClosureCtx_12976.Ctx(__param, _, _, _, _, _): __param; }).spr.get_anim().play("flip", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 1.5;
@@ -1157,7 +1022,7 @@ class FatZombie extends en.Mob {
         return var47;
     }
 
-    public static function __anon_27923(arg0: __ClosureCtx_12979): Void {
+    @:generated public static function __anon_27923(arg0: __ClosureCtx_12979): Void {
         var var1: LevelMap = ((switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._level == null ? null : (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; })._level.map);
         var cx2: Int = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }).cx;
         var groundY: Int = var1.getGroundY(cx2, (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; }).cy);
@@ -1274,7 +1139,7 @@ class FatZombie extends en.Mob {
                 var var311: Float = e1.hei * 0.5;
                 var279 = Math.sqrt((var287 - var304) * (var287 - var304) + (var298 - (var309 - var311)) * (var298 - (var309 - var311)));
             }
-            var var320: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+            var var320: Rows.MobSkillRow;
             var320 = (switch (arg0) { case __ClosureCtx_12979.Ctx(_, __param, _, _): __param; });
             var radius2: Float = var320.radius;
             var var365: Bool;
@@ -1464,7 +1329,7 @@ class FatZombie extends en.Mob {
                                 var69 = false;
                             } else {
                                 var fastSpots2: Array<Dynamic>;
-                                fastSpots2 = var506.fastSpots;
+                                fastSpots2 = cast var506.fastSpots;
                                 var var70: SpotFlags;
                                 var70 = var506.fastSpots[var511];
                                 if (var70 != null && (var508 > 31 ? var70.high : var70.low) & 1 << var508 != 0) { var69 = true; } else { var69 = false; }
@@ -1555,7 +1420,7 @@ class FatZombie extends en.Mob {
                                     var72 = false;
                                 } else {
                                     var fastSpots3: Array<Dynamic>;
-                                    fastSpots3 = var616.fastSpots;
+                                    fastSpots3 = cast var616.fastSpots;
                                     var var626: SpotFlags;
                                     var626 = var616.fastSpots[var621];
                                     if (var626 != null && (var618 > 31 ? var626.high : var626.low) & 1 << var618 != 0) { var72 = true; } else { var72 = false; }
@@ -1696,7 +1561,7 @@ class FatZombie extends en.Mob {
                                             var87 = false;
                                         } else {
                                             var fastSpots4: Array<Dynamic>;
-                                            fastSpots4 = var745.fastSpots;
+                                            fastSpots4 = cast var745.fastSpots;
                                             var var755: SpotFlags;
                                             var755 = var745.fastSpots[var750];
                                             if (var755 != null && (var747 > 31 ? var755.high : var755.low) & 1 << var747 != 0) { var87 = true; } else { var87 = false; }
@@ -1801,7 +1666,7 @@ class FatZombie extends en.Mob {
                                             var875 = false;
                                         } else {
                                             var fastSpots5: Array<Dynamic>;
-                                            fastSpots5 = var867.fastSpots;
+                                            fastSpots5 = cast var867.fastSpots;
                                             var var878: SpotFlags;
                                             var878 = var867.fastSpots[var872];
                                             if (var878 != null && (var869 > 31 ? var878.high : var878.low) & 1 << var869 != 0) { var875 = true; } else { var875 = false; }
@@ -1920,15 +1785,15 @@ class FatZombie extends en.Mob {
             }
             if (var365) {
                 var var944: en.mob.FatZombie = (switch (arg0) { case __ClosureCtx_12979.Ctx(__param, _, _, _): __param; });
-                var var945: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = (switch (arg0) { case __ClosureCtx_12979.Ctx(_, __param, _, _): __param; });
+                var var945: Rows.MobSkillRow = (switch (arg0) { case __ClosureCtx_12979.Ctx(_, __param, _, _): __param; });
                 var power3: Dynamic = var945.power;
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(var944, var945.power, null);
                 a.addTag(7);
                 tool.atk.AttackUtils.hit(a, e1);
                 if (a.isSuccess()) {
-                    var var950: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                    var var950: Rows.MobSkillRow;
                     var950 = (switch (arg0) { case __ClosureCtx_12979.Ctx(_, __param, _, _): __param; });
-                    var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                    var props2: Rows.MobSkillRowProps;
                     props2 = var950.props;
                     var propsBump: Float;
                     propsBump = cast(var950.props.bump, Float);

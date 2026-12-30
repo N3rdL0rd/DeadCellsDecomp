@@ -2,23 +2,15 @@
 package tool;
 
 class Team implements hxbit.Serializable {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.Team);
-
-    public var members: Array<Entity>;
+    @:s public var members: Array<Entity>;
     public var _targetHelper: tool.TargetHelper;
     public var targetHelper: tool.TargetHelper;
-    public var opposingTeams: Array<tool.Team>;
+    @:s public var opposingTeams: Array<tool.Team>;
     public var opponentsIterator: tool.Team.TeamIterator;
     public var opponentMobsIterator: tool.Team.TeamMobIterator;
     public var asMobs: Array<en.Mob>;
     public var teamSignals: tool.signals.TeamSignals;
-    public var __uid: Int;
-
     public function new() {
-        var var8: Int = hxbit.Serializer.SEQ << 24;
-        var var11: Int = hxbit.Serializer.UID + 1;
-        hxbit.Serializer.UID = var11;
-        this.__uid = var8 | var11;
         this.members = ([] : Array<Entity>);
         this.init();
     }
@@ -92,160 +84,6 @@ class Team implements hxbit.Serializable {
         }
     }
 
-    public function getCLID(): Int {
-        return tool.Team.__clid;
-    }
-
-    public function serialize(__ctx: hxbit.Serializer): Void {
-        var members2: Array<Entity> = cast this.members;
-        if (members2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var var21: Int = members2.length + 1;
-            if (var21 >= 0 && var21 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var21;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var21);
-                @:privateAccess out5.pos += 4;
-            }
-            for (var10 in members2) {
-                __ctx.addKnownRef(var10);
-            }
-        }
-        var opposingTeams2: Array<tool.Team> = cast this.opposingTeams;
-        if (opposingTeams2 == null) {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 0;
-        } else {
-            var var66: Int = opposingTeams2.length + 1;
-            if (var66 >= 0 && var66 < 128) {
-                var out7: haxe.io.BytesBuffer;
-                out7 = __ctx.out;
-                if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                    (@:privateAccess out7.__expand(0));
-                }
-                var b6: hl.Bytes;
-                b6 = (@:privateAccess out7.b);
-                var pos6: Int;
-                pos6 = (@:privateAccess out7.pos);
-                @:privateAccess out7.pos = pos6 + 1;
-                b6[pos6] = var66;
-            } else {
-                var out8: haxe.io.BytesBuffer;
-                out8 = __ctx.out;
-                if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                var b7: hl.Bytes;
-                b7 = (@:privateAccess out8.b);
-                var pos7: Int;
-                pos7 = (@:privateAccess out8.pos);
-                @:privateAccess out8.pos = pos7 + 1;
-                b7[pos7] = 128;
-                var out9: haxe.io.BytesBuffer;
-                out9 = __ctx.out;
-                if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                    (@:privateAccess out9.__expand(0));
-                }
-                (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), var66);
-                @:privateAccess out9.pos += 4;
-            }
-            for (var14 in opposingTeams2) {
-                __ctx.addKnownRef(var14);
-            }
-        }
-    }
-
-    public function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = new hxbit.Schema();
-        schema.fieldsNames.push("members");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("Entity") : Dynamic)));
-        schema.fieldsNames.push("opposingTeams");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("tool.Team") : Dynamic)));
-        schema.isFinal = hxbit.Serializer.isClassFinal(tool.Team.__clid);
-        return schema;
-    }
-
-    public function unserializeInit(): Void {
-    }
-
-    public function unserialize(__ctx: hxbit.Serializer): Void {
-        var var8: Array<Entity>;
-        var var49: Array<tool.Team>;
-                var var22: Int = __ctx.input.get(__ctx.inPos++);
-        if (var22 == 128) {
-            var22 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var22 == 0) {
-            var8 = null;
-        } else {
-            var8 = ([] : Array<Entity>);
-            var var33: Int = var22 - 1;
-            for (var11 in 0...var33) {
-                var e0: Entity;
-                e0 = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-                var8[var11] = e0;
-            }
-        }
-        this.members = var8;
-                var var39: Int = __ctx.input.get(__ctx.inPos++);
-        if (var39 == 128) {
-            var39 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        if (var39 == 0) {
-            var49 = null;
-        } else {
-            var49 = ([] : Array<tool.Team>);
-            var var55: Int = var39 - 1;
-            for (var56 in 0...var55) {
-                var e01: tool.Team;
-                e01 = (cast __ctx.getRef(tool.Team, tool.Team.__clid) : tool.Team);
-                var49[var56] = e01;
-            }
-        }
-        this.opposingTeams = var49;
-    }
 }
 
 class TeamIterator {

@@ -5,8 +5,6 @@ import level.LevelAudio;
 import libs.heaps.slib.HSprite;
 class Card extends en.Bullet {
     public static var __eclids: Array<Int> = [23390, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.Card);
-
     public var fromWeapon: tool.weap.ThrowingCards;
     public var isGoingBackToHero: Bool;
     public var rotationAng: Float;
@@ -77,7 +75,6 @@ class Card extends en.Bullet {
         super.postUpdate();
         this.rotationAng += 1.0;
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation += this.rotationAng;
     }
 
@@ -98,7 +95,6 @@ class Card extends en.Bullet {
         super.spriteUpdate();
         var tmp: Float = Math.cos(Math.PI * this.t / 10.0);
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.scaleX = tmp;
     }
 
@@ -109,10 +105,6 @@ class Card extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.Card.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.Card.__clid;
     }
 
     public override dynamic function onBulletHit(e: Entity, atk: tool.atk.AttackData): Void {

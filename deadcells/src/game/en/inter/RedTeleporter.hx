@@ -14,9 +14,7 @@ import shader.GlowKey;
 import ui.hud.MiniMap;
 class RedTeleporter extends en.Interactive {
     public static var __eclids: Array<Int> = [23651, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.RedTeleporter);
-
-    public var hasBeenUsed: Bool;
+    @:s public var hasBeenUsed: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
@@ -500,12 +498,10 @@ class RedTeleporter extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.y += 6.0;
         if (this.cd.fastCheck.exists(641728512)) {
             var spr3: HSprite = this.spr;
             var var45: Float = tool.Cooldown.inlineL243(spr3.y, Math.random() * 2.0 * (Std.random(2) * 2 - 1), this.cd, 641728512);
-            spr3.posChanged = true;
             spr3.y = var45;
             var rate: tool.Cooldown = this.cd;
             if (!this.cd._hasSetF(146800640, (0.06 + Math.random() * 0.09) * rate.baseFps, false)) {
@@ -518,33 +514,4 @@ class RedTeleporter extends en.Interactive {
         return en.inter.RedTeleporter.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.RedTeleporter.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.hasBeenUsed ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("hasBeenUsed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.RedTeleporter.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.hasBeenUsed = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

@@ -212,7 +212,7 @@ class Prison extends BiomeDisp {
                 var var135: Null<Float>;
                 var135 = 0.0;
                 var rtSpriteSmooth27: Null<Bool> = null;
-                var rtSpriteParent27: h2d.Object<Dynamic> = null;
+                var rtSpriteParent27: h2d.Object = null;
                 if (var135 == null) {
                     var135 = 0.0;
                 }
@@ -235,9 +235,7 @@ class Prison extends BiomeDisp {
                 }
                 fx.blendMode = h2d.BlendMode.Add;
                 this.level.scroller.addChildAt(fx, Const.DP_FOREGROUND_FX);
-                fx.posChanged = true;
                 fx.x = var120;
-                fx.posChanged = true;
                 fx.y = gy;
                 super.addCauldronBrasero(Std.int((r.x + up.cx - 8) * 24), (r.y + up.cy + 1) * 24);
                 super.addCauldronBrasero(Std.int((r.x + up.cx + 9) * 24), (r.y + up.cy + 1) * 24);
@@ -680,12 +678,8 @@ class Prison extends BiomeDisp {
         fo0.blendMode = h2d.BlendMode.Add;
         fo0.alpha = 0.25;
         var bgAddMask: h2d.Mask = new h2d.Mask(r.wid * 24, r.hei * 24, null);
-        bgAddMask.posChanged = true;
-        var var93: Int = r.x * 24;
-        bgAddMask.x = var93;
-        bgAddMask.posChanged = true;
-        var var98: Int = r.y * 24;
-        bgAddMask.y = var98;
+        bgAddMask.x = r.x * 24;
+        bgAddMask.y = r.y * 24;
         var assetsFx: SpriteLib = Assets.fx;
         if (assetsFx.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -693,12 +687,8 @@ class Prison extends BiomeDisp {
         var hSpriteBatch: HSpriteBatch = new HSpriteBatch(assetsFx.pages[0], bgAddMask);
         hSpriteBatch.hasRotationScale = true;
         hSpriteBatch.blendMode = h2d.BlendMode.Add;
-        hSpriteBatch.posChanged = true;
-        var var113: Int = -r.x * 24;
-        hSpriteBatch.x = var113;
-        hSpriteBatch.posChanged = true;
-        var var119: Int = -r.y * 24;
-        hSpriteBatch.y = var119;
+        hSpriteBatch.x = -r.x * 24;
+        hSpriteBatch.y = -r.y * 24;
         this.level.scroller.addChildAt(bgAddMask, Const.DP_BACKGROUND);
         var addColor: Int = (this.biome == "PrisonHub" ? -209647 : -15033612);
         var assetsFx2: SpriteLib = Assets.fx;
@@ -890,7 +880,7 @@ class Prison extends BiomeDisp {
         var var12: Bool;
         if (pr.Game.ME.hero != null) {
             var heroHeroHead: tool.HeroHead = pr.Game.ME.hero.heroHead;
-            var var11: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
+            var var11: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
             if (Main.ME.user.heroHeadSkin == null && heroHeroHead.forcedCustomHead == null) {
                 var11 = null;
             } else {

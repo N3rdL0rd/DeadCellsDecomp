@@ -10,32 +10,22 @@ import libs.misc.Color;
 import libs.misc.Lib;
 import shader.GlowKey;
 class SmallSoul extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.SmallSoul);
-    public static var __eclids: Array<Int> = [64574, 38538];
+    @:generated public static var __eclids: Array<Int> = [64574, 38538];
 
     public var customSbAdd: HSpriteBatch;
     public var mainColor: Int;
     public var sideColor: Int;
-    public var rAccu: Float;
-    public var targetX: Null<Float>;
-    public var targetY: Null<Float>;
-    public var followFactor: Float;
-    public var eyeVisible: Bool;
-    public var eyeColor: Int;
-    public var charged: Bool;
-    public var angTrail: Float;
-    public var even: Bool;
+    public var rAccu: Float = 0.0;
+    public var targetX: Null<Float> = null;
+    public var targetY: Null<Float> = null;
+    public var followFactor: Float = 1.0;
+    public var eyeVisible: Bool = false;
+    public var eyeColor: Int = 16755200;
+    public var charged: Bool = false;
+    public var angTrail: Float = Math.PI * 0.5;
+    public var even: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int, active: Bool = true) {
-        this.even = false;
-        this.angTrail = Math.PI * 0.5;
-        this.charged = false;
-        this.eyeColor = 16755200;
-        this.eyeVisible = false;
-        this.followFactor = 1.0;
-        this.targetY = null;
-        this.targetX = null;
-        this.rAccu = 0.0;
         super(lvl, x, y);
         this.hei = 12.0;
         this.radius = 6.0;
@@ -79,7 +69,7 @@ class SmallSoul extends Entity {
         super.setGlowColor(color, this.sideColor, null, null);
         var tex: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         var glowShader: GlowKey = (cast this.spr.getShader(GlowKey) : GlowKey);
-        glowShader.animationMap__ = tex;
+        glowShader.animationMap = tex;
     }
 
     public override function preUpdate(): Void {
@@ -304,27 +294,6 @@ class SmallSoul extends Entity {
             }
             this.even = !this.even;
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.SmallSoul.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.rAccu = 0.0;
-        this.targetX = null;
-        this.targetY = null;
-        this.followFactor = 1.0;
-        this.eyeVisible = false;
-        this.eyeColor = 16755200;
-        this.charged = false;
-        this.angTrail = Math.PI * 0.5;
-        this.even = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

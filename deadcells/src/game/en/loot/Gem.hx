@@ -18,11 +18,10 @@ class Gem extends en.Loot {
     }
     public static var __eclids: Array<Int> = [17924, 35645, 38538];
 
-    public var value: Int;
-    public var fromCombo: Bool;
+    @:s public var value: Int;
+    @:s public var fromCombo: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int, val: Int, combo: Bool = false) {
-        this.fromCombo = false;
         super(lvl, x, y);
         this.value = val;
         this.fromCombo = combo;
@@ -35,7 +34,7 @@ class Gem extends en.Loot {
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;
         }
-        this.floating = false;
+        @:bypassAccessor this.floating = false;
         this.needSightToMagnet = false;
         this.detectsWater = false;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
@@ -50,9 +49,7 @@ class Gem extends en.Loot {
         this.frict = 0.92 + Math.random() * 0.039999999999999925;
     }
 
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.Gem);
-
-    public override function initGfx(): Void { super.initGfx(); super.initSprite(Assets.gameElements, "gem", null, null, null, null, null, null); super.setDepth(Const.DP_FOREGROUND); var spr2: HSprite = this.spr; var var16: ((Int) -> Int) = null; if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) { var lib4: SpriteLib = null; var groupName2: String = spr2.groupName; var var57: ((Int) -> Int) = (var16 == null ? Std.random : var16); var lib2: SpriteLib = spr2.lib; var a: Int = 0; var b: Int = 0; if (groupName2 == null || a < b || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) { throw "Unknown group " + groupName2; } var var53: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2)); var var58: Int = (var57 == null ? Std.random : var57)(var53.frames.length); spr2.set(lib4, groupName2, var58); } var spr3: HSprite = this.spr; var var134: Float = Math.random() * 0.4 * (Std.random(2) * 2 - 1); spr3.posChanged = true; spr3.rotation = var134; }
+    public override function initGfx(): Void { super.initGfx(); super.initSprite(Assets.gameElements, "gem", null, null, null, null, null, null); super.setDepth(Const.DP_FOREGROUND); var spr2: HSprite = this.spr; var var16: ((Int) -> Int) = null; if (!spr2.destroyed && spr2.lib != null && spr2.groupName != null) { var lib4: SpriteLib = null; var groupName2: String = spr2.groupName; var var57: ((Int) -> Int) = (var16 == null ? Std.random : var16); var lib2: SpriteLib = spr2.lib; var a: Int = 0; var b: Int = 0; if (groupName2 == null || a < b || !lib2.groups.exists(groupName2) || (lib2.groups.get(groupName2) : LibGroup).frames.length <= 0) { throw "Unknown group " + groupName2; } var var53: LibGroup = (groupName2 == null ? lib2.currentGroup : lib2.groups.get(groupName2)); var var58: Int = (var57 == null ? Std.random : var57)(var53.frames.length); spr2.set(lib4, groupName2, var58); } var spr3: HSprite = this.spr; var var134: Float = Math.random() * 0.4 * (Std.random(2) * 2 - 1); spr3.rotation = var134; }
 
     public override function onDropAsLoot(): Void {
         super.onDropAsLoot();
@@ -104,72 +101,4 @@ class Gem extends en.Loot {
         return en.loot.Gem.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.loot.Gem.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var value2: Int = this.value;
-        if (value2 >= 0 && value2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = value2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), value2);
-            @:privateAccess out4.pos += 4;
-        }
-        var var35: Int = (this.fromCombo ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out5.b);
-        var pos4: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos4 + 1;
-        b4[pos4] = var35;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("value");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("fromCombo");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.loot.Gem.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.fromCombo = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var9: Int = __ctx.input.get(__ctx.inPos++);
-        if (var9 == 128) {
-            var9 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.value = var9;
-        this.fromCombo = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

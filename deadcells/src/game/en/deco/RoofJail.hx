@@ -8,8 +8,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.NormalMap;
 class RoofJail extends en.deco.Pendulum {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.RoofJail);
-    public static var __eclids: Array<Int> = [9654, 23585, 56110, 38538];
+    @:generated public static var __eclids: Array<Int> = [9654, 23585, 56110, 38538];
 
     public function new(lvl: pr.Level, posX: Float, posY: Float) {
         super(lvl, "cageChain", posX, posY);
@@ -22,7 +21,7 @@ class RoofJail extends en.deco.Pendulum {
         super.initGfx();
         var slib2: SpriteLib = this._level.slib;
         var rtChooser:Int->Int = null;
-        var rtParent:Null<h2d.Object<Dynamic>> = null;
+        var rtParent:Null<h2d.Object> = null;
         var rtFirst = 0;
         if (rtFirst < 0 || !slib2.groups.exists("jail") || (slib2.groups.get("jail") : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + "jail";
@@ -93,10 +92,6 @@ class RoofJail extends en.deco.Pendulum {
             this.initTingle(var78, true);
         }
         super.postUpdate();
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.RoofJail.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

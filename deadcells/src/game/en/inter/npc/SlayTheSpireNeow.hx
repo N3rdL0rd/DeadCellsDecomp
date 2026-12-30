@@ -10,22 +10,17 @@ import libs.heaps.slib.SpritePivot;
 import shader.DirLighted;
 import tool.Cooldown.__ClosureCtx_9656;
 class SlayTheSpireNeow extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.SlayTheSpireNeow);
-    public static var __eclids: Array<Int> = [13224, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [13224, 151, 47977, 38538];
 
-    public var activated: Bool;
-    public var dropped: Bool;
+    @:s public var activated: Bool = false;
+    @:s public var dropped: Bool = false;
     public var mouth: HSprite;
     public var back: HSprite;
-    public var noses: Array<HSprite>;
-    public var eyes: Array<HSprite>;
+    public var noses: Array<HSprite> = ([] : Array<HSprite>);
+    public var eyes: Array<HSprite> = ([] : Array<HSprite>);
     public var speechSfx: RandDeck;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.eyes = ([] : Array<HSprite>);
-        this.noses = ([] : Array<HSprite>);
-        this.dropped = false;
-        this.activated = false;
         super(lvl, NpcId.SlayTheSpireNeow);
         super.autoPlace(r, "SlayTheSpireNeow", null);
         this.greetDistance = 7;
@@ -56,9 +51,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         super.initSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleBody", 0.0, 1.0, Const.DP_ROOM_MAIN, null, null, null);
         this.mouth = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleMouth");
         var mouth2: HSprite = this.mouth;
-        mouth2.posChanged = true;
         mouth2.x = (this.cx + this.xr) * 24.0 + 216.0;
-        mouth2.posChanged = true;
         mouth2.y = (this.cy + this.yr) * 24.0 + (cast -24) - 1.0;
         var mouthPivot: SpritePivot = this.mouth.pivot;
         mouthPivot.centerFactorX = 0.0;
@@ -69,9 +62,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         this._level.scroller.addChildAt(this.mouth, Const.DP_ROOM_MAIN);
         this.back = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "whaleBack");
         var back2: HSprite = this.back;
-        back2.posChanged = true;
         back2.x = (this.cx + this.xr) * 24.0;
-        back2.posChanged = true;
         back2.y = (this.cy + this.yr) * 24.0 + (cast -264);
         this.back.get_anim().registerStateAnim("whaleBack", 0, 0.05, () -> true);
         var backPivot: SpritePivot = this.back.pivot;
@@ -82,21 +73,15 @@ class SlayTheSpireNeow extends en.inter.Npc {
         (cast this.back.addShader(new DirLighted()) : DirLighted);
         this._level.scroller.addChildAt(this.back, Const.DP_ROOM_MAIN);
         var holeA: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "holeA");
-        holeA.posChanged = true;
         holeA.x = (this.cx + this.xr) * 24.0 + 360.0;
-        holeA.posChanged = true;
         holeA.y = (this.cy + this.yr) * 24.0 + -187.2;
         this.noses.push(holeA);
         var holeB: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "holeB");
-        holeB.posChanged = true;
         holeB.x = (this.cx + this.xr) * 24.0 + 324.0;
-        holeB.posChanged = true;
         holeB.y = (this.cy + this.yr) * 24.0 + (cast -216);
         this.noses.push(holeB);
         var holeC: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "holeC");
-        holeC.posChanged = true;
         holeC.x = (this.cx + this.xr) * 24.0 + 360.0;
-        holeC.posChanged = true;
         holeC.y = (this.cy + this.yr) * 24.0 + -204.0;
         this.noses.push(holeC);
         for (n in this.noses) {
@@ -111,21 +96,15 @@ class SlayTheSpireNeow extends en.inter.Npc {
         }
         this.breath();
         var eyeA: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "eyeA");
-        eyeA.posChanged = true;
         eyeA.x = (this.cx + this.xr) * 24.0 + 264.0;
-        eyeA.posChanged = true;
         eyeA.y = (this.cy + this.yr) * 24.0 + (cast -48) - 1.0;
         this.eyes.push(eyeA);
         var eyeB: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "eyeB");
-        eyeB.posChanged = true;
         eyeB.x = (this.cx + this.xr) * 24.0 + 288.0;
-        eyeB.posChanged = true;
         eyeB.y = (this.cy + this.yr) * 24.0 + (cast -48) - 1.0;
         this.eyes.push(eyeB);
         var eyeC: HSprite = new HSprite(Assets.lib.get("atlas/slayTheSpireNPC.atlas"), "eyeC");
-        eyeC.posChanged = true;
         eyeC.x = (this.cx + this.xr) * 24.0 + 336.0;
-        eyeC.posChanged = true;
         eyeC.y = (this.cy + this.yr) * 24.0 + (cast -48) - 1.0;
         this.eyes.push(eyeC);
         for (e in this.eyes) {
@@ -235,7 +214,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         if (hero.onDirChange != null && hero.dir != var7) {
             hero.onDirChange(var7);
         }
-        hero.dir = var7;
+        @:bypassAccessor hero.dir = var7;
     }, 0, null);
         gc.cm.__add(function() {
             hero.spr.get_anim().play("what", null, null).onEnd(function() { gc.cm.signal("anim"); });
@@ -246,7 +225,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         if (hero.onDirChange != null && hero.dir != var7) {
             hero.onDirChange(var7);
         }
-        hero.dir = var7;
+        @:bypassAccessor hero.dir = var7;
     }, 0, null);
         gc.cm.__add(function() {}, 1000, null);
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
@@ -304,92 +283,42 @@ class SlayTheSpireNeow extends en.inter.Npc {
         e.dx = 0.8 * this.dir;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.npc.SlayTheSpireNeow.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.activated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var14: Int = (this.dropped ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var14;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("activated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("dropped");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.npc.SlayTheSpireNeow.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.activated = false;
-        this.dropped = false;
-        this.noses = ([] : Array<HSprite>);
-        this.eyes = ([] : Array<HSprite>);
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.activated = __ctx.input.get(__ctx.inPos++) != 0;
-        this.dropped = __ctx.input.get(__ctx.inPos++) != 0;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.SlayTheSpireNeow.__eclids;
     }
 
-    public static function __anon_26267(): Void {
+    @:generated public static function __anon_26267(): Void {
     }
 
-    public static function __anon_26271(): Void {
+    @:generated public static function __anon_26271(): Void {
     }
 
-    public static function __anon_26276(): Void {
+    @:generated public static function __anon_26276(): Void {
     }
 
-    public static function __anon_26277(): Void {
+    @:generated public static function __anon_26277(): Void {
     }
 
-    public static function __anon_26280(hero: __ClosureCtx_9656): Void {
+    @:generated public static function __anon_26280(hero: __ClosureCtx_9656): Void {
         (switch (hero) { case __ClosureCtx_9656.Ctx(__param, _): __param; }).spr.get_anim().play("what", null, null).onEnd(() -> (switch (hero) { case __ClosureCtx_9656.Ctx(_, __param): __param; }).cm.signal("anim"));
     }
 
-    public static function __anon_26282(): Void {
+    @:generated public static function __anon_26282(): Void {
     }
 
-    public static function __anon_26284(): Void {
+    @:generated public static function __anon_26284(): Void {
     }
 
-    public static function __anon_26288(): Void {
+    @:generated public static function __anon_26288(): Void {
     }
 
-    public static function __anon_26289(): Void {
+    @:generated public static function __anon_26289(): Void {
     }
 
-    public static function __anon_26291(hero: __ClosureCtx_9656): Void {
+    @:generated public static function __anon_26291(hero: __ClosureCtx_9656): Void {
         (switch (hero) { case __ClosureCtx_9656.Ctx(__param, _): __param; }).spr.get_anim().play("ohYes", null, null).onEnd(() -> (switch (hero) { case __ClosureCtx_9656.Ctx(_, __param): __param; }).cm.signal("anim"));
     }
 
-    public static function __anon_26293(): Void {
+    @:generated public static function __anon_26293(): Void {
     }
 }

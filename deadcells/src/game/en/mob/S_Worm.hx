@@ -15,27 +15,23 @@ class S_Worm extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [29468, 32068, 38538];
-    public var scaleDist: Float;
-    public var oldDir: Int;
+    @:s public var scaleDist: Float = 0.0;
+    @:s public var oldDir: Int;
     public var volte: Float;
     public var teleportTo: tool.CPoint;
     public var idleAnim: String;
     public var atkLoadAnim: String;
     public var atkAnim: String;
     public var trailColor: Int;
-    public var crawl: Float;
+    public var crawl: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, kind: String, dmgTier: Int, lifeTier: Int) {
-        this.crawl = 0.0;
-        this.scaleDist = 0.0;
         super(lvl, x, y, kind, dmgTier, lifeTier);
         this.oldDir = this.dir;
         this.volte = -1.0;
         this.radius = 18.0;
         this.hei = 30.0;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.S_Worm);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -55,7 +51,7 @@ class S_Worm extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.canUse = function(): Bool {
         var var2: LevelMap;
@@ -135,7 +131,7 @@ class S_Worm extends en.Mob {
         atk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jump");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("jump");
         var jump: OldSkill = super.createOldSkill(inf1.id, null);
         jump.dynOnExecute = (this_) -> {
         this.spr.get_anim().play(this.atkLoadAnim, null, null);
@@ -150,7 +146,7 @@ class S_Worm extends en.Mob {
         jump.dynOnChargeComplete = function(): Void { this.spr.get_anim().stopWithStateAnims(); };
         jump.dynOnInterrupt = function(_arg): Void { this.spr.get_anim().stopWithStateAnims(); };
         jump.setTimers(inf1.charge, inf1.coolDown, null);
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jumpAbove");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("jumpAbove");
         var s: OldSkill = super.createOldSkill(inf2.id, null);
         s.dynOnExecute = (this_) -> {
         this.get_mvWalk().hJump(this.dir * (cast(inf2.props.distance, Float) + 1.0), 2.0, 0.4, false);
@@ -165,7 +161,7 @@ class S_Worm extends en.Mob {
         s.dynOnChargeComplete = function(): Void { this.spr.get_anim().stopWithStateAnims(); };
         s.dynOnInterrupt = function(_arg): Void { this.spr.get_anim().stopWithStateAnims(); };
         s.setTimers(inf2.charge, inf2.coolDown, null);
-        var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
         var s1: OldSkill = super.createOldSkill(inf3.id, function(_arg: Float) {
         var var49: Int;
         this._level.fx.dirtTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 5222535);
@@ -182,7 +178,7 @@ class S_Worm extends en.Mob {
         if (this.onDirChange != null && this.dir != var54) {
             this.onDirChange(var54);
         }
-        this.dir = var54;
+        @:bypassAccessor this.dir = var54;
         this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
         this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tp.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     });
@@ -196,8 +192,8 @@ class S_Worm extends en.Mob {
         var var31: Bool;
         var eCd: tool.Cooldown;
         var var112: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var1: en.mob.S_Worm = this;
         var1.dx *= 0.25;
         this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tp_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
@@ -237,7 +233,7 @@ class S_Worm extends en.Mob {
                     if (get2 != null) {
                         get2.frames = var112;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(-2097152000, var112);
+                        cdInst = new tool.Cooldown.ToolCdInst(-2097152000, var112);
                         eCd.fastCheck.set(-2097152000, cdInst);
                         eCd.cdList.push(cdInst);
                     }
@@ -288,12 +284,10 @@ class S_Worm extends en.Mob {
             this.volte += 0.15 * super.get_tmod();
             var spr2: HSprite = this.spr;
             var var43: Float = this.dir * (1.0 - 0.45 * Math.sin(3.14 * this.volte));
-            spr2.posChanged = true;
             spr2.scaleX = var43;
             if (this.volte < 0.5) {
                 var spr3: HSprite;
                 spr3 = this.spr;
-                spr3.posChanged = true;
                 spr3.scaleX *= -1.0;
             }
             if (this.volte >= 1.0) {
@@ -337,11 +331,9 @@ class S_Worm extends en.Mob {
         if (var22 && super.isWalking() && this.volte < 0.0) {
             var spr4: HSprite = this.spr;
             var var113: Float = spr4.scaleX + 0.2 * Math.cos(this.scaleDist * 0.3);
-            spr4.posChanged = true;
             spr4.scaleX = var113;
             var spr5: HSprite = this.spr;
             var sprScaleX: Float = this.spr.scaleX;
-            spr5.posChanged = true;
             spr5.scaleY = 1.0 / (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
             this.scaleDist += super.get_tmod();
         } else {
@@ -372,7 +364,6 @@ class S_Worm extends en.Mob {
         while (var149 > 3.141592653589793) {
             var149 -= 6.283185307179586;
         }
-        spr6.posChanged = true;
         spr6.rotation = rotation2 + var149 * 0.4;
     }
 
@@ -683,79 +674,4 @@ class S_Worm extends en.Mob {
         return en.mob.S_Worm.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.S_Worm.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var scaleDist2: Float = this.scaleDist;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), scaleDist2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, scaleDist2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var oldDir2: Int = this.oldDir;
-        if (oldDir2 >= 0 && oldDir2 < 128) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out3.b);
-            var pos2: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos2 + 1;
-            b2[pos2] = oldDir2;
-        } else {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out4.b);
-            var pos3: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                (@:privateAccess out5.__expand(0));
-            }
-            (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), oldDir2);
-            @:privateAccess out5.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("scaleDist");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("oldDir");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.S_Worm.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.scaleDist = 0.0;
-        this.crawl = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.scaleDist = float;
-        var var14: Int = __ctx.input.get(__ctx.inPos++);
-        if (var14 == 128) {
-            var14 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.oldDir = var14;
-    }
 }

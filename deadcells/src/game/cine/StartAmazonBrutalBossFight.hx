@@ -39,7 +39,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         } else {
             var167 = false;
         }
-        var cdInst2: tool.Cooldown.CdInst;
+        var cdInst2: tool.Cooldown.ToolCdInst;
         if (var167) {
             this.servanteSurvival.setAffectS(27, 99999.0);
             this.servanteSurvival.setAffectS(25, 99999.0);
@@ -118,7 +118,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             if (servante7.onDirChange != null && servante7.dir != var567) {
                 servante7.onDirChange(var567);
             }
-            servante7.dir = var567;
+            @:bypassAccessor servante7.dir = var567;
             this.manager.inFightAmazon = 0;
             this.servante.spr.get_anim().play("wallLand", null, null).stopOnLastFrame();
             for (e in (cast pr.Level.inlineL41(this.servante._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
@@ -381,7 +381,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         this.servante.setDotsResistance(false);
     }, 0, null);
             this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var cdRecv = this.servante.cd;
         var cdFps = this.servante.cd;
         cdRecv._setF(1050673152, this.manager.get_currentTimeInBossRoom() * cdFps.baseFps, false);
@@ -413,7 +413,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         this.servanteBrutal.currentSkill = this.servanteBrutal.skillsPattern.length - 1;
     }, 0, null);
             this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.servanteBrutal.cd._setF(618659840, 0.6 * this.servanteBrutal.cd.baseFps, false);
     }, 0, null);
         }
@@ -458,7 +458,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             }
             if (var951) {
                 this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.servanteSurvival.cd._setF(1042284544, 99999.0 * this.servanteSurvival.cd.baseFps, false);
     }, 0, null);
                 this.cm.__add(function() {
@@ -519,7 +519,7 @@ class StartAmazonBrutalBossFight extends GameCinematic {
             }
             if (var1012) {
                 this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.servanteTactic.cd._setF(1042284544, 99999.0 * this.servanteTactic.cd.baseFps, false);
     }, 0, null);
                 this.cm.__add(function() {

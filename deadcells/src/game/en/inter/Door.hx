@@ -16,8 +16,6 @@ import libs.misc.Tweenie.Tween;
 import light.Visibility.Wall;
 class Door extends en.Interactive {
     public static var __eclids: Array<Int> = [30924, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Door);
-
     public var face: HSprite;
     public var side: HSprite;
     public var closedSideId: String;
@@ -25,24 +23,20 @@ class Door extends en.Interactive {
     public var hinge: HSprite;
     public var occlusion: HSprite;
     public var sideWid: Int;
-    public var darkColorsApplied: Bool;
+    public var darkColorsApplied: Bool = false;
     public var gradient: HSprite;
     public var fxOpenFactor: Float;
-    public var openFactor: Float;
-    public var _breakable: Bool;
-    public var broken: Bool;
-    public var lastHitDir: Int;
-    public var locked: Bool;
-    public var autoClose: Bool;
-    public var _closed: Bool;
+    @:s public var openFactor: Float = 0.0;
+    @:s public var _breakable: Bool;
+    @:s public var broken: Bool = false;
+    @:s public var lastHitDir: Int = 1;
+    @:s public var locked: Bool;
+    @:s public var autoClose: Bool;
+    @:s public var _closed: Bool;
     public var lightSegment: Wall;
     public var openSfx: hxd.res.Sound;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.lastHitDir = 1;
-        this.broken = false;
-        this.openFactor = 0.0;
-        this.darkColorsApplied = false;
         super(lvl, x, y);
         super.disableAllPhysics(true);
         super.set_team(this._level.teamMob);
@@ -319,7 +313,7 @@ class Door extends en.Interactive {
             var var117: Null<Float> = cast 0;
             var var119: Null<Float> = cast 1;
             var rtSpriteSmooth32: Null<Bool> = null;
-            var rtSpriteParent32: h2d.Object<Dynamic> = null;
+            var rtSpriteParent32: h2d.Object = null;
             if (var119 == null) {
                 var119 = 0.0;
             }
@@ -348,7 +342,7 @@ class Door extends en.Interactive {
             var var139: Null<Float> = cast 0;
             var var141: Null<Float> = cast 1;
             var rtSpriteSmooth59: Null<Bool> = null;
-            var rtSpriteParent59: h2d.Object<Dynamic> = null;
+            var rtSpriteParent59: h2d.Object = null;
             if (var141 == null) {
                 var141 = 0.0;
             }
@@ -593,7 +587,7 @@ class Door extends en.Interactive {
         var var414: Null<Float> = cast 0;
         var var416: Null<Float> = cast 1;
         var rtSpriteSmooth302: Null<Bool> = null;
-        var rtSpriteParent302: h2d.Object<Dynamic> = null;
+        var rtSpriteParent302: h2d.Object = null;
         if (var416 == null) {
             var416 = 0.0;
         }
@@ -653,7 +647,7 @@ class Door extends en.Interactive {
         if (this.onDirChange != null && this.dir != var40) {
             this.onDirChange(var40);
         }
-        this.dir = var40;
+        @:bypassAccessor this.dir = var40;
         this.openFactor = cast(finalRatio, Float);
         if (cast(finalRatio, Float) < 1.0) {
             this.tw.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, this.openFactor + 0.09, TType.TLinear, (durationMs != null ? (cast(durationMs, Int) : Float) : null)).chainMs(this.openFactor, TType.TEaseOut, cast(durationMs, Int) * 1.5);
@@ -696,7 +690,7 @@ class Door extends en.Interactive {
         if (this.onDirChange != null && this.dir != var58) {
             this.onDirChange(var58);
         }
-        this.dir = var58;
+        @:bypassAccessor this.dir = var58;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(50331648, 2.0 * this.cd.baseFps, false);
         by.lockControlsS(0.3);
@@ -739,7 +733,7 @@ class Door extends en.Interactive {
         if (this.onDirChange != null && this.dir != var5) {
             this.onDirChange(var5);
         }
-        this.dir = var5;
+        @:bypassAccessor this.dir = var5;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(50331648, 2.0 * this.cd.baseFps, false);
         var var18: Null<Float> = 0.04;
@@ -817,7 +811,7 @@ class Door extends en.Interactive {
         if (this.onDirChange != null && this.dir != var32) {
             this.onDirChange(var32);
         }
-        this.dir = var32;
+        @:bypassAccessor this.dir = var32;
         if (a.hasTag(18) || a.source != null && a.carrier == null && !a.hasTag(14) && !a.hasTag(29)) {
             a.source.bdx *= 0.5;
             a.source.bump(-a.dirSourceToTarget() * 0.04, 0.0, null);
@@ -847,7 +841,7 @@ class Door extends en.Interactive {
         if (this.onDirChange != null && this.dir != dirSourceToTarget2) {
             this.onDirChange(dirSourceToTarget2);
         }
-        this.dir = dirSourceToTarget2;
+        @:bypassAccessor this.dir = dirSourceToTarget2;
         if (this.life > 0) {
             var tw2: Tweenie = this.tw;
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, 0.08 + Math.random() * 0.039999999999999994, 0.0, TType.TLinear, 150.0);
@@ -896,7 +890,7 @@ class Door extends en.Interactive {
             if (this.onDirChange != null && this.dir != var79) {
                 this.onDirChange(var79);
             }
-            this.dir = var79;
+            @:bypassAccessor this.dir = var79;
             this.lastHitDir = var79;
         }
         this.doorExplosionFx();
@@ -1574,19 +1568,15 @@ class Door extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var hinge2: HSprite = this.hinge;
-        hinge2.posChanged = true;
         hinge2.x = ((this.cx + this.xr) * 24.0);
         var hinge3: HSprite = this.hinge;
-        hinge3.posChanged = true;
         hinge3.y = ((this.cy + this.yr) * 24.0);
         var spr2: HSprite = this.spr;
         var var69: Float = spr2.x - Std.int(this.dir * this.sideWid * 0.5);
-        spr2.posChanged = true;
         spr2.x = var69;
         if (this.cd.fastCheck.exists(413138944) && !this.broken) {
             var spr3: HSprite = this.spr;
             var var86: Float = spr3.x + Math.cos(3.14 * pr.Game.ME.ftime * 0.9 * this.cd._getRatio(413138944));
-            spr3.posChanged = true;
             spr3.x = var86;
         }
         var face3: HSprite = this.face;
@@ -1631,7 +1621,6 @@ class Door extends en.Interactive {
         }
         face2.rawTile.dx = var21.x;
         face2.rawTile.dy = var21.y;
-        face3.posChanged = true;
         face3.scaleY = hei2 / face2.rawTile.height;
         var side2: HSprite = this.side;
         var hei3: Float = this.hei;
@@ -1675,16 +1664,12 @@ class Door extends en.Interactive {
         }
         side3.rawTile.dx = var184.x;
         side3.rawTile.dy = var184.y;
-        side2.posChanged = true;
         side2.scaleY = hei3 / side3.rawTile.height;
         var face4: HSprite = this.face;
-        face4.posChanged = true;
         face4.x = this.spr.x;
         var face5: HSprite = this.face;
-        face5.posChanged = true;
         face5.y = this.spr.y;
         var face6: HSprite = this.face;
-        face6.posChanged = true;
         face6.scaleX = this.dir * this.fxOpenFactor;
         var side4: HSprite = this.side;
         var faceX: Float = this.face.x;
@@ -1728,21 +1713,16 @@ class Door extends en.Interactive {
         }
         face7.rawTile.dx = var290.x;
         face7.rawTile.dy = var290.y;
-        side4.posChanged = true;
         side4.x = faceX + face7.rawTile.width * this.face.scaleX + this.sideWid * 0.5 * this.side.scaleX;
         var side5: HSprite = this.side;
-        side5.posChanged = true;
         side5.y = this.face.y;
         if (this.openSideId == null) {
             var side6: HSprite = this.side;
-            side6.posChanged = true;
             side6.scaleX = this.dir * (1.0 - this.fxOpenFactor);
         } else {
             var r: Float = 0.6;
             var side7: HSprite = this.side;
-            side7.posChanged = true;
-            var var393: Float = (this.fxOpenFactor < r ? this.dir * (1.0 - this.fxOpenFactor) : this.dir * (1.0 - (this.fxOpenFactor - r) / (1.0 - r)));
-            side7.scaleX = var393;
+            side7.scaleX = (this.fxOpenFactor < r ? this.dir * (1.0 - this.fxOpenFactor) : this.dir * (1.0 - (this.fxOpenFactor - r) / (1.0 - r)));
             if (this.fxOpenFactor >= r && this.side.groupName != this.openSideId) {
                                 this.side.set(null, this.openSideId);
             }
@@ -1751,9 +1731,7 @@ class Door extends en.Interactive {
             }
         }
         var gradient2: HSprite = this.gradient;
-        gradient2.posChanged = true;
         gradient2.x = this.face.x;
-        gradient2.posChanged = true;
         gradient2.y = this.face.y;
         var gradient3: HSprite = this.gradient;
         var face8: HSprite = this.face;
@@ -1837,7 +1815,6 @@ class Door extends en.Interactive {
         }
         gradient4.rawTile.dx = var672.x;
         gradient4.rawTile.dy = var672.y;
-        gradient3.posChanged = true;
         gradient3.scaleX = var653 / gradient4.rawTile.width;
         var gradient5: HSprite = this.gradient;
         var face9: HSprite = this.face;
@@ -1921,11 +1898,9 @@ class Door extends en.Interactive {
         }
         gradient6.rawTile.dx = var854.x;
         gradient6.rawTile.dy = var854.y;
-        gradient5.posChanged = true;
         gradient5.scaleY = var835 / gradient6.rawTile.height;
         if (this.occlusion != null && !this.occlusion.destroyed) {
             var occlusion2: HSprite = this.occlusion;
-            occlusion2.posChanged = true;
             occlusion2.scaleY = this.hei / 24.0;
             var occlusion3: HSprite = this.occlusion;
             var sideX: Float = this.side.x;
@@ -1977,13 +1952,10 @@ class Door extends en.Interactive {
             }
             side10.rawTile.dx = var957.x;
             side10.rawTile.dy = var957.y;
-            occlusion3.posChanged = true;
             occlusion3.x = sideX + sideScaleX * side10.rawTile.width;
             var occlusion4: HSprite = this.occlusion;
-            occlusion4.posChanged = true;
             occlusion4.y = this.spr.y;
             var occlusion5: HSprite = this.occlusion;
-            occlusion5.posChanged = true;
             occlusion5.scaleX = this.dir * 0.3 * (1.0 - 0.5 * this.fxOpenFactor);
             this.occlusion.alpha = (this.fxOpenFactor > 0.0 ? 0.5 : 0.0);
         }
@@ -2131,141 +2103,4 @@ class Door extends en.Interactive {
         return en.inter.Door.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.Door.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var openFactor2: Float = this.openFactor;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), openFactor2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, openFactor2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var var32: Int = (this._breakable ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out3.b);
-        var pos2: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos2 + 1;
-        b2[pos2] = var32;
-        var var42: Int = (this.broken ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out4.b);
-        var pos3: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos3 + 1;
-        b3[pos3] = var42;
-        var lastHitDir2: Int = this.lastHitDir;
-        if (lastHitDir2 >= 0 && lastHitDir2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = lastHitDir2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), lastHitDir2);
-            @:privateAccess out7.pos += 4;
-        }
-        var var82: Int = (this.locked ? 1 : 0);
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-            (@:privateAccess out8.__expand(0));
-        }
-        var b6: hl.Bytes = (@:privateAccess out8.b);
-        var pos6: Int = (@:privateAccess out8.pos);
-        @:privateAccess out8.pos = pos6 + 1;
-        b6[pos6] = var82;
-        var var92: Int = (this.autoClose ? 1 : 0);
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-            (@:privateAccess out9.__expand(0));
-        }
-        var b7: hl.Bytes = (@:privateAccess out9.b);
-        var pos7: Int = (@:privateAccess out9.pos);
-        @:privateAccess out9.pos = pos7 + 1;
-        b7[pos7] = var92;
-        var var102: Int = (this._closed ? 1 : 0);
-        var out10: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-            (@:privateAccess out10.__expand(0));
-        }
-        var b8: hl.Bytes = (@:privateAccess out10.b);
-        var pos8: Int = (@:privateAccess out10.pos);
-        @:privateAccess out10.pos = pos8 + 1;
-        b8[pos8] = var102;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("openFactor");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("_breakable");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("broken");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("lastHitDir");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("locked");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("autoClose");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("_closed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.Door.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.darkColorsApplied = false;
-        this.openFactor = 0.0;
-        this.broken = false;
-        this.lastHitDir = 1;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.openFactor = float;
-        this._breakable = __ctx.input.get(__ctx.inPos++) != 0;
-        this.broken = __ctx.input.get(__ctx.inPos++) != 0;
-        var var28: Int = __ctx.input.get(__ctx.inPos++);
-        if (var28 == 128) {
-            var28 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.lastHitDir = var28;
-        this.locked = __ctx.input.get(__ctx.inPos++) != 0;
-        this.autoClose = __ctx.input.get(__ctx.inPos++) != 0;
-        this._closed = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

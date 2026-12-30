@@ -9,20 +9,17 @@ import libs.heaps.slib.SpritePivot;
 class BigBell extends en.Interactive {
     public static var MAX_BALL_ANG: Float = 0.34;
     public static var __eclids: Array<Int> = [55333, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.BigBell);
-
-    public var bellId: Int;
-    public var bellActive: Bool;
+    @:s public var bellId: Int;
+    @:s public var bellActive: Bool;
     public var ball: HSprite;
-    public var dr: Float;
-    public var bdr: Float;
-    public var bAng: Float;
+    @:s public var dr: Float;
+    @:s public var bdr: Float;
+    @:s public var bAng: Float;
     public var fxRadius: Float;
     public var fxSpeed: Float;
-    public var lastHitSide: Int;
+    public var lastHitSide: Int = 0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, bid: Int) {
-        this.lastHitSide = 0;
         super(lvl, x, y);
         this.bellId = bid;
         this.bellActive = false;
@@ -114,7 +111,7 @@ class BigBell extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         var var3: Null<Int> = 0;
@@ -189,7 +186,6 @@ class BigBell extends en.Interactive {
         super.applyAttackResult(a);
         var spr2: HSprite = this.spr;
         var var11: Float = spr2.rotation + a.dirSourceToTarget() * -0.1;
-        spr2.posChanged = true;
         spr2.rotation = var11;
         this.dr += a.dirSourceToTarget() * -0.06;
         this.bdr += a.dirSourceToTarget() * -0.08;
@@ -200,7 +196,6 @@ class BigBell extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.y -= this.hei;
         if (this.spr.rotation > 0.0) {
             this.dr += -this.spr.rotation * 0.009 * super.get_tmod();
@@ -212,7 +207,6 @@ class BigBell extends en.Interactive {
         this.dr *= Math.pow(0.99, super.get_tmod());
         var spr3: HSprite = this.spr;
         var var57: Float = spr3.rotation + this.dr * super.get_tmod();
-        spr3.posChanged = true;
         spr3.rotation = var57;
         if (this.bAng > 0.0) {
             this.bdr += -this.bAng * 0.005 * super.get_tmod();
@@ -297,12 +291,9 @@ class BigBell extends en.Interactive {
         var var191: Float = this.spr.x + Math.cos(this.bAng + 1.57) * (this.hei + 21.0);
         var sprY: Float = this.spr.y;
         var var197: Float = Math.sin(this.bAng + 1.57);
-        ball2.posChanged = true;
         ball2.x = var191;
-        ball2.posChanged = true;
         ball2.y = sprY + var197 * (this.hei + 21.0);
         var ball3: HSprite = this.ball;
-        ball3.posChanged = true;
         ball3.rotation = this.bAng;
     }
 
@@ -315,126 +306,4 @@ class BigBell extends en.Interactive {
         return en.inter.BigBell.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.BigBell.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var bellId2: Int = this.bellId;
-        if (bellId2 >= 0 && bellId2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = bellId2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), bellId2);
-            @:privateAccess out4.pos += 4;
-        }
-        var var39: Int = (this.bellActive ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out5.b);
-        var pos4: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos4 + 1;
-        b4[pos4] = var39;
-        var dr2: Float = this.dr;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), dr2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, dr2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-        var bdr2: Float = this.bdr;
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-            (@:privateAccess out7.__expand(0));
-        }
-        if ((@:privateAccess out7.pos) & 3 == 0) {
-            (@:privateAccess out7.b).setF32((@:privateAccess out7.pos), bdr2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, bdr2);
-            ((@:privateAccess out7.b)).blit((@:privateAccess out7.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out7.pos += 4;
-        var bAng2: Float = this.bAng;
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-            (@:privateAccess out8.__expand(0));
-        }
-        if ((@:privateAccess out8.pos) & 3 == 0) {
-            (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), bAng2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, bAng2);
-            ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out8.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("bellId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("bellActive");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("dr");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("bdr");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("bAng");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.BigBell.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.lastHitSide = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var12: Int = __ctx.input.get(__ctx.inPos++);
-        if (var12 == 128) {
-            var12 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.bellId = var12;
-        this.bellActive = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.dr = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.bdr = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.bAng = float3;
-    }
 }

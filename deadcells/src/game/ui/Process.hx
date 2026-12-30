@@ -44,7 +44,7 @@ class Process extends Pkg_libs_Process {
         } else {
             this.fControlLabel = new h2d.Flow(null);
         }
-        this.fControlLabel.set_verticalAlign(h2d.FlowAlign.Middle);
+        this.fControlLabel.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         var cLbl: ControlLabel;
         var cLbls: Array<{ var cLbl: ControlLabel; var cond: (Void -> Bool); }> = ([] : Array<{ var cLbl: ControlLabel; var cond: (Void -> Bool); }>);
         for (b in btns) {
@@ -88,9 +88,7 @@ class Process extends Pkg_libs_Process {
         var var34: Float = var32 * 0.95;
         var var38: Int = Std.int(var34) - this.fControlLabel.get_outerHeight();
         var var16: Int = Std.int(this.get_pixelScale() * 5.0);
-        arg0FControlLabel.posChanged = true;
         arg0FControlLabel.x = var27;
-        arg0FControlLabel.posChanged = true;
         arg0FControlLabel.y = var38 - var16;
     };
         this.fControlLabel.reflow();

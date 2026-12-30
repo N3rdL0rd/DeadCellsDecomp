@@ -74,7 +74,7 @@ class LoreDeco {
             if (var44) {
                 var var46: Null<Int> = randFrame;
                 var __dcNs: Null<Bool> = null;
-                var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                var __dcNp: Null<h2d.Object> = null;
                 if (var46 == null) {
                     var46 = 0;
                 }
@@ -94,7 +94,7 @@ class LoreDeco {
             } else {
                 var var139: Null<Int> = randFrame;
                 var __dcNs: Null<Bool> = null;
-                var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                var __dcNp: Null<h2d.Object> = null;
                 if (var139 == null) {
                     var139 = 0;
                 }
@@ -185,7 +185,7 @@ class LoreDeco {
                     if (var271) {
                         var var280: Null<Int> = frame;
                         var __dcNs: Null<Bool> = null;
-                        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                        var __dcNp: Null<h2d.Object> = null;
                         if (var280 == null) {
                             var280 = 0;
                         }
@@ -205,7 +205,7 @@ class LoreDeco {
                     } else {
                         var var293: Null<Int> = frame;
                         var __dcNs: Null<Bool> = null;
-                        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                        var __dcNp: Null<h2d.Object> = null;
                         if (var293 == null) {
                             var293 = 0;
                         }
@@ -237,7 +237,7 @@ class LoreDeco {
                         var44 = false;
                     }
                     if (var44) {
-                        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                        var __dcNp: Null<h2d.Object> = null;
                         var __dcNs: Null<Bool> = null;
                         var hSprite7: HSprite = new HSprite(this.atlas, noBloodSpriteName, 0);
                         if (__dcNp != null) {
@@ -255,7 +255,7 @@ class LoreDeco {
                         this.sprite = hSprite7;
                     } else {
                         var spriteName4: String = this.spriteName;
-                        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                        var __dcNp: Null<h2d.Object> = null;
                         var __dcNs: Null<Bool> = null;
                         var hSprite8: HSprite = new HSprite(this.atlas, spriteName4, 0);
                         if (__dcNp != null) {
@@ -362,7 +362,7 @@ class LoreDeco {
                     if (var44) {
                         var var526: Null<Int> = randFrame;
                         var __dcNs: Null<Bool> = null;
-                        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                        var __dcNp: Null<h2d.Object> = null;
                         if (var526 == null) {
                             var526 = 0;
                         }
@@ -382,7 +382,7 @@ class LoreDeco {
                     } else {
                         var var535: Null<Int> = randFrame;
                         var __dcNs: Null<Bool> = null;
-                        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                        var __dcNp: Null<h2d.Object> = null;
                         if (var535 == null) {
                             var535 = 0;
                         }
@@ -432,7 +432,7 @@ class LoreDeco {
                     if (var44) {
                         var var180: Null<Int> = randFrame;
                         var __dcNs: Null<Bool> = null;
-                        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                        var __dcNp: Null<h2d.Object> = null;
                         if (var180 == null) {
                             var180 = 0;
                         }
@@ -452,7 +452,7 @@ class LoreDeco {
                     } else {
                         var var189: Null<Int> = randFrame;
                         var __dcNs: Null<Bool> = null;
-                        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+                        var __dcNp: Null<h2d.Object> = null;
                         if (var189 == null) {
                             var189 = 0;
                         }
@@ -493,9 +493,8 @@ class LoreDeco {
         this.layer = var550;
         lDisp.level.scroller.addChildAt(this.sprite, this.layer);
         var sprite2: HSprite = this.sprite;
-        sprite2.posChanged = true;
         sprite2.scaleX = cast(dir, Int);
-        if (this.room.flags.value & 4 != 0) {
+        if (this.room.flags.toInt() & 4 != 0) {
             var offset2: String = this.offset;
             var var651: String = switch (offset2) {
                 case "BottomLeft": "BottomRight";
@@ -575,7 +574,6 @@ class LoreDeco {
                 }
             }
             var sprite3: HSprite = this.sprite;
-            sprite3.posChanged = true;
             sprite3.rotation = ang * 0.017453292519943295;
         }
         if (this.sprite.lib.pages.length > 1) {
@@ -590,7 +588,7 @@ class LoreDeco {
             var curPage: Int = this.sprite.frameData.page;
             var normalMapShader: NormalMap = (cast this.sprite.getShader(NormalMap) : NormalMap);
             if (normalMapShader == null) {
-                normalMapShader.texture__ = this.sprite.lib.getNormalMapFromSprite(this.sprite);
+                normalMapShader.texture = this.sprite.lib.getNormalMapFromSprite(this.sprite);
             }
         }
     }
@@ -685,10 +683,8 @@ class LoreDeco {
                 pixelPosY += Std.int(sprPixelHei / 2);
         }
         var sprite2: HSprite = this.sprite;
-        sprite2.posChanged = true;
         sprite2.x = pixelPosX;
         var sprite3: HSprite = this.sprite;
-        sprite3.posChanged = true;
         sprite3.y = pixelPosY;
     }
 }

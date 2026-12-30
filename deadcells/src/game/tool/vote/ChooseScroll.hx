@@ -6,8 +6,6 @@ import libs.data.GetText.LocaleString;
 import ui.LogManager;
 
 class ChooseScroll extends tool.Cooldown.TwitchVote {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.vote.ChooseScroll);
-
     public var brut: Bool;
     public var tact: Bool;
     public var surv: Bool;
@@ -326,9 +324,5 @@ class ChooseScroll extends tool.Cooldown.TwitchVote {
                     e.bump(0.0, -0.4, null);
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return tool.vote.ChooseScroll.__clid;
     }
 }

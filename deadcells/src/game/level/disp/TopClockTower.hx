@@ -344,7 +344,7 @@ class TopClockTower extends BiomeDisp {
             var var28: Null<Float>;
             var28 = 0.5;
             var rtSpriteSmooth25: Null<Bool> = null;
-            var rtSpriteParent25: h2d.Object<Dynamic> = null;
+            var rtSpriteParent25: h2d.Object = null;
             if (var28 == null) {
                 var28 = 0.0;
             }
@@ -372,9 +372,9 @@ class TopClockTower extends BiomeDisp {
             var runeX: Float = (this.bossRoom.x + this.clockX + Math.cos(ang) * 7.6) * 24.0;
             var runeY: Float = (this.bossRoom.y + this.clockY + Math.sin(ang) * 7.8) * 24.0;
             rune.posChanged = true;
-            rune.x = runeX;
+            @:bypassAccessor rune.x = runeX;
             rune.posChanged = true;
-            rune.y = runeY;
+            @:bypassAccessor rune.y = runeY;
             this.level.scroller.addChildAt(rune, Const.DP_ROOM_WALLS_FX);
             this.runes.push({ hs: rune, ang: ang });
         }
@@ -382,7 +382,7 @@ class TopClockTower extends BiomeDisp {
         var var118: Null<Float> = 0.5;
         var var120: Null<Float> = 0.5;
         var rtSpriteSmooth62: Null<Bool> = null;
-        var rtSpriteParent62: h2d.Object<Dynamic> = null;
+        var rtSpriteParent62: h2d.Object = null;
         if (var120 == null) {
             var120 = 0.0;
         }
@@ -408,16 +408,16 @@ class TopClockTower extends BiomeDisp {
         var minutePointer2: HSprite = this.minutePointer;
         minutePointer2.posChanged = true;
         var var15: Int = (this.bossRoom.x + this.clockX) * 24;
-        minutePointer2.x = var15;
+        @:bypassAccessor minutePointer2.x = var15;
         minutePointer2.posChanged = true;
         var15 = (this.bossRoom.y + this.clockY) * 24;
-        minutePointer2.y = var15;
+        @:bypassAccessor minutePointer2.y = var15;
         this.level.scroller.addChildAt(this.minutePointer, Const.DP_ROOM_WALLS_FX);
         var var148: Null<Int> = 0;
         var var150: Null<Float> = 0.5;
         var var48: Null<Float> = 0.5;
         var rtSpriteSmooth95: Null<Bool> = null;
-        var rtSpriteParent95: h2d.Object<Dynamic> = null;
+        var rtSpriteParent95: h2d.Object = null;
         if (var48 == null) {
             var48 = 0.0;
         }
@@ -443,16 +443,16 @@ class TopClockTower extends BiomeDisp {
         var hourPointer2: HSprite = this.hourPointer;
         hourPointer2.posChanged = true;
         var40 = (this.bossRoom.x + this.clockX) * 24;
-        hourPointer2.x = var40;
+        @:bypassAccessor hourPointer2.x = var40;
         hourPointer2.posChanged = true;
         var40 = (this.bossRoom.y + this.clockY) * 24;
-        hourPointer2.y = var40;
+        @:bypassAccessor hourPointer2.y = var40;
         this.level.scroller.addChildAt(this.hourPointer, Const.DP_ROOM_WALLS_FX);
         var var177: Null<Int> = 0;
         var var179: Null<Float> = 0.5;
         var var53: Null<Float> = 0.5;
         var rtSpriteSmooth128: Null<Bool> = null;
-        var rtSpriteParent128: h2d.Object<Dynamic> = null;
+        var rtSpriteParent128: h2d.Object = null;
         if (var53 == null) {
             var53 = 0.0;
         }
@@ -478,16 +478,16 @@ class TopClockTower extends BiomeDisp {
         var circleClockFixed2: HSprite = this.circleClockFixed;
         circleClockFixed2.posChanged = true;
         var var41: Int = (this.bossRoom.x + this.clockX) * 24;
-        circleClockFixed2.x = var41;
+        @:bypassAccessor circleClockFixed2.x = var41;
         circleClockFixed2.posChanged = true;
         var41 = (this.bossRoom.y + this.clockY) * 24;
-        circleClockFixed2.y = var41;
+        @:bypassAccessor circleClockFixed2.y = var41;
         this.level.scroller.addChildAt(this.circleClockFixed, Const.DP_ROOM_WALLS_BG);
         var var208: Null<Int> = 0;
         var var210: Null<Float> = 0.5;
         var var60: Null<Float> = 0.5;
         var rtSpriteSmooth161: Null<Bool> = null;
-        var rtSpriteParent161: h2d.Object<Dynamic> = null;
+        var rtSpriteParent161: h2d.Object = null;
         if (var60 == null) {
             var60 = 0.0;
         }
@@ -513,10 +513,10 @@ class TopClockTower extends BiomeDisp {
         var circleClockRotating2: HSprite = this.circleClockRotating;
         circleClockRotating2.posChanged = true;
         var var229: Int = this.bossRoom.x + this.clockX;
-        circleClockRotating2.x = var229 * 24;
+        @:bypassAccessor circleClockRotating2.x = var229 * 24;
         circleClockRotating2.posChanged = true;
         var var237: Int = this.bossRoom.y + this.clockY;
-        circleClockRotating2.y = var237 * 24;
+        @:bypassAccessor circleClockRotating2.y = var237 * 24;
         this.level.scroller.addChildAt(this.circleClockRotating, Const.DP_ROOM_WALLS_BG);
         for (m in this.bossRoom.getMarkersOfType("CustomDeco")) {
             var mcx: Int;
@@ -570,19 +570,19 @@ class TopClockTower extends BiomeDisp {
         var skyName: String = "bg/" + "sky";
         var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile(skyName, 0), p);
         e.posChanged = true;
-        e.y = -1.0;
+        @:bypassAccessor e.y = -1.0;
         var var14: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
         e.posChanged = true;
-        e.scaleX = ((pBounds.xMax - pBounds.xMin - var14) * p.scrollX + var14) / e.tile.width;
+        @:bypassAccessor e.scaleX = ((pBounds.xMax - pBounds.xMin - var14) * p.scrollX + var14) / e.tile.width;
         var14 = p.vhei;
         var pBounds2: h2d.col.Bounds = p.bounds;
         e.posChanged = true;
-        e.scaleY = ((pBounds2.yMax - pBounds2.yMin - var14) * p.scrollY + var14) / e.tile.height;
+        @:bypassAccessor e.scaleY = ((pBounds2.yMax - pBounds2.yMin - var14) * p.scrollY + var14) / e.tile.height;
         e.blendMode = h2d.BlendMode.None;
         var eColor: h3d.Vector = e.color;
-        eColor.x = 0.7294117647058823;
-        eColor.y = 0.10588235294117647;
+        @:bypassAccessor eColor.x = 0.7294117647058823;
+        @:bypassAccessor eColor.y = 0.10588235294117647;
         eColor.z = 0.33725490196078434;
         eColor.w = 1.0;
         super.applyLayerConf(e, "BackgroundFar");
@@ -590,10 +590,10 @@ class TopClockTower extends BiomeDisp {
         p.posChanged = true;
         {
             var var7: Int = (this.bossRoom.x + this.lc.cx + 5) * 24;
-            p.x = var7;
+            @:bypassAccessor p.x = var7;
             p.posChanged = true;
             var7 = (this.bossRoom.y + this.lc.cy - 20) * 24;
-            p.y = var7;
+            @:bypassAccessor p.y = var7;
         }
         var scat: Scatterer = new Scatterer(p);
         var moonName: String = "bg/" + "clockMoon";
@@ -609,7 +609,7 @@ class TopClockTower extends BiomeDisp {
         super.createChildProcess((function(__a0: Process): Void {
             var bob: Float = Math.cos(this.ftime / 100.0) * 10.0;
             cloudBmp.posChanged = true;
-            cloudBmp.y = bob;
+            @:bypassAccessor cloudBmp.y = bob;
             cloudX += 0.4;
             cloudBmp.tile.setPosition(Std.int(cloudX), 0);
         }), null, null);
@@ -617,7 +617,7 @@ class TopClockTower extends BiomeDisp {
         var var108: Null<Float> = 0.5;
         var var110: Null<Float> = 0.5;
         var rtSpriteSmooth60: Null<Bool> = null;
-        var rtSpriteParent60: h2d.Object<Dynamic> = null;
+        var rtSpriteParent60: h2d.Object = null;
         if (var110 == null) {
             var110 = 0.0;
         }
@@ -640,9 +640,9 @@ class TopClockTower extends BiomeDisp {
             clockBloom.smooth = rtSpriteSmooth60;
         }
         clockBloom.posChanged = true;
-        clockBloom.x = (this.bossRoom.x + this.clockX) * 24;
+        @:bypassAccessor clockBloom.x = (this.bossRoom.x + this.clockX) * 24;
         clockBloom.posChanged = true;
-        clockBloom.y = (this.bossRoom.y + this.clockY) * 24;
+        @:bypassAccessor clockBloom.y = (this.bossRoom.y + this.clockY) * 24;
         this.level.scroller.addChildAt(clockBloom, Const.DP_ROOM_WALLS_BG);
     }
 
@@ -683,7 +683,6 @@ class TopClockTower extends BiomeDisp {
 
             _tween = tw2.create_(function(): Dynamic { return this.minutePointer.rotation; }, function(_setV: Dynamic) {
         var arg0MinutePointer: HSprite = this.minutePointer;
-        arg0MinutePointer.posChanged = true;
         arg0MinutePointer.rotation = cast(_setV, Float);
     }, null, this.minutePointer.rotation + step / 60.0 * ratio, TType.TElasticEnd, 0.2 / absSpeedMult * 1000.0);
             var tw3: Tweenie = this.tw;
@@ -694,7 +693,6 @@ class TopClockTower extends BiomeDisp {
 
             _tween = tw3.create_(function(): Dynamic { return this.hourPointer.rotation; }, function(_setV: Dynamic) {
         var arg0HourPointer: HSprite = this.hourPointer;
-        arg0HourPointer.posChanged = true;
         arg0HourPointer.rotation = cast(_setV, Float);
     }, null, this.hourPointer.rotation + step / 720.0 * ratio, TType.TBurnOut, 0.2 / absSpeedMult * 1000.0);
         }
@@ -787,24 +785,18 @@ class TopClockTower extends BiomeDisp {
         }
         circleClockFixed3.rawTile.dx = var257.x;
         circleClockFixed3.rawTile.dy = var257.y;
-        circleClockFixed4.posChanged = true;
         circleClockFixed4.x = var230;
-        circleClockFixed4.posChanged = true;
         circleClockFixed4.y = var234 + var238 * (circleClockFixed3.rawTile.width * 0.5 + 40.0);
         }
         var circleClockFixed5: HSprite = this.circleClockFixed;
-        circleClockFixed5.posChanged = true;
         circleClockFixed5.rotation = this.angccFixed * 1.5;
         this.angccRotating += this.tmod * 0.005 * this.speedMult;
         var circleClockRotating2: HSprite = this.circleClockRotating;
         var var356: Float = (this.bossRoom.x + this.clockX + (Math.cos(this.angccRotating) * 6.0 : Float)) * 24.0;
         var var366: Float = (this.bossRoom.y + this.clockY + (Math.sin(this.angccRotating) * 6.0 : Float)) * 24.0;
-        circleClockRotating2.posChanged = true;
         circleClockRotating2.x = var356;
-        circleClockRotating2.posChanged = true;
         circleClockRotating2.y = var366;
         var circleClockRotating3: HSprite = this.circleClockRotating;
-        circleClockRotating3.posChanged = true;
         circleClockRotating3.rotation -= this.tmod * 0.01 * this.speedMult;
         for (r in this.runes) {
             var minutePointerRotation: Float;
@@ -892,10 +884,10 @@ class TopClockTower extends BiomeDisp {
     public override function clear(): Void {
         super.clear();
         if (this.sbAlcovesTorches != null) {
-            var sbAlcovesTorchesChildren: Array<h2d.Object<Dynamic>> = cast this.sbAlcovesTorches.children;
+            var sbAlcovesTorchesChildren: Array<h2d.Object> = cast this.sbAlcovesTorches.children;
             var length2: Int = sbAlcovesTorchesChildren.length;
             for (var6 in 0...length2) {
-                var e: h2d.Object<Dynamic>;
+                var e: h2d.Object;
                 e = sbAlcovesTorchesChildren[var6];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);
@@ -916,7 +908,6 @@ class TopClockTower extends BiomeDisp {
 
     public static function __anon_33389(cloudBmp: h2d.Bitmap, __cx1: Array<Float>, __cx2: TopClockTower, cloudX: Process): Void {
         var var14: Float = Math.cos(__cx2.ftime / 100.0);
-        cloudBmp.posChanged = true;
         cloudBmp.y = var14 * 10.0;
         var var8: Array<Float> = __cx1;
         var varrmw0: Float;

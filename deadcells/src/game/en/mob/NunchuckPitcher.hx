@@ -4,8 +4,7 @@ package en.mob;
 import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.HSprite;
 class NunchuckPitcher extends en.mob.Pitcher {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.NunchuckPitcher);
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.NunchuckPitcher {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.NunchuckPitcher {
         var e: en.mob.NunchuckPitcher = new en.mob.NunchuckPitcher(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -19,16 +18,15 @@ class NunchuckPitcher extends en.mob.Pitcher {
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
-        this.dir = 1;
+        @:bypassAccessor this.dir = 1;
     }
 
-    public static var __eclids: Array<Int> = [54329, 33887, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [54329, 33887, 32068, 38538];
 
     public override function initGfx(): Void {
         super.initGfx();
         this.spr.get_anim().play("land", null, null).stopOnLastFrame();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.y += 30.0;
         this.visible = true;
     }
@@ -57,7 +55,7 @@ class NunchuckPitcher extends en.mob.Pitcher {
             if (this.onDirChange != null && this.dir != var48) {
                 this.onDirChange(var48);
             }
-            this.dir = var48;
+            @:bypassAccessor this.dir = var48;
             super.addThreat(this.revealer, 100.0);
         }
         super.lockAiS(this.revealDurationS);
@@ -112,10 +110,6 @@ class NunchuckPitcher extends en.mob.Pitcher {
             e.onDropAsLoot();
             e.dx = 0.15 * this._level.game.hero.dir;
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.NunchuckPitcher.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

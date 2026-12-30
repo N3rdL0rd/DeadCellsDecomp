@@ -8,14 +8,11 @@ import libs.misc.Bresenham;
 
 class Bat extends en.Mob {
     public static var __eclids: Array<Int> = [7586, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Bat);
-
-    public var awake: Bool;
-    public var attach: tool.CPoint;
+    @:s public var awake: Bool = false;
+    @:s public var attach: tool.CPoint;
     public var detectionRange: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, kind: String, dmgTier: Int, lifeTier: Int) {
-        this.awake = false;
         super(lvl, x, y, kind, dmgTier, lifeTier);
         super.setPosCase(x, y, null, null);
         this.radius = 16.799999999999997;
@@ -592,14 +589,11 @@ class Bat extends en.Mob {
         super.postUpdate();
         if (this.spr != null) {
             var spr2: HSprite = this.spr;
-            spr2.posChanged = true;
             spr2.x = (this.cx + this.xr) * 24.0;
-            spr2.posChanged = true;
             spr2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         }
         if (!this.awake) {
             var spr3: HSprite = this.spr;
-            spr3.posChanged = true;
             spr3.y -= 12.0;
         }
     }
@@ -681,42 +675,4 @@ class Bat extends en.Mob {
         return en.mob.Bat.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Bat.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.awake ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        __ctx.addKnownRef(this.attach);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("awake");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("attach");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.CPoint"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Bat.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.awake = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.awake = __ctx.input.get(__ctx.inPos++) != 0;
-        this.attach = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-    }
 }

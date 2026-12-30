@@ -139,12 +139,12 @@ class ParryShield extends tool.weap.BaseShield {
                 cd2 = var3.cd;
                 var cd3: tool.Cooldown;
                 cd3 = var3.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = var3.cd.fastCheck.get(369098752);
                 var var55: Float = (get2 == null ? 0.0 : get2.frames);
                 var var65: Float;
                 var65 = Math.ffloor((var55 / var3.cd.baseFps + var52) * cd3.baseFps * 1000.0) / 1000.0;
-                var get3: tool.Cooldown.CdInst;
+                var get3: tool.Cooldown.ToolCdInst;
                 get3 = cd2.fastCheck.get(369098752);
                 if (get3 != null && var65 < get3.frames && false) {
                     continue;
@@ -159,8 +159,8 @@ class ParryShield extends tool.weap.BaseShield {
                     if (get3 != null) {
                         get3.frames = var65;
                     } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(369098752, var65);
+                        var cdInst: tool.Cooldown.ToolCdInst;
+                        cdInst = new tool.Cooldown.ToolCdInst(369098752, var65);
                         cd2.fastCheck.set(369098752, cdInst);
                         cd2.cdList.push(cdInst);
                     }

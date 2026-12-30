@@ -11,7 +11,7 @@ import libs.heaps.HParticle;
 import libs.heaps.HParticle.HParticleList;
 import libs.heaps.HParticle.ParticlePool;
 class Consume {
-    public var root: h2d.Object<Dynamic>;
+    public var root: h2d.Object;
     public var parts: ParticlePool;
     public var batch: HSpriteBatch;
     public var map: h3d.mat.Texture;
@@ -21,9 +21,9 @@ class Consume {
     public function new(spr: HSprite, glowingBorder: Bool) {
         this.wid = spr.frameData.wid;
         this.hei = spr.frameData.hei;
-        this.map = new h3d.mat.Texture(this.wid, this.hei, [h3d.mat.TextureFlags.Target], null, null);
-        this.map.set_filter(h3d.mat.Filter.Nearest);
-        this.root = new h2d.Object<Dynamic>(spr.getScene());
+        this.map = new h3d.mat.Texture(this.wid, this.hei, [h3d.mat.Data.TextureFlags.Target], null, null);
+        this.map.set_filter(h3d.mat.Data.Filter.Nearest);
+        this.root = new h2d.Object(spr.getScene());
         var bg: h2d.Graphics = new h2d.Graphics(this.root);
         bg.beginFill(-1);
         bg.drawRect(0.0, 0.0, this.wid, this.hei);
@@ -97,7 +97,7 @@ class Consume {
     public function dispose(): Void {
         this.map.dispose();
         this.parts.dispose();
-        var root2: h2d.Object<Dynamic> = this.root;
+        var root2: h2d.Object = this.root;
         if (root2 != null && root2.parent != null) {
             root2.parent.removeChild(root2);
         }

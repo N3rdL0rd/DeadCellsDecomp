@@ -138,7 +138,7 @@ class EDBR_BossRush extends EnterDookuBRCineBase {
         if (boss.onDirChange != null && boss.dir != 1) {
             boss.onDirChange(1);
         }
-        boss.dir = 1;
+        @:bypassAccessor boss.dir = 1;
     }, 0, null);
             if (boss._infos == null) {
                 boss._infos = Data.mob.byId.get(boss.type);

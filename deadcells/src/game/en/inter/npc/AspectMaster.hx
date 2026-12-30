@@ -7,17 +7,13 @@ import ui.LightTip;
 import libs.RandDeck;
 import libs.data.GetText;
 class AspectMaster extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.AspectMaster);
-    public static var __eclids: Array<Int> = [51661, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [51661, 151, 47977, 38538];
 
-    public var headFlip: Bool;
-    public var selectedAspectId: Int;
-    public var locked: Bool;
+    public var headFlip: Bool = false;
+    public var selectedAspectId: Int = -1;
+    public var locked: Bool = false;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.locked = false;
-        this.selectedAspectId = -1;
-        this.headFlip = false;
         super(lvl, NpcId.AspectMaster);
         super.autoPlace(r, "aspect", 1);
         this.xr = 0.5;
@@ -68,7 +64,7 @@ class AspectMaster extends en.inter.Npc {
         var var6: User;
         var cd3: tool.Cooldown;
         var cd4: tool.Cooldown;
-        var get3: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
         var var27: Float;
         super.onActivate(by, lp);
         if (this._level == null) {
@@ -171,7 +167,7 @@ class AspectMaster extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.CdInst;
+                        var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
                         var var19: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -188,7 +184,7 @@ class AspectMaster extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.CdInst;
+                        var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
                         var var82: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var82 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
@@ -205,7 +201,7 @@ class AspectMaster extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.CdInst;
+                        var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
                         var var138: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var138 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
@@ -231,52 +227,37 @@ class AspectMaster extends en.inter.Npc {
         this.locked = true;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.npc.AspectMaster.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.headFlip = false;
-        this.selectedAspectId = -1;
-        this.locked = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.AspectMaster.__eclids;
     }
 
-    public static function __anon_25355(): Void {
+    @:generated public static function __anon_25355(): Void {
     }
 
-    public static function __anon_25357(): Void {
+    @:generated public static function __anon_25357(): Void {
     }
 
-    public static function __anon_25358(): Void {
+    @:generated public static function __anon_25358(): Void {
     }
 
-    public static function __anon_25360(): Void {
+    @:generated public static function __anon_25360(): Void {
     }
 
-    public static function __anon_25362(): Void {
+    @:generated public static function __anon_25362(): Void {
     }
 
-    public static function __anon_25364(): Void {
+    @:generated public static function __anon_25364(): Void {
     }
 
-    public static function __anon_25366(): Void {
+    @:generated public static function __anon_25366(): Void {
     }
 
-    public static function __anon_25368(): Void {
+    @:generated public static function __anon_25368(): Void {
     }
 
-    public static function __anon_25370(): Void {
+    @:generated public static function __anon_25370(): Void {
     }
 
-    public static function __anon_25372(): Void {
+    @:generated public static function __anon_25372(): Void {
     }
 }

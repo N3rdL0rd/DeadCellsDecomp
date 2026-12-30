@@ -16,16 +16,12 @@ enum __ClosureCtx_9109 {
 
 class TriggerTorch extends en.Deco {
     public static var __eclids: Array<Int> = [53202, 56110, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.TriggerTorch);
-
-    public var activated: Bool;
-    public var haveBack: Bool;
+    @:s public var activated: Bool = false;
+    @:s public var haveBack: Bool = false;
     public var audioChannel: hxd.snd.Channel;
     public var bd: BiomeDisp;
 
     public function new(lvl: pr.Level, x: Int, y: Int, haveBack: Bool = false) {
-        this.haveBack = false;
-        this.activated = false;
         this.haveBack = haveBack;
         super(lvl, x, y);
     }
@@ -45,7 +41,7 @@ class TriggerTorch extends en.Deco {
         var var13: Null<Float> = 0.5;
         var var14: Null<Float> = 0.5;
         var rtSpriteSmooth15: Null<Bool> = null;
-        var rtSpriteParent15: h2d.Object<Dynamic> = null;
+        var rtSpriteParent15: h2d.Object = null;
         if (var14 == null) {
             var14 = 0.0;
         }
@@ -110,9 +106,7 @@ class TriggerTorch extends en.Deco {
             light_._animManager.unsync();
             this.audioChannel = this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.1);
         });
-        torchStartFx.posChanged = true;
         torchStartFx.x = (this.cx + this.xr) * 24.0;
-        torchStartFx.posChanged = true;
         torchStartFx.y = (this.cy + this.yr) * 24.0;
         var audioRecv = this._level.lAudio;
         var loader: hxd.res.Loader = hxd.Res.get_loader();
@@ -611,55 +605,7 @@ class TriggerTorch extends en.Deco {
         return en.deco.TriggerTorch.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.deco.TriggerTorch.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.activated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var14: Int = (this.haveBack ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var14;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("activated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("haveBack");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.deco.TriggerTorch.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.activated = false;
-        this.haveBack = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.activated = __ctx.input.get(__ctx.inPos++) != 0;
-        this.haveBack = __ctx.input.get(__ctx.inPos++) != 0;
-    }
-
-    public static function __anon_22619(f: __ClosureCtx_9109): Void {
+    @:generated public static function __anon_22619(f: __ClosureCtx_9109): Void {
         (switch (f) { case __ClosureCtx_9109.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_9109.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_9109.Ctx(_, _, __param): __param; }), 16731392);
     }
 }

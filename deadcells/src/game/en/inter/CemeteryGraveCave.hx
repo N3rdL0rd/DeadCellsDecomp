@@ -20,8 +20,6 @@ import tool.Cooldown.Weapon;
 import en.Active;
 class CemeteryGraveCave extends en.Interactive {
     public static var __eclids: Array<Int> = [40502, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.CemeteryGraveCave);
-
     public var glow: GlowKey;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
@@ -85,9 +83,7 @@ class CemeteryGraveCave extends en.Interactive {
             var keySpr: h2d.Bitmap = this.getKeySprite();
             this._level.scroller.addChildAt(keySpr, Const.DP_ROOM_BACK);
             this._level.lDisp.applyLayerConf(keySpr, "MainBackWalls");
-            keySpr.posChanged = true;
             keySpr.x = (this.cx + this.xr) * 24.0 + 7.0;
-            keySpr.posChanged = true;
             keySpr.y = (this.cy + this.yr) * 24.0 - 60.0;
             var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = this.glow.getGlowData(0);
             glowData.power = 1.0;
@@ -298,12 +294,10 @@ class CemeteryGraveCave extends en.Interactive {
             gc.cm.__add(function() { by.spr.get_anim().play("carryItem", null, null).stopOnLastFrame(); }, 0, null);
             gc.cm.__add(function(): Void {         var tw2: Tweenie = this.tw;
                 var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return keySpr.x; }, function(keyValue: Dynamic) {
-                    keySpr.posChanged = true;
                     keySpr.x = cast(keyValue, Float);
                 }, (by.cx + by.xr) * 24.0 + by.dir * 20, (by.cx + by.xr) * 24.0, 300.0); }, 0, null);
             gc.cm.__add(function(): Void {         var tw2: Tweenie = this.tw;
                 var _tween: Tween = Tweenie.inlineL357(tw2, function():Dynamic {return keySpr.y;}, function(keyValue: Dynamic) {
-                    keySpr.posChanged = true;
                     keySpr.y = cast(keyValue, Float);
                 }, (by.cy + by.yr) * 24.0 - by.hei * 0.5, by.get_headY() - 30.0, 450.0); }, 0, null);
             gc.cm.__add(function() {}, 450, null);
@@ -313,14 +307,12 @@ class CemeteryGraveCave extends en.Interactive {
             gc.cm.__add(function(): Void {
                 var tw2: Tweenie = this.tw;
                 var _tween: Tween = tw2.create_(function(): Dynamic { return keySpr.x; }, function(this_: Dynamic) {
-                    keySpr.posChanged = true;
                     keySpr.x = cast(this_, Float);
                 }, null, (this.cx + this.xr) * 24.0 + 7.0, TType.TEase, 800.0);
             }, 0, null);
             gc.cm.__add(function(): Void {
                 var tw2: Tweenie = this.tw;
                 var _tween: Tween = tw2.create_(function(): Dynamic { return keySpr.y; }, function(this_: Dynamic) {
-                    keySpr.posChanged = true;
                     keySpr.y = cast(this_, Float);
                 }, null, (this.cy + this.yr) * 24.0 - 60.0, TType.TEase, 800.0);
             }, 0, null);
@@ -383,8 +375,8 @@ class CemeteryGraveCave extends en.Interactive {
             gc1.cm.__add(() -> by.cancelVelocities(), 0, null);
             gc1.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
             gc1.cm.__add(function() {
-                var cdInst: tool.Cooldown.CdInst;
-                var cdInst: tool.Cooldown.CdInst;
+                var cdInst: tool.Cooldown.ToolCdInst;
+                var cdInst: tool.Cooldown.ToolCdInst;
                 var byCd: tool.Cooldown = by.cd;
                 byCd._setF(538968064, 0.15 * by.cd.baseFps, false);
             }, 0, null);
@@ -404,29 +396,25 @@ class CemeteryGraveCave extends en.Interactive {
         return en.inter.CemeteryGraveCave.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.CemeteryGraveCave.__clid;
-    }
-
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
+    @:generated public static function __anon_6276(var0: (Void -> Dynamic)): Float {
         return cast(var0(), Float);
     }
 
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
+    @:generated public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
         var0(var1);
     }
 
-    public static function __anon_23487(by: __ClosureCtx_9687): Void {
+    @:generated public static function __anon_23487(by: __ClosureCtx_9687): Void {
         (switch (by) { case __ClosureCtx_9687.Ctx(_, __param, _): __param; }).heroWalkUntil((switch (by) { case __ClosureCtx_9687.Ctx(__param, _, _): __param; }), (switch (by) { case __ClosureCtx_9687.Ctx(_, _, __param): __param; }), null, 2.0, null);
     }
 
-    public static function __anon_23488(): Void {
+    @:generated public static function __anon_23488(): Void {
     }
 
-    public static function __anon_23491(): Void {
+    @:generated public static function __anon_23491(): Void {
     }
 
-    public static function __anon_23494(by: __ClosureCtx_9693): Void {
+    @:generated public static function __anon_23494(by: __ClosureCtx_9693): Void {
         var tw2: Tweenie = (switch (by) { case __ClosureCtx_9693.Ctx(_, _, __param): __param; }).tw;
         
         
@@ -434,12 +422,11 @@ class CemeteryGraveCave extends en.Interactive {
         
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).x; }, function(keySpr: Dynamic) {
-        (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).posChanged = true;
         (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).x = cast(keySpr, Float);
     }, ((switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).xr) * 24.0 + (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).dir * 20, ((switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).xr) * 24.0, 300.0);
     }
 
-    public static function __anon_23497(by: __ClosureCtx_9693): Void {
+    @:generated public static function __anon_23497(by: __ClosureCtx_9693): Void {
         var tw2: Tweenie = (switch (by) { case __ClosureCtx_9693.Ctx(_, _, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).y;
         var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
@@ -447,18 +434,17 @@ class CemeteryGraveCave extends en.Interactive {
         
 
         var _tween: Tween = Tweenie.inlineL357(tw2, var5, function(keySpr: Dynamic) {
-        (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).posChanged = true;
         (switch (by) { case __ClosureCtx_9693.Ctx(_, __param, _): __param; }).y = cast(keySpr, Float);
     }, ((switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).cy + (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).yr) * 24.0 - (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).hei * 0.5, (switch (by) { case __ClosureCtx_9693.Ctx(__param, _, _): __param; }).get_headY() - 30.0, 450.0);
     }
 
-    public static function __anon_23500(): Void {
+    @:generated public static function __anon_23500(): Void {
     }
 
-    public static function __anon_23502(): Void {
+    @:generated public static function __anon_23502(): Void {
     }
 
-    public static function __anon_23504(keySpr: __ClosureCtx_9691): Void {
+    @:generated public static function __anon_23504(keySpr: __ClosureCtx_9691): Void {
         var tw2: Tweenie = (switch (keySpr) { case __ClosureCtx_9691.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).x;
         var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
@@ -466,17 +452,15 @@ class CemeteryGraveCave extends en.Interactive {
         
 
         var _tween: Tween = tw2.create_(var5, function(this_: Dynamic) {
-        (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).posChanged = true;
         (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).x = cast(this_, Float);
     }, null, ((switch (keySpr) { case __ClosureCtx_9691.Ctx(_, __param): __param; }).cx + (switch (keySpr) { case __ClosureCtx_9691.Ctx(_, __param): __param; }).xr) * 24.0 + 7.0, TType.TEase, 800.0);
     }
 
-    public static function __anon_23507(keySpr: __ClosureCtx_9691): Void {
+    @:generated public static function __anon_23507(keySpr: __ClosureCtx_9691): Void {
         var tw2: Tweenie = (switch (keySpr) { case __ClosureCtx_9691.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).y;
         var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
         var var6: ((Dynamic) -> Void) = function(this_: Dynamic) {
-        (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).posChanged = true;
         (switch (keySpr) { case __ClosureCtx_9691.Ctx(__param, _): __param; }).y = cast(this_, Float);
     };
         var var7: ((Float) -> Void);
@@ -484,10 +468,10 @@ class CemeteryGraveCave extends en.Interactive {
         var _tween: Tween = tw2.create_(var5, var7, null, ((switch (keySpr) { case __ClosureCtx_9691.Ctx(_, __param): __param; }).cy + (switch (keySpr) { case __ClosureCtx_9691.Ctx(_, __param): __param; }).yr) * 24.0 - 60.0, TType.TEase, 800.0);
     }
 
-    public static function __anon_23510(): Void {
+    @:generated public static function __anon_23510(): Void {
     }
 
-    public static function __anon_23515(glowPower: __ClosureCtx_9701): Void {
+    @:generated public static function __anon_23515(glowPower: __ClosureCtx_9701): Void {
         var tw2: Tweenie = (switch (glowPower) { case __ClosureCtx_9701.Ctx(_, _, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (glowPower) { case __ClosureCtx_9701.Ctx(__param, _, _): __param; })[0];
         var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
@@ -502,7 +486,7 @@ class CemeteryGraveCave extends en.Interactive {
         var15[0] = _tween;
     }
 
-    public static function __anon_23518(glowPower: __ClosureCtx_9705): Void {
+    @:generated public static function __anon_23518(glowPower: __ClosureCtx_9705): Void {
         (switch (glowPower) { case __ClosureCtx_9705.Ctx(_, __param, _, _): __param; })[0].onUpdate = function() {
         var glowData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = (switch (glowPower) { case __ClosureCtx_9705.Ctx(_, _, _, __param): __param; }).glow.getGlowData(0);
         var var6: Array<Dynamic> = (switch (glowPower) { case __ClosureCtx_9705.Ctx(_, _, __param, _): __param; });
@@ -515,25 +499,25 @@ class CemeteryGraveCave extends en.Interactive {
     };
     }
 
-    public static function __anon_23520(): Void {
+    @:generated public static function __anon_23520(): Void {
     }
 
-    public static function __anon_23522(): Void {
+    @:generated public static function __anon_23522(): Void {
     }
 
-    public static function __anon_23530(by: __ClosureCtx_9687): Void {
+    @:generated public static function __anon_23530(by: __ClosureCtx_9687): Void {
         (switch (by) { case __ClosureCtx_9687.Ctx(_, __param, _): __param; }).heroWalkUntil((switch (by) { case __ClosureCtx_9687.Ctx(__param, _, _): __param; }), (switch (by) { case __ClosureCtx_9687.Ctx(_, _, __param): __param; }), null, 2.0, null);
     }
 
-    public static function __anon_23531(): Void {
+    @:generated public static function __anon_23531(): Void {
     }
 
-    public static function __anon_23533(): Void {
+    @:generated public static function __anon_23533(): Void {
     }
 
-    public static function __anon_23536(): Void {
+    @:generated public static function __anon_23536(): Void {
     }
 
-    public static function __anon_23539(): Void {
+    @:generated public static function __anon_23539(): Void {
     }
 }

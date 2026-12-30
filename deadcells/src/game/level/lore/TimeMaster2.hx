@@ -5,8 +5,6 @@ import level.LoreManager;
 import level.Room;
 
 class TimeMaster2 extends LoreManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(TimeMaster2);
-
     public var swordY: Float;
 
     public function new(l: pr.Level, r: Room) {
@@ -39,13 +37,8 @@ class TimeMaster2 extends LoreManager {
             ftime2 = var15.ftime;
             var var25: Float;
             var25 = Math.cos(var15.ftime * 0.02 + i * 2.4);
-            e.posChanged = true;
             e.y = swordY2 + 2.0 * var25;
             i++;
         }
-    }
-
-    public override function getCLID(): Int {
-        return TimeMaster2.__clid;
     }
 }

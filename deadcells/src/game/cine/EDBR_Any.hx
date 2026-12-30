@@ -219,7 +219,7 @@ class EDBR_Any extends EnterDookuBRCineBase {
         if (boss.onDirChange != null && boss.dir != d) {
             boss.onDirChange(d);
         }
-        boss.dir = d;
+        @:bypassAccessor boss.dir = d;
     }, 0, null);
             this.cm.__add(function() {
         var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null);

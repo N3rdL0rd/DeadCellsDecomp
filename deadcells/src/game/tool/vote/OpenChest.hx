@@ -4,9 +4,7 @@ package tool.vote;
 import libs.data.GetText;
 
 class OpenChest extends tool.Cooldown.TwitchVote {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.vote.OpenChest);
-
-    public var chest: en.inter.TwitchChest;
+    @:s public var chest: en.inter.TwitchChest;
 
     public function new(e: en.inter.TwitchChest) {
         super();
@@ -98,25 +96,4 @@ class OpenChest extends tool.Cooldown.TwitchVote {
         super.dispose();
     }
 
-    public override function getCLID(): Int {
-        return tool.vote.OpenChest.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.chest);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("chest");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.TwitchChest"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(tool.vote.OpenChest.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.chest = (cast __ctx.getRef(en.inter.TwitchChest, en.inter.TwitchChest.__clid) : en.inter.TwitchChest);
-    }
 }

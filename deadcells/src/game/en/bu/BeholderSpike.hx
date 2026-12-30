@@ -6,8 +6,6 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 
 class BeholderSpike extends en.Bullet {
     public static var __eclids: Array<Int> = [39940, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.BeholderSpike);
-
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float) {
         super(from, atk, ang, 0.5, null);
         this.pierceCount += 999;
@@ -64,10 +62,6 @@ class BeholderSpike extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.BeholderSpike.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.BeholderSpike.__clid;
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {

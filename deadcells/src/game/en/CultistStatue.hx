@@ -6,8 +6,7 @@ import libs.heaps.slib.AnimManager;
 import libs.heaps.slib.AnimManager.AnimInstance;
 import libs.heaps.slib.AnimManager.SpriteLib;
 class CultistStatue extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(CultistStatue);
-    public static var __eclids: Array<Int> = [19478, 38538];
+    @:generated public static var __eclids: Array<Int> = [19478, 38538];
 
     public var lock: Bool;
 
@@ -52,10 +51,6 @@ class CultistStatue extends Entity {
                 }
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return CultistStatue.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -7,13 +7,12 @@ import libs.heaps.slib.SpritePivot;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class TimeKeeperSword extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.TimeKeeperSword);
-    public static var __eclids: Array<Int> = [40487, 38538];
+    @:generated public static var __eclids: Array<Int> = [40487, 38538];
 
-    public var heiC: Int;
-    public var be: en.mob.boss.TimeKeeper;
+    @:s public var heiC: Int;
+    @:s public var be: en.mob.boss.TimeKeeper;
     public var area: tool.Area;
-    public var ceilY: Int;
+    @:s public var ceilY: Int;
     public var ots: Array<HSprite>;
 
     public function new(be: en.mob.boss.TimeKeeper, lvl: pr.Level, x: Int, y: Int) {
@@ -62,7 +61,6 @@ class TimeKeeperSword extends Entity {
         super.initGfx();
         super.initSprite(Assets.gameElements, "hugeSword", 0.5, cast 0, null, null, null, null);
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation = 3.1415;
         this.spr.alpha = 0.0;
         super.set_easeSpritePos(true);
@@ -348,7 +346,7 @@ class TimeKeeperSword extends Entity {
                 } else {
                     var var686: Float;
                     var686 = Math.ffloor(var677 * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.CdInst;
+                    var get2: tool.Cooldown.ToolCdInst;
                     get2 = o1Cd.fastCheck.get(1782579200);
                     if (get2 == null || !(var686 < get2.frames) || !false) {
                         if (var686 <= 0.0 && get2 != null) {
@@ -361,8 +359,8 @@ class TimeKeeperSword extends Entity {
                             if (get2 != null) {
                                 get2.frames = var686;
                             } else {
-                                var cdInst: tool.Cooldown.CdInst;
-                                cdInst = new tool.Cooldown.CdInst(1782579200, var686);
+                                var cdInst: tool.Cooldown.ToolCdInst;
+                                cdInst = new tool.Cooldown.ToolCdInst(1782579200, var686);
                                 o1Cd.fastCheck.set(1782579200, cdInst);
                                 o1Cd.cdList.push(cdInst);
                             }
@@ -447,7 +445,7 @@ class TimeKeeperSword extends Entity {
             this._level.viewport.shakeS(0.0, 1.0, 0.5);
             var cd2: tool.Cooldown = this.cd;
             var var859: Float = Math.ffloor(0.5 * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd2.fastCheck.get(1784676352);
+            var get3: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1784676352);
             if (get3 == null || !(var859 < get3.frames) || !false) {
                 if (var859 <= 0.0 && get3 != null) {
                     if (get3 != null) {
@@ -459,8 +457,8 @@ class TimeKeeperSword extends Entity {
                     if (get3 != null) {
                         get3.frames = var859;
                     } else {
-                        var cdInst2: tool.Cooldown.CdInst;
-                        cdInst2 = new tool.Cooldown.CdInst(1784676352, var859);
+                        var cdInst2: tool.Cooldown.ToolCdInst;
+                        cdInst2 = new tool.Cooldown.ToolCdInst(1784676352, var859);
                         cd2.fastCheck.set(1784676352, cdInst2);
                         cd2.cdList.push(cdInst2);
                     }
@@ -515,12 +513,9 @@ class TimeKeeperSword extends Entity {
                 this._level.scroller.addChildAt(sp, Const.DP_ROOM_BACK - 1);
                 this.ots.push(sp);
             }
-            sp.posChanged = true;
             sp.x = this.spr.x;
-            sp.posChanged = true;
             sp.y = this.spr.y;
             sp.alpha = 0.4;
-            sp.posChanged = true;
             sp.rotation = this.spr.rotation;
         }
         for (o1 in this.ots) {
@@ -532,96 +527,6 @@ class TimeKeeperSword extends Entity {
         if (this.cd.fastCheck.exists(1778384896)) {
             this._level.fx.warnTimeKeeperSword(this.cd._getRatio(1778384896), (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), (((this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) + 1) * 24), 5636087);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.boss.TimeKeeperSword.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var heiC2: Int = this.heiC;
-        if (heiC2 >= 0 && heiC2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = heiC2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), heiC2);
-            @:privateAccess out4.pos += 4;
-        }
-        __ctx.addKnownRef(this.be);
-        var ceilY2: Int = this.ceilY;
-        if (ceilY2 >= 0 && ceilY2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = ceilY2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), ceilY2);
-            @:privateAccess out7.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("heiC");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("be");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.boss.TimeKeeper"));
-        schema.fieldsNames.push("ceilY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.TimeKeeperSword.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var13: Int = __ctx.input.get(__ctx.inPos++);
-        if (var13 == 128) {
-            var13 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.heiC = var13;
-        this.be = (cast __ctx.getRef(en.mob.boss.TimeKeeper, en.mob.boss.TimeKeeper.__clid) : en.mob.boss.TimeKeeper);
-        var var25: Int = __ctx.input.get(__ctx.inPos++);
-        if (var25 == 128) {
-            var25 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.ceilY = var25;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -14,8 +14,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
 class DeathArenaWall extends en.inter.ForceField {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.death.DeathArenaWall);
-    public static var __eclids: Array<Int> = [58788, 47407, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [58788, 47407, 47977, 38538];
 
     public var wallSprites: Array<HSprite>;
 
@@ -84,7 +83,7 @@ class DeathArenaWall extends en.inter.ForceField {
     };
         while (endY < curY) {
             var assetsGameElements: SpriteLib = Assets.gameElements;
-            var rtSpriteParent25: h2d.Object<Dynamic> = null;
+            var rtSpriteParent25: h2d.Object = null;
             var spriteFrame: Int = 0;
             if (spriteFrame < 0 || !assetsGameElements.groups.exists("WallCorps") || (assetsGameElements.groups.get("WallCorps") : LibGroup).frames.length <= spriteFrame) {
                 throw "Unknown group " + "WallCorps";
@@ -112,11 +111,8 @@ class DeathArenaWall extends en.inter.ForceField {
             sprPivot2.centerFactorY = 0.5;
             sprPivot2.usingFactor = true;
             sprPivot2.isUndefined = false;
-            spr.posChanged = true;
             spr.rotation += Math.PI / 2.0;
-            spr.posChanged = true;
             spr.scaleY = dirToHero;
-            spr.posChanged = true;
             spr.x = posX;
             var var44: h2d.col.IPoint;
             if (!spr.destroyed && spr.lib != null && spr.groupName != null && spr.frameData != null) {
@@ -157,7 +153,6 @@ class DeathArenaWall extends en.inter.ForceField {
             }
             spr.rawTile.dx = var44.x;
             spr.rawTile.dy = var44.y;
-            spr.posChanged = true;
             spr.y = curY - spr.rawTile.width * 0.5;
             this._level.scroller.addChildAt(spr, Const.DP_ROOM_MAIN_BACK);
             var var215: h2d.col.IPoint;
@@ -203,7 +198,7 @@ class DeathArenaWall extends en.inter.ForceField {
             this.wallSprites.push(spr);
         }
         var rtSpriteSmooth126: Null<Bool> = null;
-        var rtSpriteParent126: h2d.Object<Dynamic> = null;
+        var rtSpriteParent126: h2d.Object = null;
         var spr1: HSprite = new HSprite(Assets.gameElements, "WallHands", 0, null);
         if (rtSpriteParent126 != null) {
             rtSpriteParent126.addChild(spr1);
@@ -221,13 +216,9 @@ class DeathArenaWall extends en.inter.ForceField {
         spr1Pivot2.centerFactorY = 0.5;
         spr1Pivot2.usingFactor = true;
         spr1Pivot2.isUndefined = false;
-        spr1.posChanged = true;
         spr1.rotation += Math.PI / 2.0;
-        spr1.posChanged = true;
         spr1.scaleY = dirToHero;
-        spr1.posChanged = true;
         spr1.x = posX;
-        spr1.posChanged = true;
         spr1.y = (this.cy + 0.5) * 24.0;
         this._level.scroller.addChildAt(spr1, Const.DP_ROOM_MAIN_BACK);
         this.wallSprites.push(spr1);
@@ -235,7 +226,6 @@ class DeathArenaWall extends en.inter.ForceField {
         for (spr1 in this.wallSprites) {
             var destY: Float;
             destY = spr1.y;
-            spr1.posChanged = true;
             spr1.y -= 480 - pixelOffset;
             var tw2: Tweenie;
             tw2 = this.tw;
@@ -248,7 +238,6 @@ class DeathArenaWall extends en.inter.ForceField {
 
             var _tween: Tween;
             _tween = tw2.create_(function(): Dynamic { return spr1.y; }, function(_setV: Dynamic): Void {
-                spr1.posChanged = true;
                 spr1.y = cast(_setV, Float);
             }, null, destY, TType.TLinear, 800.0);
             pixelOffset += 4;
@@ -266,16 +255,11 @@ class DeathArenaWall extends en.inter.ForceField {
         wallSprites2.splice(0, wallSprites2.length);
     }
 
-    public override function getCLID(): Int {
-        return en.mob.boss.death.DeathArenaWall.__clid;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.death.DeathArenaWall.__eclids;
     }
 
-    public static function __anon_30232(spr: HSprite, _setV: Dynamic): Void {
-        spr.posChanged = true;
+    @:generated public static function __anon_30232(spr: HSprite, _setV: Dynamic): Void {
         spr.y = cast(_setV, Float);
     }
 }

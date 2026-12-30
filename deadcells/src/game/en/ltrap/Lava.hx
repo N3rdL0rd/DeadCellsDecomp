@@ -78,8 +78,8 @@ class Lava extends en.LevelTrap {
         }
     }
 
-    public var cwid: Int;
-    public var chei: Int;
+    @:s public var cwid: Int;
+    @:s public var chei: Int;
     public var surface: HSprite;
 
     public function new(lvl: pr.Level, x: Int, y: Int, w: Int, h: Int) {
@@ -96,8 +96,6 @@ class Lava extends en.LevelTrap {
     }
 
     public static var __eclids: Array<Int> = [5471, 41441, 38538];
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.Lava);
 
     public override function canBeHit(): Bool {
         return false;
@@ -246,7 +244,6 @@ class Lava extends en.LevelTrap {
         }
         spr3.rawTile.dx = var17.x;
         spr3.rawTile.dy = var17.y;
-        spr2.posChanged = true;
         spr2.scaleX = var39 / spr3.rawTile.width;
         var spr4: HSprite = this.spr;
         var var118: Int = this.chei * 24 - 5;
@@ -286,12 +283,9 @@ class Lava extends en.LevelTrap {
         }
         spr5.rawTile.dx = var139.x;
         spr5.rawTile.dy = var139.y;
-        spr4.posChanged = true;
         spr4.scaleY = var118 / spr5.rawTile.height;
         var surface2: HSprite = this.surface;
-        surface2.posChanged = true;
         surface2.x = ((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0));
-        surface2.posChanged = true;
         surface2.y = ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0));
         var surface3: HSprite = this.surface;
         var var233: Int = this.cwid * 24;
@@ -331,7 +325,6 @@ class Lava extends en.LevelTrap {
         }
         surface4.rawTile.dx = var254.x;
         surface4.rawTile.dy = var254.y;
-        surface3.posChanged = true;
         surface3.scaleX = var233 / surface4.rawTile.width;
         if (!this.cd._hasSetF(968884224, 0.1 * this.cd.baseFps, false)) {
             this._level.fx.lava(((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), (this.cwid * 24), (this.chei * 24), cast(((((this._level == null ? null : this._level.map)) != null ? (((this._level == null ? null : this._level.map)).biome != null ? (((this._level == null ? null : this._level.map)).biome.lavaBg == null ? 16567075 : ((this._level == null ? null : this._level.map)).biome.lavaSurface) : 16567075) : 16567075)), Int), cast(((((this._level == null ? null : this._level.map)) != null ? (((this._level == null ? null : this._level.map)).biome != null ? (((this._level == null ? null : this._level.map)).biome.lavaBg == null ? 9115141 : ((this._level == null ? null : this._level.map)).biome.lavaBg) : 9115141) : 9115141)), Int));
@@ -553,89 +546,4 @@ class Lava extends en.LevelTrap {
         return en.ltrap.Lava.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.ltrap.Lava.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var cwid2: Int = this.cwid;
-        if (cwid2 >= 0 && cwid2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = cwid2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), cwid2);
-            @:privateAccess out4.pos += 4;
-        }
-        var chei2: Int = this.chei;
-        if (chei2 >= 0 && chei2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = chei2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), chei2);
-            @:privateAccess out7.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("cwid");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("chei");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.Lava.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var9: Int = __ctx.input.get(__ctx.inPos++);
-        if (var9 == 128) {
-            var9 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.cwid = var9;
-        var var20: Int = __ctx.input.get(__ctx.inPos++);
-        if (var20 == 128) {
-            var20 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.chei = var20;
-    }
 }

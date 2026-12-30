@@ -6,7 +6,7 @@ import libs.heaps.slib.HSpriteBE;
 class HSpriteBatch extends h2d.SpriteBatch {
     public var syncOnlyIfVisible: Bool;
 
-    public function new(t: h2d.Tile, parent: h2d.Object<Dynamic>) {
+    public function new(t: h2d.Tile, parent: h2d.Object) {
         super(t, parent);
         this.syncOnlyIfVisible = true;
     }

@@ -54,17 +54,15 @@ class FlashLight {
         e.active = true;
         e.life = e.maxLife = 60.0 * cast(durationS, Float);
         var eLight: PointLight = e.light;
-        eLight.posChanged = true;
         eLight.x = x;
-        eLight.posChanged = true;
         eLight.y = y;
         e.maxIntensity = cast(int, Float) * cast(conf.intensity, Float);
-        e.light.shader.intensity__ = e.maxIntensity;
+        e.light.shader.intensity = e.maxIntensity;
         if (e.light.parent != lvl.scroller) {
             lvl.scroller.addChildAt(e.light, Const.DP_ROOM_MAIN_FX);
         }
-        e.light.shader.decayStart__ = cast(conf.decayStart, Float);
-        e.light.shader.decayPower__ = cast(conf.decayPower, Float);
+        e.light.shader.decayStart = cast(conf.decayStart, Float);
+        e.light.shader.decayPower = cast(conf.decayPower, Float);
         e.light.visibilityGroup = 2;
         e.light.depth = depth != null ? cast(depth, Float) : cast(conf.depth, Float);
         e.light.ignoredByHero = true;
@@ -93,7 +91,7 @@ class FlashLight {
         if (!this.active) {
             return;
         }
-        this.light.shader.intensity__ = this.maxIntensity * (this.life / this.maxLife);
+        this.light.shader.intensity = this.maxIntensity * (this.life / this.maxLife);
         this.life -= 1.0;
         if (this.life <= 0.0) {
             this.disable();

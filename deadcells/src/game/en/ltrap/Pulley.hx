@@ -17,54 +17,42 @@ import libs.misc.Tweenie.Tween;
 
 class Pulley extends en.LevelTrap {
     public static var __eclids: Array<Int> = [29422, 41441, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.Pulley);
-
-    public var ang: Float;
-    public var bRadius: Float;
-    public var heightChainLeft: Float;
-    public var heightChainRight: Float;
-    public var maxLengthChain: Float;
-    public var triggerPlate: en.inter.PulleyAttachPoint;
-    public var initialized: Bool;
-    public var heroXOnRope: Float;
+    @:s public var ang: Float;
+    @:s public var bRadius: Float;
+    @:s public var heightChainLeft: Float;
+    @:s public var heightChainRight: Float;
+    @:s public var maxLengthChain: Float;
+    @:s public var triggerPlate: en.inter.PulleyAttachPoint;
+    @:s public var initialized: Bool = false;
+    @:s public var heroXOnRope: Float;
     public var chainRightStartPointY: Float;
-    public var isTemplateFlipped: Bool;
-    public var endHeroPull: Bool;
-    public var triggeredFromHero: Bool;
-    public var directionPlacement: Int;
-    public var startWeightChainLenght: Float;
-    public var triggered: Bool;
-    public var hit: Bool;
-    public var end: Bool;
-    public var aAcceleration: Float;
+    @:s public var isTemplateFlipped: Bool;
+    @:s public var endHeroPull: Bool = false;
+    @:s public var triggeredFromHero: Bool = false;
+    @:s public var directionPlacement: Int;
+    public var startWeightChainLenght: Float = 1.5;
+    @:s public var triggered: Bool = false;
+    public var hit: Bool = false;
+    @:s public var end: Bool = false;
+    public var aAcceleration: Float = 0.5;
     public var globalAlpha: Float;
     public var startingAng: Float;
     public var endingAng: Float;
     public var offsetGearLeftY: Int;
     public var offsetGearRightY: Int;
     public var ball: en.SuspendedWeight;
-    public var ballId: Int;
+    @:s public var ballId: Int;
     public var gearLeft: HSprite;
     public var gearRight: HSprite;
     public var wood: HSprite;
     public var chainLeft: en.ltrap.Pulley.PulleyChain;
     public var chainRight: en.ltrap.Pulley.PulleyChain;
-    public var initChainLeftSegments: Bool;
-    public var initChainRightSegments: Bool;
+    public var initChainLeftSegments: Bool = false;
+    public var initChainRightSegments: Bool = false;
     public var hitArea: tool.Area;
     public var cullingBounds: h2d.col.Bounds;
 
     public function new(lvl: pr.Level, x: Int, y: Int, _isTemplateFlipped: Bool, dir: Int, heightCase: Null<Int> = 4) {
-        this.initChainRightSegments = false;
-        this.initChainLeftSegments = false;
-        this.aAcceleration = 0.5;
-        this.end = false;
-        this.hit = false;
-        this.triggered = false;
-        this.startWeightChainLenght = 1.5;
-        this.triggeredFromHero = false;
-        this.endHeroPull = false;
-        this.initialized = false;
         super(lvl, x, y);
         this.bRadius = 21.6;
         this.isTemplateFlipped = _isTemplateFlipped;
@@ -352,7 +340,7 @@ class Pulley extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "fixation", 0.5, 1.25, Const.DP_FOREGROUND, null, null, null);
@@ -542,7 +530,7 @@ class Pulley extends en.LevelTrap {
             if (hero2.onDirChange != null && hero2.dir != 1) {
                 hero2.onDirChange(1);
             }
-            hero2.dir = 1;
+            @:bypassAccessor hero2.dir = 1;
             pr.Game.ME.hero.startHoldPull();
         }
     }
@@ -1306,9 +1294,7 @@ class Pulley extends en.LevelTrap {
             }
         }
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.x = (this.cx + this.xr) * 24.0;
-        spr2.posChanged = true;
         spr2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         if (this.hit) {
             this.updateGlobalAlpha();
@@ -1546,23 +1532,17 @@ class Pulley extends en.LevelTrap {
             }
         }
         var gearLeft4: HSprite = this.gearLeft;
-        gearLeft4.posChanged = true;
         gearLeft4.x = (this.cx + this.xr) * 24.0 - 24.0;
         var gearLeft5: HSprite = this.gearLeft;
-        gearLeft5.posChanged = true;
         gearLeft5.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.offsetGearLeftY;
         var gearRight4: HSprite = this.gearRight;
-        gearRight4.posChanged = true;
         gearRight4.x = (this.cx + this.xr) * 24.0 + 24.0;
         var gearRight5: HSprite = this.gearRight;
-        gearRight5.posChanged = true;
         gearRight5.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.offsetGearRightY;
         if (this.wood != null) {
             var wood2: HSprite = this.wood;
-            wood2.posChanged = true;
             wood2.x = (this.cx + this.xr) * 24.0;
             var wood3: HSprite = this.wood;
-            wood3.posChanged = true;
             wood3.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 8.0;
         }
     }
@@ -1604,10 +1584,8 @@ class Pulley extends en.LevelTrap {
         if (this.endHeroPull == false) {
             this.aAcceleration += this.gravity / 24.0;
             var gearLeft2: HSprite = this.gearLeft;
-            gearLeft2.posChanged = true;
             gearLeft2.rotation += this.aAcceleration;
             var gearRight2: HSprite = this.gearRight;
-            gearRight2.posChanged = true;
             gearRight2.rotation += this.aAcceleration;
             if (!this.endHeroPull && this.triggeredFromHero) {
                 var hero2: en.Hero;
@@ -1662,11 +1640,9 @@ class Pulley extends en.LevelTrap {
             if (this.aAcceleration > 0.01) {
                 var gearLeft3: HSprite;
                 gearLeft3 = this.gearLeft;
-                gearLeft3.posChanged = true;
                 gearLeft3.rotation += this.aAcceleration;
                 var gearRight3: HSprite;
                 gearRight3 = this.gearRight;
-                gearRight3.posChanged = true;
                 gearRight3.rotation += this.aAcceleration;
             }
         }
@@ -1715,289 +1691,6 @@ class Pulley extends en.LevelTrap {
         return en.ltrap.Pulley.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.ltrap.Pulley.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var ang2: Float = this.ang;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), ang2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, ang2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var bRadius2: Float = this.bRadius;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), bRadius2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, bRadius2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var heightChainLeft2: Float = this.heightChainLeft;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), heightChainLeft2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, heightChainLeft2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var heightChainRight2: Float = this.heightChainRight;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), heightChainRight2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, heightChainRight2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        var maxLengthChain2: Float = this.maxLengthChain;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), maxLengthChain2);
-        } else {
-            var bytesAlignBuffer5: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer5.setF32(0, maxLengthChain2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-        __ctx.addKnownRef(this.triggerPlate);
-        var var142: Int = (this.initialized ? 1 : 0);
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-            (@:privateAccess out7.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out7.b);
-        var pos2: Int = (@:privateAccess out7.pos);
-        @:privateAccess out7.pos = pos2 + 1;
-        b2[pos2] = var142;
-        var heroXOnRope2: Float = this.heroXOnRope;
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-            (@:privateAccess out8.__expand(0));
-        }
-        if ((@:privateAccess out8.pos) & 3 == 0) {
-            (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), heroXOnRope2);
-        } else {
-            var bytesAlignBuffer6: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer6.setF32(0, heroXOnRope2);
-            ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out8.pos += 4;
-        var var179: Int = (this.isTemplateFlipped ? 1 : 0);
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-            (@:privateAccess out9.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out9.b);
-        var pos3: Int = (@:privateAccess out9.pos);
-        @:privateAccess out9.pos = pos3 + 1;
-        b3[pos3] = var179;
-        var var189: Int = (this.endHeroPull ? 1 : 0);
-        var out10: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-            (@:privateAccess out10.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out10.b);
-        var pos4: Int = (@:privateAccess out10.pos);
-        @:privateAccess out10.pos = pos4 + 1;
-        b4[pos4] = var189;
-        var var199: Int = (this.triggeredFromHero ? 1 : 0);
-        var out11: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-            (@:privateAccess out11.__expand(0));
-        }
-        var b5: hl.Bytes = (@:privateAccess out11.b);
-        var pos5: Int = (@:privateAccess out11.pos);
-        @:privateAccess out11.pos = pos5 + 1;
-        b5[pos5] = var199;
-        var directionPlacement2: Int = this.directionPlacement;
-        if (directionPlacement2 >= 0 && directionPlacement2 < 128) {
-            var out12: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                (@:privateAccess out12.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out12.b);
-            var pos6: Int = (@:privateAccess out12.pos);
-            @:privateAccess out12.pos = pos6 + 1;
-            b6[pos6] = directionPlacement2;
-        } else {
-            var out13: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                (@:privateAccess out13.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out13.b);
-            var pos7: Int = (@:privateAccess out13.pos);
-            @:privateAccess out13.pos = pos7 + 1;
-            b7[pos7] = 128;
-            var out14: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
-                (@:privateAccess out14.__expand(0));
-            }
-            (@:privateAccess out14.b).setI32((@:privateAccess out14.pos), directionPlacement2);
-            @:privateAccess out14.pos += 4;
-        }
-        var var239: Int = (this.triggered ? 1 : 0);
-        var out15: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
-            (@:privateAccess out15.__expand(0));
-        }
-        var b8: hl.Bytes = (@:privateAccess out15.b);
-        var pos8: Int = (@:privateAccess out15.pos);
-        @:privateAccess out15.pos = pos8 + 1;
-        b8[pos8] = var239;
-        var var249: Int = (this.end ? 1 : 0);
-        var out16: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-            (@:privateAccess out16.__expand(0));
-        }
-        var b9: hl.Bytes = (@:privateAccess out16.b);
-        var pos9: Int = (@:privateAccess out16.pos);
-        @:privateAccess out16.pos = pos9 + 1;
-        b9[pos9] = var249;
-        var ballId2: Int = this.ballId;
-        if (ballId2 >= 0 && ballId2 < 128) {
-            var out17: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
-                (@:privateAccess out17.__expand(0));
-            }
-            var b10: hl.Bytes = (@:privateAccess out17.b);
-            var pos10: Int = (@:privateAccess out17.pos);
-            @:privateAccess out17.pos = pos10 + 1;
-            b10[pos10] = ballId2;
-        } else {
-            var out18: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out18.pos) == (@:privateAccess out18.size)) {
-                (@:privateAccess out18.__expand(0));
-            }
-            var b11: hl.Bytes = (@:privateAccess out18.b);
-            var pos11: Int = (@:privateAccess out18.pos);
-            @:privateAccess out18.pos = pos11 + 1;
-            b11[pos11] = 128;
-            var out19: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out19.size) < (@:privateAccess out19.pos) + 4) {
-                (@:privateAccess out19.__expand(0));
-            }
-            (@:privateAccess out19.b).setI32((@:privateAccess out19.pos), ballId2);
-            @:privateAccess out19.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("ang");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("bRadius");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("heightChainLeft");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("heightChainRight");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("maxLengthChain");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("triggerPlate");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.PulleyAttachPoint"));
-        schema.fieldsNames.push("initialized");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("heroXOnRope");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("isTemplateFlipped");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("endHeroPull");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("triggeredFromHero");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("directionPlacement");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("triggered");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("end");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("ballId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.Pulley.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.initialized = false;
-        this.endHeroPull = false;
-        this.triggeredFromHero = false;
-        this.startWeightChainLenght = 1.5;
-        this.triggered = false;
-        this.hit = false;
-        this.end = false;
-        this.aAcceleration = 0.5;
-        this.initChainLeftSegments = false;
-        this.initChainRightSegments = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.ang = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.bRadius = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.heightChainLeft = float3;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.heightChainRight = float4;
-        var float5: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.maxLengthChain = float5;
-        this.triggerPlate = (cast __ctx.getRef(en.inter.PulleyAttachPoint, en.inter.PulleyAttachPoint.__clid) : en.inter.PulleyAttachPoint);
-        this.initialized = __ctx.input.get(__ctx.inPos++) != 0;
-        var float6: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.heroXOnRope = float6;
-        this.isTemplateFlipped = __ctx.input.get(__ctx.inPos++) != 0;
-        this.endHeroPull = __ctx.input.get(__ctx.inPos++) != 0;
-        this.triggeredFromHero = __ctx.input.get(__ctx.inPos++) != 0;
-        var var78: Int = __ctx.input.get(__ctx.inPos++);
-        if (var78 == 128) {
-            var78 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.directionPlacement = var78;
-        this.triggered = __ctx.input.get(__ctx.inPos++) != 0;
-        this.end = __ctx.input.get(__ctx.inPos++) != 0;
-        var var103: Int = __ctx.input.get(__ctx.inPos++);
-        if (var103 == 128) {
-            var103 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.ballId = var103;
-    }
 }
 
 class PulleyChain extends tool.Chain {

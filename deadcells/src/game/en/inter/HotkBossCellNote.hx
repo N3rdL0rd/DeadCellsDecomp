@@ -6,15 +6,13 @@ import libs.data.GetText;
 
 class HotkBossCellNote extends en.Interactive {
     public static var __eclids: Array<Int> = [45082, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.HotkBossCellNote);
-
     public function new(lvl: pr.Level, x: Int, y: Int, dir: Int) {
         super(lvl, x, y);
         var var6: Int = (dir >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var6) {
             this.onDirChange(var6);
         }
-        this.dir = var6;
+        @:bypassAccessor this.dir = var6;
     }
 
     public override function init(): Void {
@@ -60,25 +58,21 @@ class HotkBossCellNote extends en.Interactive {
         return en.inter.HotkBossCellNote.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.HotkBossCellNote.__clid;
+    @:generated public static function __anon_24131(): Void {
     }
 
-    public static function __anon_24131(): Void {
+    @:generated public static function __anon_24132(): Void {
     }
 
-    public static function __anon_24132(): Void {
+    @:generated public static function __anon_24136(): Void {
     }
 
-    public static function __anon_24136(): Void {
+    @:generated public static function __anon_24138(): Void {
     }
 
-    public static function __anon_24138(): Void {
+    @:generated public static function __anon_24140(): Void {
     }
 
-    public static function __anon_24140(): Void {
-    }
-
-    public static function __anon_24143(): Void {
+    @:generated public static function __anon_24143(): Void {
     }
 }

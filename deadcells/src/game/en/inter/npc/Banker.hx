@@ -6,22 +6,16 @@ import libs.Rand;
 import libs.RandDeck;
 import libs.data.GetText;
 class Banker extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.Banker);
-    public static var __eclids: Array<Int> = [37380, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [37380, 151, 47977, 38538];
 
-    public var headFlip: Bool;
-    public var speechId: Int;
-    public var doorSpeechId: Int;
-    public var onHoliday: Bool;
-    public var bankVisitCount: Null<Int>;
-    public var dropKeyOnCine: Bool;
+    public var headFlip: Bool = false;
+    @:s public var speechId: Int = 0;
+    @:s public var doorSpeechId: Int = 0;
+    @:s public var onHoliday: Bool = false;
+    @:s public var bankVisitCount: Null<Int>;
+    @:s public var dropKeyOnCine: Bool = false;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.dropKeyOnCine = false;
-        this.onHoliday = false;
-        this.doorSpeechId = 0;
-        this.speechId = 0;
-        this.headFlip = false;
         super.autoPlace(r, "banker", 1);
         var rnd: Rand = new Rand(pr.Game.ME.data.gameSeed);
         this.bankVisitCount = pr.Game.ME.getBiomeVisitCount("Bank");
@@ -49,7 +43,7 @@ class Banker extends en.inter.Npc {
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
-        this.dir = 1;
+        @:bypassAccessor this.dir = 1;
         super.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 + 3.0);
     }
 
@@ -117,7 +111,7 @@ class Banker extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.CdInst;
+                        var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
                         var var18: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -146,7 +140,7 @@ class Banker extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.CdInst;
+                        var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
                         var var100: Float;
                         if (get4 == null) {
@@ -168,7 +162,7 @@ class Banker extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.CdInst;
+                        var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
                         var var156: Float;
                         if (get6 == null) {
@@ -190,7 +184,7 @@ class Banker extends en.inter.Npc {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var get8: tool.Cooldown.CdInst;
+                        var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
                         var var212: Float;
                         if (get8 == null) {
@@ -212,7 +206,7 @@ class Banker extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.CdInst;
+                        var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
                         var var21: Float;
                         if (get2 == null) {
@@ -241,190 +235,6 @@ class Banker extends en.inter.Npc {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.npc.Banker.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var speechId2: Int = this.speechId;
-        if (speechId2 >= 0 && speechId2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = speechId2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), speechId2);
-            @:privateAccess out4.pos += 4;
-        }
-        var doorSpeechId2: Int = this.doorSpeechId;
-        if (doorSpeechId2 >= 0 && doorSpeechId2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = doorSpeechId2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), doorSpeechId2);
-            @:privateAccess out7.pos += 4;
-        }
-        var var67: Int = (this.onHoliday ? 1 : 0);
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-            (@:privateAccess out8.__expand(0));
-        }
-        var b6: hl.Bytes = (@:privateAccess out8.b);
-        var pos6: Int = (@:privateAccess out8.pos);
-        @:privateAccess out8.pos = pos6 + 1;
-        b6[pos6] = var67;
-        if (this.bankVisitCount == null) {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out9.b);
-            var pos7: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos7 + 1;
-            b7[pos7] = 0;
-        } else {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out10.b);
-            var pos8: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos8 + 1;
-            b8[pos8] = 1;
-            var bankVisitCount2: Int = cast(this.bankVisitCount, Int);
-            if (bankVisitCount2 >= 0 && bankVisitCount2 < 128) {
-                var out11: haxe.io.BytesBuffer;
-                out11 = __ctx.out;
-                if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                    (@:privateAccess out11.__expand(0));
-                }
-                var b9: hl.Bytes;
-                b9 = (@:privateAccess out11.b);
-                var pos9: Int;
-                pos9 = (@:privateAccess out11.pos);
-                @:privateAccess out11.pos = pos9 + 1;
-                b9[pos9] = bankVisitCount2;
-            } else {
-                var out12: haxe.io.BytesBuffer;
-                out12 = __ctx.out;
-                if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                    (@:privateAccess out12.__expand(0));
-                }
-                var b10: hl.Bytes;
-                b10 = (@:privateAccess out12.b);
-                var pos10: Int;
-                pos10 = (@:privateAccess out12.pos);
-                @:privateAccess out12.pos = pos10 + 1;
-                b10[pos10] = 128;
-                var out13: haxe.io.BytesBuffer;
-                out13 = __ctx.out;
-                if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-                    (@:privateAccess out13.__expand(0));
-                }
-                (@:privateAccess out13.b).setI32((@:privateAccess out13.pos), bankVisitCount2);
-                @:privateAccess out13.pos += 4;
-            }
-        }
-        var var127: Int = (this.dropKeyOnCine ? 1 : 0);
-        var out14: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-            (@:privateAccess out14.__expand(0));
-        }
-        var b11: hl.Bytes = (@:privateAccess out14.b);
-        var pos11: Int = (@:privateAccess out14.pos);
-        @:privateAccess out14.pos = pos11 + 1;
-        b11[pos11] = var127;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("speechId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("doorSpeechId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("onHoliday");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("bankVisitCount");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)));
-        schema.fieldsNames.push("dropKeyOnCine");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.npc.Banker.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.headFlip = false;
-        this.speechId = 0;
-        this.doorSpeechId = 0;
-        this.onHoliday = false;
-        this.dropKeyOnCine = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var12: Int = __ctx.input.get(__ctx.inPos++);
-        if (var12 == 128) {
-            var12 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.speechId = var12;
-        var var23: Int = __ctx.input.get(__ctx.inPos++);
-        if (var23 == 128) {
-            var23 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.doorSpeechId = var23;
-        this.onHoliday = __ctx.input.get(__ctx.inPos++) != 0;
-        var get2: Int = __ctx.input.get(__ctx.inPos++);
-        if (get2 == 0) {
-            this.bankVisitCount = null;
-        } else {
-            var var46: Int = __ctx.input.get(__ctx.inPos++);
-            if (var46 == 128) {
-                var46 = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            this.bankVisitCount = var46;
-        }
-        this.dropKeyOnCine = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -9,8 +9,7 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpritePivot;
 
 class Billboard extends en.inter.Exit {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.exit.Billboard);
-    public static var __eclids: Array<Int> = [44673, 52268, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [44673, 52268, 47977, 38538];
 
     public var lanternA: HSpriteBE;
     public var lanternB: HSpriteBE;
@@ -23,7 +22,7 @@ class Billboard extends en.inter.Exit {
             if (this.onDirChange != null && this.dir != var13) {
                 this.onDirChange(var13);
             }
-            this.dir = var13;
+            @:bypassAccessor this.dir = var13;
         }
     }
 
@@ -240,10 +239,6 @@ class Billboard extends en.inter.Exit {
 
     public override function startExitCinematic(hero: en.Hero): Void {
         new ExitLevelWalk(this._level.game, hero, this, this.destLevel);
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.exit.Billboard.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

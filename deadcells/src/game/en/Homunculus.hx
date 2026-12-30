@@ -51,25 +51,23 @@ class Homunculus extends Entity {
             }
         }
     }
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.Homunculus);
-
-    public var forCinematic: Bool;
-    public var attachedToHero: Bool;
-    public var frameWalkSpd: Float;
-    public var frameClimbSpeed: Float;
-    public var moveCos: Float;
-    public var accelFactor: Float;
-    public var jumpExtra: Int;
-    public var wallClimbing: Bool;
-    public var rotation: Float;
-    public var color: Int;
-    public var hasMoveSounds: Bool;
-    public var victim: en.Mob;
-    public var grabbed: Entity;
-    public var item: Entity;
-    public var ignoredItem: Entity;
+    @:s public var forCinematic: Bool;
+    @:s public var attachedToHero: Bool;
+    @:s public var frameWalkSpd: Float = 0.0;
+    @:s public var frameClimbSpeed: Float = 0.0;
+    @:s public var moveCos: Float = 0.0;
+    @:s public var accelFactor: Float = 0.0;
+    @:s public var jumpExtra: Int = 0;
+    @:s public var wallClimbing: Bool = false;
+    @:s public var rotation: Float;
+    @:s public var color: Int;
+    @:s public var hasMoveSounds: Bool;
+    @:s public var victim: en.Mob;
+    @:s public var grabbed: Entity;
+    @:s public var item: Entity;
+    @:s public var ignoredItem: Entity;
     public var focused: en.Interactive;
-    public var sourceSkill: tool.mainSkills.Homunculus;
+    @:s public var sourceSkill: tool.mainSkills.Homunculus;
     public var controller: tool.Controller.ControllerAccess;
     public var backParts: Array<HSprite>;
     public var parts: Array<HSprite>;
@@ -85,12 +83,6 @@ class Homunculus extends Entity {
     public var oldPos: tool.CPoint;
 
     public function new(lvl: pr.Level, x: Int, y: Int, forCinematic: Bool, attachedToHero: Bool, sourceSkill: tool.mainSkills.Homunculus) {
-        this.wallClimbing = false;
-        this.jumpExtra = 0;
-        this.accelFactor = 0.0;
-        this.moveCos = 0.0;
-        this.frameClimbSpeed = 0.0;
-        this.frameWalkSpd = 0.0;
         super(lvl, x, y);
         this.sourceSkill = sourceSkill;
         this.attachedToHero = attachedToHero;
@@ -124,7 +116,7 @@ class Homunculus extends Entity {
         this.isAlwaysUpdated = true;
     }
 
-    public static var __eclids: Array<Int> = [17969, 38538];
+    @:generated public static var __eclids: Array<Int> = [17969, 38538];
 
     public override function init(): Void {
         super.init();
@@ -161,7 +153,7 @@ class Homunculus extends Entity {
             var var30: Null<Float>;
             var30 = 0.9;
             var rtSpriteSmooth38: Null<Bool> = null;
-            var rtSpriteParent38: h2d.Object<Dynamic> = null;
+            var rtSpriteParent38: h2d.Object = null;
             if (var30 == null) {
                 var30 = 0.0;
             }
@@ -211,7 +203,7 @@ class Homunculus extends Entity {
             var var142: Null<Float>;
             var142 = 0.9;
             var rtSpriteSmooth86: Null<Bool> = null;
-            var rtSpriteParent86: h2d.Object<Dynamic> = null;
+            var rtSpriteParent86: h2d.Object = null;
             if (var142 == null) {
                 var142 = 0.0;
             }
@@ -256,7 +248,7 @@ class Homunculus extends Entity {
         var var205: Null<Float> = 0.5;
         var var207: Null<Float> = 0.5;
         var rtSpriteSmooth128: Null<Bool> = null;
-        var rtSpriteParent128: h2d.Object<Dynamic> = null;
+        var rtSpriteParent128: h2d.Object = null;
         if (var207 == null) {
             var207 = 0.0;
         }
@@ -280,7 +272,6 @@ class Homunculus extends Entity {
         }
         this.eye = hSprite;
         var eye2: HSprite = this.eye;
-        eye2.posChanged = true;
         eye2.rotation = 1.57;
         var eyeColor: h3d.Vector = this.eye.color;
         var var231: Null<Float> = 1.0;
@@ -293,9 +284,7 @@ class Homunculus extends Entity {
         eyeColor.z = (var240 & 255) / 255.0;
         eyeColor.w = (var240 >>> 24) / 255.0;
         var eye3: HSprite = this.eye;
-        eye3.posChanged = true;
         eye3.x = (this.cx + this.xr) * 24.0;
-        eye3.posChanged = true;
         eye3.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         this._level.scroller.addChildAt(this.eye, layer);
         var assetsFx2: SpriteLib = Assets.fx;
@@ -351,28 +340,20 @@ class Homunculus extends Entity {
             return;
         }
         var fxSb2: HSpriteBatch = this.fxSb;
-        fxSb2.posChanged = true;
         fxSb2.x = this.spr.x;
-        fxSb2.posChanged = true;
         fxSb2.y = this.spr.y;
         var eye2: HSprite = this.eye;
-        eye2.posChanged = true;
         eye2.x = this.spr.x;
-        eye2.posChanged = true;
         eye2.y = this.spr.y;
         var parts2: Array<HSprite> = cast this.parts;
         var p: HSprite = null;
         for (p_it in parts2) {
             p = p_it;
-            p.posChanged = true;
             p.x = this.spr.x;
-            p.posChanged = true;
             p.y = this.spr.y;
         }
         for (p in this.backParts) {
-            p.posChanged = true;
             p.x = this.spr.x;
-            p.posChanged = true;
             p.y = this.spr.y;
         }
     }
@@ -408,7 +389,7 @@ class Homunculus extends Entity {
         this._level.scroller.addChildAt(this.eye, layer);
     }
 
-    public override function setSpriteParent(parent: h2d.Object<Dynamic>): Void {
+    public override function setSpriteParent(parent: h2d.Object): Void {
         super.setSpriteParent(parent);
         var p: HSprite = null;
         for (p_it in this.backParts) {
@@ -477,7 +458,7 @@ class Homunculus extends Entity {
         if (this.onDirChange != null && this.dir != var2) {
             this.onDirChange(var2);
         }
-        this.dir = var2;
+        @:bypassAccessor this.dir = var2;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1170210816, 0.2 * this.cd.baseFps, false);
     }
@@ -753,7 +734,7 @@ class Homunculus extends Entity {
                     {var face=-1;                if (this.onDirChange != null && this.dir != face) {
                             this.onDirChange(face);
                         }
-                        this.dir = face;}
+                        @:bypassAccessor this.dir = face;}
                     var controller3: tool.Controller.ControllerAccess = this.controller;
                     var var341: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                     var movementSticks2: Array<Int> = controller3.getMovementSticks(null);
@@ -772,7 +753,7 @@ class Homunculus extends Entity {
                         {var face=1;                if (this.onDirChange != null && this.dir != face) {
                                 this.onDirChange(face);
                             }
-                            this.dir = face;}
+                            @:bypassAccessor this.dir = face;}
                         var controller4: tool.Controller.ControllerAccess = this.controller;
                         var var747: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
                         var movementSticks4: Array<Int> = controller4.getMovementSticks(null);
@@ -874,7 +855,7 @@ class Homunculus extends Entity {
                             if (host.onDirChange != null && host.dir != var1810) {
                                 host.onDirChange(var1810);
                             }
-                            host.dir = var1810;
+                            @:bypassAccessor host.dir = var1810;
                         }
                         this.accelFactor = 1.0;
                     }
@@ -1445,35 +1426,35 @@ class Homunculus extends Entity {
         if (this.wallClimbing) {
             var spr2: HSprite = this.spr;
             spr2.posChanged = true;
-            spr2.x += 5 * this.dir;
+            @:bypassAccessor spr2.x += 5 * this.dir;
         }
         {    var eye2: HSprite = this.eye;
             var deltax=eye2.x+(this.spr.x + this.dir * (this.dx + this.bdx != 0.0 ? 6 : 3) + Math.cos(pr.Game.ME.ftime * 0.052) * 2.0-this.eye.x)*0.6;
             eye2.posChanged = true;
-            eye2.x=deltax;}
+            @:bypassAccessor eye2.x=deltax;}
         {    var eye3: HSprite = this.eye;
             var deltay=eye3.y+(this.spr.y - 9.0 + Math.sin(pr.Game.ME.ftime * 0.07)-this.eye.y)*0.8;
             eye3.posChanged = true;
-            eye3.y=deltay;}
+            @:bypassAccessor eye3.y=deltay;}
         {    var eye4: HSprite = this.eye;
             var eyeX: Float = Std.int(this.eye.x);
             eye4.posChanged = true;
-            eye4.x = eyeX;}
+            @:bypassAccessor eye4.x = eyeX;}
         {    var eye5: HSprite = this.eye;
             var eyeY: Float = Std.int(this.eye.y);
             eye5.posChanged = true;
-            eye5.y = eyeY;}
+            @:bypassAccessor eye5.y = eyeY;}
         this.eye.set_visible(this.visible && this.bodyScale >= 0.75);
         var fxSb2: HSpriteBatch = this.fxSb;
         fxSb2.posChanged = true;
-        fxSb2.x = this.eye.x;
+        @:bypassAccessor fxSb2.x = this.eye.x;
         fxSb2.posChanged = true;
-        fxSb2.y = this.eye.y;
+        @:bypassAccessor fxSb2.y = this.eye.y;
         this.fxSb.set_visible(this.visible && this.bodyScale >= 0.75);
         if (this.wallClimbing) {
             var eye6: HSprite = this.eye;
             eye6.posChanged = true;
-            eye6.x += 5 * -this.dir;
+            @:bypassAccessor eye6.x += 5 * -this.dir;
         }
         var var30: Bool;
         if (this.visible) {
@@ -1718,9 +1699,9 @@ class Homunculus extends Entity {
             cd6._unsetK(1908408320);
         }
         if (this.wallClimbing) {
-            this.rotation+=(this.dy+this.bdy)*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.))*super.get_tmod();
+            @:bypassAccessor this.rotation+=(this.dy+this.bdy)*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.))*super.get_tmod();
         } else {
-            this.rotation+=((this.dx+this.bdx)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)+(this.dy+this.bdy)*0.4)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.))*super.get_tmod();
+            @:bypassAccessor this.rotation+=((this.dx+this.bdx)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)+(this.dy+this.bdy)*0.4)*(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?1.:0.5)*(this.forCinematic?(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.75+0.25*Math.cos(this.moveCos*0.4):1.):(this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }))?0.9+0.1*Math.cos(this.moveCos*0.4):1.))*super.get_tmod();
         }
         var pcx=0;var pcy=0;    for (i in 0...this.parts.length) {
             var a=this.rotation+6.28*i/this.parts.length;var var1077:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));var1077=!ground;}else var1077=false;var fallStretch=var1077&&this.bodyScale>=0.9;
@@ -1765,20 +1746,20 @@ class Homunculus extends Entity {
             var e1X: Float = e1.x;
             var e1X2: Float = e1.x;
             var var1216: Float = tx - e1X;
-            e1.x = e1X + var1216 * 0.75;
+            @:bypassAccessor e1.x = e1X + var1216 * 0.75;
             e1.posChanged = true;
             var e1Y: Float = e1.y;
             var e1Y2: Float = e1.y;
             var var1223: Float = ty - e1Y;
-            e1.y = e1Y + var1223 * 0.75;
+            @:bypassAccessor e1.y = e1Y + var1223 * 0.75;
             var bodyScale4: Float = this.bodyScale;
             var scaleFactor=bodyScale4 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 0.9));
             e1.posChanged = true;
-            e1.scaleX=scaleFactor;
+            @:bypassAccessor e1.scaleX=scaleFactor;
             var bodyScale5: Float = this.bodyScale;
             var sc=1.0+0.3*Math.sin(pr.Game.ME.ftime * 0.042 + i * 1.2);
             e1.posChanged = true;
-            e1.scaleY=bodyScale5*(sc+(!fallStretch?0.:0.2));
+            @:bypassAccessor e1.scaleY=bodyScale5*(sc+(!fallStretch?0.:0.2));
             var e2: HSprite = this.backParts[i];
             e2.set_visible(this.visible);
             var spr3: HSprite = this.spr;
@@ -1822,20 +1803,20 @@ class Homunculus extends Entity {
             var e2X: Float = e2.x;
             var e2X2: Float = e2.x;
             var var1398: Float = tx1 - e2X;
-            e2.x = e2X + var1398 * 0.75;
+            @:bypassAccessor e2.x = e2X + var1398 * 0.75;
             e2.posChanged = true;
             var e2Y: Float = e2.y;
             var e2Y2: Float = e2.y;
             var var1405: Float = ty1 - e2Y;
-            e2.y = e2Y + var1405 * 0.75;
+            @:bypassAccessor e2.y = e2Y + var1405 * 0.75;
             var bodyScale8: Float = this.bodyScale;
             var scaleFactor=bodyScale8 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 1.7));
             e2.posChanged = true;
-            e2.scaleX=scaleFactor;
+            @:bypassAccessor e2.scaleX=scaleFactor;
             var bodyScale9: Float = this.bodyScale;
             var sc=1.0+0.3*Math.sin(pr.Game.ME.ftime * 0.042 + i * 0.7);
             e2.posChanged = true;
-            e2.scaleY=bodyScale9*(sc+(!fallStretch?0.:0.2));
+            @:bypassAccessor e2.scaleY=bodyScale9*(sc+(!fallStretch?0.:0.2));
         }
         if (this.eye.visible && !this.cd._hasSetF(1910505472, 0.02*this.cd.baseFps, false)) {
             var p: HParticle = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
@@ -1850,11 +1831,11 @@ class Homunculus extends Entity {
             var var1568: Float = var1561 + ((((13049661 : UInt) & 255) : UInt) - var1561) * rtChannelWeight1374;
             p.b = Std.int((var1568 > 0.0 ? var1568 + 0.5 : (var1568 < 0.0 ? var1568 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
-            p.scaleX=p.scaleY=1.0+Math.random();
+            @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.0+Math.random();
             p.gy = -(0.02 + Math.random() * 0.06999999999999999);
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.9;
-            p.rotation = Math.random() * 6.28;
+            @:bypassAccessor p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.97;
             p.set_lifeS(0.2 + Math.random() * 0.3);
             p = this.pool.alloc(this.fxSb, this._level.fx.makeFxTile(Assets.fx.getTile("fxDotWhite"), null), Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 1.6 * (Std.random(2) * 2 - 1) + 3.0, (null : { var __alloc: Int; }), null);
@@ -1869,11 +1850,11 @@ class Homunculus extends Entity {
             var var1714: Float = var1707 + ((((13049661 : UInt) & 255) : UInt) - var1707) * rtChannelWeight1393;
             p.b = Std.int((var1714 > 0.0 ? var1714 + 0.5 : (var1714 < 0.0 ? var1714 - 0.5 : 0.0))) / 255.0;
             p.setFadeS(0.2 + Math.random() * 0.2, 0.1, 0.5);
-            p.scaleX=p.scaleY=1.0+Math.random();
+            @:bypassAccessor p.scaleX=@:bypassAccessor p.scaleY=1.0+Math.random();
             p.gy = -(0.02 + Math.random() * 0.06999999999999999);
             p.dr = Math.random() * 0.1 * (Std.random(2) * 2 - 1);
             p.frictX = p.frictY = 0.9;
-            p.rotation = Math.random() * 6.28;
+            @:bypassAccessor p.rotation = Math.random() * 6.28;
             p.scaleMul = 0.97;
             p.set_lifeS(0.2 + Math.random() * 0.3);
         }
@@ -2397,9 +2378,7 @@ class Homunculus extends Entity {
             var eSpr: HSprite = e.spr;
             var targetSprPosX: Float = e.get_targetSprPosX();
             var targetSprPosY: Float = e.get_targetSprPosY();
-            eSpr.posChanged = true;
             eSpr.x = targetSprPosX;
-            eSpr.posChanged = true;
             eSpr.y = targetSprPosY;
         }
     }
@@ -3569,260 +3548,6 @@ class Homunculus extends Entity {
         if (k == "holdJumpLock") {
             this.isHoldJumpLock = false;
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.Homunculus.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.forCinematic ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var23: Int = (this.attachedToHero ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var23;
-        var frameWalkSpd2: Float = this.frameWalkSpd;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), frameWalkSpd2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, frameWalkSpd2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var frameClimbSpeed2: Float = this.frameClimbSpeed;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), frameClimbSpeed2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, frameClimbSpeed2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        var moveCos2: Float = this.moveCos;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), moveCos2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, moveCos2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-        var accelFactor2: Float = this.accelFactor;
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-            (@:privateAccess out7.__expand(0));
-        }
-        if ((@:privateAccess out7.pos) & 3 == 0) {
-            (@:privateAccess out7.b).setF32((@:privateAccess out7.pos), accelFactor2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, accelFactor2);
-            ((@:privateAccess out7.b)).blit((@:privateAccess out7.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out7.pos += 4;
-        var jumpExtra2: Int = this.jumpExtra;
-        if (jumpExtra2 >= 0 && jumpExtra2 < 128) {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out8.b);
-            var pos4: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos4 + 1;
-            b4[pos4] = jumpExtra2;
-        } else {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out9.b);
-            var pos5: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                (@:privateAccess out10.__expand(0));
-            }
-            (@:privateAccess out10.b).setI32((@:privateAccess out10.pos), jumpExtra2);
-            @:privateAccess out10.pos += 4;
-        }
-        var var167: Int = (this.wallClimbing ? 1 : 0);
-        var out11: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-            (@:privateAccess out11.__expand(0));
-        }
-        var b6: hl.Bytes = (@:privateAccess out11.b);
-        var pos6: Int = (@:privateAccess out11.pos);
-        @:privateAccess out11.pos = pos6 + 1;
-        b6[pos6] = var167;
-        var rotation2: Float = this.rotation;
-        var out12: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-            (@:privateAccess out12.__expand(0));
-        }
-        if ((@:privateAccess out12.pos) & 3 == 0) {
-            (@:privateAccess out12.b).setF32((@:privateAccess out12.pos), rotation2);
-        } else {
-            var bytesAlignBuffer5: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer5.setF32(0, rotation2);
-            ((@:privateAccess out12.b)).blit((@:privateAccess out12.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out12.pos += 4;
-        var color2: Int = this.color;
-        if (color2 >= 0 && color2 < 128) {
-            var out13: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                (@:privateAccess out13.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out13.b);
-            var pos7: Int = (@:privateAccess out13.pos);
-            @:privateAccess out13.pos = pos7 + 1;
-            b7[pos7] = color2;
-        } else {
-            var out14: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                (@:privateAccess out14.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out14.b);
-            var pos8: Int = (@:privateAccess out14.pos);
-            @:privateAccess out14.pos = pos8 + 1;
-            b8[pos8] = 128;
-            var out15: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
-                (@:privateAccess out15.__expand(0));
-            }
-            (@:privateAccess out15.b).setI32((@:privateAccess out15.pos), color2);
-            @:privateAccess out15.pos += 4;
-        }
-        var var235: Int = (this.hasMoveSounds ? 1 : 0);
-        var out16: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-            (@:privateAccess out16.__expand(0));
-        }
-        var b9: hl.Bytes = (@:privateAccess out16.b);
-        var pos9: Int = (@:privateAccess out16.pos);
-        @:privateAccess out16.pos = pos9 + 1;
-        b9[pos9] = var235;
-        __ctx.addKnownRef(this.victim);
-        __ctx.addKnownRef(this.grabbed);
-        __ctx.addKnownRef(this.item);
-        __ctx.addKnownRef(this.ignoredItem);
-        __ctx.addKnownRef(this.sourceSkill);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("forCinematic");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("attachedToHero");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("frameWalkSpd");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("frameClimbSpeed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("moveCos");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("accelFactor");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("jumpExtra");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("wallClimbing");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("rotation");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("color");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("hasMoveSounds");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("victim");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.Mob"));
-        schema.fieldsNames.push("grabbed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("Entity"));
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("Entity"));
-        schema.fieldsNames.push("ignoredItem");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("Entity"));
-        schema.fieldsNames.push("sourceSkill");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.mainSkills.Homunculus"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.Homunculus.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.frameWalkSpd = 0.0;
-        this.frameClimbSpeed = 0.0;
-        this.moveCos = 0.0;
-        this.accelFactor = 0.0;
-        this.jumpExtra = 0;
-        this.wallClimbing = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.forCinematic = __ctx.input.get(__ctx.inPos++) != 0;
-        this.attachedToHero = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.frameWalkSpd = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.frameClimbSpeed = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.moveCos = float3;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.accelFactor = float4;
-        var var58: Int = __ctx.input.get(__ctx.inPos++);
-        if (var58 == 128) {
-            var58 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.jumpExtra = var58;
-        this.wallClimbing = __ctx.input.get(__ctx.inPos++) != 0;
-        var float5: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.rotation = float5;
-        var var81: Int = __ctx.input.get(__ctx.inPos++);
-        if (var81 == 128) {
-            var81 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.color = var81;
-        this.hasMoveSounds = __ctx.input.get(__ctx.inPos++) != 0;
-        this.victim = (cast __ctx.getRef(en.Mob, en.Mob.__clid) : en.Mob);
-        this.grabbed = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-        this.item = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-        this.ignoredItem = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-        this.sourceSkill = (cast __ctx.getRef(tool.mainSkills.Homunculus, tool.mainSkills.Homunculus.__clid) : tool.mainSkills.Homunculus);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

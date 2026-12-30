@@ -88,7 +88,7 @@ class AlucardAfterClockTowerWithoutDoor extends GameCinematic {
         if (npc.onDirChange != null && npc.dir != 1) {
             npc.onDirChange(1);
         }
-        npc.dir = 1;
+        @:bypassAccessor npc.dir = 1;
     }, 0, null);
         this.cm.__add(function(): Void {
 

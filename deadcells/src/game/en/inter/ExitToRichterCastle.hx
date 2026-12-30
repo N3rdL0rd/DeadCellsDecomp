@@ -7,8 +7,6 @@ import ui.LightTip;
 
 class ExitToRichterCastle extends en.Interactive {
     public static var __eclids: Array<Int> = [39083, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ExitToRichterCastle);
-
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         super.disableAllPhysics();
@@ -159,9 +157,5 @@ class ExitToRichterCastle extends en.Interactive {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ExitToRichterCastle.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.ExitToRichterCastle.__clid;
     }
 }

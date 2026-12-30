@@ -53,7 +53,7 @@ class NunchuckPanIntro extends GameCinematic {
         if (smallShroom2.onDirChange != null && smallShroom2.dir != var24) {
             smallShroom2.onDirChange(var24);
         }
-        smallShroom2.dir = var24;
+        @:bypassAccessor smallShroom2.dir = var24;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {

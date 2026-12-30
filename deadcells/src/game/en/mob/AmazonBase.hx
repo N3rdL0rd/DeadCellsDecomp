@@ -27,67 +27,42 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
     }
 
     public static var __eclids: Array<Int> = [31269, 32068, 38538];
-    public var tpAwayFromHeroBool: Bool;
-    public var manager: en.AmazonManager;
-    public var teleportTo: tool.CPoint;
-    public var spinning: Bool;
-    public var dashPhase: Bool;
-    public var currentBossRoom: Room;
-    public var playingDelayTpAction: Bool;
+    @:s public var tpAwayFromHeroBool: Bool = false;
+    @:s public var manager: en.AmazonManager;
+    @:s public var teleportTo: tool.CPoint;
+    @:s public var spinning: Bool = false;
+    @:s public var dashPhase: Bool = false;
+    @:s public var currentBossRoom: Room = null;
+    @:s public var playingDelayTpAction: Bool = false;
     public var sisters: Array<Entity>;
-    public var didTriggerDoor: Bool;
-    public var inFirstBossFight: Bool;
-    public var inSecondBossFight: Bool;
-    public var inThirdBossFight: Bool;
-    public var didIntroduce: Bool;
-    public var nextIsTPBool: Bool;
-    public var endBossFightBool: Bool;
-    public var onWall: Bool;
-    public var hasFight: Bool;
-    public var waitTimeDesync: Float;
+    @:s public var didTriggerDoor: Bool = false;
+    @:s public var inFirstBossFight: Bool = false;
+    @:s public var inSecondBossFight: Bool = false;
+    @:s public var inThirdBossFight: Bool = false;
+    @:s public var didIntroduce: Bool = false;
+    @:s public var nextIsTPBool: Bool = false;
+    @:s public var endBossFightBool: Bool = false;
+    @:s public var onWall: Bool = false;
+    @:s public var hasFight: Bool = false;
+    @:s public var waitTimeDesync: Float = 0.0;
     public var teleJump: tool.skill.mobSkill.TeleJump;
-    public var currentSkill: Int;
-    public var invicibleOutsideBossRoom: Bool;
-    public var hasDotsResistance: Bool;
-    public var fatalFallsMarker: Array<tool.CRect>;
-    public var chaseFleeingLife: Float;
-    public var chaseLifeCap: Float;
-    public var fledChase: Bool;
-    public var playingPotionAnim: Bool;
-    public var playingDeathAnim: Bool;
-    public var bossRushModifiers: { var enabled: Bool; var modifiersEnabled: Bool; };
+    @:s public var currentSkill: Int = -100;
+    @:s public var invicibleOutsideBossRoom: Bool = false;
+    @:s public var hasDotsResistance: Bool = false;
+    public var fatalFallsMarker: Array<tool.CRect> = null;
+    public var chaseFleeingLife: Float = 0.6;
+    public var chaseLifeCap: Float = 0.4;
+    @:s public var fledChase: Bool;
+    @:s public var playingPotionAnim: Bool = false;
+    @:s public var playingDeathAnim: Bool = false;
+    @:s public var bossRushModifiers: { var enabled: Bool; var modifiersEnabled: Bool; };
 
     public function new(lvl: pr.Level, x: Int, y: Int, k: String, dmgTier: Int, lifeTier: Int, revealImmediatly: Bool) {
-        this.playingDeathAnim = false;
-        this.playingPotionAnim = false;
-        this.chaseLifeCap = 0.4;
-        this.chaseFleeingLife = 0.6;
-        this.fatalFallsMarker = null;
-        this.hasDotsResistance = false;
-        this.invicibleOutsideBossRoom = false;
-        this.currentSkill = -100;
-        this.waitTimeDesync = 0.0;
-        this.hasFight = false;
-        this.onWall = false;
-        this.endBossFightBool = false;
-        this.nextIsTPBool = false;
-        this.didIntroduce = false;
-        this.inThirdBossFight = false;
-        this.inSecondBossFight = false;
-        this.inFirstBossFight = false;
-        this.didTriggerDoor = false;
-        this.playingDelayTpAction = false;
-        this.currentBossRoom = null;
-        this.dashPhase = false;
-        this.spinning = false;
-        this.tpAwayFromHeroBool = false;
         super(lvl, x, y, k, dmgTier, lifeTier);
         this.manager = (pr.Level.inlineL41(this._level.entitiesByClass, 26020) : Array<en.AmazonManager>)[0];
         this.lootDropDelay = 1.0;
         this.bossRushModifiers = { enabled: false, modifiersEnabled: true };
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.AmazonBase);
 
     public function get_inBossFight(): Bool {
         if (!this.inFirstBossFight && !this.inSecondBossFight) {
@@ -627,13 +602,10 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
 
     public function addAfterImage(x: Float, y: Float, dir: Float): Void {
         var managerAfterImageAmazon2: HSprite = this.manager.afterImageAmazon;
-        managerAfterImageAmazon2.posChanged = true;
         managerAfterImageAmazon2.scaleX = dir;
         this.manager.afterImageAmazon.alpha = 1.0;
         var managerAfterImageAmazon3: HSprite = this.manager.afterImageAmazon;
-        managerAfterImageAmazon3.posChanged = true;
         managerAfterImageAmazon3.x = x;
-        managerAfterImageAmazon3.posChanged = true;
         managerAfterImageAmazon3.y = y;
         var managerTw: Tweenie = this.manager.tw;
         var _tween: Tween = managerTw.create_(function(): Dynamic {
@@ -649,7 +621,6 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
 
         _tween = managerTw2.create_(function(): Dynamic { return this.manager.afterImageAmazon.x; }, function(_setV: Dynamic) {
         var managerAfterImageAmazon: HSprite = this.manager.afterImageAmazon;
-        managerAfterImageAmazon.posChanged = true;
         managerAfterImageAmazon.x = cast(_setV, Float);
     }, null, this.manager.afterImageAmazon.x + 60.0 * dir, TType.TEaseOut, 200.0);
         var managerTw3: Tweenie = this.manager.tw;
@@ -660,7 +631,6 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
 
         _tween = managerTw3.create_(function(): Dynamic { return this.manager.afterImageAmazon.y; }, function(_setV: Dynamic) {
         var managerAfterImageAmazon: HSprite = this.manager.afterImageAmazon;
-        managerAfterImageAmazon.posChanged = true;
         managerAfterImageAmazon.y = cast(_setV, Float);
     }, null, this.manager.afterImageAmazon.y + 60.0, TType.TEaseOut, 200.0);
     }
@@ -1348,7 +1318,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function applyBossRushModifier(bossRushProps: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void {
+    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
         this.bossRushModifiers.enabled = true;
         super.initLife(this.maxLife * tool.bossRush.BossRushMode.getBossLifePrctModifier(), null);
     }
@@ -1423,408 +1393,4 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
         return en.mob.AmazonBase.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.AmazonBase.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.tpAwayFromHeroBool ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        __ctx.addKnownRef(this.manager);
-        __ctx.addKnownRef(this.teleportTo);
-        var var26: Int = (this.spinning ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var26;
-        var var36: Int = (this.dashPhase ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out4.b);
-        var pos4: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos4 + 1;
-        b4[pos4] = var36;
-        __ctx.addKnownRef(this.currentBossRoom);
-        var var47: Int = (this.playingDelayTpAction ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b5: hl.Bytes = (@:privateAccess out5.b);
-        var pos5: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos5 + 1;
-        b5[pos5] = var47;
-        var var57: Int = (this.didTriggerDoor ? 1 : 0);
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-            (@:privateAccess out6.__expand(0));
-        }
-        var b6: hl.Bytes = (@:privateAccess out6.b);
-        var pos6: Int = (@:privateAccess out6.pos);
-        @:privateAccess out6.pos = pos6 + 1;
-        b6[pos6] = var57;
-        var var67: Int = (this.inFirstBossFight ? 1 : 0);
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-            (@:privateAccess out7.__expand(0));
-        }
-        var b7: hl.Bytes = (@:privateAccess out7.b);
-        var pos7: Int = (@:privateAccess out7.pos);
-        @:privateAccess out7.pos = pos7 + 1;
-        b7[pos7] = var67;
-        var var77: Int = (this.inSecondBossFight ? 1 : 0);
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-            (@:privateAccess out8.__expand(0));
-        }
-        var b8: hl.Bytes = (@:privateAccess out8.b);
-        var pos8: Int = (@:privateAccess out8.pos);
-        @:privateAccess out8.pos = pos8 + 1;
-        b8[pos8] = var77;
-        var var87: Int = (this.inThirdBossFight ? 1 : 0);
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-            (@:privateAccess out9.__expand(0));
-        }
-        var b9: hl.Bytes = (@:privateAccess out9.b);
-        var pos9: Int = (@:privateAccess out9.pos);
-        @:privateAccess out9.pos = pos9 + 1;
-        b9[pos9] = var87;
-        var var97: Int = (this.didIntroduce ? 1 : 0);
-        var out10: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-            (@:privateAccess out10.__expand(0));
-        }
-        var b10: hl.Bytes = (@:privateAccess out10.b);
-        var pos10: Int = (@:privateAccess out10.pos);
-        @:privateAccess out10.pos = pos10 + 1;
-        b10[pos10] = var97;
-        var var107: Int = (this.nextIsTPBool ? 1 : 0);
-        var out11: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-            (@:privateAccess out11.__expand(0));
-        }
-        var b11: hl.Bytes = (@:privateAccess out11.b);
-        var pos11: Int = (@:privateAccess out11.pos);
-        @:privateAccess out11.pos = pos11 + 1;
-        b11[pos11] = var107;
-        var var117: Int = (this.endBossFightBool ? 1 : 0);
-        var out12: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-            (@:privateAccess out12.__expand(0));
-        }
-        var b12: hl.Bytes = (@:privateAccess out12.b);
-        var pos12: Int = (@:privateAccess out12.pos);
-        @:privateAccess out12.pos = pos12 + 1;
-        b12[pos12] = var117;
-        var var127: Int = (this.onWall ? 1 : 0);
-        var out13: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-            (@:privateAccess out13.__expand(0));
-        }
-        var b13: hl.Bytes = (@:privateAccess out13.b);
-        var pos13: Int = (@:privateAccess out13.pos);
-        @:privateAccess out13.pos = pos13 + 1;
-        b13[pos13] = var127;
-        var var137: Int = (this.hasFight ? 1 : 0);
-        var out14: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-            (@:privateAccess out14.__expand(0));
-        }
-        var b14: hl.Bytes = (@:privateAccess out14.b);
-        var pos14: Int = (@:privateAccess out14.pos);
-        @:privateAccess out14.pos = pos14 + 1;
-        b14[pos14] = var137;
-        var waitTimeDesync2: Float = this.waitTimeDesync;
-        var out15: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
-            (@:privateAccess out15.__expand(0));
-        }
-        if ((@:privateAccess out15.pos) & 3 == 0) {
-            (@:privateAccess out15.b).setF32((@:privateAccess out15.pos), waitTimeDesync2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, waitTimeDesync2);
-            ((@:privateAccess out15.b)).blit((@:privateAccess out15.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out15.pos += 4;
-        var currentSkill2: Int = this.currentSkill;
-        if (currentSkill2 >= 0 && currentSkill2 < 128) {
-            var out16: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-                (@:privateAccess out16.__expand(0));
-            }
-            var b15: hl.Bytes = (@:privateAccess out16.b);
-            var pos15: Int = (@:privateAccess out16.pos);
-            @:privateAccess out16.pos = pos15 + 1;
-            b15[pos15] = currentSkill2;
-        } else {
-            var out17: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
-                (@:privateAccess out17.__expand(0));
-            }
-            var b16: hl.Bytes = (@:privateAccess out17.b);
-            var pos16: Int = (@:privateAccess out17.pos);
-            @:privateAccess out17.pos = pos16 + 1;
-            b16[pos16] = 128;
-            var out18: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
-                (@:privateAccess out18.__expand(0));
-            }
-            (@:privateAccess out18.b).setI32((@:privateAccess out18.pos), currentSkill2);
-            @:privateAccess out18.pos += 4;
-        }
-        var var200: Int = (this.invicibleOutsideBossRoom ? 1 : 0);
-        var out19: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
-            (@:privateAccess out19.__expand(0));
-        }
-        var b17: hl.Bytes = (@:privateAccess out19.b);
-        var pos17: Int = (@:privateAccess out19.pos);
-        @:privateAccess out19.pos = pos17 + 1;
-        b17[pos17] = var200;
-        var var210: Int = (this.hasDotsResistance ? 1 : 0);
-        var out20: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
-            (@:privateAccess out20.__expand(0));
-        }
-        var b18: hl.Bytes = (@:privateAccess out20.b);
-        var pos18: Int = (@:privateAccess out20.pos);
-        @:privateAccess out20.pos = pos18 + 1;
-        b18[pos18] = var210;
-        var var220: Int = (this.fledChase ? 1 : 0);
-        var out21: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out21.pos) == (@:privateAccess out21.size)) {
-            (@:privateAccess out21.__expand(0));
-        }
-        var b19: hl.Bytes = (@:privateAccess out21.b);
-        var pos19: Int = (@:privateAccess out21.pos);
-        @:privateAccess out21.pos = pos19 + 1;
-        b19[pos19] = var220;
-        var var230: Int = (this.playingPotionAnim ? 1 : 0);
-        var out22: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out22.pos) == (@:privateAccess out22.size)) {
-            (@:privateAccess out22.__expand(0));
-        }
-        var b20: hl.Bytes = (@:privateAccess out22.b);
-        var pos20: Int = (@:privateAccess out22.pos);
-        @:privateAccess out22.pos = pos20 + 1;
-        b20[pos20] = var230;
-        var var240: Int = (this.playingDeathAnim ? 1 : 0);
-        var out23: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
-            (@:privateAccess out23.__expand(0));
-        }
-        var b21: hl.Bytes = (@:privateAccess out23.b);
-        var pos21: Int = (@:privateAccess out23.pos);
-        @:privateAccess out23.pos = pos21 + 1;
-        b21[pos21] = var240;
-        var v: { var enabled: Bool; var modifiersEnabled: Bool; } = this.bossRushModifiers;
-        if (v == null) {
-            var out24: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out24.pos) == (@:privateAccess out24.size)) {
-                (@:privateAccess out24.__expand(0));
-            }
-            var b22: hl.Bytes = (@:privateAccess out24.b);
-            var pos22: Int = (@:privateAccess out24.pos);
-            @:privateAccess out24.pos = pos22 + 1;
-            b22[pos22] = 0;
-        } else {
-            var fbits: Int = 0;
-            var var259: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out25: haxe.io.BytesBuffer;
-                out25 = __ctx.out;
-                if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
-                    (@:privateAccess out25.__expand(0));
-                }
-                var b23: hl.Bytes;
-                b23 = (@:privateAccess out25.b);
-                var pos23: Int;
-                pos23 = (@:privateAccess out25.pos);
-                @:privateAccess out25.pos = pos23 + 1;
-                b23[pos23] = var259;
-            } else {
-                var out26: haxe.io.BytesBuffer;
-                out26 = __ctx.out;
-                if ((@:privateAccess out26.pos) == (@:privateAccess out26.size)) {
-                    (@:privateAccess out26.__expand(0));
-                }
-                var b24: hl.Bytes;
-                b24 = (@:privateAccess out26.b);
-                var pos24: Int;
-                pos24 = (@:privateAccess out26.pos);
-                @:privateAccess out26.pos = pos24 + 1;
-                b24[pos24] = 128;
-                var out27: haxe.io.BytesBuffer;
-                out27 = __ctx.out;
-                if ((@:privateAccess out27.size) < (@:privateAccess out27.pos) + 4) {
-                    (@:privateAccess out27.__expand(0));
-                }
-                (@:privateAccess out27.b).setI32((@:privateAccess out27.pos), var259);
-                @:privateAccess out27.pos += 4;
-            }
-            var var290: Int = (v.enabled ? 1 : 0);
-            var out28: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out28.pos) == (@:privateAccess out28.size)) {
-                (@:privateAccess out28.__expand(0));
-            }
-            var b25: hl.Bytes = (@:privateAccess out28.b);
-            var pos25: Int = (@:privateAccess out28.pos);
-            @:privateAccess out28.pos = pos25 + 1;
-            b25[pos25] = var290;
-            var var300: Int = (v.modifiersEnabled ? 1 : 0);
-            var out29: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out29.pos) == (@:privateAccess out29.size)) {
-                (@:privateAccess out29.__expand(0));
-            }
-            var b26: hl.Bytes = (@:privateAccess out29.b);
-            var pos26: Int = (@:privateAccess out29.pos);
-            @:privateAccess out29.pos = pos26 + 1;
-            b26[pos26] = var300;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("tpAwayFromHeroBool");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("manager");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.AmazonManager"));
-        schema.fieldsNames.push("teleportTo");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.CPoint"));
-        schema.fieldsNames.push("spinning");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("dashPhase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("currentBossRoom");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("level.Room"));
-        schema.fieldsNames.push("playingDelayTpAction");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("didTriggerDoor");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("inFirstBossFight");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("inSecondBossFight");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("inThirdBossFight");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("didIntroduce");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("nextIsTPBool");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("endBossFightBool");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("onWall");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("hasFight");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("waitTimeDesync");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("currentSkill");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("invicibleOutsideBossRoom");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("hasDotsResistance");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("fledChase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("playingPotionAnim");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("playingDeathAnim");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "modifiersEnabled", opt: false, type: hxbit.PropTypeDesc.PBool }]));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.AmazonBase.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.tpAwayFromHeroBool = false;
-        this.spinning = false;
-        this.dashPhase = false;
-        this.currentBossRoom = null;
-        this.playingDelayTpAction = false;
-        this.didTriggerDoor = false;
-        this.inFirstBossFight = false;
-        this.inSecondBossFight = false;
-        this.inThirdBossFight = false;
-        this.didIntroduce = false;
-        this.nextIsTPBool = false;
-        this.endBossFightBool = false;
-        this.onWall = false;
-        this.hasFight = false;
-        this.waitTimeDesync = 0.0;
-        this.currentSkill = -100;
-        this.invicibleOutsideBossRoom = false;
-        this.hasDotsResistance = false;
-        this.fatalFallsMarker = null;
-        this.chaseFleeingLife = 0.6;
-        this.chaseLifeCap = 0.4;
-        this.playingPotionAnim = false;
-        this.playingDeathAnim = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.tpAwayFromHeroBool = __ctx.input.get(__ctx.inPos++) != 0;
-        this.manager = (cast __ctx.getRef(en.AmazonManager, en.AmazonManager.__clid) : en.AmazonManager);
-        this.teleportTo = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        this.spinning = __ctx.input.get(__ctx.inPos++) != 0;
-        this.dashPhase = __ctx.input.get(__ctx.inPos++) != 0;
-        this.currentBossRoom = (cast __ctx.getRef(Room, Room.__clid) : Room);
-        this.playingDelayTpAction = __ctx.input.get(__ctx.inPos++) != 0;
-        this.didTriggerDoor = __ctx.input.get(__ctx.inPos++) != 0;
-        this.inFirstBossFight = __ctx.input.get(__ctx.inPos++) != 0;
-        this.inSecondBossFight = __ctx.input.get(__ctx.inPos++) != 0;
-        this.inThirdBossFight = __ctx.input.get(__ctx.inPos++) != 0;
-        this.didIntroduce = __ctx.input.get(__ctx.inPos++) != 0;
-        this.nextIsTPBool = __ctx.input.get(__ctx.inPos++) != 0;
-        this.endBossFightBool = __ctx.input.get(__ctx.inPos++) != 0;
-        this.onWall = __ctx.input.get(__ctx.inPos++) != 0;
-        this.hasFight = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.waitTimeDesync = float;
-        var var124: Int = __ctx.input.get(__ctx.inPos++);
-        if (var124 == 128) {
-            var124 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.currentSkill = var124;
-        this.invicibleOutsideBossRoom = __ctx.input.get(__ctx.inPos++) != 0;
-        this.hasDotsResistance = __ctx.input.get(__ctx.inPos++) != 0;
-        this.fledChase = __ctx.input.get(__ctx.inPos++) != 0;
-        this.playingPotionAnim = __ctx.input.get(__ctx.inPos++) != 0;
-        this.playingDeathAnim = __ctx.input.get(__ctx.inPos++) != 0;
-        var var170: Int = __ctx.input.get(__ctx.inPos++);
-        if (var170 == 128) {
-            var170 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var170;
-        if (var170 == 0) {
-            this.bossRushModifiers = null;
-        } else {
-            fbits--;
-            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            var modifiersEnabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            this.bossRushModifiers = { enabled: enabled, modifiersEnabled: modifiersEnabled };
-        }
-    }
 }

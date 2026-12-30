@@ -15,19 +15,16 @@ class Shielder extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [39426, 32068, 38538];
-    public var da: Float;
+    @:s public var da: Float = 0.0;
     public var addHS: HSprite;
     public var shieldingSomeone: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.da = 0.0;
         super(lvl, x, y, "Shielder", dmgTier, lifeTier);
         this.hei = 50.400000000000006;
         this.radius = 19.200000000000003;
         this.onScreenPadding = 350;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Shielder);
 
     public override function init(): Void {
         super.init();
@@ -45,7 +42,7 @@ class Shielder extends en.Mob {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "shielder", 0.5, 0.95, null, true, null, null);
@@ -87,7 +84,6 @@ class Shielder extends en.Mob {
             var p: Float = (var20 < 0.0 ? 0.0 : (var20 > 1.0 ? 1.0 : var20));
             var spr2: HSprite = this.spr;
             var var23: Entity = (a.carrier != null ? a.carrier : a.source);
-            spr2.posChanged = true;
             spr2.rotation += -((this.cx + this.xr) * 24.0 < (var23.cx + var23.xr) * 24.0 ? -1 : 1) * (0.1 + 0.8 * p);
         }
     }
@@ -105,7 +101,6 @@ class Shielder extends en.Mob {
         super.postUpdate();
         var spr2:HSprite = this.spr;
         var sprScaleX:Float = this.spr.scaleX;
-        spr2.posChanged = true;
         spr2.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
         this.da += (0.0 - this.spr.rotation) * 0.1 * super.get_tmod();
         var var22:Float = this.da;
@@ -115,23 +110,17 @@ class Shielder extends en.Mob {
         }
         var spr3:HSprite = this.spr;
         var var37:Float = this.spr.rotation + this.da * super.get_tmod();
-        spr3.posChanged = true;
         spr3.rotation = (var37 < -1.57 ? -1.57 : (var37 > 1.57 ? 1.57 : var37));
         this.da *= Math.pow(0.9, super.get_tmod());
         var addHS2:HSprite = this.addHS;
-        addHS2.posChanged = true;
         addHS2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        addHS2.posChanged = true;
         addHS2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var addHS3:HSprite = this.addHS;
-        addHS3.posChanged = true;
         addHS3.rotation = this.spr.rotation;
         this.addHS.alpha = Math.cos(pr.Game.ME.ftime / 10.0) * 0.2 + 0.35;
         var addHS4:HSprite = this.addHS;
-        addHS4.posChanged = true;
         addHS4.scaleX = this.spr.scaleX;
         var addHS5:HSprite = this.addHS;
-        addHS5.posChanged = true;
         addHS5.scaleY = this.spr.scaleY;
     }
 
@@ -141,7 +130,7 @@ class Shielder extends en.Mob {
             this.cd._setS(721420288, 4.0, false);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
-            var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(721420288);
+            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(721420288);
             var var77: Float = (get3 == null ? 0.0 : get3.frames);
             cd3._setF(2101346304, (var77 / this.cd.baseFps + 1.5) * cd4.baseFps, false);
         }
@@ -227,44 +216,4 @@ class Shielder extends en.Mob {
         return en.mob.Shielder.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Shielder.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var da2: Float = this.da;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), da2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, da2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("da");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Shielder.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.da = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.da = float;
-    }
 }

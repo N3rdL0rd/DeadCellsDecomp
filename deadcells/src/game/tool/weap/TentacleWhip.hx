@@ -15,7 +15,7 @@ import shader.DirLighted;
 import shader.NormalMap;
 
 enum __ClosureCtx_23173 {
-    Ctx(arg0: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }, arg1: tool.weap.TentacleWhip);
+    Ctx(arg0: Rows.StrikeRow, arg1: tool.weap.TentacleWhip);
 }
 
 enum __ClosureCtx_23181 {
@@ -25,7 +25,7 @@ enum __ClosureCtx_23181 {
 class TentacleWhip extends tool.Cooldown.Weapon {
     public var hookX: Null<Float>;
     public var spr: HSprite;
-    public var cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
+    public var cinf: Rows.StrikeRow;
     public var chain: tool.HookChain;
     public var lastGrapX: Float;
     public var sprLevel: pr.Level;
@@ -57,7 +57,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         return (super.isReady() ? !castingTentacle : false);
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
+    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         if (!this.disableSounds && !this.customSoundManagement) {
             super.playReleaseSfx(null, null);
         }
@@ -67,7 +67,6 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             this.cinf = cinf;
             this.spr.set_visible(true);
             var spr2: HSprite = this.spr;
-            spr2.posChanged = true;
             spr2.scaleX = this.owner.dir;
             this.owner.spr.get_anim().pauseCurrentAnim();
             var spr3: HSprite = this.spr;
@@ -75,9 +74,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             var var59: Float = (owner2.cx + owner2.xr) * 24.0 + cast(cinf.fxProps.fxOffset[0], Float) * this.owner.dir;
             var owner3: en.Hero = this.owner;
             var var76: Float = (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5 + cast(cinf.fxProps.fxOffset[1], Float);
-            spr3.posChanged = true;
             spr3.x = var59;
-            spr3.posChanged = true;
             spr3.y = var76;
             var play2: AnimManager = this.spr.get_anim().play("TentacleOut", null, null);
             if (!play2.destroyed && play2.stack.length > 0) {
@@ -99,7 +96,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         this.chain = null;
     }
 
-    public function launchTentacle(cinf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; }): Void {
+    public function launchTentacle(cinf: Rows.StrikeRow): Void {
         this.chain = new tool.HookChain(this.owner, "hookChain", "kunai", cast(cinf.props.range, Float) * 24.0, () -> pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068));
         this.chain.item = this.item;
         this.chain.visible = false;
@@ -111,7 +108,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var var80: LevelMap;
         this.chain.onUpdateCb = function() {
         var e: tool.Team.TeamIterator;
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var18: Bool;
         var var21: Bool;
         var var29: Bool;
@@ -283,7 +280,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1241513984 | (this.item.permanentId & 2097151));
+        var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(1241513984 | (this.item.permanentId & 2097151));
         if (get2 != null) {
             ownerCd.cdList.remove(get2);
             get2.frames = 0.0;
@@ -379,9 +376,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         var spr3: HSprite = this.spr;
         var owner3: en.Hero = this.owner;
         var owner2: en.Hero = this.owner;
-        spr3.posChanged = true;
         spr3.x = (owner3.cx + owner3.xr) * 24.0;
-        spr3.posChanged = true;
         spr3.y = (owner2.cy + owner2.yr) * 24.0;
         if (this.spr.lib.pages.length > 1 && nrmShader != null) {
             this.spr.onFrameChange = () -> {
@@ -390,7 +385,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                     if (spr2.frameData != null) {
                         var curPage: Int = this.spr.frameData.page;
                         var normalMapFromSprite: h3d.mat.Texture = this.spr.lib.getNormalMapFromSprite(this.spr);
-                        nrmShader.texture__ = normalMapFromSprite;
+                        nrmShader.texture = normalMapFromSprite;
                     }
                 }
             };
@@ -399,7 +394,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
     }
 
     public function punchHit(): Void {
-        var inf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; } = this.wInfos.strikeChain[2];
+        var inf: Rows.StrikeRow = this.wInfos.strikeChain[2];
         var e: tool.Team.TeamIterator;
         var canHit: ((Entity) -> Bool) = function(e: Entity): Bool {
         var var73: Bool;
@@ -1094,7 +1089,6 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 if (this.cinf != null) {
                     var spr2: HSprite;
                     spr2 = this.spr;
-                    spr2.posChanged = true;
                     spr2.scaleX = this.owner.dir;
                     var spr3: HSprite;
                     spr3 = this.spr;
@@ -1106,9 +1100,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                     owner3 = this.owner;
                     var var119: Float;
                     var119 = (owner3.cy + owner3.yr) * 24.0 + cast(this.cinf.fxProps.fxOffset[1], Float);
-                    spr3.posChanged = true;
                     spr3.x = var104;
-                    spr3.posChanged = true;
                     spr3.y = var119;
                 }
             }
@@ -1138,7 +1130,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 if (owner2.onDirChange != null && owner2.dir != var50) {
                     owner2.onDirChange(var50);
                 }
-                owner2.dir = var50;
+                @:bypassAccessor owner2.dir = var50;
                 this.owner.dx = dir * cast(this.itemInf.props.speed, Float);
                 this.owner.dy = 0.0;
                 var owner5: en.Hero;
@@ -1168,7 +1160,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         this.owner.removeAllAffects(4);
         this.owner.spr.get_anim().stopWithStateAnims();
         var ownerCd: tool.Cooldown = this.owner.cd;
-        var get2: tool.Cooldown.CdInst = ownerCd.fastCheck.get(1241513984 | (this.item.permanentId & 2097151));
+        var get2: tool.Cooldown.ToolCdInst = ownerCd.fastCheck.get(1241513984 | (this.item.permanentId & 2097151));
         if (get2 != null) {
             ownerCd.cdList.remove(get2);
             get2.frames = 0.0;
@@ -1468,7 +1460,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 curPage = (switch (nrmShader) { case __ClosureCtx_23181.Ctx(_, __param): __param; }).spr.frameData.page;
                 var normalMapFromSprite: h3d.mat.Texture;
                 normalMapFromSprite = (switch (nrmShader) { case __ClosureCtx_23181.Ctx(_, __param): __param; }).spr.lib.getNormalMapFromSprite((switch (nrmShader) { case __ClosureCtx_23181.Ctx(_, __param): __param; }).spr);
-                (switch (nrmShader) { case __ClosureCtx_23181.Ctx(__param, _): __param; }).texture__ = normalMapFromSprite;
+                (switch (nrmShader) { case __ClosureCtx_23181.Ctx(__param, _): __param; }).texture = normalMapFromSprite;
             }
         }
     }

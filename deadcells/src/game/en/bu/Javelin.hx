@@ -9,21 +9,18 @@ import libs.heaps.slib.SpritePivot;
 
 class Javelin extends en.Bullet {
     public static var __eclids: Array<Int> = [40686, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.Javelin);
-
     public var trailColor1: Int;
     public var trailColor2: Int;
     public var useFakePhysics: Bool;
     public var origin: tool.FPoint;
     public var baseSpd: Float;
     public var target: tool.FPoint;
-    public var curvePow: Float;
+    public var curvePow: Float = 1.0;
     public var glowInnerColor: Int;
     public var glowOuterColor: Int;
 
     public function new(from: Entity, atk: tool.atk.AttackData, spd: Float, cxTarget: Int, cyTarget: Int, innerColor: Int, outerColor: Int, customSfxName: String) {
         var customSfx: hxd.res.Sound;
-        this.curvePow = 1.0;
         super(from, atk, 0.0, cast 0, null);
         this.dx = 0.0;
         this.dy = 0.0;
@@ -82,7 +79,7 @@ class Javelin extends en.Bullet {
         if (a.onDirChange != null && a.dir != var38) {
             a.onDirChange(var38);
         }
-        a.dir = var38;
+        @:bypassAccessor a.dir = var38;
         a.cx = this.cx;
         a.cy = this.cy;
         a.xr = this.xr;
@@ -236,19 +233,6 @@ class Javelin extends en.Bullet {
         return en.bu.Javelin.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.bu.Javelin.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.curvePow = 1.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
-
-    public static function __anon_21944(byEnt: Bool): Void {
+    @:generated public static function __anon_21944(byEnt: Bool): Void {
     }
 }

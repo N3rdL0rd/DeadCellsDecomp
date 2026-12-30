@@ -28,10 +28,8 @@ class IntroduceAmazonTactic extends GameCinematic {
         game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
         var var56: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var63: Int = Std.int(var56 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-        nameBossTxt.posChanged = true;
         nameBossTxt.x = var63;
         var var69: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        nameBossTxt.posChanged = true;
         nameBossTxt.y = var69 * 0.18;
         nameBossTxt.alpha = 0.0;
         nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
@@ -148,7 +146,7 @@ class IntroduceAmazonTactic extends GameCinematic {
         this.servante.removeAllAffects(5);
     }, 0, null);
             this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var servanteCd: tool.Cooldown = this.servante.cd;
         servanteCd._setF(1040187392, 2.0 * this.servante.cd.baseFps, false);
     }, 0, null);

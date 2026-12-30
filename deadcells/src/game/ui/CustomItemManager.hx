@@ -27,7 +27,7 @@ class CustomItemManager extends Process {
     public var boxScroller: UIBox;
     public var sliderScroller: HSprite;
     public var fbItems: FlowBox;
-    public var wrapperItem: h2d.Object<Dynamic>;
+    public var wrapperItem: h2d.Object;
     public var items: Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var id: String; var isLocked: Bool; }>;
     public var flowHelp: h2d.Flow;
     public var wid: Int;
@@ -36,7 +36,7 @@ class CustomItemManager extends Process {
     public var group: Null<Int>;
     public var curX: Int;
     public var curY: Int;
-    public var selectionSG: h2d.TileGroup.ScaleGrid;
+    public var selectionSG: h2d.ScaleGrid;
     public var itemDesc: NewItemDesc;
     public var metaItems: Array<String>;
 
@@ -50,7 +50,7 @@ class CustomItemManager extends Process {
             cg.blur();
         }
         var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -80,16 +80,16 @@ class CustomItemManager extends Process {
         this.title.set_text(((group != null ? Lang.getGroupName(cast(group, Int), true) : Lang.getGroupName(9))));
         this.root.addChildAt(this.title, 1);
         this.fbItems = FlowBox.createBoxValidation(null, cast 5, cast 5);
-        this.fbItems.set_verticalAlign(h2d.FlowAlign.Middle);
-        this.fbItems.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.fbItems.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fbItems.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.root.addChildAt(this.fbItems, 1);
-        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
+        this.selectionSG = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.root.addChildAt(this.selectionSG, 2);
         super.createControlLabel(cast ([{ acts: [22, 23], label: Lang.t.get("Changer de groupe d'objet", null), cond: () -> group != null }, { acts: [21], label: Lang.t.get("Défaut", null), cond: (null : (Void -> Bool)) }, { acts: [20], label: Lang.t.get("Sélectionner/Désélectionner tout", null), cond: (null : (Void -> Bool)) }, { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) }] : Array<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; @:optional var onAdd: ((ControlLabel) -> Void); }>));
         this.items = ([] : Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var id: String; var isLocked: Bool; }>);
         this.mask = new h2d.Mask(0, 0, null);
         this.root.addChildAt(this.mask, 3);
-        this.wrapperItem = new h2d.Object<Dynamic>(null);
+        this.wrapperItem = new h2d.Object(null);
         this.mask.addChildAt(this.wrapperItem, 1);
         this.inter = new h2d.Interactive(this.mask.width, this.mask.height, this.mask, null);
         this.inter.propagateEvents = true;
@@ -114,7 +114,7 @@ class CustomItemManager extends Process {
         var var191: Null<Float> = 0.5;
         var var193: Null<Float> = 0.5;
         var zzSmooth1: Null<Bool> = null;
-        var mask2: h2d.Object<Dynamic> = this.mask;
+        var mask2: h2d.Object = this.mask;
         if (var193 == null) {
             var193 = 0.0;
         }
@@ -156,7 +156,7 @@ class CustomItemManager extends Process {
         this.flowHelp.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         for (i in 0...3) {
             f = new h2d.Flow(this.flowHelp);
-            f.set_verticalAlign(h2d.FlowAlign.Middle);
+            f.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             f.set_horizontalSpacing(Std.int(this.get_pixelScale() * 5.0));
             switch (i) {
                 case 0:
@@ -174,9 +174,7 @@ class CustomItemManager extends Process {
                         statusIcon.smooth = zzSmooth2;
                     }
                     pixelScale = this.get_pixelScale();
-                    statusIcon.posChanged = true;
                     statusIcon.scaleX = pixelScale;
-                    statusIcon.posChanged = true;
                     statusIcon.scaleY = pixelScale;
                     var24 = Std.int(this.get_pixelScale() * 25.0);
                     f.getProperties(statusIcon).minWidth = var24;
@@ -189,18 +187,14 @@ class CustomItemManager extends Process {
                     var75 = Std.int(this.get_pixelScale() * 25.0);
                     f.getProperties(bmp).minWidth = var75;
                     arg0PixelScale = this.get_pixelScale();
-                    bmp.posChanged = true;
                     bmp.scaleX = arg0PixelScale;
-                    bmp.posChanged = true;
                     bmp.scaleY = arg0PixelScale;
                     text = new Text(f, false, null);
                     text.set_text(GetText.inlineL113(Lang.t, "Disponible", null));
                 case 2:
                     bmp = Icon.createItemIcon(this.items[0].id, f);
                     arg0PixelScale2 = this.get_pixelScale();
-                    bmp.posChanged = true;
                     bmp.scaleX = arg0PixelScale2;
-                    bmp.posChanged = true;
                     bmp.scaleY = arg0PixelScale2;
                     bmp.alpha = 0.2;
                     var110 = Std.int(this.get_pixelScale() * 25.0);
@@ -227,7 +221,7 @@ class CustomItemManager extends Process {
             all = cast this.metaItems;
         } else {
             if (this.group != null) {
-                var rtIterator855Rows = (cast (cast (Data.item.all)) : Array<{ var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }>);
+                var rtIterator855Rows = (cast (cast (Data.item.all)) : Array<Rows.ItemRow2>);
                 var rtIterator855Index: Int = 0;
                 while (rtIterator855Index < rtIterator855Rows.length) {
                     var s = rtIterator855Rows[rtIterator855Index++];
@@ -265,9 +259,7 @@ class CustomItemManager extends Process {
             this.items.push(item);
             f.onBeforeReflow = function(): Void {
                 var pixelScale: Float = this.get_pixelScale();
-                bmp.posChanged = true;
                 bmp.scaleX = pixelScale;
-                bmp.posChanged = true;
                 bmp.scaleY = pixelScale;
                 var var18: Bool = this.cg.cgData.itemIsLocked(item.id) && !isLocked;
                 bmp.alpha = (var18 ? 0.2 : 1.0);
@@ -333,25 +325,21 @@ class CustomItemManager extends Process {
         this.selectionSG.set_width(Std.int((this.getItemAt(this.curX, this.curY).f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0)) / this.get_pixelScale()));
         this.selectionSG.set_height(Std.int((this.getItemAt(this.curX, this.curY).f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0)) / this.get_pixelScale()));
         var pos: h2d.col.Point = Main.ME.localToGlobal(this.getItemAt(this.curX, this.curY).f, cast 0, cast 0);
-        var selectionSG3: h2d.TileGroup.ScaleGrid = this.selectionSG;
+        var selectionSG3: h2d.ScaleGrid = this.selectionSG;
         var var66: Float = pos.x - Std.int(this.get_pixelScale() * 5.0);
-        selectionSG3.posChanged = true;
         selectionSG3.x = var66;
-        var selectionSG5: h2d.TileGroup.ScaleGrid = this.selectionSG;
+        var selectionSG5: h2d.ScaleGrid = this.selectionSG;
         var var75: Float = pos.y - Std.int(this.get_pixelScale() * 5.0);
-        selectionSG5.posChanged = true;
         selectionSG5.y = var75;
         this.itemDesc.setItem(this.getItemAt(this.curX, this.curY).isLocked ? null : tool.InventItem.fromItem(this.getItemAt(this.curX, this.curY).id, null));
         var desc: NewItemDesc = this.itemDesc;
         var var88: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var99: Float = Std.int(var88 * 0.5 + Std.int(this.get_pixelScale() * 20.0));
-        desc.posChanged = true;
         desc.x = var99;
         var desc2: NewItemDesc = this.itemDesc;
         var var107: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var111: Float = var107 - this.itemDesc.hei;
         var var114: Float = Std.int(var111) >> 1;
-        desc2.posChanged = true;
         desc2.y = var114;
     }
 
@@ -365,23 +353,23 @@ class CustomItemManager extends Process {
         var boxScroller3: UIBox = this.boxScroller;
         var var19: Float = boxScrollerY + Std.int((boxScroller3.hei + Std.int(boxScroller3.padV * boxScroller3.get_pixelScale()) * 2) * ratio);
         sliderScroller2.posChanged = true;
-        sliderScroller2.x = var44;
+        @:bypassAccessor sliderScroller2.x = var44;
         sliderScroller2.posChanged = true;
-        sliderScroller2.y = var19;
+        @:bypassAccessor sliderScroller2.y = var19;
         if (this.items.length <= 35) {
-            var wrapperItem2: h2d.Object<Dynamic> = this.wrapperItem;
+            var wrapperItem2: h2d.Object = this.wrapperItem;
             var maskHeight: Int = this.mask.height;
             var bounds: h2d.col.Bounds = this.wrapperItem.getBounds(null, null);
             var var69: Int = Std.int(maskHeight - (bounds.yMax - bounds.yMin)) >> 1;
             wrapperItem2.posChanged = true;
-            wrapperItem2.y = var69;
+            @:bypassAccessor wrapperItem2.y = var69;
         } else {
             var maskHeight2: Int = this.mask.height;
             var bounds2: h2d.col.Bounds = this.wrapperItem.getBounds(null, null);
             var minY: Int = Std.int(maskHeight2 - (bounds2.yMax - bounds2.yMin)) - Std.int(this.get_pixelScale() * 5.0);
             var maxY: Int = Std.int(this.get_pixelScale() * 5.0);
             var y: Int = -Std.int(this.getItemAt(this.curX, this.curY).f.y) + Std.int(this.get_pixelScale() * 125.0);
-            var wrapperItem3: h2d.Object<Dynamic> = this.wrapperItem;
+            var wrapperItem3: h2d.Object = this.wrapperItem;
             wrapperItem3.posChanged = true;
             var var104: Int;
             if (y < minY) {
@@ -393,7 +381,7 @@ class CustomItemManager extends Process {
                     var104 = y;
                 }
             }
-            wrapperItem3.y = var104;
+            @:bypassAccessor wrapperItem3.y = var104;
         }
     }
 
@@ -424,7 +412,6 @@ class CustomItemManager extends Process {
         } else {
             var63 = hxd.Window.getInstance().get_width();
         }
-        blackBG2.posChanged = true;
         blackBG2.scaleX = var63;
         var blackBG3: HSprite = this.blackBG;
         var var69: Int;
@@ -433,13 +420,10 @@ class CustomItemManager extends Process {
         } else {
             var69 = hxd.Window.getInstance().get_height();
         }
-        blackBG3.posChanged = true;
         blackBG3.scaleY = var69;
-        var selectionSG2: h2d.TileGroup.ScaleGrid = this.selectionSG;
+        var selectionSG2: h2d.ScaleGrid = this.selectionSG;
         var pixelScale: Float = this.get_pixelScale();
-        selectionSG2.posChanged = true;
         selectionSG2.scaleX = pixelScale;
-        selectionSG2.posChanged = true;
         selectionSG2.scaleY = pixelScale;
         for (i in this.items) {
             i.f.reflow();
@@ -449,9 +433,7 @@ class CustomItemManager extends Process {
             var84 = (i.cx : Int) * (i.f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0));
             var var91: Float;
             var91 = (i.cy : Int) * (i.f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0));
-            iF.posChanged = true;
             iF.x = var84;
-            iF.posChanged = true;
             iF.y = var91;
         }
         this.fbItems.set_minWidth(this.fbItems.set_maxWidth(Std.int(this.get_pixelScale() * 225.0)));
@@ -468,7 +450,6 @@ class CustomItemManager extends Process {
         var wid2: Int = fbItemsBox.wid;
         var var121: Float = fbItemsBox.padH * fbItemsBox.get_pixelScale();
         var var130: Int = Std.int(var114 * 0.5 - (wid2 + Std.int(var121) * 2));
-        fbItems2.posChanged = true;
         fbItems2.x = var130;
         var fbItems3: FlowBox = this.fbItems;
         var var138: Int;
@@ -479,7 +460,6 @@ class CustomItemManager extends Process {
         }
         var fbItemsBox3: UIBox = this.fbItems.box;
         var var156: Int = Std.int(var138 - (fbItemsBox3.hei + Std.int(fbItemsBox3.padV * fbItemsBox3.get_pixelScale()) * 2)) >> 1;
-        fbItems3.posChanged = true;
         fbItems3.y = var156;
         var fbItemsBox4: UIBox = this.fbItems.box;
         var var170: Int = fbItemsBox4.wid + Std.int(fbItemsBox4.padH * fbItemsBox4.get_pixelScale()) * 2;
@@ -490,19 +470,15 @@ class CustomItemManager extends Process {
         var var190: Int = Std.int(this.get_pixelScale() * 10.0);
         this.mask.height = var186 - var190;
         var mask2: h2d.Mask = this.mask;
-        mask2.posChanged = true;
         mask2.x = this.fbItems.x;
         var mask3: h2d.Mask = this.mask;
         var var203: Float = this.fbItems.y + Std.int(this.get_pixelScale() * 5.0);
-        mask3.posChanged = true;
         mask3.y = var203;
-        var wrapperItem2: h2d.Object<Dynamic> = this.wrapperItem;
+        var wrapperItem2: h2d.Object = this.wrapperItem;
         var var209: Int = Std.int(this.get_pixelScale() * 5.0);
-        wrapperItem2.posChanged = true;
         wrapperItem2.y = var209;
-        var wrapperItem3: h2d.Object<Dynamic> = this.wrapperItem;
+        var wrapperItem3: h2d.Object = this.wrapperItem;
         var var217: Int = Std.int(this.get_pixelScale() * 25.0);
-        wrapperItem3.posChanged = true;
         wrapperItem3.x = var217;
         var inter2: h2d.Interactive = this.inter;
         var maskWidth: Int = this.mask.width;
@@ -523,23 +499,17 @@ class CustomItemManager extends Process {
         var boxScroller2: UIBox = this.boxScroller;
         var var248: Float = Std.int(this.get_pixelScale() * 5.0);
         var var254: Int = Std.int(this.mask.height - scrollerHeight) >> 1;
-        boxScroller2.posChanged = true;
         boxScroller2.x = var248;
-        boxScroller2.posChanged = true;
         boxScroller2.y = var254;
         var sliderScroller2: HSprite = this.sliderScroller;
         var pixelScale2: Float = this.get_pixelScale();
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleX = pixelScale2;
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleY = pixelScale2;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller3: UIBox = this.boxScroller;
         var var277: Float = boxScrollerX + (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2 >> 1);
-        sliderScroller3.posChanged = true;
         sliderScroller3.x = var277;
-        sliderScroller3.posChanged = true;
         sliderScroller3.y = this.boxScroller.y;
         this.itemDesc.onResize();
         this.selectItem(0, 0);
@@ -561,9 +531,7 @@ class CustomItemManager extends Process {
         }
         var var307: Float = var303 * 0.025;
         var var308: Int = Std.int(var307);
-        title3.posChanged = true;
         title3.x = var298;
-        title3.posChanged = true;
         title3.y = var308;
         this.flowHelp.reflow();
         var flowHelp2: h2d.Flow = this.flowHelp;
@@ -576,9 +544,7 @@ class CustomItemManager extends Process {
         }
         var var333: Float = var328 - this.flowHelp.get_outerHeight();
         var var336: Int = Std.int(var333) >> 1;
-        flowHelp2.posChanged = true;
         flowHelp2.x = var323;
-        flowHelp2.posChanged = true;
         flowHelp2.y = var336;
     }
 
@@ -765,9 +731,7 @@ class CustomItemManager extends Process {
 
     public static function __anon_36770(arg0: __ClosureCtx_23903): Void {
         var pixelScale: Float = (switch (arg0) { case __ClosureCtx_23903.Ctx(__param, _, _, _): __param; }).get_pixelScale();
-        (switch (arg0) { case __ClosureCtx_23903.Ctx(_, _, __param, _): __param; }).posChanged = true;
         (switch (arg0) { case __ClosureCtx_23903.Ctx(_, _, __param, _): __param; }).scaleX = pixelScale;
-        (switch (arg0) { case __ClosureCtx_23903.Ctx(_, _, __param, _): __param; }).posChanged = true;
         (switch (arg0) { case __ClosureCtx_23903.Ctx(_, _, __param, _): __param; }).scaleY = pixelScale;
         var var18: Bool = (switch (arg0) { case __ClosureCtx_23903.Ctx(__param, _, _, _): __param; }).cg.cgData.itemIsLocked((switch (arg0) { case __ClosureCtx_23903.Ctx(_, _, _, __param): __param; }).id) && !(switch (arg0) { case __ClosureCtx_23903.Ctx(_, __param, _, _): __param; });
         (switch (arg0) { case __ClosureCtx_23903.Ctx(_, _, __param, _): __param; }).alpha = (var18 ? 0.2 : 1.0);

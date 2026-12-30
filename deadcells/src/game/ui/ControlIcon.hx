@@ -6,7 +6,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.Color;
 import ui.Text;
 
-class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
+class ControlIcon extends h2d.Object {
     public static var ALL: Array<ControlIcon> = [];
 
     public var id: tool.MainKey;
@@ -16,14 +16,14 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     public var width: Float;
     public var height: Float;
 
-    public function new(xr: Float = 0.0, yr: Float = 0.0, p: h2d.Object<Dynamic>) {
+    public function new(xr: Float = 0.0, yr: Float = 0.0, p: h2d.Object) {
         super(p);
         this.xr = xr;
         this.yr = yr;
         this.id = null;
     }
 
-    public static function action(act: Int, xr: Null<Float> = 0.0, yr: Null<Float> = 0.0, p: h2d.Object<Dynamic>): ControlIcon {
+    public static function action(act: Int, xr: Null<Float> = 0.0, yr: Null<Float> = 0.0, p: h2d.Object): ControlIcon {
         var controlIcon: ControlIcon = new ControlIcon(xr, yr, p);
         controlIcon.setAction(act);
         return controlIcon;
@@ -112,24 +112,20 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
     }
 
     public function setKey(id: tool.MainKey): Void {
-        inline function setY(o: h2d.Object<Dynamic>, v: Float): Void {
-            o.posChanged = true;
+        inline function setY(o: h2d.Object, v: Float): Void {
             o.y = v;
         }
         inline function fmax(a: Float, b: Float): Float {
             return a < b ? b : a;
         }
-        inline function setX(o: h2d.Object<Dynamic>, v: Float): Void {
-            o.posChanged = true;
+        inline function setX(o: h2d.Object, v: Float): Void {
             o.x = v;
         }
         var var34: String;
         super.removeChildren();
         this.id = id;
         this.width = this.height = 0.0;
-        this.posChanged = true;
         this.scaleX = 1.0;
-        this.posChanged = true;
         this.scaleY = 1.0;
         if (id == null) {
             return;
@@ -142,9 +138,7 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
             t.dy = -Std.int(var3 * t.height);
             var bmp: h2d.Bitmap = new h2d.Bitmap(t, this);
             var3 = this.get_pixelScale();
-            bmp.posChanged = true;
             bmp.scaleX = var3;
-            bmp.posChanged = true;
             bmp.scaleY = var3;
             this.width = t.width * bmp.scaleX;
             this.height = t.height * bmp.scaleY;
@@ -181,13 +175,9 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     setY(tf, this.y + w * 0.5 - tf.get_textHeight() * tf.scaleY * 0.5);
                     this.width = fmax(w, tf.get_textWidth() * tf.scaleX);
                     this.height = w;
-                    icon.posChanged = true;
                     icon.x = this.width * -this.xr;
-                    icon.posChanged = true;
                     icon.y = this.height * -this.yr;
-                    tf.posChanged = true;
                     tf.x += icon.x;
-                    tf.posChanged = true;
                     tf.y += icon.y;
                 case MK_Keyboard(code):
                     if (code == null) {
@@ -197,9 +187,7 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                     tf1.set_textColor(0);
                     var keyName2: String = Options.keyName(cast(code, Int));
                     tf1.set_text(keyName2);
-                    tf1.posChanged = true;
                     tf1.scaleX = 1.0;
-                    tf1.posChanged = true;
                     tf1.scaleY = 1.0;
                     var var112: Int = Math.ceil(tf1.get_textWidth() * tf1.scaleX) + 4;
                     this.width = ((var112 > 16 ? var112 : 16) : Int);
@@ -235,20 +223,14 @@ class ControlIcon extends h2d.Object<h2d.TileGroup.ScaleGrid> {
                         tileGroup.content.addTransform(8, 0, var163, 1.0, 0.0, tileGroup.curColor, tile4);
                     }
                     super.addChild(tf1);
-                    tileGroup.posChanged = true;
                     tileGroup.x -= this.width * this.xr;
-                    tileGroup.posChanged = true;
                     tileGroup.y -= this.height * this.yr;
-                    tf1.posChanged = true;
                     tf1.x -= this.width * this.xr;
-                    tf1.posChanged = true;
                     tf1.y -= this.height * this.yr;
                     this.width *= this.get_pixelScale();
                     this.height *= this.get_pixelScale();
                     var pixelScale: Float = this.get_pixelScale();
-                    this.posChanged = true;
                     this.scaleX = pixelScale;
-                    this.posChanged = true;
                     this.scaleY = pixelScale;
             }
         }

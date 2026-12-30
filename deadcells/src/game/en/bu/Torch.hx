@@ -12,15 +12,12 @@ import libs.misc.Bresenham;
 import level.LevelAudio.Event;
 class Torch extends en.Bullet {
     public static var __eclids: Array<Int> = [29846, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(Torch);
-
-    public var r: Float;
+    public var r: Float = 0.0;
     public var sec: HSprite;
     public var weaponItem: tool.InventItem;
-    public var fireActive: Bool;
+    @:s public var fireActive: Bool;
 
     public function new(from: Entity, atk: tool.atk.AttackData, i: tool.InventItem) {
-        this.r = 0.0;
         var ang: Float = (from.dir == 1 ? 0.0 : -3.14) - 0.45 * from.dir;
         this.weaponItem = i;
         super(from, atk, ang, 0.65, null);
@@ -60,7 +57,7 @@ class Torch extends en.Bullet {
         {
             var assetsGameElements2: SpriteLib = Assets.gameElements;
             var rtSpriteRandom19: ((Int) -> Int) = Std.random;
-            var rtSpriteParent29: h2d.Object<Dynamic> = null;
+            var rtSpriteParent29: h2d.Object = null;
             var rtSpriteZero19: Int = 0;
             if (rtSpriteZero19 < 0 || !assetsGameElements2.groups.exists("torchBullet") || rtSpriteZero19 >= (assetsGameElements2.groups.get("torchBullet") : LibGroup).frames.length) {
                 throw "Unknown group " + "torchBullet";
@@ -165,7 +162,7 @@ class Torch extends en.Bullet {
                 }
                 weaponItem2._itemData = dataItem.byId.get(var35);
             }
-            var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = (cast weaponItem2._itemData);
+            var inf: Rows.ItemRow2 = (cast weaponItem2._itemData);
             Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.distance, Float)), (this_, x) -> {
         var weaponItem2: Bool;
         var var277: Int;
@@ -425,26 +422,18 @@ var var289: Bool;
         if (this.onDirChange != null && this.dir != var15) {
             this.onDirChange(var15);
         }
-        this.dir = var15;
+        @:bypassAccessor this.dir = var15;
         this.r += (this.dx + this.bdx) * 0.8 * super.get_tmod();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation = this.r;
         var spr3: HSprite = this.spr;
-        spr3.posChanged = true;
         spr3.scaleX = this.dir;
         var sec2: HSprite = this.sec;
-        sec2.posChanged = true;
-        var var35: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        sec2.x = var35;
-        sec2.posChanged = true;
-        var var44: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        sec2.y = var44;
+        sec2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        sec2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var sec3: HSprite = this.sec;
-        sec3.posChanged = true;
         sec3.rotation = this.r - this.dir * 1.3;
         var sec4: HSprite = this.sec;
-        sec4.posChanged = true;
         sec4.scaleX = this.spr.scaleX;
         this.sec.alpha = this.sprAlpha * 0.4;
         this.sec.set_visible(this.fireActive);
@@ -488,41 +477,6 @@ var var289: Bool;
 
     public override function getEntityCLIDS(): Array<Int> {
         return Torch.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return Torch.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.fireActive ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("fireActive");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(Torch.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.r = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.fireActive = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {

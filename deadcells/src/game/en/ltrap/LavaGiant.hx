@@ -7,12 +7,10 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 class LavaGiant extends en.LevelTrap {
     public static var __eclids: Array<Int> = [9836, 41441, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.LavaGiant);
-
-    public var cwid: Int;
-    public var chei: Int;
-    public var overflowTarget: Int;
-    public var overflowCoeff: Float;
+    @:s public var cwid: Int;
+    @:s public var chei: Int;
+    @:s public var overflowTarget: Int;
+    @:s public var overflowCoeff: Float;
     public var surface: HSprite;
 
     public function new(lvl: pr.Level, x: Int, y: Int, w: Int, h: Int) {
@@ -168,7 +166,6 @@ class LavaGiant extends en.LevelTrap {
         }
         spr3.rawTile.dx = var17.x;
         spr3.rawTile.dy = var17.y;
-        spr2.posChanged = true;
         spr2.scaleX = var37 / spr3.rawTile.width;
         var spr4: HSprite = this.spr;
         var var118: Float = (this.chei + this.overflowTarget * this.overflowCoeff) * 24.0;
@@ -207,17 +204,12 @@ class LavaGiant extends en.LevelTrap {
         }
         spr5.rawTile.dx = var17.x;
         spr5.rawTile.dy = var17.y;
-        spr4.posChanged = true;
         spr4.scaleY = var118 / spr5.rawTile.height;
         var spr6: HSprite = this.spr;
-        spr6.posChanged = true;
         spr6.x = this.cx * 24;
-        spr6.posChanged = true;
         spr6.y = (this.cy - this.overflowTarget * this.overflowCoeff) * 24.0;
         var surface2: HSprite = this.surface;
-        surface2.posChanged = true;
         surface2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        surface2.posChanged = true;
         surface2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var surface3: HSprite = this.surface;
         var var249: Int = this.cwid * 24;
@@ -256,7 +248,6 @@ class LavaGiant extends en.LevelTrap {
         }
         surface4.rawTile.dx = var17.x;
         surface4.rawTile.dy = var17.y;
-        surface3.posChanged = true;
         surface3.scaleX = var249 / surface4.rawTile.width;
         if (!this.cd._hasSetF(968884224, 0.06 * this.cd.baseFps, false)) {
             var fx2: Fx = this._level.fx;
@@ -316,141 +307,4 @@ class LavaGiant extends en.LevelTrap {
         return en.ltrap.LavaGiant.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.ltrap.LavaGiant.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var cwid2: Int = this.cwid;
-        if (cwid2 >= 0 && cwid2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = cwid2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), cwid2);
-            @:privateAccess out4.pos += 4;
-        }
-        var chei2: Int = this.chei;
-        if (chei2 >= 0 && chei2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = chei2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), chei2);
-            @:privateAccess out7.pos += 4;
-        }
-        var overflowTarget2: Int = this.overflowTarget;
-        if (overflowTarget2 >= 0 && overflowTarget2 < 128) {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out8.b);
-            var pos6: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos6 + 1;
-            b6[pos6] = overflowTarget2;
-        } else {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out9.b);
-            var pos7: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos7 + 1;
-            b7[pos7] = 128;
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                (@:privateAccess out10.__expand(0));
-            }
-            (@:privateAccess out10.b).setI32((@:privateAccess out10.pos), overflowTarget2);
-            @:privateAccess out10.pos += 4;
-        }
-        var overflowCoeff2: Float = this.overflowCoeff;
-        var out11: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out11.size) < (@:privateAccess out11.pos) + 4) {
-            (@:privateAccess out11.__expand(0));
-        }
-        if ((@:privateAccess out11.pos) & 3 == 0) {
-            (@:privateAccess out11.b).setF32((@:privateAccess out11.pos), overflowCoeff2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, overflowCoeff2);
-            ((@:privateAccess out11.b)).blit((@:privateAccess out11.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out11.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("cwid");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("chei");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("overflowTarget");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("overflowCoeff");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.LavaGiant.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var11: Int = __ctx.input.get(__ctx.inPos++);
-        if (var11 == 128) {
-            var11 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.cwid = var11;
-        var var22: Int = __ctx.input.get(__ctx.inPos++);
-        if (var22 == 128) {
-            var22 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.chei = var22;
-        var var33: Int = __ctx.input.get(__ctx.inPos++);
-        if (var33 == 128) {
-            var33 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.overflowTarget = var33;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.overflowCoeff = float;
-    }
 }

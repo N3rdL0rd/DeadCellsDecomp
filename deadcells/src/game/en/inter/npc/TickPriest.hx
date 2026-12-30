@@ -7,14 +7,12 @@ import level.Room;
 import libs.RandDeck;
 import libs.data.GetText;
 class TickPriest extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.TickPriest);
-    public static var __eclids: Array<Int> = [38784, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [38784, 151, 47977, 38538];
 
-    public var sacrificed: Bool;
-    public var sid: Int;
+    @:s public var sacrificed: Bool;
+    public var sid: Int = 0;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.sid = 0;
         super(lvl, NpcId.TickPriest);
         super.autoPlace(r, "tickPriest", null);
         this.greetDistance = 10;
@@ -41,7 +39,7 @@ class TickPriest extends en.inter.Npc {
         if (this.onDirChange != null && this.dir != var40) {
             this.onDirChange(var40);
         }
-        this.dir = var40;
+        @:bypassAccessor this.dir = var40;
     }
 
     public override function init(): Void {
@@ -115,7 +113,7 @@ class TickPriest extends en.inter.Npc {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
                 var var20: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var20 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -136,7 +134,7 @@ class TickPriest extends en.inter.Npc {
                     cd2 = this.cd;
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    var get2: tool.Cooldown.CdInst;
+                    var get2: tool.Cooldown.ToolCdInst;
                     get2 = this.cd.fastCheck.get(226492416);
                     cd2._setF(226492416, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 0.7 * cd3.baseFps, false);
                     this.lastSay.hideBg();
@@ -158,7 +156,7 @@ class TickPriest extends en.inter.Npc {
                     cd4 = this.cd;
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    var get4: tool.Cooldown.CdInst;
+                    var get4: tool.Cooldown.ToolCdInst;
                     get4 = this.cd.fastCheck.get(226492416);
                     cd4._setF(226492416, (get4 == null ? 0.0 : get4.frames) / this.cd.baseFps * 0.7 * cd5.baseFps, false);
                     this.lastSay.hideBg();
@@ -177,7 +175,7 @@ class TickPriest extends en.inter.Npc {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
                 var var18: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var18 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -191,41 +189,6 @@ class TickPriest extends en.inter.Npc {
             this._level.game.user.story.incNpcProgress(this.npcId);
         }
         this.sid = 0;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.npc.TickPriest.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.sacrificed ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("sacrificed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.npc.TickPriest.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.sid = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.sacrificed = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

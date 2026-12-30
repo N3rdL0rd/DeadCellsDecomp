@@ -55,8 +55,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public static var maxAffects: Int = (__anon_37941)();
     public static var str_fatalFallDmg: String = "fatalFallDmg";
     public static var __eclids: Array<Int> = [38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(Entity);
-
     public var spr: HSprite;
     public var gameplayLabel: Text;
     public var lastSay: Saying;
@@ -74,138 +72,127 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public var glitchShader: Glitch;
     public var intengibleShader: Intengible;
     public var outlineShader: Outline;
-    public var outlineColor: Int;
+    public var outlineColor: Int = -16777216;
     public var outlineDummy: HSprite;
     public var speechSfxDeck: RandDeck;
-    public var cd: tool.Cooldown;
+    @:s public var cd: tool.Cooldown;
     public var delayer: Delayer;
     public var tw: Tweenie;
-    public var initDone: Bool;
-    public var lastUniqId: Int;
-    public var _level: pr.Level;
-    public var cx: Int;
-    public var cy: Int;
-    public var xr: Float;
-    public var yr: Float;
-    public var dx: Float;
-    public var dy: Float;
-    public var bdx: Float;
-    public var bdy: Float;
-    public var maxStep: Float;
-    public var recoilX: Float;
-    public var hitDistort: Float;
-    public var sprScaleX: Float;
-    public var sprScaleY: Float;
-    public var sprAlpha: Float;
-    public var invisibilityAlpha: Float;
-    public var frict: Float;
-    public var tempFrict: Float;
-    public var bumpFrict: Float;
-    public var tempBumpFrict: Float;
-    public var gravityFrict: Float;
-    public var circularRepel: Float;
-    public var dir: Int;
-    public var hei: Float;
-    public var radius: Float;
-    public var useRectHitbox: Bool;
-    public var life: Int;
+    public var initDone: Bool = false;
+    @:s public var lastUniqId: Int;
+    @:s public var _level: pr.Level;
+    @:s public var cx: Int;
+    @:s public var cy: Int;
+    @:s public var xr: Float;
+    @:s public var yr: Float;
+    @:s public var dx: Float;
+    @:s public var dy: Float;
+    @:s public var bdx: Float;
+    @:s public var bdy: Float;
+    @:s public var maxStep: Float = 0.5;
+    @:s public var recoilX: Float;
+    @:s public var hitDistort: Float;
+    @:s public var sprScaleX: Float;
+    @:s public var sprScaleY: Float;
+    @:s public var sprAlpha(default, set): Float;
+    @:s public var invisibilityAlpha(default, set): Float;
+
+    @:extern inline function set_invisibilityAlpha(v: Float): Float {
+        return this.invisibilityAlpha = (v < 0.0 ? 0.0 : (v > 1.0 ? 1.0 : v));
+    }
+    @:s public var frict: Float;
+    @:s public var tempFrict: Float;
+    @:s public var bumpFrict: Float;
+    @:s public var tempBumpFrict: Float;
+    @:s public var gravityFrict: Float;
+    @:s public var circularRepel: Float;
+    @:s public var dir(default, set): Int;
+
+    @:extern inline function set_dir(v: Int): Int {
+        v = v >= 0 ? 1 : -1;
+        if (this.onDirChange != null && this.dir != v) {
+            this.onDirChange(v);
+        }
+        return this.dir = v;
+    }
+    @:s public var hei: Float;
+    @:s public var radius: Float;
+    @:s public var useRectHitbox: Bool;
+    @:s public var life: Int;
     public var oldLife: Int;
-    public var maxLife: Int;
-    public var bonusLife: Int;
-    public var dmgSoftCapMin: Float;
-    public var dmgSoftCapMax: Float;
-    public var visible: Bool;
-    public var detectsWater: Bool;
-    public var dontStopBullets: Bool;
-    public var powerDistMul: Float;
-    public var tacticTier: Int;
-    public var brutalityTier: Int;
-    public var survivalTier: Int;
-    public var diffLayer: Int;
-    public var isAlwaysUpdated: Bool;
-    public var onScreenPadding: Int;
-    public var bumpResistance: Float;
-    public var baseWeight: Float;
-    public var collisionMode: CollisionMode;
-    public var hasEntityTouchChecks: Bool;
-    public var affects: Array<Array<Affect>>;
-    public var customStatuses: Array<String>;
-    public var affectResists: Array<Float>;
+    @:s public var maxLife: Int;
+    @:s public var bonusLife: Int;
+    @:s public var dmgSoftCapMin: Float;
+    @:s public var dmgSoftCapMax: Float;
+    @:s public var visible: Bool;
+    @:s public var detectsWater: Bool;
+    @:s public var dontStopBullets: Bool;
+    @:s public var powerDistMul: Float;
+    @:s public var tacticTier: Int;
+    @:s public var brutalityTier: Int;
+    @:s public var survivalTier: Int;
+    @:s public var diffLayer: Int;
+    @:s public var isAlwaysUpdated: Bool;
+    @:s public var onScreenPadding: Int;
+    @:s public var bumpResistance: Float;
+    @:s public var baseWeight: Float;
+    @:s public var collisionMode: CollisionMode;
+    @:s public var hasEntityTouchChecks: Bool;
+    @:s public var affects: haxe.ds.Vector<Array<Affect>>;
+    @:s public var customStatuses: Array<String>;
+    @:s public var affectResists: haxe.ds.Vector<Float>;
     public var icons: Array<StatusIcon>;
     public var attackSource: tool.atk.AttackSource;
     public var attackTarget: tool.atk.AttackTarget;
-    public var ignoreCeilingUntil: Int;
-    public var ignoreOnTouchCeilYr: Bool;
-    public var ignoreGround: { var cx: Int; var untilY: Int; };
-    public var fallStartY: Float;
-    public var activationPriority: Float;
-    public var needsLongPress: Bool;
-    public var frameCountThresholdForOutOfGame: Int;
+    @:s public var ignoreCeilingUntil: Int = 99999;
+    @:s public var ignoreOnTouchCeilYr: Bool = false;
+    @:s public var ignoreGround: { var cx: Int; var untilY: Int; };
+    @:s public var fallStartY: Float;
+    @:s public var activationPriority: Float;
+    @:s public var needsLongPress: Bool;
+    @:s public var frameCountThresholdForOutOfGame: Int = 120;
     public var isOnScreen: Bool;
     public var isOutOfGame: Bool;
-    public var onScreenRecent: Float;
+    public var onScreenRecent: Float = 0.0;
     public var damageSprOverride: HSprite;
     public var easeSpritePos: Bool;
-    public var gravity: Float;
-    public var hasGravity: Bool;
+    @:s public var gravity: Float;
+    @:s public var hasGravity: Bool;
     public var destroyed: Bool;
-    public var lastRoomId: Int;
+    @:s public var lastRoomId: Int;
     public var _pfCache: Platform;
     public var lastPf: Platform;
-    public var diminishingReturns: Array<Int>;
-    public var diminishingReturnsTimers: Array<Float>;
+    @:s public var diminishingReturns: haxe.ds.Vector<Int>;
+    @:s public var diminishingReturnsTimers: haxe.ds.Vector<Float>;
     public var largeTip: Tooltip;
     public var lightTip: LightTip;
-    public var isObstructingTrap: Bool;
+    @:s public var isObstructingTrap: Bool = false;
     public var lastAtkData: tool.atk.AttackData;
-    public var receivedAffixes: Array<{ var k: String; var t: Float; }>;
-    public var lastHitHero: en.Hero;
-    public var lastStablePt: tool.CPoint;
+    @:s public var receivedAffixes: Array<{ var k: String; var t: Float; }>;
+    @:s public var lastHitHero: en.Hero;
+    @:s public var lastStablePt: tool.CPoint;
     public var permanentLT: LightTip;
     public var pText: Text;
     public var lastTail: { var tailTime: Float; var tailX: Float; var tailY: Float; };
-    public var lastWaterY: Float;
-    public var _team: tool.Team;
-    public var _targetable: Bool;
-    public var ignoreDetection: Bool;
-    public var lastOutOfGame: Bool;
-    public var permanentAffects: Bool;
-    public var ignoreSlopes: Bool;
-    public var colLayer: Int;
-    public var isFreeze: Bool;
+    @:s public var lastWaterY: Float;
+    @:s public var _team: tool.Team;
+    @:s public var _targetable: Bool;
+    @:s public var ignoreDetection: Bool = false;
+    public var lastOutOfGame: Bool = false;
+    public var permanentAffects: Bool = false;
+    @:s public var ignoreSlopes: Bool = false;
+    @:s public var colLayer: Int;
+    @:s public var isFreeze: Bool = false;
     public var onSprAlphaChanged: ((Float, Float) -> Void);
-    public var hasRepelling: Bool;
-    public var parent: Entity;
-    public var onDirChange: ((Int) -> Void);
-    public var dmgIdx: Int;
-    public var textIdx: Int;
-    public var onDieDone: Bool;
-    public var lastSprX: Float;
-    public var lastSprY: Float;
-    public var __uid: Int;
-
+    @:s public var hasRepelling: Bool = true;
+    @:s public var parent: Entity;
+    public var onDirChange: ((Int) -> Void) = null;
+    public var dmgIdx: Int = 0;
+    public var textIdx: Int = 0;
+    public var onDieDone: Bool = false;
+    public var lastSprX: Float = 0.0;
+    public var lastSprY: Float = 0.0;
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.__uid = (hxbit.Serializer.SEQ << 24) | (++hxbit.Serializer.UID);
-        this.lastSprY = 0.0;
-        this.lastSprX = 0.0;
-        this.onDieDone = false;
-        this.textIdx = 0;
-        this.dmgIdx = 0;
-        this.onDirChange = null;
-        this.hasRepelling = true;
-        this.isFreeze = false;
-        this.ignoreSlopes = false;
-        this.permanentAffects = false;
-        this.lastOutOfGame = false;
-        this.ignoreDetection = false;
-        this.isObstructingTrap = false;
-        this.onScreenRecent = 0.0;
-        this.frameCountThresholdForOutOfGame = 120;
-        this.ignoreOnTouchCeilYr = false;
-        this.ignoreCeilingUntil = 99999;
-        this.maxStep = 0.5;
-        this.initDone = false;
-        this.outlineColor = -16777216;
         this.setPosCase(x, y, null, null);
         this.set_level(lvl);
         var d0:Int = 0;
@@ -290,18 +277,18 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (diminishingFactorsCount > 0) {
             var90[diminishingFactorsCount - 1] = cast(null, Int);
         }
-        this.diminishingReturns = var90;
+        this.diminishingReturns = cast var90;
         var var96: Array<Float> = ([] : Array<Float>);
         if (diminishingFactorsCount > 0) {
             var96[diminishingFactorsCount - 1] = cast(null, Float);
         }
-        this.diminishingReturnsTimers = var96;
+        this.diminishingReturnsTimers = cast var96;
         var entityMaxAffects: Int = Entity.maxAffects;
         var var99: Array<Array<Affect>> = [];
         if (entityMaxAffects > 0) {
             var99[entityMaxAffects - 1] = cast null;
         }
-        this.affects = var99;
+        this.affects = cast var99;
         for (i in 0...Entity.maxAffects) {
             this.affects[i] = ([] : Array<Affect>);
         }
@@ -310,7 +297,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (entityMaxAffects2 > 0) {
             var97[entityMaxAffects2 - 1] = cast(null, Float);
         }
-        this.affectResists = var97;
+        this.affectResists = cast var97;
         for (i in 0...Entity.maxAffects) {
             this.affectResists[i] = 0.0;
         }
@@ -327,7 +314,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this.recoilX = 0.0;
         this.sprScaleX = this.sprScaleY = 1.0;
         this.set_sprAlpha(1.0);
-        this.invisibilityAlpha = 1.0;
+        @:bypassAccessor this.invisibilityAlpha = 1.0;
         this.hitDistort = 0.0;
         this.detectsWater = true;
         this.dontStopBullets = false;
@@ -340,7 +327,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
-        this.dir = 1;
+        @:bypassAccessor this.dir = 1;
         this.hei = 24.0;
         this.radius = 9.600000000000001;
         this.useRectHitbox = false;
@@ -365,7 +352,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         this.colLayer = 1073741824;
     }
 
-    public static function isObstructed(level_: pr.Level, cx: Int, cy: Int, except: Entity): Bool {
+    @:generated public static function isObstructed(level_: pr.Level, cx: Int, cy: Int, except: Entity): Bool {
         for (e in level_.entities) {
             if (e.isObstructingTrap && e.cx == cx && e.cy == cy && (except == null || except != e)) {
                 return true;
@@ -578,7 +565,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function getRelevantPerkTier(k: String): Int {
-        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = Data.item.byId.get(k);
+        var inf: Rows.ItemRow2 = Data.item.byId.get(k);
         if (inf.tier1 == null && inf.tier2 == null) {
             var brutalityTier2: Int = this.brutalityTier;
             var survivalTier2: Int = this.survivalTier;
@@ -662,10 +649,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         l.l.set_range(cast(radiusCase, Float) * 24.0);
         var var21: Float = cast(intensity, Float);
         l.invalidateDebug = true;
-        l.l.shader.intensity__ = var21 * l.globalAlpha;
+        l.l.shader.intensity = var21 * l.globalAlpha;
         l.intensity = var21;
         l.invalidateDebug = true;
-        l.l.shader.decayStart__ = cast(decayStart, Float);
+        l.l.shader.decayStart = cast(decayStart, Float);
         return l;
     }
 
@@ -687,7 +674,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
     }
 
-    public function setSpriteParent(parent: h2d.Object<Dynamic>): Void {
+    public function setSpriteParent(parent: h2d.Object): Void {
         if (this.spr != null) {
             parent.addChild(this.spr);
         }
@@ -753,9 +740,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var spr2: HSprite = this.spr;
             var targetSprPosX: Float = this.get_targetSprPosX();
             var targetSprPosY: Float = this.get_targetSprPosY();
-            spr2.posChanged = true;
             spr2.x = targetSprPosX;
-            spr2.posChanged = true;
             spr2.y = targetSprPosY;
         }
         this.refreshIcons();
@@ -796,7 +781,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 colorMapShader = new ColorMap(null);
                 (cast sspr.addShader(colorMapShader) : ColorMap);
             }
-            colorMapShader.map__ = map;
+            colorMapShader.map = map;
         }
     }
 
@@ -944,8 +929,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (this.glitchShader == null) {
                 var noiseTex: h3d.mat.Texture;
                 noiseTex = (cast hxd.Res.get_loader().loadCache("rgbNoise.png", hxd.res.Image) : hxd.res.Image).toTexture();
-                noiseTex.set_wrap(h3d.mat.Wrap.Repeat);
-                noiseTex.set_filter(h3d.mat.Filter.Nearest);
+                noiseTex.set_wrap(h3d.mat.Data.Wrap.Repeat);
+                noiseTex.set_filter(h3d.mat.Data.Filter.Nearest);
                 var spr2: HSprite;
                 spr2 = this.spr;
                 var var27: h2d.col.IPoint;
@@ -1018,8 +1003,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (this.intengibleShader == null) {
                 var noiseTex: h3d.mat.Texture;
                 noiseTex = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("shaderBlackWhitex1000.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-                noiseTex.set_wrap(h3d.mat.Wrap.Repeat);
-                noiseTex.set_filter(h3d.mat.Filter.Nearest);
+                noiseTex.set_wrap(h3d.mat.Data.Wrap.Repeat);
+                noiseTex.set_filter(h3d.mat.Data.Filter.Nearest);
                 if (forS != null) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
@@ -1070,9 +1055,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var spr3: HSprite = this.spr;
         var targetSprPosX: Float = this.get_targetSprPosX();
         var targetSprPosY: Float = this.get_targetSprPosY();
-        spr3.posChanged = true;
         spr3.x = targetSprPosX;
-        spr3.posChanged = true;
         spr3.y = targetSprPosY;
         if (this.spr.lib.pages.length > 1) {
             this.spr.onPageChange = this.onSprPageChange;
@@ -1108,7 +1091,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function setOutlineColor(color: Int): Void {
         this.outlineColor = color;
         if (this.outlineShader != null) {
-            this.outlineShader.color__ = new h3d.Vector((color >>> 16 & 255) * 0.00392156862745098, (color >>> 8 & 255) * 0.00392156862745098, (color & 255) * 0.00392156862745098, (color >>> 24) * 0.00392156862745098);
+            this.outlineShader.color = new h3d.Vector((color >>> 16 & 255) * 0.00392156862745098, (color >>> 8 & 255) * 0.00392156862745098, (color & 255) * 0.00392156862745098, (color >>> 24) * 0.00392156862745098);
         }
     }
 
@@ -1116,10 +1099,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (this.spr != null && this.spr.frameData != null && this.spr.lib != null) {
             var curPage: Int = this.spr.frameData.page;
             if (this.nrmShader != null) {
-                this.nrmShader.texture__ = this.spr.lib.getNormalMapFromSprite(this.spr);
+                this.nrmShader.texture = this.spr.lib.getNormalMapFromSprite(this.spr);
             }
             if (this.outlineShader != null) {
-                this.outlineShader.texture__ = this.spr.lib.pages[curPage].innerTex;
+                this.outlineShader.texture = this.spr.lib.pages[curPage].innerTex;
             }
         }
     }
@@ -1551,7 +1534,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (this.onDirChange != null && this.dir != var18) {
             this.onDirChange(var18);
         }
-        this.dir = var18;
+        @:bypassAccessor this.dir = var18;
     }
 
     public function popDamage(a: tool.atk.AttackData): Void {
@@ -1919,9 +1902,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var spr2: HSprite = this.spr;
             var targetSprPosX: Float = this.get_targetSprPosX();
             var targetSprPosY: Float = this.get_targetSprPosY();
-            spr2.posChanged = true;
             spr2.x = targetSprPosX;
-            spr2.posChanged = true;
             spr2.y = targetSprPosY;
         }
         return v;
@@ -1946,7 +1927,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function setGameplayLabel(value: Dynamic, color: Int = 16777215): Void {
         if (this.gameplayLabel == null) {
             this.gameplayLabel = new Text(null, true, null, (null : Null<Float>), null, null);
-            this.gameplayLabel.set_textAlign(h2d.Align.Center);
+            this.gameplayLabel.set_textAlign(h2d.Text.Align.Center);
             this._level.root.addChildAt(this.gameplayLabel, Const.ROOT_DP_CTX_UI);
         }
         this.setLabel(this.gameplayLabel, value, color);
@@ -2224,9 +2205,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var spr2: HSprite = this.spr;
             var targetSprPosX: Float = this.get_targetSprPosX();
             var targetSprPosY: Float = this.get_targetSprPosY();
-            spr2.posChanged = true;
             spr2.x = targetSprPosX;
-            spr2.posChanged = true;
             spr2.y = targetSprPosY;
         }
     }
@@ -2241,9 +2220,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var spr2: HSprite = this.spr;
             var targetSprPosX: Float = this.get_targetSprPosX();
             var targetSprPosY: Float = this.get_targetSprPosY();
-            spr2.posChanged = true;
             spr2.x = targetSprPosX;
-            spr2.posChanged = true;
             spr2.y = targetSprPosY;
         }
     }
@@ -2466,7 +2443,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     }
 
     public function getAllAffects(): Array<Array<Affect>> {
-        return this.affects;
+        return cast this.affects;
     }
 
     public function removeAffects(x: { var a: Int; var t: Float; var uniqId: Int; var val: Float; }): Void {
@@ -2640,7 +2617,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.setAffectS(8, 2.0 + Math.random() * 2.0);
         }
         if (x == 89 && this.hasReceivedAffix("BleedPoison")) {
-            var inf: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; };
+            var inf: Rows.AffixRow;
             inf = Data.affix.byId.get("BleedPoison");
             this.setAffectS(90, sec, cast(inf.props.prct, Float) * val, ignoreResist);
         }
@@ -2754,7 +2731,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         iconName = "affectDef";
                     case 60:
                         var lifeRatio: Float = this.getLifeRatio();
-                        var propsPrct: Float = cast((cast Data.item.byId.get("Pokecharge") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.prct, Float);
+                        var propsPrct: Float = cast((cast Data.item.byId.get("Pokecharge") : Rows.ItemRow2).props.prct, Float);
                         if (propsPrct < lifeRatio) {
                             continue;
                         }
@@ -2959,7 +2936,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var var13: Null<Int>;
             var13 = this.spr.frame;
             var rtSpriteSmooth14: Null<Bool> = null;
-            var rtSpriteParent14: h2d.Object<Dynamic> = null;
+            var rtSpriteParent14: h2d.Object = null;
             if (var13 == null) {
                 var13 = 0;
             }
@@ -3048,7 +3025,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var142 = Math.random() * 0.04;
             var var149: Float;
             var149 = Std.random(2) * 2 - 1;
-            e.posChanged = true;
             e.rotation = var142 * var149;
             e.set_visible(this.affects[23].length > 0);
             this.iceClones[i] = { e: e, offX: (i % 2 == 0 ? -2.0 : 1.0), offY: (((i + 1) : Int) % 2 == 0 ? -2.0 : 1.0), scaleBonus: 0.07, notActualClone: false, followHead: false };
@@ -3076,7 +3052,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var var17: Null<Int>;
             var17 = this.spr.frame;
             var rtSpriteSmooth19: Null<Bool> = null;
-            var rtSpriteParent19: h2d.Object<Dynamic> = null;
+            var rtSpriteParent19: h2d.Object = null;
             if (var17 == null) {
                 var17 = 0;
             }
@@ -3148,7 +3124,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var var211: Null<Float> = 0.5;
         var var213: Null<Float> = 0.0;
         var rtSpriteSmooth161: Null<Bool> = null;
-        var rtSpriteParent161: h2d.Object<Dynamic> = null;
+        var rtSpriteParent161: h2d.Object = null;
         if (var213 == null) {
             var213 = 0.0;
         }
@@ -3181,7 +3157,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var var255: Null<Float> = 0.5;
         var var257: Null<Float> = 0.0;
         var rtSpriteSmooth194: Null<Bool> = null;
-        var rtSpriteParent194: h2d.Object<Dynamic> = null;
+        var rtSpriteParent194: h2d.Object = null;
         if (var257 == null) {
             var257 = 0.0;
         }
@@ -3229,7 +3205,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var var13: Null<Int>;
             var13 = this.spr.frame;
             var rtSpriteSmooth16: Null<Bool> = null;
-            var rtSpriteParent16: h2d.Object<Dynamic> = null;
+            var rtSpriteParent16: h2d.Object = null;
             if (var13 == null) {
                 var13 = 0;
             }
@@ -3259,7 +3235,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
                 (cast e.addShader(new GradientHiLo(4934475, 11842740, null)) : GradientHiLo);
                 if (this.nrmShader != null) {
-                    (cast e.addShader(new NormalMap(this.nrmShader.texture__)) : NormalMap);
+                    (cast e.addShader(new NormalMap(this.nrmShader.texture)) : NormalMap);
                 }
                 (cast e.addShader(new DirLighted()) : DirLighted);
                 e.alpha = 1.0;
@@ -3536,7 +3512,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             if (this.affects[23].length > 0 && this.getHighestAffectDurationS(23) <= 0.5 || this.affects[46].length > 0 && this.getHighestAffectDurationS(46) <= 0.5) {
                 var shaken: HSprite = this.spr;
                 var shakenX: Float = shaken.x + Std.random(2) * (Std.random(2) * 2 - 1);
-                shaken.posChanged = true;
                 shaken.x = shakenX;
             }
         }
@@ -3602,9 +3577,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var gameplayLabel2: Text = this.gameplayLabel;
             var globalUiX: Float = Std.int(this.get_globalUiX());
             var var460: Float = Std.int(this.get_globalUiY() - (this.hei + 25.0) * this._level.scroller.scaleX);
-            gameplayLabel2.posChanged = true;
             gameplayLabel2.x = globalUiX;
-            gameplayLabel2.posChanged = true;
             gameplayLabel2.y = var460;
             this.gameplayLabel.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI) && this.visible);
             this.gameplayLabel.alpha = this.sprAlpha;
@@ -3617,12 +3590,12 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function spriteUpdate(): Void {
         var var14: Bool;
         var var126: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var160: Bool;
         var var165: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst2: tool.Cooldown.ToolCdInst;
         var var25: h2d.col.IPoint;
         var pivot2: SpritePivot;
         var lib3: SpriteLib;
@@ -3637,35 +3610,27 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             var spr2: HSprite = this.spr;
             var lastSprX2: Float = this.lastSprX;
             var newX: Float = (this.get_targetSprPosX() - lastSprX2) * r + lastSprX2;
-            spr2.posChanged = true;
             spr2.x = newX;
             var spr3: HSprite = this.spr;
             var lastSprY2: Float = this.lastSprY;
             var var69: Float = (this.get_targetSprPosY() - lastSprY2) * r + lastSprY2;
-            spr3.posChanged = true;
             spr3.y = var69;
         } else {
             var spr4: HSprite = this.spr;
             var targetSprPosX: Float = this.get_targetSprPosX();
             var targetSprPosY: Float = this.get_targetSprPosY();
-            spr4.posChanged = true;
             spr4.x = targetSprPosX;
-            spr4.posChanged = true;
             spr4.y = targetSprPosY;
         }
         var spr5: HSprite = this.spr;
         var roundedX: Float = Math.round(this.spr.x);
-        spr5.posChanged = true;
         spr5.x = roundedX;
         var spr6: HSprite = this.spr;
         var roundedY: Float = Math.round(this.spr.y);
-        spr6.posChanged = true;
         spr6.y = roundedY;
         var spr7: HSprite = this.spr;
-        spr7.posChanged = true;
         spr7.scaleX = this.sprScaleX * this.dir;
         var spr8: HSprite = this.spr;
-        spr8.posChanged = true;
         spr8.scaleY = this.sprScaleY;
         var spr9: HSprite = this.spr;
         var alpha2: Float = spr9.alpha;
@@ -3676,7 +3641,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         if (this.recoilX != 0.0) {
             var spr10: HSprite = this.spr;
-            spr10.posChanged = true;
             spr10.x += this.recoilX;
             var cd2: tool.Cooldown = this.cd;
             var var121: Float = 0.1 * this.cd.baseFps;
@@ -3692,7 +3656,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         if (this.hitDistort != 0.0) {
             var spr11: HSprite = this.spr;
-            spr11.posChanged = true;
             spr11.scaleY = this.sprScaleY + this.hitDistort * 0.1;
             var cd3: tool.Cooldown = this.cd;
             var var157: Float = 0.1 * this.cd.baseFps;
@@ -3707,7 +3670,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (this.hitDistort <= 0.02) {
                     this.hitDistort = 0.0;
                     var spr12: HSprite = this.spr;
-                    spr12.posChanged = true;
                     spr12.scaleY = this.sprScaleY;
                 }
             }
@@ -3756,7 +3718,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             glitchShader2.updateSpriteTexture(spr13.rawTile.innerTex);
         }
         if (this.nrmShader != null) {
-            var nrmShaderScale__: h3d.Vector = this.nrmShader.scale__;
+            var nrmShaderScale__: h3d.Vector = this.nrmShader.scale;
             nrmShaderScale__.x = (this.dir < 0 ? -1.0 : 1.0);
             nrmShaderScale__.y = 1.0;
             nrmShaderScale__.z = 1.0;
@@ -3776,32 +3738,24 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         this.outlineDummy.pivot.copyFrom(this.spr.pivot);
                     }
                     var outlineDummy3: HSprite = this.outlineDummy;
-                    outlineDummy3.posChanged = true;
                     outlineDummy3.x = this.spr.x;
                     var outlineDummy4: HSprite = this.outlineDummy;
-                    outlineDummy4.posChanged = true;
                     outlineDummy4.y = this.spr.y;
                     var outlineDummy5: HSprite = this.outlineDummy;
-                    outlineDummy5.posChanged = true;
                     outlineDummy5.scaleX = this.spr.scaleX;
                     var outlineDummy6: HSprite = this.outlineDummy;
-                    outlineDummy6.posChanged = true;
                     outlineDummy6.scaleY = this.spr.scaleY;
                 }
             } else {
                 if (this.spr.blendMode == h2d.BlendMode.Add) {
                     this.outlineDummy = new HSprite(this.spr.lib, this.spr.groupName, this.spr.frame);
                     var outlineDummy7: HSprite = this.outlineDummy;
-                    outlineDummy7.posChanged = true;
                     outlineDummy7.x = this.spr.x;
                     var outlineDummy8: HSprite = this.outlineDummy;
-                    outlineDummy8.posChanged = true;
                     outlineDummy8.y = this.spr.y;
                     var outlineDummy9: HSprite = this.outlineDummy;
-                    outlineDummy9.posChanged = true;
                     outlineDummy9.scaleX = this.spr.scaleX;
                     var outlineDummy10: HSprite = this.outlineDummy;
-                    outlineDummy10.posChanged = true;
                     outlineDummy10.scaleY = this.spr.scaleY;
                     this.outlineDummy.pivot.copyFrom(this.spr.pivot);
                     this.outlineDummy.alpha = 0.0;
@@ -3810,8 +3764,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     this._level.scroller.addChildAt(this.outlineDummy, this.curLayer);
                 }
             }
-            this.outlineShader.sprScaleX__ = this.sprScaleX;
-            this.outlineShader.sprScaleY__ = this.sprScaleY;
+            this.outlineShader.sprScaleX = this.sprScaleX;
+            this.outlineShader.sprScaleY = this.sprScaleY;
         }
     }
 
@@ -3835,7 +3789,6 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 sprScaleX2 = this.spr.scaleX;
                 var sprScaleX: Float;
                 sprScaleX = this.spr.scaleX;
-                cE2.posChanged = true;
                 cE2.scaleX = (sprScaleX2 > 0.0 ? 1 : (sprScaleX2 < 0.0 ? -1 : 0)) * ((sprScaleX < 0.0 ? -sprScaleX : sprScaleX) + c.scaleBonus);
                 var cE3: HSprite;
                 cE3 = c.e;
@@ -3843,12 +3796,10 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 sprScaleY = this.spr.scaleY;
                 var sprScaleY2: Float;
                 sprScaleY2 = this.spr.scaleY;
-                cE3.posChanged = true;
                 cE3.scaleY = (sprScaleY > 0.0 ? 1 : (sprScaleY < 0.0 ? -1 : 0)) * ((sprScaleY2 < 0.0 ? -sprScaleY2 : sprScaleY2) + c.scaleBonus);
                 if (c.followHead) {
                     var cE4: HSprite;
                     cE4 = c.e;
-                    cE4.posChanged = true;
                     cE4.x = this.spr.x + c.offX;
                     var cE5: HSprite;
                     cE5 = c.e;
@@ -3898,16 +3849,13 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     }
                     spr2.rawTile.dx = var41.x;
                     spr2.rawTile.dy = var41.y;
-                    cE5.posChanged = true;
                     cE5.y = sprY - spr2.rawTile.height + c.offY;
                 } else {
                     var cE6: HSprite;
                     cE6 = c.e;
-                    cE6.posChanged = true;
                     cE6.x = this.spr.x + c.offX;
                     var cE7: HSprite;
                     cE7 = c.e;
-                    cE7.posChanged = true;
                     cE7.y = this.spr.y + c.offY;
                 }
             }
@@ -4734,7 +4682,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 }
             }
             if (var167) {
-                var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+                var inf: Rows.ItemRow2;
                 inf = Data.item.byId.get("P_DeployedDmg");
                 this._level.game.hero.setAffectS(58, cast(inf.props.duration, Float));
             }
@@ -5461,7 +5409,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                         var is3: Bool = Std.is(this, en.Hero);
                         if (is3 && (cast this : en.Hero).inventory.hasEquipedAffix("PoisonHeal")) {
                             dps1 = 0.0;
-                            var cd=this.cd;var cd2=this.cd;var var57: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }=Data.affix.byId.get("PoisonHeal");if(!cd._hasSetF(274726912,cast(var57.props.coolDown,Float)*cd2.baseFps,false)){var var391: { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }=Data.affix.byId.get("PoisonHeal");var power=var391.props.power;this.heal(Std.int(Const.scaleHeroValueToTier(power,Std.int((this.brutalityTier+this.survivalTier+this.tacticTier)/3.))));}
+                            var cd=this.cd;var cd2=this.cd;var var57: Rows.AffixRow=Data.affix.byId.get("PoisonHeal");if(!cd._hasSetF(274726912,cast(var57.props.coolDown,Float)*cd2.baseFps,false)){var var391: Rows.AffixRow=Data.affix.byId.get("PoisonHeal");var power=var391.props.power;this.heal(Std.int(Const.scaleHeroValueToTier(power,Std.int((this.brutalityTier+this.survivalTier+this.tacticTier)/3.))));}
                         }
                         var should=dps1>0.0&&!this.cd._hasSetF(276824064|(affInf.uniqId&2097151),tick*this.cd.baseFps,false);if(should&&this.getAffectResist(90)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps1,DamageType.Poison);tool.atk.AttackUtils.hit(atk,this);}
                     case 91:
@@ -5473,12 +5421,12 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                             for(e in this._team.members){
                                 var newRange: Float = range;
                                 if (canSuperConduct) {
-                                    var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }=Data.item.byId.get("ASP_Superconductor");newRange=cast(inf.props.range,Float);maxTargets=cast(inf.props.power,Int);
+                                    var inf: Rows.ItemRow2=Data.item.byId.get("ASP_Superconductor");newRange=cast(inf.props.range,Float);maxTargets=cast(inf.props.power,Int);
                                 }
                                 var dist=if(e==null)99999.0 else {var d2=if(e==null)99999.0 else {var ratio=0.020833333333333332;var dx=(this.cx+this.xr)-(e.cx+e.xr);var dy=this.cy+this.yr-ratio*this.hei-(e.cy+e.yr-ratio*e.hei);dx*dx+dy*dy;};Math.sqrt(d2);};
                                 if(newRange<dist || !Std.is(e,en.Mob))continue;
                                 if (canSuperConduct && e != this && !e.cd.fastCheck.exists(291504128)) {
-                                    var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }=Data.item.byId.get("ASP_Superconductor");var dmgMult=inf.props.prct;e.cd._setF(293601280,tick*e.cd.baseFps,false);
+                                    var inf: Rows.ItemRow2=Data.item.byId.get("ASP_Superconductor");var dmgMult=inf.props.prct;e.cd._setF(293601280,tick*e.cd.baseFps,false);
                                     e.setAffectS(91, ((cast 3) : Float), dps1 * (1.0 + cast(dmgMult, Float)), null);
                                     targets++;
                                     if (targets >= maxTargets) {
@@ -5493,7 +5441,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     case 93:
                         if(!this.cd._hasSetF(295698432,0.06*this.cd.baseFps,false))this._level.fx.electricityAffect(this);var dps1=affInf.val;var tick=0.4;if(!this.cd._hasSetF(297795584|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps1,DamageType.Electricity);tool.atk.AttackUtils.hit(atk,this);}
                     case 102:
-                        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }=Data.item.byId.get("RootBomb");var dps1=affInf.val;var tick=inf.props.tick;var should=this.affects[15].length>0&&!this.cd._hasSetF(299892736|(affInf.uniqId&2097151),cast(tick,Float)*this.cd.baseFps,false);if(should){var atk=tool.atk.AttackUtils.createFromDot(this,cast(tick,Float)*dps1,DamageType.PhysicalAffect);tool.atk.AttackUtils.hit(atk,this);}
+                        var inf: Rows.ItemRow2=Data.item.byId.get("RootBomb");var dps1=affInf.val;var tick=inf.props.tick;var should=this.affects[15].length>0&&!this.cd._hasSetF(299892736|(affInf.uniqId&2097151),cast(tick,Float)*this.cd.baseFps,false);if(should){var atk=tool.atk.AttackUtils.createFromDot(this,cast(tick,Float)*dps1,DamageType.PhysicalAffect);tool.atk.AttackUtils.hit(atk,this);}
                     case 130:
                         var dps1=affInf.val;var tick=0.05;if(!this.cd._hasSetF(281018368|(affInf.uniqId&2097151),tick*this.cd.baseFps,false)&&this.getAffectResist(89)<1.0){var atk=tool.atk.AttackUtils.createFromDot(this,tick*dps1,DamageType.Bleed);tool.atk.AttackUtils.hit(atk,this);}
                 }
@@ -5554,7 +5502,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         var hero: en.Hero = pr.Game.ME.hero;
         if (this.isOpponent(hero) && hero.inventory.hasItem("P_ColdDmg")) {
             if(this.affects[133].length>0||this.affects[23].length>0){
-                var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }=Data.item.byId.get("P_ColdDmg");
+                var inf: Rows.ItemRow2=Data.item.byId.get("P_ColdDmg");
                 var frostCount=this.affects[23].length>0?5:this.countAffect(133);
                 var f=cast(inf.props.tick,Float)-frostCount*0.02;var tick=f<0.1?0.1:(f>0.2?0.2:f);
                 var d=Const.scaleHeroValueToTier(inf.props.dps,this._level.game.hero.getRelevantPerkTier(inf.id))*frostCount;
@@ -5802,7 +5750,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
     public function disableRepellingForS(d: Float, includeContactAtk: Null<Bool> = false): Void {
         var cd2: tool.Cooldown = this.cd;
         var var19: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(67108864);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(67108864);
         if (get2 == null || !(var19 < get2.frames)) {
             if (var19 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -5814,8 +5762,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                 if (get2 != null) {
                     get2.frames = var19;
                 } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(67108864, var19);
+                    var cdInst: tool.Cooldown.ToolCdInst;
+                    cdInst = new tool.Cooldown.ToolCdInst(67108864, var19);
                     cd2.fastCheck.set(67108864, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -5825,7 +5773,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         if (cast(includeContactAtk, Bool)) {
             var cd3: tool.Cooldown = this.cd;
             var var42: Float = Math.ffloor(d * this.cd.baseFps * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(69206016);
+            var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(69206016);
             if (get3 == null || !(var42 < get3.frames)) {
                 if (var42 <= 0.0 && get3 != null) {
                     if (get3 != null) {
@@ -5837,8 +5785,8 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
                     if (get3 != null) {
                         get3.frames = var42;
                     } else {
-                        var cdInst2: tool.Cooldown.CdInst;
-                        cdInst2 = new tool.Cooldown.CdInst(69206016, var42);
+                        var cdInst2: tool.Cooldown.ToolCdInst;
+                        cdInst2 = new tool.Cooldown.ToolCdInst(69206016, var42);
                         cd3.fastCheck.set(69206016, cdInst2);
                         cd3.cdList.push(cdInst2);
                     }
@@ -5870,2604 +5818,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         return Entity.__eclids;
     }
 
-    public function getCLID(): Int {
-        return Entity.__clid;
-    }
-
-    public function serialize(__ctx: hxbit.Serializer): Void {
-        __ctx.addKnownRef(this.cd);
-        var lastUniqId2: Int = this.lastUniqId;
-        if (lastUniqId2 >= 0 && lastUniqId2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = lastUniqId2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), lastUniqId2);
-            @:privateAccess out4.pos += 4;
-        }
-        __ctx.addKnownRef(this._level);
-        var cx2: Int = this.cx;
-        if (cx2 >= 0 && cx2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = cx2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), cx2);
-            @:privateAccess out7.pos += 4;
-        }
-        var cy2: Int = this.cy;
-        if (cy2 >= 0 && cy2 < 128) {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out8.b);
-            var pos6: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos6 + 1;
-            b6[pos6] = cy2;
-        } else {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out9.b);
-            var pos7: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos7 + 1;
-            b7[pos7] = 128;
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                (@:privateAccess out10.__expand(0));
-            }
-            (@:privateAccess out10.b).setI32((@:privateAccess out10.pos), cy2);
-            @:privateAccess out10.pos += 4;
-        }
-        var xr2: Float = this.xr;
-        var out11: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out11.size) < (@:privateAccess out11.pos) + 4) {
-            (@:privateAccess out11.__expand(0));
-        }
-        if ((@:privateAccess out11.pos) & 3 == 0) {
-            (@:privateAccess out11.b).setF32((@:privateAccess out11.pos), xr2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, xr2);
-            ((@:privateAccess out11.b)).blit((@:privateAccess out11.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out11.pos += 4;
-        var yr2: Float = this.yr;
-        var out12: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-            (@:privateAccess out12.__expand(0));
-        }
-        if ((@:privateAccess out12.pos) & 3 == 0) {
-            (@:privateAccess out12.b).setF32((@:privateAccess out12.pos), yr2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, yr2);
-            ((@:privateAccess out12.b)).blit((@:privateAccess out12.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out12.pos += 4;
-        var dx2: Float = this.dx;
-        var out13: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-            (@:privateAccess out13.__expand(0));
-        }
-        if ((@:privateAccess out13.pos) & 3 == 0) {
-            (@:privateAccess out13.b).setF32((@:privateAccess out13.pos), dx2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, dx2);
-            ((@:privateAccess out13.b)).blit((@:privateAccess out13.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out13.pos += 4;
-        var dy2: Float = this.dy;
-        var out14: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
-            (@:privateAccess out14.__expand(0));
-        }
-        if ((@:privateAccess out14.pos) & 3 == 0) {
-            (@:privateAccess out14.b).setF32((@:privateAccess out14.pos), dy2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, dy2);
-            ((@:privateAccess out14.b)).blit((@:privateAccess out14.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out14.pos += 4;
-        var bdx2: Float = this.bdx;
-        var out15: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
-            (@:privateAccess out15.__expand(0));
-        }
-        if ((@:privateAccess out15.pos) & 3 == 0) {
-            (@:privateAccess out15.b).setF32((@:privateAccess out15.pos), bdx2);
-        } else {
-            var bytesAlignBuffer5: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer5.setF32(0, bdx2);
-            ((@:privateAccess out15.b)).blit((@:privateAccess out15.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out15.pos += 4;
-        var bdy2: Float = this.bdy;
-        var out16: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out16.size) < (@:privateAccess out16.pos) + 4) {
-            (@:privateAccess out16.__expand(0));
-        }
-        if ((@:privateAccess out16.pos) & 3 == 0) {
-            (@:privateAccess out16.b).setF32((@:privateAccess out16.pos), bdy2);
-        } else {
-            var bytesAlignBuffer6: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer6.setF32(0, bdy2);
-            ((@:privateAccess out16.b)).blit((@:privateAccess out16.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out16.pos += 4;
-        var maxStep2: Float = this.maxStep;
-        var out17: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out17.size) < (@:privateAccess out17.pos) + 4) {
-            (@:privateAccess out17.__expand(0));
-        }
-        if ((@:privateAccess out17.pos) & 3 == 0) {
-            (@:privateAccess out17.b).setF32((@:privateAccess out17.pos), maxStep2);
-        } else {
-            var bytesAlignBuffer7: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer7.setF32(0, maxStep2);
-            ((@:privateAccess out17.b)).blit((@:privateAccess out17.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out17.pos += 4;
-        var recoilX2: Float = this.recoilX;
-        var out18: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
-            (@:privateAccess out18.__expand(0));
-        }
-        if ((@:privateAccess out18.pos) & 3 == 0) {
-            (@:privateAccess out18.b).setF32((@:privateAccess out18.pos), recoilX2);
-        } else {
-            var bytesAlignBuffer8: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer8.setF32(0, recoilX2);
-            ((@:privateAccess out18.b)).blit((@:privateAccess out18.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out18.pos += 4;
-        var hitDistort2: Float = this.hitDistort;
-        var out19: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out19.size) < (@:privateAccess out19.pos) + 4) {
-            (@:privateAccess out19.__expand(0));
-        }
-        if ((@:privateAccess out19.pos) & 3 == 0) {
-            (@:privateAccess out19.b).setF32((@:privateAccess out19.pos), hitDistort2);
-        } else {
-            var bytesAlignBuffer9: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer9.setF32(0, hitDistort2);
-            ((@:privateAccess out19.b)).blit((@:privateAccess out19.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out19.pos += 4;
-        var sprScaleX2: Float = this.sprScaleX;
-        var out20: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out20.size) < (@:privateAccess out20.pos) + 4) {
-            (@:privateAccess out20.__expand(0));
-        }
-        if ((@:privateAccess out20.pos) & 3 == 0) {
-            (@:privateAccess out20.b).setF32((@:privateAccess out20.pos), sprScaleX2);
-        } else {
-            var bytesAlignBuffer10: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer10.setF32(0, sprScaleX2);
-            ((@:privateAccess out20.b)).blit((@:privateAccess out20.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out20.pos += 4;
-        var sprScaleY2: Float = this.sprScaleY;
-        var out21: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out21.size) < (@:privateAccess out21.pos) + 4) {
-            (@:privateAccess out21.__expand(0));
-        }
-        if ((@:privateAccess out21.pos) & 3 == 0) {
-            (@:privateAccess out21.b).setF32((@:privateAccess out21.pos), sprScaleY2);
-        } else {
-            var bytesAlignBuffer11: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer11.setF32(0, sprScaleY2);
-            ((@:privateAccess out21.b)).blit((@:privateAccess out21.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out21.pos += 4;
-        var sprAlpha2: Float = this.sprAlpha;
-        var out22: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out22.size) < (@:privateAccess out22.pos) + 4) {
-            (@:privateAccess out22.__expand(0));
-        }
-        if ((@:privateAccess out22.pos) & 3 == 0) {
-            (@:privateAccess out22.b).setF32((@:privateAccess out22.pos), sprAlpha2);
-        } else {
-            var bytesAlignBuffer12: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer12.setF32(0, sprAlpha2);
-            ((@:privateAccess out22.b)).blit((@:privateAccess out22.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out22.pos += 4;
-        var invisibilityAlpha2: Float = this.invisibilityAlpha;
-        var out23: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out23.size) < (@:privateAccess out23.pos) + 4) {
-            (@:privateAccess out23.__expand(0));
-        }
-        if ((@:privateAccess out23.pos) & 3 == 0) {
-            (@:privateAccess out23.b).setF32((@:privateAccess out23.pos), invisibilityAlpha2);
-        } else {
-            var bytesAlignBuffer13: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer13.setF32(0, invisibilityAlpha2);
-            ((@:privateAccess out23.b)).blit((@:privateAccess out23.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out23.pos += 4;
-        var frict2: Float = this.frict;
-        var out24: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out24.size) < (@:privateAccess out24.pos) + 4) {
-            (@:privateAccess out24.__expand(0));
-        }
-        if ((@:privateAccess out24.pos) & 3 == 0) {
-            (@:privateAccess out24.b).setF32((@:privateAccess out24.pos), frict2);
-        } else {
-            var bytesAlignBuffer14: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer14.setF32(0, frict2);
-            ((@:privateAccess out24.b)).blit((@:privateAccess out24.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out24.pos += 4;
-        var tempFrict2: Float = this.tempFrict;
-        var out25: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out25.size) < (@:privateAccess out25.pos) + 4) {
-            (@:privateAccess out25.__expand(0));
-        }
-        if ((@:privateAccess out25.pos) & 3 == 0) {
-            (@:privateAccess out25.b).setF32((@:privateAccess out25.pos), tempFrict2);
-        } else {
-            var bytesAlignBuffer15: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer15.setF32(0, tempFrict2);
-            ((@:privateAccess out25.b)).blit((@:privateAccess out25.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out25.pos += 4;
-        var bumpFrict2: Float = this.bumpFrict;
-        var out26: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out26.size) < (@:privateAccess out26.pos) + 4) {
-            (@:privateAccess out26.__expand(0));
-        }
-        if ((@:privateAccess out26.pos) & 3 == 0) {
-            (@:privateAccess out26.b).setF32((@:privateAccess out26.pos), bumpFrict2);
-        } else {
-            var bytesAlignBuffer16: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer16.setF32(0, bumpFrict2);
-            ((@:privateAccess out26.b)).blit((@:privateAccess out26.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out26.pos += 4;
-        var tempBumpFrict2: Float = this.tempBumpFrict;
-        var out27: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out27.size) < (@:privateAccess out27.pos) + 4) {
-            (@:privateAccess out27.__expand(0));
-        }
-        if ((@:privateAccess out27.pos) & 3 == 0) {
-            (@:privateAccess out27.b).setF32((@:privateAccess out27.pos), tempBumpFrict2);
-        } else {
-            var bytesAlignBuffer17: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer17.setF32(0, tempBumpFrict2);
-            ((@:privateAccess out27.b)).blit((@:privateAccess out27.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out27.pos += 4;
-        var gravityFrict2: Float = this.gravityFrict;
-        var out28: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out28.size) < (@:privateAccess out28.pos) + 4) {
-            (@:privateAccess out28.__expand(0));
-        }
-        if ((@:privateAccess out28.pos) & 3 == 0) {
-            (@:privateAccess out28.b).setF32((@:privateAccess out28.pos), gravityFrict2);
-        } else {
-            var bytesAlignBuffer18: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer18.setF32(0, gravityFrict2);
-            ((@:privateAccess out28.b)).blit((@:privateAccess out28.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out28.pos += 4;
-        var circularRepel2: Float = this.circularRepel;
-        var out29: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out29.size) < (@:privateAccess out29.pos) + 4) {
-            (@:privateAccess out29.__expand(0));
-        }
-        if ((@:privateAccess out29.pos) & 3 == 0) {
-            (@:privateAccess out29.b).setF32((@:privateAccess out29.pos), circularRepel2);
-        } else {
-            var bytesAlignBuffer19: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer19.setF32(0, circularRepel2);
-            ((@:privateAccess out29.b)).blit((@:privateAccess out29.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out29.pos += 4;
-        var dir2: Int = this.dir;
-        if (dir2 >= 0 && dir2 < 128) {
-            var out30: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out30.pos) == (@:privateAccess out30.size)) {
-                (@:privateAccess out30.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out30.b);
-            var pos8: Int = (@:privateAccess out30.pos);
-            @:privateAccess out30.pos = pos8 + 1;
-            b8[pos8] = dir2;
-        } else {
-            var out31: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out31.pos) == (@:privateAccess out31.size)) {
-                (@:privateAccess out31.__expand(0));
-            }
-            var b9: hl.Bytes = (@:privateAccess out31.b);
-            var pos9: Int = (@:privateAccess out31.pos);
-            @:privateAccess out31.pos = pos9 + 1;
-            b9[pos9] = 128;
-            var out32: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out32.size) < (@:privateAccess out32.pos) + 4) {
-                (@:privateAccess out32.__expand(0));
-            }
-            (@:privateAccess out32.b).setI32((@:privateAccess out32.pos), dir2);
-            @:privateAccess out32.pos += 4;
-        }
-        var hei2: Float = this.hei;
-        var out33: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out33.size) < (@:privateAccess out33.pos) + 4) {
-            (@:privateAccess out33.__expand(0));
-        }
-        if ((@:privateAccess out33.pos) & 3 == 0) {
-            (@:privateAccess out33.b).setF32((@:privateAccess out33.pos), hei2);
-        } else {
-            var bytesAlignBuffer20: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer20.setF32(0, hei2);
-            ((@:privateAccess out33.b)).blit((@:privateAccess out33.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out33.pos += 4;
-        var radius2: Float = this.radius;
-        var out34: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out34.size) < (@:privateAccess out34.pos) + 4) {
-            (@:privateAccess out34.__expand(0));
-        }
-        if ((@:privateAccess out34.pos) & 3 == 0) {
-            (@:privateAccess out34.b).setF32((@:privateAccess out34.pos), radius2);
-        } else {
-            var bytesAlignBuffer21: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer21.setF32(0, radius2);
-            ((@:privateAccess out34.b)).blit((@:privateAccess out34.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out34.pos += 4;
-        var var719: Int = (this.useRectHitbox ? 1 : 0);
-        var out35: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out35.pos) == (@:privateAccess out35.size)) {
-            (@:privateAccess out35.__expand(0));
-        }
-        var b10: hl.Bytes = (@:privateAccess out35.b);
-        var pos10: Int = (@:privateAccess out35.pos);
-        @:privateAccess out35.pos = pos10 + 1;
-        b10[pos10] = var719;
-        var life2: Int = this.life;
-        if (life2 >= 0 && life2 < 128) {
-            var out36: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out36.pos) == (@:privateAccess out36.size)) {
-                (@:privateAccess out36.__expand(0));
-            }
-            var b11: hl.Bytes = (@:privateAccess out36.b);
-            var pos11: Int = (@:privateAccess out36.pos);
-            @:privateAccess out36.pos = pos11 + 1;
-            b11[pos11] = life2;
-        } else {
-            var out37: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out37.pos) == (@:privateAccess out37.size)) {
-                (@:privateAccess out37.__expand(0));
-            }
-            var b12: hl.Bytes = (@:privateAccess out37.b);
-            var pos12: Int = (@:privateAccess out37.pos);
-            @:privateAccess out37.pos = pos12 + 1;
-            b12[pos12] = 128;
-            var out38: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out38.size) < (@:privateAccess out38.pos) + 4) {
-                (@:privateAccess out38.__expand(0));
-            }
-            (@:privateAccess out38.b).setI32((@:privateAccess out38.pos), life2);
-            @:privateAccess out38.pos += 4;
-        }
-        var maxLife2: Int = this.maxLife;
-        if (maxLife2 >= 0 && maxLife2 < 128) {
-            var out39: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out39.pos) == (@:privateAccess out39.size)) {
-                (@:privateAccess out39.__expand(0));
-            }
-            var b13: hl.Bytes = (@:privateAccess out39.b);
-            var pos13: Int = (@:privateAccess out39.pos);
-            @:privateAccess out39.pos = pos13 + 1;
-            b13[pos13] = maxLife2;
-        } else {
-            var out40: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out40.pos) == (@:privateAccess out40.size)) {
-                (@:privateAccess out40.__expand(0));
-            }
-            var b14: hl.Bytes = (@:privateAccess out40.b);
-            var pos14: Int = (@:privateAccess out40.pos);
-            @:privateAccess out40.pos = pos14 + 1;
-            b14[pos14] = 128;
-            var out41: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out41.size) < (@:privateAccess out41.pos) + 4) {
-                (@:privateAccess out41.__expand(0));
-            }
-            (@:privateAccess out41.b).setI32((@:privateAccess out41.pos), maxLife2);
-            @:privateAccess out41.pos += 4;
-        }
-        var bonusLife2: Int = this.bonusLife;
-        if (bonusLife2 >= 0 && bonusLife2 < 128) {
-            var out42: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out42.pos) == (@:privateAccess out42.size)) {
-                (@:privateAccess out42.__expand(0));
-            }
-            var b15: hl.Bytes = (@:privateAccess out42.b);
-            var pos15: Int = (@:privateAccess out42.pos);
-            @:privateAccess out42.pos = pos15 + 1;
-            b15[pos15] = bonusLife2;
-        } else {
-            var out43: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out43.pos) == (@:privateAccess out43.size)) {
-                (@:privateAccess out43.__expand(0));
-            }
-            var b16: hl.Bytes = (@:privateAccess out43.b);
-            var pos16: Int = (@:privateAccess out43.pos);
-            @:privateAccess out43.pos = pos16 + 1;
-            b16[pos16] = 128;
-            var out44: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out44.size) < (@:privateAccess out44.pos) + 4) {
-                (@:privateAccess out44.__expand(0));
-            }
-            (@:privateAccess out44.b).setI32((@:privateAccess out44.pos), bonusLife2);
-            @:privateAccess out44.pos += 4;
-        }
-        var dmgSoftCapMin2: Float = this.dmgSoftCapMin;
-        var out45: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out45.size) < (@:privateAccess out45.pos) + 4) {
-            (@:privateAccess out45.__expand(0));
-        }
-        if ((@:privateAccess out45.pos) & 3 == 0) {
-            (@:privateAccess out45.b).setF32((@:privateAccess out45.pos), dmgSoftCapMin2);
-        } else {
-            var bytesAlignBuffer22: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer22.setF32(0, dmgSoftCapMin2);
-            ((@:privateAccess out45.b)).blit((@:privateAccess out45.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out45.pos += 4;
-        var dmgSoftCapMax2: Float = this.dmgSoftCapMax;
-        var out46: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out46.size) < (@:privateAccess out46.pos) + 4) {
-            (@:privateAccess out46.__expand(0));
-        }
-        if ((@:privateAccess out46.pos) & 3 == 0) {
-            (@:privateAccess out46.b).setF32((@:privateAccess out46.pos), dmgSoftCapMax2);
-        } else {
-            var bytesAlignBuffer23: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer23.setF32(0, dmgSoftCapMax2);
-            ((@:privateAccess out46.b)).blit((@:privateAccess out46.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out46.pos += 4;
-        var var876: Int = (this.visible ? 1 : 0);
-        var out47: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out47.pos) == (@:privateAccess out47.size)) {
-            (@:privateAccess out47.__expand(0));
-        }
-        var b17: hl.Bytes = (@:privateAccess out47.b);
-        var pos17: Int = (@:privateAccess out47.pos);
-        @:privateAccess out47.pos = pos17 + 1;
-        b17[pos17] = var876;
-        var var886: Int = (this.detectsWater ? 1 : 0);
-        var out48: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out48.pos) == (@:privateAccess out48.size)) {
-            (@:privateAccess out48.__expand(0));
-        }
-        var b18: hl.Bytes = (@:privateAccess out48.b);
-        var pos18: Int = (@:privateAccess out48.pos);
-        @:privateAccess out48.pos = pos18 + 1;
-        b18[pos18] = var886;
-        var var896: Int = (this.dontStopBullets ? 1 : 0);
-        var out49: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out49.pos) == (@:privateAccess out49.size)) {
-            (@:privateAccess out49.__expand(0));
-        }
-        var b19: hl.Bytes = (@:privateAccess out49.b);
-        var pos19: Int = (@:privateAccess out49.pos);
-        @:privateAccess out49.pos = pos19 + 1;
-        b19[pos19] = var896;
-        var powerDistMul2: Float = this.powerDistMul;
-        var out50: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out50.size) < (@:privateAccess out50.pos) + 4) {
-            (@:privateAccess out50.__expand(0));
-        }
-        if ((@:privateAccess out50.pos) & 3 == 0) {
-            (@:privateAccess out50.b).setF32((@:privateAccess out50.pos), powerDistMul2);
-        } else {
-            var bytesAlignBuffer24: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer24.setF32(0, powerDistMul2);
-            ((@:privateAccess out50.b)).blit((@:privateAccess out50.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out50.pos += 4;
-        var tacticTier2: Int = this.tacticTier;
-        if (tacticTier2 >= 0 && tacticTier2 < 128) {
-            var out51: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out51.pos) == (@:privateAccess out51.size)) {
-                (@:privateAccess out51.__expand(0));
-            }
-            var b20: hl.Bytes = (@:privateAccess out51.b);
-            var pos20: Int = (@:privateAccess out51.pos);
-            @:privateAccess out51.pos = pos20 + 1;
-            b20[pos20] = tacticTier2;
-        } else {
-            var out52: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out52.pos) == (@:privateAccess out52.size)) {
-                (@:privateAccess out52.__expand(0));
-            }
-            var b21: hl.Bytes = (@:privateAccess out52.b);
-            var pos21: Int = (@:privateAccess out52.pos);
-            @:privateAccess out52.pos = pos21 + 1;
-            b21[pos21] = 128;
-            var out53: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out53.size) < (@:privateAccess out53.pos) + 4) {
-                (@:privateAccess out53.__expand(0));
-            }
-            (@:privateAccess out53.b).setI32((@:privateAccess out53.pos), tacticTier2);
-            @:privateAccess out53.pos += 4;
-        }
-        var brutalityTier2: Int = this.brutalityTier;
-        if (brutalityTier2 >= 0 && brutalityTier2 < 128) {
-            var out54: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out54.pos) == (@:privateAccess out54.size)) {
-                (@:privateAccess out54.__expand(0));
-            }
-            var b22: hl.Bytes = (@:privateAccess out54.b);
-            var pos22: Int = (@:privateAccess out54.pos);
-            @:privateAccess out54.pos = pos22 + 1;
-            b22[pos22] = brutalityTier2;
-        } else {
-            var out55: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out55.pos) == (@:privateAccess out55.size)) {
-                (@:privateAccess out55.__expand(0));
-            }
-            var b23: hl.Bytes = (@:privateAccess out55.b);
-            var pos23: Int = (@:privateAccess out55.pos);
-            @:privateAccess out55.pos = pos23 + 1;
-            b23[pos23] = 128;
-            var out56: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out56.size) < (@:privateAccess out56.pos) + 4) {
-                (@:privateAccess out56.__expand(0));
-            }
-            (@:privateAccess out56.b).setI32((@:privateAccess out56.pos), brutalityTier2);
-            @:privateAccess out56.pos += 4;
-        }
-        var survivalTier2: Int = this.survivalTier;
-        if (survivalTier2 >= 0 && survivalTier2 < 128) {
-            var out57: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out57.pos) == (@:privateAccess out57.size)) {
-                (@:privateAccess out57.__expand(0));
-            }
-            var b24: hl.Bytes = (@:privateAccess out57.b);
-            var pos24: Int = (@:privateAccess out57.pos);
-            @:privateAccess out57.pos = pos24 + 1;
-            b24[pos24] = survivalTier2;
-        } else {
-            var out58: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out58.pos) == (@:privateAccess out58.size)) {
-                (@:privateAccess out58.__expand(0));
-            }
-            var b25: hl.Bytes = (@:privateAccess out58.b);
-            var pos25: Int = (@:privateAccess out58.pos);
-            @:privateAccess out58.pos = pos25 + 1;
-            b25[pos25] = 128;
-            var out59: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out59.size) < (@:privateAccess out59.pos) + 4) {
-                (@:privateAccess out59.__expand(0));
-            }
-            (@:privateAccess out59.b).setI32((@:privateAccess out59.pos), survivalTier2);
-            @:privateAccess out59.pos += 4;
-        }
-        var diffLayer2: Int = this.diffLayer;
-        if (diffLayer2 >= 0 && diffLayer2 < 128) {
-            var out60: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out60.pos) == (@:privateAccess out60.size)) {
-                (@:privateAccess out60.__expand(0));
-            }
-            var b26: hl.Bytes = (@:privateAccess out60.b);
-            var pos26: Int = (@:privateAccess out60.pos);
-            @:privateAccess out60.pos = pos26 + 1;
-            b26[pos26] = diffLayer2;
-        } else {
-            var out61: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out61.pos) == (@:privateAccess out61.size)) {
-                (@:privateAccess out61.__expand(0));
-            }
-            var b27: hl.Bytes = (@:privateAccess out61.b);
-            var pos27: Int = (@:privateAccess out61.pos);
-            @:privateAccess out61.pos = pos27 + 1;
-            b27[pos27] = 128;
-            var out62: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out62.size) < (@:privateAccess out62.pos) + 4) {
-                (@:privateAccess out62.__expand(0));
-            }
-            (@:privateAccess out62.b).setI32((@:privateAccess out62.pos), diffLayer2);
-            @:privateAccess out62.pos += 4;
-        }
-        var var1057: Int = (this.isAlwaysUpdated ? 1 : 0);
-        var out63: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out63.pos) == (@:privateAccess out63.size)) {
-            (@:privateAccess out63.__expand(0));
-        }
-        var b28: hl.Bytes = (@:privateAccess out63.b);
-        var pos28: Int = (@:privateAccess out63.pos);
-        @:privateAccess out63.pos = pos28 + 1;
-        b28[pos28] = var1057;
-        var onScreenPadding2: Int = this.onScreenPadding;
-        if (onScreenPadding2 >= 0 && onScreenPadding2 < 128) {
-            var out64: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out64.pos) == (@:privateAccess out64.size)) {
-                (@:privateAccess out64.__expand(0));
-            }
-            var b29: hl.Bytes = (@:privateAccess out64.b);
-            var pos29: Int = (@:privateAccess out64.pos);
-            @:privateAccess out64.pos = pos29 + 1;
-            b29[pos29] = onScreenPadding2;
-        } else {
-            var out65: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out65.pos) == (@:privateAccess out65.size)) {
-                (@:privateAccess out65.__expand(0));
-            }
-            var b30: hl.Bytes = (@:privateAccess out65.b);
-            var pos30: Int = (@:privateAccess out65.pos);
-            @:privateAccess out65.pos = pos30 + 1;
-            b30[pos30] = 128;
-            var out66: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out66.size) < (@:privateAccess out66.pos) + 4) {
-                (@:privateAccess out66.__expand(0));
-            }
-            (@:privateAccess out66.b).setI32((@:privateAccess out66.pos), onScreenPadding2);
-            @:privateAccess out66.pos += 4;
-        }
-        var bumpResistance2: Float = this.bumpResistance;
-        var out67: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out67.size) < (@:privateAccess out67.pos) + 4) {
-            (@:privateAccess out67.__expand(0));
-        }
-        if ((@:privateAccess out67.pos) & 3 == 0) {
-            (@:privateAccess out67.b).setF32((@:privateAccess out67.pos), bumpResistance2);
-        } else {
-            var bytesAlignBuffer25: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer25.setF32(0, bumpResistance2);
-            ((@:privateAccess out67.b)).blit((@:privateAccess out67.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out67.pos += 4;
-        var baseWeight2: Float = this.baseWeight;
-        var out68: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out68.size) < (@:privateAccess out68.pos) + 4) {
-            (@:privateAccess out68.__expand(0));
-        }
-        if ((@:privateAccess out68.pos) & 3 == 0) {
-            (@:privateAccess out68.b).setF32((@:privateAccess out68.pos), baseWeight2);
-        } else {
-            var bytesAlignBuffer26: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer26.setF32(0, baseWeight2);
-            ((@:privateAccess out68.b)).blit((@:privateAccess out68.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out68.pos += 4;
-        hxbit.enumSer.Macros.CollisionMode.doSerialize(__ctx, this.collisionMode);
-        var var1152: Int = (this.hasEntityTouchChecks ? 1 : 0);
-        var out69: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out69.pos) == (@:privateAccess out69.size)) {
-            (@:privateAccess out69.__expand(0));
-        }
-        var b31: hl.Bytes = (@:privateAccess out69.b);
-        var pos31: Int = (@:privateAccess out69.pos);
-        @:privateAccess out69.pos = pos31 + 1;
-        b31[pos31] = var1152;
-        var affects2: Array<Array<Affect>> = this.affects;
-        if (affects2 == null) {
-            var out70: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out70.pos) == (@:privateAccess out70.size)) {
-                (@:privateAccess out70.__expand(0));
-            }
-            var b32: hl.Bytes = (@:privateAccess out70.b);
-            var pos32: Int = (@:privateAccess out70.pos);
-            @:privateAccess out70.pos = pos32 + 1;
-            b32[pos32] = 0;
-        } else {
-            var var1172: Int = affects2.length + 1;
-            if (var1172 >= 0 && var1172 < 128) {
-                var out71: haxe.io.BytesBuffer;
-                out71 = __ctx.out;
-                if ((@:privateAccess out71.pos) == (@:privateAccess out71.size)) {
-                    (@:privateAccess out71.__expand(0));
-                }
-                var b33: hl.Bytes;
-                b33 = (@:privateAccess out71.b);
-                var pos33: Int;
-                pos33 = (@:privateAccess out71.pos);
-                @:privateAccess out71.pos = pos33 + 1;
-                b33[pos33] = var1172;
-            } else {
-                var out72: haxe.io.BytesBuffer;
-                out72 = __ctx.out;
-                if ((@:privateAccess out72.pos) == (@:privateAccess out72.size)) {
-                    (@:privateAccess out72.__expand(0));
-                }
-                var b34: hl.Bytes;
-                b34 = (@:privateAccess out72.b);
-                var pos34: Int;
-                pos34 = (@:privateAccess out72.pos);
-                @:privateAccess out72.pos = pos34 + 1;
-                b34[pos34] = 128;
-                var out73: haxe.io.BytesBuffer;
-                out73 = __ctx.out;
-                if ((@:privateAccess out73.size) < (@:privateAccess out73.pos) + 4) {
-                    (@:privateAccess out73.__expand(0));
-                }
-                (@:privateAccess out73.b).setI32((@:privateAccess out73.pos), var1172);
-                @:privateAccess out73.pos += 4;
-            }
-            for (var19 in affects2) {
-                if (var19 == null) {
-                    var out74: haxe.io.BytesBuffer;
-                    out74 = __ctx.out;
-                    if ((@:privateAccess out74.pos) == (@:privateAccess out74.size)) {
-                        (@:privateAccess out74.__expand(0));
-                    }
-                    var b35: hl.Bytes;
-                    b35 = (@:privateAccess out74.b);
-                    var pos35: Int;
-                    pos35 = (@:privateAccess out74.pos);
-                    @:privateAccess out74.pos = pos35 + 1;
-                    b35[pos35] = 0;
-                } else {
-                    var length2: Int;
-                    length2 = var19.length;
-                    var var1217: Int;
-                    var1217 = var19.length + 1;
-                    if (var1217 >= 0 && var1217 < 128) {
-                        var out75: haxe.io.BytesBuffer;
-                        out75 = __ctx.out;
-                        if ((@:privateAccess out75.pos) == (@:privateAccess out75.size)) {
-                            (@:privateAccess out75.__expand(0));
-                        }
-                        var b36: hl.Bytes;
-                        b36 = (@:privateAccess out75.b);
-                        var pos36: Int;
-                        pos36 = (@:privateAccess out75.pos);
-                        @:privateAccess out75.pos = pos36 + 1;
-                        b36[pos36] = var1217;
-                    } else {
-                        var out76: haxe.io.BytesBuffer;
-                        out76 = __ctx.out;
-                        if ((@:privateAccess out76.pos) == (@:privateAccess out76.size)) {
-                            (@:privateAccess out76.__expand(0));
-                        }
-                        var b37: hl.Bytes;
-                        b37 = (@:privateAccess out76.b);
-                        var pos37: Int;
-                        pos37 = (@:privateAccess out76.pos);
-                        @:privateAccess out76.pos = pos37 + 1;
-                        b37[pos37] = 128;
-                        var out77: haxe.io.BytesBuffer;
-                        out77 = __ctx.out;
-                        var pos38: Int;
-                        pos38 = (@:privateAccess out77.pos);
-                        if ((@:privateAccess out77.size) < (@:privateAccess out77.pos) + 4) {
-                            (@:privateAccess out77.__expand(0));
-                        }
-                        var b38: hl.Bytes;
-                        b38 = (@:privateAccess out77.b);
-                        var pos39: Int;
-                        pos39 = (@:privateAccess out77.pos);
-                        b38.setI32((@:privateAccess out77.pos), var1217);
-                        var pos40: Int;
-                        pos40 = (@:privateAccess out77.pos);
-                        @:privateAccess out77.pos += 4;
-                    }
-                    for (var23 in (cast var19 : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>)) {
-                        if (var23 == null) {
-                            var out78: haxe.io.BytesBuffer;
-                            out78 = __ctx.out;
-                            if ((@:privateAccess out78.pos) == (@:privateAccess out78.size)) {
-                                (@:privateAccess out78.__expand(0));
-                            }
-                            var b39: hl.Bytes;
-                            b39 = (@:privateAccess out78.b);
-                            var pos41: Int;
-                            pos41 = (@:privateAccess out78.pos);
-                            @:privateAccess out78.pos = pos41 + 1;
-                            b39[pos41] = 0;
-                        } else {
-                            var rtIndex = 0;
-                            var var1263: Int;
-                            var1263 = 0 + 1;
-                            if (rtIndex + 1 >= 0 && rtIndex + 1 < 128) {
-                                var out79: haxe.io.BytesBuffer;
-                                out79 = __ctx.out;
-                                if ((@:privateAccess out79.pos) == (@:privateAccess out79.size)) {
-                                    (@:privateAccess out79.__expand(0));
-                                }
-                                var b40: hl.Bytes;
-                                b40 = (@:privateAccess out79.b);
-                                var pos42: Int;
-                                pos42 = (@:privateAccess out79.pos);
-                                @:privateAccess out79.pos = pos42 + 1;
-                                b40[pos42] = var1263;
-                            } else {
-                                var out80: haxe.io.BytesBuffer;
-                                out80 = __ctx.out;
-                                if ((@:privateAccess out80.pos) == (@:privateAccess out80.size)) {
-                                    (@:privateAccess out80.__expand(0));
-                                }
-                                var b41: hl.Bytes;
-                                b41 = (@:privateAccess out80.b);
-                                var pos43: Int;
-                                pos43 = (@:privateAccess out80.pos);
-                                @:privateAccess out80.pos = pos43 + 1;
-                                b41[pos43] = 128;
-                                var out81: haxe.io.BytesBuffer;
-                                out81 = __ctx.out;
-                                var pos44: Int;
-                                pos44 = (@:privateAccess out81.pos);
-                                if ((@:privateAccess out81.size) < (@:privateAccess out81.pos) + 4) {
-                                    (@:privateAccess out81.__expand(0));
-                                }
-                                var b42: hl.Bytes;
-                                b42 = (@:privateAccess out81.b);
-                                var pos45: Int;
-                                pos45 = (@:privateAccess out81.pos);
-                                b42.setI32((@:privateAccess out81.pos), var1263);
-                                var pos46: Int;
-                                pos46 = (@:privateAccess out81.pos);
-                                @:privateAccess out81.pos += 4;
-                            }
-                            var a2: Int;
-                            a2 = var23.a;
-                            if (a2 >= 0 && a2 < 128) {
-                                var out82: haxe.io.BytesBuffer;
-                                out82 = __ctx.out;
-                                if ((@:privateAccess out82.pos) == (@:privateAccess out82.size)) {
-                                    (@:privateAccess out82.__expand(0));
-                                }
-                                var b43: hl.Bytes;
-                                b43 = (@:privateAccess out82.b);
-                                var pos47: Int;
-                                pos47 = (@:privateAccess out82.pos);
-                                @:privateAccess out82.pos = pos47 + 1;
-                                b43[pos47] = a2;
-                            } else {
-                                var out83: haxe.io.BytesBuffer;
-                                out83 = __ctx.out;
-                                if ((@:privateAccess out83.pos) == (@:privateAccess out83.size)) {
-                                    (@:privateAccess out83.__expand(0));
-                                }
-                                var b44: hl.Bytes;
-                                b44 = (@:privateAccess out83.b);
-                                var pos48: Int;
-                                pos48 = (@:privateAccess out83.pos);
-                                @:privateAccess out83.pos = pos48 + 1;
-                                b44[pos48] = 128;
-                                var out84: haxe.io.BytesBuffer;
-                                out84 = __ctx.out;
-                                var pos49: Int;
-                                pos49 = (@:privateAccess out84.pos);
-                                if ((@:privateAccess out84.size) < (@:privateAccess out84.pos) + 4) {
-                                    (@:privateAccess out84.__expand(0));
-                                }
-                                var b45: hl.Bytes;
-                                b45 = (@:privateAccess out84.b);
-                                var pos50: Int;
-                                pos50 = (@:privateAccess out84.pos);
-                                b45.setI32((@:privateAccess out84.pos), a2);
-                                var pos51: Int;
-                                pos51 = (@:privateAccess out84.pos);
-                                @:privateAccess out84.pos += 4;
-                            }
-                            var t2: Float;
-                            t2 = var23.t;
-                            var out85: haxe.io.BytesBuffer;
-                            out85 = __ctx.out;
-                            var pos52: Int;
-                            pos52 = (@:privateAccess out85.pos);
-                            if ((@:privateAccess out85.size) < (@:privateAccess out85.pos) + 4) {
-                                (@:privateAccess out85.__expand(0));
-                            }
-                            var pos53: Int;
-                            pos53 = (@:privateAccess out85.pos);
-                            if ((@:privateAccess out85.pos) & 3 == 0) {
-                                (@:privateAccess out85.b).setF32((@:privateAccess out85.pos), t2);
-                            } else {
-                                var bytesAlignBuffer27: hl.Bytes;
-                                bytesAlignBuffer27 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                var var1340: Single;
-                                var1340 = t2;
-                                bytesAlignBuffer27.setF32(0, var1340);
-                                ((@:privateAccess out85.b)).blit((@:privateAccess out85.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            var pos54: Int;
-                            pos54 = (@:privateAccess out85.pos);
-                            var var1349: Int;
-                            var1349 = (@:privateAccess out85.pos) + 4;
-                            @:privateAccess out85.pos = var1349;
-                            var uniqId2: Int;
-                            uniqId2 = var23.uniqId;
-                            if (uniqId2 >= 0 && uniqId2 < 128) {
-                                var out86: haxe.io.BytesBuffer;
-                                out86 = __ctx.out;
-                                if ((@:privateAccess out86.pos) == (@:privateAccess out86.size)) {
-                                    (@:privateAccess out86.__expand(0));
-                                }
-                                var b46: hl.Bytes;
-                                b46 = (@:privateAccess out86.b);
-                                var pos55: Int;
-                                pos55 = (@:privateAccess out86.pos);
-                                @:privateAccess out86.pos = pos55 + 1;
-                                b46[pos55] = uniqId2;
-                            } else {
-                                var out87: haxe.io.BytesBuffer;
-                                out87 = __ctx.out;
-                                if ((@:privateAccess out87.pos) == (@:privateAccess out87.size)) {
-                                    (@:privateAccess out87.__expand(0));
-                                }
-                                var b47: hl.Bytes;
-                                b47 = (@:privateAccess out87.b);
-                                var pos56: Int;
-                                pos56 = (@:privateAccess out87.pos);
-                                @:privateAccess out87.pos = pos56 + 1;
-                                b47[pos56] = 128;
-                                var out88: haxe.io.BytesBuffer;
-                                out88 = __ctx.out;
-                                var pos57: Int;
-                                pos57 = (@:privateAccess out88.pos);
-                                if ((@:privateAccess out88.size) < (@:privateAccess out88.pos) + 4) {
-                                    (@:privateAccess out88.__expand(0));
-                                }
-                                var b48: hl.Bytes;
-                                b48 = (@:privateAccess out88.b);
-                                var pos58: Int;
-                                pos58 = (@:privateAccess out88.pos);
-                                b48.setI32((@:privateAccess out88.pos), uniqId2);
-                                var pos59: Int;
-                                pos59 = (@:privateAccess out88.pos);
-                                @:privateAccess out88.pos += 4;
-                            }
-                            var val2: Float;
-                            val2 = var23.val;
-                            var out89: haxe.io.BytesBuffer;
-                            out89 = __ctx.out;
-                            var pos60: Int;
-                            pos60 = (@:privateAccess out89.pos);
-                            if ((@:privateAccess out89.size) < (@:privateAccess out89.pos) + 4) {
-                                (@:privateAccess out89.__expand(0));
-                            }
-                            var pos61: Int;
-                            pos61 = (@:privateAccess out89.pos);
-                            if ((@:privateAccess out89.pos) & 3 == 0) {
-                                (@:privateAccess out89.b).setF32((@:privateAccess out89.pos), val2);
-                            } else {
-                                var bytesAlignBuffer28: hl.Bytes;
-                                bytesAlignBuffer28 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                                var var1398: Single;
-                                var1398 = val2;
-                                bytesAlignBuffer28.setF32(0, var1398);
-                                ((@:privateAccess out89.b)).blit((@:privateAccess out89.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                            }
-                            var pos62: Int;
-                            pos62 = (@:privateAccess out89.pos);
-                            @:privateAccess out89.pos += 4;
-                        }
-                    }
-                }
-            }
-        }
-        var customStatuses2: Array<String> = cast this.customStatuses;
-        if (customStatuses2 == null) {
-            var out90: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out90.pos) == (@:privateAccess out90.size)) {
-                (@:privateAccess out90.__expand(0));
-            }
-            var b49: hl.Bytes = (@:privateAccess out90.b);
-            var pos63: Int = (@:privateAccess out90.pos);
-            @:privateAccess out90.pos = pos63 + 1;
-            b49[pos63] = 0;
-        } else {
-            var var1420: Int = customStatuses2.length + 1;
-            if (var1420 >= 0 && var1420 < 128) {
-                var out91: haxe.io.BytesBuffer;
-                out91 = __ctx.out;
-                if ((@:privateAccess out91.pos) == (@:privateAccess out91.size)) {
-                    (@:privateAccess out91.__expand(0));
-                }
-                var b50: hl.Bytes;
-                b50 = (@:privateAccess out91.b);
-                var pos64: Int;
-                pos64 = (@:privateAccess out91.pos);
-                @:privateAccess out91.pos = pos64 + 1;
-                b50[pos64] = var1420;
-            } else {
-                var out92: haxe.io.BytesBuffer;
-                out92 = __ctx.out;
-                if ((@:privateAccess out92.pos) == (@:privateAccess out92.size)) {
-                    (@:privateAccess out92.__expand(0));
-                }
-                var b51: hl.Bytes;
-                b51 = (@:privateAccess out92.b);
-                var pos65: Int;
-                pos65 = (@:privateAccess out92.pos);
-                @:privateAccess out92.pos = pos65 + 1;
-                b51[pos65] = 128;
-                var out93: haxe.io.BytesBuffer;
-                out93 = __ctx.out;
-                if ((@:privateAccess out93.size) < (@:privateAccess out93.pos) + 4) {
-                    (@:privateAccess out93.__expand(0));
-                }
-                (@:privateAccess out93.b).setI32((@:privateAccess out93.pos), var1420);
-                @:privateAccess out93.pos += 4;
-            }
-            for (var26 in customStatuses2) {
-                if (var26 == null) {
-                    var out94: haxe.io.BytesBuffer;
-                    out94 = __ctx.out;
-                    if ((@:privateAccess out94.pos) == (@:privateAccess out94.size)) {
-                        (@:privateAccess out94.__expand(0));
-                    }
-                    var b52: hl.Bytes;
-                    b52 = (@:privateAccess out94.b);
-                    var pos66: Int;
-                    pos66 = (@:privateAccess out94.pos);
-                    @:privateAccess out94.pos = pos66 + 1;
-                    b52[pos66] = 0;
-                } else {
-                    var ofString2: haxe.io.Bytes;
-                    ofString2 = haxe.io.Bytes.ofString(var26, null);
-                    var length3: Int;
-                    length3 = ofString2.length;
-                    var var1467: Int;
-                    var1467 = ofString2.length + 1;
-                    if (var1467 >= 0 && var1467 < 128) {
-                        var out95: haxe.io.BytesBuffer;
-                        out95 = __ctx.out;
-                        if ((@:privateAccess out95.pos) == (@:privateAccess out95.size)) {
-                            (@:privateAccess out95.__expand(0));
-                        }
-                        var b53: hl.Bytes;
-                        b53 = (@:privateAccess out95.b);
-                        var pos67: Int;
-                        pos67 = (@:privateAccess out95.pos);
-                        @:privateAccess out95.pos = pos67 + 1;
-                        b53[pos67] = var1467;
-                    } else {
-                        var out96: haxe.io.BytesBuffer;
-                        out96 = __ctx.out;
-                        if ((@:privateAccess out96.pos) == (@:privateAccess out96.size)) {
-                            (@:privateAccess out96.__expand(0));
-                        }
-                        var b54: hl.Bytes;
-                        b54 = (@:privateAccess out96.b);
-                        var pos68: Int;
-                        pos68 = (@:privateAccess out96.pos);
-                        @:privateAccess out96.pos = pos68 + 1;
-                        b54[pos68] = 128;
-                        var out97: haxe.io.BytesBuffer;
-                        out97 = __ctx.out;
-                        var pos69: Int;
-                        pos69 = (@:privateAccess out97.pos);
-                        if ((@:privateAccess out97.size) < (@:privateAccess out97.pos) + 4) {
-                            (@:privateAccess out97.__expand(0));
-                        }
-                        var b55: hl.Bytes;
-                        b55 = (@:privateAccess out97.b);
-                        var pos70: Int;
-                        pos70 = (@:privateAccess out97.pos);
-                        b55.setI32((@:privateAccess out97.pos), var1467);
-                        var pos71: Int;
-                        pos71 = (@:privateAccess out97.pos);
-                        @:privateAccess out97.pos += 4;
-                    }
-                    (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-                }
-            }
-        }
-        var affectResists2: Array<Float> = this.affectResists;
-        if (affectResists2 == null) {
-            var out98: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out98.pos) == (@:privateAccess out98.size)) {
-                (@:privateAccess out98.__expand(0));
-            }
-            var b56: hl.Bytes = (@:privateAccess out98.b);
-            var pos72: Int = (@:privateAccess out98.pos);
-            @:privateAccess out98.pos = pos72 + 1;
-            b56[pos72] = 0;
-        } else {
-            var var1513: Int = affectResists2.length + 1;
-            if (var1513 >= 0 && var1513 < 128) {
-                var out99: haxe.io.BytesBuffer;
-                out99 = __ctx.out;
-                if ((@:privateAccess out99.pos) == (@:privateAccess out99.size)) {
-                    (@:privateAccess out99.__expand(0));
-                }
-                var b57: hl.Bytes;
-                b57 = (@:privateAccess out99.b);
-                var pos73: Int;
-                pos73 = (@:privateAccess out99.pos);
-                @:privateAccess out99.pos = pos73 + 1;
-                b57[pos73] = var1513;
-            } else {
-                var out100: haxe.io.BytesBuffer;
-                out100 = __ctx.out;
-                if ((@:privateAccess out100.pos) == (@:privateAccess out100.size)) {
-                    (@:privateAccess out100.__expand(0));
-                }
-                var b58: hl.Bytes;
-                b58 = (@:privateAccess out100.b);
-                var pos74: Int;
-                pos74 = (@:privateAccess out100.pos);
-                @:privateAccess out100.pos = pos74 + 1;
-                b58[pos74] = 128;
-                var out101: haxe.io.BytesBuffer;
-                out101 = __ctx.out;
-                if ((@:privateAccess out101.size) < (@:privateAccess out101.pos) + 4) {
-                    (@:privateAccess out101.__expand(0));
-                }
-                (@:privateAccess out101.b).setI32((@:privateAccess out101.pos), var1513);
-                @:privateAccess out101.pos += 4;
-            }
-            for (var1547 in affectResists2) {
-                var out102: haxe.io.BytesBuffer;
-                out102 = __ctx.out;
-                var pos75: Int;
-                pos75 = (@:privateAccess out102.pos);
-                if ((@:privateAccess out102.size) < (@:privateAccess out102.pos) + 4) {
-                    (@:privateAccess out102.__expand(0));
-                }
-                var pos76: Int;
-                pos76 = (@:privateAccess out102.pos);
-                if ((@:privateAccess out102.pos) & 3 == 0) {
-                    (@:privateAccess out102.b).setF32((@:privateAccess out102.pos), var1547);
-                } else {
-                    var bytesAlignBuffer29: hl.Bytes;
-                    bytesAlignBuffer29 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                    var var1567: Single;
-                    var1567 = var1547;
-                    bytesAlignBuffer29.setF32(0, var1567);
-                    ((@:privateAccess out102.b)).blit((@:privateAccess out102.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                }
-                var pos77: Int;
-                pos77 = (@:privateAccess out102.pos);
-                @:privateAccess out102.pos += 4;
-            }
-        }
-        var ignoreCeilingUntil2: Int = this.ignoreCeilingUntil;
-        if (ignoreCeilingUntil2 >= 0 && ignoreCeilingUntil2 < 128) {
-            var out103: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out103.pos) == (@:privateAccess out103.size)) {
-                (@:privateAccess out103.__expand(0));
-            }
-            var b59: hl.Bytes = (@:privateAccess out103.b);
-            var pos78: Int = (@:privateAccess out103.pos);
-            @:privateAccess out103.pos = pos78 + 1;
-            b59[pos78] = ignoreCeilingUntil2;
-        } else {
-            var out104: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out104.pos) == (@:privateAccess out104.size)) {
-                (@:privateAccess out104.__expand(0));
-            }
-            var b60: hl.Bytes = (@:privateAccess out104.b);
-            var pos79: Int = (@:privateAccess out104.pos);
-            @:privateAccess out104.pos = pos79 + 1;
-            b60[pos79] = 128;
-            var out105: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out105.size) < (@:privateAccess out105.pos) + 4) {
-                (@:privateAccess out105.__expand(0));
-            }
-            (@:privateAccess out105.b).setI32((@:privateAccess out105.pos), ignoreCeilingUntil2);
-            @:privateAccess out105.pos += 4;
-        }
-        var var1609: Int = (this.ignoreOnTouchCeilYr ? 1 : 0);
-        var out106: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out106.pos) == (@:privateAccess out106.size)) {
-            (@:privateAccess out106.__expand(0));
-        }
-        var b61: hl.Bytes = (@:privateAccess out106.b);
-        var pos80: Int = (@:privateAccess out106.pos);
-        @:privateAccess out106.pos = pos80 + 1;
-        b61[pos80] = var1609;
-        var v: { var cx: Int; var untilY: Int; } = this.ignoreGround;
-        if (v == null) {
-            var out107: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out107.pos) == (@:privateAccess out107.size)) {
-                (@:privateAccess out107.__expand(0));
-            }
-            var b62: hl.Bytes = (@:privateAccess out107.b);
-            var pos81: Int = (@:privateAccess out107.pos);
-            @:privateAccess out107.pos = pos81 + 1;
-            b62[pos81] = 0;
-        } else {
-            var fbits: Int = 0;
-            var var1628: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out108: haxe.io.BytesBuffer;
-                out108 = __ctx.out;
-                if ((@:privateAccess out108.pos) == (@:privateAccess out108.size)) {
-                    (@:privateAccess out108.__expand(0));
-                }
-                var b63: hl.Bytes;
-                b63 = (@:privateAccess out108.b);
-                var pos82: Int;
-                pos82 = (@:privateAccess out108.pos);
-                @:privateAccess out108.pos = pos82 + 1;
-                b63[pos82] = var1628;
-            } else {
-                var out109: haxe.io.BytesBuffer;
-                out109 = __ctx.out;
-                if ((@:privateAccess out109.pos) == (@:privateAccess out109.size)) {
-                    (@:privateAccess out109.__expand(0));
-                }
-                var b64: hl.Bytes;
-                b64 = (@:privateAccess out109.b);
-                var pos83: Int;
-                pos83 = (@:privateAccess out109.pos);
-                @:privateAccess out109.pos = pos83 + 1;
-                b64[pos83] = 128;
-                var out110: haxe.io.BytesBuffer;
-                out110 = __ctx.out;
-                if ((@:privateAccess out110.size) < (@:privateAccess out110.pos) + 4) {
-                    (@:privateAccess out110.__expand(0));
-                }
-                (@:privateAccess out110.b).setI32((@:privateAccess out110.pos), var1628);
-                @:privateAccess out110.pos += 4;
-            }
-            var vCx: Int = v.cx;
-            if (vCx >= 0 && vCx < 128) {
-                var out111: haxe.io.BytesBuffer;
-                out111 = __ctx.out;
-                if ((@:privateAccess out111.pos) == (@:privateAccess out111.size)) {
-                    (@:privateAccess out111.__expand(0));
-                }
-                var b65: hl.Bytes;
-                b65 = (@:privateAccess out111.b);
-                var pos84: Int;
-                pos84 = (@:privateAccess out111.pos);
-                @:privateAccess out111.pos = pos84 + 1;
-                b65[pos84] = vCx;
-            } else {
-                var out112: haxe.io.BytesBuffer;
-                out112 = __ctx.out;
-                if ((@:privateAccess out112.pos) == (@:privateAccess out112.size)) {
-                    (@:privateAccess out112.__expand(0));
-                }
-                var b66: hl.Bytes;
-                b66 = (@:privateAccess out112.b);
-                var pos85: Int;
-                pos85 = (@:privateAccess out112.pos);
-                @:privateAccess out112.pos = pos85 + 1;
-                b66[pos85] = 128;
-                var out113: haxe.io.BytesBuffer;
-                out113 = __ctx.out;
-                if ((@:privateAccess out113.size) < (@:privateAccess out113.pos) + 4) {
-                    (@:privateAccess out113.__expand(0));
-                }
-                (@:privateAccess out113.b).setI32((@:privateAccess out113.pos), vCx);
-                @:privateAccess out113.pos += 4;
-            }
-            var vUntilY: Int = v.untilY;
-            if (vUntilY >= 0 && vUntilY < 128) {
-                var out114: haxe.io.BytesBuffer;
-                out114 = __ctx.out;
-                if ((@:privateAccess out114.pos) == (@:privateAccess out114.size)) {
-                    (@:privateAccess out114.__expand(0));
-                }
-                var b67: hl.Bytes;
-                b67 = (@:privateAccess out114.b);
-                var pos86: Int;
-                pos86 = (@:privateAccess out114.pos);
-                @:privateAccess out114.pos = pos86 + 1;
-                b67[pos86] = vUntilY;
-            } else {
-                var out115: haxe.io.BytesBuffer;
-                out115 = __ctx.out;
-                if ((@:privateAccess out115.pos) == (@:privateAccess out115.size)) {
-                    (@:privateAccess out115.__expand(0));
-                }
-                var b68: hl.Bytes;
-                b68 = (@:privateAccess out115.b);
-                var pos87: Int;
-                pos87 = (@:privateAccess out115.pos);
-                @:privateAccess out115.pos = pos87 + 1;
-                b68[pos87] = 128;
-                var out116: haxe.io.BytesBuffer;
-                out116 = __ctx.out;
-                if ((@:privateAccess out116.size) < (@:privateAccess out116.pos) + 4) {
-                    (@:privateAccess out116.__expand(0));
-                }
-                (@:privateAccess out116.b).setI32((@:privateAccess out116.pos), vUntilY);
-                @:privateAccess out116.pos += 4;
-            }
-        }
-        var fallStartY2: Float = this.fallStartY;
-        var out117: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out117.size) < (@:privateAccess out117.pos) + 4) {
-            (@:privateAccess out117.__expand(0));
-        }
-        if ((@:privateAccess out117.pos) & 3 == 0) {
-            (@:privateAccess out117.b).setF32((@:privateAccess out117.pos), fallStartY2);
-        } else {
-            var bytesAlignBuffer30: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer30.setF32(0, fallStartY2);
-            ((@:privateAccess out117.b)).blit((@:privateAccess out117.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out117.pos += 4;
-        var activationPriority2: Float = this.activationPriority;
-        var out118: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out118.size) < (@:privateAccess out118.pos) + 4) {
-            (@:privateAccess out118.__expand(0));
-        }
-        if ((@:privateAccess out118.pos) & 3 == 0) {
-            (@:privateAccess out118.b).setF32((@:privateAccess out118.pos), activationPriority2);
-        } else {
-            var bytesAlignBuffer31: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer31.setF32(0, activationPriority2);
-            ((@:privateAccess out118.b)).blit((@:privateAccess out118.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out118.pos += 4;
-        var var1776: Int = (this.needsLongPress ? 1 : 0);
-        var out119: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out119.pos) == (@:privateAccess out119.size)) {
-            (@:privateAccess out119.__expand(0));
-        }
-        var b69: hl.Bytes = (@:privateAccess out119.b);
-        var pos88: Int = (@:privateAccess out119.pos);
-        @:privateAccess out119.pos = pos88 + 1;
-        b69[pos88] = var1776;
-        var frameCountThresholdForOutOfGame2: Int = this.frameCountThresholdForOutOfGame;
-        if (frameCountThresholdForOutOfGame2 >= 0 && frameCountThresholdForOutOfGame2 < 128) {
-            var out120: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out120.pos) == (@:privateAccess out120.size)) {
-                (@:privateAccess out120.__expand(0));
-            }
-            var b70: hl.Bytes = (@:privateAccess out120.b);
-            var pos89: Int = (@:privateAccess out120.pos);
-            @:privateAccess out120.pos = pos89 + 1;
-            b70[pos89] = frameCountThresholdForOutOfGame2;
-        } else {
-            var out121: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out121.pos) == (@:privateAccess out121.size)) {
-                (@:privateAccess out121.__expand(0));
-            }
-            var b71: hl.Bytes = (@:privateAccess out121.b);
-            var pos90: Int = (@:privateAccess out121.pos);
-            @:privateAccess out121.pos = pos90 + 1;
-            b71[pos90] = 128;
-            var out122: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out122.size) < (@:privateAccess out122.pos) + 4) {
-                (@:privateAccess out122.__expand(0));
-            }
-            (@:privateAccess out122.b).setI32((@:privateAccess out122.pos), frameCountThresholdForOutOfGame2);
-            @:privateAccess out122.pos += 4;
-        }
-        var gravity2: Float = this.gravity;
-        var out123: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out123.size) < (@:privateAccess out123.pos) + 4) {
-            (@:privateAccess out123.__expand(0));
-        }
-        if ((@:privateAccess out123.pos) & 3 == 0) {
-            (@:privateAccess out123.b).setF32((@:privateAccess out123.pos), gravity2);
-        } else {
-            var bytesAlignBuffer32: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer32.setF32(0, gravity2);
-            ((@:privateAccess out123.b)).blit((@:privateAccess out123.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out123.pos += 4;
-        var var1844: Int = (this.hasGravity ? 1 : 0);
-        var out124: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out124.pos) == (@:privateAccess out124.size)) {
-            (@:privateAccess out124.__expand(0));
-        }
-        var b72: hl.Bytes = (@:privateAccess out124.b);
-        var pos91: Int = (@:privateAccess out124.pos);
-        @:privateAccess out124.pos = pos91 + 1;
-        b72[pos91] = var1844;
-        var lastRoomId2: Int = this.lastRoomId;
-        if (lastRoomId2 >= 0 && lastRoomId2 < 128) {
-            var out125: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out125.pos) == (@:privateAccess out125.size)) {
-                (@:privateAccess out125.__expand(0));
-            }
-            var b73: hl.Bytes = (@:privateAccess out125.b);
-            var pos92: Int = (@:privateAccess out125.pos);
-            @:privateAccess out125.pos = pos92 + 1;
-            b73[pos92] = lastRoomId2;
-        } else {
-            var out126: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out126.pos) == (@:privateAccess out126.size)) {
-                (@:privateAccess out126.__expand(0));
-            }
-            var b74: hl.Bytes = (@:privateAccess out126.b);
-            var pos93: Int = (@:privateAccess out126.pos);
-            @:privateAccess out126.pos = pos93 + 1;
-            b74[pos93] = 128;
-            var out127: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out127.size) < (@:privateAccess out127.pos) + 4) {
-                (@:privateAccess out127.__expand(0));
-            }
-            (@:privateAccess out127.b).setI32((@:privateAccess out127.pos), lastRoomId2);
-            @:privateAccess out127.pos += 4;
-        }
-        var diminishingReturns2: Array<Int> = this.diminishingReturns;
-        if (diminishingReturns2 == null) {
-            var out128: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out128.pos) == (@:privateAccess out128.size)) {
-                (@:privateAccess out128.__expand(0));
-            }
-            var b75: hl.Bytes = (@:privateAccess out128.b);
-            var pos94: Int = (@:privateAccess out128.pos);
-            @:privateAccess out128.pos = pos94 + 1;
-            b75[pos94] = 0;
-        } else {
-            var var1895: Int = diminishingReturns2.length + 1;
-            if (var1895 >= 0 && var1895 < 128) {
-                var out129: haxe.io.BytesBuffer;
-                out129 = __ctx.out;
-                if ((@:privateAccess out129.pos) == (@:privateAccess out129.size)) {
-                    (@:privateAccess out129.__expand(0));
-                }
-                var b76: hl.Bytes;
-                b76 = (@:privateAccess out129.b);
-                var pos95: Int;
-                pos95 = (@:privateAccess out129.pos);
-                @:privateAccess out129.pos = pos95 + 1;
-                b76[pos95] = var1895;
-            } else {
-                var out130: haxe.io.BytesBuffer;
-                out130 = __ctx.out;
-                if ((@:privateAccess out130.pos) == (@:privateAccess out130.size)) {
-                    (@:privateAccess out130.__expand(0));
-                }
-                var b77: hl.Bytes;
-                b77 = (@:privateAccess out130.b);
-                var pos96: Int;
-                pos96 = (@:privateAccess out130.pos);
-                @:privateAccess out130.pos = pos96 + 1;
-                b77[pos96] = 128;
-                var out131: haxe.io.BytesBuffer;
-                out131 = __ctx.out;
-                if ((@:privateAccess out131.size) < (@:privateAccess out131.pos) + 4) {
-                    (@:privateAccess out131.__expand(0));
-                }
-                (@:privateAccess out131.b).setI32((@:privateAccess out131.pos), var1895);
-                @:privateAccess out131.pos += 4;
-            }
-            for (var1929 in diminishingReturns2) {
-                if (var1929 >= 0 && var1929 < 128) {
-                    var out132: haxe.io.BytesBuffer;
-                    out132 = __ctx.out;
-                    if ((@:privateAccess out132.pos) == (@:privateAccess out132.size)) {
-                        (@:privateAccess out132.__expand(0));
-                    }
-                    var b78: hl.Bytes;
-                    b78 = (@:privateAccess out132.b);
-                    var pos97: Int;
-                    pos97 = (@:privateAccess out132.pos);
-                    @:privateAccess out132.pos = pos97 + 1;
-                    b78[pos97] = var1929;
-                } else {
-                    var out133: haxe.io.BytesBuffer;
-                    out133 = __ctx.out;
-                    if ((@:privateAccess out133.pos) == (@:privateAccess out133.size)) {
-                        (@:privateAccess out133.__expand(0));
-                    }
-                    var b79: hl.Bytes;
-                    b79 = (@:privateAccess out133.b);
-                    var pos98: Int;
-                    pos98 = (@:privateAccess out133.pos);
-                    @:privateAccess out133.pos = pos98 + 1;
-                    b79[pos98] = 128;
-                    var out134: haxe.io.BytesBuffer;
-                    out134 = __ctx.out;
-                    var pos99: Int;
-                    pos99 = (@:privateAccess out134.pos);
-                    if ((@:privateAccess out134.size) < (@:privateAccess out134.pos) + 4) {
-                        (@:privateAccess out134.__expand(0));
-                    }
-                    var b80: hl.Bytes;
-                    b80 = (@:privateAccess out134.b);
-                    var pos100: Int;
-                    pos100 = (@:privateAccess out134.pos);
-                    b80.setI32((@:privateAccess out134.pos), var1929);
-                    var pos101: Int;
-                    pos101 = (@:privateAccess out134.pos);
-                    @:privateAccess out134.pos += 4;
-                }
-            }
-        }
-        var diminishingReturnsTimers2: Array<Float> = this.diminishingReturnsTimers;
-        if (diminishingReturnsTimers2 == null) {
-            var out135: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out135.pos) == (@:privateAccess out135.size)) {
-                (@:privateAccess out135.__expand(0));
-            }
-            var b81: hl.Bytes = (@:privateAccess out135.b);
-            var pos102: Int = (@:privateAccess out135.pos);
-            @:privateAccess out135.pos = pos102 + 1;
-            b81[pos102] = 0;
-        } else {
-            var var1975: Int = diminishingReturnsTimers2.length + 1;
-            if (var1975 >= 0 && var1975 < 128) {
-                var out136: haxe.io.BytesBuffer;
-                out136 = __ctx.out;
-                if ((@:privateAccess out136.pos) == (@:privateAccess out136.size)) {
-                    (@:privateAccess out136.__expand(0));
-                }
-                var b82: hl.Bytes;
-                b82 = (@:privateAccess out136.b);
-                var pos103: Int;
-                pos103 = (@:privateAccess out136.pos);
-                @:privateAccess out136.pos = pos103 + 1;
-                b82[pos103] = var1975;
-            } else {
-                var out137: haxe.io.BytesBuffer;
-                out137 = __ctx.out;
-                if ((@:privateAccess out137.pos) == (@:privateAccess out137.size)) {
-                    (@:privateAccess out137.__expand(0));
-                }
-                var b83: hl.Bytes;
-                b83 = (@:privateAccess out137.b);
-                var pos104: Int;
-                pos104 = (@:privateAccess out137.pos);
-                @:privateAccess out137.pos = pos104 + 1;
-                b83[pos104] = 128;
-                var out138: haxe.io.BytesBuffer;
-                out138 = __ctx.out;
-                if ((@:privateAccess out138.size) < (@:privateAccess out138.pos) + 4) {
-                    (@:privateAccess out138.__expand(0));
-                }
-                (@:privateAccess out138.b).setI32((@:privateAccess out138.pos), var1975);
-                @:privateAccess out138.pos += 4;
-            }
-            for (var2009 in diminishingReturnsTimers2) {
-                var out139: haxe.io.BytesBuffer;
-                out139 = __ctx.out;
-                var pos105: Int;
-                pos105 = (@:privateAccess out139.pos);
-                if ((@:privateAccess out139.size) < (@:privateAccess out139.pos) + 4) {
-                    (@:privateAccess out139.__expand(0));
-                }
-                var pos106: Int;
-                pos106 = (@:privateAccess out139.pos);
-                if ((@:privateAccess out139.pos) & 3 == 0) {
-                    (@:privateAccess out139.b).setF32((@:privateAccess out139.pos), var2009);
-                } else {
-                    var bytesAlignBuffer33: hl.Bytes;
-                    bytesAlignBuffer33 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                    var var2029: Single;
-                    var2029 = var2009;
-                    bytesAlignBuffer33.setF32(0, var2029);
-                    ((@:privateAccess out139.b)).blit((@:privateAccess out139.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                }
-                var pos107: Int;
-                pos107 = (@:privateAccess out139.pos);
-                @:privateAccess out139.pos += 4;
-            }
-        }
-        var var2040: Int = (this.isObstructingTrap ? 1 : 0);
-        var out140: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out140.pos) == (@:privateAccess out140.size)) {
-            (@:privateAccess out140.__expand(0));
-        }
-        var b84: hl.Bytes = (@:privateAccess out140.b);
-        var pos108: Int = (@:privateAccess out140.pos);
-        @:privateAccess out140.pos = pos108 + 1;
-        b84[pos108] = var2040;
-        var receivedAffixes2: Array<{ var k: String; var t: Float; }> = cast this.receivedAffixes;
-        if (receivedAffixes2 == null) {
-            var out141: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out141.pos) == (@:privateAccess out141.size)) {
-                (@:privateAccess out141.__expand(0));
-            }
-            var b85: hl.Bytes = (@:privateAccess out141.b);
-            var pos109: Int = (@:privateAccess out141.pos);
-            @:privateAccess out141.pos = pos109 + 1;
-            b85[pos109] = 0;
-        } else {
-            var var2061: Int = receivedAffixes2.length + 1;
-            if (var2061 >= 0 && var2061 < 128) {
-                var out142: haxe.io.BytesBuffer;
-                out142 = __ctx.out;
-                if ((@:privateAccess out142.pos) == (@:privateAccess out142.size)) {
-                    (@:privateAccess out142.__expand(0));
-                }
-                var b86: hl.Bytes;
-                b86 = (@:privateAccess out142.b);
-                var pos110: Int;
-                pos110 = (@:privateAccess out142.pos);
-                @:privateAccess out142.pos = pos110 + 1;
-                b86[pos110] = var2061;
-            } else {
-                var out143: haxe.io.BytesBuffer;
-                out143 = __ctx.out;
-                if ((@:privateAccess out143.pos) == (@:privateAccess out143.size)) {
-                    (@:privateAccess out143.__expand(0));
-                }
-                var b87: hl.Bytes;
-                b87 = (@:privateAccess out143.b);
-                var pos111: Int;
-                pos111 = (@:privateAccess out143.pos);
-                @:privateAccess out143.pos = pos111 + 1;
-                b87[pos111] = 128;
-                var out144: haxe.io.BytesBuffer;
-                out144 = __ctx.out;
-                if ((@:privateAccess out144.size) < (@:privateAccess out144.pos) + 4) {
-                    (@:privateAccess out144.__expand(0));
-                }
-                (@:privateAccess out144.b).setI32((@:privateAccess out144.pos), var2061);
-                @:privateAccess out144.pos += 4;
-            }
-            for (var32 in receivedAffixes2) {
-                if (var32 == null) {
-                    var out145: haxe.io.BytesBuffer;
-                    out145 = __ctx.out;
-                    if ((@:privateAccess out145.pos) == (@:privateAccess out145.size)) {
-                        (@:privateAccess out145.__expand(0));
-                    }
-                    var b88: hl.Bytes;
-                    b88 = (@:privateAccess out145.b);
-                    var pos112: Int;
-                    pos112 = (@:privateAccess out145.pos);
-                    @:privateAccess out145.pos = pos112 + 1;
-                    b88[pos112] = 0;
-                } else {
-                    var var2106: Int;
-                    var2106 = 0;
-                    if (var32.k != null) {
-                        var2106 = var2106 | 1;
-                    }
-                    var var2111: Int;
-                    var2111 = var2106 + 1;
-                    if (var2106 + 1 >= 0 && var2106 + 1 < 128) {
-                        var out146: haxe.io.BytesBuffer;
-                        out146 = __ctx.out;
-                        if ((@:privateAccess out146.pos) == (@:privateAccess out146.size)) {
-                            (@:privateAccess out146.__expand(0));
-                        }
-                        var b89: hl.Bytes;
-                        b89 = (@:privateAccess out146.b);
-                        var pos113: Int;
-                        pos113 = (@:privateAccess out146.pos);
-                        @:privateAccess out146.pos = pos113 + 1;
-                        b89[pos113] = var2111;
-                    } else {
-                        var out147: haxe.io.BytesBuffer;
-                        out147 = __ctx.out;
-                        if ((@:privateAccess out147.pos) == (@:privateAccess out147.size)) {
-                            (@:privateAccess out147.__expand(0));
-                        }
-                        var b90: hl.Bytes;
-                        b90 = (@:privateAccess out147.b);
-                        var pos114: Int;
-                        pos114 = (@:privateAccess out147.pos);
-                        @:privateAccess out147.pos = pos114 + 1;
-                        b90[pos114] = 128;
-                        var out148: haxe.io.BytesBuffer;
-                        out148 = __ctx.out;
-                        var pos115: Int;
-                        pos115 = (@:privateAccess out148.pos);
-                        if ((@:privateAccess out148.size) < (@:privateAccess out148.pos) + 4) {
-                            (@:privateAccess out148.__expand(0));
-                        }
-                        var b91: hl.Bytes;
-                        b91 = (@:privateAccess out148.b);
-                        var pos116: Int;
-                        pos116 = (@:privateAccess out148.pos);
-                        b91.setI32((@:privateAccess out148.pos), var2111);
-                        var pos117: Int;
-                        pos117 = (@:privateAccess out148.pos);
-                        @:privateAccess out148.pos += 4;
-                    }
-                    if (var2106 & 1 != 0) {
-                        var k2: String;
-                        k2 = var32.k;
-                        if (k2 == null) {
-                            var out149: haxe.io.BytesBuffer;
-                            out149 = __ctx.out;
-                            if ((@:privateAccess out149.pos) == (@:privateAccess out149.size)) {
-                                (@:privateAccess out149.__expand(0));
-                            }
-                            var b92: hl.Bytes;
-                            b92 = (@:privateAccess out149.b);
-                            var pos118: Int;
-                            pos118 = (@:privateAccess out149.pos);
-                            @:privateAccess out149.pos = pos118 + 1;
-                            b92[pos118] = 0;
-                        } else {
-                            var ofString3: haxe.io.Bytes;
-                            ofString3 = haxe.io.Bytes.ofString(k2, null);
-                            var length4: Int;
-                            length4 = ofString3.length;
-                            var var2159: Int;
-                            var2159 = ofString3.length + 1;
-                            if (var2159 >= 0 && var2159 < 128) {
-                                var out150: haxe.io.BytesBuffer;
-                                out150 = __ctx.out;
-                                if ((@:privateAccess out150.pos) == (@:privateAccess out150.size)) {
-                                    (@:privateAccess out150.__expand(0));
-                                }
-                                var b93: hl.Bytes;
-                                b93 = (@:privateAccess out150.b);
-                                var pos119: Int;
-                                pos119 = (@:privateAccess out150.pos);
-                                @:privateAccess out150.pos = pos119 + 1;
-                                b93[pos119] = var2159;
-                            } else {
-                                var out151: haxe.io.BytesBuffer;
-                                out151 = __ctx.out;
-                                if ((@:privateAccess out151.pos) == (@:privateAccess out151.size)) {
-                                    (@:privateAccess out151.__expand(0));
-                                }
-                                var b94: hl.Bytes;
-                                b94 = (@:privateAccess out151.b);
-                                var pos120: Int;
-                                pos120 = (@:privateAccess out151.pos);
-                                @:privateAccess out151.pos = pos120 + 1;
-                                b94[pos120] = 128;
-                                var out152: haxe.io.BytesBuffer;
-                                out152 = __ctx.out;
-                                var pos121: Int;
-                                pos121 = (@:privateAccess out152.pos);
-                                if ((@:privateAccess out152.size) < (@:privateAccess out152.pos) + 4) {
-                                    (@:privateAccess out152.__expand(0));
-                                }
-                                var b95: hl.Bytes;
-                                b95 = (@:privateAccess out152.b);
-                                var pos122: Int;
-                                pos122 = (@:privateAccess out152.pos);
-                                b95.setI32((@:privateAccess out152.pos), var2159);
-                                var pos123: Int;
-                                pos123 = (@:privateAccess out152.pos);
-                                @:privateAccess out152.pos += 4;
-                            }
-                            (@:privateAccess __ctx.out.__add((@:privateAccess ofString3.b), 0, ofString3.length));
-                        }
-                    }
-                    var t3: Float;
-                    t3 = var32.t;
-                    var out153: haxe.io.BytesBuffer;
-                    out153 = __ctx.out;
-                    var pos124: Int;
-                    pos124 = (@:privateAccess out153.pos);
-                    if ((@:privateAccess out153.size) < (@:privateAccess out153.pos) + 4) {
-                        (@:privateAccess out153.__expand(0));
-                    }
-                    var pos125: Int;
-                    pos125 = (@:privateAccess out153.pos);
-                    if ((@:privateAccess out153.pos) & 3 == 0) {
-                        (@:privateAccess out153.b).setF32((@:privateAccess out153.pos), t3);
-                    } else {
-                        var bytesAlignBuffer34: hl.Bytes;
-                        bytesAlignBuffer34 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                        var var2211: Single;
-                        var2211 = t3;
-                        bytesAlignBuffer34.setF32(0, var2211);
-                        ((@:privateAccess out153.b)).blit((@:privateAccess out153.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-                    }
-                    var pos126: Int;
-                    pos126 = (@:privateAccess out153.pos);
-                    @:privateAccess out153.pos += 4;
-                }
-            }
-        }
-        __ctx.addKnownRef(this.lastHitHero);
-        __ctx.addKnownRef(this.lastStablePt);
-        var lastWaterY2: Float = this.lastWaterY;
-        var out154: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out154.size) < (@:privateAccess out154.pos) + 4) {
-            (@:privateAccess out154.__expand(0));
-        }
-        if ((@:privateAccess out154.pos) & 3 == 0) {
-            (@:privateAccess out154.b).setF32((@:privateAccess out154.pos), lastWaterY2);
-        } else {
-            var bytesAlignBuffer35: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer35.setF32(0, lastWaterY2);
-            ((@:privateAccess out154.b)).blit((@:privateAccess out154.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out154.pos += 4;
-        __ctx.addKnownRef(this._team);
-        var var2252: Int = (this._targetable ? 1 : 0);
-        var out155: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out155.pos) == (@:privateAccess out155.size)) {
-            (@:privateAccess out155.__expand(0));
-        }
-        var b96: hl.Bytes = (@:privateAccess out155.b);
-        var pos127: Int = (@:privateAccess out155.pos);
-        @:privateAccess out155.pos = pos127 + 1;
-        b96[pos127] = var2252;
-        var var2262: Int = (this.ignoreDetection ? 1 : 0);
-        var out156: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out156.pos) == (@:privateAccess out156.size)) {
-            (@:privateAccess out156.__expand(0));
-        }
-        var b97: hl.Bytes = (@:privateAccess out156.b);
-        var pos128: Int = (@:privateAccess out156.pos);
-        @:privateAccess out156.pos = pos128 + 1;
-        b97[pos128] = var2262;
-        var var2272: Int = (this.ignoreSlopes ? 1 : 0);
-        var out157: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out157.pos) == (@:privateAccess out157.size)) {
-            (@:privateAccess out157.__expand(0));
-        }
-        var b98: hl.Bytes = (@:privateAccess out157.b);
-        var pos129: Int = (@:privateAccess out157.pos);
-        @:privateAccess out157.pos = pos129 + 1;
-        b98[pos129] = var2272;
-        var colLayer2: Int = this.colLayer;
-        if (colLayer2 >= 0 && colLayer2 < 128) {
-            var out158: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out158.pos) == (@:privateAccess out158.size)) {
-                (@:privateAccess out158.__expand(0));
-            }
-            var b99: hl.Bytes = (@:privateAccess out158.b);
-            var pos130: Int = (@:privateAccess out158.pos);
-            @:privateAccess out158.pos = pos130 + 1;
-            b99[pos130] = colLayer2;
-        } else {
-            var out159: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out159.pos) == (@:privateAccess out159.size)) {
-                (@:privateAccess out159.__expand(0));
-            }
-            var b100: hl.Bytes = (@:privateAccess out159.b);
-            var pos131: Int = (@:privateAccess out159.pos);
-            @:privateAccess out159.pos = pos131 + 1;
-            b100[pos131] = 128;
-            var out160: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out160.size) < (@:privateAccess out160.pos) + 4) {
-                (@:privateAccess out160.__expand(0));
-            }
-            (@:privateAccess out160.b).setI32((@:privateAccess out160.pos), colLayer2);
-            @:privateAccess out160.pos += 4;
-        }
-        var var2313: Int = (this.isFreeze ? 1 : 0);
-        var out161: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out161.pos) == (@:privateAccess out161.size)) {
-            (@:privateAccess out161.__expand(0));
-        }
-        var b101: hl.Bytes = (@:privateAccess out161.b);
-        var pos132: Int = (@:privateAccess out161.pos);
-        @:privateAccess out161.pos = pos132 + 1;
-        b101[pos132] = var2313;
-        var var2323: Int = (this.hasRepelling ? 1 : 0);
-        var out162: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out162.pos) == (@:privateAccess out162.size)) {
-            (@:privateAccess out162.__expand(0));
-        }
-        var b102: hl.Bytes = (@:privateAccess out162.b);
-        var pos133: Int = (@:privateAccess out162.pos);
-        @:privateAccess out162.pos = pos133 + 1;
-        b102[pos133] = var2323;
-        __ctx.addKnownRef(this.parent);
-    }
-
-    public function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = new hxbit.Schema();
-        schema.fieldsNames.push("cd");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.Cooldown"));
-        schema.fieldsNames.push("lastUniqId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("_level");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("pr.Level"));
-        schema.fieldsNames.push("cx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("cy");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("xr");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("yr");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("dx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("dy");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("bdx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("bdy");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("maxStep");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("recoilX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("hitDistort");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("sprScaleX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("sprScaleY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("sprAlpha");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("invisibilityAlpha");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("frict");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("tempFrict");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("bumpFrict");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("tempBumpFrict");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("gravityFrict");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("circularRepel");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("dir");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("hei");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("radius");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("useRectHitbox");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("life");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("maxLife");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("bonusLife");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("dmgSoftCapMin");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("dmgSoftCapMax");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("visible");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("detectsWater");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("dontStopBullets");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("powerDistMul");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("tacticTier");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("brutalityTier");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("survivalTier");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("diffLayer");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("isAlwaysUpdated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("onScreenPadding");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("bumpResistance");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("baseWeight");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("collisionMode");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("CollisionMode"));
-        schema.fieldsNames.push("hasEntityTouchChecks");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("affects");
-        var schemaFieldsTypes: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        schemaFieldsTypes.push(hxbit.PropTypeDesc.PVector((hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "a", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "t", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "uniqId", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "val", opt: false, type: hxbit.PropTypeDesc.PFloat }]) : Dynamic)) : Dynamic)));
-        schema.fieldsNames.push("customStatuses");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PString : Dynamic)));
-        schema.fieldsNames.push("affectResists");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PVector((hxbit.PropTypeDesc.PFloat : Dynamic)));
-        schema.fieldsNames.push("ignoreCeilingUntil");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("ignoreOnTouchCeilYr");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("ignoreGround");
-        var schemaFieldsTypes2: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        schemaFieldsTypes2.push(hxbit.PropTypeDesc.PObj([{ name: "cx", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "untilY", opt: false, type: hxbit.PropTypeDesc.PInt }]));
-        schema.fieldsNames.push("fallStartY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("activationPriority");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("needsLongPress");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("frameCountThresholdForOutOfGame");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("gravity");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("hasGravity");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("lastRoomId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("diminishingReturns");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PVector((hxbit.PropTypeDesc.PInt : Dynamic)));
-        schema.fieldsNames.push("diminishingReturnsTimers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PVector((hxbit.PropTypeDesc.PFloat : Dynamic)));
-        schema.fieldsNames.push("isObstructingTrap");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("receivedAffixes");
-        var schemaFieldsTypes3: Array<hxbit.PropTypeDesc> = cast schema.fieldsTypes;
-        schemaFieldsTypes3.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PObj([{ name: "k", opt: false, type: hxbit.PropTypeDesc.PString }, { name: "t", opt: false, type: hxbit.PropTypeDesc.PFloat }]) : Dynamic)));
-        schema.fieldsNames.push("lastHitHero");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.Hero"));
-        schema.fieldsNames.push("lastStablePt");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.CPoint"));
-        schema.fieldsNames.push("lastWaterY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("_team");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.Team"));
-        schema.fieldsNames.push("_targetable");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("ignoreDetection");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("ignoreSlopes");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("colLayer");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("isFreeze");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("hasRepelling");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("parent");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("Entity"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(Entity.__clid);
-        return schema;
-    }
-
-    public function unserializeInit(): Void {
-        this.outlineColor = -16777216;
-        this.initDone = false;
-        this.maxStep = 0.5;
-        this.ignoreCeilingUntil = 99999;
-        this.ignoreOnTouchCeilYr = false;
-        this.frameCountThresholdForOutOfGame = 120;
-        this.onScreenRecent = 0.0;
-        this.isObstructingTrap = false;
-        this.ignoreDetection = false;
-        this.lastOutOfGame = false;
-        this.permanentAffects = false;
-        this.ignoreSlopes = false;
-        this.isFreeze = false;
-        this.hasRepelling = true;
-        this.onDirChange = null;
-        this.dmgIdx = 0;
-        this.textIdx = 0;
-        this.onDieDone = false;
-        this.lastSprX = 0.0;
-        this.lastSprY = 0.0;
-    }
-
-    public function unserialize(__ctx: hxbit.Serializer): Void {
-        this.cd = (cast __ctx.getRef(tool.Cooldown, tool.Cooldown.__clid) : tool.Cooldown);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var var104: Int = input2.get(__ctx.inPos++);
-        if (var104 == 128) {
-            var104 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.lastUniqId = var104;
-        this._level = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);
-        var input3: haxe.io.Bytes = __ctx.input;
-        var var117: Int = input3.get(__ctx.inPos++);
-        if (var117 == 128) {
-            var117 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.cx = var117;
-        var input4: haxe.io.Bytes = __ctx.input;
-        var var128: Int = input4.get(__ctx.inPos++);
-        if (var128 == 128) {
-            var128 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.cy = var128;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.xr = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.yr = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.dx = float3;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.dy = float4;
-        var float5: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.bdx = float5;
-        var float6: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.bdy = float6;
-        var float7: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.maxStep = float7;
-        var float8: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.recoilX = float8;
-        var float9: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.hitDistort = float9;
-        var float10: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.sprScaleX = float10;
-        var float11: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.sprScaleY = float11;
-        var float12: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.set_sprAlpha(float12);
-        var float24: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.invisibilityAlpha = (float24 < 0.0 ? 0.0 : (float24 > 1.0 ? 1.0 : float24));
-        var float25: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.frict = float25;
-        var float13: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.tempFrict = float13;
-        var float26: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.bumpFrict = float26;
-        var float27: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.tempBumpFrict = float27;
-        var float14: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.gravityFrict = float14;
-        var float15: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.circularRepel = float15;
-        var input5: haxe.io.Bytes = __ctx.input;
-        var var239: Int = input5.get(__ctx.inPos++);
-        if (var239 == 128) {
-            var239 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var247: Int = (var239 >= 0 ? 1 : -1);
-        if (this.onDirChange != null && this.dir != var247) {
-            this.onDirChange(var247);
-        }
-        this.dir = var247;
-        var float16: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.hei = float16;
-        var float28: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.radius = float28;
-        var input6: haxe.io.Bytes = __ctx.input;
-        this.useRectHitbox = input6.get(__ctx.inPos++) != 0;
-        var input7: haxe.io.Bytes = __ctx.input;
-        var var271: Int = input7.get(__ctx.inPos++);
-        if (var271 == 128) {
-            var271 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.life = var271;
-        var input8: haxe.io.Bytes = __ctx.input;
-        var var283: Int = input8.get(__ctx.inPos++);
-        if (var283 == 128) {
-            var283 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.maxLife = var283;
-        var input9: haxe.io.Bytes = __ctx.input;
-        var var294: Int = input9.get(__ctx.inPos++);
-        if (var294 == 128) {
-            var294 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.bonusLife = var294;
-        var float29: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.dmgSoftCapMin = float29;
-        var float17: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.dmgSoftCapMax = float17;
-        var input10: haxe.io.Bytes = __ctx.input;
-        this.visible = input10.get(__ctx.inPos++) != 0;
-        var input11: haxe.io.Bytes = __ctx.input;
-        this.detectsWater = input11.get(__ctx.inPos++) != 0;
-        var input12: haxe.io.Bytes = __ctx.input;
-        this.dontStopBullets = input12.get(__ctx.inPos++) != 0;
-        var float18: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.powerDistMul = float18;
-        var input13: haxe.io.Bytes = __ctx.input;
-        var var342: Int = input13.get(__ctx.inPos++);
-        if (var342 == 128) {
-            var342 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.tacticTier = var342;
-        var input14: haxe.io.Bytes = __ctx.input;
-        var var353: Int = input14.get(__ctx.inPos++);
-        if (var353 == 128) {
-            var353 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.brutalityTier = var353;
-        var input15: haxe.io.Bytes = __ctx.input;
-        var var364: Int = input15.get(__ctx.inPos++);
-        if (var364 == 128) {
-            var364 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.survivalTier = var364;
-        var input16: haxe.io.Bytes = __ctx.input;
-        var var375: Int = input16.get(__ctx.inPos++);
-        if (var375 == 128) {
-            var375 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.diffLayer = var375;
-        var input17: haxe.io.Bytes = __ctx.input;
-        this.isAlwaysUpdated = input17.get(__ctx.inPos++) != 0;
-        var input18: haxe.io.Bytes = __ctx.input;
-        var var393: Int = input18.get(__ctx.inPos++);
-        if (var393 == 128) {
-            var393 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.onScreenPadding = var393;
-        var float19: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.bumpResistance = float19;
-        var float20: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.baseWeight = float20;
-        var __e: CollisionMode = hxbit.enumSer.Macros.CollisionMode.doUnserialize(__ctx);
-        this.collisionMode = __e;
-        var input19: haxe.io.Bytes = __ctx.input;
-        this.hasEntityTouchChecks = input19.get(__ctx.inPos++) != 0;
-        var input20: haxe.io.Bytes = __ctx.input;
-        var var421: Int = input20.get(__ctx.inPos++);
-        if (var421 == 128) {
-            var421 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var53: Array<Array<Affect>>;
-        if (var421 == 0) {
-            var53 = null;
-        } else {
-            var var429: Int = var421 - 1;
-            var var431: Array<Array<Affect>> = [];
-            if (var429 > 0) {
-                var431[var429 - 1] = cast null;
-            }
-            for (var59 in 0...var429) {
-                var input21: haxe.io.Bytes;
-                input21 = __ctx.input;
-                var var442: Int;
-                var442 = input21.get(__ctx.inPos++);
-                if (var442 == 128) {
-                    var442 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var e0: Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>;
-                if (var442 == 0) {
-                    e0 = null;
-                } else {
-                    var var450: Int;
-                    var450 = var442 - 1;
-                    e0 = ([] : Array<{ var a: Int; var t: Float; var uniqId: Int; var val: Float; }>);
-                    for (var65 in 0...var450) {
-                        var input22: haxe.io.Bytes;
-                        input22 = __ctx.input;
-                        var var458: Int;
-                        var458 = input22.get(__ctx.inPos++);
-                        if (var458 == 128) {
-                            var458 = __ctx.input.getInt32(__ctx.inPos);
-                            __ctx.inPos += 4;
-                        }
-                        var var70: { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
-                        if (var458 == 0) {
-                            var70 = null;
-                        } else {
-                            var input23: haxe.io.Bytes;
-                            input23 = __ctx.input;
-                            var var471: Int;
-                            var471 = input23.get(__ctx.inPos++);
-                            if (var471 == 128) {
-                                var471 = __ctx.input.getInt32(__ctx.inPos);
-                                __ctx.inPos += 4;
-                            }
-                            var var478: Int;
-                            var478 = var471;
-                            var float21: Float;
-                            float21 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            var input24: haxe.io.Bytes;
-                            input24 = __ctx.input;
-                            var var488: Int;
-                            var488 = input24.get(__ctx.inPos++);
-                            if (var488 == 128) {
-                                var488 = __ctx.input.getInt32(__ctx.inPos);
-                                __ctx.inPos += 4;
-                            }
-                            var float23: Float;
-                            float23 = __ctx.input.getFloat(__ctx.inPos);
-                            __ctx.inPos += 4;
-                            var70 = { a: var478, t: float21, uniqId: var488, val: float23 };
-                        }
-                        e0[var65] = var70;
-                    }
-                }
-                var431[var59] = e0;
-            }
-            var53 = var431;
-            var431 = null;
-        }
-        this.affects = var53;
-        var input25: haxe.io.Bytes = __ctx.input;
-        var var507: Int = input25.get(__ctx.inPos++);
-        if (var507 == 128) {
-            var507 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var517: Array<String>;
-        if (var507 == 0) {
-            var517 = null;
-        } else {
-            var517 = ([] : Array<String>);
-            var var523: Int = var507 - 1;
-            for (var524 in 0...var523) {
-                var input26: haxe.io.Bytes;
-                input26 = __ctx.input;
-                var var529: Int;
-                var529 = input26.get(__ctx.inPos++);
-                if (var529 == 128) {
-                    var529 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var e01: String;
-                if (var529 == 0) {
-                    e01 = null;
-                } else {
-                    e01 = __ctx.input.getString(__ctx.inPos, var529 - 1, null);
-                    __ctx.inPos += var529 - 1;
-                }
-                var517[var524] = e01;
-            }
-        }
-        this.customStatuses = var517;
-        var input27: haxe.io.Bytes = __ctx.input;
-        var var550: Int = input27.get(__ctx.inPos++);
-        if (var550 == 128) {
-            var550 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var81: Array<Float>;
-        var e03: Float;
-        if (var550 == 0) {
-            var81 = null;
-        } else {
-            var var560: Int = var550 - 1;
-            var var564: Array<Float> = ([] : Array<Float>);
-            if (var560 > 0) {
-                var564[var560 - 1] = cast(null, Float);
-            }
-            for (var576 in 0...var560) {
-                e03 = __ctx.input.getFloat(__ctx.inPos);
-                __ctx.inPos += 4;
-                var564[var576] = e03;
-            }
-            var81 = var564;
-            var564 = null;
-        }
-        this.affectResists = var81;
-        var input28: haxe.io.Bytes = __ctx.input;
-        var var590: Int = input28.get(__ctx.inPos++);
-        if (var590 == 128) {
-            var590 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.ignoreCeilingUntil = var590;
-        var input29: haxe.io.Bytes = __ctx.input;
-        this.ignoreOnTouchCeilYr = input29.get(__ctx.inPos++) != 0;
-        var input30: haxe.io.Bytes = __ctx.input;
-        var var609: Int = input30.get(__ctx.inPos++);
-        if (var609 == 128) {
-            var609 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var609;
-        if (var609 == 0) {
-            this.ignoreGround = null;
-        } else {
-            fbits--;
-            var input31: haxe.io.Bytes = __ctx.input;
-            var cx: Int = input31.get(__ctx.inPos++);
-            if (cx == 128) {
-                cx = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            var input32: haxe.io.Bytes = __ctx.input;
-            var untilY: Int = input32.get(__ctx.inPos++);
-            if (untilY == 128) {
-                untilY = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            this.ignoreGround = { cx: cx, untilY: untilY };
-        }
-        var float30: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.fallStartY = float30;
-        var float22: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.activationPriority = float22;
-        var input33: haxe.io.Bytes = __ctx.input;
-        this.needsLongPress = input33.get(__ctx.inPos++) != 0;
-        var input34: haxe.io.Bytes = __ctx.input;
-        var var663: Int = input34.get(__ctx.inPos++);
-        if (var663 == 128) {
-            var663 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.frameCountThresholdForOutOfGame = var663;
-        var float31: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.gravity = float31;
-        var input35: haxe.io.Bytes = __ctx.input;
-        this.hasGravity = input35.get(__ctx.inPos++) != 0;
-        var input36: haxe.io.Bytes = __ctx.input;
-        var var688: Int = input36.get(__ctx.inPos++);
-        if (var688 == 128) {
-            var688 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.lastRoomId = var688;
-        var input37: haxe.io.Bytes = __ctx.input;
-        var var700: Int = input37.get(__ctx.inPos++);
-        if (var700 == 128) {
-            var700 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var86: Array<Int>;
-        if (var700 == 0) {
-            var86 = null;
-        } else {
-            var var710: Int = var700 - 1;
-            var var715: Array<Int> = ([] : Array<Int>);
-            if (var710 > 0) {
-                var715[var710 - 1] = cast(null, Int);
-            }
-            for (var727 in 0...var710) {
-                var input38: haxe.io.Bytes;
-                input38 = __ctx.input;
-                var e031: Int;
-                e031 = input38.get(__ctx.inPos++);
-                if (e031 == 128) {
-                    e031 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var715[var727] = e031;
-            }
-            var86 = var715;
-            var715 = null;
-        }
-        this.diminishingReturns = var86;
-        var input39: haxe.io.Bytes = __ctx.input;
-        var var747: Int = input39.get(__ctx.inPos++);
-        if (var747 == 128) {
-            var747 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var758: Array<Float>;
-        if (var747 == 0) {
-            var758 = null;
-        } else {
-            var var759: Int = var747 - 1;
-            var var764: Array<Float> = ([] : Array<Float>);
-            if (var759 > 0) {
-                var764[var759 - 1] = cast(null, Float);
-            }
-            for (var776 in 0...var759) {
-                e03 = __ctx.input.getFloat(__ctx.inPos);
-                __ctx.inPos += 4;
-                var764[var776] = e03;
-            }
-            var758 = var764;
-            var764 = null;
-        }
-        this.diminishingReturnsTimers = var758;
-        var input40: haxe.io.Bytes = __ctx.input;
-        this.isObstructingTrap = input40.get(__ctx.inPos++) != 0;
-        var input41: haxe.io.Bytes = __ctx.input;
-        var var797: Int = input41.get(__ctx.inPos++);
-        if (var797 == 128) {
-            var797 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var807: Array<{ var k: String; var t: Float; }>;
-        if (var797 == 0) {
-            var807 = null;
-        } else {
-            var807 = ([] : Array<{ var k: String; var t: Float; }>);
-            var var813: Int = var797 - 1;
-            for (var814 in 0...var813) {
-                var input42: haxe.io.Bytes;
-                input42 = __ctx.input;
-                var var819: Int;
-                var819 = input42.get(__ctx.inPos++);
-                if (var819 == 128) {
-                    var819 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var e02: { var k: String; var t: Float; };
-                if (var819 == 0) {
-                    e02 = null;
-                } else {
-                    var var77: String;
-                    var77 = null;
-                    if (var819 - 1 & 1 != 0) {
-                        var input43: haxe.io.Bytes;
-                        input43 = __ctx.input;
-                        var var837: Int;
-                        var837 = input43.get(__ctx.inPos++);
-                        if (var837 == 128) {
-                            var837 = __ctx.input.getInt32(__ctx.inPos);
-                            __ctx.inPos += 4;
-                        }
-                        var var80: String;
-                        if (var837 == 0) {
-                            var80 = null;
-                        } else {
-                            var80 = __ctx.input.getString(__ctx.inPos, var837 - 1, null);
-                            __ctx.inPos += var837 - 1;
-                        }
-                        var77 = var80;
-                    }
-                    var float32: Float;
-                    float32 = __ctx.input.getFloat(__ctx.inPos);
-                    __ctx.inPos += 4;
-                    e02 = { k: var77, t: float32 };
-                }
-                var807[var814] = e02;
-            }
-        }
-        this.receivedAffixes = var807;
-        this.lastHitHero = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
-        this.lastStablePt = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        var float33: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.lastWaterY = float33;
-        this._team = (cast __ctx.getRef(tool.Team, tool.Team.__clid) : tool.Team);
-        var input44: haxe.io.Bytes = __ctx.input;
-        this._targetable = input44.get(__ctx.inPos++) != 0;
-        var input45: haxe.io.Bytes = __ctx.input;
-        this.ignoreDetection = input45.get(__ctx.inPos++) != 0;
-        var input46: haxe.io.Bytes = __ctx.input;
-        this.ignoreSlopes = input46.get(__ctx.inPos++) != 0;
-        var input47: haxe.io.Bytes = __ctx.input;
-        var v0: Int = input47.get(__ctx.inPos++);
-        if (v0 == 128) {
-            v0 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.colLayer = v0;
-        var input48: haxe.io.Bytes = __ctx.input;
-        this.isFreeze = input48.get(__ctx.inPos++) != 0;
-        var input49: haxe.io.Bytes = __ctx.input;
-        this.hasRepelling = input49.get(__ctx.inPos++) != 0;
-        this.parent = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-    }
-
-    public function __string(): hl.Bytes {
-        return (@:privateAccess this.toString().bytes);
-    }
-
-    public static function __anon_6874(c: __ClosureCtx_5117): Void {
+    @:generated public static function __anon_6874(c: __ClosureCtx_5117): Void {
         if ((switch (c) { case __ClosureCtx_5117.Ctx(_, _, _, _, __param): __param; }).destroyed) {
             (switch (c) { case __ClosureCtx_5117.Ctx(_, _, _, __param, _): __param; }).endWithoutCallbacks();
             return;
@@ -8476,14 +5827,14 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         (switch (c) { case __ClosureCtx_5117.Ctx(_, _, _, _, __param): __param; }).colorBlend(colorMatrix, (switch (c) { case __ClosureCtx_5117.Ctx(__param, _, _, _, _): __param; }), cast((switch (c) { case __ClosureCtx_5117.Ctx(_, _, __param, _, _): __param; })[0], Float));
     }
 
-    public static function __anon_6875(spr: __ClosureCtx_5119): Void {
+    @:generated public static function __anon_6875(spr: __ClosureCtx_5119): Void {
         if ((switch (spr) { case __ClosureCtx_5119.Ctx(_, __param): __param; }).destroyed) {
             return;
         }
         (switch (spr) { case __ClosureCtx_5119.Ctx(__param, _): __param; }).set_colorMatrix((switch (spr) { case __ClosureCtx_5119.Ctx(_, __param): __param; }).colorMatrix);
     }
 
-    public static function __anon_37941(): Int {
+    @:generated public static function __anon_37941(): Int {
         return 138;
     }
 }

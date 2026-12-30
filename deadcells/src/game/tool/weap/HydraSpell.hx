@@ -107,7 +107,7 @@ class HydraSpell extends tool.Cooldown.Weapon {
         var var146: Null<Int> = 1;
         var var148: Null<Bool> = this.isLastCycle();
         var rtSmooth: Null<Bool> = null;
-        var ownerSpr: h2d.Object<Dynamic> = this.owner.spr;
+        var ownerSpr: h2d.Object = this.owner.spr;
         if (var148 == null) {
             var148 = false;
         }

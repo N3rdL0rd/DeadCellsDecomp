@@ -23,7 +23,7 @@ import ui.icon.Icon;
 class HeadSelector extends GridSelector {
     public var heroSpr: HSprite;
     public var animationTracks: haxe.ds.StringMap<haxe.ds.StringMap<Dynamic>>;
-    public var headContainer: h2d.Object<Dynamic>;
+    public var headContainer: h2d.Object;
     public var heads: Array<{ var head: tool.HeroHead; var id: String; }>;
     public var userSkin: String;
     public var userHead: String;
@@ -59,13 +59,13 @@ class HeadSelector extends GridSelector {
     public override function initGrid(): Void {
         this.heads = ([] : Array<{ var head: tool.HeroHead; var id: String; }>);
         var i: Int = 0;
-        this.headContainer = new h2d.Object<Dynamic>(this.root);
+        this.headContainer = new h2d.Object(this.root);
         this.createHeroSpr();
         var get2: SpriteLib = Assets.lib.get("atlas/customHead.atlas");
         var var13: Null<Float> = 0.5;
         var var14: Null<Float> = 0.5;
         var zzSmooth0: Null<Bool> = null;
-        var headContainer2: h2d.Object<Dynamic> = this.headContainer;
+        var headContainer2: h2d.Object = this.headContainer;
         if (var14 == null) {
             var14 = 0.0;
         }
@@ -86,7 +86,7 @@ class HeadSelector extends GridSelector {
         }
         this.lockedSprite = hSprite;
         this.lockedSprite.set_visible(false);
-        var availableHeads: Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }> = (cast Data.customHead.all : Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }>).copy();
+        var availableHeads: Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }> = (cast Data.customHead.all : Array<{ var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }>).copy();
         for (headInf in availableHeads) {
             var heroHead: tool.HeroHead = null;
             if (pr.Game.ME.user.itemMeta.hasUnlockedItem(headInf.item)) {
@@ -109,12 +109,12 @@ class HeadSelector extends GridSelector {
 
     public function createHeroSpr(): Void {
         this.heroSpr = null;
-        var userSkinInfos: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; } = (cast pr.Game.ME.user.getHeroSkinInfos());
+        var userSkinInfos: Rows.SkinRow = (cast pr.Game.ME.user.getHeroSkinInfos());
         var get2: SpriteLib = Assets.lib.get("atlas/heroSkins.atlas");
         var var12: Null<Float> = 0.5;
         var var13: Null<Float> = 0.5;
         var zzSmooth1: Null<Bool> = null;
-        var headContainer2: h2d.Object<Dynamic> = this.headContainer;
+        var headContainer2: h2d.Object = this.headContainer;
         if (var13 == null) {
             var13 = 0.0;
         }
@@ -139,10 +139,10 @@ class HeadSelector extends GridSelector {
         this.animationTracks = Assets.getAnimationTracks(hxd.Res.load("atlas/heroSkins_tracks.json"));
         (cast this.heroSpr.addShader(new DirLighted()) : DirLighted);
         var normalMap: h3d.mat.Texture = ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/heroSkins0_n.png", hxd.res.Image); }) : hxd.res.Image));
-        normalMap.set_filter(h3d.mat.Filter.Nearest);
+        normalMap.set_filter(h3d.mat.Data.Filter.Nearest);
         var normalShader: NormalMap = new NormalMap(normalMap);
         (cast this.heroSpr.addShader(normalShader) : NormalMap);
-        var skinInfo: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; } = Cdb.getSkinInfo(userSkinInfos.item);
+        var skinInfo: Rows.SkinRow = Cdb.getSkinInfo(userSkinInfos.item);
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = tool.CdbTypeConverter.getGlowData(cast skinInfo);
         var glowShader: GlowKey = (cast this.heroSpr.getShader(GlowKey) : GlowKey);
         if (glowShader == null) {
@@ -156,7 +156,7 @@ class HeadSelector extends GridSelector {
         }
     }
 
-    public function createHeroHead(headInf: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<{ var blendMode: Int; var fxFlags: Int; var movingCount: Int; var particleConf: String; var staticCount: Int; var tickRate: Float; }>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }): tool.HeroHead {
+    public function createHeroHead(headInf: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; }): tool.HeroHead {
         var heroHead: tool.HeroHead = pr.Game.ME.hero.createHead();
         heroHead.forcedCustomHead = headInf;
         heroHead.init(pr.Game.ME.curLevel, this.headContainer, true);
@@ -173,18 +173,18 @@ class HeadSelector extends GridSelector {
     public override function initRightFlow(): Void {
         this.rightFlow = FlowBox.createBoxValidation(null, cast 5, cast 5, false, null);
         this.rightFlow.set_isVertical(true);
-        this.rightFlow.set_verticalAlign(this.rightFlow.set_horizontalAlign(h2d.FlowAlign.Middle));
+        this.rightFlow.set_verticalAlign(this.rightFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle));
         this.mainFlow.addChild(this.rightFlow);
         this.nameText = Assets.makeText(Lang.t.untranslated(""), null, true, null);
         this.nameText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.nameText.set_textAlign(h2d.Align.MultilineCenter);
+        this.nameText.set_textAlign(h2d.Text.Align.MultilineCenter);
         this.root.addChild(this.nameText);
         this.descText = Assets.makeText(Lang.t.untranslated(""), null, null, null);
         this.descText.set_textColor(cast(Text.COLORS.get("ST"), Int));
-        this.descText.set_textAlign(h2d.Align.MultilineCenter);
+        this.descText.set_textAlign(h2d.Text.Align.MultilineCenter);
         this.root.addChild(this.descText);
         this.hintText = Assets.makeText(Lang.t.untranslated(""), null, null, null);
-        this.hintText.set_textAlign(h2d.Align.MultilineCenter);
+        this.hintText.set_textAlign(h2d.Text.Align.MultilineCenter);
         this.root.addChild(this.hintText);
     }
 
@@ -208,7 +208,7 @@ class HeadSelector extends GridSelector {
         return !heroSkin.head;
     }
 
-    public override function getIconBmp(i: Int, p: h2d.Object<Dynamic>): h2d.Object<Dynamic> {
+    public override function getIconBmp(i: Int, p: h2d.Object): h2d.Object {
         var icon: Icon = Icon.createItemIcon(this.heads[i].id, p);
         if (this.isEntryIncompatible(i)) {
             icon.alpha = 0.3;
@@ -235,7 +235,7 @@ class HeadSelector extends GridSelector {
         var var353: { var head: tool.HeroHead; var id: String; };
         var var383: { var head: tool.HeroHead; var id: String; };
         var var1905: { var head: tool.HeroHead; var id: String; };
-        var heroSkin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; };
+        var heroSkin: Rows.SkinRow;
         var var1928: { var head: tool.HeroHead; var id: String; };
         var var3453: { var head: tool.HeroHead; var id: String; };
         var var3470: { var head: tool.HeroHead; var id: String; };
@@ -3495,25 +3495,19 @@ class HeadSelector extends GridSelector {
         var var51: Float = var46 / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
         var var56: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var65: Float = var56 / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
-        mainFlow2.posChanged = true;
         mainFlow2.x = var51;
-        mainFlow2.posChanged = true;
         mainFlow2.y = var65;
         var globalRightFlow: h2d.col.Point = Main.ME.localToGlobal(this.rightFlow);
         var globalRightFlowCenterX: Float = globalRightFlow.x + this.rightFlow.get_outerWidth() / 2.0;
         var globalRightFlowCenterY: Float = globalRightFlow.y + this.rightFlow.get_outerHeight() / 2.0;
-        var headContainer2: h2d.Object<Dynamic> = this.headContainer;
+        var headContainer2: h2d.Object = this.headContainer;
         var pixelScale: Float = this.get_pixelScale();
-        headContainer2.posChanged = true;
         headContainer2.scaleX = pixelScale;
-        headContainer2.posChanged = true;
         headContainer2.scaleY = pixelScale;
-        var headContainer3: h2d.Object<Dynamic> = this.headContainer;
-        headContainer3.posChanged = true;
+        var headContainer3: h2d.Object = this.headContainer;
         headContainer3.x = globalRightFlowCenterX;
-        var headContainer4: h2d.Object<Dynamic> = this.headContainer;
+        var headContainer4: h2d.Object = this.headContainer;
         var var92: Float = globalRightFlowCenterY + Std.int(this.get_pixelScale() * 26.0);
-        headContainer4.posChanged = true;
         headContainer4.y = var92;
         this.updateTextsPosition(true);
     }
@@ -3541,9 +3535,7 @@ class HeadSelector extends GridSelector {
         var nameText4: Text = this.nameText;
         var var55: Float = globalRightFlowCenterX - Std.int(nameText4.get_textWidth() * nameText4.scaleX) / 2.0;
         var var61: Float = globalRightFlow.y + Std.int(this.get_pixelScale() * 10.0);
-        nameText3.posChanged = true;
         nameText3.x = var55;
-        nameText3.posChanged = true;
         nameText3.y = var61;
         var descText3: Text = this.descText;
         var descText4: Text = this.descText;
@@ -3553,9 +3545,7 @@ class HeadSelector extends GridSelector {
         var var86: Float = var78 - Std.int(descText5.get_textHeight() * descText5.scaleY);
         var hintText3: Text = this.hintText;
         var var98: Float = var86 - Std.int(hintText3.get_textHeight() * hintText3.scaleY) - 2 * Std.int(this.get_pixelScale() * 10.0);
-        descText3.posChanged = true;
         descText3.x = var73;
-        descText3.posChanged = true;
         descText3.y = var98;
         var hintText4: Text = this.hintText;
         var hintText5: Text = this.hintText;
@@ -3563,9 +3553,7 @@ class HeadSelector extends GridSelector {
         var var116: Float = globalRightFlow.y + this.rightFlow.get_innerHeight();
         var hintText6: Text = this.hintText;
         var var131: Float = var116 - Std.int(hintText6.get_textHeight() * hintText6.scaleY) - Std.int(this.get_pixelScale() * 10.0);
-        hintText4.posChanged = true;
         hintText4.x = var111;
-        hintText4.posChanged = true;
         hintText4.y = var131;
     }
 
@@ -3587,20 +3575,20 @@ class HeadSelector extends GridSelector {
                 var45 = "BaseFlame";
             }
             try {
-                if ((cast Data.item.byId.get(var45) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }) == null) {
+                if ((cast Data.item.byId.get(var45) : Rows.ItemRow2) == null) {
                     var45 = "BaseFlame";
                 }
             } catch (get2:Dynamic) {
                 var45 = "BaseFlame";
             }
-            var group2: Int = (cast Data.item.byId.get(var45) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).group;
+            var group2: Int = (cast Data.item.byId.get(var45) : Rows.ItemRow2).group;
             if (group2 != 14) {
                 throw var45 + " is not a Skin ID !";
             }
-            user2.heroHeadSkin = var45;
+            @:bypassAccessor user2.heroHeadSkin = var45;
             pr.Game.ME.hero.heroHead = pr.Game.ME.hero.createHead();
             pr.Game.ME.hero.heroHead.init(pr.Game.ME.curLevel, null);
-            var heroSkin: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; } = (cast Main.ME.user.getHeroSkinInfos());
+            var heroSkin: Rows.SkinRow = (cast Main.ME.user.getHeroSkinInfos());
             pr.Game.ME.hero.heroHead.heroHasHead = heroSkin == null || heroSkin.head;
         }
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
@@ -3645,9 +3633,7 @@ class HeadSelector extends GridSelector {
         var lockedSprite2: HSprite = this.lockedSprite;
         var var19: Float = this.getHeadX() + 3.0;
         var headY: Float = this.getHeadY();
-        lockedSprite2.posChanged = true;
         lockedSprite2.x = var19;
-        lockedSprite2.posChanged = true;
         lockedSprite2.y = headY;
     }
 }

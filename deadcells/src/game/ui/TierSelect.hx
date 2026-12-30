@@ -43,8 +43,8 @@ class TierInfo {
     public var descInfo: Text;
 
     public function new(parent: h2d.Flow, hero: en.Hero, wid: Int, hei: Int, ii: tool.InventItem, mainTier: String) {
-        var var2548: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-        var var2572: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var2548: Rows.ItemRow2;
+        var var2572: Rows.ItemRow2;
         var icon: Icon;
         this.survIncrease = 1;
         this.tactIncrease = 1;
@@ -72,8 +72,8 @@ class TierInfo {
         this.fName = new h2d.Flow(this.wrapper);
         this.fName.set_minWidth(this.fName.set_maxWidth(wid));
         this.fName.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));
-        this.fName.set_horizontalAlign(h2d.FlowAlign.Middle);
-        this.fName.set_verticalAlign(h2d.FlowAlign.Middle);
+        this.fName.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.fName.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         {
             var fName2: h2d.Flow = this.fName;
             var var22: Int = Std.int(this.get_pixelScale() * 5.0);
@@ -112,9 +112,7 @@ class TierInfo {
         }
         var iconWeapon: Icon = Icon.createItemIcon(var33, this.fName);
         var pixelScale: Float = this.get_pixelScale();
-        iconWeapon.posChanged = true;
         iconWeapon.scaleX = pixelScale;
-        iconWeapon.posChanged = true;
         iconWeapon.scaleY = pixelScale;
         var nameText: Text = new Text(this.fName, true, null);
         var tier3: String = this.tier;
@@ -1738,7 +1736,7 @@ class TierInfo {
         nameText.set_text(var34);
         this.fName.reflow();
         var zzSmooth0: Null<Bool> = null;
-        var wrapper3: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper3: h2d.Object = this.wrapper;
         var line: HSprite = new HSprite(Assets.ui, "walterWhite",0);
         if (wrapper3 != null) {
             wrapper3.addChild(line);
@@ -1792,21 +1790,17 @@ class TierInfo {
             }
             line.rawTile.dx = var221.x;
             line.rawTile.dy = var221.y;
-            line.posChanged = true;
             line.scaleX = var29 / line.rawTile.width;
         }
         var pixelScale2: Float = this.get_pixelScale();
-        line.posChanged = true;
         line.scaleY = pixelScale2;
         line.alpha = 0.2;
         var var1819: Float = Std.int(this.get_pixelScale() * 3.0);
         var var1829: Float = this.fName.y + this.fName.get_outerHeight() + Std.int(this.get_pixelScale() * 2.0);
-        line.posChanged = true;
         line.x = var1819;
-        line.posChanged = true;
         line.y = var1829;
         var zzSmooth1: Null<Bool> = null;
-        var wrapper4: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper4: h2d.Object = this.wrapper;
         var mainInfoBg: HSprite = new HSprite(Assets.ui, "walterWhite",0);
         if (wrapper4 != null) {
             wrapper4.addChild(mainInfoBg);
@@ -1860,7 +1854,6 @@ class TierInfo {
             }
             mainInfoBg.rawTile.dx = var1857.x;
             mainInfoBg.rawTile.dy = var1857.y;
-            mainInfoBg.posChanged = true;
             mainInfoBg.scaleX = var213 / mainInfoBg.rawTile.width;
         }
         {
@@ -1904,14 +1897,11 @@ class TierInfo {
             }
             mainInfoBg.rawTile.dx = var1923.x;
             mainInfoBg.rawTile.dy = var1923.y;
-            mainInfoBg.posChanged = true;
             mainInfoBg.scaleY = var213 / mainInfoBg.rawTile.height;
         }
         mainInfoBg.alpha = 0.15;
         var var213: Float = Std.int(this.get_pixelScale());
-        mainInfoBg.posChanged = true;
         mainInfoBg.x = var213;
-        mainInfoBg.posChanged = true;
         mainInfoBg.y = line.y;
         var view = this;
         if (view.tier == null) {
@@ -1942,7 +1932,7 @@ class TierInfo {
         var var2030: Null<Float> = cast 1;
         var var2032: Null<Float> = cast 1;
         var zzSmooth2: Null<Bool> = null;
-        var wrapper5: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper5: h2d.Object = this.wrapper;
         if (var2032 == null) {
             var2032 = 0.0;
         }
@@ -2003,7 +1993,6 @@ class TierInfo {
         }
         affixBg.rawTile.dx = var2058.x;
         affixBg.rawTile.dy = var2058.y;
-        affixBg.posChanged = true;
         affixBg.scaleX = wid / affixBg.rawTile.width;
         {
             var var217 = Std.int(this.get_pixelScale() * 56.0);
@@ -2046,15 +2035,12 @@ class TierInfo {
             }
             affixBg.rawTile.dx = var2126.x;
             affixBg.rawTile.dy = var2126.y;
-            affixBg.posChanged = true;
             affixBg.scaleY = var217 / affixBg.rawTile.height;
         }
         affixBg.alpha = 0.15;
         var var2180: Float = wid - Std.int(this.get_pixelScale());
         var targetY:Float = hei - Std.int(this.get_pixelScale());
-        affixBg.posChanged = true;
         affixBg.x = var2180;
-        affixBg.posChanged = true;
         affixBg.y = targetY;
         if (view.tier == null) {
             var affixBgColor: h3d.Vector = affixBg.color;
@@ -2084,7 +2070,7 @@ class TierInfo {
         var var2249: Null<Float> = cast 1;
         var var2251: Null<Float> = cast 1;
         var zzSmooth3: Null<Bool> = null;
-        var wrapper6: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper6: h2d.Object = this.wrapper;
         if (var2251 == null) {
             var2251 = 0.0;
         }
@@ -2108,15 +2094,11 @@ class TierInfo {
         }
         this.scroll = hSprite;
         var scroll2: HSprite = this.scroll;
-        scroll2.posChanged = true;
         scroll2.x = wid;
-        scroll2.posChanged = true;
         scroll2.y = hei;
         var scroll3: HSprite = this.scroll;
         var pixelScale3: Float = this.get_pixelScale();
-        scroll3.posChanged = true;
         scroll3.scaleX = pixelScale3;
-        scroll3.posChanged = true;
         scroll3.scaleY = pixelScale3;
         this.mainInfo = new Text(this.wrapper, true, null);
         var mainInfo3: Text = this.mainInfo;
@@ -2152,21 +2134,17 @@ class TierInfo {
             var mainInfo2: Text = this.mainInfo;
             var var2351: Float = mainInfo2.get_textHeight() * mainInfo2.scaleY;
             var var2358: Float = mainInfoBg.y + (var230 - Std.int(var2351)) * 0.5;
-            mainInfo4.posChanged = true;
             mainInfo4.x = var2344;
-            mainInfo4.posChanged = true;
             mainInfo4.y = var2358;
         }
         var descInfo3: Text = this.descInfo;
         var var2365: Float = Std.int(this.get_pixelScale() * 3.0);
         var var2368: Float = this.get_pixelScale() * 40.0;
         var var2376: Float = mainInfoBg.y + Std.int(var2368) + Std.int(this.get_pixelScale() * 2.0);
-        descInfo3.posChanged = true;
         descInfo3.x = var2365;
-        descInfo3.posChanged = true;
         descInfo3.y = var2376;
         var zzSmooth4: Null<Bool> = null;
-        var wrapper7: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper7: h2d.Object = this.wrapper;
         line = new HSprite(Assets.ui, "walterWhite",0);
         if (wrapper7 != null) {
             wrapper7.addChild(line);
@@ -2219,25 +2197,20 @@ class TierInfo {
         }
         line.rawTile.dx = var2414.x;
         line.rawTile.dy = var2414.y;
-        line.posChanged = true;
         line.scaleX = var2394 / line.rawTile.width;
         var pixelScale4: Float = this.get_pixelScale();
-        line.posChanged = true;
         line.scaleY = pixelScale4;
         line.alpha = 0.2;
         var var2493: Float = Std.int(this.get_pixelScale() * 3.0);
         var descInfoY: Float = this.descInfo.y;
         var descInfo4: Text = this.descInfo;
         var var2509: Float = descInfoY + Std.int(descInfo4.get_textHeight() * descInfo4.scaleY) + Std.int(this.get_pixelScale() * 2.0);
-        line.posChanged = true;
         line.x = var2493;
-        line.posChanged = true;
         line.y = var2509;
         var fPerk: h2d.Flow = new h2d.Flow(this.wrapper);
         fPerk.set_isVertical(true);
         var var2517: Float = this.get_pixelScale() * 2.0;
         var var2521: Float = line.y + Std.int(var2517);
-        fPerk.posChanged = true;
         fPerk.y = var2521;
         for (p in hero.inventory.getAllPerks()) {
             if (ii._itemData == null) {
@@ -2320,7 +2293,7 @@ class TierInfo {
             }
             var f: h2d.Flow = new h2d.Flow(fPerk);
             f.set_minHeight(Std.int((hei - fPerk.y) / 3.0));
-            var var2584: h2d.FlowAlign = h2d.FlowAlign.Middle;
+            var var2584: h2d.Flow.FlowAlign = h2d.Flow.FlowAlign.Middle;
             f.set_verticalAlign(var2584);
             var pixelScale5: Float = this.get_pixelScale();
             f.set_horizontalSpacing(Std.int(pixelScale5 * 3.0));
@@ -2360,9 +2333,7 @@ class TierInfo {
             }
             icon = Icon.createItemIcon(var49, f);
             var pixelScale7: Float = this.get_pixelScale();
-            icon.posChanged = true;
             icon.scaleX = pixelScale7;
-            icon.posChanged = true;
             icon.scaleY = pixelScale7;
             var gameplayDesc2: String = p.getGameplayDesc(1);
             t = Assets.makeText(gameplayDesc2, null, null, f);
@@ -2488,7 +2459,7 @@ class TierSelect extends Process {
     public var fb: FlowBox;
     public var title: Text;
     public var line: HSprite;
-    public var selection: h2d.TileGroup.ScaleGrid;
+    public var selection: h2d.ScaleGrid;
     public var selectionAlphaOverride: Null<Float>;
     public var selectionBlinkTime: Float;
     public var fTier: h2d.Flow;
@@ -2528,11 +2499,11 @@ class TierSelect extends Process {
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 5, cast 7);
         this.root.addChildAt(this.fb, 0);
         this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "CHOISISSEZ 1 AMÉLIORATION", null), null, this.fb, null);
-        this.title.set_textAlign(h2d.Align.MultilineCenter);
+        this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var zzSmooth5: Null<Bool> = null;
-        var fb2: h2d.Object<Dynamic> = this.fb;
+        var fb2: h2d.Object = this.fb;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (fb2 != null) {
             fb2.addChild(hSprite);
@@ -2551,7 +2522,7 @@ class TierSelect extends Process {
         var45[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var45));
         this.fTier = new h2d.Flow(this.fb);
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
+        this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         switch (this.ii.kind) {
             case Weapon(enumParam381):
                 var61 = enumParam381;
@@ -3041,7 +3012,6 @@ class TierSelect extends Process {
         } else {
             var357 = hxd.Window.getInstance().get_height();
         }
-        fb3.posChanged = true;
         fb3.y -= var357;
         this.fControlLabel.alpha = 0.0;
         
@@ -3050,7 +3020,6 @@ class TierSelect extends Process {
 
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
@@ -3180,19 +3149,17 @@ class TierSelect extends Process {
         }
         this.tw.completeAll();
         if (instant) {
-            var selection2: h2d.TileGroup.ScaleGrid = this.selection;
+            var selection2: h2d.ScaleGrid = this.selection;
             var var62: Float = this.tiers[this.curTierId].wrapper.x - Std.int(this.get_pixelScale() * 4.0);
             var var74: Float = this.tiers[this.curTierId].wrapper.y - Std.int(this.get_pixelScale() * 4.0);
-            selection2.posChanged = true;
             selection2.x = var62;
-            selection2.posChanged = true;
             selection2.y = var74;
-            var selection4: h2d.TileGroup.ScaleGrid = this.selection;
+            var selection4: h2d.ScaleGrid = this.selection;
             var wid2: Int = this.tiers[this.curTierId].wid;
             var var34: Int = Std.int(this.get_pixelScale() * 7.0);
             var pixelScale: Float = this.get_pixelScale();
             selection4.set_width(Std.int((wid2 + var34) / pixelScale));
-            var selection3: h2d.TileGroup.ScaleGrid = this.selection;
+            var selection3: h2d.ScaleGrid = this.selection;
             var hei2: Int = this.tiers[this.curTierId].hei;
             var var35: Int = Std.int(this.get_pixelScale() * 8.0);
             var pixelScale2: Float = this.get_pixelScale();
@@ -3211,8 +3178,7 @@ class TierSelect extends Process {
             
 
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.selection.x; }, function(_setV: Dynamic) {
-        var arg0Selection: h2d.TileGroup.ScaleGrid = this.selection;
-        arg0Selection.posChanged = true;
+        var arg0Selection: h2d.ScaleGrid = this.selection;
         arg0Selection.x = cast(_setV, Float);
     }, null, var128, TType.TEaseOut, cast(v02, Float) * 1000.0);
             var tw3: Tweenie = this.tw;
@@ -3228,8 +3194,7 @@ class TierSelect extends Process {
             
 
             _tween = tw3.create_(function(): Dynamic { return this.selection.y; }, function(_setV: Dynamic) {
-        var arg0Selection: h2d.TileGroup.ScaleGrid = this.selection;
-        arg0Selection.posChanged = true;
+        var arg0Selection: h2d.ScaleGrid = this.selection;
         arg0Selection.y = cast(_setV, Float);
     }, null, var152, TType.TEaseOut, cast(v03, Float) * 1000.0);
             var tw4: Tweenie = this.tw;
@@ -3357,7 +3322,7 @@ class TierSelect extends Process {
             pr.Game.ME.resume();
         }
         var tween: Tween = this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(_setV: Dynamic): Void { this.fControlLabel.alpha = cast(_setV, Float); }, null, 0.0, null, 100.0);
-        var tween2: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic): Void { var fb2: ui.FlowBox = this.fb; fb2.posChanged = true; fb2.y = cast(_setV, Float); }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
+        var tween2: Tween = this.tw.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic): Void { var fb2: ui.FlowBox = this.fb; fb2.y = cast(_setV, Float); }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         tween2.onEnd = function(): Void { this.destroyed = true; };
         if (this.controller != null) {
             this.controller.dispose();
@@ -3427,11 +3392,9 @@ class TierSelect extends Process {
         }
         line3.rawTile.dx = offset.x;
         line3.rawTile.dy = offset.y;
-        line2.posChanged = true;
         line2.scaleX = var61 / line3.rawTile.width;
         var line4: HSprite = this.line;
         var pixelScale: Float = this.get_pixelScale();
-        line4.posChanged = true;
         line4.scaleY = pixelScale;
         this.fb.reflow();
         var fb2: FlowBox = this.fb;
@@ -3441,15 +3404,11 @@ class TierSelect extends Process {
         var y2: Float = pr.Game.ME.hud.leftFlowT.localToGlobal(null).y;
         var fbBox2: UIBox = this.fb.box;
         var var167: Int = Std.int(y2 - (fbBox2.hei + Std.int(fbBox2.padV * fbBox2.get_pixelScale()) * 2)) >> 1;
-        fb2.posChanged = true;
         fb2.x = var148;
-        fb2.posChanged = true;
         fb2.y = var167;
-        var selection2: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection2: h2d.ScaleGrid = this.selection;
         var pixelScale2: Float = this.get_pixelScale();
-        selection2.posChanged = true;
         selection2.scaleX = pixelScale2;
-        selection2.posChanged = true;
         selection2.scaleY = pixelScale2;
         this.select(this.curTierId, true);
     }

@@ -15,9 +15,9 @@ import ui.UIBox;
 import ui.hud.Skill;
 
 class RewardPopup extends Process {
-    public var item: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+    public var item: Rows.ItemRow2;
     public var blackBG: HSprite;
-    public var wrapper: h2d.Object<Dynamic>;
+    public var wrapper: h2d.Object;
     public var box: UIBox;
     public var title: Text;
     public var skinText: Text;
@@ -30,7 +30,7 @@ class RewardPopup extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var onValidate: (Void -> Void);
 
-    public function new(item: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }, onValidate: (Void -> Void), isMetaItem: Bool = false) {
+    public function new(item: Rows.ItemRow2, onValidate: (Void -> Void), isMetaItem: Bool = false) {
         super(Main.ME);
         this.item = item;
         this.onValidate = onValidate;
@@ -38,7 +38,7 @@ class RewardPopup extends Process {
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
         this.controller = Boot.ME.controller.createAccess("RewardPopup", true);
         var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (zzParent0 != null) {
             zzParent0.addChild(hSprite);
@@ -64,7 +64,7 @@ class RewardPopup extends Process {
         blackBGColor.w = (var35 >>> 24) / 255.0;
         this.root.addChildAt(this.blackBG, 0);
         this.blackBG.alpha = 0.5;
-        this.wrapper = new h2d.Object<Dynamic>(this.root);
+        this.wrapper = new h2d.Object(this.root);
         this.root.addChildAt(this.wrapper, 1);
         this.box = UIBox.drawBoxValidation(0.0, 0.0, 6, 6, false, true);
         this.wrapper.addChild(this.box);
@@ -74,7 +74,7 @@ class RewardPopup extends Process {
             this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "NOUVEL OBJET DÉBLOQUÉ !", null), null, this.wrapper, null);
         }
         var zzSmooth1: Null<Bool> = null;
-        var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper2: h2d.Object = this.wrapper;
         var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (wrapper2 != null) {
             wrapper2.addChild(hSprite2);
@@ -95,7 +95,7 @@ class RewardPopup extends Process {
         }
         this.topLine.alpha = cast(v02, Float);
         var zzSmooth2: Null<Bool> = null;
-        var wrapper3: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper3: h2d.Object = this.wrapper;
         var hSprite3: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (wrapper3 != null) {
             wrapper3.addChild(hSprite3);
@@ -116,7 +116,7 @@ class RewardPopup extends Process {
         }
         this.botLine.alpha = cast(v03, Float);
         this.fItem = new h2d.Flow(this.wrapper);
-        this.fItem.set_verticalAlign(h2d.FlowAlign.Top);
+        this.fItem.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         var icon: Skill = new Skill(null, this.fItem, false);
         icon.useItem(tool.InventItem.fromItem(item.id, null));
         var fText: h2d.Flow = new h2d.Flow(this.fItem);
@@ -151,7 +151,7 @@ class RewardPopup extends Process {
         var var11: Int = Skill.ICONBG_SIZE;
         var var13: Int = (icon.mainBg == null ? 0 : 2);
 var iconHei: Float = (var11 + var13) * icon.get_pixelScale();
-        fItem2.set_verticalAlign(Std.int(iconHei) < outerHeight ? h2d.FlowAlign.Top : h2d.FlowAlign.Middle);
+        fItem2.set_verticalAlign(Std.int(iconHei) < outerHeight ? h2d.Flow.FlowAlign.Top : h2d.Flow.FlowAlign.Middle);
         return;
     };
         if (item.group == 13) {
@@ -247,11 +247,9 @@ var iconHei: Float = (var11 + var13) * icon.get_pixelScale();
         super.onResize();
         var blackBG2: HSprite = this.blackBG;
         var var41: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-        blackBG2.posChanged = true;
         blackBG2.scaleX = var41;
         var blackBG3: HSprite = this.blackBG;
         var var47: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        blackBG3.posChanged = true;
         blackBG3.scaleY = var47;
         var box2: UIBox = this.box;
         var var55: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
@@ -264,45 +262,35 @@ var iconHei: Float = (var11 + var13) * icon.get_pixelScale();
         var boxWid: Int = this.box.wid;
         var title2: Text = this.title;
         var var18: Int = Std.int(title2.get_textWidth() * title2.scaleX);
-        title3.posChanged = true;
         title3.x = boxWid - var18 >> 1;
-        title3.posChanged = true;
         title3.y = 0.0;
         var topLine2: HSprite = this.topLine;
         var boxWid2: Int = this.box.wid;
         var var87: Int = Std.int(this.get_pixelScale() * 6.0);
-        topLine2.posChanged = true;
         topLine2.scaleX = boxWid2 - var87;
         var topLine3: HSprite = this.topLine;
         var pixelScale: Int = Std.int(this.get_pixelScale());
-        topLine3.posChanged = true;
         topLine3.scaleY = pixelScale;
         var topLine4: HSprite = this.topLine;
         var var103: Float = Std.int(this.get_pixelScale() * 3.0);
         var titleY: Float = this.title.y;
         var title4: Text = this.title;
         var var115: Float = titleY + Std.int(title4.get_textHeight() * title4.scaleY) + Std.int(this.get_pixelScale() * 3.0);
-        topLine4.posChanged = true;
         topLine4.x = var103;
-        topLine4.posChanged = true;
         topLine4.y = var115;
         this.fItem.reflow();
         if (this.item.group != 13 && this.item.id != "BankUnlock") {
             var fItem3: h2d.Flow = this.fItem;
             var var187: Float = this.box.wid - this.fItem.get_outerWidth() >> 1;
             var var192: Int = this.box.hei - this.fItem.get_outerHeight();
-            fItem3.posChanged = true;
             fItem3.x = var187;
-            fItem3.posChanged = true;
             fItem3.y = var192 >> 1;
         } else {
             var fItem2: h2d.Flow = this.fItem;
             var var128: Float = this.box.wid - this.fItem.get_outerWidth() >> 1;
             var var134: Int = Std.int(this.box.hei * 0.33);
             var var138: Int = this.fItem.get_outerHeight() >> 1;
-            fItem2.posChanged = true;
             fItem2.x = var128;
-            fItem2.posChanged = true;
             fItem2.y = var134 - var138;
             var skinText3: Text = this.skinText;
             skinText3.maxWidthWanted = Std.int(this.box.wid * 0.85);
@@ -314,9 +302,7 @@ var iconHei: Float = (var11 + var13) * icon.get_pixelScale();
             var var169: Int = Std.int(this.box.hei * 0.66);
             var skinText2: Text = this.skinText;
             var var174: Int = Std.int(skinText2.get_textHeight() * skinText2.scaleY) >> 1;
-            skinText4.posChanged = true;
             skinText4.x = var163;
-            skinText4.posChanged = true;
             skinText4.y = var169 - var174;
         }
         this.clYes.reflow();
@@ -324,36 +310,28 @@ var iconHei: Float = (var11 + var13) * icon.get_pixelScale();
         var var205: Float = this.box.wid - this.clYes.get_outerWidth() >> 1;
         var boxHei: Int = this.box.hei;
         var outerHeight: Int = this.clYes.get_outerHeight();
-        clYes2.posChanged = true;
         clYes2.x = var205;
-        clYes2.posChanged = true;
         clYes2.y = boxHei - outerHeight;
         var botLine2: HSprite = this.botLine;
         var boxWid4: Int = this.box.wid;
         var var221: Int = Std.int(this.get_pixelScale() * 6.0);
-        botLine2.posChanged = true;
         botLine2.scaleX = boxWid4 - var221;
         var botLine3: HSprite = this.botLine;
         var pixelScale2: Int = Std.int(this.get_pixelScale());
-        botLine3.posChanged = true;
         botLine3.scaleY = pixelScale2;
         var botLine4: HSprite = this.botLine;
         var var237: Float = Std.int(this.get_pixelScale() * 3.0);
         var var246: Float = this.clYes.y - Std.int(this.get_pixelScale() * 4.0);
-        botLine4.posChanged = true;
         botLine4.x = var237;
-        botLine4.posChanged = true;
         botLine4.y = var246;
-        var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper2: h2d.Object = this.wrapper;
         var var253: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var box4: UIBox = this.box;
         var var268: Float = var253 - (box4.wid + Std.int(box4.padH * box4.get_pixelScale()) * 2) >> 1;
         var var273: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var box3: UIBox = this.box;
         var var285: Int = var273 - (box3.hei + Std.int(box3.padV * box3.get_pixelScale()) * 2) >> 1;
-        wrapper2.posChanged = true;
         wrapper2.x = var268;
-        wrapper2.posChanged = true;
         wrapper2.y = var285;
     }
 
@@ -364,7 +342,7 @@ var iconHei: Float = (var11 + var13) * icon.get_pixelScale();
             blackBG2.parent.removeChild(blackBG2);
         }
         this.wrapper.removeChildren();
-        var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper2: h2d.Object = this.wrapper;
         if (wrapper2 != null && wrapper2.parent != null) {
             wrapper2.parent.removeChild(wrapper2);
         }

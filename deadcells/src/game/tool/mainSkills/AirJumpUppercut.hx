@@ -9,9 +9,7 @@ import libs.heaps.slib.AnimManager;
 import shader.ColorBlend;
 import shader.ColorMap;
 class AirJumpUppercut extends tool.mainSkills.AirJump {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.mainSkills.AirJumpUppercut);
-
-    public function new(hero: en.Hero, game: pr.Game, skillInfos: { var cooldown: Float; var duration: Float; @:optional var flags: Null<Int>; @:optional var forbiddenItem: String; @:optional var props: { @:optional var affect: Null<Float>; @:optional var alpha: Null<Float>; @:optional var buff: Null<Float>; @:optional var buff2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var color3: Null<Int>; @:optional var count: Null<Int>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var pct: Null<Float>; @:optional var pct2: Null<Float>; @:optional var pct3: Null<Float>; @:optional var power: Null<Float>; @:optional var power2: Null<Float>; @:optional var power3: Null<Float>; @:optional var radius: Null<Float>; @:optional var radius2: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; }; @:optional var requiredItem: String; @:optional var skill: String; }) {
+    public function new(hero: en.Hero, game: pr.Game, skillInfos: Rows.HeroSkillsRow) {
         super(hero, game, skillInfos);
     }
 
@@ -96,7 +94,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
             if (hero4.onDirChange != null && hero4.dir != -1) {
                 hero4.onDirChange(-1);
             }
-            hero4.dir = -1;
+            @:bypassAccessor hero4.dir = -1;
         } else {
             var heroController2: tool.Controller.ControllerAccess = this.hero.controller;
             var var276: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -108,7 +106,7 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
                 if (hero5.onDirChange != null && hero5.dir != 1) {
                     hero5.onDirChange(1);
                 }
-                hero5.dir = 1;
+                @:bypassAccessor hero5.dir = 1;
             }
         }
         this.hero.dy = -cast(this.skillInfos.props.power, Float);
@@ -211,9 +209,5 @@ class AirJumpUppercut extends tool.mainSkills.AirJump {
             onionSkin.addAdditionnalShader(s);
         }
         onionSkin.addAdditionnalShader(new ColorBlend(0, 0.5));
-    }
-
-    public override function getCLID(): Int {
-        return tool.mainSkills.AirJumpUppercut.__clid;
     }
 }

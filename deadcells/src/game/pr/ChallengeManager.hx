@@ -5,14 +5,8 @@ import achievements.EAchievement;
 import libs.Process;
 
 class ChallengeManager extends Process implements hxbit.Serializable {
-    public static var __clid: Int = hxbit.Serializer.registerClass(pr.ChallengeManager);
-
-    public var lvl: pr.Level;
-    public var __uid: Int;
-
+    @:s public var lvl: pr.Level;
     public function new(lvl: pr.Level) {
-        var var6: Int = hxbit.Serializer.SEQ << 24;
-        this.__uid = var6 | (++hxbit.Serializer.UID);
         super(lvl);
         this.lvl = lvl;
     }
@@ -61,26 +55,4 @@ class ChallengeManager extends Process implements hxbit.Serializable {
         }
     }
 
-    public function getCLID(): Int {
-        return pr.ChallengeManager.__clid;
-    }
-
-    public function serialize(__ctx: hxbit.Serializer): Void {
-        __ctx.addKnownRef(this.lvl);
-    }
-
-    public function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = new hxbit.Schema();
-        schema.fieldsNames.push("lvl");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("pr.Level"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(pr.ChallengeManager.__clid);
-        return schema;
-    }
-
-    public function unserializeInit(): Void {
-    }
-
-    public function unserialize(__ctx: hxbit.Serializer): Void {
-        this.lvl = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);
-    }
 }

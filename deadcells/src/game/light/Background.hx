@@ -3,17 +3,17 @@ package light;
 
 import light.LightedLayers;
 
-class Background extends h2d.Object<h2d.TileGroup.ScaleGrid> {
+class Background extends h2d.Object {
     public var lightedLayers: LightedLayers;
 
-    public function new(parent: h2d.Object<Dynamic>) {
+    public function new(parent: h2d.Object) {
         super(parent);
     }
 
     public override function sync(ctx: h2d.RenderContext): Void {
         super.sync(ctx);
         this.lightedLayers = null;
-        var p: h2d.Object<Dynamic> = this;
+        var p: h2d.Object = this;
         while (true) {
             if (!p.visible) {
                 return;

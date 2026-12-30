@@ -4,19 +4,15 @@ package en.inter;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class DookuBreakableFloor extends en.inter.FloatingPlatform {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.DookuBreakableFloor);
-    public static var __eclids: Array<Int> = [24137, 35390, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [24137, 35390, 47977, 38538];
 
-    public var killRespawnOffset: Int;
-    public var respawnTimeBase: Int;
-    public var savedSnappeds: Array<Entity>;
+    @:s public var killRespawnOffset: Int = 20;
+    @:s public var respawnTimeBase: Int = 7;
+    @:s public var savedSnappeds: Array<Entity>;
     public var targetTween: Tween;
-    public var brightLerp: Float;
+    public var brightLerp: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, customId: String, spawnYOffset: Null<Int> = 0, waitTime: Null<Float> = 0.0) {
-        this.brightLerp = 0.0;
-        this.respawnTimeBase = 7;
-        this.killRespawnOffset = 20;
         super(lvl, x, y, customId, 3.0);
         if (customId == "platformCenter") {
             super.initSize(3, 10, 3, 2);
@@ -186,167 +182,6 @@ class DookuBreakableFloor extends en.inter.FloatingPlatform {
             return this.cd.fastCheck.exists(834666496);
         }
         return true;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.DookuBreakableFloor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var killRespawnOffset2: Int = this.killRespawnOffset;
-        if (killRespawnOffset2 >= 0 && killRespawnOffset2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = killRespawnOffset2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), killRespawnOffset2);
-            @:privateAccess out4.pos += 4;
-        }
-        var respawnTimeBase2: Int = this.respawnTimeBase;
-        if (respawnTimeBase2 >= 0 && respawnTimeBase2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = respawnTimeBase2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), respawnTimeBase2);
-            @:privateAccess out7.pos += 4;
-        }
-        var savedSnappeds2: Array<Entity> = cast this.savedSnappeds;
-        if (savedSnappeds2 == null) {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out8.b);
-            var pos6: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos6 + 1;
-            b6[pos6] = 0;
-        } else {
-            var var81: Int = savedSnappeds2.length + 1;
-            if (var81 >= 0 && var81 < 128) {
-                var out9: haxe.io.BytesBuffer;
-                out9 = __ctx.out;
-                if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                    (@:privateAccess out9.__expand(0));
-                }
-                var b7: hl.Bytes;
-                b7 = (@:privateAccess out9.b);
-                var pos7: Int;
-                pos7 = (@:privateAccess out9.pos);
-                @:privateAccess out9.pos = pos7 + 1;
-                b7[pos7] = var81;
-            } else {
-                var out10: haxe.io.BytesBuffer;
-                out10 = __ctx.out;
-                if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                    (@:privateAccess out10.__expand(0));
-                }
-                var b8: hl.Bytes;
-                b8 = (@:privateAccess out10.b);
-                var pos8: Int;
-                pos8 = (@:privateAccess out10.pos);
-                @:privateAccess out10.pos = pos8 + 1;
-                b8[pos8] = 128;
-                var out11: haxe.io.BytesBuffer;
-                out11 = __ctx.out;
-                if ((@:privateAccess out11.size) < (@:privateAccess out11.pos) + 4) {
-                    (@:privateAccess out11.__expand(0));
-                }
-                (@:privateAccess out11.b).setI32((@:privateAccess out11.pos), var81);
-                @:privateAccess out11.pos += 4;
-            }
-            for (var10 in savedSnappeds2) {
-                __ctx.addKnownRef(var10);
-            }
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("killRespawnOffset");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("respawnTimeBase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("savedSnappeds");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("Entity") : Dynamic)));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.DookuBreakableFloor.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.killRespawnOffset = 20;
-        this.respawnTimeBase = 7;
-        this.brightLerp = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var21: Int = __ctx.input.get(__ctx.inPos++);
-        if (var21 == 128) {
-            var21 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.killRespawnOffset = var21;
-        var var32: Int = __ctx.input.get(__ctx.inPos++);
-        if (var32 == 128) {
-            var32 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.respawnTimeBase = var32;
-        var var43: Int = __ctx.input.get(__ctx.inPos++);
-        if (var43 == 128) {
-            var43 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var10: Array<Entity>;
-        if (var43 == 0) {
-            var10 = null;
-        } else {
-            var10 = ([] : Array<Entity>);
-            var var54: Int = var43 - 1;
-            for (var13 in 0...var54) {
-                var e0: Entity;
-                e0 = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-                var10[var13] = e0;
-            }
-        }
-        this.savedSnappeds = var10;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

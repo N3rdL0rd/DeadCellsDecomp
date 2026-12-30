@@ -8,8 +8,7 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class DookuHead extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.dooku.DookuHead);
-    public static var __eclids: Array<Int> = [48347, 38538];
+    @:generated public static var __eclids: Array<Int> = [48347, 38538];
 
     public var targetAngle: Float;
     public var targetPos: tool.CPoint;
@@ -89,7 +88,6 @@ class DookuHead extends Entity {
                 this.changeSpr("dookuHeadRightOpen", "dookuHeadRight");
             }
             var spr2: HSprite = this.spr;
-            spr2.posChanged = true;
             spr2.rotation = 0.0;
             return;
         }
@@ -126,7 +124,6 @@ class DookuHead extends Entity {
     public function setAngle(): Void {
         this.targetAngle = Math.atan2(this.targetPos.cy - (this.cy + this.yr), this.targetPos.cx - (this.cx + this.xr)) * 57.29577951308232;
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation = 0.01745329238 * (this.targetAngle / 180.0 * 50.0 - 20.0);
     }
 
@@ -261,10 +258,6 @@ class DookuHead extends Entity {
     }
 
     public override function onFatalFallDamage(): Void {
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.boss.dooku.DookuHead.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

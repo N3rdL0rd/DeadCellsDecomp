@@ -29,7 +29,7 @@ class Castle extends BiomeDisp {
     public var biome: String;
     public var glowShader: GlowKey;
     public var bgGlowShader: GlowKey;
-    public var sprGc: Array<h2d.Object<Dynamic>>;
+    public var sprGc: Array<h2d.Object>;
     public var lightFxs: Array<HSpriteBE>;
     public var torchLights: Array<PointLight>;
     public var godRays: Array<{ var mask: h2d.Mask; var rays: Array<DynElem>; var room: Room; }>;
@@ -164,7 +164,7 @@ class Castle extends BiomeDisp {
         colorsData = ([{ inner: 16740864, animationTextureMask: glowAnimationMask, animationSpeed: 0.049999999999999996, animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }] : Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>);
         var gameplayGlow: GlowKey = new GlowKey(colorsData);
         this.groupGameplayProps.addShader(gameplayGlow);
-        this.sprGc = ([] : Array<h2d.Object<Dynamic>>);
+        this.sprGc = ([] : Array<h2d.Object>);
         this.lightFxs = ([] : Array<HSpriteBE>);
         this.torchLights = ([] : Array<PointLight>);
         this.alcoveGlows = ([] : Array<HSprite>);
@@ -261,7 +261,7 @@ class Castle extends BiomeDisp {
                 var var143: Null<Float> = 0.0;
                 var var144: Null<Float> = cast 0;
                 var rpSmooth2: Null<Bool> = null;
-                var rpParent2: h2d.Object<Dynamic> = null;
+                var rpParent2: h2d.Object = null;
                 if (var144 == null) {
                     var144 = 0.0;
                 }
@@ -280,9 +280,7 @@ class Castle extends BiomeDisp {
                 if (rpSmooth2 != null) {
                     glow.smooth = rpSmooth2;
                 }
-                glow.posChanged = true;
                 glow.x = posX;
-                glow.posChanged = true;
                 glow.y = posY;
                 glow.blendMode = h2d.BlendMode.Add;
                 glow.alpha = Math.random() > 0.5 ? 0.9 : 1.0;
@@ -452,7 +450,7 @@ class Castle extends BiomeDisp {
                             var var413: Null<Float> = cast 0;
                             var var415: Null<Float> = cast 1;
                             var rpSmooth: Null<Bool> = null;
-                            var rpParent: h2d.Object<Dynamic> = null;
+                            var rpParent: h2d.Object = null;
                             if (var415 == null) {
                                 var415 = 0.0;
                             }
@@ -474,9 +472,7 @@ class Castle extends BiomeDisp {
                             if (rpSmooth != null) {
                                 glow1.smooth = rpSmooth;
                             }
-                            glow1.posChanged = true;
                             glow1.x = px;
-                            glow1.posChanged = true;
                             glow1.y = py;
                             glow1.blendMode = h2d.BlendMode.Add;
                             this.level.scroller.addChildAt(glow1, Const.DP_ROOM_WALLS_FX);
@@ -1012,7 +1008,7 @@ class Castle extends BiomeDisp {
                 var var80: Null<Float> = 0.0;
                 var var81: Null<Float> = cast 1;
                 var rtSpriteSmooth131: Null<Bool> = null;
-                var rtSpriteParent131: h2d.Object<Dynamic> = null;
+                var rtSpriteParent131: h2d.Object = null;
                 if (var81 == null) {
                     var81 = 0.0;
                 }
@@ -1034,9 +1030,7 @@ class Castle extends BiomeDisp {
                 if (rtSpriteSmooth131 != null) {
                     glow.smooth = rtSpriteSmooth131;
                 }
-                glow.posChanged = true;
                 glow.x = px;
-                glow.posChanged = true;
                 glow.y = floorY;
                 glow.blendMode = h2d.BlendMode.Add;
                 glow.alpha = (Math.random() > 0.5 ? 0.9 : 1.0);
@@ -1083,10 +1077,10 @@ class Castle extends BiomeDisp {
     public override function clear(): Void {
         super.clear();
         if (this.sbAlcovesTorches != null) {
-            var sbAlcovesTorchesChildren: Array<h2d.Object<Dynamic>> = cast this.sbAlcovesTorches.children;
+            var sbAlcovesTorchesChildren: Array<h2d.Object> = cast this.sbAlcovesTorches.children;
             var length2: Int = sbAlcovesTorchesChildren.length;
             for (var6 in 0...length2) {
-                var e: h2d.Object<Dynamic>;
+                var e: h2d.Object;
                 e = sbAlcovesTorchesChildren[var6];
                 if (e != null && e.parent != null) {
                     e.parent.removeChild(e);
@@ -1109,17 +1103,13 @@ class Castle extends BiomeDisp {
         var atlas: SpriteLib = this.level.slib;
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode)), p);
-        e.posChanged = true;
         e.y = -1.0;
         var pVwid: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
-        e.posChanged = true;
         e.scaleX = ((pBounds.xMax - pBounds.xMin - pVwid) * p.scrollX + pVwid) / e.tile.width;
         var pVhei: Float = p.vhei;
         var pBounds2: h2d.col.Bounds = p.bounds;
-        e.posChanged = true;
         e.scaleY = ((pBounds2.yMax - pBounds2.yMin - pVhei) * p.scrollY + pVhei) / e.tile.height;
-        e.posChanged = true;
         e.scaleY *= 0.4;
         var eColor: h3d.Vector = e.color;
         eColor.x = 0.3254901960784314;
@@ -1129,9 +1119,7 @@ class Castle extends BiomeDisp {
         e.alpha = 0.55;
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var pBounds3: h2d.col.Bounds = p.bounds;
-        p.posChanged = true;
         p.x = 0.0;
-        p.posChanged = true;
         p.y = pBounds3.yMax - pBounds3.yMin;
         var t: h2d.Tile = atlas.getTile("bg/" + "linearGradientAlpha", 0, (null : libs.heaps.slib.TileFlipMode));
         t.flipY();
@@ -1140,13 +1128,10 @@ class Castle extends BiomeDisp {
         var e1: h2d.Bitmap = new h2d.Bitmap(t, p);
         var pVwid2: Float = p.vwid;
         var pBounds4: h2d.col.Bounds = p.bounds;
-        e1.posChanged = true;
         e1.scaleX = ((pBounds4.xMax - pBounds4.xMin - pVwid2) * p.scrollX + pVwid2) / e1.tile.width;
         var pVhei2: Float = p.vhei;
         var pBounds5: h2d.col.Bounds = p.bounds;
-        e1.posChanged = true;
         e1.scaleY = ((pBounds5.yMax - pBounds5.yMin - pVhei2) * p.scrollY + pVhei2) / e1.tile.height;
-        e1.posChanged = true;
         e1.scaleY *= 0.33;
         var e1Color: h3d.Vector = e1.color;
         e1Color.x = 0.9568627450980393;

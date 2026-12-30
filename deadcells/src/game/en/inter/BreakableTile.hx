@@ -9,11 +9,9 @@ import libs.heaps.slib.SpritePivot;
 import light.Visibility.Wall;
 class BreakableTile extends en.Interactive {
     public static var __eclids: Array<Int> = [50144, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.BreakableTile);
-
-    public var cwid: Int;
-    public var chei: Int;
-    public var root: h2d.Object<Dynamic>;
+    @:s public var cwid: Int;
+    @:s public var chei: Int;
+    public var root: h2d.Object;
     public var lightSegment: Wall;
     public var lastHitDir: Int;
     public var shake: Float;
@@ -21,17 +19,13 @@ class BreakableTile extends en.Interactive {
     public var tileDown: HSprite;
     public var tileRight: HSprite;
     public var tileLeft: HSprite;
-    public var shouldKillSurroundingBlocks: Bool;
+    public var shouldKillSurroundingBlocks: Bool = true;
     public var lastReceivedAtkSource: Entity;
-    public var broken: Bool;
-    public var horizontal: Bool;
-    public var glowRatio: Float;
+    @:s public var broken: Bool = false;
+    @:s public var horizontal: Bool = false;
+    public var glowRatio: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, width: Int, height: Int, _horizontal: Bool) {
-        this.glowRatio = 0.0;
-        this.horizontal = false;
-        this.broken = false;
-        this.shouldKillSurroundingBlocks = true;
         super(lvl, x, y);
         super.disableAllPhysics();
         super.initLife(1.0, null);
@@ -86,12 +80,10 @@ class BreakableTile extends en.Interactive {
 
     public override function initGfx(): Void {
         super.initGfx();
-        this.root = new h2d.Object<Dynamic>(null);
+        this.root = new h2d.Object(null);
         this._level.scroller.addChildAt(this.root, Const.DP_FOREGROUND_BG);
-        var root2: h2d.Object<Dynamic> = this.root;
-        root2.posChanged = true;
+        var root2: h2d.Object = this.root;
         root2.x = this.cx * 24;
-        root2.posChanged = true;
         root2.y = this.cy * 24;
         this.lightSegment = this._level.scroller.lightVisibility.createDynamicWall();
         var midY: Int = (this.cy + (this.chei >> 1)) * 24;
@@ -102,7 +94,7 @@ class BreakableTile extends en.Interactive {
         }
         var slib2: SpriteLib = this._level.slib;
         var rtSpriteRandom18: ((Int) -> Int) = null;
-        var root3: h2d.Object<Dynamic> = this.root;
+        var root3: h2d.Object = this.root;
         var rtSpriteZero18: Int = 0;
         if (name == null || rtSpriteZero18 < 0 || !slib2.groups.exists(name) || rtSpriteZero18 >= (slib2.groups.get(name) : LibGroup).frames.length) {
             throw "Unknown group " + name;
@@ -130,16 +122,14 @@ class BreakableTile extends en.Interactive {
         tilePivot2.centerFactorY = 0.25;
         tilePivot2.usingFactor = true;
         tilePivot2.isUndefined = false;
-        tile.posChanged = true;
         tile.x = 0.0;
-        tile.posChanged = true;
         tile.y = 0.0;
         tile.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(tile, "MainFrontWalls");
         if (this.horizontal) {
             var slib3: SpriteLib = this._level.slib;
             var rtSpriteRandom52: ((Int) -> Int) = null;
-            var root4: h2d.Object<Dynamic> = this.root;
+            var root4: h2d.Object = this.root;
             var rtSpriteZero52: Int = 0;
             if (rtSpriteZero52 < 0 || !slib3.groups.exists("breakableStampRight") || rtSpriteZero52 >= (slib3.groups.get("breakableStampRight") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampRight";
@@ -164,7 +154,7 @@ class BreakableTile extends en.Interactive {
             this.tileRight = hSprite;
             var slib4: SpriteLib = this._level.slib;
             var rtSpriteRandom77: ((Int) -> Int) = null;
-            var root5: h2d.Object<Dynamic> = this.root;
+            var root5: h2d.Object = this.root;
             var rtSpriteZero77: Int = 0;
             if (rtSpriteZero77 < 0 || !slib4.groups.exists("breakableStampLeft") || rtSpriteZero77 >= (slib4.groups.get("breakableStampLeft") : LibGroup).frames.length) {
                 throw "Unknown group " + "breakableStampLeft";
@@ -188,14 +178,10 @@ class BreakableTile extends en.Interactive {
             }
             this.tileLeft = hSprite2;
             var tileLeft2: HSprite = this.tileLeft;
-            tileLeft2.posChanged = true;
             tileLeft2.x = -0.5;
-            tileLeft2.posChanged = true;
             tileLeft2.y = 0.0;
             var tileRight2: HSprite = this.tileRight;
-            tileRight2.posChanged = true;
             tileRight2.x = 1.0;
-            tileRight2.posChanged = true;
             tileRight2.y = 0.0;
             var tileRightPivot: SpritePivot = this.tileRight.pivot;
             tileRightPivot.centerFactorX = -0.75;
@@ -215,7 +201,7 @@ class BreakableTile extends en.Interactive {
             this._level.lDisp.applyLayerConf(this.tileRight, "MainFrontWalls");
         } else {
             var slib5: SpriteLib = this._level.slib;
-            var root6: h2d.Object<Dynamic> = this.root;
+            var root6: h2d.Object = this.root;
             var rtSpriteRandom129: ((Int) -> Int) = null;
             var rtSpriteZero129: Int = 0;
             if (rtSpriteZero129 < 0 || !slib5.groups.exists("breakableStampUp") || rtSpriteZero129 >= (slib5.groups.get("breakableStampUp") : LibGroup).frames.length) {
@@ -240,7 +226,7 @@ class BreakableTile extends en.Interactive {
             }
             this.tileUp = hSprite3;
             var slib6: SpriteLib = this._level.slib;
-            var root7: h2d.Object<Dynamic> = this.root;
+            var root7: h2d.Object = this.root;
             var rtSpriteRandom154: ((Int) -> Int) = null;
             var rtSpriteZero154: Int = 0;
             if (rtSpriteZero154 < 0 || !slib6.groups.exists("breakableStampDown") || rtSpriteZero154 >= (slib6.groups.get("breakableStampDown") : LibGroup).frames.length) {
@@ -265,14 +251,10 @@ class BreakableTile extends en.Interactive {
             }
             this.tileDown = hSprite4;
             var tileUp2: HSprite = this.tileUp;
-            tileUp2.posChanged = true;
             tileUp2.x = 0.0;
-            tileUp2.posChanged = true;
             tileUp2.y = 1.0;
             var tileDown2: HSprite = this.tileDown;
-            tileDown2.posChanged = true;
             tileDown2.x = 0.0;
-            tileDown2.posChanged = true;
             tileDown2.y = -0.5;
             var tileUpPivot: SpritePivot = this.tileUp.pivot;
             tileUpPivot.centerFactorX = 0.0;
@@ -294,7 +276,7 @@ class BreakableTile extends en.Interactive {
     }
 
     public override function disposeGfx(): Void {
-        var root2: h2d.Object<Dynamic> = this.root;
+        var root2: h2d.Object = this.root;
         if (root2 != null && root2.parent != null) {
             root2.parent.removeChild(root2);
         }
@@ -667,121 +649,4 @@ class BreakableTile extends en.Interactive {
         return en.inter.BreakableTile.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.BreakableTile.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var cwid2: Int = this.cwid;
-        if (cwid2 >= 0 && cwid2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = cwid2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), cwid2);
-            @:privateAccess out4.pos += 4;
-        }
-        var chei2: Int = this.chei;
-        if (chei2 >= 0 && chei2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = chei2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), chei2);
-            @:privateAccess out7.pos += 4;
-        }
-        var var66: Int = (this.broken ? 1 : 0);
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-            (@:privateAccess out8.__expand(0));
-        }
-        var b6: hl.Bytes = (@:privateAccess out8.b);
-        var pos6: Int = (@:privateAccess out8.pos);
-        @:privateAccess out8.pos = pos6 + 1;
-        b6[pos6] = var66;
-        var var76: Int = (this.horizontal ? 1 : 0);
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-            (@:privateAccess out9.__expand(0));
-        }
-        var b7: hl.Bytes = (@:privateAccess out9.b);
-        var pos7: Int = (@:privateAccess out9.pos);
-        @:privateAccess out9.pos = pos7 + 1;
-        b7[pos7] = var76;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("cwid");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("chei");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("broken");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("horizontal");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.BreakableTile.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.shouldKillSurroundingBlocks = true;
-        this.broken = false;
-        this.horizontal = false;
-        this.glowRatio = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var10: Int = __ctx.input.get(__ctx.inPos++);
-        if (var10 == 128) {
-            var10 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.cwid = var10;
-        var var21: Int = __ctx.input.get(__ctx.inPos++);
-        if (var21 == 128) {
-            var21 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.chei = var21;
-        this.broken = __ctx.input.get(__ctx.inPos++) != 0;
-        this.horizontal = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

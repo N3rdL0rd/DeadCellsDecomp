@@ -7,13 +7,12 @@ import libs.heaps.GamePad;
 import libs.heaps.slib.HSprite;
 
 class PolloPower extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(pow.PolloPower);
-    public static var __eclids: Array<Int> = [40423, 38538];
+    @:generated public static var __eclids: Array<Int> = [40423, 38538];
 
     public var pHero: en.Hero;
-    public var delayBetweenBombs: Float;
-    public var baseInf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-    public var item: tool.InventItem;
+    @:s public var delayBetweenBombs: Float;
+    public var baseInf: Rows.ItemRow2;
+    @:s public var item: tool.InventItem;
     public var jumpSound: hxd.res.Sound;
     public var hitSound: hxd.res.Sound;
     public var newBombSound: hxd.res.Sound;
@@ -38,7 +37,7 @@ class PolloPower extends Entity {
         if (this.onDirChange != null && this.dir != var55) {
             this.onDirChange(var55);
         }
-        this.dir = var55;
+        @:bypassAccessor this.dir = var55;
         this._level.fx.playAnimOld("fxChickenTransform", (this.cx + this.xr) * 24.0, (this.cy + this.yr - 0.1) * 24.0, 1, null, null, null);
         var audioTmp1 = this._level.lAudio;
         var loaderTmp1 = hxd.Res.get_loader();
@@ -110,7 +109,7 @@ class PolloPower extends Entity {
         this._level.fx.playAnimOld("fxChickenTransform", (this.cx + this.xr) * 24.0, (this.cy + this.yr - 0.1) * 24.0, 1, null, null, null);
         this.pHero.setPosPixel((this.cx + this.xr) * 24.0, (this.cy + this.yr - 0.1) * 24.0);
         this._level.viewport.track(this.pHero, null);
-        var skinInf: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; } = this.pHero.getSkinInfo();
+        var skinInf: Rows.SkinRow = this.pHero.getSkinInfo();
         this.pHero.heroHead.heroHasHead = skinInf.head;
         this.pHero.cx = this.cx;
         this.pHero.cy = this.cy;
@@ -241,7 +240,7 @@ class PolloPower extends Entity {
         g.bump(-this.dir * 0.65, -0.25);
         var gCd: tool.Cooldown = g.cd;
         var var177: Float = Math.ffloor(cast(this.baseInf.props.duration2, Float) * g.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = gCd.fastCheck.get(369098752);
+        var get2: tool.Cooldown.ToolCdInst = gCd.fastCheck.get(369098752);
         if (get2 == null || !(var177 < get2.frames) || !false) {
             if (var177 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -253,8 +252,8 @@ class PolloPower extends Entity {
                 if (get2 != null) {
                     get2.frames = var177;
                 } else {
-                    var cdInst: tool.Cooldown.CdInst;
-                    cdInst = new tool.Cooldown.CdInst(369098752, var177);
+                    var cdInst: tool.Cooldown.ToolCdInst;
+                    cdInst = new tool.Cooldown.ToolCdInst(369098752, var177);
                     gCd.fastCheck.set(369098752, cdInst);
                     gCd.cdList.push(cdInst);
                 }
@@ -489,7 +488,7 @@ class PolloPower extends Entity {
         this.pHero.removeAllAffects(5);
         tool.atk.AttackUtils.hit(heroAtk, this.pHero);
         var pHero2: en.Hero = this.pHero;
-        var get2: tool.Cooldown.CdInst = this.pHero.cd.fastCheck.get(354418688);
+        var get2: tool.Cooldown.ToolCdInst = this.pHero.cd.fastCheck.get(354418688);
         var var54: Float = (get2 == null ? 0.0 : get2.frames);
         pHero2.setAffectS(5, var54 / this.pHero.cd.baseFps);
         if (heroAtk.isSuccess() && a.isSuccess()) {
@@ -623,7 +622,7 @@ class PolloPower extends Entity {
             if (this.onDirChange != null && this.dir != rtBatchDir) {
                 this.onDirChange(rtBatchDir);
             }
-            this.dir = rtBatchDir;
+            @:bypassAccessor this.dir = rtBatchDir;
         }
         var pHeroController2: tool.Controller.ControllerAccess = this.pHero.controller;
         var var244: Int = (Main.ME.options.invertPlayerMovements ? -1 : 1);
@@ -745,7 +744,7 @@ class PolloPower extends Entity {
             if (this.onDirChange != null && this.dir != rtDirection) {
                 this.onDirChange(rtDirection);
             }
-            this.dir = rtDirection;
+            @:bypassAccessor this.dir = rtDirection;
         }
         var propsSpeed: Null<Float> = this.baseInf.props.speed;
         var pHeroController3: tool.Controller.ControllerAccess = this.pHero.controller;
@@ -874,46 +873,6 @@ class PolloPower extends Entity {
     }
 
     public override function onLeaveMap(): Void {
-    }
-
-    public override function getCLID(): Int {
-        return pow.PolloPower.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var delayBetweenBombs2: Float = this.delayBetweenBombs;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), delayBetweenBombs2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, delayBetweenBombs2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        __ctx.addKnownRef(this.item);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("delayBetweenBombs");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(pow.PolloPower.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.delayBetweenBombs = float;
-        this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

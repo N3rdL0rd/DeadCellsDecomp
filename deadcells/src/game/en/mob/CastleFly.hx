@@ -5,21 +5,20 @@ class CastleFly extends en.mob.Fly {
         en.mob.Fly.preloadGfx();
     }
 
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.CastleFly);
-    public var master: en.mob.Screamer;
+    @:s public var master: en.mob.Screamer;
 
     public function new(lvl: pr.Level, x: Int, y: Int, master: en.mob.Screamer) {
         super(lvl, x, y, Std.int((master.brutalityTier + master.survivalTier + master.tacticTier) / 3.0), Std.int((master.brutalityTier + master.survivalTier + master.tacticTier) / 3.0));
         this.master = master;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, master: en.mob.Screamer): en.mob.CastleFly {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, master: en.mob.Screamer): en.mob.CastleFly {
         var e: en.mob.CastleFly = new en.mob.CastleFly(lvl, x, y, master);
         e.init();
         return e;
     }
 
-    public static var __eclids: Array<Int> = [9867, 12691, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [9867, 12691, 32068, 38538];
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -60,28 +59,6 @@ class CastleFly extends en.mob.Fly {
             this.master = null;
         }
         super.fixedUpdate();
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.CastleFly.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.master);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("master");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.Screamer"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.CastleFly.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.master = (cast __ctx.getRef(en.mob.Screamer, en.mob.Screamer.__clid) : en.mob.Screamer);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

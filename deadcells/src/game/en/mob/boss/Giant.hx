@@ -26,7 +26,7 @@ enum __ClosureCtx_12071 {
 }
 
 enum __ClosureCtx_14883 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.boss.Giant);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.boss.Giant);
 }
 
 enum __ClosureCtx_14905 {
@@ -43,31 +43,30 @@ enum __ClosureCtx_14909 {
 
 class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public static var BREATHE_SPEED: Float = 0.04;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.Giant);
-    public static var __eclids: Array<Int> = [3736, 44161, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [3736, 44161, 32068, 38538];
 
-    public var leftHand: en.mob.boss.giant.Hand;
-    public var rightHand: en.mob.boss.giant.Hand;
-    public var hands: Array<en.mob.boss.giant.HandBase>;
-    public var eye: en.mob.boss.giant.Eye;
-    public var lastGroundedHand: en.mob.boss.giant.Hand;
-    public var leftEyeTargetX: Float;
-    public var rightEyeTargetX: Float;
-    public var leftSuperCharges: Int;
-    public var rightSuperCharges: Int;
-    public var impulseDir: Int;
-    public var weakenedX: Float;
-    public var weakenedTime: Float;
-    public var lastHeroSide: Bool;
-    public var stableHeroTime: Float;
-    public var stableHeroSide: Bool;
-    public var moveTargetX: Float;
-    public var moveTargetY: Float;
-    public var moveTargetTime: Float;
-    public var moveTargetReached: Bool;
-    public var moveTargetReachedSignal: String;
-    public var forcedNextAttack: en.mob.boss.giant.GHAction;
-    public var bossRushModifiers: { var enabled: Bool; var idleTimeMultiplier: Float; var onLevelUpLockTimeMultiplier: Float; };
+    @:s public var leftHand: en.mob.boss.giant.Hand;
+    @:s public var rightHand: en.mob.boss.giant.Hand;
+    @:s public var hands: Array<en.mob.boss.giant.HandBase>;
+    @:s public var eye: en.mob.boss.giant.Eye;
+    @:s public var lastGroundedHand: en.mob.boss.giant.Hand;
+    @:s public var leftEyeTargetX: Float;
+    @:s public var rightEyeTargetX: Float;
+    @:s public var leftSuperCharges: Int;
+    @:s public var rightSuperCharges: Int;
+    @:s public var impulseDir: Int;
+    @:s public var weakenedX: Float;
+    @:s public var weakenedTime: Float;
+    @:s public var lastHeroSide: Bool;
+    @:s public var stableHeroTime: Float;
+    @:s public var stableHeroSide: Bool;
+    @:s public var moveTargetX: Float;
+    @:s public var moveTargetY: Float;
+    @:s public var moveTargetTime: Float;
+    @:s public var moveTargetReached: Bool;
+    @:s public var moveTargetReachedSignal: String;
+    @:s public var forcedNextAttack: en.mob.boss.giant.GHAction;
+    @:s public var bossRushModifiers: { var enabled: Bool; var idleTimeMultiplier: Float; var onLevelUpLockTimeMultiplier: Float; };
     public var body: h2d.Layers;
     public var jaws: HSprite;
     public var torso: HSprite;
@@ -111,20 +110,14 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var combatZoneCYMin: Int;
     public var combatZoneCYMax: Int;
     public var combatZoneCWid: Int;
-    public var vx: tool.SmoothDamp.Ref;
-    public var vy: tool.SmoothDamp.Ref;
-    public var vr: tool.SmoothDamp.Ref;
-    public var lvx: tool.SmoothDamp.Ref;
-    public var rvx: tool.SmoothDamp.Ref;
-    public var portalAng: Float;
+    public var vx: tool.SmoothDamp.Ref = new tool.SmoothDamp.Ref(0.0);
+    public var vy: tool.SmoothDamp.Ref = new tool.SmoothDamp.Ref(0.0);
+    public var vr: tool.SmoothDamp.Ref = new tool.SmoothDamp.Ref(0.0);
+    public var lvx: tool.SmoothDamp.Ref = new tool.SmoothDamp.Ref(0.0);
+    public var rvx: tool.SmoothDamp.Ref = new tool.SmoothDamp.Ref(0.0);
+    public var portalAng: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.portalAng = 0.0;
-        this.rvx = new tool.SmoothDamp.Ref(0.0);
-        this.lvx = new tool.SmoothDamp.Ref(0.0);
-        this.vr = new tool.SmoothDamp.Ref(0.0);
-        this.vy = new tool.SmoothDamp.Ref(0.0);
-        this.vx = new tool.SmoothDamp.Ref(0.0);
         super(lvl, x, y, "Giant", dmgTier, lifeTier);
         this.isAlwaysUpdated = true;
         this.radius = 48.0;
@@ -161,7 +154,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.bossRushModifiers = { enabled: false, idleTimeMultiplier: cast 1, onLevelUpLockTimeMultiplier: cast 1 };
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.Giant {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.Giant {
         var e: en.mob.boss.Giant = new en.mob.boss.Giant(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -401,7 +394,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var164: Null<Float> = 0.5;
                     var var166: Null<Float> = 0.75;
                     var rtSpriteSmooth33: Null<Bool> = null;
-                    var spr2: h2d.Object<Dynamic> = this.spr;
+                    var spr2: h2d.Object = this.spr;
                     if (var166 == null) {
                         var166 = 0.0;
                     }
@@ -425,7 +418,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var var183: Null<Float> = 0.5;
                     var var30: Null<Float> = 0.75;
                     var rtSpriteSmooth56: Null<Bool> = null;
-                    var spr3: h2d.Object<Dynamic> = this.spr;
+                    var spr3: h2d.Object = this.spr;
                     if (var30 == null) {
                         var30 = 0.0;
                     }
@@ -474,7 +467,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var233: Null<Float> = 0.5;
         var var235: Null<Float> = 0.75;
         var rtSpriteSmooth106: Null<Bool> = null;
-        var rtSpriteParent106: h2d.Object<Dynamic> = null;
+        var rtSpriteParent106: h2d.Object = null;
         if (var235 == null) {
             var235 = 0.0;
         }
@@ -501,7 +494,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var255: Null<Float> = 0.5;
         var var257: Null<Float> = 0.25;
         var rtSpriteSmooth128: Null<Bool> = null;
-        var rtSpriteParent128: h2d.Object<Dynamic> = null;
+        var rtSpriteParent128: h2d.Object = null;
         if (var257 == null) {
             var257 = 0.0;
         }
@@ -525,7 +518,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var277: Null<Float> = 0.66;
         var var52: Null<Float> = 0.5;
         var rtSpriteSmooth150: Null<Bool> = null;
-        var rtSpriteParent150: h2d.Object<Dynamic> = null;
+        var rtSpriteParent150: h2d.Object = null;
         if (var52 == null) {
             var52 = 0.0;
         }
@@ -549,7 +542,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var295: Null<Float> = 0.66;
         var var59: Null<Float> = 0.5;
         var rtSpriteSmooth172: Null<Bool> = null;
-        var rtSpriteParent172: h2d.Object<Dynamic> = null;
+        var rtSpriteParent172: h2d.Object = null;
         if (var59 == null) {
             var59 = 0.0;
         }
@@ -573,7 +566,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var312: Null<Float> = 0.66;
         var var66: Null<Float> = 0.5;
         var rtSpriteSmooth194: Null<Bool> = null;
-        var rtSpriteParent194: h2d.Object<Dynamic> = null;
+        var rtSpriteParent194: h2d.Object = null;
         if (var66 == null) {
             var66 = 0.0;
         }
@@ -597,7 +590,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var329: Null<Float> = 0.33;
         var var73: Null<Float> = 0.5;
         var rtSpriteSmooth216: Null<Bool> = null;
-        var rtSpriteParent216: h2d.Object<Dynamic> = null;
+        var rtSpriteParent216: h2d.Object = null;
         if (var73 == null) {
             var73 = 0.0;
         }
@@ -621,7 +614,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var346: Null<Float> = 0.33;
         var var80: Null<Float> = 0.5;
         var rtSpriteSmooth238: Null<Bool> = null;
-        var rtSpriteParent238: h2d.Object<Dynamic> = null;
+        var rtSpriteParent238: h2d.Object = null;
         if (var80 == null) {
             var80 = 0.0;
         }
@@ -645,7 +638,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var363: Null<Float> = 0.33;
         var var87: Null<Float> = 0.5;
         var rtSpriteSmooth260: Null<Bool> = null;
-        var rtSpriteParent260: h2d.Object<Dynamic> = null;
+        var rtSpriteParent260: h2d.Object = null;
         if (var87 == null) {
             var87 = 0.0;
         }
@@ -668,7 +661,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var377: Null<Float> = 0.66;
         var var94: Null<Float> = 0.5;
         var rtSpriteSmooth281: Null<Bool> = null;
-        var rtSpriteParent281: h2d.Object<Dynamic> = null;
+        var rtSpriteParent281: h2d.Object = null;
         if (var94 == null) {
             var94 = 0.0;
         }
@@ -691,7 +684,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var392: Null<Float> = 0.33;
         var var100: Null<Float> = 0.5;
         var rtSpriteSmooth302: Null<Bool> = null;
-        var rtSpriteParent302: h2d.Object<Dynamic> = null;
+        var rtSpriteParent302: h2d.Object = null;
         if (var100 == null) {
             var100 = 0.0;
         }
@@ -714,7 +707,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var408: Null<Float> = 0.66;
         var var106: Null<Float> = 0.5;
         var rtSpriteSmooth323: Null<Bool> = null;
-        var rtSpriteParent323: h2d.Object<Dynamic> = null;
+        var rtSpriteParent323: h2d.Object = null;
         if (var106 == null) {
             var106 = 0.0;
         }
@@ -737,7 +730,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var424: Null<Float> = 0.33;
         var var112: Null<Float> = 0.5;
         var rtSpriteSmooth344: Null<Bool> = null;
-        var rtSpriteParent344: h2d.Object<Dynamic> = null;
+        var rtSpriteParent344: h2d.Object = null;
         if (var112 == null) {
             var112 = 0.0;
         }
@@ -779,9 +772,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         (cast this.leftShoulderGlow.addShader(glowShader) : GlowKey);
         (cast this.rightShoulderGlow.addShader(glowShader) : GlowKey);
         var t: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/impulse.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-        t.set_wrap(h3d.mat.Wrap.Repeat);
+        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         this.glowMaskShader = new h3d.shader.AlphaMap(t);
-        var glowMaskShaderUvScale__: h3d.Vector = this.glowMaskShader.uvScale__;
+        var glowMaskShaderUvScale__: h3d.Vector = this.glowMaskShader.uvScale;
         var leftShoulder2: HSprite = this.leftShoulder;
         if (!leftShoulder2.destroyed && leftShoulder2.lib != null && leftShoulder2.groupName != null && leftShoulder2.frameData != null) {
             var frameData2: FrameData = leftShoulder2.frameData;
@@ -900,7 +893,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var strength: Float = Math.max(Math.abs(dist / 24.0), 2.0);
                 e1.bump(dir * strength / 30.0 * 2.0, 0.0, null);
                 if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && !e1.cd._hasSetF(1654652928, e1.cd.baseFps, false)) {
-                    var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                    var inf: Rows.MobSkillRow;
                     inf = super.getOldSkillInfos("laserVise");
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
@@ -967,30 +960,23 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
         }
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.x += this.curHeadOffsetX;
         var spr3: HSprite = this.spr;
-        spr3.posChanged = true;
         spr3.y += this.curHeadOffsetY;
         var spr4: HSprite = this.spr;
         var moved3039: Float = (spr4.y + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED) * 2.0);
-        spr4.posChanged = true;
         spr4.y = moved3039;
         var shoulderOffsetY: Float = Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.2) * 2.0;
         shoulderOffsetY += Math.sin(this.laughRate) * 8.0;
         var jaws2: HSprite = this.jaws;
         var jawsX: Float = (this.spr.x + this.jawsOffsetX);
         var jawsY: Float = (this.spr.y + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.1) * 2.0 + this.jawsOffsetY);
-        jaws2.posChanged = true;
         jaws2.x = jawsX;
-        jaws2.posChanged = true;
         jaws2.y = jawsY;
         var torso2: HSprite = this.torso;
         var torsoX: Float = (this.spr.x - this.curHeadOffsetX * 0.3);
         var torsoY: Float = (this.spr.y - this.curHeadOffsetY * 0.3 + shoulderOffsetY * 0.5 + Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.5) * 2.0);
-        torso2.posChanged = true;
         torso2.x = torsoX;
-        torso2.posChanged = true;
         torso2.y = torsoY;
         var torsoPoint2: h2d.col.Point = this.torsoPoint;
         torsoPoint2.x = this.torso.x;
@@ -1002,86 +988,56 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         rightShoulderPoint2.x = this.torso.x + 150.0;
         rightShoulderPoint2.y = this.torso.y;
         var leftShoulder2: HSprite = this.leftShoulder;
-        leftShoulder2.posChanged = true;
         leftShoulder2.x = this.leftShoulderPoint.x;
-        leftShoulder2.posChanged = true;
         leftShoulder2.y = this.leftShoulderPoint.y + shoulderOffsetY;
         var rightShoulder2: HSprite = this.rightShoulder;
-        rightShoulder2.posChanged = true;
         rightShoulder2.x = this.rightShoulderPoint.x;
-        rightShoulder2.posChanged = true;
         rightShoulder2.y = this.rightShoulderPoint.y + shoulderOffsetY;
         var leftShoulder3: HSprite = this.leftShoulder;
         var leftShoulder3Rot: Float = Math.max(this.leftHand.arm.upper.rotation - 0.25 * Math.PI, 0.0);
-        leftShoulder3.posChanged = true;
         leftShoulder3.rotation = leftShoulder3Rot;
         var rightShoulder3: HSprite = this.rightShoulder;
         var rightShoulder3Rot: Float = Math.min(this.rightHand.arm.upper.rotation + 0.28 * Math.PI, 0.0);
-        rightShoulder3.posChanged = true;
         rightShoulder3.rotation = rightShoulder3Rot;
         var leftShoulderBack2: HSprite = this.leftShoulderBack;
-        leftShoulderBack2.posChanged = true;
         leftShoulderBack2.x = this.leftShoulder.x;
-        leftShoulderBack2.posChanged = true;
         leftShoulderBack2.y = this.leftShoulder.y;
         var leftShoulderBack3: HSprite = this.leftShoulderBack;
-        leftShoulderBack3.posChanged = true;
         leftShoulderBack3.rotation = this.leftShoulder.rotation;
         var rightShoulderBack2: HSprite = this.rightShoulderBack;
-        rightShoulderBack2.posChanged = true;
         rightShoulderBack2.x = this.rightShoulder.x;
-        rightShoulderBack2.posChanged = true;
         rightShoulderBack2.y = this.rightShoulder.y;
         var rightShoulderBack3: HSprite = this.rightShoulderBack;
-        rightShoulderBack3.posChanged = true;
         rightShoulderBack3.rotation = this.rightShoulder.rotation;
         var leftShoulderSlots2: HSprite = this.leftShoulderSlots;
-        leftShoulderSlots2.posChanged = true;
         leftShoulderSlots2.x = this.leftShoulder.x;
-        leftShoulderSlots2.posChanged = true;
         leftShoulderSlots2.y = this.leftShoulder.y;
         var leftShoulderSlots3: HSprite = this.leftShoulderSlots;
-        leftShoulderSlots3.posChanged = true;
         leftShoulderSlots3.rotation = this.leftShoulder.rotation;
         var rightShoulderSlots2: HSprite = this.rightShoulderSlots;
-        rightShoulderSlots2.posChanged = true;
         rightShoulderSlots2.x = this.rightShoulder.x;
-        rightShoulderSlots2.posChanged = true;
         rightShoulderSlots2.y = this.rightShoulder.y;
         var rightShoulderSlots3: HSprite = this.rightShoulderSlots;
-        rightShoulderSlots3.posChanged = true;
         rightShoulderSlots3.rotation = this.rightShoulder.rotation;
         var leftShoulderFx2: HSprite = this.leftShoulderFx;
-        leftShoulderFx2.posChanged = true;
         leftShoulderFx2.x = this.leftShoulder.x;
-        leftShoulderFx2.posChanged = true;
         leftShoulderFx2.y = this.leftShoulder.y;
         var leftShoulderFx3: HSprite = this.leftShoulderFx;
-        leftShoulderFx3.posChanged = true;
         leftShoulderFx3.rotation = this.leftShoulder.rotation;
         var rightShoulderFx2: HSprite = this.rightShoulderFx;
-        rightShoulderFx2.posChanged = true;
         rightShoulderFx2.x = this.rightShoulder.x;
-        rightShoulderFx2.posChanged = true;
         rightShoulderFx2.y = this.rightShoulder.y;
         var rightShoulderFx3: HSprite = this.rightShoulderFx;
-        rightShoulderFx3.posChanged = true;
         rightShoulderFx3.rotation = this.rightShoulder.rotation;
         var leftShoulderGlow2: HSprite = this.leftShoulderGlow;
-        leftShoulderGlow2.posChanged = true;
         leftShoulderGlow2.x = this.leftShoulder.x;
-        leftShoulderGlow2.posChanged = true;
         leftShoulderGlow2.y = this.leftShoulder.y;
         var leftShoulderGlow3: HSprite = this.leftShoulderGlow;
-        leftShoulderGlow3.posChanged = true;
         leftShoulderGlow3.rotation = this.leftShoulder.rotation;
         var rightShoulderGlow2: HSprite = this.rightShoulderGlow;
-        rightShoulderGlow2.posChanged = true;
         rightShoulderGlow2.x = this.rightShoulder.x;
-        rightShoulderGlow2.posChanged = true;
         rightShoulderGlow2.y = this.rightShoulder.y;
         var rightShoulderGlow3: HSprite = this.rightShoulderGlow;
-        rightShoulderGlow3.posChanged = true;
         rightShoulderGlow3.rotation = this.rightShoulder.rotation;
         this.leftShoulderFx.alpha = 0.7 + (Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.3) + 1.0) * 0.5 * 0.3;
         this.rightShoulderFx.alpha = 0.7 + (Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.4) + 1.0) * 0.5 * 0.3;
@@ -1162,12 +1118,12 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this._level.fx.giantRumble(this._level.lDisp.biomeFxColor);
         }
         this.particlePool.update(super.get_tmod() * 0.5, null);
-        var glowMaskShaderUvDelta__: h3d.Vector = this.glowMaskShader.uvDelta__;
+        var glowMaskShaderUvDelta__: h3d.Vector = this.glowMaskShader.uvDelta;
         glowMaskShaderUvDelta__.x = 0.0;
         glowMaskShaderUvDelta__.y = this.time * 0.015;
         glowMaskShaderUvDelta__.z = 0.0;
         glowMaskShaderUvDelta__.w = 1.0;
-        var glowMaskShaderUvScale__: h3d.Vector = this.glowMaskShader.uvScale__;
+        var glowMaskShaderUvScale__: h3d.Vector = this.glowMaskShader.uvScale;
         glowMaskShaderUvScale__.x = 0.0;
         glowMaskShaderUvScale__.y = this.impulseDir;
         glowMaskShaderUvScale__.z = 0.0;
@@ -1279,12 +1235,12 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
-        this.dir = 1;
+        @:bypassAccessor this.dir = 1;
         this.curHeadOffsetX = this.curHeadOffsetX + (this.headOffsetTargetX - this.curHeadOffsetX) * 0.2;
         this.curHeadOffsetY = this.curHeadOffsetY + (this.headOffsetTargetY - this.curHeadOffsetY) * 0.2;
         super.fixedUpdate();
         if (this.cd.fastCheck.exists(1077936128)) {
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("laserVise");
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("laserVise");
             var dt: Float = 0.03333333333333333;
             var leftEyeTargetX2: Float = this.leftEyeTargetX;
             this.leftEyeTargetX = tool.SmoothDamp.update(leftEyeTargetX2, this.leftEyePoint.x, this.lvx, cast(inf.props.duration, Float) / 3.0, Math.POSITIVE_INFINITY, dt);
@@ -1856,7 +1812,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function applyBossRushModifier(bossRushProps: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void {
+    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
         if (this.bossRushModifiers.enabled) {
             return;
         }
@@ -1887,574 +1843,11 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.mob.boss.Giant.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.leftHand);
-        __ctx.addKnownRef(this.rightHand);
-        var hands2: Array<en.mob.boss.giant.HandBase> = cast this.hands;
-        if (hands2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var var35: Int = hands2.length + 1;
-            if (var35 >= 0 && var35 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var35;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var35);
-                @:privateAccess out5.pos += 4;
-            }
-            for (var13 in hands2) {
-                __ctx.addKnownRef(var13);
-            }
-        }
-        __ctx.addKnownRef(this.eye);
-        __ctx.addKnownRef(this.lastGroundedHand);
-        var leftEyeTargetX2: Float = this.leftEyeTargetX;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), leftEyeTargetX2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, leftEyeTargetX2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-        var rightEyeTargetX2: Float = this.rightEyeTargetX;
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-            (@:privateAccess out7.__expand(0));
-        }
-        if ((@:privateAccess out7.pos) & 3 == 0) {
-            (@:privateAccess out7.b).setF32((@:privateAccess out7.pos), rightEyeTargetX2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, rightEyeTargetX2);
-            ((@:privateAccess out7.b)).blit((@:privateAccess out7.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out7.pos += 4;
-        var leftSuperCharges2: Int = this.leftSuperCharges;
-        if (leftSuperCharges2 >= 0 && leftSuperCharges2 < 128) {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out8.b);
-            var pos5: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos5 + 1;
-            b5[pos5] = leftSuperCharges2;
-        } else {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out9.b);
-            var pos6: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos6 + 1;
-            b6[pos6] = 128;
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                (@:privateAccess out10.__expand(0));
-            }
-            (@:privateAccess out10.b).setI32((@:privateAccess out10.pos), leftSuperCharges2);
-            @:privateAccess out10.pos += 4;
-        }
-        var rightSuperCharges2: Int = this.rightSuperCharges;
-        if (rightSuperCharges2 >= 0 && rightSuperCharges2 < 128) {
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                (@:privateAccess out11.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out11.b);
-            var pos7: Int = (@:privateAccess out11.pos);
-            @:privateAccess out11.pos = pos7 + 1;
-            b7[pos7] = rightSuperCharges2;
-        } else {
-            var out12: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                (@:privateAccess out12.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out12.b);
-            var pos8: Int = (@:privateAccess out12.pos);
-            @:privateAccess out12.pos = pos8 + 1;
-            b8[pos8] = 128;
-            var out13: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-                (@:privateAccess out13.__expand(0));
-            }
-            (@:privateAccess out13.b).setI32((@:privateAccess out13.pos), rightSuperCharges2);
-            @:privateAccess out13.pos += 4;
-        }
-        var impulseDir2: Int = this.impulseDir;
-        if (impulseDir2 >= 0 && impulseDir2 < 128) {
-            var out14: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                (@:privateAccess out14.__expand(0));
-            }
-            var b9: hl.Bytes = (@:privateAccess out14.b);
-            var pos9: Int = (@:privateAccess out14.pos);
-            @:privateAccess out14.pos = pos9 + 1;
-            b9[pos9] = impulseDir2;
-        } else {
-            var out15: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out15.pos) == (@:privateAccess out15.size)) {
-                (@:privateAccess out15.__expand(0));
-            }
-            var b10: hl.Bytes = (@:privateAccess out15.b);
-            var pos10: Int = (@:privateAccess out15.pos);
-            @:privateAccess out15.pos = pos10 + 1;
-            b10[pos10] = 128;
-            var out16: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out16.size) < (@:privateAccess out16.pos) + 4) {
-                (@:privateAccess out16.__expand(0));
-            }
-            (@:privateAccess out16.b).setI32((@:privateAccess out16.pos), impulseDir2);
-            @:privateAccess out16.pos += 4;
-        }
-        var weakenedX2: Float = this.weakenedX;
-        var out17: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out17.size) < (@:privateAccess out17.pos) + 4) {
-            (@:privateAccess out17.__expand(0));
-        }
-        if ((@:privateAccess out17.pos) & 3 == 0) {
-            (@:privateAccess out17.b).setF32((@:privateAccess out17.pos), weakenedX2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, weakenedX2);
-            ((@:privateAccess out17.b)).blit((@:privateAccess out17.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out17.pos += 4;
-        var weakenedTime2: Float = this.weakenedTime;
-        var out18: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
-            (@:privateAccess out18.__expand(0));
-        }
-        if ((@:privateAccess out18.pos) & 3 == 0) {
-            (@:privateAccess out18.b).setF32((@:privateAccess out18.pos), weakenedTime2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, weakenedTime2);
-            ((@:privateAccess out18.b)).blit((@:privateAccess out18.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out18.pos += 4;
-        var var269: Int = (this.lastHeroSide ? 1 : 0);
-        var out19: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
-            (@:privateAccess out19.__expand(0));
-        }
-        var b11: hl.Bytes = (@:privateAccess out19.b);
-        var pos11: Int = (@:privateAccess out19.pos);
-        @:privateAccess out19.pos = pos11 + 1;
-        b11[pos11] = var269;
-        var stableHeroTime2: Float = this.stableHeroTime;
-        var out20: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out20.size) < (@:privateAccess out20.pos) + 4) {
-            (@:privateAccess out20.__expand(0));
-        }
-        if ((@:privateAccess out20.pos) & 3 == 0) {
-            (@:privateAccess out20.b).setF32((@:privateAccess out20.pos), stableHeroTime2);
-        } else {
-            var bytesAlignBuffer5: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer5.setF32(0, stableHeroTime2);
-            ((@:privateAccess out20.b)).blit((@:privateAccess out20.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out20.pos += 4;
-        var var306: Int = (this.stableHeroSide ? 1 : 0);
-        var out21: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out21.pos) == (@:privateAccess out21.size)) {
-            (@:privateAccess out21.__expand(0));
-        }
-        var b12: hl.Bytes = (@:privateAccess out21.b);
-        var pos12: Int = (@:privateAccess out21.pos);
-        @:privateAccess out21.pos = pos12 + 1;
-        b12[pos12] = var306;
-        var moveTargetX2: Float = this.moveTargetX;
-        var out22: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out22.size) < (@:privateAccess out22.pos) + 4) {
-            (@:privateAccess out22.__expand(0));
-        }
-        if ((@:privateAccess out22.pos) & 3 == 0) {
-            (@:privateAccess out22.b).setF32((@:privateAccess out22.pos), moveTargetX2);
-        } else {
-            var bytesAlignBuffer6: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer6.setF32(0, moveTargetX2);
-            ((@:privateAccess out22.b)).blit((@:privateAccess out22.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out22.pos += 4;
-        var moveTargetY2: Float = this.moveTargetY;
-        var out23: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out23.size) < (@:privateAccess out23.pos) + 4) {
-            (@:privateAccess out23.__expand(0));
-        }
-        if ((@:privateAccess out23.pos) & 3 == 0) {
-            (@:privateAccess out23.b).setF32((@:privateAccess out23.pos), moveTargetY2);
-        } else {
-            var bytesAlignBuffer7: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer7.setF32(0, moveTargetY2);
-            ((@:privateAccess out23.b)).blit((@:privateAccess out23.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out23.pos += 4;
-        var moveTargetTime2: Float = this.moveTargetTime;
-        var out24: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out24.size) < (@:privateAccess out24.pos) + 4) {
-            (@:privateAccess out24.__expand(0));
-        }
-        if ((@:privateAccess out24.pos) & 3 == 0) {
-            (@:privateAccess out24.b).setF32((@:privateAccess out24.pos), moveTargetTime2);
-        } else {
-            var bytesAlignBuffer8: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer8.setF32(0, moveTargetTime2);
-            ((@:privateAccess out24.b)).blit((@:privateAccess out24.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out24.pos += 4;
-        var var397: Int = (this.moveTargetReached ? 1 : 0);
-        var out25: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out25.pos) == (@:privateAccess out25.size)) {
-            (@:privateAccess out25.__expand(0));
-        }
-        var b13: hl.Bytes = (@:privateAccess out25.b);
-        var pos13: Int = (@:privateAccess out25.pos);
-        @:privateAccess out25.pos = pos13 + 1;
-        b13[pos13] = var397;
-        var moveTargetReachedSignal2: String = this.moveTargetReachedSignal;
-        if (moveTargetReachedSignal2 == null) {
-            var out26: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out26.pos) == (@:privateAccess out26.size)) {
-                (@:privateAccess out26.__expand(0));
-            }
-            var b14: hl.Bytes = (@:privateAccess out26.b);
-            var pos14: Int = (@:privateAccess out26.pos);
-            @:privateAccess out26.pos = pos14 + 1;
-            b14[pos14] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(moveTargetReachedSignal2, null);
-            var var417: Int = ofString2.length + 1;
-            if (var417 >= 0 && var417 < 128) {
-                var out27: haxe.io.BytesBuffer;
-                out27 = __ctx.out;
-                if ((@:privateAccess out27.pos) == (@:privateAccess out27.size)) {
-                    (@:privateAccess out27.__expand(0));
-                }
-                var b15: hl.Bytes;
-                b15 = (@:privateAccess out27.b);
-                var pos15: Int;
-                pos15 = (@:privateAccess out27.pos);
-                @:privateAccess out27.pos = pos15 + 1;
-                b15[pos15] = var417;
-            } else {
-                var out28: haxe.io.BytesBuffer;
-                out28 = __ctx.out;
-                if ((@:privateAccess out28.pos) == (@:privateAccess out28.size)) {
-                    (@:privateAccess out28.__expand(0));
-                }
-                var b16: hl.Bytes;
-                b16 = (@:privateAccess out28.b);
-                var pos16: Int;
-                pos16 = (@:privateAccess out28.pos);
-                @:privateAccess out28.pos = pos16 + 1;
-                b16[pos16] = 128;
-                var out29: haxe.io.BytesBuffer;
-                out29 = __ctx.out;
-                if ((@:privateAccess out29.size) < (@:privateAccess out29.pos) + 4) {
-                    (@:privateAccess out29.__expand(0));
-                }
-                (@:privateAccess out29.b).setI32((@:privateAccess out29.pos), var417);
-                @:privateAccess out29.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-        hxbit.enumSer.Macros.En_mob_boss_giant_GHAction.doSerialize(__ctx, this.forcedNextAttack);
-        var v: { var enabled: Bool; var idleTimeMultiplier: Float; var onLevelUpLockTimeMultiplier: Float; } = this.bossRushModifiers;
-        if (v == null) {
-            var out30: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out30.pos) == (@:privateAccess out30.size)) {
-                (@:privateAccess out30.__expand(0));
-            }
-            var b17: hl.Bytes = (@:privateAccess out30.b);
-            var pos17: Int = (@:privateAccess out30.pos);
-            @:privateAccess out30.pos = pos17 + 1;
-            b17[pos17] = 0;
-        } else {
-            var fbits: Int = 0;
-            var var462: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out31: haxe.io.BytesBuffer;
-                out31 = __ctx.out;
-                if ((@:privateAccess out31.pos) == (@:privateAccess out31.size)) {
-                    (@:privateAccess out31.__expand(0));
-                }
-                var b18: hl.Bytes;
-                b18 = (@:privateAccess out31.b);
-                var pos18: Int;
-                pos18 = (@:privateAccess out31.pos);
-                @:privateAccess out31.pos = pos18 + 1;
-                b18[pos18] = var462;
-            } else {
-                var out32: haxe.io.BytesBuffer;
-                out32 = __ctx.out;
-                if ((@:privateAccess out32.pos) == (@:privateAccess out32.size)) {
-                    (@:privateAccess out32.__expand(0));
-                }
-                var b19: hl.Bytes;
-                b19 = (@:privateAccess out32.b);
-                var pos19: Int;
-                pos19 = (@:privateAccess out32.pos);
-                @:privateAccess out32.pos = pos19 + 1;
-                b19[pos19] = 128;
-                var out33: haxe.io.BytesBuffer;
-                out33 = __ctx.out;
-                if ((@:privateAccess out33.size) < (@:privateAccess out33.pos) + 4) {
-                    (@:privateAccess out33.__expand(0));
-                }
-                (@:privateAccess out33.b).setI32((@:privateAccess out33.pos), var462);
-                @:privateAccess out33.pos += 4;
-            }
-            var var493: Int = (v.enabled ? 1 : 0);
-            var out34: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out34.pos) == (@:privateAccess out34.size)) {
-                (@:privateAccess out34.__expand(0));
-            }
-            var b20: hl.Bytes = (@:privateAccess out34.b);
-            var pos20: Int = (@:privateAccess out34.pos);
-            @:privateAccess out34.pos = pos20 + 1;
-            b20[pos20] = var493;
-            var vIdleTimeMultiplier: Float = v.idleTimeMultiplier;
-            var out35: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out35.size) < (@:privateAccess out35.pos) + 4) {
-                (@:privateAccess out35.__expand(0));
-            }
-            if ((@:privateAccess out35.pos) & 3 == 0) {
-                (@:privateAccess out35.b).setF32((@:privateAccess out35.pos), vIdleTimeMultiplier);
-            } else {
-                var bytesAlignBuffer9: hl.Bytes;
-                bytesAlignBuffer9 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer9.setF32(0, vIdleTimeMultiplier);
-                ((@:privateAccess out35.b)).blit((@:privateAccess out35.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out35.pos += 4;
-            var vOnLevelUpLockTimeMultiplier: Float = v.onLevelUpLockTimeMultiplier;
-            var out36: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out36.size) < (@:privateAccess out36.pos) + 4) {
-                (@:privateAccess out36.__expand(0));
-            }
-            if ((@:privateAccess out36.pos) & 3 == 0) {
-                (@:privateAccess out36.b).setF32((@:privateAccess out36.pos), vOnLevelUpLockTimeMultiplier);
-            } else {
-                var bytesAlignBuffer10: hl.Bytes;
-                bytesAlignBuffer10 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer10.setF32(0, vOnLevelUpLockTimeMultiplier);
-                ((@:privateAccess out36.b)).blit((@:privateAccess out36.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out36.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("leftHand");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.boss.giant.Hand"));
-        schema.fieldsNames.push("rightHand");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.boss.giant.Hand"));
-        schema.fieldsNames.push("hands");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("en.mob.boss.giant.HandBase") : Dynamic)));
-        schema.fieldsNames.push("eye");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.boss.giant.Eye"));
-        schema.fieldsNames.push("lastGroundedHand");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.boss.giant.Hand"));
-        schema.fieldsNames.push("leftEyeTargetX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("rightEyeTargetX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("leftSuperCharges");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("rightSuperCharges");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("impulseDir");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("weakenedX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("weakenedTime");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("lastHeroSide");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("stableHeroTime");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("stableHeroSide");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("moveTargetX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("moveTargetY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("moveTargetTime");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("moveTargetReached");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("moveTargetReachedSignal");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.fieldsNames.push("forcedNextAttack");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("en.mob.boss.giant.GHAction"));
-        schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "idleTimeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }, { name: "onLevelUpLockTimeMultiplier", opt: false, type: hxbit.PropTypeDesc.PFloat }]));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.Giant.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.vx = new tool.SmoothDamp.Ref(0.0);
-        this.vy = new tool.SmoothDamp.Ref(0.0);
-        this.vr = new tool.SmoothDamp.Ref(0.0);
-        this.lvx = new tool.SmoothDamp.Ref(0.0);
-        this.rvx = new tool.SmoothDamp.Ref(0.0);
-        this.portalAng = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.leftHand = (cast __ctx.getRef(en.mob.boss.giant.Hand, en.mob.boss.giant.Hand.__clid) : en.mob.boss.giant.Hand);
-        this.rightHand = (cast __ctx.getRef(en.mob.boss.giant.Hand, en.mob.boss.giant.Hand.__clid) : en.mob.boss.giant.Hand);
-        var var48: Int = __ctx.input.get(__ctx.inPos++);
-        if (var48 == 128) {
-            var48 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var12: Array<en.mob.boss.giant.HandBase>;
-        if (var48 == 0) {
-            var12 = null;
-        } else {
-            var12 = ([] : Array<en.mob.boss.giant.HandBase>);
-            var var59: Int = var48 - 1;
-            for (var15 in 0...var59) {
-                var e0: en.mob.boss.giant.HandBase;
-                e0 = (cast __ctx.getRef(en.mob.boss.giant.HandBase, en.mob.boss.giant.HandBase.__clid) : en.mob.boss.giant.HandBase);
-                var12[var15] = e0;
-            }
-        }
-        this.hands = var12;
-        this.eye = (cast __ctx.getRef(en.mob.boss.giant.Eye, en.mob.boss.giant.Eye.__clid) : en.mob.boss.giant.Eye);
-        this.lastGroundedHand = (cast __ctx.getRef(en.mob.boss.giant.Hand, en.mob.boss.giant.Hand.__clid) : en.mob.boss.giant.Hand);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.leftEyeTargetX = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.rightEyeTargetX = float2;
-        var var83: Int = __ctx.input.get(__ctx.inPos++);
-        if (var83 == 128) {
-            var83 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.leftSuperCharges = var83;
-        var var95: Int = __ctx.input.get(__ctx.inPos++);
-        if (var95 == 128) {
-            var95 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.rightSuperCharges = var95;
-        var var107: Int = __ctx.input.get(__ctx.inPos++);
-        if (var107 == 128) {
-            var107 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.impulseDir = var107;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.weakenedX = float3;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.weakenedTime = float4;
-        this.lastHeroSide = __ctx.input.get(__ctx.inPos++) != 0;
-        var float5: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.stableHeroTime = float5;
-        this.stableHeroSide = __ctx.input.get(__ctx.inPos++) != 0;
-        var float6: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.moveTargetX = float6;
-        var float7: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.moveTargetY = float7;
-        var float8: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.moveTargetTime = float8;
-        this.moveTargetReached = __ctx.input.get(__ctx.inPos++) != 0;
-        var var169: Int = __ctx.input.get(__ctx.inPos++);
-        if (var169 == 128) {
-            var169 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var34: String;
-        if (var169 == 0) {
-            var34 = null;
-        } else {
-            var34 = __ctx.input.getString(__ctx.inPos, var169 - 1, null);
-            __ctx.inPos += var169 - 1;
-        }
-        this.moveTargetReachedSignal = var34;
-        var __e: en.mob.boss.giant.GHAction = hxbit.enumSer.Macros.En_mob_boss_giant_GHAction.doUnserialize(__ctx);
-        this.forcedNextAttack = __e;
-        var var188: Int = __ctx.input.get(__ctx.inPos++);
-        if (var188 == 128) {
-            var188 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var188;
-        if (var188 == 0) {
-            this.bossRushModifiers = null;
-        } else {
-            fbits--;
-            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            var idleTimeMultiplier: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            var onLevelUpLockTimeMultiplier: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            this.bossRushModifiers = { enabled: enabled, idleTimeMultiplier: idleTimeMultiplier, onLevelUpLockTimeMultiplier: onLevelUpLockTimeMultiplier };
-        }
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.Giant.__eclids;
     }
 
-    public static function __anon_29550(inf: __ClosureCtx_14883, atk: Float): Void {
+    @:generated public static function __anon_29550(inf: __ClosureCtx_14883, atk: Float): Void {
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; }).cd;
         var var5: Float = cast((switch (inf) { case __ClosureCtx_14883.Ctx(__param, _, _): __param; }).props.duration, Float);
         var5 *= (switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; }).cd.baseFps;
@@ -2464,35 +1857,35 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         e.holdWhile((switch (inf) { case __ClosureCtx_14883.Ctx(_, _, __param): __param; }).isLasering, true, 0.2, null);
     }
 
-    public static function __anon_29555(f: __ClosureCtx_12071): Void {
+    @:generated public static function __anon_29555(f: __ClosureCtx_12071): Void {
         (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
     }
 
-    public static function __anon_29556(f: __ClosureCtx_12071): Void {
+    @:generated public static function __anon_29556(f: __ClosureCtx_12071): Void {
         (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
     }
 
-    public static function __anon_29565(hand: __ClosureCtx_14905): Void {
+    @:generated public static function __anon_29565(hand: __ClosureCtx_14905): Void {
         (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, _, __param): __param; }).subColorBlink((switch (hand) { case __ClosureCtx_14905.Ctx(__param, _, _, _): __param; }).spr, (switch (hand) { case __ClosureCtx_14905.Ctx(_, __param, _, _): __param; }), 1.0, (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, __param, _): __param; }));
     }
 
-    public static function __anon_29566(hand: __ClosureCtx_14905): Void {
+    @:generated public static function __anon_29566(hand: __ClosureCtx_14905): Void {
         (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, _, __param): __param; }).subColorBlink((switch (hand) { case __ClosureCtx_14905.Ctx(__param, _, _, _): __param; }).arm.bracelet, (switch (hand) { case __ClosureCtx_14905.Ctx(_, __param, _, _): __param; }), 1.0, (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, __param, _): __param; }));
     }
 
-    public static function __anon_29567(hand: __ClosureCtx_14905): Void {
+    @:generated public static function __anon_29567(hand: __ClosureCtx_14905): Void {
         (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, _, __param): __param; }).subColorBlink((switch (hand) { case __ClosureCtx_14905.Ctx(__param, _, _, _): __param; }).arm.lower, (switch (hand) { case __ClosureCtx_14905.Ctx(_, __param, _, _): __param; }), 1.0, (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, __param, _): __param; }));
     }
 
-    public static function __anon_29568(hand: __ClosureCtx_14905): Void {
+    @:generated public static function __anon_29568(hand: __ClosureCtx_14905): Void {
         (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, _, __param): __param; }).subColorBlink((switch (hand) { case __ClosureCtx_14905.Ctx(__param, _, _, _): __param; }).arm.upper, (switch (hand) { case __ClosureCtx_14905.Ctx(_, __param, _, _): __param; }), 1.0, (switch (hand) { case __ClosureCtx_14905.Ctx(_, _, __param, _): __param; }));
     }
 
-    public static function __anon_29569(shoulder: __ClosureCtx_14907): Void {
+    @:generated public static function __anon_29569(shoulder: __ClosureCtx_14907): Void {
         (switch (shoulder) { case __ClosureCtx_14907.Ctx(_, _, _, __param): __param; }).subColorBlink((switch (shoulder) { case __ClosureCtx_14907.Ctx(__param, _, _, _): __param; }), (switch (shoulder) { case __ClosureCtx_14907.Ctx(_, __param, _, _): __param; }), 1.0, (switch (shoulder) { case __ClosureCtx_14907.Ctx(_, _, __param, _): __param; }));
     }
 
-    public static function __anon_29570(right: __ClosureCtx_14909): Void {
+    @:generated public static function __anon_29570(right: __ClosureCtx_14909): Void {
         (switch (right) { case __ClosureCtx_14909.Ctx(_, _, _, _, __param): __param; }).updateSlotsGfx((switch (right) { case __ClosureCtx_14909.Ctx(__param, _, _, _, _): __param; }), (switch (right) { case __ClosureCtx_14909.Ctx(_, __param, _, _, _): __param; }));
         var pt: h2d.col.Point = (switch (right) { case __ClosureCtx_14909.Ctx(_, _, _, __param, _): __param; })[(switch (right) { case __ClosureCtx_14909.Ctx(_, __param, _, _, _): __param; }) - 1];
         (switch (right) { case __ClosureCtx_14909.Ctx(_, _, _, _, __param): __param; }).fxSlot(pt, (switch (right) { case __ClosureCtx_14909.Ctx(_, _, __param, _, _): __param; }), 30, 1.0);

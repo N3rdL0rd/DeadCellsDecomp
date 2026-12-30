@@ -5,9 +5,7 @@ import level.LevelMap;
 import ui.HUD;
 class CardLockedDoor extends en.inter.door.LockedDoor {
     public static var __eclids: Array<Int> = [63440, 13827, 30924, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.door.CardLockedDoor);
-
-    public var heroHasCard: Bool;
+    @:s public var heroHasCard: Bool;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, key: String, customId: String) {
         super(lvl, cx, cy, key, customId);
@@ -74,33 +72,4 @@ class CardLockedDoor extends en.inter.door.LockedDoor {
         return en.inter.door.CardLockedDoor.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.door.CardLockedDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.heroHasCard ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("heroHasCard");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.door.CardLockedDoor.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.heroHasCard = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

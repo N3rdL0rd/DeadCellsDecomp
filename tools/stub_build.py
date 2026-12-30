@@ -16,8 +16,7 @@ class/file stem (`Fx`, `Caltrop`), or a path to a .hx file. Multiple targets
 may be given; they share one stub project.
 
 How it works:
-  1. Resolve each target to its source file under deadcells/src/game or
-     deadcells/src/vendor.
+  1. Resolve each target to its source file under deadcells/src/game.
   2. Discover referenced types heuristically (see below).
   3. For each referenced type that is not already available (target files,
      Haxe stdlib, -lib haxelibs), emit a stub preferring crashlink's stub
@@ -30,8 +29,9 @@ How it works:
      hand-rolled minimal stub; every fallback is reported on stderr.
   4. Copy the target file(s) into a temp project (`--out`, default a fresh
      mkdtemp dir), write _StubMain + build.hxml mirroring
-     deadcells/_base_no_main.hxml (-lib castle/hscript/hlsteam,
-     -D hl_check_align, plus `-dce no` so the target is kept). The shim
+     the full build (the libraries of deadcells/_base_no_main.hxml, hlsdl and
+     hlopenal, the helpers in deadcells/src/support, `-dce full` with
+     GameSetup keeping the stubbed and target classes). The shim
      holds a static var of each target type: Haxe only types classes
      reachable from -main, so without a reference the target would not be
      compiled at all. Compile through tools/haxe_guard.sh.
@@ -57,16 +57,17 @@ Limitations:
     be *called* in the target — those surface as compile errors we cannot
     always auto-fix), and lowercase/abstract usages. The compile-retry loop
     (step 5) covers most misses that present as "Class not found".
-  * crashlink stubs omit some members (closure-context enums defined in
-    vendor files, some private/generic-erased members). If the target uses
+  * crashlink stubs omit some members (closure-context enums, some
+    private/generic-erased members). If the target uses
     such a member, compilation fails with a field/method error; for
     hand-rolled minimal stubs we auto-add a `Dynamic` field, for
     crashlink stubs we just report the first errors.
-  * Types available from the Haxe stdlib or -lib haxelibs (haxe.*, hl.*,
-    sys.*, hscript.*, steam.*, castle.*, and well-known top-level stdlib
-    classes) are never stubbed, unless the repo index has a real source
-    file for them (e.g. vendor/haxe/* shadow files), matching the full
-    build's classpath order.
+  * Types available from the Haxe stdlib, the libraries or src/support are
+    never stubbed, unless the repo index has a real source file for them
+    (the spine Heaps binding), matching the full build's classpath order.
+  * Dead code elimination sees only the stub project, so it can drop library
+    members that the full build keeps. A virtual call into such a class can
+    then score differently here than in a full build.
   * Stub method bodies throw at runtime: the output .hl is for scoring
     (opcode/signature comparison), not for running the game.
   * Classes over the large-class guard (150+ methods, e.g. Entity, Hero,
@@ -96,16 +97,21 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC_ROOTS = [ROOT / "deadcells" / "src" / "game", ROOT / "deadcells" / "src" / "vendor"]
-GAME_SRC = SRC_ROOTS[0]
-VENDOR_SRC = SRC_ROOTS[1]
+GAME_SRC = ROOT / "deadcells" / "src" / "game"
+SRC_ROOTS = [GAME_SRC]
+SUPPORT_SRC = ROOT / "deadcells" / "src" / "support"
+BASE_HXML = ROOT / "deadcells" / "_base_no_main.hxml"
 DEFAULT_ORIGINAL = ROOT / "hlboot.dat"
 HAXE_GUARD = ROOT / "tools" / "haxe_guard.sh"
 
-# Packages provided by the Haxe stdlib / the -lib haxelibs in
-# deadcells/_base_no_main.hxml. Types under these are never stubbed unless
-# the repo index has a real source file for them (vendor shadow files).
-EXTERN_PREFIXES = ("haxe.", "hl.", "sys.", "hscript.", "steam.", "castle.")
+# Packages provided by the Haxe stdlib / the libraries, and the modules of
+# deadcells/src/support. Types under these are never stubbed unless the repo
+# index has a real source file for them.
+EXTERN_PREFIXES = (
+    "haxe.", "hl.", "sys.", "h2d.", "h3d.", "hxd.", "hxsl.", "hxbit.", "format.", "sdl.", "openal.",
+    "cdb.", "hscript.", "steam.", "castle.", "spine.",
+    "GameSetup", "RecoveredField", "RecoveryCases", "TypedEffect",
+)
 STDLIB_TOP = {
     "Std", "String", "Int", "Float", "Bool", "Void", "Dynamic", "Any", "Array",
     "Map", "EReg", "Reflect", "Type", "Lambda", "Math", "Date", "DateTools",
@@ -135,7 +141,7 @@ def eprint(*args) -> None:
 
 
 # --------------------------------------------------------------------------
-# Repo index: every type declared under deadcells/src/{game,vendor}
+# Repo index: every type declared under deadcells/src/game
 # --------------------------------------------------------------------------
 
 class RepoIndex:
@@ -804,7 +810,7 @@ class Builder:
     def stub_closure(self, fqns, own_fqns: set[str], max_depth: int = 1) -> bool:
         """Stub each FQN plus types referenced from their stub texts, to a
         limited depth. Depth-limited because stub signatures reference a
-        large vendor graph that compilation may never need to type."""
+        large library graph that compilation may never need to type."""
         level = list(fqns)
         seen: set[str] = set(level)
         added = False
@@ -1011,8 +1017,7 @@ def main() -> int:
     for rel in target_rels:
         initial_deps.update(referenced_types(index.text_of_rel(rel), own_fqns, index))
     builder.stub_closure(sorted(initial_deps), own_fqns)
-    # Haxe only types classes reachable from -main, and `-dce no` alone does
-    # not pull in unreferenced classes, so
+    # Haxe only types classes reachable from -main, so
     # the shim holds a static var of each target type to force typing.
     keep_vars = "".join(
         f"    static var __keep{i}: {fqn};\n" for i, fqn in enumerate(target_fqns)
@@ -1020,14 +1025,15 @@ def main() -> int:
     (src_dir / "_StubMain.hx").write_text(
         "class _StubMain {\n" + keep_vars + "    static function main(): Void {}\n}\n",
         encoding="utf-8")
+    libs = [line for line in BASE_HXML.read_text(encoding="utf-8").splitlines() if line.startswith("-lib ")]
     (proj / "build.hxml").write_text(
         "-cp src\n"
-        "-lib castle\n"
-        "-lib hscript\n"
-        "-lib hlsteam\n"
-        "-D hl_check_align\n"
+        f'-cp "{SUPPORT_SRC}"\n'
+        + "".join(line + "\n" for line in libs + ["-lib hlsdl", "-lib hlopenal"])
+        + "-D hl_check_align\n"
         "-D windowSize=1280x720\n"
-        "-dce no\n"
+        "-dce full\n"
+        "--macro GameSetup.run(['src'])\n"
         "-main _StubMain\n"
         f'-hl "{hl_path}"\n',
         encoding="utf-8")

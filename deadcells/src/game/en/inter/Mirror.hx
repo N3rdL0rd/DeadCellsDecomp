@@ -14,9 +14,7 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class Mirror extends en.Interactive {
     public static var __eclids: Array<Int> = [32675, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Mirror);
-
-    public var root: h2d.Object<Dynamic>;
+    public var root: h2d.Object;
     public var alphaMap: h3d.shader.AlphaMap;
     public var alphaMapSU: Float;
     public var alphaMapSV: Float;
@@ -27,7 +25,7 @@ class Mirror extends en.Interactive {
     public var varDY: Float;
     public var mirrorOff: HSprite;
     public var libMonsters: SpriteLib;
-    public var mobId: String;
+    @:s public var mobId: String;
     public var mobSprite: HSprite;
     public var fdAlpha: FrameData;
     public var fdSprite: FrameData;
@@ -38,7 +36,7 @@ class Mirror extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         this.libMonsters = Assets.lib.get("atlas/monsters.atlas");
@@ -68,7 +66,7 @@ class Mirror extends en.Interactive {
         }
         this.mirrorOff = hSprite;
         this._level.scroller.addChildAt(this.mirrorOff, this.curLayer - 1);
-        this.root = new h2d.Object<Dynamic>(null);
+        this.root = new h2d.Object(null);
         this._level.scroller.addChildAt(this.root, this.curLayer - 1);
         if (this.mobId != null) {
             this.showMob(true);
@@ -139,7 +137,7 @@ class Mirror extends en.Interactive {
                 _tween.onEnd = function() {
         var cd2: tool.Cooldown;
         var cd3: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var21: Float;
         var var40: Float;
         var gameHero: en.Hero = this._level.game.hero;
@@ -257,7 +255,7 @@ class Mirror extends en.Interactive {
                 if (by.lastSay != null) {
                     var byCd: tool.Cooldown = by.cd;
                     var byCd2: tool.Cooldown = by.cd;
-                    var get2: tool.Cooldown.CdInst = by.cd.fastCheck.get(226492416);
+                    var get2: tool.Cooldown.ToolCdInst = by.cd.fastCheck.get(226492416);
                     var var29: Float = (get2 == null ? 0.0 : get2.frames);
                     byCd._setF(226492416, var29 / by.cd.baseFps * 0.7 * byCd2.baseFps, false);
                     by.lastSay.hideBg();
@@ -270,20 +268,14 @@ class Mirror extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var mirrorOff2: HSprite = this.mirrorOff;
-        mirrorOff2.posChanged = true;
-        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        mirrorOff2.x = var4;
-        mirrorOff2.posChanged = true;
-        var var33: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        mirrorOff2.y = var33;
+        mirrorOff2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        mirrorOff2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         if (this.mobSprite != null) {
             this.floatingY = Math.cos(Std.int(pr.Game.ME.ftime) / 60.0) * 3.0;
             this.varDX = ((this.cx + this.xr) * 24.0 - this._level.viewport.x) / 20.0;
             this.varDY = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this._level.viewport.y) / 20.0;
             var mobSprite2: HSprite = this.mobSprite;
-            mobSprite2.posChanged = true;
             mobSprite2.x = -this.varDX;
-            mobSprite2.posChanged = true;
             mobSprite2.y = -this.varDY - this.floatingY;
             var assetsGameElements: SpriteLib = Assets.gameElements;
             if (assetsGameElements.pages.length > 1) {
@@ -296,20 +288,18 @@ class Mirror extends en.Interactive {
                 throw "Cannot access tile when there is multiple pages";
             }
             this.varDY /= assetsGameElements2.pages[0].height;
-            var alphaMapUvDelta__: h3d.Vector = this.alphaMap.uvDelta__;
+            var alphaMapUvDelta__: h3d.Vector = this.alphaMap.uvDelta;
             alphaMapUvDelta__.x = this.alphaMapDU - this.varDX;
             alphaMapUvDelta__.y = this.alphaMapDV - this.varDY;
             alphaMapUvDelta__.z = 0.0;
             alphaMapUvDelta__.w = 1.0;
-            var alphaMapUvScale__: h3d.Vector = this.alphaMap.uvScale__;
+            var alphaMapUvScale__: h3d.Vector = this.alphaMap.uvScale;
             alphaMapUvScale__.x = this.alphaMapSU;
             alphaMapUvScale__.y = this.alphaMapSV;
             alphaMapUvScale__.z = 0.0;
             alphaMapUvScale__.w = 1.0;
-            var root2: h2d.Object<Dynamic> = this.root;
-            root2.posChanged = true;
+            var root2: h2d.Object = this.root;
             root2.x = (this.cx + this.xr) * 24.0;
-            root2.posChanged = true;
             root2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         }
     }
@@ -318,83 +308,4 @@ class Mirror extends en.Interactive {
         return en.inter.Mirror.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.Mirror.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var mobId2: String = this.mobId;
-        if (mobId2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(mobId2, null);
-            var var18: Int = ofString2.length + 1;
-            if (var18 >= 0 && var18 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var18;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var18);
-                @:privateAccess out5.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("mobId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.Mirror.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var11: Int = __ctx.input.get(__ctx.inPos++);
-        if (var11 == 128) {
-            var11 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var v0: String;
-        if (var11 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var11 - 1, null);
-            __ctx.inPos += var11 - 1;
-        }
-        this.mobId = v0;
-    }
 }

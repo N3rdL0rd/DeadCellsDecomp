@@ -6,14 +6,13 @@ import level.MerchantType;
 import level.Room;
 import tool.Cooldown.Weapon;
 class ShopMimicManager extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ShopMimicManager);
-    public static var __eclids: Array<Int> = [6106, 38538];
+    @:generated public static var __eclids: Array<Int> = [6106, 38538];
 
-    public var hero: en.Hero;
-    public var type: MerchantType;
-    public var itemToEat: en.inter.ItemDrop;
-    public var rewards: Array<tool.InventItem>;
-    public var mob: en.mob.ShopMimic;
+    @:s public var hero: en.Hero;
+    @:s public var type: MerchantType;
+    @:s public var itemToEat: en.inter.ItemDrop;
+    @:s public var rewards: Array<tool.InventItem>;
+    @:s public var mob: en.mob.ShopMimic;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, hero: en.Hero, type: MerchantType) {
         super(lvl, cx, cy);
@@ -181,7 +180,7 @@ class ShopMimicManager extends Entity {
             case BossRushStatueUnlock(enumParam41):
                 var7 = enumParam41;
         }
-        var category: Int = (cast dataItem.byId.get(var7) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).group;
+        var category: Int = (cast dataItem.byId.get(var7) : Rows.ItemRow2).group;
         switch (category) {
             case 0, 1, 3:
             case 4:
@@ -201,109 +200,6 @@ class ShopMimicManager extends Entity {
     public override function disposeGfx(): Void {
         super.disposeGfx();
         Assets.disposeAtlas(DynamicLoadAtlas.FxShopMimic);
-    }
-
-    public override function getCLID(): Int {
-        return en.ShopMimicManager.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.hero);
-        hxbit.enumSer.Macros.Level_MerchantType.doSerialize(__ctx, this.type);
-        __ctx.addKnownRef(this.itemToEat);
-        var rewards2: Array<tool.InventItem> = cast this.rewards;
-        if (rewards2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var var25: Int = rewards2.length + 1;
-            if (var25 >= 0 && var25 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var25;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var25);
-                @:privateAccess out5.pos += 4;
-            }
-            for (var14 in rewards2) {
-                __ctx.addKnownRef(var14);
-            }
-        }
-        __ctx.addKnownRef(this.mob);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("hero");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.Hero"));
-        schema.fieldsNames.push("type");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("level.MerchantType"));
-        schema.fieldsNames.push("itemToEat");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.ItemDrop"));
-        schema.fieldsNames.push("rewards");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("tool.InventItem") : Dynamic)));
-        schema.fieldsNames.push("mob");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.mob.ShopMimic"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ShopMimicManager.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.hero = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
-        var __e: MerchantType = hxbit.enumSer.Macros.Level_MerchantType.doUnserialize(__ctx);
-        this.type = __e;
-        this.itemToEat = (cast __ctx.getRef(en.inter.ItemDrop, en.inter.ItemDrop.__clid) : en.inter.ItemDrop);
-        var var32: Int = __ctx.input.get(__ctx.inPos++);
-        if (var32 == 128) {
-            var32 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var16: Array<tool.InventItem>;
-        if (var32 == 0) {
-            var16 = null;
-        } else {
-            var16 = ([] : Array<tool.InventItem>);
-            var var43: Int = var32 - 1;
-            for (var19 in 0...var43) {
-                var e0: tool.InventItem;
-                e0 = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                var16[var19] = e0;
-            }
-        }
-        this.rewards = var16;
-        this.mob = (cast __ctx.getRef(en.mob.ShopMimic, en.mob.ShopMimic.__clid) : en.mob.ShopMimic);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -16,19 +16,16 @@ import shader.GlowKey;
 
 class ZDoor extends en.Interactive {
     public static var __eclids: Array<Int> = [3929, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ZDoor);
-
-    public var destMap: LevelMap;
-    public var linkId: Int;
+    @:s public var destMap: LevelMap;
+    @:s public var linkId: Int;
     public var arrow: HSprite;
     public var clueIcon: HSprite;
     public var defLight: tool.EntityLight;
-    public var backLayer: Int;
+    public var backLayer: Int = Const.DP_ROOM_WALLS;
     public var lockZDoor: Bool;
-    public var visited: Bool;
+    @:s public var visited: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, destMap: LevelMap, linkId: Int, lockZDoor: Bool = false) {
-        this.backLayer = Const.DP_ROOM_WALLS;
         super(lvl, x, y);
         super.disableAllPhysics();
         this.destMap = destMap;
@@ -54,7 +51,7 @@ class ZDoor extends en.Interactive {
             if (this.onDirChange != null && this.dir != -1) {
                 this.onDirChange(-1);
             }
-            this.dir = -1;
+            @:bypassAccessor this.dir = -1;
         }
         this.visited = false;
     }
@@ -165,7 +162,7 @@ class ZDoor extends en.Interactive {
         var var119: Null<Float> = 0.5;
         var var121: Null<Float> = 0.5;
         var smooth121: Null<Bool> = null;
-        var parent121: h2d.Object<Dynamic> = null;
+        var parent121: h2d.Object = null;
         if (var121 == null) {
             var121 = 0.0;
         }
@@ -195,7 +192,7 @@ class ZDoor extends en.Interactive {
             var var139: Null<Float> = 0.5;
             var var46: Null<Float> = 0.5;
             var smooth46: Null<Bool> = null;
-            var parent46: h2d.Object<Dynamic> = null;
+            var parent46: h2d.Object = null;
             if (var46 == null) {
                 var46 = 0.0;
             }
@@ -330,15 +327,12 @@ class ZDoor extends en.Interactive {
         super.postUpdate();
         if (this.arrow != null) {
             var arrow2: HSprite = this.arrow;
-            arrow2.posChanged = true;
             arrow2.x = (this.cx + this.xr) * 24.0;
             var arrow3: HSprite = this.arrow;
             var var80: Float = this.cy + this.yr;
             var var89: Float = Math.sin(pr.Game.ME.ftime * 0.1) * 12.0;
-            arrow3.posChanged = true;
             arrow3.y = var80 * 24.0 - 82.0 - (var89 < 0.0 ? -var89 : var89);
             var arrow4: HSprite = this.arrow;
-            arrow4.posChanged = true;
             arrow4.rotation = 1.57;
             var close: Bool = false;
             for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
@@ -753,10 +747,8 @@ class ZDoor extends en.Interactive {
         }
         if (this.clueIcon != null) {
             var clueIcon2: HSprite = this.clueIcon;
-            clueIcon2.posChanged = true;
             clueIcon2.x = (this.cx + this.xr) * 24.0 + 44 * this.dir;
             var clueIcon3: HSprite = this.clueIcon;
-            clueIcon3.posChanged = true;
             clueIcon3.y = (this.cy + this.yr) * 24.0 - 56.0;
         }
     }
@@ -837,76 +829,4 @@ class ZDoor extends en.Interactive {
         return en.inter.ZDoor.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.ZDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.destMap);
-        var linkId2: Int = this.linkId;
-        if (linkId2 >= 0 && linkId2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = linkId2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), linkId2);
-            @:privateAccess out4.pos += 4;
-        }
-        var var37: Int = (this.visited ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out5.b);
-        var pos4: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos4 + 1;
-        b4[pos4] = var37;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("destMap");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("level.LevelMap"));
-        schema.fieldsNames.push("linkId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("visited");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ZDoor.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.backLayer = Const.DP_ROOM_WALLS;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.destMap = (cast __ctx.getRef(LevelMap, LevelMap.__clid) : LevelMap);
-        var var14: Int = __ctx.input.get(__ctx.inPos++);
-        if (var14 == 128) {
-            var14 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.linkId = var14;
-        this.visited = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

@@ -6,14 +6,13 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import tool.Cooldown.__ClosureCtx_13460;
 class Merman extends en.mob.Archer {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Merman);
-    public static var __eclids: Array<Int> = [9590, 57532, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [9590, 57532, 32068, 38538];
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, dmgTier, lifeTier);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Merman {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Merman {
         var e: en.mob.Merman = new en.mob.Merman(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -77,15 +76,11 @@ class Merman extends en.mob.Archer {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Merman.__clid;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.Merman.__eclids;
     }
 
-    public static function __anon_28284(shootSkill: __ClosureCtx_13460, shootInf: Float): Void {
+    @:generated public static function __anon_28284(shootSkill: __ClosureCtx_13460, shootInf: Float): Void {
         (switch (shootSkill) { case __ClosureCtx_13460.Ctx(__param, _, _): __param; }).playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (shootSkill) { case __ClosureCtx_13460.Ctx(_, _, __param): __param; }), (switch (shootSkill) { case __ClosureCtx_13460.Ctx(_, __param, _): __param; }).power, null);
         a.onHit = function(shootInf: Entity, this_: Entity) {

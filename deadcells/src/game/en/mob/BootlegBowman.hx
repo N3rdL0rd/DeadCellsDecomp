@@ -10,26 +10,23 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.misc.Bresenham;
 
 enum __ClosureCtx_12538 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: en.mob.BootlegBowman);
+    Ctx(arg0: Rows.MobSkillRow, arg1: en.mob.BootlegBowman);
 }
 
 class BootlegBowman extends en.mob.BootlegBase {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BootlegBowman);
-    public static var __eclids: Array<Int> = [14634, 16926, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [14634, 16926, 32068, 38538];
 
-    public var fleeDestination: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; };
+    @:s public var fleeDestination: { @:optional var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; } = null;
     public var bowAtk: tool.skill.OldMobSkill;
-    public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
+    @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var teleJump: tool.skill.mobSkill.TeleJump;
-    public var targetCase: Dynamic;
+    public var targetCase: Dynamic = null;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool) {
-        this.targetCase = null;
-        this.fleeDestination = null;
         super(lvl, x, y, "BootlegBowman", dmgTier, lifeTier, reveal);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.BootlegBowman {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.BootlegBowman {
         var e: en.mob.BootlegBowman = new en.mob.BootlegBowman(lvl, x, y, dmgTier, lifeTier, reveal);
         e.init();
         return e;
@@ -160,7 +157,7 @@ class BootlegBowman extends en.mob.BootlegBase {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("bowShoot");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("bowShoot");
         this.bowAtk = super.createOldMobSkill(inf);
         this.bowAtk.addFrontRect((11 : Float) * (this.elite ? 2 : 1), 3.0, null, null, null);
         this.bowAtk.dynOnAttackAnim = () -> {
@@ -287,9 +284,9 @@ class BootlegBowman extends en.mob.BootlegBase {
         }
         var jumpChoices: Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }> = ([] : Array<{ var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; }>);
         for (jumpOrigin in pf.getPoints()) {
-            var teleJumpInfos: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+            var teleJumpInfos: Rows.MobSkillRow;
             teleJumpInfos = this.teleJump.infos;
-            var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+            var props2: Rows.MobSkillRowProps;
             props2 = teleJumpInfos.props;
             var distance = cast(props2.distance, Float);
             var chooser: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper((cast Bresenham.getDisc(jumpOrigin.cx, jumpOrigin.cy, Std.int(distance)) : Array<h2d.col.IPoint>));
@@ -794,217 +791,11 @@ class BootlegBowman extends en.mob.BootlegBase {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.mob.BootlegBowman.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var v: { var jumpDest: { var x: Int; var y: Int; }; var jumpOrigin: tool.CPoint; } = this.fleeDestination;
-        if (v == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            @:privateAccess {
-                out2.b[out2.pos++] = 0;
-            }
-        } else {
-            var fbits: Int = 0;
-            if (v.jumpDest != null) {
-                fbits = fbits | 1;
-            }
-            if (v.jumpOrigin != null) {
-                fbits = fbits | 2;
-            }
-            var var25: Int = fbits + 1;
-            if (var25 >= 0 && var25 < 128) {
-                var out3: haxe.io.BytesBuffer = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                @:privateAccess {
-                    out3.b[out3.pos++] = var25;
-                }
-            } else {
-                var out4: haxe.io.BytesBuffer = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                @:privateAccess {
-                    out4.b[out4.pos++] = 128;
-                }
-                var out5: haxe.io.BytesBuffer = __ctx.out;
-                if ((@:privateAccess out5.pos) + 4 > (@:privateAccess out5.size)) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var25);
-                @:privateAccess out5.pos += 4;
-            }
-            if (fbits & 1 != 0) {
-                var v1: { var x: Int; var y: Int; } = v.jumpDest;
-                if (v1 == null) {
-                    var out6: haxe.io.BytesBuffer = __ctx.out;
-                    if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                        (@:privateAccess out6.__expand(0));
-                    }
-                    @:privateAccess {
-                        out6.b[out6.pos++] = 0;
-                    }
-                } else {
-                    var fbits: Int = 0;
-                    var var67: Int = fbits + 1;
-                    if (var67 >= 0 && var67 < 128) {
-                        var out7: haxe.io.BytesBuffer = __ctx.out;
-                        if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                            (@:privateAccess out7.__expand(0));
-                        }
-                        @:privateAccess {
-                            out7.b[out7.pos++] = var67;
-                        }
-                    } else {
-                        var out8: haxe.io.BytesBuffer = __ctx.out;
-                        if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                            (@:privateAccess out8.__expand(0));
-                        }
-                        @:privateAccess {
-                            out8.b[out8.pos++] = 128;
-                        }
-                        var out9: haxe.io.BytesBuffer = __ctx.out;
-                        if ((@:privateAccess out9.pos) + 4 > (@:privateAccess out9.size)) {
-                            (@:privateAccess out9.__expand(0));
-                        }
-                        (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), var67);
-                        @:privateAccess out9.pos += 4;
-                    }
-                    var v1X: Int = v1.x;
-                    if (v1X >= 0 && v1X < 128) {
-                        var out10: haxe.io.BytesBuffer = __ctx.out;
-                        if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                            (@:privateAccess out10.__expand(0));
-                        }
-                        @:privateAccess {
-                            out10.b[out10.pos++] = v1X;
-                        }
-                    } else {
-                        var out11: haxe.io.BytesBuffer = __ctx.out;
-                        if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                            (@:privateAccess out11.__expand(0));
-                        }
-                        @:privateAccess {
-                            out11.b[out11.pos++] = 128;
-                        }
-                        var out12: haxe.io.BytesBuffer = __ctx.out;
-                        if ((@:privateAccess out12.pos) + 4 > (@:privateAccess out12.size)) {
-                            (@:privateAccess out12.__expand(0));
-                        }
-                        (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), v1X);
-                        @:privateAccess out12.pos += 4;
-                    }
-                    var v1Y: Int = v1.y;
-                    if (v1Y >= 0 && v1Y < 128) {
-                        var out13: haxe.io.BytesBuffer = __ctx.out;
-                        if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                            (@:privateAccess out13.__expand(0));
-                        }
-                        @:privateAccess {
-                            out13.b[out13.pos++] = v1Y;
-                        }
-                    } else {
-                        var out14: haxe.io.BytesBuffer = __ctx.out;
-                        if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                            (@:privateAccess out14.__expand(0));
-                        }
-                        @:privateAccess {
-                            out14.b[out14.pos++] = 128;
-                        }
-                        var out15: haxe.io.BytesBuffer = __ctx.out;
-                        if ((@:privateAccess out15.pos) + 4 > (@:privateAccess out15.size)) {
-                            (@:privateAccess out15.__expand(0));
-                        }
-                        (@:privateAccess out15.b).setI32((@:privateAccess out15.pos), v1Y);
-                        @:privateAccess out15.pos += 4;
-                    }
-                }
-            }
-            if (fbits & 2 != 0) {
-                __ctx.addKnownRef(v.jumpOrigin);
-            }
-        }
-        __ctx.addKnownRef(this.jumpData);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("fleeDestination");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "jumpDest", opt: true, type: hxbit.PropTypeDesc.PObj(([{ name: "x", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "y", opt: false, type: hxbit.PropTypeDesc.PInt }])) }, { name: "jumpOrigin", opt: false, type: hxbit.PropTypeDesc.PSerializable("tool.CPoint") }]));
-        schema.fieldsNames.push("jumpData");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.skill.mobSkill.TeleJumpData"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.BootlegBowman.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.fleeDestination = null;
-        this.targetCase = null;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var25: Int = __ctx.input.get(__ctx.inPos++);
-        if (var25 == 128) {
-            var25 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var25;
-        if (var25 == 0) {
-            this.fleeDestination = null;
-        } else {
-            fbits--;
-            var jumpOrigin: tool.CPoint = null;
-            var x: Int;
-            var y: Int;
-            var jumpDest: { var x: Int; var y: Int; } = null;
-            if (fbits & 1 != 0) {
-                var var39: Int;
-                var39 = __ctx.input.get(__ctx.inPos++);
-                if (var39 == 128) {
-                    var39 = __ctx.input.getInt32(__ctx.inPos);
-                    __ctx.inPos += 4;
-                }
-                var fbits1: Int;
-                fbits1 = var39;
-                if (var39 == 0) {
-                    jumpDest = null;
-                } else {
-                    fbits1--;
-                    x = __ctx.input.get(__ctx.inPos++);
-                    if (x == 128) {
-                        x = __ctx.input.getInt32(__ctx.inPos);
-                        __ctx.inPos += 4;
-                    }
-                    y = __ctx.input.get(__ctx.inPos++);
-                    if (y == 128) {
-                        y = __ctx.input.getInt32(__ctx.inPos);
-                        __ctx.inPos += 4;
-                    }
-                    jumpDest = { x: x, y: y };
-                }
-            }
-            if (fbits & 2 != 0) {
-                jumpOrigin = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-            }
-            this.fleeDestination = { jumpDest: jumpDest, jumpOrigin: jumpOrigin };
-        }
-        this.jumpData = (cast __ctx.getRef(tool.skill.mobSkill.TeleJump.TeleJumpData, tool.skill.mobSkill.TeleJump.TeleJumpData.__clid) : tool.skill.mobSkill.TeleJump.TeleJumpData);
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.BootlegBowman.__eclids;
     }
 
-    public static function __anon_27580(inf: __ClosureCtx_12538, this_: Float): Void {
+    @:generated public static function __anon_27580(inf: __ClosureCtx_12538, this_: Float): Void {
         (switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }).bowAtk.playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob((switch (inf) { case __ClosureCtx_12538.Ctx(_, __param): __param; }), (switch (inf) { case __ClosureCtx_12538.Ctx(__param, _): __param; }).power, null);
         var bCx: Int;

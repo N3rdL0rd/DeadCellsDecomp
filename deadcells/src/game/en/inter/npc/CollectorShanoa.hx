@@ -9,13 +9,10 @@ import libs.data.GetText;
 
 class CollectorShanoa extends en.inter.npc.CollectorPanelNpc {
     public static var __eclids: Array<Int> = [9445, 19243, 151, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.CollectorShanoa);
-
-    public var isFocused: Bool;
+    public var isFocused: Bool = false;
     public var rseed: Rand;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.isFocused = false;
         super(lvl, NpcId.CollectorShanoa);
         super.autoPlace(r, null, null);
         this.xr = 0.5;
@@ -89,16 +86,4 @@ class CollectorShanoa extends en.inter.npc.CollectorPanelNpc {
         return en.inter.npc.CollectorShanoa.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.npc.CollectorShanoa.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.isFocused = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

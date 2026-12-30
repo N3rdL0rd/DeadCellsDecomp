@@ -11,15 +11,13 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 class RichterNpc extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.RichterNpc);
-    public static var __eclids: Array<Int> = [40569, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [40569, 151, 47977, 38538];
 
-    public var headFlip: Bool;
+    public var headFlip: Bool = false;
     public var rseed: Rand;
     public var cage: HSprite;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.headFlip = false;
         super(lvl, NpcId.RichterNpc);
         super.autoPlace(r, "richternpc", 1);
         this.radius = 12.0;
@@ -90,9 +88,7 @@ class RichterNpc extends en.inter.Npc {
             this.cage = hSprite;
             this._level.lDisp.applyLayerConf(this.cage, "MainBackProps");
             var cage2: HSprite = this.cage;
-            cage2.posChanged = true;
             cage2.x = (this.cx + this.xr) * 24.0;
-            cage2.posChanged = true;
             cage2.y = (this.cy + this.yr) * 24.0;
             this._level.scroller.addChildAt(this.cage, Const.DP_ROOM_MAIN_BACK);
         }
@@ -137,7 +133,7 @@ class RichterNpc extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.CdInst;
+                        var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
                         var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
@@ -154,7 +150,7 @@ class RichterNpc extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.CdInst;
+                        var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
                         var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
@@ -171,7 +167,7 @@ class RichterNpc extends en.inter.Npc {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var get8: tool.Cooldown.CdInst;
+                        var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
                         var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
@@ -188,7 +184,7 @@ class RichterNpc extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.CdInst;
+                        var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
                         var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -214,7 +210,7 @@ class RichterNpc extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.CdInst;
+                        var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
                         var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
@@ -231,7 +227,7 @@ class RichterNpc extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.CdInst;
+                        var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
                         var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
@@ -248,7 +244,7 @@ class RichterNpc extends en.inter.Npc {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var get8: tool.Cooldown.CdInst;
+                        var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
                         var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
@@ -265,7 +261,7 @@ class RichterNpc extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.CdInst;
+                        var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
                         var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -290,7 +286,7 @@ class RichterNpc extends en.inter.Npc {
                     cd2 = this.cd;
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
-                    var get2: tool.Cooldown.CdInst;
+                    var get2: tool.Cooldown.ToolCdInst;
                     get2 = this.cd.fastCheck.get(226492416);
                     var var38: Float = (get2 == null ? 0.0 : get2.frames);
                     cd2._setF(226492416, var38 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -307,7 +303,7 @@ class RichterNpc extends en.inter.Npc {
                     cd4 = this.cd;
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    var get4: tool.Cooldown.CdInst;
+                    var get4: tool.Cooldown.ToolCdInst;
                     get4 = this.cd.fastCheck.get(226492416);
                     var var88: Float = (get4 == null ? 0.0 : get4.frames);
                     cd4._setF(226492416, var88 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
@@ -345,19 +341,6 @@ class RichterNpc extends en.inter.Npc {
         var gameHero: en.Hero = this._level.game.hero;
         var var6: Int = (gameHero == null ? this.dir : ((gameHero.cx + gameHero.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
         this.headFlip = var6 != this.dir;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.npc.RichterNpc.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.headFlip = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

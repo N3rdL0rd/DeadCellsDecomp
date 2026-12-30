@@ -5,8 +5,6 @@ import level.LoreManager;
 import level.Room;
 
 class DoorPrisonner3 extends LoreManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(DoorPrisonner3);
-
     public function new(l: pr.Level, r: Room) {
         super(l, r);
     }
@@ -27,9 +25,5 @@ class DoorPrisonner3 extends LoreManager {
             var loader2 = hxd.Res.get_loader();
             la2.playEvent((cast loader2.loadCache("sfx/cine/step_water_splash.wav", hxd.res.Sound) : hxd.res.Sound), 0.3, null, null);
         }
-    }
-
-    public override function getCLID(): Int {
-        return DoorPrisonner3.__clid;
     }
 }

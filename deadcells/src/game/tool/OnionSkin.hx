@@ -116,15 +116,9 @@ class OnionSkin extends h2d.Bitmap {
             o.dy = 24.0 * (e.dy + e.bdy) * (0.05 + Math.random() * 0.05);
             o.ds = -(0.005 + Math.random() * 0.007);
         }
-        o.posChanged = true;
-        var var160: Float = (e.spr != null ? e.spr.x : (e.cx + e.xr) * 24.0);
-        o.x = var160;
-        o.posChanged = true;
-        var var169: Float = (e.spr != null ? e.spr.y : (e.cy + e.yr) * 24.0);
-        o.y = var169;
-        o.posChanged = true;
+        o.x = (e.spr != null ? e.spr.x : (e.cx + e.xr) * 24.0);
+        o.y = (e.spr != null ? e.spr.y : (e.cy + e.yr) * 24.0);
         o.scaleX = e.spr.scaleX;
-        o.posChanged = true;
         o.scaleY = e.spr.scaleY;
         var hasC: Bool;
         hasC = c != null;
@@ -278,9 +272,7 @@ class OnionSkin extends h2d.Bitmap {
 
     public function offset(ox: Float, oy: Float): Void {
         var skin = this;
-        skin.posChanged = true;
         skin.x += ox;
-        skin.posChanged = true;
         skin.y += oy;
     }
 
@@ -302,13 +294,9 @@ class OnionSkin extends h2d.Bitmap {
         this.alpha = this.curLifeF / this.maxLifeF * this.maxAlpha;
         var var14: Float = 1.0 + this.ds * dt;
         var skin = this;
-        skin.posChanged = true;
         skin.scaleX *= var14;
-        skin.posChanged = true;
         skin.scaleY *= var14;
-        skin.posChanged = true;
         skin.x += this.dx * dt;
-        skin.posChanged = true;
         skin.y += this.dy * dt;
         this.dx *= Math.pow(this.frict, dt);
         this.dy *= Math.pow(this.frict, dt);

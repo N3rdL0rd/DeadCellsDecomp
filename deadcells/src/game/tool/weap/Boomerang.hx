@@ -100,7 +100,7 @@ class Boomerang extends tool.Cooldown.Weapon {
         } else {
             var27 = maxAmmo;
         }
-        item2.ammo = var27;
+        @:bypassAccessor item2.ammo = var27;
     }
 
     public override function get_shootY(): Float {

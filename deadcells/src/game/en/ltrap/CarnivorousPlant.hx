@@ -16,31 +16,22 @@ import shader.NormalMap;
 import tool.Cooldown.__ClosureCtx_11708;
 class CarnivorousPlant extends en.LevelTrap {
     public static var __eclids: Array<Int> = [4550, 41441, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.CarnivorousPlant);
-
-    public var tClose: Float;
-    public var tOpen: Float;
+    @:s public var tClose: Float;
+    @:s public var tOpen: Float;
     public var hitArea: tool.Area;
-    public var fromGardenerBoss: Bool;
-    public var roomSide: Int;
+    public var fromGardenerBoss: Bool = false;
+    public var roomSide: Int = 0;
     public var placedOnGround: Bool;
     public var rootSprite: HSprite;
     public var backSprite: HSprite;
     public var frontSprite: HSprite;
-    public var heroWasInside: Bool;
-    public var plantStretch: Float;
-    public var rootStretch: Float;
-    public var bumpAnimRatio: Float;
-    public var announced: Bool;
+    public var heroWasInside: Bool = false;
+    public var plantStretch: Float = 1.0;
+    public var rootStretch: Float = 1.0;
+    public var bumpAnimRatio: Float = 0.0;
+    public var announced: Bool = false;
 
     public function new(l: pr.Level, x: Int, y: Int, _roomSide: Null<Int>) {
-        this.announced = false;
-        this.bumpAnimRatio = 0.0;
-        this.rootStretch = 1.0;
-        this.plantStretch = 1.0;
-        this.heroWasInside = false;
-        this.roomSide = 0;
-        this.fromGardenerBoss = false;
         super(l, x, y);
         super.disableAllPhysics(true);
         this.hei = 24.0;
@@ -97,9 +88,7 @@ class CarnivorousPlant extends en.LevelTrap {
         (cast spr.addShader(new DirLighted()) : DirLighted);
         var var32: Float = this.cx + this.xr;
         var var37: Float = this.cy + this.yr;
-        spr.posChanged = true;
         spr.x = var32 * 24.0;
-        spr.posChanged = true;
         spr.y = var37 * 24.0;
         nrmTex = null;
         if (nrmTex != null) {
@@ -111,7 +100,6 @@ class CarnivorousPlant extends en.LevelTrap {
             }
         }
         var var54: Float = Math.PI / 8.0 * this.roomSide;
-        spr.posChanged = true;
         spr.rotation += var54;
         return spr;
     };
@@ -127,7 +115,7 @@ class CarnivorousPlant extends en.LevelTrap {
 
     public function syncNormalTextureFor(spr: HSprite, nrmShader: NormalMap): Void {
         if (spr.frameData != null) {
-            nrmShader.texture__ = spr.lib.getNormalMapFromSprite(spr);
+            nrmShader.texture = spr.lib.getNormalMapFromSprite(spr);
         }
     }
 
@@ -204,7 +192,7 @@ class CarnivorousPlant extends en.LevelTrap {
         }
         var bump: Float = -0.5;
         var a: tool.atk.AttackData;
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
             var hitArea2: tool.Area = this.hitArea;
             var var195: Bool;
@@ -651,11 +639,11 @@ class CarnivorousPlant extends en.LevelTrap {
                 var var838: Float = var836 / 1000.0;
                 var fastCheck2: haxe.ds.IntMap<Dynamic> = eCd2.fastCheck;
                 var get5: Dynamic = eCd2.fastCheck.get(var832);
-                var var841: tool.Cooldown.CdInst = get5;
+                var var841: tool.Cooldown.ToolCdInst = get5;
                 if (var841 == null || !(var838 < var841.frames) || !false) {
                     if (var838 <= 0.0 && var841 != null) {
                         if (var841 != null) {
-                            var cdList2: Array<tool.Cooldown.CdInst> = cast eCd2.cdList;
+                            var cdList2: Array<tool.Cooldown.ToolCdInst> = cast eCd2.cdList;
                             eCd2.cdList.remove(var841);
                             var841.frames = 0.0;
                             eCd2.fastCheck.remove(var841.k);
@@ -664,7 +652,7 @@ class CarnivorousPlant extends en.LevelTrap {
                         if (var841 != null) {
                             var841.frames = var838;
                         } else {
-                            cdInst = new tool.Cooldown.CdInst(var832, var838);
+                            cdInst = new tool.Cooldown.ToolCdInst(var832, var838);
                             var fastCheck3: haxe.ds.IntMap<Dynamic> = eCd2.fastCheck;
                             eCd2.fastCheck.set(var832, cdInst);
                             eCd2.cdList.push(cdInst);
@@ -941,7 +929,7 @@ class CarnivorousPlant extends en.LevelTrap {
         var var71: (Void -> Tween) = function(): Tween {
         var var11: ((Float) -> Void);
         var arg0Tw: Tweenie = this.tw;
-        var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(201326592);
+        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(201326592);
         var _tween = arg0Tw.create_(function(): Dynamic { return this.plantStretch; }, function(_setV: Dynamic): Void { this.plantStretch = cast(_setV, Float); }, null, 1.2, TType.TEase, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps * 1000.0);
             return _tween;
     };
@@ -1188,7 +1176,7 @@ class CarnivorousPlant extends en.LevelTrap {
         super.postUpdate();
         var var8: Bool;
         if (!this.announced && this.cd.fastCheck.exists(796917760)) {
-            var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(796917760);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(796917760);
             var var9: Float = (get2 == null ? 0.0 : get2.frames);
             var8 = var9 / this.cd.baseFps <= 0.32;
         } else {
@@ -1242,7 +1230,7 @@ class CarnivorousPlant extends en.LevelTrap {
             }
             frontSprite2.rawTile.dx = var23.x;
             frontSprite2.rawTile.dy = var23.y;
-            frontSprite2.rawTile.innerTex.set_filter(h3d.mat.Filter.Nearest);
+            frontSprite2.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Nearest);
             this.frontSprite.smooth = false;
             var backSprite2: HSprite = this.backSprite;
             var var157: h2d.col.IPoint;
@@ -1287,26 +1275,20 @@ class CarnivorousPlant extends en.LevelTrap {
             }
             backSprite2.rawTile.dx = var157.x;
             backSprite2.rawTile.dy = var157.y;
-            backSprite2.rawTile.innerTex.set_filter(h3d.mat.Filter.Nearest);
+            backSprite2.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Nearest);
             this.backSprite.smooth = false;
             var difform: Float = Math.cos(Math.PI * 3.0 * this.bumpAnimRatio) * this.bumpAnimRatio * 0.3;
             var rootSprite2: HSprite = this.rootSprite;
-            rootSprite2.posChanged = true;
             rootSprite2.scaleX = 1.0;
             var rootSprite3: HSprite = this.rootSprite;
-            rootSprite3.posChanged = true;
             rootSprite3.scaleY = 1.0;
             var backSprite3: HSprite = this.backSprite;
-            backSprite3.posChanged = true;
             backSprite3.scaleX = 1.0 - difform;
             var backSprite4: HSprite = this.backSprite;
-            backSprite4.posChanged = true;
             backSprite4.scaleY = 1.0 + difform;
             var frontSprite3: HSprite = this.frontSprite;
-            frontSprite3.posChanged = true;
             frontSprite3.scaleX = 1.0 - difform;
             var frontSprite4: HSprite = this.frontSprite;
-            frontSprite4.posChanged = true;
             frontSprite4.scaleY = 1.0 + difform;
         } else {
             if (!this.cd.fastCheck.exists(796917760) && !this.cd.fastCheck.exists(201326592)) {
@@ -1354,7 +1336,7 @@ class CarnivorousPlant extends en.LevelTrap {
                 }
                 frontSprite8.rawTile.dx = var501.x;
                 frontSprite8.rawTile.dy = var501.y;
-                frontSprite8.rawTile.innerTex.set_filter(h3d.mat.Filter.Linear);
+                frontSprite8.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
                 this.frontSprite.smooth = true;
                 var backSprite8: HSprite;
                 backSprite8 = this.backSprite;
@@ -1400,15 +1382,13 @@ class CarnivorousPlant extends en.LevelTrap {
                 }
                 backSprite8.rawTile.dx = var595.x;
                 backSprite8.rawTile.dy = var595.y;
-                backSprite8.rawTile.innerTex.set_filter(h3d.mat.Filter.Linear);
+                backSprite8.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Linear);
                 this.backSprite.smooth = true;
                 var rootSprite6: HSprite;
                 rootSprite6 = this.rootSprite;
-                rootSprite6.posChanged = true;
                 rootSprite6.scaleX = 1.0;
                 var rootSprite7: HSprite;
                 rootSprite7 = this.rootSprite;
-                rootSprite7.posChanged = true;
                 rootSprite7.scaleY = 1.0;
                 var ratio: Float;
                 ratio = Math.sin(pr.Game.ME.data.gameTimeS);
@@ -1416,19 +1396,15 @@ class CarnivorousPlant extends en.LevelTrap {
                 stretch = 1.0 + 0.05 * ratio;
                 var backSprite9: HSprite;
                 backSprite9 = this.backSprite;
-                backSprite9.posChanged = true;
                 backSprite9.scaleX = 1.0 / stretch;
                 var backSprite10: HSprite;
                 backSprite10 = this.backSprite;
-                backSprite10.posChanged = true;
                 backSprite10.scaleY = stretch;
                 var frontSprite9: HSprite;
                 frontSprite9 = this.frontSprite;
-                frontSprite9.posChanged = true;
                 frontSprite9.scaleX = 1.0 / stretch;
                 var frontSprite10: HSprite;
                 frontSprite10 = this.frontSprite;
-                frontSprite10.posChanged = true;
                 frontSprite10.scaleY = stretch;
             } else {
                 var frontSprite5: HSprite;
@@ -1475,7 +1451,7 @@ class CarnivorousPlant extends en.LevelTrap {
                 }
                 frontSprite5.rawTile.dx = var289.x;
                 frontSprite5.rawTile.dy = var289.y;
-                frontSprite5.rawTile.innerTex.set_filter(h3d.mat.Filter.Nearest);
+                frontSprite5.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Nearest);
                 this.frontSprite.smooth = false;
                 var backSprite5: HSprite;
                 backSprite5 = this.backSprite;
@@ -1521,31 +1497,25 @@ class CarnivorousPlant extends en.LevelTrap {
                 }
                 backSprite5.rawTile.dx = var383.x;
                 backSprite5.rawTile.dy = var383.y;
-                backSprite5.rawTile.innerTex.set_filter(h3d.mat.Filter.Nearest);
+                backSprite5.rawTile.innerTex.set_filter(h3d.mat.Data.Filter.Nearest);
                 this.backSprite.smooth = false;
                 var rootSprite4: HSprite;
                 rootSprite4 = this.rootSprite;
-                rootSprite4.posChanged = true;
                 rootSprite4.scaleX = 1.0 / this.rootStretch;
                 var rootSprite5: HSprite;
                 rootSprite5 = this.rootSprite;
-                rootSprite5.posChanged = true;
                 rootSprite5.scaleY = this.rootStretch;
                 var backSprite6: HSprite;
                 backSprite6 = this.backSprite;
-                backSprite6.posChanged = true;
                 backSprite6.scaleX = 1.0 / this.plantStretch;
                 var backSprite7: HSprite;
                 backSprite7 = this.backSprite;
-                backSprite7.posChanged = true;
                 backSprite7.scaleY = this.plantStretch;
                 var frontSprite6: HSprite;
                 frontSprite6 = this.frontSprite;
-                frontSprite6.posChanged = true;
                 frontSprite6.scaleX = 1.0 / this.plantStretch;
                 var frontSprite7: HSprite;
                 frontSprite7 = this.frontSprite;
-                frontSprite7.posChanged = true;
                 frontSprite7.scaleY = this.plantStretch;
             }
         }
@@ -1555,72 +1525,7 @@ class CarnivorousPlant extends en.LevelTrap {
         return en.ltrap.CarnivorousPlant.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.ltrap.CarnivorousPlant.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var tClose2: Float = this.tClose;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), tClose2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, tClose2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var tOpen2: Float = this.tOpen;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), tOpen2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, tOpen2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("tClose");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("tOpen");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.CarnivorousPlant.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.fromGardenerBoss = false;
-        this.roomSide = 0;
-        this.heroWasInside = false;
-        this.plantStretch = 1.0;
-        this.rootStretch = 1.0;
-        this.bumpAnimRatio = 0.0;
-        this.announced = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.tClose = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.tOpen = float2;
-    }
-
-    public static function __anon_26690(f: __ClosureCtx_11708): Void {
+    @:generated public static function __anon_26690(f: __ClosureCtx_11708): Void {
         (switch (f) { case __ClosureCtx_11708.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_11708.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_11708.Ctx(_, _, __param): __param; }));
     }
 }

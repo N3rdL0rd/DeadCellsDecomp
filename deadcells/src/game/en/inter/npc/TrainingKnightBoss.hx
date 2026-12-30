@@ -5,8 +5,6 @@ import level.Room;
 import libs.data.GetText;
 class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
     public static var __eclids: Array<Int> = [63310, 15177, 151, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.TrainingKnightBoss);
-
     public function new(lvl: pr.Level, r: Room) {
         super(lvl, r, true);
         super.autoPlace(r, "trainingKnightBoss", -1);
@@ -79,7 +77,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 cd2 = this.cd;
                                 var cd3: tool.Cooldown;
                                 cd3 = this.cd;
-                                var get2: tool.Cooldown.CdInst;
+                                var get2: tool.Cooldown.ToolCdInst;
                                 get2 = this.cd.fastCheck.get(226492416);
                                 var var25: Float = (get2 == null ? 0.0 : get2.frames);
                                 cd2._setF(226492416, var25 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -96,7 +94,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 cd4 = this.cd;
                                 var cd5: tool.Cooldown;
                                 cd5 = this.cd;
-                                var get4: tool.Cooldown.CdInst;
+                                var get4: tool.Cooldown.ToolCdInst;
                                 get4 = this.cd.fastCheck.get(226492416);
                                 var var166: Float = (get4 == null ? 0.0 : get4.frames);
                                 cd4._setF(226492416, var166 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
@@ -113,7 +111,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                                 cd6 = this.cd;
                                 var cd7: tool.Cooldown;
                                 cd7 = this.cd;
-                                var get6: tool.Cooldown.CdInst;
+                                var get6: tool.Cooldown.ToolCdInst;
                                 get6 = this.cd.fastCheck.get(226492416);
                                 var var222: Float = (get6 == null ? 0.0 : get6.frames);
                                 cd6._setF(226492416, var222 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
@@ -130,49 +128,45 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
         return en.inter.npc.TrainingKnightBoss.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.npc.TrainingKnightBoss.__clid;
+    @:generated public static function __anon_26492(): Void {
     }
 
-    public static function __anon_26492(): Void {
+    @:generated public static function __anon_26494(): Void {
     }
 
-    public static function __anon_26494(): Void {
+    @:generated public static function __anon_26495(): Void {
     }
 
-    public static function __anon_26495(): Void {
+    @:generated public static function __anon_26497(): Void {
     }
 
-    public static function __anon_26497(): Void {
+    @:generated public static function __anon_26499(): Void {
     }
 
-    public static function __anon_26499(): Void {
+    @:generated public static function __anon_26501(): Void {
     }
 
-    public static function __anon_26501(): Void {
+    @:generated public static function __anon_26508(): Void {
     }
 
-    public static function __anon_26508(): Void {
+    @:generated public static function __anon_26510(): Void {
     }
 
-    public static function __anon_26510(): Void {
+    @:generated public static function __anon_26511(): Void {
     }
 
-    public static function __anon_26511(): Void {
+    @:generated public static function __anon_26513(): Void {
     }
 
-    public static function __anon_26513(): Void {
+    @:generated public static function __anon_26515(): Void {
     }
 
-    public static function __anon_26515(): Void {
+    @:generated public static function __anon_26517(): Void {
     }
 
-    public static function __anon_26517(): Void {
+    @:generated public static function __anon_26519(): Void {
     }
 
-    public static function __anon_26519(): Void {
-    }
-
-    public static function __anon_26521(): Void {
+    @:generated public static function __anon_26521(): Void {
     }
 }

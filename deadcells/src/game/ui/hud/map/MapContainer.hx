@@ -25,7 +25,7 @@ class CachedBitmap extends h2d.Drawable {
     public var renderDone: Bool;
     public var tile: h2d.Tile;
 
-    public function new(parent: h2d.Object<Dynamic>, width: Int = -1, height: Int = -1) {
+    public function new(parent: h2d.Object, width: Int = -1, height: Int = -1) {
         super(parent);
         this.set_width(width);
         this.set_height(height);
@@ -65,7 +65,7 @@ class CachedBitmap extends h2d.Drawable {
             var th: Int = (this.height < 0 ? scene.height : this.height);
             if (tw != 0 && th != 0) {
                 var tex: h3d.mat.Texture;
-                tex = new h3d.mat.Texture(tw, th, [h3d.mat.TextureFlags.Target], null, null);
+                tex = new h3d.mat.Texture(tw, th, [h3d.mat.Data.TextureFlags.Target], null, null);
                 this.renderDone = false;
                 this.tile = h2d.Tile.fromTexture(tex);
             }
@@ -73,7 +73,7 @@ class CachedBitmap extends h2d.Drawable {
         return this.tile;
     }
 
-    public function syncPosRec(s: h2d.Object<Dynamic>): Void {
+    public function syncPosRec(s: h2d.Object): Void {
         s.calcAbsPos();
         s.posChanged = true;
         for (c in s.children) {
@@ -106,7 +106,7 @@ class CachedBitmap extends h2d.Drawable {
             this.matD = 1.0;
             this.absX = 0.0;
             this.absY = 0.0;
-            var c: h2d.Object<Dynamic> = null;
+            var c: h2d.Object = null;
             for (c_it in this.children) {
                 c = c_it;
                 this.syncPosRec(c);

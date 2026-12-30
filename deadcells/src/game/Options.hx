@@ -1192,7 +1192,7 @@ class Options {
     }
 
     public function get_musicKind(): String {
-        var varArr2_1210 = (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }>);
+        var varArr2_1210 = (cast (cast (Data.musicPack.all)) : Array<{ var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }>);
         var varI2_1210: Int = 0;
         while (true) {
             if (varI2_1210 >= varArr2_1210.length) break;
@@ -1246,7 +1246,7 @@ class Options {
     }
 
     public function set_musicKind(value: String): String {
-        this.musicFolder = (cast Data.musicPack.byId.get(value) : { var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; }).folderName;
+        this.musicFolder = (cast Data.musicPack.byId.get(value) : { var description: String; var dlc: String; var folderName: String; var id: String; var name: String; var tile: Rows.ItemRowIcon; }).folderName;
         return value;
     }
 
@@ -1300,19 +1300,20 @@ class Options {
         }
         hxd.Window.getInstance().set_vsync(this.vsync == true);
         var var10: Int = this.displayMode;
+        var mode: sdl.Window.DisplayMode = cast var10;
         switch (var10) {
             case 0, 2:
 #if deadcells_windows
-                var10 = 2;
+                mode = sdl.Window.DisplayMode.Borderless;
 #else
-                var10 = 1;
+                mode = sdl.Window.DisplayMode.Fullscreen;
 #end
             case 1:
-                var10 = 1;
+                mode = sdl.Window.DisplayMode.Fullscreen;
             case 3:
-                var10 = 3;
+                mode = sdl.Window.DisplayMode.FullscreenResize;
         }
-        hxd.Window.getInstance().fullScreenMode = var10;
+        hxd.Window.getInstance().fullScreenMode = mode;
         h3d.Engine.CURRENT.set_fullScreen(this.displayMode != 0);
         ControlIcon.syncAll();
         if (TitleScreen.ME != null) {
@@ -1979,19 +1980,19 @@ class Options {
                 if (this.doOverrideBrutalityColor) {
                     return this.overrideBrutalityColor;
                 }
-                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color;
+                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
             case "Survival":
                 if (this.doOverrideSurvivalColor) {
                     return this.overrideSurvivalColor;
                 }
-                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color;
+                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
             case "Tactic":
                 if (this.doOverrideTacticColor) {
                     return this.overrideTacticColor;
                 }
-                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color;
+                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
             default:
-                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }).color;
+                return (cast Data.tier.byId.get(tierKind) : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
         }
     }
 

@@ -5,11 +5,10 @@ import level.LevelMap;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 class CollectorEnergyBall extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.collector.CollectorEnergyBall);
-    public static var __eclids: Array<Int> = [48156, 38538];
+    @:generated public static var __eclids: Array<Int> = [48156, 38538];
 
     public var coll: en.mob.boss.Collector;
-    public var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var inf: Rows.MobSkillRow;
     public var inWall: Bool;
 
     public function new(coll: en.mob.boss.Collector, cx: Int, cy: Int) {
@@ -36,10 +35,8 @@ class CollectorEnergyBall extends Entity {
         super.initSprite(fxCollector, "fxEnergyBall", 0.5, 0.5, null, null, null, null);
         this.spr.get_anim().play("fxEnergyBall", null, null).loop(null);
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.scaleX = 0.0;
         var spr3: HSprite = this.spr;
-        spr3.posChanged = true;
         spr3.scaleY = 0.0;
         super.set_easeSpritePos(true);
     }
@@ -108,17 +105,11 @@ class CollectorEnergyBall extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
-        var var4: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        spr2.y = var4 - this.radius;
+        spr2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - this.radius;
         if (this.cd._hasSetF(597688320, 0.1 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16773012, 0.3, 0.2);
         }
         this._level.fx.tailLine(this, 16773012, 0.8, 1.0, cast 1);
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.boss.collector.CollectorEnergyBall.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

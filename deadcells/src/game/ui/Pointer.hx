@@ -79,9 +79,7 @@ class Pointer extends Process {
         var var41: Array<Float> = [cast(var34, Float) + var86, var90, var94, 0.0, var86, cast(var34, Float) + var90, var94, 0.0, var86, var90, cast(var34, Float) + var94, 0.0, 0.0, 0.0, 0.0, 1.0];
         this.arrow.set_colorMatrix(h3d.Matrix.L(var41));
         var arrow2: HSprite = this.arrow;
-        arrow2.posChanged = true;
         arrow2.scaleX = 2.0;
-        arrow2.posChanged = true;
         arrow2.scaleY = 2.0;
         this.root.alpha = 0.0;
         var h: Entity = this.getPlayerEntity();
@@ -131,19 +129,15 @@ class Pointer extends Process {
 
     public override function update(): Void {
         inline function setX(o: Text, v: Float): Void {
-            o.posChanged = true;
             o.x = v;
         }
         inline function setArrowX(o: HSprite, v: Float): Void {
-            o.posChanged = true;
             o.x = v;
         }
         inline function setY(o: Text, v: Float): Void {
-            o.posChanged = true;
             o.y = v;
         }
         inline function setArrowY(o: HSprite, v: Float): Void {
-            o.posChanged = true;
             o.y = v;
         }
         super.update();
@@ -211,7 +205,6 @@ class Pointer extends Process {
             this.x += ((fx + Math.cos(a) * d - this.x) * spd);
             this.y += (fy + Math.sin(a) * d - this.y) * spd;
             var arrow2: HSprite = this.arrow;
-            arrow2.posChanged = true;
             arrow2.rotation = a;
         } else {
             var spd: Float = 0.3;
@@ -219,13 +212,10 @@ class Pointer extends Process {
             this.x += (tx - Math.cos(a) * 200.0 - this.x) * spd;
             this.y += (ty - Math.sin(a) * 200.0 - this.y) * spd;
             var arrow3: HSprite = this.arrow;
-            arrow3.posChanged = true;
             arrow3.rotation = a;
         }
         var root2: h2d.Layers = this.root;
-        root2.posChanged = true;
         root2.x = this.x;
-        root2.posChanged = true;
         root2.y = this.y;
         setArrowX(this.arrow, Math.cos(this.arrow.rotation) * ({ var v: Float = 12.0 * Math.cos(this.ftime * 0.2); v < 0.0 ? -v : v; }));
         setArrowY(this.arrow, Math.sin(this.arrow.rotation) * ({ var v: Float = 12.0 * Math.cos(this.ftime * 0.2); v < 0.0 ? -v : v; }));

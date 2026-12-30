@@ -13,14 +13,13 @@ import libs.misc.Tweenie.Tween;
 import shader.NormalMap;
 import shader.Stone;
 class MobStatue extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.MobStatue);
-    public static var __eclids: Array<Int> = [52764, 38538];
+    @:generated public static var __eclids: Array<Int> = [52764, 38538];
 
-    public var lMob: Pkg_level_LevelTypes_Mob;
-    public var cont: Float;
-    public var brig: Float;
-    public var isReleased: Bool;
-    public var canBeReleased: Bool;
+    @:s public var lMob: Pkg_level_LevelTypes_Mob;
+    @:s public var cont: Float;
+    @:s public var brig: Float;
+    @:s public var isReleased: Bool;
+    @:s public var canBeReleased: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, lMob: Pkg_level_LevelTypes_Mob) {
         super(lvl, x, y);
@@ -44,7 +43,7 @@ class MobStatue extends Entity {
         if (this.onDirChange != null && this.dir != var70) {
             this.onDirChange(var70);
         }
-        this.dir = var70;
+        @:bypassAccessor this.dir = var70;
         this.spr = Assets.getSprMob(this.lMob.kind, false);
         if (this.spr == null) {
             throw this.lMob.kind + " is not handled for MobStatue";
@@ -314,7 +313,7 @@ class MobStatue extends Entity {
         if (attachMob2.onDirChange != null && attachMob2.dir != var45) {
             attachMob2.onDirChange(var45);
         }
-        attachMob2.dir = var45;
+        @:bypassAccessor attachMob2.dir = var45;
         attachMob2.hidden = false;
         attachMob2.enableRepelling();
         attachMob2.visible = true;
@@ -325,101 +324,19 @@ class MobStatue extends Entity {
     }, 0, null);
     }
 
-    public override function getCLID(): Int {
-        return en.inter.MobStatue.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.lMob);
-        var cont2: Float = this.cont;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), cont2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, cont2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var brig2: Float = this.brig;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), brig2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, brig2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var var60: Int = (this.isReleased ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out4.b);
-        var pos2: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos2 + 1;
-        b2[pos2] = var60;
-        var var70: Int = (this.canBeReleased ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out5.b);
-        var pos3: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos3 + 1;
-        b3[pos3] = var70;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("lMob");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("level.Mob"));
-        schema.fieldsNames.push("cont");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("brig");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("isReleased");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("canBeReleased");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.MobStatue.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.lMob = (cast __ctx.getRef(Pkg_level_LevelTypes_Mob, Pkg_level_LevelTypes_Mob.__clid) : Pkg_level_LevelTypes_Mob);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.cont = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.brig = float2;
-        this.isReleased = __ctx.input.get(__ctx.inPos++) != 0;
-        this.canBeReleased = __ctx.input.get(__ctx.inPos++) != 0;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.MobStatue.__eclids;
     }
 
-    public static function __anon_24217(): Void {
+    @:generated public static function __anon_24217(): Void {
     }
 
-    public static function __anon_24219(): Void {
+    @:generated public static function __anon_24219(): Void {
     }
 
-    public static function __anon_24221(): Void {
+    @:generated public static function __anon_24221(): Void {
     }
 
-    public static function __anon_24222(): Void {
+    @:generated public static function __anon_24222(): Void {
     }
 }

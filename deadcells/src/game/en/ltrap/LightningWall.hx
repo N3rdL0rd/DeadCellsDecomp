@@ -17,22 +17,17 @@ enum __ClosureCtx_11771 {
 
 class LightningWall extends en.LevelTrap {
     public static var __eclids: Array<Int> = [27514, 41441, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.LightningWall);
-
-    public var isVertical: Bool;
-    public var rot: Int;
-    public var len: Int;
+    @:s public var isVertical: Bool;
+    @:s public var rot: Int;
+    @:s public var len: Int;
     public var endBallX: Float;
     public var endBallY: Float;
     public var endBall: HSprite;
-    public var lightningMainColor: Int;
-    public var lightningSecColor: Int;
-    public var soundEvent: Event;
+    public var lightningMainColor: Int = 54015;
+    public var lightningSecColor: Int = 10114219;
+    public var soundEvent: Event = null;
 
     public function new(lvl: pr.Level, x: Int, y: Int, custId: String) {
-        this.soundEvent = null;
-        this.lightningSecColor = 10114219;
-        this.lightningMainColor = 54015;
         super(lvl, x, y);
         this.radius = 14.399999999999999;
         this.hei = 24.0;
@@ -146,7 +141,7 @@ class LightningWall extends en.LevelTrap {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         var invert: Bool = this.rot == 0 || this.rot == 3;
@@ -160,7 +155,6 @@ class LightningWall extends en.LevelTrap {
         var var13: Null<Float> = (invert ? cast 0 : cast 1);
         super.initSprite(assetsGameElements, var11, var13, 0.5, Const.DP_FOREGROUND, null, null, null);
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation = ang;
         var var43: Null<Int> = 0;
         var var45: Null<Float> = (invert ? 1.0 : 0.0);
@@ -188,7 +182,6 @@ class LightningWall extends en.LevelTrap {
         }
         this.endBall = hSprite;
         var endBall2: HSprite = this.endBall;
-        endBall2.posChanged = true;
         endBall2.rotation = ang;
         this._level.scroller.addChildAt(this.endBall, this.curLayer);
         var var30: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
@@ -219,9 +212,7 @@ class LightningWall extends en.LevelTrap {
         this.endBallX = this.getEndX();
         this.endBallY = this.getEndY();
         var endBall2: HSprite = this.endBall;
-        endBall2.posChanged = true;
         endBall2.x = this.endBallX;
-        endBall2.posChanged = true;
         endBall2.y = this.endBallY;
         this.initSfx();
     }
@@ -381,7 +372,6 @@ class LightningWall extends en.LevelTrap {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.y -= this.hei * 0.5;
         this.updateLightning();
     }
@@ -397,7 +387,7 @@ class LightningWall extends en.LevelTrap {
         }
         var var132: Bool;
         if (this.cd.fastCheck.exists(134217728)) {
-            var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(134217728);
+            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(134217728);
             var var124: Float = get3 == null ? 0.0 : get3.frames;
             var132 = var124 / this.cd.baseFps <= (cast 0) * 0.5;
         } else {
@@ -752,115 +742,10 @@ class LightningWall extends en.LevelTrap {
         return en.ltrap.LightningWall.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.ltrap.LightningWall.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isVertical ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var rot2: Int = this.rot;
-        if (rot2 >= 0 && rot2 < 128) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = rot2;
-        } else {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out4.b);
-            var pos4: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos4 + 1;
-            b4[pos4] = 128;
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                (@:privateAccess out5.__expand(0));
-            }
-            (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), rot2);
-            @:privateAccess out5.pos += 4;
-        }
-        var len2: Int = this.len;
-        if (len2 >= 0 && len2 < 128) {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = len2;
-        } else {
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out7.b);
-            var pos6: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos6 + 1;
-            b6[pos6] = 128;
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                (@:privateAccess out8.__expand(0));
-            }
-            (@:privateAccess out8.b).setI32((@:privateAccess out8.pos), len2);
-            @:privateAccess out8.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isVertical");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("rot");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("len");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.LightningWall.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.lightningMainColor = 54015;
-        this.lightningSecColor = 10114219;
-        this.soundEvent = null;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isVertical = __ctx.input.get(__ctx.inPos++) != 0;
-        var var16: Int = __ctx.input.get(__ctx.inPos++);
-        if (var16 == 128) {
-            var16 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.rot = var16;
-        var var27: Int = __ctx.input.get(__ctx.inPos++);
-        if (var27 == 128) {
-            var27 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.len = var27;
-    }
-
     public dynamic function onRotSet(lastRot: Int): Void {
     }
 
-    public static function __anon_26767(soundX: __ClosureCtx_11771, soundY: hxd.snd.Channel): Void {
+    @:generated public static function __anon_26767(soundX: __ClosureCtx_11771, soundY: hxd.snd.Channel): Void {
         var gameHero: en.Hero = (switch (soundX) { case __ClosureCtx_11771.Ctx(_, _, __param): __param; })._level.game.hero;
         var var20: Float = (gameHero.cx + gameHero.xr) * 24.0;
         var gameHero2: en.Hero = (switch (soundX) { case __ClosureCtx_11771.Ctx(_, _, __param): __param; })._level.game.hero;

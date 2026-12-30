@@ -13,8 +13,7 @@ import ui.Tooltip;
 import ui.icon.Icon;
 
 class VaniaAltar extends en.inter.ItemAltar {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.VaniaAltar);
-    public static var __eclids: Array<Int> = [40749, 56468, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [40749, 56468, 47977, 38538];
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem) {
         super(lvl, x, y, i);
@@ -88,17 +87,11 @@ class VaniaAltar extends en.inter.ItemAltar {
         super.postUpdate();
         if (this.icon != null) {
             var icon2: Icon = this.icon;
-            icon2.posChanged = true;
             icon2.x = (this.cx + this.xr) * 24.0;
             var icon3: Icon = this.icon;
             var var9: Float = super.get_headY() + 8.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 20.0) * 2.0;
-            icon3.posChanged = true;
             icon3.y = var9;
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.VaniaAltar.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

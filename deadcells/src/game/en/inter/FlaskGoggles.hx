@@ -13,26 +13,16 @@ import ui.FlaskGogglesUI;
 
 class FlaskGoggles extends en.Interactive {
     public static var __eclids: Array<Int> = [42140, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.FlaskGoggles);
-
-    public var isActivated: Bool;
-    public var price: Int;
-    public var camSpeed: Float;
-    public var paddings: haxe.ds.EnumValueMap<Dynamic,Int>;
-    public var flaskMarkers: Array<Marker>;
+    @:s public var isActivated: Bool;
+    public var price: Int = 1;
+    public var camSpeed: Float = 5.0;
+    public var paddings: Map<Direction,Int> = [Direction.Left => 3, Direction.Right => 3, Direction.Up => 0, Direction.Down => 2];
+    @:s public var flaskMarkers: Array<Marker>;
     public var camBounds: tool.Area;
     public var ui: FlaskGogglesUI;
     public var controller: tool.Controller.ControllerAccess;
 
     public function new(lvl: pr.Level, x: Int, y: Int, markers: Array<Marker>) {
-        var enumValueMap: haxe.ds.EnumValueMap<Dynamic,Int> = new haxe.ds.EnumValueMap<Dynamic,Int>();
-        enumValueMap.set(Direction.Left, 3);
-        enumValueMap.set(Direction.Right, 3);
-        enumValueMap.set(Direction.Up, 0);
-        enumValueMap.set(Direction.Down, 2);
-        this.paddings = enumValueMap;
-        this.camSpeed = 5.0;
-        this.price = 1;
         super(lvl, x, y);
         this.hei = 31.200000000000003;
         this.isActivated = false;
@@ -333,122 +323,12 @@ class FlaskGoggles extends en.Interactive {
         return en.inter.FlaskGoggles.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.FlaskGoggles.__clid;
+    @:generated public static function __anon_23774(): Void {
     }
 
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isActivated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var flaskMarkers2: Array<Marker> = cast this.flaskMarkers;
-        if (flaskMarkers2 == null) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 0;
-        } else {
-            var var30: Int = flaskMarkers2.length + 1;
-            if (var30 >= 0 && var30 < 128) {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = var30;
-            } else {
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                var b5: hl.Bytes;
-                b5 = (@:privateAccess out5.b);
-                var pos5: Int;
-                pos5 = (@:privateAccess out5.pos);
-                @:privateAccess out5.pos = pos5 + 1;
-                b5[pos5] = 128;
-                var out6: haxe.io.BytesBuffer;
-                out6 = __ctx.out;
-                if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-                    (@:privateAccess out6.__expand(0));
-                }
-                (@:privateAccess out6.b).setI32((@:privateAccess out6.pos), var30);
-                @:privateAccess out6.pos += 4;
-            }
-            for (var11 in flaskMarkers2) {
-                __ctx.addKnownRef(var11);
-            }
-        }
+    @:generated public static function __anon_23775(): Void {
     }
 
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isActivated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("flaskMarkers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("level.Marker") : Dynamic)));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.FlaskGoggles.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.price = 1;
-        this.camSpeed = 5.0;
-        var enumValueMap: haxe.ds.EnumValueMap<Dynamic,Int> = new haxe.ds.EnumValueMap<Dynamic,Int>();
-        enumValueMap.set(Direction.Left, 3);
-        enumValueMap.set(Direction.Right, 3);
-        enumValueMap.set(Direction.Up, 0);
-        enumValueMap.set(Direction.Down, 2);
-        this.paddings = enumValueMap;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isActivated = __ctx.input.get(__ctx.inPos++) != 0;
-        var var26: Int = __ctx.input.get(__ctx.inPos++);
-        if (var26 == 128) {
-            var26 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var9: Array<Marker>;
-        if (var26 == 0) {
-            var9 = null;
-        } else {
-            var9 = ([] : Array<Marker>);
-            var var37: Int = var26 - 1;
-            for (var12 in 0...var37) {
-                var e0: Marker;
-                e0 = (cast __ctx.getRef(Marker, Marker.__clid) : Marker);
-                var9[var12] = e0;
-            }
-        }
-        this.flaskMarkers = var9;
-    }
-
-    public static function __anon_23774(): Void {
-    }
-
-    public static function __anon_23775(): Void {
-    }
-
-    public static function __anon_23777(): Void {
+    @:generated public static function __anon_23777(): Void {
     }
 }

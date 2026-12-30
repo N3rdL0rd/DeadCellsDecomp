@@ -9,14 +9,13 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import tool.Cooldown.__ClosureCtx_12588;
 class BootlegSwordsman extends en.mob.BootlegBase {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BootlegSwordsman);
-    public static var __eclids: Array<Int> = [25270, 16926, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [25270, 16926, 32068, 38538];
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool) {
         super(lvl, x, y, "BootlegSwordsman", dmgTier, lifeTier, reveal);
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.BootlegSwordsman {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, reveal: Bool): en.mob.BootlegSwordsman {
         var e: en.mob.BootlegSwordsman = new en.mob.BootlegSwordsman(lvl, x, y, dmgTier, lifeTier, reveal);
         e.init();
         return e;
@@ -116,7 +115,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
     public override function initSkills(): Void {
         super.initSkills();
         var initMeleeAttack: ((String, String, String) -> tool.skill.OldMobSkill) = function(name: String, fxName: String, queueAttackName: String): tool.skill.OldMobSkill {
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = this.getOldSkillInfos(name);
+        var inf: Rows.MobSkillRow = this.getOldSkillInfos(name);
         var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
         atk.fxStartFrame = Std.int(cast(inf.props.delay, Float));
         atk.addFrontCircle(inf.radius, false, null);
@@ -160,7 +159,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         var swordAttackA: tool.skill.OldMobSkill = initMeleeAttack("swordAttackA", "fxSaberA", "swordAttackB");
         swordAttackA.canUse = () -> this.cd.fastCheck.exists(1893728256);
         var swordAttackB: tool.skill.OldMobSkill = initMeleeAttack("swordAttackB", "fxSaberB", null);
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("roll");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("roll");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, 2.0, null, null, null);
         atk.dynOnChargeComplete = () -> {
@@ -232,15 +231,11 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.mob.BootlegSwordsman.__clid;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.BootlegSwordsman.__eclids;
     }
 
-    public static function __anon_27622(arg0: __ClosureCtx_12588, inf: Entity): Void {
+    @:generated public static function __anon_27622(arg0: __ClosureCtx_12588, inf: Entity): Void {
         tool.atk.AttackUtils.createFromMobAndHit((switch (arg0) { case __ClosureCtx_12588.Ctx(__param, _): __param; }), (switch (arg0) { case __ClosureCtx_12588.Ctx(_, __param): __param; }).power, null, inf);
     }
 }

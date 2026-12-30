@@ -43,12 +43,14 @@ class DoubleHero extends GameCinematic {
         var kingSkin: en.KingSkin = new en.KingSkin(pr.Game.ME.curLevel, throne.cx, throne.cy);
         kingSkin.init();
         this.king = kingSkin;
+        {
         var king3: en.KingSkin = this.king;
         var kingDir: Int = -1;
         if (king3.onDirChange != null && king3.dir != kingDir) {
             king3.onDirChange(kingDir);
         }
-        king3.dir = kingDir;
+        @:bypassAccessor king3.dir = kingDir;
+        }
         this.king.collisionMode = CollisionMode.None;
         this.king.hasGravity = false;
         this.king.setPosPixel(((throne.spr != null ? throne.spr.x : (throne.cx + throne.xr) * 24.0)) - 12.0 + 10.0, ((throne.spr != null ? throne.spr.y : (throne.cy + throne.yr) * 24.0)) - 24.0 - 6.0);
@@ -105,9 +107,9 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function() {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         var var17: Float = (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 24.0;
-        curLevelViewport.x = curLevelViewport.tx = (throne.cx + throne.xr) * 24.0 + 384.0;
+        @:bypassAccessor curLevelViewport.x = curLevelViewport.tx = (throne.cx + throne.xr) * 24.0 + 384.0;
         curLevelViewport.ty = var17;
-        curLevelViewport.y = var17;
+        @:bypassAccessor curLevelViewport.y = var17;
         curLevelViewport.dx = curLevelViewport.dy = 0.0;
         curLevelViewport.updateRealPos();
         curLevelViewport.oldRealX = curLevelViewport.realX;
@@ -222,7 +224,7 @@ class DoubleHero extends GameCinematic {
         var var2: Null<Int> = 1;
         var var5: Null<Bool> = true;
         var __dcNs: Null<Bool> = null;
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         if (var5 == null) {
             var5 = false;
         }
@@ -251,9 +253,9 @@ class DoubleHero extends GameCinematic {
         var spitX: Float = (throne.cx + throne.xr) * 24.0 - 62.400000000000006;
         var spitY: Float = ((throne.cy + throne.yr) * 24.0 - throne.hei * 0.5) - 38.400000000000006;
         spit[0].posChanged = true;
-        spit[0].x = spitX;
+        @:bypassAccessor spit[0].x = spitX;
         spit[0].posChanged = true;
-        spit[0].y = spitY;
+        @:bypassAccessor spit[0].y = spitY;
     }, 0, null);
         this.cm.__add(function(): Void {
         var lAudio = pr.Game.ME.curLevel.lAudio;
@@ -432,7 +434,7 @@ class DoubleHero extends GameCinematic {
         if (arg0Hero.onDirChange != null && arg0Hero.dir != var8) {
             arg0Hero.onDirChange(var8);
         }
-        arg0Hero.dir = var8;
+        @:bypassAccessor arg0Hero.dir = var8;
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("idleWineRetreat", null, null).play("wineRetreat", 99999, true);
@@ -443,7 +445,7 @@ class DoubleHero extends GameCinematic {
         if (arg0King.onDirChange != null && arg0King.dir != var8) {
             arg0King.onDirChange(var8);
         }
-        arg0King.dir = var8;
+        @:bypassAccessor arg0King.dir = var8;
     }, 0, null);
         this.cm.__add(function(): Void {
         this.king.spr.get_anim().play("idleWineRetreat", null, null).onEnd(() -> this.cm.signal("next")).play("wineRetreat", 99999, true);
@@ -462,7 +464,7 @@ class DoubleHero extends GameCinematic {
         if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
             arg0Hero.onDirChange(1);
         }
-        arg0Hero.dir = 1;
+        @:bypassAccessor arg0Hero.dir = 1;
     });
     
         }, 300, null);
@@ -477,7 +479,7 @@ class DoubleHero extends GameCinematic {
         if (arg0King.onDirChange != null && arg0King.dir != -1) {
             arg0King.onDirChange(-1);
         }
-        arg0King.dir = -1;
+        @:bypassAccessor arg0King.dir = -1;
     });
     
         }, 300, null);
@@ -532,8 +534,8 @@ class DoubleHero extends GameCinematic {
         }, 0, null);
         this.cm.__add(() -> {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        curLevelViewport.x = curLevelViewport.tx = previousVX;
-        curLevelViewport.y = curLevelViewport.ty = previousVY + 48.0;
+        @:bypassAccessor curLevelViewport.x = curLevelViewport.tx = previousVX;
+        @:bypassAccessor curLevelViewport.y = curLevelViewport.ty = previousVY + 48.0;
         curLevelViewport.dx = curLevelViewport.dy = 0.0;
         curLevelViewport.updateRealPos();
         curLevelViewport.oldRealX = curLevelViewport.realX;
@@ -614,7 +616,7 @@ class DoubleHero extends GameCinematic {
         var xr: Null<Float> = 0.5;
         var yr: Null<Float> = 0.5;
         var smooth: Null<Bool> = null;
-        var parent: h2d.Object<Dynamic> = null;
+        var parent: h2d.Object = null;
         if (yr == null) {
             yr = 0.0;
         }
@@ -649,14 +651,12 @@ class DoubleHero extends GameCinematic {
             return this.logo.scaleX;
         }, function(_setV: Dynamic): Void {
             var arg0Logo: HSprite = this.logo;
-            arg0Logo.posChanged = true;
             arg0Logo.scaleX = cast(_setV, Float);
         }, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
         _tween = this.tw.create_(function(): Dynamic {
             return this.logo.scaleY;
         }, function(_setV: Dynamic): Void {
             var arg0Logo: HSprite = this.logo;
-            arg0Logo.posChanged = true;
             arg0Logo.scaleY = cast(_setV, Float);
         }, Main.ME.pixelScale * 1.5 * 0.5, Main.ME.pixelScale * 0.98 * 0.5, TType.TBurnOut, 200.0);
         this.delayer.addS(null, function(): Void {
@@ -664,14 +664,12 @@ class DoubleHero extends GameCinematic {
                 return this.logo.scaleX;
             }, function(_setV: Dynamic): Void {
                 var arg0Logo: HSprite = this.logo;
-                arg0Logo.posChanged = true;
                 arg0Logo.scaleX = cast(_setV, Float);
             }, null, Main.ME.pixelScale * 0.5, null, 50.0);
             _tween2 = this.tw.create_(function(): Dynamic {
                 return this.logo.scaleY;
             }, function(_setV: Dynamic): Void {
                 var arg0Logo: HSprite = this.logo;
-                arg0Logo.posChanged = true;
                 arg0Logo.scaleY = cast(_setV, Float);
             }, null, Main.ME.pixelScale * 0.5, null, 50.0);
         }, 0.21);
@@ -708,16 +706,12 @@ class DoubleHero extends GameCinematic {
         if (this.logo != null) {
             var logo: HSprite = this.logo;
             var var55: Float = Main.ME.pixelScale * 0.5;
-            logo.posChanged = true;
             logo.scaleX = var55;
-            logo.posChanged = true;
             logo.scaleY = var55;
             logo = this.logo;
             var var62: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var67: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            logo.posChanged = true;
             logo.x = var62 >> 1;
-            logo.posChanged = true;
             logo.y = var67 >> 1;
         }
     }

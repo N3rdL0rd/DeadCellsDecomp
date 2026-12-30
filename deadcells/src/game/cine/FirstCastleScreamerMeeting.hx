@@ -135,7 +135,7 @@ class FirstCastleScreamerMeeting extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
         this.onDisposeCb = function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.mob.unlockAi();
         var arg0Mob: en.mob.Screamer = this.mob;
         var cd2: tool.Cooldown = arg0Mob.cd;

@@ -26,14 +26,14 @@ class GridSelector extends Process {
     public var boxScroller: UIBox;
     public var sliderScroller: HSprite;
     public var fbItems: FlowBox;
-    public var wrapperItem: h2d.Object<Dynamic>;
+    public var wrapperItem: h2d.Object;
     public var entries: Array<{ var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }>;
     public var sections: Array<{ var cy: Int; var f: h2d.Flow; var firstIndex: Int; var idx: Int; }>;
     public var hei: Int;
     public var sectionIdx: Int;
     public var curX: Int;
     public var curY: Int;
-    public var selectionSG: h2d.TileGroup.ScaleGrid;
+    public var selectionSG: h2d.ScaleGrid;
     public var rightFlow: h2d.Flow;
     public var scrollTweenTime: Float;
     public var disableNextScrollTween: Bool;
@@ -55,23 +55,23 @@ class GridSelector extends Process {
         super.createRootInLayers(this.parent.root, Const.ROOT_DP_MENU);
         this.setControlLabel();
         this.mainFlow = new h2d.Flow(this.root);
-        this.mainFlow.set_verticalAlign(h2d.FlowAlign.Middle);
-        this.mainFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.mainFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        this.mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         var mainFlow3: h2d.Flow = this.mainFlow;
         var mainFlow2: h2d.Flow = this.mainFlow;
         var sp: Float = this.get_pixelScale() * 8.0;
         mainFlow3.set_horizontalSpacing(mainFlow2.set_verticalSpacing(Std.int(sp)));
         this.title = new Text(null, false, true);
         this.title.set_text(this.getTitleText());
-        this.title.set_textAlign(h2d.Align.Center);
+        this.title.set_textAlign(h2d.Text.Align.Center);
         this.root.addChildAt(this.title, 1);
         this.fbItems = FlowBox.createBoxValidation(null, cast 5, cast 5);
         this.mainFlow.addChild(this.fbItems);
         this.mask = new h2d.Mask(0, 0, null);
         this.fbItems.addChild(this.mask);
-        this.wrapperItem = new h2d.Object<Dynamic>(null);
+        this.wrapperItem = new h2d.Object(null);
         this.mask.addChild(this.wrapperItem);
-        this.selectionSG = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
+        this.selectionSG = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.mask.addChild(this.selectionSG);
         this.inter = new h2d.Interactive(this.mask.width, this.mask.height, this.mask, null);
         this.inter.propagateEvents = true;
@@ -96,7 +96,7 @@ class GridSelector extends Process {
         var var51: Null<Float> = 0.5;
         var var52: Null<Float> = 0.5;
         var zzSmooth0: Null<Bool> = null;
-        var mask2: h2d.Object<Dynamic> = this.mask;
+        var mask2: h2d.Object = this.mask;
         if (var52 == null) {
             var52 = 0.0;
         }
@@ -156,11 +156,11 @@ class GridSelector extends Process {
         return false;
     }
 
-    public function getIconBmp(i: Int, p: h2d.Object<Dynamic>): h2d.Object<Dynamic> {
+    public function getIconBmp(i: Int, p: h2d.Object): h2d.Object {
         return new h2d.Bitmap(h2d.Tile.fromColor(16777215, this.get_entryWid(), this.get_entryHei(), null, null), p);
     }
 
-    public function getLockSprite(p: h2d.Object<Dynamic>, i: Null<Int>): h2d.Object<Dynamic> {
+    public function getLockSprite(p: h2d.Object, i: Null<Int>): h2d.Object {
         var zzSmooth1: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "locked", 0, null);
         if (p != null) {
@@ -228,9 +228,7 @@ class GridSelector extends Process {
         text.set_text(sectionName);
         f.onBeforeReflow = () -> {
         var pixelScale: Float = this.get_pixelScale();
-        text.posChanged = true;
         text.scaleX = pixelScale;
-        text.posChanged = true;
         text.scaleY = pixelScale;
         return;
     };
@@ -241,14 +239,12 @@ class GridSelector extends Process {
         this.hei = cy + 1;
         var f = new h2d.Flow(this.wrapperItem);
         var isLocked = this.isEntryLocked(i);
-        var bmp: h2d.Object<Dynamic> = isLocked ? this.getLockSprite(f, i) : this.getIconBmp(i, f);
+        var bmp: h2d.Object = isLocked ? this.getLockSprite(f, i) : this.getIconBmp(i, f);
         var entry: { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; } = { f: f, i: i, cx: cx, cy: cy, isLocked: isLocked, sectionIdx: sectionIdx };
         this.entries.push(entry);
         f.onBeforeReflow = function() {
             var pixelScale: Float = this.get_pixelScale();
-            bmp.posChanged = true;
             bmp.scaleX = pixelScale;
-            bmp.posChanged = true;
             bmp.scaleY = pixelScale;
         };
         var inter: h2d.Interactive = new h2d.Interactive(this.get_entryWid(), this.get_entryHei(), bmp, null);
@@ -363,12 +359,12 @@ class GridSelector extends Process {
         if (scroll) {
             this.updateScrollingBox();
         }
-        var selectionSG2: h2d.TileGroup.ScaleGrid = this.selectionSG;
+        var selectionSG2: h2d.ScaleGrid = this.selectionSG;
         var outerWidth: Int = this.getEntryAt(this.curX, this.curY).f.get_outerWidth();
         var var21: Int = Std.int(this.get_pixelScale() * 10.0);
         var pixelScale: Float = this.get_pixelScale();
         selectionSG2.set_width(Std.int((outerWidth + var21) / pixelScale));
-        var selectionSG3: h2d.TileGroup.ScaleGrid = this.selectionSG;
+        var selectionSG3: h2d.ScaleGrid = this.selectionSG;
         var outerHeight: Int = this.getEntryAt(this.curX, this.curY).f.get_outerHeight();
         var var25: Int = Std.int(this.get_pixelScale() * 10.0);
         var pixelScale2: Float = this.get_pixelScale();
@@ -405,8 +401,7 @@ class GridSelector extends Process {
         
 
         var _tween: Tween = Tweenie.inlineL357(tw2, function(): Dynamic { return this.wrapperItem.y; }, function(_setV: Dynamic) {
-        var arg0WrapperItem: h2d.Object<Dynamic> = this.wrapperItem;
-        arg0WrapperItem.posChanged = true;
+        var arg0WrapperItem: h2d.Object = this.wrapperItem;
         arg0WrapperItem.y = cast(_setV, Float);
     }, null, finalY, tweenTime * 1000.0);
         var scrollerRatio: Float = (finalY - upperMargin) / (minY - upperMargin);
@@ -414,7 +409,6 @@ class GridSelector extends Process {
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller2: UIBox = this.boxScroller;
         var var76: Float = boxScrollerX + (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2) / 2.0;
-        sliderScroller2.posChanged = true;
         sliderScroller2.x = var76;
         var tw3: Tweenie = this.tw;
         var boxScrollerY: Float = this.boxScroller.y;
@@ -427,7 +421,6 @@ class GridSelector extends Process {
 
         _tween = Tweenie.inlineL357(tw3, function(): Dynamic { return this.sliderScroller.y; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
         arg0SliderScroller.y = cast(_setV, Float);
     }, null, boxScrollerY + Std.int(var93), tweenTime * 1000.0);
         if (this.disableNextScrollTween) {
@@ -457,11 +450,9 @@ class GridSelector extends Process {
     public override function onResize(): Void {
         super.onResize();
         this.mainFlow.reflow();
-        var selectionSG2: h2d.TileGroup.ScaleGrid = this.selectionSG;
+        var selectionSG2: h2d.ScaleGrid = this.selectionSG;
         var pixelScale: Float = this.get_pixelScale();
-        selectionSG2.posChanged = true;
         selectionSG2.scaleX = pixelScale;
-        selectionSG2.posChanged = true;
         selectionSG2.scaleY = pixelScale;
         var maxY: Int = 0;
         for (i in this.entries) {
@@ -482,9 +473,7 @@ class GridSelector extends Process {
             var entriesLineCount: Int = this.sections[i].cy - i;
             var posY: Int = entriesLineCount * (this.entries[this.sections[i].firstIndex].f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0)) + allActualSectionSize;
             var f2: h2d.Flow = this.sections[i].f;
-            f2.posChanged = true;
             f2.x = 0.0;
-            f2.posChanged = true;
             f2.y = posY;
             this.sections[i].f.reflow();
         }
@@ -513,9 +502,7 @@ class GridSelector extends Process {
             var posY: Int = entryLineCount * (i.f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0)) + beforeSectionSize;
             var iF: h2d.Flow = i.f;
             var var211: Float = i.cx * (i.f.get_outerWidth() + Std.int(this.get_pixelScale() * 10.0));
-            iF.posChanged = true;
             iF.x = var211;
-            iF.posChanged = true;
             iF.y = posY;
         }
         var fbItemsBox: UIBox = this.fbItems.box;
@@ -527,15 +514,12 @@ class GridSelector extends Process {
         this.mask.height = var234 - var239;
         var mask2: h2d.Mask = this.mask;
         var var246: Float = Std.int(this.get_pixelScale() * 5.0);
-        mask2.posChanged = true;
         mask2.y = var246;
-        var wrapperItem2: h2d.Object<Dynamic> = this.wrapperItem;
+        var wrapperItem2: h2d.Object = this.wrapperItem;
         var var252: Float = Std.int(this.get_pixelScale() * 5.0);
-        wrapperItem2.posChanged = true;
         wrapperItem2.y = var252;
-        var wrapperItem3: h2d.Object<Dynamic> = this.wrapperItem;
+        var wrapperItem3: h2d.Object = this.wrapperItem;
         var var259: Float = Std.int(this.get_pixelScale() * 25.0);
-        wrapperItem3.posChanged = true;
         wrapperItem3.x = var259;
         var inter2: h2d.Interactive = this.inter;
         var maskWidth: Int = this.mask.width;
@@ -552,31 +536,23 @@ class GridSelector extends Process {
         var boxScroller2: UIBox = this.boxScroller;
         var var289: Float = Std.int(this.get_pixelScale() * 5.0);
         var var295: Float = Std.int(this.mask.height - scrollerHeight) >> 1;
-        boxScroller2.posChanged = true;
         boxScroller2.x = var289;
-        boxScroller2.posChanged = true;
         boxScroller2.y = var295;
         var sliderScroller2: HSprite = this.sliderScroller;
         var pixelScale2: Float = this.get_pixelScale();
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleX = pixelScale2;
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleY = pixelScale2;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerX: Float = this.boxScroller.x;
         var boxScroller3: UIBox = this.boxScroller;
         var var315: Float = boxScrollerX + (boxScroller3.wid + Std.int(boxScroller3.padH * boxScroller3.get_pixelScale()) * 2 >> 1);
-        sliderScroller3.posChanged = true;
         sliderScroller3.x = var315;
-        sliderScroller3.posChanged = true;
         sliderScroller3.y = this.boxScroller.y;
         this.title.onResize();
         var title2: Text = this.title;
         var var321: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var326: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        title2.posChanged = true;
         title2.x = var321 / 2.0;
-        title2.posChanged = true;
         title2.y = var326 * 0.05;
         this.setMainFlowPos();
         this.disableScrollTweenOnce();
@@ -591,9 +567,7 @@ class GridSelector extends Process {
         var var20: Float = var15 / 2.0 - this.mainFlow.get_outerWidth() / 2.0;
         var var25: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var var34: Float = var25 / 2.0 - this.mainFlow.get_outerHeight() / 2.0;
-        mainFlow2.posChanged = true;
         mainFlow2.x = var20;
-        mainFlow2.posChanged = true;
         mainFlow2.y = var34;
     }
 
@@ -701,13 +675,11 @@ class GridSelector extends Process {
         super.postUpdate();
         var curEntryAbsPos: h2d.col.Point = Main.ME.localToGlobal(this.getEntryAt(this.curX, this.curY).f);
         var maskAbsPos: h2d.col.Point = Main.ME.localToGlobal(this.mask);
-        var selectionSG2: h2d.TileGroup.ScaleGrid = this.selectionSG;
+        var selectionSG2: h2d.ScaleGrid = this.selectionSG;
         var var36: Float = curEntryAbsPos.x - maskAbsPos.x - Std.int(this.get_pixelScale() * 5.0);
-        selectionSG2.posChanged = true;
         selectionSG2.x = var36;
-        var selectionSG3: h2d.TileGroup.ScaleGrid = this.selectionSG;
+        var selectionSG3: h2d.ScaleGrid = this.selectionSG;
         var var47: Float = curEntryAbsPos.y - maskAbsPos.y - Std.int(this.get_pixelScale() * 5.0);
-        selectionSG3.posChanged = true;
         selectionSG3.y = var47;
         var var51: Float = this.ftime * 0.1;
         var v02: Null<Float> = (cast Data.gui.byId.get("co_blinkCursorSpeed") : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -724,9 +696,7 @@ class GridSelector extends Process {
 
     public static function __anon_37848(bmp: __ClosureCtx_24652): Void {
         var pixelScale: Float = (switch (bmp) { case __ClosureCtx_24652.Ctx(_, __param): __param; }).get_pixelScale();
-        (switch (bmp) { case __ClosureCtx_24652.Ctx(__param, _): __param; }).posChanged = true;
         (switch (bmp) { case __ClosureCtx_24652.Ctx(__param, _): __param; }).scaleX = pixelScale;
-        (switch (bmp) { case __ClosureCtx_24652.Ctx(__param, _): __param; }).posChanged = true;
         (switch (bmp) { case __ClosureCtx_24652.Ctx(__param, _): __param; }).scaleY = pixelScale;
     }
 

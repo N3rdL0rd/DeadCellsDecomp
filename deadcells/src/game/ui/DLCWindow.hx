@@ -105,9 +105,8 @@ class DLCWindow extends h2d.Layers {
         var tSlot: Text = Assets.makeText(((dlcName : LocaleString).add(Lang.t.untranslated("\n")) : LocaleString).add(installedText), null, true, this);
         tSlot.maxWidthWanted = wid;
         tSlot.onResize();
-        tSlot.set_textAlign(h2d.Align.Center);
+        tSlot.set_textAlign(h2d.Text.Align.Center);
         var rtY:Float = pixel(3.0);
-        tSlot.posChanged = true;
         tSlot.y = rtY;
         var zzSmooth0: Null<Bool> = null;
         var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
@@ -163,23 +162,19 @@ class DLCWindow extends h2d.Layers {
         }
         line.rawTile.dx = var64.x;
         line.rawTile.dy = var64.y;
-        line.posChanged = true;
         line.scaleX = var159 / line.rawTile.width;
-        line.posChanged = true;
         line.scaleY = pixelScale;
         line.alpha = 0.2;
         var11 = pixel(3.0);
         var var215: Float = tSlot.y + Std.int(tSlot.get_textHeight() * tSlot.scaleY) + pixel(3.0);
-        line.posChanged = true;
         line.x = var11;
-        line.posChanged = true;
         line.y = var215;
         }
         var imageSlot: h2d.Flow = new h2d.Flow(this);
         imageSlot.set_overflow(true);
         imageSlot.set_maxHeight(hei >> 1);
         imageSlot.set_maxWidth(wid - pixel(4.0));
-        imageSlot.set_verticalAlign(h2d.FlowAlign.Bottom);
+        imageSlot.set_verticalAlign(h2d.Flow.FlowAlign.Bottom);
         imageSlot.set_padding(pixel(5.0));
         var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.lib.get("atlas/titleScreen.atlas").getTile(dlcInfo.img, 0, 0.0, 0.0, null), imageSlot);
         bmp.alpha = 0.3;
@@ -187,13 +182,11 @@ class DLCWindow extends h2d.Layers {
         bmp.tile.scaleToSize(imageSlot.get_innerWidth(), imageSlot.get_innerHeight());
         var screenCd: h2d.Bitmap = bmp;
         var var16: Float = screenCd.y + hei / 2.0;
-        screenCd.posChanged = true;
         screenCd.y = var16;
         var var17: h2d.Bitmap = bmp;
         var x2: Float = var17.x;
         var outerWidth: Int = imageSlot.get_outerWidth();
         var var25: Float = x2 + (wid - outerWidth) / 2.0;
-        var17.posChanged = true;
         var17.x = var25;
         return;
     };
@@ -202,12 +195,10 @@ class DLCWindow extends h2d.Layers {
         var rtMax: Float = wid - pixel(12.0);
         tDesc.maxWidthWanted = rtMax;
         tDesc.onResize();
-        tDesc.set_textAlign(h2d.Align.Center);
+        tDesc.set_textAlign(h2d.Text.Align.Center);
         var var246: Float = pixel(6.0);
         var var251: Float = line.y + pixel(3.0);
-        tDesc.posChanged = true;
         tDesc.x = var246;
-        tDesc.posChanged = true;
         tDesc.y = var251;
     }
 

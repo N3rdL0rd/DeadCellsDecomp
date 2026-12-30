@@ -17,7 +17,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
         this.owner._level.scroller.addChildAt(this.l, Const.DP_ROOM_MAIN_FX);
         this.owner._level.lDisp.applyLightConf(this.l, "GenericFlashLight");
         this.l.visibilityGroup = 2;
-        this.l.shader.decayStart__ = 0.4;
+        this.l.shader.decayStart = 0.4;
         this.l.setColor(16463872);
         this.l.set_range(192.0);
         this.disableSounds = true;
@@ -64,15 +64,15 @@ class FlameThrower extends tool.Cooldown.Weapon {
             var l2: PointLight = this.l;
             var var16: Float = this.get_shootX() + this.owner.dir * 40;
             var shootY: Float = this.get_shootY();
-            l2.posChanged = true;
             l2.x = var16;
-            l2.posChanged = true;
             l2.y = shootY;
             var l3: PointLight = this.l;
-            l3.shader.intensity__ = l3.shader.intensity__ + (2.0 + Math.random() - this.l.shader.intensity__) * 0.2;
+            var cur: Float = l3.shader.intensity;
+            var target: Float = 2.0 + Math.random();
+            l3.shader.intensity = cur + (target - this.l.shader.intensity) * 0.2;
         } else {
             var lShader: Pkg_shader_PointLight = this.l.shader;
-            lShader.intensity__ *= 0.9;
+            lShader.intensity *= 0.9;
         }
     }
 
@@ -125,7 +125,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                 }
                 item3._itemData = dataItem.byId.get(var28);
             }
-            var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = item3._itemData;
+            var inf: Rows.ItemRow2 = item3._itemData;
             if (ui.Console.ME.flags.exists("area")) {
                 this.owner._level.fx.debugArea(((this.areas != null ? this.areas[super.get_cycle()] : null)), null);
             }
@@ -897,7 +897,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                 var63 = owner11._level.map;
                                             }
                                             if (var882 >= 0 && var882 < var63.wid && var895 >= 0 && var895 < var63.hei) {
-                                                var960 = var63.collisions;
+                                                var960 = cast var63.collisions;
                                                 var961 = var63.wid;
                                                 var963 = var882 + var895 * var961;
                                                 var965 = var960[var963];
@@ -930,7 +930,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         var63 = owner11._level.map;
                                     }
                                     if (var882 >= 0 && var882 < var63.wid && var895 >= 0 && var895 < var63.hei) {
-                                        var960 = var63.collisions;
+                                        var960 = cast var63.collisions;
                                         var961 = var63.wid;
                                         var963 = var882 + var895 * var961;
                                         var965 = var960[var963];
@@ -1000,7 +1000,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                     var72 = owner11._level.map;
                                                 }
                                                 if (var904 >= 0 && var904 < var72.wid && var917 >= 0 && var917 < var72.hei) {
-                                                    var1068 = var72.collisions;
+                                                    var1068 = cast var72.collisions;
                                                     var1069 = var72.wid;
                                                     var1071 = var904 + var917 * var1069;
                                                     var1073 = var1068[var1071];
@@ -1033,7 +1033,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                             var72 = owner11._level.map;
                                         }
                                         if (var904 >= 0 && var904 < var72.wid && var917 >= 0 && var917 < var72.hei) {
-                                            var1068 = var72.collisions;
+                                            var1068 = cast var72.collisions;
                                             var1069 = var72.wid;
                                             var1071 = var904 + var917 * var1069;
                                             var1073 = var1068[var1071];
@@ -1153,7 +1153,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                             var1193 = owner11._level.map;
                                                         }
                                                         if (var83 >= 0 && var83 < var1193.wid && var1158 >= 0 && var1158 < var1193.hei) {
-                                                            var1199 = var1193.collisions;
+                                                            var1199 = cast var1193.collisions;
                                                             var1200 = var1193.wid;
                                                             var1202 = var83 + var1158 * var1200;
                                                             var1204 = var1199[var1202];
@@ -1186,7 +1186,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                     var1193 = owner11._level.map;
                                                 }
                                                 if (var83 >= 0 && var83 < var1193.wid && var1158 >= 0 && var1158 < var1193.hei) {
-                                                    var1199 = var1193.collisions;
+                                                    var1199 = cast var1193.collisions;
                                                     var1200 = var1193.wid;
                                                     var1202 = var83 + var1158 * var1200;
                                                     var1204 = var1199[var1202];
@@ -1270,7 +1270,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                             var1312 = owner11._level.map;
                                                         }
                                                         if (var1274 >= 0 && var1274 < var1312.wid && var83 >= 0 && var83 < var1312.hei) {
-                                                            var1318 = var1312.collisions;
+                                                            var1318 = cast var1312.collisions;
                                                             var1319 = var1312.wid;
                                                             var1321 = var1274 + var83 * var1319;
                                                             var1323 = var1318[var1321];
@@ -1303,7 +1303,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                                     var1312 = owner11._level.map;
                                                 }
                                                 if (var1274 >= 0 && var1274 < var1312.wid && var83 >= 0 && var83 < var1312.hei) {
-                                                    var1318 = var1312.collisions;
+                                                    var1318 = cast var1312.collisions;
                                                     var1319 = var1312.wid;
                                                     var1321 = var1274 + var83 * var1319;
                                                     var1323 = var1318[var1321];
@@ -1548,7 +1548,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
             var ownerDir: Int = this.owner.dir;
             var var1616: Float = Math.random() * 100.0;
             var l: FlashLight = FlashLight.create(var1608, shootX + ownerDir * (20.0 + var1616), this.get_shootY() + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 14225681, 24.0 * (4.0 + Math.random() * 2.0), 2.0 + Math.random(), 0.35 + Math.random() * 0.10000000000000003, null);
-            l.light.shader.decayStart__ = 0.2;
+            l.light.shader.decayStart = 0.2;
         }
     }
 
@@ -1589,7 +1589,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
             }
             item3._itemData = dataItem.byId.get(var14);
         }
-        var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } = item3._itemData;
+        var inf: Rows.ItemRow2 = item3._itemData;
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
         a.dmgType = DamageType.Fire;
         a.setTag(2, e.affects[94].length > 0);

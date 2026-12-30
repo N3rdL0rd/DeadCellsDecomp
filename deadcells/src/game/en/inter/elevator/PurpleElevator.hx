@@ -14,13 +14,10 @@ import libs.misc.Tweenie.Tween;
 
 class PurpleElevator extends SimpleElevator {
     public static var __eclids: Array<Int> = [24519, 51935, 63654, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.elevator.PurpleElevator);
-
-    public var activated: Bool;
+    @:s public var activated: Bool = true;
     public var cineRotation: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, w: Int, h: Int, initAtTop: Bool) {
-        this.activated = true;
         super(lvl, x, y, w, h, initAtTop);
     }
 
@@ -29,7 +26,7 @@ class PurpleElevator extends SimpleElevator {
         var var2: Null<Int> = 0;
         var var5: Null<Float> = 0.5;
         var var6: Null<Float> = 0.6;
-        var spr2: h2d.Object<Dynamic> = this.spr;
+        var spr2: h2d.Object = this.spr;
         if (var6 == null) {
             var6 = 0.0;
         }
@@ -131,7 +128,6 @@ class PurpleElevator extends SimpleElevator {
         super.postUpdate();
         if (this.cd.fastCheck.exists(1138753536)) {
             var spr2: HSprite = this.spr;
-            spr2.posChanged = true;
             spr2.rotation = this.cineRotation;
         }
     }
@@ -140,38 +136,4 @@ class PurpleElevator extends SimpleElevator {
         return en.inter.elevator.PurpleElevator.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.elevator.PurpleElevator.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.activated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("activated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.elevator.PurpleElevator.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.activated = true;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.activated = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

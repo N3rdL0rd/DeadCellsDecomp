@@ -11,10 +11,8 @@ import ui.Tooltip;
 
 class OldShopCategory extends en.Interactive {
     public static var __eclids: Array<Int> = [56343, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.OldShopCategory);
-
     public var icon: h2d.Bitmap;
-    public var oldCat: Null<Int>;
+    @:s public var oldCat: Null<Int>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, g: Null<Int>) {
         super(lvl, x, y);
@@ -61,7 +59,7 @@ class OldShopCategory extends en.Interactive {
         iconTile.dy = -Std.int(0.5 * iconTile.height);
         this._level.scroller.addChildAt(this.icon, Const.DP_ROOM_BACK);
         super.setPermanentLightTip(this.getCategoryName(), null, null);
-        this.pText.set_textAlign(h2d.Align.MultilineCenter);
+        this.pText.set_textAlign(h2d.Text.Align.MultilineCenter);
         var permanentLT2: LightTip = this.permanentLT;
         permanentLT2.uWidText = 70;
         permanentLT2.onResize();
@@ -547,9 +545,7 @@ class OldShopCategory extends en.Interactive {
         var icon2: h2d.Bitmap = this.icon;
         var var12: Float = this.cx + this.xr;
         var var29: Float = (this.cy + this.yr) * 24.0 - 55.0 + 2.0 * Math.cos(pr.Game.ME.ftime * 0.06 + this.__uid);
-        icon2.posChanged = true;
         icon2.x = var12 * 24.0;
-        icon2.posChanged = true;
         icon2.y = var29;
     }
 
@@ -726,86 +722,4 @@ class OldShopCategory extends en.Interactive {
         return en.inter.OldShopCategory.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.OldShopCategory.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        if (this.oldCat == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 1;
-            var oldCat2: Int = cast(this.oldCat, Int);
-            if (oldCat2 >= 0 && oldCat2 < 128) {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = oldCat2;
-            } else {
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                var b5: hl.Bytes;
-                b5 = (@:privateAccess out5.b);
-                var pos5: Int;
-                pos5 = (@:privateAccess out5.pos);
-                @:privateAccess out5.pos = pos5 + 1;
-                b5[pos5] = 128;
-                var out6: haxe.io.BytesBuffer;
-                out6 = __ctx.out;
-                if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-                    (@:privateAccess out6.__expand(0));
-                }
-                (@:privateAccess out6.b).setI32((@:privateAccess out6.pos), oldCat2);
-                @:privateAccess out6.pos += 4;
-            }
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("oldCat");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.OldShopCategory.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var get2: Int = __ctx.input.get(__ctx.inPos++);
-        if (get2 == 0) {
-            this.oldCat = null;
-        } else {
-            var v0: Int = __ctx.input.get(__ctx.inPos++);
-            if (v0 == 128) {
-                v0 = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            this.oldCat = v0;
-        }
-    }
 }

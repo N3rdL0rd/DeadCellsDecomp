@@ -94,17 +94,14 @@ class Docks extends BiomeDisp {
         var _capturedThis: level.disp.Docks = this;
         var w: light.Water = new light.Water(null);
         var t: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
-        t.set_wrap(h3d.mat.Wrap.Repeat);
-        w.shader.normal__ = t;
+        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
+        w.shader.normal = t;
         var tile: h2d.Tile = (cast hxd.Res.get_loader().loadCache("textures/bridgeWaterGradient.png", hxd.res.Image) : hxd.res.Image).toTile().clone();
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
         tile.setSize(Math.ceil(lmapBounds.xMax - lmapBounds.xMin), tile.height);
         var g: h2d.Bitmap = new h2d.Bitmap(tile, w);
-        g.posChanged = true;
         g.x = 0.0;
-        g.posChanged = true;
         g.y = this.horizonY;
-        g.posChanged = true;
         g.scaleY = (this.frontY - this.horizonY) / tile.height;
         g.set_tileWrap(true);
         g.blendMode = h2d.BlendMode.None;
@@ -118,9 +115,7 @@ class Docks extends BiomeDisp {
         this.level.scroller.addChildAt(f, Const.DP_BACKGROUND);
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
-        p.posChanged = true;
         p.x = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.5;
-        p.posChanged = true;
         p.y = this.horizonY;
         f.addChild(p);
         var levelFx: Fx = this.level.fx;
@@ -527,21 +522,16 @@ class Docks extends BiomeDisp {
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
         bgSky.addChild(p);
         var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("skyGradient", 0, cast 0, cast 0, null), p);
-        sky.posChanged = true;
         sky.y = vpY;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
-        sky.posChanged = true;
         sky.scaleX = (lmapBounds.xMax - lmapBounds.xMin) / sky.tile.width;
-        sky.posChanged = true;
         sky.scaleY = (this.horizonY - sky.y) / sky.tile.height;
         var reflected: Reflected = new Reflected(this.level.scroller.reflectFarY);
         (cast sky.addShader(reflected) : Reflected);
         sky.blendMode = h2d.BlendMode.None;
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
-        p.posChanged = true;
         p.x = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.5;
-        p.posChanged = true;
         p.y = moonY;
         bgSky.addChild(p);
         if (atlas.pages.length > 1) {
@@ -600,9 +590,7 @@ class Docks extends BiomeDisp {
         var fog: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("bridgeFog", 0, 0.5, 0.5, null), p);
         var reflectIgnored: ReflectIgnored = new ReflectIgnored();
         (cast fog.addShader(reflectIgnored) : ReflectIgnored);
-        p.posChanged = true;
         p.x = vpX + 264;
-        p.posChanged = true;
         p.y = this.horizonY - 144.0;
         bg = new Background(null);
         this.level.scroller.addChildAt(bg, Const.DP_BACKGROUND);
@@ -718,14 +706,10 @@ class Docks extends BiomeDisp {
             rng6.seed = var169;
             var y: Int = min + ((Std.int(var169) & 1073741823) : Int) % ((var165 - min + 1) : Int);
             p = super.createParallax(Const.DP_FOREGROUND, 1.0 + y * 0.08, cast 1);
-            p.posChanged = true;
             p.x = pos[i];
-            p.posChanged = true;
             p.y = this.horizonY + y * 24 + 3.0;
             var bmp: h2d.Bitmap = new h2d.Bitmap(t, p);
-            bmp.posChanged = true;
             bmp.scaleX = sx;
-            bmp.posChanged = true;
             bmp.scaleY = sy;
             bmp.blendMode = h2d.BlendMode.None;
             super.applyLayerConf(bmp, "MainFrontWalls");
@@ -739,9 +723,7 @@ class Docks extends BiomeDisp {
         }
         var y1: Float = this.horizonY + 72.0;
         p = super.createParallax(Const.DP_FOREGROUND, 1.24, cast 1);
-        p.posChanged = true;
         p.x = b[1];
-        p.posChanged = true;
         p.y = y1 + 3.0;
         var bmp1: h2d.Bitmap = new h2d.Bitmap(this.level.slib.getTile("frontBoat", 0, 0.5, 1.0, null), p);
         bmp1.blendMode = h2d.BlendMode.None;

@@ -13,26 +13,22 @@ import libs.heaps.slib.HSprite;
 import libs.misc.Tweenie;
 
 class DookuManager extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.DookuManager);
-    public static var __eclids: Array<Int> = [23126, 38538];
+    @:generated public static var __eclids: Array<Int> = [23126, 38538];
 
-    public var hero: en.Hero;
-    public var phase: Int;
+    @:s public var hero: en.Hero;
+    @:s public var phase: Int = 0;
     public var dookuMainTex: h3d.mat.Texture;
     public var dookuHeadTex: SpriteLib;
     public var fakeDooku: en.FakeDooku;
     public var dookuBatManager: en.DookuBatManager;
     public var dookuBeast: en.mob.boss.DookuBeast;
-    public var middleM: Marker;
+    public var middleM: Marker = null;
     public var roomMiddle: tool.CPoint;
-    public var noDamage: Bool;
+    @:s public var noDamage: Bool = true;
     public var ambiantChannel: hxd.snd.Channel;
-    public var fe: en.FocusEntity;
+    @:s public var fe: en.FocusEntity;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, hero: en.Hero) {
-        this.noDamage = true;
-        this.middleM = null;
-        this.phase = 0;
         super(lvl, cx, cy);
         this.hero = hero;
         this.radius = 0.0;
@@ -251,85 +247,6 @@ class DookuManager extends Entity {
                 }
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.DookuManager.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.hero);
-        var phase2: Int = this.phase;
-        if (phase2 >= 0 && phase2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = phase2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), phase2);
-            @:privateAccess out4.pos += 4;
-        }
-        var var38: Int = (this.noDamage ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out5.b);
-        var pos4: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos4 + 1;
-        b4[pos4] = var38;
-        __ctx.addKnownRef(this.fe);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("hero");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.Hero"));
-        schema.fieldsNames.push("phase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("noDamage");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("fe");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.FocusEntity"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.DookuManager.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.phase = 0;
-        this.middleM = null;
-        this.noDamage = true;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.hero = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
-        var var17: Int = __ctx.input.get(__ctx.inPos++);
-        if (var17 == 128) {
-            var17 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.phase = var17;
-        this.noDamage = __ctx.input.get(__ctx.inPos++) != 0;
-        this.fe = (cast __ctx.getRef(en.FocusEntity, en.FocusEntity.__clid) : en.FocusEntity);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

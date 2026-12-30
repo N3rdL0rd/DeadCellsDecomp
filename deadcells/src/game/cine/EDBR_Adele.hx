@@ -155,7 +155,7 @@ class EDBR_Adele extends EnterDookuBRCineBase {
         if (boss.onDirChange != null && boss.dir != 1) {
             boss.onDirChange(1);
         }
-        boss.dir = 1;
+        @:bypassAccessor boss.dir = 1;
     }, 0, null);
             this.cm.__add(function() {
         var play2: AnimManager = fakeDooku.spr.get_anim().play("dookuIntroTeleport", null, null);

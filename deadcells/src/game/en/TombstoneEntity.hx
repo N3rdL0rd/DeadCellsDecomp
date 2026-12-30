@@ -8,24 +8,19 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
 class TombstoneEntity extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.TombstoneEntity);
-    public static var __eclids: Array<Int> = [16736, 38538];
+    @:generated public static var __eclids: Array<Int> = [16736, 38538];
 
-    public var modelNum: Int;
-    public var weaponItem: tool.InventItem;
+    @:s public var modelNum: Int = 1;
+    @:s public var weaponItem: tool.InventItem;
     public var groundSprite: HSprite;
-    public var killOnLand: Bool;
-    public var etheral: Bool;
-    public var doomedMob: en.Mob;
-    public var wave: Int;
-    public var targetMobs: Array<en.Mob>;
-    public var dmgRatio: Float;
+    @:s public var killOnLand: Bool = false;
+    @:s public var etheral: Bool = false;
+    @:s public var doomedMob: en.Mob = null;
+    @:s public var wave: Int;
+    @:s public var targetMobs: Array<en.Mob>;
+    @:s public var dmgRatio: Float;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, item: tool.InventItem, owner: en.Hero, modelNum: Int, dir: Int, doomedMob: en.Mob, dmgRatio: Float = 0.0, wave: Int = -1, targetMobs: Array<en.Mob>) {
-        this.doomedMob = null;
-        this.etheral = false;
-        this.killOnLand = false;
-        this.modelNum = 1;
         super(lvl, cx, cy);
         var mapMobLifeTier: Int = lvl.map.mobLifeTier;
         super.setBrutalityTier(mapMobLifeTier);
@@ -43,7 +38,7 @@ class TombstoneEntity extends Entity {
         if (this.onDirChange != null && this.dir != var48) {
             this.onDirChange(var48);
         }
-        this.dir = var48;
+        @:bypassAccessor this.dir = var48;
         this.wave = wave;
         this.targetMobs = targetMobs;
         this.dmgRatio = dmgRatio;
@@ -66,11 +61,11 @@ class TombstoneEntity extends Entity {
         super.setAffectS(80, 99999.0);
     }
 
-    public function get_itemInf(): { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; } {
+    public function get_itemInf(): Rows.ItemRow2 {
         return cast Data.item.byId.get("Tombstone");
     }
 
-    public function get_weaponInf(): { var airControlAlways: Bool; var allowCrouch: Bool; var cannotBeCanceledByWeapon: Bool; var isACancel: Bool; var item: String; var strikeChain: Array<{ var animId: String; @:optional var animSpd: Null<Float>; var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; var fxId: String; var fxProps: { @:optional var fxInnerColor: Null<Int>; var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; var power: Dynamic; var props: { var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; var hitFx: String; var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; var sfxCharge: String; var sfxHit: String; var sfxProps: { var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; var sfxRelease: String; }>; } {
+    public function get_weaponInf(): Rows.WeaponRow {
         return Cdb.getWeapon("Tombstone");
     }
 
@@ -158,9 +153,7 @@ class TombstoneEntity extends Entity {
         groundSpritePivot.usingFactor = true;
         groundSpritePivot.isUndefined = false;
         var groundSprite2: HSprite = this.groundSprite;
-        groundSprite2.posChanged = true;
         groundSprite2.x = 0.0;
-        groundSprite2.posChanged = true;
         groundSprite2.y = 0.0;
         var groundSprite3: HSprite = this.groundSprite;
         var var41: Bool;
@@ -213,12 +206,9 @@ class TombstoneEntity extends Entity {
             var spr2: HSprite = this.spr;
             var var200: Int = -this.dir;
             var var204: Float = 0.15 + Math.random() * 0.05000000000000002;
-            spr2.posChanged = true;
             spr2.rotation = var200 * var204;
             var groundSprite4: HSprite = this.groundSprite;
-            groundSprite4.posChanged = true;
-            var sprRotation: Float = this.spr.rotation;
-            groundSprite4.rotation = -sprRotation;
+            groundSprite4.rotation = -this.spr.rotation;
         }
     }
 
@@ -246,13 +236,10 @@ class TombstoneEntity extends Entity {
         var spr2: HSprite = this.spr;
         var var43: Int = -this.dir;
         var var45: Float = 0.15 + Math.random() * 0.05000000000000002;
-        spr2.posChanged = true;
         spr2.rotation = var43 * var45;
         this.groundSprite.set_visible(true);
         var groundSprite2: HSprite = this.groundSprite;
-        groundSprite2.posChanged = true;
-        var sprRotation: Float = this.spr.rotation;
-        groundSprite2.rotation = -sprRotation;
+        groundSprite2.rotation = -this.spr.rotation;
         if (this.cd.fastCheck.exists(1430257664)) {
             this.glasDamage();
             var cd2: tool.Cooldown = this.cd;
@@ -478,7 +465,7 @@ class TombstoneEntity extends Entity {
         if (this.doomedMob.life <= 0) {
             this.killOnLand = false;
             var cd2: tool.Cooldown = this.cd;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1035993088);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1035993088);
             if (get2 != null) {
                 cd2.cdList.remove(get2);
                 get2.frames = 0.0;
@@ -491,7 +478,7 @@ class TombstoneEntity extends Entity {
                 parentCd = this.parent.cd;
                 var var202: Float;
                 var202 = Math.ffloor(0.3 * this.parent.cd.baseFps * 1000.0) / 1000.0;
-                var get3: tool.Cooldown.CdInst;
+                var get3: tool.Cooldown.ToolCdInst;
                 get3 = parentCd.fastCheck.get(1432354816);
                 if (get3 == null || !(var202 < get3.frames) || !false) {
                     if (var202 <= 0.0 && get3 != null) {
@@ -504,8 +491,8 @@ class TombstoneEntity extends Entity {
                         if (get3 != null) {
                             get3.frames = var202;
                         } else {
-                            var cdInst: tool.Cooldown.CdInst;
-                            cdInst = new tool.Cooldown.CdInst(1432354816, var202);
+                            var cdInst: tool.Cooldown.ToolCdInst;
+                            cdInst = new tool.Cooldown.ToolCdInst(1432354816, var202);
                             parentCd.fastCheck.set(1432354816, cdInst);
                             parentCd.cdList.push(cdInst);
                         }
@@ -571,218 +558,6 @@ class TombstoneEntity extends Entity {
         if (!var19 && this.etheral && !this.cd.fastCheck.exists(1426063360) && !this.cd._hasSetF(1436549120, 0.1 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 4456635, 0.25, 0.4);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.TombstoneEntity.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var modelNum2: Int = this.modelNum;
-        if (modelNum2 >= 0 && modelNum2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = modelNum2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), modelNum2);
-            @:privateAccess out4.pos += 4;
-        }
-        __ctx.addKnownRef(this.weaponItem);
-        var var45: Int = (this.killOnLand ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out5.b);
-        var pos4: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos4 + 1;
-        b4[pos4] = var45;
-        var var55: Int = (this.etheral ? 1 : 0);
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-            (@:privateAccess out6.__expand(0));
-        }
-        var b5: hl.Bytes = (@:privateAccess out6.b);
-        var pos5: Int = (@:privateAccess out6.pos);
-        @:privateAccess out6.pos = pos5 + 1;
-        b5[pos5] = var55;
-        __ctx.addKnownRef(this.doomedMob);
-        var wave2: Int = this.wave;
-        if (wave2 >= 0 && wave2 < 128) {
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out7.b);
-            var pos6: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos6 + 1;
-            b6[pos6] = wave2;
-        } else {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out8.b);
-            var pos7: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos7 + 1;
-            b7[pos7] = 128;
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                (@:privateAccess out9.__expand(0));
-            }
-            (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), wave2);
-            @:privateAccess out9.pos += 4;
-        }
-        var targetMobs2: Array<en.Mob> = cast this.targetMobs;
-        if (targetMobs2 == null) {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out10.b);
-            var pos8: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos8 + 1;
-            b8[pos8] = 0;
-        } else {
-            var var107: Int = targetMobs2.length + 1;
-            if (var107 >= 0 && var107 < 128) {
-                var out11: haxe.io.BytesBuffer;
-                out11 = __ctx.out;
-                if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                    (@:privateAccess out11.__expand(0));
-                }
-                var b9: hl.Bytes;
-                b9 = (@:privateAccess out11.b);
-                var pos9: Int;
-                pos9 = (@:privateAccess out11.pos);
-                @:privateAccess out11.pos = pos9 + 1;
-                b9[pos9] = var107;
-            } else {
-                var out12: haxe.io.BytesBuffer;
-                out12 = __ctx.out;
-                if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                    (@:privateAccess out12.__expand(0));
-                }
-                var b10: hl.Bytes;
-                b10 = (@:privateAccess out12.b);
-                var pos10: Int;
-                pos10 = (@:privateAccess out12.pos);
-                @:privateAccess out12.pos = pos10 + 1;
-                b10[pos10] = 128;
-                var out13: haxe.io.BytesBuffer;
-                out13 = __ctx.out;
-                if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-                    (@:privateAccess out13.__expand(0));
-                }
-                (@:privateAccess out13.b).setI32((@:privateAccess out13.pos), var107);
-                @:privateAccess out13.pos += 4;
-            }
-            for (var141 in targetMobs2) {
-                __ctx.addKnownRef(var141);
-            }
-        }
-        var dmgRatio2: Float = this.dmgRatio;
-        var out14: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
-            (@:privateAccess out14.__expand(0));
-        }
-        if ((@:privateAccess out14.pos) & 3 == 0) {
-            (@:privateAccess out14.b).setF32((@:privateAccess out14.pos), dmgRatio2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, dmgRatio2);
-            ((@:privateAccess out14.b)).blit((@:privateAccess out14.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out14.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("modelNum");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("weaponItem");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.fieldsNames.push("killOnLand");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("etheral");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("doomedMob");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.Mob"));
-        schema.fieldsNames.push("wave");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("targetMobs");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("en.Mob") : Dynamic)));
-        schema.fieldsNames.push("dmgRatio");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.TombstoneEntity.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.modelNum = 1;
-        this.killOnLand = false;
-        this.etheral = false;
-        this.doomedMob = null;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var27: Int = __ctx.input.get(__ctx.inPos++);
-        if (var27 == 128) {
-            var27 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.modelNum = var27;
-        this.weaponItem = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        this.killOnLand = __ctx.input.get(__ctx.inPos++) != 0;
-        this.etheral = __ctx.input.get(__ctx.inPos++) != 0;
-        this.doomedMob = (cast __ctx.getRef(en.Mob, en.Mob.__clid) : en.Mob);
-        var var54: Int = __ctx.input.get(__ctx.inPos++);
-        if (var54 == 128) {
-            var54 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.wave = var54;
-        var var65: Int = __ctx.input.get(__ctx.inPos++);
-        if (var65 == 128) {
-            var65 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var18: Array<en.Mob>;
-        if (var65 == 0) {
-            var18 = null;
-        } else {
-            var18 = ([] : Array<en.Mob>);
-            var var76: Int = var65 - 1;
-            for (var21 in 0...var76) {
-                var e0: en.Mob;
-                e0 = (cast __ctx.getRef(en.Mob, en.Mob.__clid) : en.Mob);
-                var18[var21] = e0;
-            }
-        }
-        this.targetMobs = var18;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.dmgRatio = float;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -38,7 +38,7 @@ class Arm {
         var var17: Null<Float> = 0.5;
         var var18: Null<Float> = 0.1;
         var smooth1: Null<Bool> = null;
-        var parent1: h2d.Object<Dynamic> = null;
+        var parent1: h2d.Object = null;
 if (var18 == null) {
             var18 = 0.0;
         }
@@ -62,7 +62,7 @@ if (var18 == null) {
         var var101: Null<Float> = 0.5;
         var var31: Null<Float> = 0.9;
         var smooth2: Null<Bool> = null;
-        var parent2: h2d.Object<Dynamic> = null;
+        var parent2: h2d.Object = null;
 if (var31 == null) {
             var31 = 0.0;
         }
@@ -86,7 +86,7 @@ if (var31 == null) {
         var var119: Null<Float> = 0.5;
         var var38: Null<Float> = 0.66;
         var smooth3: Null<Bool> = null;
-        var parent3: h2d.Object<Dynamic> = null;
+        var parent3: h2d.Object = null;
 if (var38 == null) {
             var38 = 0.0;
         }
@@ -110,7 +110,7 @@ if (var38 == null) {
         var var137: Null<Float> = 0.5;
         var var45: Null<Float> = 0.1;
         var smooth4: Null<Bool> = null;
-        var parent4: h2d.Object<Dynamic> = null;
+        var parent4: h2d.Object = null;
 if (var45 == null) {
             var45 = 0.0;
         }
@@ -134,7 +134,7 @@ if (var45 == null) {
         var var155: Null<Float> = 0.5;
         var var52: Null<Float> = 0.9;
         var smooth5: Null<Bool> = null;
-        var parent5: h2d.Object<Dynamic> = null;
+        var parent5: h2d.Object = null;
 if (var52 == null) {
             var52 = 0.0;
         }
@@ -158,7 +158,7 @@ if (var52 == null) {
         var var173: Null<Float> = 0.5;
         var var59: Null<Float> = 0.66;
         var smooth6: Null<Bool> = null;
-        var parent6: h2d.Object<Dynamic> = null;
+        var parent6: h2d.Object = null;
 if (var59 == null) {
             var59 = 0.0;
         }
@@ -183,9 +183,9 @@ if (var59 == null) {
         (cast this.braceletGlow.addShader(this.glowShader) : GlowKey);
         this.time = 0.0;
         var t: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/impulse.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
-        t.set_wrap(h3d.mat.Wrap.Repeat);
+        t.set_wrap(h3d.mat.Data.Wrap.Repeat);
         this.upperMaskShader = new h3d.shader.AlphaMap(t);
-        var upperMaskShaderUvScale__: h3d.Vector = this.upperMaskShader.uvScale__;
+        var upperMaskShaderUvScale__: h3d.Vector = this.upperMaskShader.uvScale;
         var upper2: HSprite = this.upper;
         var var81: h2d.col.IPoint;
         if (!upper2.destroyed && upper2.lib != null && upper2.groupName != null && upper2.frameData != null) {
@@ -231,7 +231,7 @@ if (var59 == null) {
         upperMaskShaderUvScale__.z = 0.0;
         upperMaskShaderUvScale__.w = 1.0;
         this.lowerMaskShader = new h3d.shader.AlphaMap(t);
-        var lowerMaskShaderUvScale__: h3d.Vector = this.lowerMaskShader.uvScale__;
+        var lowerMaskShaderUvScale__: h3d.Vector = this.lowerMaskShader.uvScale;
         var lower2: HSprite = this.lower;
         var var307: h2d.col.IPoint;
         if (!lower2.destroyed && lower2.lib != null && lower2.groupName != null && lower2.frameData != null) {
@@ -277,7 +277,7 @@ if (var59 == null) {
         lowerMaskShaderUvScale__.z = 0.0;
         lowerMaskShaderUvScale__.w = 1.0;
         this.braceletMaskShader = new h3d.shader.AlphaMap(t);
-        var braceletMaskShaderUvScale__: h3d.Vector = this.braceletMaskShader.uvScale__;
+        var braceletMaskShaderUvScale__: h3d.Vector = this.braceletMaskShader.uvScale;
         var bracelet2: HSprite = this.bracelet;
         var var408: h2d.col.IPoint;
         if (!bracelet2.destroyed && bracelet2.lib != null && bracelet2.groupName != null && bracelet2.frameData != null) {
@@ -358,32 +358,32 @@ if (var59 == null) {
 
     public function postUpdate(dt: Float): Void {
         this.time += dt;
-        var upperMaskShaderUvDelta__: h3d.Vector = this.upperMaskShader.uvDelta__;
+        var upperMaskShaderUvDelta__: h3d.Vector = this.upperMaskShader.uvDelta;
         upperMaskShaderUvDelta__.x = 0.0;
         upperMaskShaderUvDelta__.y = this.time * 0.015;
         upperMaskShaderUvDelta__.z = 0.0;
         upperMaskShaderUvDelta__.w = 1.0;
-        var lowerMaskShaderUvDelta__: h3d.Vector = this.lowerMaskShader.uvDelta__;
+        var lowerMaskShaderUvDelta__: h3d.Vector = this.lowerMaskShader.uvDelta;
         lowerMaskShaderUvDelta__.x = 0.0;
         lowerMaskShaderUvDelta__.y = this.time * 0.015;
         lowerMaskShaderUvDelta__.z = 0.0;
         lowerMaskShaderUvDelta__.w = 1.0;
-        var braceletMaskShaderUvDelta__: h3d.Vector = this.braceletMaskShader.uvDelta__;
+        var braceletMaskShaderUvDelta__: h3d.Vector = this.braceletMaskShader.uvDelta;
         braceletMaskShaderUvDelta__.x = 0.0;
         braceletMaskShaderUvDelta__.y = this.time * 0.015;
         braceletMaskShaderUvDelta__.z = 0.0;
         braceletMaskShaderUvDelta__.w = 1.0;
-        var upperMaskShaderUvScale__: h3d.Vector = this.upperMaskShader.uvScale__;
+        var upperMaskShaderUvScale__: h3d.Vector = this.upperMaskShader.uvScale;
         upperMaskShaderUvScale__.x = 0.0;
         upperMaskShaderUvScale__.y = this.impulseDir;
         upperMaskShaderUvScale__.z = 0.0;
         upperMaskShaderUvScale__.w = 1.0;
-        var lowerMaskShaderUvScale__: h3d.Vector = this.lowerMaskShader.uvScale__;
+        var lowerMaskShaderUvScale__: h3d.Vector = this.lowerMaskShader.uvScale;
         lowerMaskShaderUvScale__.x = 0.0;
         lowerMaskShaderUvScale__.y = this.impulseDir;
         lowerMaskShaderUvScale__.z = 0.0;
         lowerMaskShaderUvScale__.w = 1.0;
-        var braceletMaskShaderUvScale__: h3d.Vector = this.braceletMaskShader.uvScale__;
+        var braceletMaskShaderUvScale__: h3d.Vector = this.braceletMaskShader.uvScale;
         braceletMaskShaderUvScale__.x = 0.0;
         braceletMaskShaderUvScale__.y = this.impulseDir;
         braceletMaskShaderUvScale__.z = 0.0;
@@ -444,17 +444,12 @@ if (var59 == null) {
         var upper2: HSprite = this.upper;
         var x2: Float = this.hand.getArmAttachPoint().x;
         var y2: Float = this.hand.getArmAttachPoint().y;
-        upper2.posChanged = true;
         upper2.x = x2;
-        upper2.posChanged = true;
         upper2.y = y2;
         var upper3: HSprite = this.upper;
-        upper3.posChanged = true;
         upper3.rotation = upperA - Math.PI / 2.0;
         var lower2: HSprite = this.lower;
-        lower2.posChanged = true;
         lower2.x = handX;
-        lower2.posChanged = true;
         lower2.y = handY;
         var lowerTargetX: Float = this.hand.getArmAttachPoint().x + Math.cos(upperA) * en.mob.boss.giant.Arm.UPPER_LEN;
         var lowerTargetY: Float = this.hand.getArmAttachPoint().y + Math.sin(upperA) * en.mob.boss.giant.Arm.UPPER_LEN;
@@ -462,39 +457,26 @@ if (var59 == null) {
         var lowerDY: Float = handY - lowerTargetY;
         var lower3: HSprite = this.lower;
         var var41: Float = Math.atan2(lowerDY, lowerDX);
-        lower3.posChanged = true;
         lower3.rotation = var41 - Math.PI / 2.0;
         var bracelet2: HSprite = this.bracelet;
-        bracelet2.posChanged = true;
         bracelet2.x = handX;
-        bracelet2.posChanged = true;
         bracelet2.y = handY;
         var bracelet3: HSprite = this.bracelet;
-        bracelet3.posChanged = true;
         bracelet3.rotation = this.lower.rotation;
         var upperGlow2: HSprite = this.upperGlow;
-        upperGlow2.posChanged = true;
         upperGlow2.x = this.upper.x;
-        upperGlow2.posChanged = true;
         upperGlow2.y = this.upper.y;
         var lowerGlow2: HSprite = this.lowerGlow;
-        lowerGlow2.posChanged = true;
         lowerGlow2.x = this.lower.x;
-        lowerGlow2.posChanged = true;
         lowerGlow2.y = this.lower.y;
         var braceletGlow2: HSprite = this.braceletGlow;
-        braceletGlow2.posChanged = true;
         braceletGlow2.x = this.bracelet.x;
-        braceletGlow2.posChanged = true;
         braceletGlow2.y = this.bracelet.y;
         var upperGlow3: HSprite = this.upperGlow;
-        upperGlow3.posChanged = true;
         upperGlow3.rotation = this.upper.rotation;
         var lowerGlow3: HSprite = this.lowerGlow;
-        lowerGlow3.posChanged = true;
         lowerGlow3.rotation = this.lower.rotation;
         var braceletGlow3: HSprite = this.braceletGlow;
-        braceletGlow3.posChanged = true;
         braceletGlow3.rotation = this.bracelet.rotation;
     }
 

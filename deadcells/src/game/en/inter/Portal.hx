@@ -14,11 +14,9 @@ import libs.heaps.slib.SpritePivot;
 import shader.RedirectToDisplace;
 class Portal extends en.Interactive {
     public static var __eclids: Array<Int> = [45184, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Portal);
-
-    public var destMap: LevelMap;
-    public var isExit: Bool;
-    public var lightVisible: Bool;
+    @:s public var destMap: LevelMap;
+    @:s public var isExit: Bool;
+    @:s public var lightVisible: Bool;
     public var root: h2d.Mask;
     public var bg: HSprite;
     public var ring: HSprite;
@@ -50,7 +48,7 @@ class Portal extends en.Interactive {
         var bgLib: SpriteLib;
         var fdMap: FrameData;
         super.initGfx();
-        var cont: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
+        var cont: h2d.Object = new h2d.Object(null);
         if (this.isExit) {
             var74 = (this._level.from != null ? this._level.from : this._level);
             bgLib = var74.slib;
@@ -89,9 +87,7 @@ class Portal extends en.Interactive {
         var hei: Int = this.bg.frameData.hei;
         this.root = new h2d.Mask(wid, hei, null);
         this._level.scroller.addChildAt(this.root, Const.DP_ROOM_BACK);
-        cont.posChanged = true;
         cont.x = wid >> 1;
-        cont.posChanged = true;
         cont.y = hei >> 1;
         this.root.addChild(cont);
         var var104: Null<Float> = 0.5;
@@ -320,9 +316,7 @@ class Portal extends en.Interactive {
         this.varDX = ((this.cx + this.xr) * 24.0 - this._level.viewport.x) / 10.0;
         this.varDY = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this._level.viewport.y) / 10.0;
         var bg2: HSprite = this.bg;
-        bg2.posChanged = true;
         bg2.x = -this.varDX;
-        bg2.posChanged = true;
         bg2.y = -this.varDY - this.floatingY;
         var assetsFx: SpriteLib = Assets.fx;
         if (assetsFx.pages.length > 1) {
@@ -335,52 +329,42 @@ class Portal extends en.Interactive {
             throw "Cannot access tile when there is multiple pages";
         }
         this.varDY /= assetsFx2.pages[0].height;
-        var alphaMapUvDelta__: h3d.Vector = this.alphaMap.uvDelta__;
+        var alphaMapUvDelta__: h3d.Vector = this.alphaMap.uvDelta;
         alphaMapUvDelta__.x = this.alphaMapDU - this.varDX;
         alphaMapUvDelta__.y = this.alphaMapDV - this.varDY;
         alphaMapUvDelta__.z = 0.0;
         alphaMapUvDelta__.w = 1.0;
-        var alphaMapUvScale__: h3d.Vector = this.alphaMap.uvScale__;
+        var alphaMapUvScale__: h3d.Vector = this.alphaMap.uvScale;
         alphaMapUvScale__.x = this.alphaMapSU;
         alphaMapUvScale__.y = this.alphaMapSV;
         alphaMapUvScale__.z = 0.0;
         alphaMapUvScale__.w = 1.0;
         var root2: h2d.Mask = this.root;
-        root2.posChanged = true;
         root2.x = (this.cx + this.xr) * 24.0 - (this.root.width >> 1);
-        root2.posChanged = true;
         root2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.floatingY - (this.root.height >> 1);
         var ring2: HSprite = this.ring;
         var var218: Float = 1.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 0.03;
-        ring2.posChanged = true;
         ring2.scaleX = var218;
         var ring3: HSprite = this.ring;
         var var232: Float = 1.0 + Math.sin(Std.int(pr.Game.ME.ftime) / 20.0) * 0.03;
-        ring3.posChanged = true;
         ring3.scaleY = var232;
         var displace12: HSprite = this.displace1;
         var var239: Float = displace12.rotation + 0.01 * super.get_tmod();
-        displace12.posChanged = true;
         displace12.rotation = var239;
         var displace13: HSprite = this.displace1;
         var var253: Float = 1.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 0.05;
-        displace13.posChanged = true;
         displace13.scaleX = var253;
         var displace14: HSprite = this.displace1;
         var var267: Float = 1.0 + Math.sin(Std.int(pr.Game.ME.ftime) / 20.0) * 0.05;
-        displace14.posChanged = true;
         displace14.scaleY = var267;
         var displace22: HSprite = this.displace2;
         var var274: Float = displace22.rotation - 0.02 * super.get_tmod();
-        displace22.posChanged = true;
         displace22.rotation = var274;
         var displace23: HSprite = this.displace2;
         var var288: Float = 1.0 + Math.cos(Std.int(pr.Game.ME.ftime) / 50.0) * 0.05;
-        displace23.posChanged = true;
         displace23.scaleX = var288;
         var displace24: HSprite = this.displace2;
         var var302: Float = 1.0 + Math.sin(Std.int(pr.Game.ME.ftime) / 50.0) * 0.05;
-        displace24.posChanged = true;
         displace24.scaleY = var302;
         if (!this.lightVisible && this.visible) {
             this.lightVisible = true;
@@ -396,49 +380,4 @@ class Portal extends en.Interactive {
         return en.inter.Portal.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.Portal.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.destMap);
-        var var5: Int = (this.isExit ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var5;
-        var var16: Int = (this.lightVisible ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var16;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("destMap");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("level.LevelMap"));
-        schema.fieldsNames.push("isExit");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("lightVisible");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.Portal.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.destMap = (cast __ctx.getRef(LevelMap, LevelMap.__clid) : LevelMap);
-        this.isExit = __ctx.input.get(__ctx.inPos++) != 0;
-        this.lightVisible = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

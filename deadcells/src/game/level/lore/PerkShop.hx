@@ -11,10 +11,8 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import UserStats;
 class PerkShop extends LoreManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(level.lore.PerkShop);
-
     public var _pile: tool.CPoint;
-    public var size: Int;
+    @:s public var size: Int;
 
     public function new(l: pr.Level, r: Room) {
         super(l, r);
@@ -67,7 +65,6 @@ class PerkShop extends LoreManager {
             sPivot2.centerFactorY = 0.0;
             sPivot2.usingFactor = true;
             sPivot2.isUndefined = false;
-            s.posChanged = true;
             s.x = (e.cx + e.xr) * 24.0;
         }
     }
@@ -106,56 +103,4 @@ class PerkShop extends LoreManager {
         }
     }
 
-    public override function getCLID(): Int {
-        return PerkShop.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var size2: Int = this.size;
-        if (size2 >= 0 && size2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = size2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), size2);
-            @:privateAccess out4.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("size");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(PerkShop.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var input2: haxe.io.Bytes = __ctx.input;
-        var var8: Int = input2.get(__ctx.inPos++);
-        if (var8 == 128) {
-            var8 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.size = var8;
-    }
 }

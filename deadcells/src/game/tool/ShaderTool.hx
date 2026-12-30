@@ -29,7 +29,7 @@ class ShaderTool {
 
     public static function createBase2dShader(): Base2d {
         var base2dShader: Base2d = new Base2d();
-        base2dShader.flipY__ = (h3d.Engine.CURRENT.driver.hasFeature(h3d.impl.Feature.BottomLeftCoords) ? 1.0 : 0.0);
+        base2dShader.flipY = (h3d.Engine.CURRENT.driver.hasFeature(h3d.impl.Driver.Feature.BottomLeftCoords) ? 1.0 : 0.0);
         base2dShader.setPriority(100);
         base2dShader.zValue__ = 0.0;
         return base2dShader;
@@ -37,8 +37,7 @@ class ShaderTool {
 
     public static function createFallbackShaderList(shaderLinker: hxsl.Shader): hxsl.ShaderList {
         var baseShader: Base2d = tool.ShaderTool.createBase2dShader();
-        baseShader.constModified = true;
-        baseShader.isRelative__ = true;
+        baseShader.isRelative = true;
         baseShader.updateConstants(null);
         var baseShaderList: hxsl.ShaderList = new hxsl.ShaderList(baseShader, null);
         return new hxsl.ShaderList(shaderLinker, baseShaderList);
@@ -59,7 +58,7 @@ class ShaderTool {
             shaderInstance = var17;
             var shaderInstanceShader: hxsl.SharedShader;
             shaderInstanceShader = shaderInstance.shader;
-            var shaderData: { var funs: Array<{ var args: Array<CrashlinkStructs.Rec179>; var expr: { var e: hxsl.TExprDef; var p: { var file: String; var max: Int; var min: Int; }; var t: hxsl.Type; }; var kind: hxsl.FunctionKind; var ref: CrashlinkStructs.Rec179; var ret: hxsl.Type; }>; var name: String; var vars: Array<CrashlinkStructs.Rec179>; };
+            var shaderData: hxsl.Ast.ShaderData;
             shaderData = shaderInstance.shader.data;
             var name2: String;
             name2 = shaderData.name;
@@ -74,7 +73,7 @@ class ShaderTool {
                     missingCombinationStringBuf.add("(");
                     currentShaderConst = shaderInstance.shader.consts;
                     while (currentShaderConst != null) {
-                        var currentShaderConstV: CrashlinkStructs.Rec179;
+                        var currentShaderConstV: hxsl.Ast.TVar;
                         currentShaderConstV = currentShaderConst.v;
                         missingCombinationStringBuf.add("" + currentShaderConst.v.name + "=" + tool.ShaderTool.getShaderValueLiteral(bitsArray, currentShaderConst));
                         var currentShaderConstNext: hxsl.SharedShader.ShaderConst;

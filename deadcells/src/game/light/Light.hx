@@ -11,7 +11,7 @@ class Light extends DeferredSprite {
     public var depth: Float;
     public var volume: LightGraphics;
 
-    public function new(p: h2d.Object<Dynamic>) {
+    public function new(p: h2d.Object) {
         super(p);
         this.color = new h3d.Vector(0.5, 0.5, 0.5);
         this.depth = 0.0;

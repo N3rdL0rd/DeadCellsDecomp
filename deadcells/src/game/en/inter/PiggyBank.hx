@@ -7,16 +7,11 @@ import libs.data.GetText;
 
 class PiggyBank extends en.Interactive {
     public static var __eclids: Array<Int> = [31900, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.PiggyBank);
-
-    public var kid: en.inter.npc.PiggyBankKid;
-    public var goldGaveByHero: Int;
-    public var maxGold: Int;
+    @:s public var kid: en.inter.npc.PiggyBankKid = null;
+    @:s public var goldGaveByHero: Int = 0;
+    public var maxGold: Int = 5;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.maxGold = 5;
-        this.goldGaveByHero = 0;
-        this.kid = null;
         super(lvl, x, y);
         this.frict = 0.7;
         this.hei = 16.799999999999997;
@@ -147,66 +142,4 @@ class PiggyBank extends en.Interactive {
         return en.inter.PiggyBank.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.PiggyBank.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.kid);
-        var goldGaveByHero2: Int = this.goldGaveByHero;
-        if (goldGaveByHero2 >= 0 && goldGaveByHero2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = goldGaveByHero2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), goldGaveByHero2);
-            @:privateAccess out4.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("kid");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.npc.PiggyBankKid"));
-        schema.fieldsNames.push("goldGaveByHero");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.PiggyBank.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.kid = null;
-        this.goldGaveByHero = 0;
-        this.maxGold = 5;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.kid = (cast __ctx.getRef(en.inter.npc.PiggyBankKid, en.inter.npc.PiggyBankKid.__clid) : en.inter.npc.PiggyBankKid);
-        var var13: Int = __ctx.input.get(__ctx.inPos++);
-        if (var13 == 128) {
-            var13 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.goldGaveByHero = var13;
-    }
 }

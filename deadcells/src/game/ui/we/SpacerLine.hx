@@ -14,7 +14,7 @@ class SpacerLine extends WindowElement {
     public function new(win: Window, lineColor: Int, uHei: Null<Float> = 3.0) {
         super(win);
         this.uHei = cast(uHei, Float);
-        this.contentWrapper.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.contentWrapper.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         var zzSmooth0: Null<Bool> = null;
         var var10: Null<Int> = 0;
         var var6: Null<Float> = cast 0;
@@ -106,7 +106,6 @@ class SpacerLine extends WindowElement {
         }
         line3.rawTile.dx = var22.x;
         line3.rawTile.dy = var22.y;
-        line2.posChanged = true;
         line2.scaleX = var35 / line3.rawTile.width;
     }
 }

@@ -9,8 +9,7 @@ import libs.heaps.slib.SpritePivot;
 import shader.NormalMap;
 class DeadCorpse extends en.deco.Pendulum {
     public static var tingleSounds: Array<hxd.res.Sound>;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.DeadCorpse);
-    public static var __eclids: Array<Int> = [14743, 23585, 56110, 38538];
+    @:generated public static var __eclids: Array<Int> = [14743, 23585, 56110, 38538];
 
     public function new(lvl: pr.Level, posX: Float, posY: Float) {
         super(lvl, "chainTile", posX, posY);
@@ -46,7 +45,7 @@ class DeadCorpse extends en.deco.Pendulum {
             }
         }
         if (useNoblood) {
-            var dcNp1: Null<h2d.Object<Dynamic>> = null;
+            var dcNp1: Null<h2d.Object> = null;
             var smoothVal1: Null<Bool> = null;
             var f1: Null<Int> = dcFrame;
             if (f1 == null) {
@@ -65,7 +64,7 @@ class DeadCorpse extends en.deco.Pendulum {
                 dc.smooth = smoothVal1;
             }
         } else {
-            var dcNp2: Null<h2d.Object<Dynamic>> = null;
+            var dcNp2: Null<h2d.Object> = null;
             var smoothVal2: Null<Bool> = null;
             var f2: Null<Int> = dcFrame;
             if (f2 == null) {
@@ -109,10 +108,6 @@ class DeadCorpse extends en.deco.Pendulum {
             this._level.lAudio.playEventAt(en.deco.DeadCorpse.tingleSounds[Std.random(en.deco.DeadCorpse.tingleSounds.length)], this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0, null, null, null);
             this.cd._setF(832569344, 0.2 * this.cd.baseFps, false);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.DeadCorpse.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

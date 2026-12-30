@@ -8,15 +8,12 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class TimeKeeperShuriken extends en.Bullet {
     public static var __eclids: Array<Int> = [12895, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.TimeKeeperShuriken);
-
     public var be: en.mob.boss.TimeKeeper;
-    public var angRotation: Float;
+    public var angRotation: Float = 0.0;
     public var ang: Float;
     public var glow: HSprite;
 
     public function new(be: en.mob.boss.TimeKeeper, ad: tool.atk.AttackData, ang: Float, speed: Float = 1.0) {
-        this.angRotation = 0.0;
         super(be, ad, ang, speed, null);
         this.ang = ang;
         this.be = be;
@@ -25,7 +22,7 @@ class TimeKeeperShuriken extends en.Bullet {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "shuriken", 0.5, 0.5, null, null, null, null);
@@ -53,9 +50,7 @@ class TimeKeeperShuriken extends en.Bullet {
         this.glow.blendMode = h2d.BlendMode.Add;
         this.glow.alpha = 0.1;
         var glow2: HSprite = this.glow;
-        glow2.posChanged = true;
         glow2.scaleX = 0.75;
-        glow2.posChanged = true;
         glow2.scaleY = 0.75;
         this._level.scroller.addChildAt(this.glow, this.curLayer);
     }
@@ -79,15 +74,10 @@ class TimeKeeperShuriken extends en.Bullet {
         super.postUpdate();
         this.angRotation += 0.3 * super.get_tmod() * this.dir;
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation = this.angRotation;
         var glow2: HSprite = this.glow;
-        glow2.posChanged = true;
-        var var64: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        glow2.x = var64;
-        glow2.posChanged = true;
-        var var72: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        glow2.y = var72;
+        glow2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        glow2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var cd2: tool.Cooldown = this.cd;
         var var79: Float = 0.03 * this.cd.baseFps;
         var var13: Bool;
@@ -133,12 +123,9 @@ class TimeKeeperShuriken extends en.Bullet {
             var sprGroupName: String = this.spr.groupName;
             var sprFrame: Int = this.spr.frame;
                         sp.set(sprLib, sprGroupName, sprFrame);
-            sp.posChanged = true;
             sp.x = this.spr.x;
-            sp.posChanged = true;
             sp.y = this.spr.y;
             sp.alpha = 0.6;
-            sp.posChanged = true;
             sp.rotation = this.spr.rotation;
         }
     }
@@ -147,16 +134,4 @@ class TimeKeeperShuriken extends en.Bullet {
         return en.bu.TimeKeeperShuriken.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.bu.TimeKeeperShuriken.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.angRotation = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

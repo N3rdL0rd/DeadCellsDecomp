@@ -3,8 +3,6 @@ package en.gr;
 
 class MorpherPop extends en.Grenade {
     public static var __eclids: Array<Int> = [19281, 27931, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.gr.MorpherPop);
-
     public function new(e: Entity, t: Float) {
         super(e, t);
     }
@@ -20,9 +18,5 @@ class MorpherPop extends en.Grenade {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.gr.MorpherPop.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.gr.MorpherPop.__clid;
     }
 }

@@ -6,8 +6,6 @@ import level.Room;
 import critter.Crow;
 import critter.Rat;
 class MassGrave1 extends LoreManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(level.lore.MassGrave1);
-
     public var _pile: tool.CPoint;
 
     public function new(l: pr.Level, r: Room) {
@@ -56,7 +54,7 @@ class MassGrave1 extends LoreManager {
             var27 = true;
         } else {
             var var102: Float = Math.ffloor(var94 * 1000.0) / 1000.0;
-            var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(#if deadcells_windows 843055104 #else 849346560 #end);
+            var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(#if deadcells_windows 843055104 #else 849346560 #end);
             if (get3 == null || !(var102 < get3.frames) || !false) {
                 if (var102 <= 0.0 && get3 != null) {
                     if (get3 != null) {
@@ -68,8 +66,8 @@ class MassGrave1 extends LoreManager {
                     if (get3 != null) {
                         get3.frames = var102;
                     } else {
-                        var cdInst2: tool.Cooldown.CdInst;
-                        cdInst2 = new tool.Cooldown.CdInst(#if deadcells_windows 843055104 #else 849346560 #end, var102);
+                        var cdInst2: tool.Cooldown.ToolCdInst;
+                        cdInst2 = new tool.Cooldown.ToolCdInst(#if deadcells_windows 843055104 #else 849346560 #end, var102);
                         cd3.fastCheck.set(#if deadcells_windows 843055104 #else 849346560 #end, cdInst2);
                         cd3.cdList.push(cdInst2);
                     }
@@ -81,9 +79,5 @@ class MassGrave1 extends LoreManager {
             var fx2: Fx = this.get_fx();
             fx2.flies(((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cx + 0.5) * 24.0 + Math.random() * 45.0 * (Std.random(2) * 2 - 1), ((this._pile == null ? this._pile = super.getMarkerPoint("pile") : this._pile).cy + 1) * 24 - (24.0 * (1.0 + Math.random() * 2.0)), null, null);
         }
-    }
-
-    public override function getCLID(): Int {
-        return MassGrave1.__clid;
     }
 }

@@ -278,13 +278,12 @@ class PrisonCourtyard extends BiomeDisp {
         }
         var t: h2d.Tile = atlas.pages[0];
         var tfog: h3d.mat.Texture = (cast hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image) : hxd.res.Image).toTexture();
-        tfog.set_wrap(h3d.mat.Wrap.Repeat);
+        tfog.set_wrap(h3d.mat.Data.Wrap.Repeat);
         var cloudShader: Foggy = new Foggy(tfog);
-        cloudShader.speed__ = 0.033;
-        cloudShader.contrib__ = 0.75;
-        cloudShader.constModified = true;
-        cloudShader.mode__ = 2;
-        cloudShader.alpha__ = 0.5;
+        cloudShader.speed = 0.033;
+        cloudShader.contrib = 0.75;
+        cloudShader.mode = 2;
+        cloudShader.alpha = 0.5;
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var scat: Scatterer = new Scatterer(p);
         super.applyScatterConf(scat, this.lmap.biome.scatterConf);
@@ -296,9 +295,7 @@ class PrisonCourtyard extends BiomeDisp {
         var pVhei: Float = p.vhei;
         var pBounds2: h2d.col.Bounds = p.bounds;
         var hei: Float = (pBounds2.yMax - pBounds2.yMin - pVhei) * p.scrollY + pVhei;
-        sky.posChanged = true;
         sky.scaleX = wid / sky.tile.width;
-        sky.posChanged = true;
         sky.scaleY = hei / sky.tile.height;
         }
         sky.blendMode = h2d.BlendMode.None;
@@ -452,17 +449,13 @@ class PrisonCourtyard extends BiomeDisp {
         var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var rpKey199 = "bg/" + "linearGradientAlpha";
         var e: h2d.Bitmap = new h2d.Bitmap(atlas.getTile(rpKey199, 0), p);
-        e.posChanged = true;
         e.y = -1.0;
         var var96: Float = p.vwid;
         var pBounds3: h2d.col.Bounds = p.bounds;
-        e.posChanged = true;
         e.scaleX = ((pBounds3.xMax - pBounds3.xMin - var96) * p.scrollX + var96) / e.tile.width;
         var var96 = p.vhei;
         var pBounds4: h2d.col.Bounds = p.bounds;
-        e.posChanged = true;
         e.scaleY = ((pBounds4.yMax - pBounds4.yMin - var96) * p.scrollY + var96) / e.tile.height;
-        e.posChanged = true;
         e.scaleY *= 0.4;
         var eColor: h3d.Vector = e.color;
         eColor.x = 0.9686274509803922;
@@ -492,9 +485,7 @@ class PrisonCourtyard extends BiomeDisp {
         }
         var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var pBounds5: h2d.col.Bounds = p.bounds;
-        p.posChanged = true;
         p.x = 0.0;
-        p.posChanged = true;
         p.y = pBounds5.yMax - pBounds5.yMin;
         var rpKey241 = "bg/" + "linearGradientAlpha";
         var t = atlas.getTile(rpKey241, 0);
@@ -504,13 +495,10 @@ class PrisonCourtyard extends BiomeDisp {
         var e1: h2d.Bitmap = new h2d.Bitmap(t, p);
         var pVwid2: Float = p.vwid;
         var pBounds6: h2d.col.Bounds = p.bounds;
-        e1.posChanged = true;
         e1.scaleX = ((pBounds6.xMax - pBounds6.xMin - pVwid2) * p.scrollX + pVwid2) / e1.tile.width;
         var pVhei2: Float = p.vhei;
         var pBounds7: h2d.col.Bounds = p.bounds;
-        e1.posChanged = true;
         e1.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei2) * p.scrollY + pVhei2) / e1.tile.height;
-        e1.posChanged = true;
         e1.scaleY *= 0.5;
         var e1Color: h3d.Vector = e1.color;
         e1Color.x = 0.0;

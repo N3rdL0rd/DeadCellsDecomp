@@ -3,8 +3,6 @@ package en.inter.door;
 
 class MariaDoor extends en.inter.door.LockedDoor {
     public static var __eclids: Array<Int> = [65215, 13827, 30924, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.door.MariaDoor);
-
     public function new(lvl: pr.Level, cx: Int, cy: Int, key: String, customId: String) {
         super(lvl, cx, cy, key, customId);
     }
@@ -25,9 +23,5 @@ class MariaDoor extends en.inter.door.LockedDoor {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.door.MariaDoor.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.door.MariaDoor.__clid;
     }
 }

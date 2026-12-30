@@ -7,7 +7,7 @@ class TierIcon extends h2d.Bitmap {
     public var tierKind: String;
     public var tileName: String;
 
-    public function new(tierKind: String, parent: h2d.Object<Dynamic>) {
+    public function new(tierKind: String, parent: h2d.Object) {
         this.tileName = "iconNeutral";
         super(null, parent);
         this.tierKind = tierKind;

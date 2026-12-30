@@ -15,8 +15,7 @@ enum __ClosureCtx_8229 {
 }
 
 class VaniaTorch extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.VaniaTorch);
-    public static var __eclids: Array<Int> = [61268, 38538];
+    @:generated public static var __eclids: Array<Int> = [61268, 38538];
 
     public var fxEmitter: Emitter;
     public var lightSpr: HSpriteBE;
@@ -258,9 +257,7 @@ class VaniaTorch extends Entity {
         }
         spr.rawTile.dx = offset.x;
         spr.rawTile.dy = offset.y;
-        light2.posChanged = true;
         light2.x = var5;
-        light2.posChanged = true;
         light2.y = varY - spr.rawTile.height;
         }
         this._level.lDisp.applyLightConf(this.light, "DookuCastleTorch", -1.0);
@@ -507,15 +504,11 @@ class VaniaTorch extends Entity {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.VaniaTorch.__clid;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.VaniaTorch.__eclids;
     }
 
-    public static function __anon_21583(f: __ClosureCtx_8229): Void {
+    @:generated public static function __anon_21583(f: __ClosureCtx_8229): Void {
         (switch (f) { case __ClosureCtx_8229.Ctx(__param, _, _, _): __param; })((switch (f) { case __ClosureCtx_8229.Ctx(_, __param, _, _): __param; }), (switch (f) { case __ClosureCtx_8229.Ctx(_, _, __param, _): __param; }), (switch (f) { case __ClosureCtx_8229.Ctx(_, _, _, __param): __param; }));
     }
 }

@@ -119,15 +119,12 @@ class CastleAlchemy extends Castle {
         super.addHoleBackground(room, xmin, xmax, ymin, ymax);
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var e: h2d.Bitmap = new h2d.Bitmap(this.level.slib.getTile("parallaxBg"), p);
-        e.posChanged = true;
         e.y = -1.0;
         var pVwid: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
-        e.posChanged = true;
         e.scaleX = ((pBounds.xMax - pBounds.xMin - pVwid) * p.scrollX + pVwid) / e.tile.width;
         var pVhei: Float = p.vhei;
         var pBounds2: h2d.col.Bounds = p.bounds;
-        e.posChanged = true;
         e.scaleY = ((pBounds2.yMax - pBounds2.yMin - pVhei) * p.scrollY + pVhei) / e.tile.height;
         var roomWidth: Int = (xmax - xmin) * 24;
         var roomHeight: Int = room.hei * 24;
@@ -165,9 +162,7 @@ class CastleAlchemy extends Castle {
             smokeLayerID--;
         }
         var bgAddMask: h2d.Mask = new h2d.Mask(room.wid * 24, room.hei * 24, null);
-        bgAddMask.posChanged = true;
         bgAddMask.x = (room.x * 24);
-        bgAddMask.posChanged = true;
         bgAddMask.y = (room.y * 24);
         var assetsFx2: SpriteLib = Assets.fx;
         if (assetsFx2.pages.length > 1) {
@@ -176,9 +171,7 @@ class CastleAlchemy extends Castle {
         var hSpriteBatch: HSpriteBatch = new HSpriteBatch(assetsFx2.pages[0], bgAddMask);
         hSpriteBatch.hasRotationScale = true;
         hSpriteBatch.blendMode = h2d.BlendMode.Add;
-        hSpriteBatch.posChanged = true;
         hSpriteBatch.x = (-room.x * 24);
-        hSpriteBatch.posChanged = true;
         hSpriteBatch.y = (-room.y) * 24;
         this.level.scroller.addChildAt(bgAddMask, Const.DP_BACKGROUND);
         var addColor: Int = -15033612;
@@ -302,9 +295,7 @@ class CastleAlchemy extends Castle {
         if (null != null) {
             sprite.smooth = null;
         }
-        sprite.posChanged = true;
         sprite.x = posX;
-        sprite.posChanged = true;
         sprite.y = posY;
         var shelf: { var delta: Float; var maxDelta: Int; var roomWidth: Int; var roomX: Int; var sprite: libs.heaps.slib.HSprite; var xmin: Int; var ymin: Int; } = { xmin: posX, maxDelta: maxDelta, ymin: posY, sprite: sprite, roomX: roomX, roomWidth: roomWidth, delta: (0 : Float) };
         this.shelvesScroll.push(shelf);
@@ -339,9 +330,7 @@ class CastleAlchemy extends Castle {
                 lastPos = e1.sprite.x;
                 var e1Sprite: HSprite;
                 e1Sprite = e1.sprite;
-                e1Sprite.posChanged = true;
                 e1Sprite.x = e1.xmin + delta / maxDelta * e1.maxDelta * 0.5;
-                e1Sprite.posChanged = true;
                 e1Sprite.y = e1.ymin;
                 e1.delta = lastPos - e1.sprite.x;
             }
@@ -356,11 +345,7 @@ class CastleAlchemy extends Castle {
             var sprite: HSprite = null;
             for (sprite_it in (cast smoke.sprites : Array<HSprite>)) {
                 sprite = sprite_it;
-                sprite.posChanged = true;
-                var spriteX: Float;
-                spriteX = sprite.x;
-                sprite.x = var73 + spriteX;
-                sprite.posChanged = true;
+                sprite.x = var73 + sprite.x;
                 sprite.y = sprite.y;
             }
             for (sprite in (cast smoke.sprites : Array<HSprite>)) {
@@ -372,9 +357,7 @@ class CastleAlchemy extends Castle {
                             maxX = s.x + width;
                         }
                     }
-                    sprite.posChanged = true;
                     sprite.x = maxX;
-                    sprite.posChanged = true;
                     sprite.y = sprite.y;
                 } else {
                     if (roomX + roomWidth < sprite.x) {
@@ -385,9 +368,7 @@ class CastleAlchemy extends Castle {
                                 minX = s.x;
                             }
                         }
-                        sprite.posChanged = true;
                         sprite.x = minX - width;
-                        sprite.posChanged = true;
                         sprite.y = sprite.y;
                     }
                 }
@@ -549,7 +530,7 @@ class CastleAlchemy extends Castle {
                     var var85: Null<Float>;
                     var85 = cast 1;
                     var rtSpriteSmooth149: Null<Bool> = null;
-                    var rtSpriteParent149: h2d.Object<Dynamic> = null;
+                    var rtSpriteParent149: h2d.Object = null;
                     if (var85 == null) {
                         var85 = 0.0;
                     }
@@ -573,9 +554,7 @@ class CastleAlchemy extends Castle {
                     if (rtSpriteSmooth149 != null) {
                         glow.smooth = rtSpriteSmooth149;
                     }
-                    glow.posChanged = true;
                     glow.x = px;
-                    glow.posChanged = true;
                     glow.y = floorY;
                     glow.blendMode = h2d.BlendMode.Add;
                     glow.alpha = (Math.random() > 0.5 ? 0.9 : 1.0);

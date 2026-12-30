@@ -1,4 +1,5 @@
 // This file has been completely decompiled.
+#if !macro
 import Assets.AssetsLibManager;
 import DataTools.ItemTools;
 import DataTools.MobTools;
@@ -14,3 +15,5 @@ import Splatter;
 import Viewport;
 import Power;
 import UserStats;
+import SerializedTypes;
+#end

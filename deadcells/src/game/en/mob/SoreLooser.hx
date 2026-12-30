@@ -22,7 +22,7 @@ class SoreLooser extends en.Mob {
     public static var __eclids: Array<Int> = [8735, 32068, 38538];
     public var runFx: HSprite;
     public var teleJump: tool.skill.mobSkill.TeleJump;
-    public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
+    @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "SoreLooser", dmgTier, lifeTier);
@@ -36,8 +36,6 @@ class SoreLooser extends en.Mob {
         super.setAffectS(25, 99999.0);
         super.setAffectS(76, 99999.0);
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.SoreLooser);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -368,7 +366,7 @@ class SoreLooser extends en.Mob {
                 if (this.onDirChange != null && this.dir != var202) {
                     this.onDirChange(var202);
                 }
-                this.dir = var202;
+                @:bypassAccessor this.dir = var202;
             }
         } else {
             super.behaviour_platformPatrol();
@@ -576,25 +574,4 @@ class SoreLooser extends en.Mob {
         return en.mob.SoreLooser.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.SoreLooser.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.jumpData);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("jumpData");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.skill.mobSkill.TeleJumpData"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.SoreLooser.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.jumpData = (cast __ctx.getRef(tool.skill.mobSkill.TeleJump.TeleJumpData, tool.skill.mobSkill.TeleJump.TeleJumpData.__clid) : tool.skill.mobSkill.TeleJump.TeleJumpData);
-    }
 }

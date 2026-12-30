@@ -131,9 +131,7 @@ class SaveWindow extends h2d.Layers {
                 }
                 var var186: Float = wid - pixel(1.0);
                 var botY:Float = hei - pixel(1.0);
-                gbBot.posChanged = true;
                 gbBot.x = var186;
-                gbBot.posChanged = true;
                 gbBot.y = botY;
             }
             {
@@ -161,9 +159,7 @@ class SaveWindow extends h2d.Layers {
                     gbTop.smooth = zzSmooth1;
                 }
                 gbTop.fitToBox(wid - pixel(1.0), (pixel(56.0) : Float), true);
-                gbTop.posChanged = true;
                 gbTop.scaleX *= -1.0;
-                gbTop.posChanged = true;
                 gbTop.scaleY *= -1.0;
                 gbTop.alpha = 0.15;
                 {
@@ -180,9 +176,7 @@ class SaveWindow extends h2d.Layers {
                 }
                 var var246: Float = pixel(1.0);
                 var topY: Float = pixel(1.0);
-                gbTop.posChanged = true;
                 gbTop.x = var246;
-                gbTop.posChanged = true;
                 gbTop.y = topY;
             }
             {
@@ -209,13 +203,9 @@ class SaveWindow extends h2d.Layers {
                 if (zzSmooth2 != null) {
                     logo.smooth = zzSmooth2;
                 }
-                logo.posChanged = true;
                 logo.scaleX = pixelScale;
-                logo.posChanged = true;
                 logo.scaleY = pixelScale;
-                logo.posChanged = true;
                 logo.x = wid;
-                logo.posChanged = true;
                 logo.y = hei;
             }
         }
@@ -236,9 +226,8 @@ class SaveWindow extends h2d.Layers {
         }
         tSlot.maxWidthWanted = wid;
         tSlot.onResize();
-        tSlot.set_textAlign(h2d.Align.Center);
+        tSlot.set_textAlign(h2d.Text.Align.Center);
         var var55: Float = pixel(3.0);
-        tSlot.posChanged = true;
         tSlot.y = var55;
         var zzSmooth3: Null<Bool> = null;
         var line: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
@@ -292,28 +281,22 @@ class SaveWindow extends h2d.Layers {
             }
             line.rawTile.dx = var81.x;
             line.rawTile.dy = var81.y;
-            line.posChanged = true;
             line.scaleX = var62 / line.rawTile.width;
         }
-        line.posChanged = true;
         line.scaleY = pixelScale;
         line.alpha = 0.2;
         var var405: Float = pixel(3.0);
         var var414: Float = tSlot.y + Std.int(tSlot.get_textHeight() * tSlot.scaleY) + pixel(3.0);
-        line.posChanged = true;
         line.x = var405;
-        line.posChanged = true;
         line.y = var414;
         var tEmpty: Text;
         if (!si.exists) {
             tEmpty = Assets.makeText(GetText.inlineL113(Lang.t, "Vide", null), null, true, this);
             tEmpty.maxWidthWanted = wid;
             tEmpty.onResize();
-            tEmpty.set_textAlign(h2d.Align.Center);
+            tEmpty.set_textAlign(h2d.Text.Align.Center);
             var var434: Float = (hei - Std.int(tEmpty.get_textHeight() * tEmpty.scaleY)) * 0.5;
-            tEmpty.posChanged = true;
             tEmpty.x = 0.0;
-            tEmpty.posChanged = true;
             tEmpty.y = var434;
             return;
         }
@@ -327,11 +310,9 @@ class SaveWindow extends h2d.Layers {
             tEmpty = Assets.makeText(text, color, true, this);
             tEmpty.maxWidthWanted = wid;
             tEmpty.onResize();
-            tEmpty.set_textAlign(h2d.Align.Center);
+            tEmpty.set_textAlign(h2d.Text.Align.Center);
             var var468: Float = (hei - Std.int(tEmpty.get_textHeight() * tEmpty.scaleY)) * 0.5;
-            tEmpty.posChanged = true;
             tEmpty.x = 0.0;
-            tEmpty.posChanged = true;
             tEmpty.y = var468;
             return;
         }
@@ -339,11 +320,9 @@ class SaveWindow extends h2d.Layers {
             tEmpty = Assets.makeText(GetText.inlineL113(Lang.t, "Sauvegarde incompatible avec la version actuelle du jeu", null), null, true, this);
             tEmpty.maxWidthWanted = wid;
             tEmpty.onResize();
-            tEmpty.set_textAlign(h2d.Align.Center);
+            tEmpty.set_textAlign(h2d.Text.Align.Center);
             var var489: Float = (hei - Std.int(tEmpty.get_textHeight() * tEmpty.scaleY)) * 0.5;
-            tEmpty.posChanged = true;
             tEmpty.x = 0.0;
-            tEmpty.posChanged = true;
             tEmpty.y = var489;
             return;
         }
@@ -351,20 +330,16 @@ class SaveWindow extends h2d.Layers {
         var tTime: Text = Assets.makeText((GetText.inlineL113(Lang.t, "Dernière partie :", null) : LocaleString).add(Lang.t.untranslated("\n" + strDate)), null, true, this);
         tTime.maxWidthWanted = wid;
         tTime.onResize();
-        tTime.set_textAlign(h2d.Align.Center);
+        tTime.set_textAlign(h2d.Text.Align.Center);
         var var531: Float = line.y + pixel(3.0);
-        tTime.posChanged = true;
         tTime.x = 0.0;
-        tTime.posChanged = true;
         tTime.y = var531;
         var tRun: Text = Assets.makeText((GetText.inlineL113(Lang.t, "Nombre de runs :", null) : LocaleString).add(Lang.t.untranslated("\n" + si.user.userStats.runs)), null, true, this);
         tRun.maxWidthWanted = wid;
         tRun.onResize();
-        tRun.set_textAlign(h2d.Align.Center);
+        tRun.set_textAlign(h2d.Text.Align.Center);
         var var564: Float = tTime.y + Std.int(tTime.get_textHeight() * tTime.scaleY) + pixel(10.0);
-        tRun.posChanged = true;
         tRun.x = 0.0;
-        tRun.posChanged = true;
         tRun.y = var564;
         var fBossCell: h2d.Flow = new h2d.Flow(this);
         fBossCell.set_horizontalSpacing(pixel(5.0));
@@ -376,20 +351,16 @@ class SaveWindow extends h2d.Layers {
                 i1++;
                 var dataTruelle: cdb.Types.IndexId<Dynamic, Dynamic> = Data.truelle;
                 var get2: Dynamic = dataTruelle.byId.get("BossCell");
-                var var97: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = get2;
+                var var97: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = get2;
                 var bmp = new h2d.Bitmap(Assets.truelleIcons.sub(var97.tile.x * var97.tile.size, var97.tile.y * var97.tile.size, var97.tile.size, var97.tile.size), fBossCell);
-                bmp.posChanged = true;
                 bmp.scaleX = pixelScale;
-                bmp.posChanged = true;
                 bmp.scaleY = pixelScale;
             }
         }
         fBossCell.reflow();
         var var591: Float = wid - fBossCell.get_outerWidth() >> 1;
         var bossY:Float = hei - fBossCell.get_outerHeight() - pixel(3.0);
-        fBossCell.posChanged = true;
         fBossCell.x = var591;
-        fBossCell.posChanged = true;
         fBossCell.y = bossY;
         var zzSmooth4: Null<Bool> = null;
         var hSprite: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
@@ -444,17 +415,13 @@ class SaveWindow extends h2d.Layers {
             }
             line.rawTile.dx = var628.x;
             line.rawTile.dy = var628.y;
-            line.posChanged = true;
             line.scaleX = var76 / line.rawTile.width;
         }
-        line.posChanged = true;
         line.scaleY = pixelScale;
         line.alpha = 0.2;
         var var704: Float = pixel(3.0);
         var var708: Float = fBossCell.y - pixel(4.0);
-        line.posChanged = true;
         line.x = var704;
-        line.posChanged = true;
         line.y = var708;
         var fMetaKey: h2d.Flow = new h2d.Flow(this);
         fMetaKey.set_maxWidth(wid - pixel(5.0) * 2);
@@ -463,17 +430,13 @@ class SaveWindow extends h2d.Layers {
         fMetaKey.set_minHeight(pixel(24.0));
         for (i in si.user.itemMeta.getAllMetaKeys()) {
             var bmp1: Icon = Icon.createItemIcon(i, fMetaKey);
-            bmp1.posChanged = true;
             bmp1.scaleX = pixelScale;
-            bmp1.posChanged = true;
             bmp1.scaleY = pixelScale;
         }
         fMetaKey.reflow();
         var var732: Float = wid - fMetaKey.get_outerWidth() >> 1;
         var var738: Float = line.y - fMetaKey.get_outerHeight() - pixel(3.0);
-        fMetaKey.posChanged = true;
         fMetaKey.x = var732;
-        fMetaKey.posChanged = true;
         fMetaKey.y = var738;
         var zzSmooth5: Null<Bool> = null;
         line = new HSprite(Assets.ui, "walterWhite", 0);
@@ -526,16 +489,12 @@ class SaveWindow extends h2d.Layers {
         }
         line.rawTile.dx = var774.x;
         line.rawTile.dy = var774.y;
-        line.posChanged = true;
         line.scaleX = var754 / line.rawTile.width;
-        line.posChanged = true;
         line.scaleY = pixelScale;
         line.alpha = 0.2;
         var var851: Float = pixel(3.0);
         var var856: Float = fMetaKey.y - pixel(4.0);
-        line.posChanged = true;
         line.x = var851;
-        line.posChanged = true;
         line.y = var856;
         var fMeta: h2d.Flow = new h2d.Flow(this);
         fMeta.set_maxWidth(wid - pixel(5.0) * 2);
@@ -550,9 +509,7 @@ class SaveWindow extends h2d.Layers {
                 default: "Flask4";
             }
             var createItemIcon2: Icon = Icon.createItemIcon(var879, fMeta);
-            createItemIcon2.posChanged = true;
             createItemIcon2.scaleX = pixelScale;
-            createItemIcon2.posChanged = true;
             createItemIcon2.scaleY = pixelScale;
         }
         if (si.user.itemMeta.getMetaMoneyCount() > 0) {
@@ -565,66 +522,48 @@ class SaveWindow extends h2d.Layers {
                 default: "Money5";
             }
             var createItemIcon3: Icon = Icon.createItemIcon(var889, fMeta);
-            createItemIcon3.posChanged = true;
             createItemIcon3.scaleX = pixelScale;
-            createItemIcon3.posChanged = true;
             createItemIcon3.scaleY = pixelScale;
         }
         if (si.user.itemMeta.getRecycleCount() > 0) {
             var createItemIcon4: Icon = Icon.createItemIcon((si.user.itemMeta.getRecycleCount() == 1 ? "Recycling1" : "Recycling2"), fMeta);
-            createItemIcon4.posChanged = true;
             createItemIcon4.scaleX = pixelScale;
-            createItemIcon4.posChanged = true;
             createItemIcon4.scaleY = pixelScale;
         }
         if (si.user.itemMeta.hasUnlockedItem("RandomCC")) {
             var createItemIcon5: Icon = Icon.createItemIcon("RandomCC", fMeta);
-            createItemIcon5.posChanged = true;
             createItemIcon5.scaleX = pixelScale;
-            createItemIcon5.posChanged = true;
             createItemIcon5.scaleY = pixelScale;
         }
         if (si.user.itemMeta.hasUnlockedItem("RandomBow")) {
             var createItemIcon6: Icon = Icon.createItemIcon("RandomBow", fMeta);
-            createItemIcon6.posChanged = true;
             createItemIcon6.scaleX = pixelScale;
-            createItemIcon6.posChanged = true;
             createItemIcon6.scaleY = pixelScale;
         }
         if (si.user.itemMeta.hasUnlockedItem("RandomShield")) {
             var createItemIcon7: Icon = Icon.createItemIcon("RandomShield", fMeta);
-            createItemIcon7.posChanged = true;
             createItemIcon7.scaleX = pixelScale;
-            createItemIcon7.posChanged = true;
             createItemIcon7.scaleY = pixelScale;
         }
         if (si.user.itemMeta.hasUnlockedItem("ShopRerolls")) {
             var createItemIcon8: Icon = Icon.createItemIcon("ShopRerolls", fMeta);
-            createItemIcon8.posChanged = true;
             createItemIcon8.scaleX = pixelScale;
-            createItemIcon8.posChanged = true;
             createItemIcon8.scaleY = pixelScale;
         }
         if (si.user.itemMeta.hasUnlockedItem("ShopCategories")) {
             var createItemIcon9: Icon = Icon.createItemIcon("ShopCategories", fMeta);
-            createItemIcon9.posChanged = true;
             createItemIcon9.scaleX = pixelScale;
-            createItemIcon9.posChanged = true;
             createItemIcon9.scaleY = pixelScale;
         }
         if (si.user.itemMeta.hasUnlockedItem("PokebombUnlock")) {
             var createItemIcon10: Icon = Icon.createItemIcon("PokebombUnlock", fMeta);
-            createItemIcon10.posChanged = true;
             createItemIcon10.scaleX = pixelScale;
-            createItemIcon10.posChanged = true;
             createItemIcon10.scaleY = pixelScale;
         }
         fMeta.reflow();
         var var957: Float = wid - fMeta.get_outerWidth() >> 1;
         var var965: Float = line.y - pixel(3.0) - fMeta.get_outerHeight();
-        fMeta.posChanged = true;
         fMeta.x = var957;
-        fMeta.posChanged = true;
         fMeta.y = var965;
     }
 

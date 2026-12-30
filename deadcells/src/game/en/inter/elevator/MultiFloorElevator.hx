@@ -11,43 +11,30 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 
 class MultiFloorElevator extends en.inter.Elevator {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.elevator.MultiFloorElevator);
-    public static var __eclids: Array<Int> = [44218, 63654, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [44218, 63654, 47977, 38538];
 
-    public var currentFloor: Int;
-    public var focused: Bool;
-    public var focusDown: Bool;
-    public var focusUp: Bool;
+    @:s public var currentFloor: Int;
+    @:s public var focused: Bool = false;
+    @:s public var focusDown: Bool = false;
+    @:s public var focusUp: Bool = false;
     public var downButtonArea: tool.Area;
     public var upButtonArea: tool.Area;
     public var elevatorDoors: Array<en.inter.door.ElevatorDoor>;
-    public var doorsInitDone: Bool;
-    public var sfxElevatorCall: hxd.res.Sound;
-    public var sfxElevatorArrival: Array<hxd.res.Sound>;
-    public var musicSet: Bool;
-    public var lastMusicPos: Float;
+    public var doorsInitDone: Bool = false;
+    public var sfxElevatorCall: hxd.res.Sound = cast(hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_call.wav", hxd.res.Sound));
+    public var sfxElevatorArrival: Array<hxd.res.Sound> = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell4.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell5.wav", hxd.res.Sound); }) : hxd.res.Sound)];
+    public var musicSet: Bool = false;
+    public var lastMusicPos: Float = 0.0;
     public var oldTime: Float;
-    public var frontElevatorLayer: Int;
-    public var gramophoneLayer: Int;
-    public var buttonsLayer: Int;
+    public var frontElevatorLayer: Int = Const.DP_ROOM_FRONT_HERO;
+    public var gramophoneLayer: Int = Const.DP_ROOM_MAIN;
+    public var buttonsLayer: Int = Const.DP_ROOM_FRONT;
     public var frontElevator: HSprite;
     public var gramophone: HSprite;
     public var activeButtonGlow: HSprite;
-    public var elevatorButtons: Array<HSprite>;
+    public var elevatorButtons: Array<HSprite> = ([] : Array<HSprite>);
 
     public function new(lvl: pr.Level, x: Int, y: Int, w: Int, h: Int, initAtTop: Bool) {
-        this.elevatorButtons = ([] : Array<HSprite>);
-        this.buttonsLayer = Const.DP_ROOM_FRONT;
-        this.gramophoneLayer = Const.DP_ROOM_MAIN;
-        this.frontElevatorLayer = Const.DP_ROOM_FRONT_HERO;
-        this.lastMusicPos = 0.0;
-        this.musicSet = false;
-        this.sfxElevatorArrival = [cast(hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell1.wav", hxd.res.Sound)), cast(hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell2.wav", hxd.res.Sound)), cast(hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell3.wav", hxd.res.Sound)), cast(hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell4.wav", hxd.res.Sound)), cast(hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_bell5.wav", hxd.res.Sound))];
-        this.sfxElevatorCall = cast(hxd.Res.get_loader().loadCache("sfx/inter/bank_elevator_call.wav", hxd.res.Sound));
-        this.doorsInitDone = false;
-        this.focusUp = false;
-        this.focusDown = false;
-        this.focused = false;
         var var34: Bool;
         var alreadyVisitBank: Bool;
         if (pr.Game.ME.user != null && pr.Game.ME.user.userStats != null && pr.Game.ME.user.userStats.biomes != null) {
@@ -57,7 +44,7 @@ class MultiFloorElevator extends en.inter.Elevator {
                 dataLevel = Data.level;
                 var byId2: haxe.ds.StringMap<Dynamic>;
                 byId2 = dataLevel.byId;
-                var get2: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
+                var get2: Rows.LevelRow2;
                 get2 = dataLevel.byId.get(var27.id);
                 if (get2 != null && get2.biome == "Bank") {
                     var90.push(var27);
@@ -118,7 +105,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         var var5: Null<Int> = 0;
         var var6: Null<Float> = cast 0;
         var var7: Null<Float> = 0.5;
-        var spr2: h2d.Object<Dynamic> = this.spr;
+        var spr2: h2d.Object = this.spr;
         if (var7 == null) {
             var7 = 0.0;
         }
@@ -141,9 +128,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if (rtVisualSmooth24 != null) {
             b.smooth = rtVisualSmooth24;
         }
-        b.posChanged = true;
         b.x = -off;
-        b.posChanged = true;
         b.y += -72.0;
         var var98: Null<Int> = 0;
         var var100: Null<Float> = cast 0;
@@ -158,7 +143,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             var98 = 0;
         }
         var rtVisualSmooth52:Null<Bool> = null;
-        var rtVisualParent44:h2d.Object<Dynamic> = null;
+        var rtVisualParent44:h2d.Object = null;
         var hSprite: HSprite = new HSprite(this._level.slib, "elevator/elevatorFront", var98);
         if (rtVisualParent44 != null) {
             rtVisualParent44.addChild(hSprite);
@@ -173,10 +158,8 @@ class MultiFloorElevator extends en.inter.Elevator {
         }
         this.frontElevator = hSprite;
         var frontElevator2: HSprite = this.frontElevator;
-        frontElevator2.posChanged = true;
         frontElevator2.x = this.spr.x + -off;
         var frontElevator3: HSprite = this.frontElevator;
-        frontElevator3.posChanged = true;
         frontElevator3.y = this.spr.y + (cast -72);
         this._level.scroller.addChildAt(this.frontElevator, this.frontElevatorLayer);
         var var127: Null<Int> = 0;
@@ -192,7 +175,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             var127 = 0;
         }
         var rtVisualSmooth84:Null<Bool> = null;
-        var rtVisualParent76:h2d.Object<Dynamic> = null;
+        var rtVisualParent76:h2d.Object = null;
         var hSprite3: HSprite = new HSprite(this._level.slib, "elevator/ceilGramophone", var127);
         if (rtVisualParent76 != null) {
             rtVisualParent76.addChild(hSprite3);
@@ -207,11 +190,8 @@ class MultiFloorElevator extends en.inter.Elevator {
         }
         this.gramophone = hSprite3;
         var gramophone2: HSprite = this.gramophone;
-        gramophone2.posChanged = true;
-        var sprX: Float = this.spr.x;
-        gramophone2.x = sprX + -off + 24.0 + 8.0;
+        gramophone2.x = this.spr.x + -off + 24.0 + 8.0;
         var gramophone3: HSprite = this.gramophone;
-        gramophone3.posChanged = true;
         gramophone3.y = this.spr.y - 96.0 + 10.0;
         this._level.scroller.addChildAt(this.gramophone, this.gramophoneLayer);
         var var164: Null<Int> = 0;
@@ -227,7 +207,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             var164 = 0;
         }
         var rtVisualSmooth117:Null<Bool> = null;
-        var rtVisualParent109:h2d.Object<Dynamic> = null;
+        var rtVisualParent109:h2d.Object = null;
         var buttonLeft: HSprite = new HSprite(this._level.slib, "elevator/elevatorUp", var164);
         if (rtVisualParent109 != null) {
             rtVisualParent109.addChild(buttonLeft);
@@ -240,9 +220,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if (rtVisualSmooth117 != null) {
             buttonLeft.smooth = rtVisualSmooth117;
         }
-        buttonLeft.posChanged = true;
         buttonLeft.x = this.spr.x + -off;
-        buttonLeft.posChanged = true;
         buttonLeft.y = this.spr.y - 24.0;
         this._level.scroller.addChildAt(buttonLeft, this.buttonsLayer);
         var var192: Null<Int> = 0;
@@ -258,7 +236,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             var192 = 0;
         }
         var rtVisualSmooth146:Null<Bool> = null;
-        var rtVisualParent138:h2d.Object<Dynamic> = null;
+        var rtVisualParent138:h2d.Object = null;
         var buttonLeftHover: HSprite = new HSprite(this._level.slib, "elevator/elevatorUpActive", var192);
         if (rtVisualParent138 != null) {
             rtVisualParent138.addChild(buttonLeftHover);
@@ -271,9 +249,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if (rtVisualSmooth146 != null) {
             buttonLeftHover.smooth = rtVisualSmooth146;
         }
-        buttonLeftHover.posChanged = true;
         buttonLeftHover.x = this.spr.x + -off;
-        buttonLeftHover.posChanged = true;
         buttonLeftHover.y = this.spr.y - 24.0;
         this._level.scroller.addChildAt(buttonLeftHover, this.buttonsLayer);
         var var220: Null<Int> = 0;
@@ -289,7 +265,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             var220 = 0;
         }
         var rtVisualSmooth175:Null<Bool> = null;
-        var rtVisualParent167:h2d.Object<Dynamic> = null;
+        var rtVisualParent167:h2d.Object = null;
         var buttonRight: HSprite = new HSprite(this._level.slib, "elevator/elevatorDown", var220);
         if (rtVisualParent167 != null) {
             rtVisualParent167.addChild(buttonRight);
@@ -302,10 +278,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if (rtVisualSmooth175 != null) {
             buttonRight.smooth = rtVisualSmooth175;
         }
-        buttonRight.posChanged = true;
-        var sprX2: Float = this.spr.x;
-        buttonRight.x = sprX2 + -off + 120.0;
-        buttonRight.posChanged = true;
+        buttonRight.x = this.spr.x + -off + 120.0;
         buttonRight.y = this.spr.y - 24.0;
         this._level.scroller.addChildAt(buttonRight, this.buttonsLayer);
         var var250: Null<Int> = 0;
@@ -321,7 +294,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             var250 = 0;
         }
         var rtVisualSmooth205:Null<Bool> = null;
-        var rtVisualParent197:h2d.Object<Dynamic> = null;
+        var rtVisualParent197:h2d.Object = null;
         var buttonRightHover: HSprite = new HSprite(this._level.slib, "elevator/elevatorDownActive", var250);
         if (rtVisualParent197 != null) {
             rtVisualParent197.addChild(buttonRightHover);
@@ -334,10 +307,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         if (rtVisualSmooth205 != null) {
             buttonRightHover.smooth = rtVisualSmooth205;
         }
-        buttonRightHover.posChanged = true;
-        var sprX3: Float = this.spr.x;
-        buttonRightHover.x = sprX3 + -off + 120.0;
-        buttonRightHover.posChanged = true;
+        buttonRightHover.x = this.spr.x + -off + 120.0;
         buttonRightHover.y = this.spr.y - 24.0;
         this._level.scroller.addChildAt(buttonRightHover, this.buttonsLayer);
         var var280: Null<Int> = 0;
@@ -353,7 +323,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             var280 = 0;
         }
         var rtVisualSmooth235:Null<Bool> = null;
-        var rtVisualParent227:h2d.Object<Dynamic> = null;
+        var rtVisualParent227:h2d.Object = null;
         var hSprite2: HSprite = new HSprite(Assets.fx, "fxBlurrySmoke", var280);
         if (rtVisualParent227 != null) {
             rtVisualParent227.addChild(hSprite2);
@@ -368,11 +338,8 @@ class MultiFloorElevator extends en.inter.Elevator {
         }
         this.activeButtonGlow = hSprite2;
         var activeButtonGlow2: HSprite = this.activeButtonGlow;
-        activeButtonGlow2.posChanged = true;
-        var sprX4: Float = this.spr.x;
-        activeButtonGlow2.x = sprX4 + -off + 120.0;
+        activeButtonGlow2.x = this.spr.x + -off + 120.0;
         var activeButtonGlow3: HSprite = this.activeButtonGlow;
-        activeButtonGlow3.posChanged = true;
         activeButtonGlow3.y = this.spr.y - 24.0;
         this._level.scroller.addChildAt(this.activeButtonGlow, Const.DP_ROOM_SMOKE);
         this.activeButtonGlow.blendMode = h2d.BlendMode.Add;
@@ -964,7 +931,7 @@ class MultiFloorElevator extends en.inter.Elevator {
             }
             var destDoorLight: tool.EntityLight = destDoor.light;
             destDoorLight.invalidateDebug = true;
-            destDoorLight.l.shader.intensity__ = 2.0 * destDoorLight.globalAlpha;
+            destDoorLight.l.shader.intensity = 2.0 * destDoorLight.globalAlpha;
             destDoorLight.intensity = 2.0;
         }
     }
@@ -976,7 +943,7 @@ class MultiFloorElevator extends en.inter.Elevator {
         currentDoor.open(currentDoor == null ? this.dir : ((currentDoor.cx + currentDoor.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1), 400, 0.8);
         var currentDoorLight: tool.EntityLight = currentDoor.light;
         currentDoorLight.invalidateDebug = true;
-        currentDoorLight.l.shader.intensity__ = 0.0 * currentDoorLight.globalAlpha;
+        currentDoorLight.l.shader.intensity = 0.0 * currentDoorLight.globalAlpha;
         currentDoorLight.intensity = 0.0;
         this.updateElevatorSprite();
         this.activeButtonGlow.set_visible(false);
@@ -1016,59 +983,38 @@ class MultiFloorElevator extends en.inter.Elevator {
     public function updateElevatorSprite(): Void {
         var off: Float = this.cWid * 0.5 * 24.0;
         var frontElevator2: HSprite = this.frontElevator;
-        frontElevator2.posChanged = true;
         frontElevator2.x = this.spr.x + -off;
         var frontElevator3: HSprite = this.frontElevator;
-        frontElevator3.posChanged = true;
         frontElevator3.y = this.spr.y + (cast -72);
         var gramophone2: HSprite = this.gramophone;
-        gramophone2.posChanged = true;
-        var sprX: Float = this.spr.x;
-        gramophone2.x = sprX + -off + 24.0 + 8.0;
+        gramophone2.x = this.spr.x + -off + 24.0 + 8.0;
         var gramophone3: HSprite = this.gramophone;
-        gramophone3.posChanged = true;
         gramophone3.y = this.spr.y - 96.0 + 10.0;
         var var43: HSprite = this.elevatorButtons[0];
-        var43.posChanged = true;
         var43.x = this.spr.x + -off;
         var var52: HSprite = this.elevatorButtons[0];
-        var52.posChanged = true;
         var52.y = this.spr.y - 24.0;
         var var63: HSprite = this.elevatorButtons[1];
-        var63.posChanged = true;
         var63.x = this.spr.x + -off;
         var var74: HSprite = this.elevatorButtons[1];
-        var74.posChanged = true;
         var74.y = this.spr.y - 24.0;
         var var85: HSprite = this.elevatorButtons[2];
-        var85.posChanged = true;
-        var sprX2: Float = this.spr.x;
-        var85.x = sprX2 + -off + 120.0;
+        var85.x = this.spr.x + -off + 120.0;
         var var98: HSprite = this.elevatorButtons[2];
-        var98.posChanged = true;
         var98.y = this.spr.y - 24.0;
         var var109: HSprite = this.elevatorButtons[3];
-        var109.posChanged = true;
-        var sprX3: Float = this.spr.x;
-        var109.x = sprX3 + -off + 120.0;
+        var109.x = this.spr.x + -off + 120.0;
         var var122: HSprite = this.elevatorButtons[3];
-        var122.posChanged = true;
         var122.y = this.spr.y - 24.0;
         if (this.dy > 0.0) {
             var activeButtonGlow2: HSprite = this.activeButtonGlow;
-            activeButtonGlow2.posChanged = true;
-            var sprX4: Float = this.spr.x;
-            activeButtonGlow2.x = sprX4 + -off + 72.0;
+            activeButtonGlow2.x = this.spr.x + -off + 72.0;
             var activeButtonGlow3: HSprite = this.activeButtonGlow;
-            activeButtonGlow3.posChanged = true;
             activeButtonGlow3.y = this.spr.y - 24.0;
         } else {
             var activeButtonGlow4: HSprite = this.activeButtonGlow;
-            activeButtonGlow4.posChanged = true;
-            var sprX5: Float = this.spr.x;
-            activeButtonGlow4.x = sprX5 + -off - 48.0 + 10.0;
+            activeButtonGlow4.x = this.spr.x + -off - 48.0 + 10.0;
             var activeButtonGlow5: HSprite = this.activeButtonGlow;
-            activeButtonGlow5.posChanged = true;
             activeButtonGlow5.y = this.spr.y - 24.0;
         }
     }
@@ -1663,110 +1609,6 @@ class MultiFloorElevator extends en.inter.Elevator {
         for (button in this.elevatorButtons) {
             button.set_visible(!this.isOutOfGame && this.visible);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.elevator.MultiFloorElevator.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var currentFloor2: Int = this.currentFloor;
-        if (currentFloor2 >= 0 && currentFloor2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = currentFloor2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), currentFloor2);
-            @:privateAccess out4.pos += 4;
-        }
-        var var35: Int = (this.focused ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out5.b);
-        var pos4: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos4 + 1;
-        b4[pos4] = var35;
-        var var45: Int = (this.focusDown ? 1 : 0);
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-            (@:privateAccess out6.__expand(0));
-        }
-        var b5: hl.Bytes = (@:privateAccess out6.b);
-        var pos5: Int = (@:privateAccess out6.pos);
-        @:privateAccess out6.pos = pos5 + 1;
-        b5[pos5] = var45;
-        var var55: Int = (this.focusUp ? 1 : 0);
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-            (@:privateAccess out7.__expand(0));
-        }
-        var b6: hl.Bytes = (@:privateAccess out7.b);
-        var pos6: Int = (@:privateAccess out7.pos);
-        @:privateAccess out7.pos = pos6 + 1;
-        b6[pos6] = var55;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("currentFloor");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("focused");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("focusDown");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("focusUp");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.elevator.MultiFloorElevator.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.focused = false;
-        this.focusDown = false;
-        this.focusUp = false;
-        this.doorsInitDone = false;
-        this.sfxElevatorCall = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_call.wav", hxd.res.Sound); }) : hxd.res.Sound);
-        this.sfxElevatorArrival = [(cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell1.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell2.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell3.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell4.wav", hxd.res.Sound); }) : hxd.res.Sound), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/bank_elevator_bell5.wav", hxd.res.Sound); }) : hxd.res.Sound)];
-        this.musicSet = false;
-        this.lastMusicPos = 0.0;
-        this.frontElevatorLayer = Const.DP_ROOM_FRONT_HERO;
-        this.gramophoneLayer = Const.DP_ROOM_MAIN;
-        this.buttonsLayer = Const.DP_ROOM_FRONT;
-        this.elevatorButtons = ([] : Array<HSprite>);
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var9: Int = __ctx.input.get(__ctx.inPos++);
-        if (var9 == 128) {
-            var9 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.currentFloor = var9;
-        this.focused = __ctx.input.get(__ctx.inPos++) != 0;
-        this.focusDown = __ctx.input.get(__ctx.inPos++) != 0;
-        this.focusUp = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

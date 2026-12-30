@@ -8,15 +8,11 @@ import libs.heaps.slib.HSprite;
 
 class Shark extends en.Bullet {
     public static var __eclids: Array<Int> = [12189, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.Shark);
-
     public var hasPierced: Bool;
-    public var sharknadoed: Bool;
-    public var forceRetrieveAmmo: Bool;
+    public var sharknadoed: Bool = false;
+    public var forceRetrieveAmmo: Bool = false;
 
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float, spd: Float) {
-        this.forceRetrieveAmmo = false;
-        this.sharknadoed = false;
         super(from, atk, ang, spd, null);
         this.radius = 6.0;
         this.hasGravity = true;
@@ -143,7 +139,7 @@ class Shark extends en.Bullet {
         if (a.onDirChange != null && a.dir != var10) {
             a.onDirChange(var10);
         }
-        a.dir = var10;
+        @:bypassAccessor a.dir = var10;
         a.cx = this.cx;
         a.cy = this.cy;
         a.xr = this.xr;
@@ -174,7 +170,6 @@ class Shark extends en.Bullet {
         super.spriteUpdate();
         if (this.dir < 0) {
             var spr2: HSprite = this.spr;
-            spr2.posChanged = true;
             spr2.scaleY = -1.0;
         }
     }
@@ -185,20 +180,6 @@ class Shark extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.Shark.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.Shark.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.sharknadoed = false;
-        this.forceRetrieveAmmo = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override dynamic function onBulletHit(e: Entity, a: tool.atk.AttackData): Void {

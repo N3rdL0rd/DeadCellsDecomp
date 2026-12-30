@@ -3,12 +3,9 @@ package en.inter;
 class MerchantPan extends en.Interactive {
     public static var k: String = "Pan";
     public static var __eclids: Array<Int> = [38126, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.MerchantPan);
-
-    public var hasGiven: Bool;
+    @:s public var hasGiven: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.hasGiven = false;
         super(lvl, x, y);
     }
 
@@ -52,38 +49,4 @@ class MerchantPan extends en.Interactive {
         return en.inter.MerchantPan.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.MerchantPan.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.hasGiven ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("hasGiven");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.MerchantPan.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.hasGiven = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.hasGiven = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

@@ -17,23 +17,17 @@ class KingsFinger extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [6347, 32068, 38538];
-    public var stompStart: Float;
-    public var stompRight: Float;
-    public var stompLeft: Float;
-    public var stompY: Int;
+    @:s public var stompStart: Float = -1.0;
+    @:s public var stompRight: Float = -1.0;
+    @:s public var stompLeft: Float = -1.0;
+    @:s public var stompY: Int = -1;
     public var atkFx: HParticle;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.stompY = -1;
-        this.stompLeft = -1.0;
-        this.stompRight = -1.0;
-        this.stompStart = -1.0;
         super(lvl, x, y, "KingsFinger", dmgTier, lifeTier);
         this.hei = 59.400000000000006;
         this.radius = 16.200000000000003;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.KingsFinger);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -144,7 +138,7 @@ class KingsFinger extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shieldCharge");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shieldCharge");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         var a: tool.Area = new tool.Area(24 * (cast(inf.props.range, Int) : Int), cast 72);
         a.setRelativePos(this, a.widPx * 0.5 + cast(inf.props.distance, Float) * 24.0, 12.0);
@@ -175,7 +169,7 @@ class KingsFinger extends en.Mob {
             var17 = true;
         } else {
             var var40: Float = Math.ffloor(var35 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1851785216);
+            var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1851785216);
             if (get2 == null || !(var40 < get2.frames) || !false) {
                 if (var40 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -187,7 +181,7 @@ class KingsFinger extends en.Mob {
                     if (get2 != null) {
                         get2.frames = var40;
                     } else {
-                        var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(1851785216, var40);
+                        var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1851785216, var40);
                         arg0Cd.fastCheck.set(1851785216, cdInst);
                         arg0Cd.cdList.push(cdInst);
                     }
@@ -207,7 +201,7 @@ class KingsFinger extends en.Mob {
         atk.dynOnChargeComplete = () -> {
         var cd2: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(cast(inf.props.x, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(134217728);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(134217728);
         if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -219,7 +213,7 @@ class KingsFinger extends en.Mob {
                 if (get2 != null) {
                     get2.frames = var24;
                 } else {
-                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(134217728, var24);
+                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(134217728, var24);
                     cd2.fastCheck.set(134217728, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -227,7 +221,7 @@ class KingsFinger extends en.Mob {
         }
         var cd3: tool.Cooldown = this.cd;
         var var48: Float = Math.ffloor(0.9 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1853882368);
+        var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(1853882368);
         if (get3 == null || !(var48 < get3.frames) || !false) {
             if (var48 <= 0.0 && get3 != null) {
                 if (get3 != null) {
@@ -239,19 +233,19 @@ class KingsFinger extends en.Mob {
                 if (get3 != null) {
                     get3.frames = var48;
                 } else {
-                    var cdInst2: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(1853882368, var48);
+                    var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(1853882368, var48);
                     cd3.fastCheck.set(1853882368, cdInst2);
                     cd3.cdList.push(cdInst2);
                 }
             }
         }
-        var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(134217728);
+        var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(134217728);
         this.lockAiS((get4 == null ? 0.0 : get4.frames) / this.cd.baseFps);
         this.setAffectResist(8, 1.0);
         this.removeAllAffects(15);
         return;
     };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stomp");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("stomp");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         var propsRange: Float = cast(inf1.props.range, Int);
         var propsRange2: Null<Int> = inf1.props.range;
@@ -308,7 +302,7 @@ class KingsFinger extends en.Mob {
         play2.stopOnLastFrame();
         var cd2: tool.Cooldown = this.cd;
         var var143: Float = Math.ffloor(cast(inf1.props.duration, Float) * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2069889024);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(2069889024);
         if (get2 == null || !(var143 < get2.frames) || !false) {
             if (var143 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -320,7 +314,7 @@ class KingsFinger extends en.Mob {
                 if (get2 != null) {
                     get2.frames = var143;
                 } else {
-                    var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(2069889024, var143);
+                    var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2069889024, var143);
                     cd2.fastCheck.set(2069889024, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -347,14 +341,14 @@ class KingsFinger extends en.Mob {
             this.atkFx = null;
         }
     };
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("jumpBack");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("jumpBack");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast(inf2.props.range, Int), 3.0, null, null, null);
         atk2.canUse = () -> this.aTarget.get_pf() == this.get_pf();
         atk2.dynOnChargeStart = () -> {
         var var4: Int;
         var var12: Bool;
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
             var4 = this.dir;
@@ -365,7 +359,7 @@ class KingsFinger extends en.Mob {
         if (this.onDirChange != null && this.dir != var48) {
             this.onDirChange(var48);
         }
-        this.dir = var48;
+        @:bypassAccessor this.dir = var48;
         if (this.get_pf() != null) {
             var pf: Platform = this.get_pf();
             var cx2: Int = this.cx;
@@ -405,7 +399,7 @@ class KingsFinger extends en.Mob {
         if (this.onDirChange != null && this.dir != var44) {
             this.onDirChange(var44);
         }
-        this.dir = var44;
+        @:bypassAccessor this.dir = var44;
         var aTarget3: Entity = this.aTarget;
         var var72: Float = -(aTarget3 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget3.cx + aTarget3.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.move, Float);
         var var77: Float = -cast(inf2.props.height, Float);
@@ -437,7 +431,7 @@ class KingsFinger extends en.Mob {
     };
     }
 
-    public function stompHit(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, scx: Float, scy: Int): Void {
+    public function stompHit(inf: Rows.MobSkillRow, scx: Float, scy: Int): Void {
         var var7: Float = scx - this.stompStart;
         var var8: Float = (inf.props.distance == null ? 1.0 : 1.0 - (var7 < 0.0 ? -var7 : var7) / cast(inf.props.distance, Float));
         this._level.fx.khStomp((scx + 0.5) * 24.0, (scy + 1) * 24, 5840463, 16204843, null, null);
@@ -744,117 +738,4 @@ class KingsFinger extends en.Mob {
         return en.mob.KingsFinger.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.KingsFinger.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var stompStart2: Float = this.stompStart;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), stompStart2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, stompStart2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var stompRight2: Float = this.stompRight;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), stompRight2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, stompRight2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var stompLeft2: Float = this.stompLeft;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), stompLeft2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, stompLeft2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var stompY2: Int = this.stompY;
-        if (stompY2 >= 0 && stompY2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out5.b);
-            var pos2: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos2 + 1;
-            b2[pos2] = stompY2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out6.b);
-            var pos3: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), stompY2);
-            @:privateAccess out7.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("stompStart");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("stompRight");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("stompLeft");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("stompY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.KingsFinger.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.stompStart = -1.0;
-        this.stompRight = -1.0;
-        this.stompLeft = -1.0;
-        this.stompY = -1;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.stompStart = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.stompRight = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.stompLeft = float3;
-        var var26: Int = __ctx.input.get(__ctx.inPos++);
-        if (var26 == 128) {
-            var26 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.stompY = var26;
-    }
 }

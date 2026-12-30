@@ -5,15 +5,9 @@ import level.LevelDisp;
 import level.disp.AncientTemple;
 import libs.Process;
 class AncientTempleManager extends Process implements hxbit.Serializable {
-    public static var __clid: Int = hxbit.Serializer.registerClass(pr.AncientTempleManager);
-
-    public var lvl: pr.Level;
-    public var isOpened: Bool;
-    public var __uid: Int;
-
+    @:s public var lvl: pr.Level;
+    @:s public var isOpened: Bool;
     public function new(lvl: pr.Level) {
-        var var7: Int = hxbit.Serializer.SEQ << 24;
-        this.__uid = var7 | (++hxbit.Serializer.UID);
         super(lvl);
         this.lvl = lvl;
         this.isOpened = false;
@@ -131,7 +125,7 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
                     if (attachMob2.onDirChange != null && attachMob2.dir != var149) {
                         attachMob2.onDirChange(var149);
                     }
-                    attachMob2.dir = var149;
+                    @:bypassAccessor attachMob2.dir = var149;
                     attachMob2.hidden = false;
                     attachMob2.enableRepelling();
                     attachMob2.visible = true;
@@ -142,41 +136,6 @@ class AncientTempleManager extends Process implements hxbit.Serializable {
 
     public override function update(): Void {
         super.update();
-    }
-
-    public function getCLID(): Int {
-        return pr.AncientTempleManager.__clid;
-    }
-
-    public function serialize(__ctx: hxbit.Serializer): Void {
-        __ctx.addKnownRef(this.lvl);
-        var var5: Int = (this.isOpened ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var5;
-    }
-
-    public function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = new hxbit.Schema();
-        schema.fieldsNames.push("lvl");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("pr.Level"));
-        schema.fieldsNames.push("isOpened");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(pr.AncientTempleManager.__clid);
-        return schema;
-    }
-
-    public function unserializeInit(): Void {
-    }
-
-    public function unserialize(__ctx: hxbit.Serializer): Void {
-        this.lvl = (cast __ctx.getRef(pr.Level, pr.Level.__clid) : pr.Level);
-        this.isOpened = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
 

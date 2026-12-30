@@ -1,10 +1,10 @@
 // This file has been completely decompiled.
 package uicore;
 
-class HighlighterComponent extends h2d.Object<h2d.TileGroup.ScaleGrid> {
+class HighlighterComponent extends h2d.Object {
     public var enabled: Bool;
 
-    public function new(parent: h2d.Object<Dynamic>) {
+    public function new(parent: h2d.Object) {
         super(parent);
         this.enabled = false;
     }

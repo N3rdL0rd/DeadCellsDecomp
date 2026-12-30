@@ -6,8 +6,6 @@ import libs.heaps.slib.SpritePivot;
 
 class CarmillaPainting extends en.deco.paintings.LoopPainting {
     public static var __eclids: Array<Int> = [42164, 33972, 19924, 56110, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.paintings.CarmillaPainting);
-
     public var eyeLeft: en.deco.paintings.CarmillaPainting.CarmillaEye;
     public var eyeRight: en.deco.paintings.CarmillaPainting.CarmillaEye;
 
@@ -65,10 +63,6 @@ class CarmillaPainting extends en.deco.paintings.LoopPainting {
     public override function getEntityCLIDS(): Array<Int> {
         return en.deco.paintings.CarmillaPainting.__eclids;
     }
-
-    public override function getCLID(): Int {
-        return en.deco.paintings.CarmillaPainting.__clid;
-    }
 }
 
 class CarmillaEye {
@@ -82,7 +76,7 @@ class CarmillaEye {
     public var lastSprPosY: Float;
 
     public function new(level_: pr.Level) {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         var var3: Null<Int> = 0;
         var var6: Null<Float> = 0.5;
@@ -143,11 +137,9 @@ class CarmillaEye {
         }
         var spr2: HSprite = this.spr;
         var lastSprPosX2: Float = this.lastSprPosX;
-        spr2.posChanged = true;
         spr2.x = (this.targetSprPosX - lastSprPosX2) * r + lastSprPosX2;
         var spr3: HSprite = this.spr;
         var lastSprPosY2: Float = this.lastSprPosY;
-        spr3.posChanged = true;
         spr3.y = (this.targetSprPosY - lastSprPosY2) * r + lastSprPosY2;
     }
 

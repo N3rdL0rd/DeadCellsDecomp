@@ -61,7 +61,7 @@ class Polygon {
                 default:
                     throw "wrong direction";
             }
-            ray.dir = d;
+            @:bypassAccessor ray.dir = d;
             inter = ray.rayCast(edges);
             if (inter == null) {
                 return -1;

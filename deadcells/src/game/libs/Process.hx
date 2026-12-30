@@ -182,7 +182,7 @@ class Process {
         this.tw = new Tweenie(this.getDefaultFrameRate());
     }
 
-    public function createRoot(ctx: h2d.Object<Dynamic>): Void {
+    public function createRoot(ctx: h2d.Object): Void {
         if (this.root != null) {
             throw Std.string(this) + ": root already created!";
         }

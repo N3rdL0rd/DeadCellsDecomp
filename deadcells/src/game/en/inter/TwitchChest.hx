@@ -20,20 +20,16 @@ import en.Active;
 class TwitchChest extends en.Interactive {
     public static var DMG_PER_VOTE: Int = 8;
     public static var __eclids: Array<Int> = [34542, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.TwitchChest);
-
-    public var isOpen: Bool;
-    public var items: Array<tool.InventItem>;
+    @:s public var isOpen: Bool = false;
+    @:s public var items: Array<tool.InventItem>;
     public var rockFront: HSprite;
     public var rockBack: HSprite;
     public var rune: HSprite;
     public var runeGlow: HSprite;
     public var godRays: HSpriteBE;
-    public var glowT: Float;
+    public var glowT: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.glowT = 0.0;
-        this.isOpen = false;
         super(lvl, x, y);
         this.xr = 0.2 + Math.random() * 0.6000000000000001;
         this.frict = 0.7;
@@ -59,7 +55,7 @@ class TwitchChest extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.enableBar(16776960, false);
@@ -124,14 +120,10 @@ class TwitchChest extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.rockFront, "MainProps");
         (cast this.rockFront.addShader(new NormalMap(this.rockFront.lib.getNormalMapFromSprite(this.rockFront))) : NormalMap);
         var rockBack2: HSprite = this.rockBack;
-        rockBack2.posChanged = true;
         rockBack2.x = (this.cx + this.xr) * 24.0;
-        rockBack2.posChanged = true;
         rockBack2.y = (this.cy + this.yr) * 24.0;
         var rockFront2: HSprite = this.rockFront;
-        rockFront2.posChanged = true;
         rockFront2.x = (this.cx + this.xr) * 24.0;
-        rockFront2.posChanged = true;
         rockFront2.y = (this.cy + this.yr) * 24.0;
         var var163: Null<Int> = 0;
         var var165: Null<Float> = 0.5;
@@ -907,14 +899,10 @@ class TwitchChest extends en.Interactive {
         var var70: Float = 1.0 - d / 9.0;
         var int: Float = (var70 < 0.0 ? 0.0 : (var70 > 1.0 ? 1.0 : var70));
         var rune2: HSprite = this.rune;
-        rune2.posChanged = true;
         rune2.x = (this.cx + this.xr) * 24.0 - this.dir * 8;
-        rune2.posChanged = true;
         rune2.y = (this.cy + this.yr) * 24.0 - 52.0;
         var runeGlow2: HSprite = this.runeGlow;
-        runeGlow2.posChanged = true;
         runeGlow2.x = this.rune.x;
-        runeGlow2.posChanged = true;
         runeGlow2.y = this.rune.y;
         this.glowT += super.get_tmod() * 0.3 * (0.4 + 0.6 * int);
         var var114: Float = 0.7 + 0.3 * Math.cos(this.glowT);
@@ -957,107 +945,4 @@ class TwitchChest extends en.Interactive {
         return en.inter.TwitchChest.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.TwitchChest.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isOpen ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var items2: Array<tool.InventItem> = cast this.items;
-        if (items2 == null) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 0;
-        } else {
-            var var30: Int = items2.length + 1;
-            if (var30 >= 0 && var30 < 128) {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = var30;
-            } else {
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                var b5: hl.Bytes;
-                b5 = (@:privateAccess out5.b);
-                var pos5: Int;
-                pos5 = (@:privateAccess out5.pos);
-                @:privateAccess out5.pos = pos5 + 1;
-                b5[pos5] = 128;
-                var out6: haxe.io.BytesBuffer;
-                out6 = __ctx.out;
-                if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-                    (@:privateAccess out6.__expand(0));
-                }
-                (@:privateAccess out6.b).setI32((@:privateAccess out6.pos), var30);
-                @:privateAccess out6.pos += 4;
-            }
-            for (var11 in items2) {
-                __ctx.addKnownRef(var11);
-            }
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isOpen");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("items");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("tool.InventItem") : Dynamic)));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.TwitchChest.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.isOpen = false;
-        this.glowT = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isOpen = __ctx.input.get(__ctx.inPos++) != 0;
-        var var26: Int = __ctx.input.get(__ctx.inPos++);
-        if (var26 == 128) {
-            var26 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var9: Array<tool.InventItem>;
-        if (var26 == 0) {
-            var9 = null;
-        } else {
-            var9 = ([] : Array<tool.InventItem>);
-            var var37: Int = var26 - 1;
-            for (var12 in 0...var37) {
-                var e0: tool.InventItem;
-                e0 = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                var9[var12] = e0;
-            }
-        }
-        this.items = var9;
-    }
 }

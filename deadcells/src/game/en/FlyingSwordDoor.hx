@@ -7,12 +7,11 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class FlyingSwordDoor extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.FlyingSwordDoor);
-    public static var __eclids: Array<Int> = [40955, 38538];
+    @:generated public static var __eclids: Array<Int> = [40955, 38538];
 
     public var cachedPosition: Float;
     public var ang: Float;
-    public var moveState: Bool;
+    public var moveState: Bool = false;
     public var baseGround: Float;
     public var animDir: Int;
     public var startingPosX: Float;
@@ -20,7 +19,6 @@ class FlyingSwordDoor extends Entity {
     public var shakePower: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, animDirection: Int) {
-        this.moveState = false;
         super(lvl, x, y);
         super.set_targetable(false);
         super.disableAllPhysics();
@@ -122,7 +120,6 @@ class FlyingSwordDoor extends Entity {
         if (this.moveState) {
             super.setPosPixel(this.cachedPosition, this.baseGround + Math.random() * 2.0 * (Std.random(2) * 2 - 1));
             var spr2: HSprite = this.spr;
-            spr2.posChanged = true;
             spr2.rotation = this.ang;
             this._level.fx.flyingSwordDoorDust(this.cachedPosition, this.startingPosY, 2);
             this._level.fx.flyingSwordDoorDust(this.startingPosX, this.startingPosY, 1);
@@ -136,24 +133,9 @@ class FlyingSwordDoor extends Entity {
             var r: Float = this.cd._getRatio(413138944) * this.shakePower;
             var spr3: HSprite = this.spr;
             var var91: Float = 1.0 + (0.02 + Math.random() * 0.039999999999999994) * r;
-            spr3.posChanged = true;
             spr3.scaleX = var91;
-            spr3.posChanged = true;
             spr3.scaleY = var91;
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.FlyingSwordDoor.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.moveState = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

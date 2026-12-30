@@ -10,12 +10,10 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 class Examinable extends en.Interactive {
     public static var __eclids: Array<Int> = [6498, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Examinable);
-
-    public var customId: String;
-    public var tipLabel: String;
-    public var loreMan: LoreManager;
-    public var examineFrom: Int;
+    @:s public var customId: String;
+    @:s public var tipLabel: String;
+    @:s public var loreMan: LoreManager;
+    @:s public var examineFrom: Int;
     public var icon: HSprite;
 
     public function new(lvl: pr.Level, x: Int, y: Int, custId: String) {
@@ -45,7 +43,7 @@ class Examinable extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         var var3: Null<Int> = 0;
@@ -93,9 +91,7 @@ class Examinable extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var icon2: HSprite = this.icon;
-        icon2.posChanged = true;
         icon2.x = (this.cx + this.xr) * 24.0;
-        icon2.posChanged = true;
         icon2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         this.icon.set_visible(this.visible && !this._level.game.hasCinematic());
         var gameHero: en.Hero = this._level.game.hero;
@@ -983,183 +979,4 @@ class Examinable extends en.Interactive {
         return en.inter.Examinable.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.Examinable.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var customId2: String = this.customId;
-        if (customId2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(customId2, null);
-            var var20: Int = ofString2.length + 1;
-            if (var20 >= 0 && var20 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var20;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var20);
-                @:privateAccess out5.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-        var tipLabel2: String = this.tipLabel;
-        if (tipLabel2 == null) {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 0;
-        } else {
-            var ofString3: haxe.io.Bytes = haxe.io.Bytes.ofString(tipLabel2, null);
-            var var68: Int = ofString3.length + 1;
-            if (var68 >= 0 && var68 < 128) {
-                var out7: haxe.io.BytesBuffer;
-                out7 = __ctx.out;
-                if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                    (@:privateAccess out7.__expand(0));
-                }
-                var b6: hl.Bytes;
-                b6 = (@:privateAccess out7.b);
-                var pos6: Int;
-                pos6 = (@:privateAccess out7.pos);
-                @:privateAccess out7.pos = pos6 + 1;
-                b6[pos6] = var68;
-            } else {
-                var out8: haxe.io.BytesBuffer;
-                out8 = __ctx.out;
-                if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                var b7: hl.Bytes;
-                b7 = (@:privateAccess out8.b);
-                var pos7: Int;
-                pos7 = (@:privateAccess out8.pos);
-                @:privateAccess out8.pos = pos7 + 1;
-                b7[pos7] = 128;
-                var out9: haxe.io.BytesBuffer;
-                out9 = __ctx.out;
-                if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                    (@:privateAccess out9.__expand(0));
-                }
-                (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), var68);
-                @:privateAccess out9.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString3.b), 0, ofString3.length));
-        }
-        __ctx.addKnownRef(this.loreMan);
-        var examineFrom2: Int = this.examineFrom;
-        if (examineFrom2 >= 0 && examineFrom2 < 128) {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out10.b);
-            var pos8: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos8 + 1;
-            b8[pos8] = examineFrom2;
-        } else {
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                (@:privateAccess out11.__expand(0));
-            }
-            var b9: hl.Bytes = (@:privateAccess out11.b);
-            var pos9: Int = (@:privateAccess out11.pos);
-            @:privateAccess out11.pos = pos9 + 1;
-            b9[pos9] = 128;
-            var out12: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-                (@:privateAccess out12.__expand(0));
-            }
-            (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), examineFrom2);
-            @:privateAccess out12.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("customId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.fieldsNames.push("tipLabel");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.fieldsNames.push("loreMan");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("level.LoreManager"));
-        schema.fieldsNames.push("examineFrom");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.Examinable.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var19: Int = __ctx.input.get(__ctx.inPos++);
-        if (var19 == 128) {
-            var19 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var8: String;
-        if (var19 == 0) {
-            var8 = null;
-        } else {
-            var8 = __ctx.input.getString(__ctx.inPos, var19 - 1, null);
-            __ctx.inPos += var19 - 1;
-        }
-        this.customId = var8;
-        var var36: Int = __ctx.input.get(__ctx.inPos++);
-        if (var36 == 128) {
-            var36 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var10: String;
-        if (var36 == 0) {
-            var10 = null;
-        } else {
-            var10 = __ctx.input.getString(__ctx.inPos, var36 - 1, null);
-            __ctx.inPos += var36 - 1;
-        }
-        this.tipLabel = var10;
-        this.loreMan = (cast __ctx.getRef(LoreManager, LoreManager.__clid) : LoreManager);
-        var v0: Int = __ctx.input.get(__ctx.inPos++);
-        if (v0 == 128) {
-            v0 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.examineFrom = v0;
-    }
 }

@@ -52,9 +52,7 @@ class TwitchUpItemFound extends GameCinematic {
         this.icon.setCenterRatio(0.5, 0.5);
         pr.Game.ME.curLevel.scroller.addChildAt(this.icon, Const.DP_ROOM_MAIN);
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.x = iconX;
-        icon2.posChanged = true;
         icon2.y = iconY - ih * 0.5;
         var c: Int = 13005369;
         var fromShrine: Bool = Std.is(e, en.inter.UpgradeShrine);
@@ -87,7 +85,6 @@ class TwitchUpItemFound extends GameCinematic {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 25, TType.TEaseIn, 250.0);
     
@@ -102,7 +99,6 @@ class TwitchUpItemFound extends GameCinematic {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(ih_cap: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.y = cast(ih_cap, Float);
     }, null, (hero.cy + hero.yr) * 24.0 - 25.0 - ih * 0.5, TType.TEaseIn, 100.0);
     

@@ -10,8 +10,6 @@ enum __ClosureCtx_11092 {
 
 class RichterCastleExit extends en.inter.exit.BgDoor {
     public static var __eclids: Array<Int> = [22698, 20446, 52268, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.exit.RichterCastleExit);
-
     public function new(lvl: pr.Level, x: Int, y: Int, destLevel: String, _destName: String, _destColor: Null<Int>, shouldServeAsTp: Null<Bool> = false) {
         super(lvl, x, y, destLevel, _destName, _destColor, shouldServeAsTp);
     }
@@ -41,11 +39,7 @@ class RichterCastleExit extends en.inter.exit.BgDoor {
         return en.inter.exit.RichterCastleExit.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.exit.RichterCastleExit.__clid;
-    }
-
-    public static function __anon_25267(richterCells: __ClosureCtx_11092): Void {
+    @:generated public static function __anon_25267(richterCells: __ClosureCtx_11092): Void {
         Main.ME.launchGame(LaunchMode.LoadSave, null, null);
         Main.ME.mainSignals.userLoaded.add(function() {
         if ((switch (richterCells) { case __ClosureCtx_11092.Ctx(_, __param): __param; })) {

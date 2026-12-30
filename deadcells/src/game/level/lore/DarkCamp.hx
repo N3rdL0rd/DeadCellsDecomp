@@ -8,8 +8,6 @@ import libs.Rand;
 import libs.RandList;
 
 class DarkCamp extends LoreManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(DarkCamp);
-
     public function new(l: pr.Level, r: Room) {
         super(l, r);
     }
@@ -77,9 +75,5 @@ class DarkCamp extends LoreManager {
                 }
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return DarkCamp.__clid;
     }
 }

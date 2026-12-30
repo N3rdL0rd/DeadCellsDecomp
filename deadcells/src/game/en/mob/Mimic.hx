@@ -15,24 +15,20 @@ import tool.Cooldown.__ClosureCtx_13472;
 import tool.Cooldown.__ClosureCtx_13483;
 class Mimic extends en.Mob {
     public static var __eclids: Array<Int> = [16616, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Mimic);
-
-    public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
+    @:s public var jumpData: tool.skill.mobSkill.TeleJump.TeleJumpData;
     public var explode: tool.skill.OldMobSkill;
     public var hideSpr: HSprite;
-    public var spikesInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-    public var explodeInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var spikesInf: Rows.MobSkillRow;
+    public var explodeInf: Rows.MobSkillRow;
     public var spikes: tool.skill.OldMobSkill;
     public var teleJump: tool.skill.mobSkill.TeleJump;
     public var sfxBip: hxd.res.Sound;
     public var sfxAppear: hxd.res.Sound;
     public var shouldExplode: Bool;
-    public var hasAppearFxBeenPlayed: Bool;
-    public var angleSign: Int;
+    public var hasAppearFxBeenPlayed: Bool = false;
+    public var angleSign: Int = 1;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.angleSign = 1;
-        this.hasAppearFxBeenPlayed = false;
         super(lvl, x, y, "Mimic", dmgTier, lifeTier);
         this.hei = 48.0;
         this.radius = 16.32;
@@ -81,7 +77,7 @@ class Mimic extends en.Mob {
         }
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Mimic {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Mimic {
         var e: en.mob.Mimic = new en.mob.Mimic(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -102,7 +98,7 @@ class Mimic extends en.Mob {
             if (!this.cd.fastCheck.exists(73400320)) {
                 return false;
             }
-            var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(73400320);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(73400320);
             var var7: Float = (get2 == null ? 0.0 : get2.frames);
             return var7 / this.cd.baseFps >= 0.1;
         });
@@ -249,7 +245,7 @@ class Mimic extends en.Mob {
             var var110: Null<Float> = 0.5;
             var var112: Null<Float> = 1.0;
             var smoothSprite = null;
-            var parentSprite: h2d.Object<Dynamic> = null;
+            var parentSprite: h2d.Object = null;
             if (var112 == null) {
                 var112 = 0.0;
             }
@@ -272,9 +268,7 @@ class Mimic extends en.Mob {
             this._level.lDisp.applyLayerConf(this.hideSpr, "MainBackProps");
             this._level.scroller.addChildAt(this.hideSpr, Const.DP_ROOM_MAIN_BACK);
             var hideSpr2: HSprite = this.hideSpr;
-            hideSpr2.posChanged = true;
             hideSpr2.x = (this.cx + this.xr) * 24.0;
-            hideSpr2.posChanged = true;
             hideSpr2.y = (this.cy + this.yr) * 24.0;
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -289,7 +283,7 @@ class Mimic extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("self-destroy");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("self-destroy");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.dynOnChargeStart = () -> {
         atk.playChargeSfx(null, null);
@@ -336,7 +330,7 @@ class Mimic extends en.Mob {
                         }
                         var90 = Math.sqrt(var92);
                     }
-                    var var29: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = inf;
+                    var var29: Rows.MobSkillRow = inf;
                     var27 = var90 <= cast(var29.props.distance, Float);
                 } else {
                     var27 = false;
@@ -612,7 +606,7 @@ class Mimic extends en.Mob {
                     var157 = false;
                 }
                 if (var157) {
-                    var var731: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = inf;
+                    var var731: Rows.MobSkillRow = inf;
                     var power3: Dynamic = var731.power;
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, var731.power, null);
                     a.addTag(9);
@@ -620,9 +614,9 @@ class Mimic extends en.Mob {
                     tool.atk.AttackUtils.hit(a, e1);
                     e1.bump((e1 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1)) * (0.5 + Math.random() * 0.19999999999999996), (((this.cy + this.yr) * 24.0 - this.hei * 0.5) < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 ? 1 : -1) * (0.2 + Math.random() * 0.09999999999999998), null);
                     if (a.isSuccess()) {
-                        var var792: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                        var var792: Rows.MobSkillRow;
                         var792 = inf;
-                        var props3: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                        var props3: Rows.MobSkillRowProps;
                         props3 = var792.props;
                         e1.setAffectS(8, cast(var792.props.stunTime, Float));
                     }
@@ -632,7 +626,7 @@ class Mimic extends en.Mob {
         };
         this.explode = atk;
         this.explodeInf = inf;
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("spikes");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("spikes");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addSurroundingCircle(inf1.radius);
         atk1.canUse = function(): Bool {
@@ -687,7 +681,7 @@ class Mimic extends en.Mob {
             if (this.onDirChange != null && this.dir != var57) {
                 this.onDirChange(var57);
             }
-            this.dir = var57;
+            @:bypassAccessor this.dir = var57;
             super.addThreat(this.revealer, 100.0);
         }
         this.visible = true;
@@ -695,7 +689,7 @@ class Mimic extends en.Mob {
         this.spr.get_anim().play("appear", null, null);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(262144000);
+        var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(262144000);
         var var66: Float = (get2 == null ? 0.0 : get2.frames);
         cd2._setF(260046848, var66 / this.cd.baseFps * 0.75 * cd3.baseFps, false);
         this.hideSpr.set_visible(false);
@@ -882,7 +876,7 @@ class Mimic extends en.Mob {
                     cd2 = this.cd;
                     var var16: Float = Math.ffloor(cast(this.explodeInf.props.duration, Float) * this.cd.baseFps * 1000.0);
                     var16 /= 1000.0;
-                    var get2: tool.Cooldown.CdInst;
+                    var get2: tool.Cooldown.ToolCdInst;
                     get2 = cd2.fastCheck.get(1931476992);
                     if (!(get2 != null && var16 < get2.frames && false)) {
                         if (var16 <= 0.0 && get2 != null) {
@@ -895,8 +889,8 @@ class Mimic extends en.Mob {
                             if (get2 != null) {
                                 get2.frames = var16;
                             } else {
-                                var cdInst: tool.Cooldown.CdInst;
-                                cdInst = new tool.Cooldown.CdInst(1931476992, var16);
+                                var cdInst: tool.Cooldown.ToolCdInst;
+                                cdInst = new tool.Cooldown.ToolCdInst(1931476992, var16);
                                 cd2.fastCheck.set(1931476992, cdInst);
                                 cd2.cdList.push(cdInst);
                             }
@@ -988,35 +982,7 @@ class Mimic extends en.Mob {
         return en.mob.Mimic.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Mimic.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.jumpData);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("jumpData");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.skill.mobSkill.TeleJumpData"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Mimic.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.hasAppearFxBeenPlayed = false;
-        this.angleSign = 1;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.jumpData = (cast __ctx.getRef(tool.skill.mobSkill.TeleJump.TeleJumpData, tool.skill.mobSkill.TeleJump.TeleJumpData.__clid) : tool.skill.mobSkill.TeleJump.TeleJumpData);
-    }
-
-    public static function __anon_28295(inf: __ClosureCtx_13472, atk: Float): Void {
+    @:generated public static function __anon_28295(inf: __ClosureCtx_13472, atk: Float): Void {
         (switch (inf) { case __ClosureCtx_13472.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
         (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; })._level.viewport.shakeS(1.0, 1.0, 0.5);
         (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; }).markAsSuicided();
@@ -1094,8 +1060,8 @@ class Mimic extends en.Mob {
                     }
                     var90 = Math.sqrt(var92);
                 }
-                var var29: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = (switch (inf) { case __ClosureCtx_13472.Ctx(__param, _, _): __param; });
-                var props2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; } = var29.props;
+                var var29: Rows.MobSkillRow = (switch (inf) { case __ClosureCtx_13472.Ctx(__param, _, _): __param; });
+                var props2: Rows.MobSkillRowProps = var29.props;
                 var27 = var90 <= cast(var29.props.distance, Float);
             } else {
                 var27 = false;
@@ -1287,7 +1253,7 @@ class Mimic extends en.Mob {
                                 var56 = false;
                             } else {
                                 var fastSpots2: Array<Dynamic>;
-                                fastSpots2 = var295.fastSpots;
+                                fastSpots2 = cast var295.fastSpots;
                                 var var57: SpotFlags;
                                 var57 = var295.fastSpots[var300];
                                 if (var57 != null && (var297 > 31 ? var57.high : var57.low) & 1 << var297 != 0) { var56 = true; } else { var56 = false; }
@@ -1378,7 +1344,7 @@ class Mimic extends en.Mob {
                                     var61 = false;
                                 } else {
                                     var fastSpots3: Array<Dynamic>;
-                                    fastSpots3 = var402.fastSpots;
+                                    fastSpots3 = cast var402.fastSpots;
                                     var var412: SpotFlags;
                                     var412 = var402.fastSpots[var407];
                                     if (var412 != null && (var404 > 31 ? var412.high : var412.low) & 1 << var404 != 0) { var61 = true; } else { var61 = false; }
@@ -1519,7 +1485,7 @@ class Mimic extends en.Mob {
                                             var76 = false;
                                         } else {
                                             var fastSpots4: Array<Dynamic>;
-                                            fastSpots4 = var531.fastSpots;
+                                            fastSpots4 = cast var531.fastSpots;
                                             var var541: SpotFlags;
                                             var541 = var531.fastSpots[var536];
                                             if (var541 != null && (var533 > 31 ? var541.high : var541.low) & 1 << var533 != 0) { var76 = true; } else { var76 = false; }
@@ -1624,7 +1590,7 @@ class Mimic extends en.Mob {
                                             var661 = false;
                                         } else {
                                             var fastSpots5: Array<Dynamic>;
-                                            fastSpots5 = var653.fastSpots;
+                                            fastSpots5 = cast var653.fastSpots;
                                             var var664: SpotFlags;
                                             var664 = var653.fastSpots[var658];
                                             if (var664 != null && (var655 > 31 ? var664.high : var664.low) & 1 << var655 != 0) { var661 = true; } else { var661 = false; }
@@ -1743,7 +1709,7 @@ class Mimic extends en.Mob {
             }
             if (var157) {
                 var var730: en.mob.Mimic = (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; });
-                var var731: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = (switch (inf) { case __ClosureCtx_13472.Ctx(__param, _, _): __param; });
+                var var731: Rows.MobSkillRow = (switch (inf) { case __ClosureCtx_13472.Ctx(__param, _, _): __param; });
                 var power3: Dynamic = var731.power;
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(var730, var731.power, null);
                 a.addTag(9);
@@ -1793,9 +1759,9 @@ class Mimic extends en.Mob {
                 var random2: Float = Math.random();
                 e1.bump(var758, var783 * (0.2 + random2 * 0.09999999999999998), null);
                 if (a.isSuccess()) {
-                    var var792: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                    var var792: Rows.MobSkillRow;
                     var792 = (switch (inf) { case __ClosureCtx_13472.Ctx(__param, _, _): __param; });
-                    var props3: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; };
+                    var props3: Rows.MobSkillRowProps;
                     props3 = var792.props;
                     e1.setAffectS(8, cast(var792.props.stunTime, Float));
                 }
@@ -1804,7 +1770,7 @@ class Mimic extends en.Mob {
         (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; })._level.fx.deflagration(((switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; }).xr) * 24.0, ((switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; }).cy + (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; }).yr) * 24.0 - (switch (inf) { case __ClosureCtx_13472.Ctx(_, _, __param): __param; }).hei * 0.5, cast((switch (inf) { case __ClosureCtx_13472.Ctx(__param, _, _): __param; }).props.distance, Float) * 24.0, 16719904, 5687704, true);
     }
 
-    public static function __anon_28301(_arg: __ClosureCtx_13483, offsetX: HParticle): Float {
+    @:generated public static function __anon_28301(_arg: __ClosureCtx_13483, offsetX: HParticle): Float {
         (switch (_arg) { case __ClosureCtx_13483.Ctx(_, _, __param, _): __param; }).x = ((switch (_arg) { case __ClosureCtx_13483.Ctx(_, _, _, __param): __param; }).cx + (switch (_arg) { case __ClosureCtx_13483.Ctx(_, _, _, __param): __param; }).xr) * 24.0 + (switch (_arg) { case __ClosureCtx_13483.Ctx(__param, _, _, _): __param; });
         var var14: HParticle = (switch (_arg) { case __ClosureCtx_13483.Ctx(_, _, __param, _): __param; });
         var var28: Float = ((switch (_arg) { case __ClosureCtx_13483.Ctx(_, _, _, __param): __param; }).cy + (switch (_arg) { case __ClosureCtx_13483.Ctx(_, _, _, __param): __param; }).yr) * 24.0 - (switch (_arg) { case __ClosureCtx_13483.Ctx(_, _, _, __param): __param; }).hei * 0.5 + (switch (_arg) { case __ClosureCtx_13483.Ctx(_, __param, _, _): __param; });

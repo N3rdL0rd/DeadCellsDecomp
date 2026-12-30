@@ -13,15 +13,13 @@ enum __ClosureCtx_12769 {
 
 class Curser extends en.Mob {
     public static var __eclids: Array<Int> = [22574, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Curser);
-
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "Curser", dmgTier, lifeTier);
         this.hei = 72.0;
         this.radius = 16.32;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Curser {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Curser {
         var e: en.mob.Curser = new en.mob.Curser(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -255,11 +253,7 @@ class Curser extends en.Mob {
         return en.mob.Curser.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Curser.__clid;
-    }
-
-    public static function __anon_27742(projectileAtk: __ClosureCtx_12769, projectileSkill: tool.atk.AttackData, this_: Float): en.Bullet {
+    @:generated public static function __anon_27742(projectileAtk: __ClosureCtx_12769, projectileSkill: tool.atk.AttackData, this_: Float): en.Bullet {
         var var3: String = (switch (projectileAtk) { case __ClosureCtx_12769.Ctx(_, __param, _): __param; }).sprite;
         if (var3 == null) {
             var3 = "smallArrow";

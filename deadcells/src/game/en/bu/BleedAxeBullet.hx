@@ -12,10 +12,8 @@ import level.LevelAudio;
 import level.LevelAudio.Event;
 class BleedAxeBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [32330, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(BleedAxeBullet);
-
     public var rot: Float;
-    public var rotDir: Int;
+    @:s public var rotDir: Int;
     public var retinas: Array<HSprite>;
     public var glowColIn: Int;
     public var glowColOut: Int;
@@ -87,7 +85,7 @@ class BleedAxeBullet extends en.Bullet {
             if (var135 == null) {
                 var135 = 0;
             }
-            var parent: h2d.Object<Dynamic> = null;
+            var parent: h2d.Object = null;
             var smooth: Null<Bool> = null;
             var e: HSprite;
             e = new HSprite(Assets.gameElements, "bleedAxe", var135);
@@ -135,34 +133,25 @@ class BleedAxeBullet extends en.Bullet {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.scaleX = this.rotDir * ((this.sprScaleX + this.sprScaleY) * 0.5);
         this.rot += 0.45 * this.rotDir * super.get_tmod();
         var retinasLength: Int = this.retinas.length;
         for (i in 0...retinasLength) {
             var var31: HSprite;
             var31 = this.retinas[i];
-            var31.posChanged = true;
-            var var34: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            var31.x = var34;
-            var31.posChanged = true;
-            var var42: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            var31.y = var42;
+            var31.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            var31.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             var var50: HSprite;
             var50 = this.retinas[i];
-            var50.posChanged = true;
             var50.rotation = this.rot - 3 * (i + 1) / this.retinas.length * this.rotDir;
             var var69: HSprite;
             var69 = this.retinas[i];
-            var69.posChanged = true;
             var69.scaleX = this.rotDir * ((this.sprScaleX + this.sprScaleY) * 0.5);
             var var83: HSprite;
             var83 = this.retinas[i];
-            var83.posChanged = true;
             var83.scaleY = (this.sprScaleX + this.sprScaleY) * 0.5;
         }
         var spr3: HSprite = this.spr;
-        spr3.posChanged = true;
         spr3.rotation = this.rot;
     }
 
@@ -172,58 +161,6 @@ class BleedAxeBullet extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return BleedAxeBullet.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return BleedAxeBullet.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var rotDir2: Int = this.rotDir;
-        if (rotDir2 >= 0 && rotDir2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = rotDir2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), rotDir2);
-            @:privateAccess out4.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("rotDir");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(BleedAxeBullet.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var8: Int = __ctx.input.get(__ctx.inPos++);
-        if (var8 == 128) {
-            var8 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.rotDir = var8;
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {

@@ -13,33 +13,25 @@ import libs.misc.Tweenie.Tween;
 import level.LevelAudio.Event;
 class MedusaHeadBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [42607, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(MedusaHeadBullet);
-
     public var weapon: tool.Cooldown.Weapon;
     public var weaponMedusaHead: tool.weap.MedusaHead;
     public var atkAoe: tool.atk.AttackData;
     public var owner: Entity;
-    public var itemInf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
-    public var aoeSkillInf: { @:optional var animId: String; @:optional var animSpd: Null<Float>; @:optional var area: { var height: Float; var offsetCaseX: Float; var offsetCaseY: Float; var shape: Int; var width: Float; }; var breachBonus: Float; var canCrit: Bool; var charge: Float; var coolDown: Float; @:optional var critMul: Null<Float>; var dynamicCharge: Int; @:optional var earlyCombo: Null<Float>; @:optional var fxId: String; @:optional var fxProps: { @:optional var fxInnerColor: Null<Int>; @:optional var fxOffset: Dynamic; @:optional var fxOuterColor: Null<Int>; @:optional var fxScale: Dynamic; @:optional var fxStartFrame: Null<Int>; }; @:optional var glowColor: Null<Int>; var hitFrame: Int; var lockCtrlAfter: Float; @:optional var onionSkinFrame: Null<Int>; @:optional var onionSkinOffX: Null<Float>; @:optional var power: Dynamic; @:optional var props: { @:optional var altAnim: String; @:optional var angle: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bump: Null<Float>; @:optional var bump2: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var count: Null<Int>; @:optional var dps: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var fullCharge: Null<Float>; @:optional var hitFx: String; @:optional var item: String; @:optional var limit: Null<Float>; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var pct: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Float>; @:optional var scale: Null<Float>; @:optional var speed: Null<Float>; @:optional var threshold: Null<Float>; @:optional var tick: Null<Float>; }; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxProps: { @:optional var sfxAlt: String; @:optional var sfxChargeFadeOutTime: Null<Float>; @:optional var sfxChargePitch: Dynamic; @:optional var sfxChargeVolume: Null<Float>; @:optional var sfxHitFadeOutTime: Null<Float>; @:optional var sfxHitPitch: Dynamic; @:optional var sfxHitVolume: Null<Float>; @:optional var sfxReleaseFadeOutTime: Null<Float>; @:optional var sfxReleasePitch: Dynamic; @:optional var sfxReleaseVolume: Null<Float>; }; @:optional var sfxRelease: String; };
+    public var itemInf: Rows.ItemRow2;
+    public var aoeSkillInf: Rows.StrikeRow;
     public var hasReachedMaxDist: Bool;
     public var fakeOriginX: Float;
     public var fakeOriginY: Float;
     public var storedCoveredDist: Float;
     public var baseDx: Float;
-    public var isMoving: Bool;
-    public var DEATH_FX_DURATION: Float;
-    public var DEATH_FX_DURATION_BEFORE_INVISIBLE: Float;
-    public var DEATH_FX_DISAPPEAR_TWEEN_DURATION: Float;
-    public var DEATH_FX_COLOR_1: Int;
-    public var DEATH_FX_COLOR_2: Int;
+    public var isMoving: Bool = true;
+    public var DEATH_FX_DURATION: Float = 1.0;
+    public var DEATH_FX_DURATION_BEFORE_INVISIBLE: Float = 0.1;
+    public var DEATH_FX_DISAPPEAR_TWEEN_DURATION: Float = 0.1;
+    public var DEATH_FX_COLOR_1: Int = 16777215;
+    public var DEATH_FX_COLOR_2: Int = 16723712;
 
     public function new(weapon: tool.Cooldown.Weapon, atkRoll: tool.atk.AttackData, atkAoe: tool.atk.AttackData) {
-        this.DEATH_FX_COLOR_2 = 16723712;
-        this.DEATH_FX_COLOR_1 = 16777215;
-        this.DEATH_FX_DISAPPEAR_TWEEN_DURATION = 0.1;
-        this.DEATH_FX_DURATION_BEFORE_INVISIBLE = 0.1;
-        this.DEATH_FX_DURATION = 1.0;
-        this.isMoving = true;
         this.weapon = weapon;
         this.weaponMedusaHead = Std.downcast(weapon, tool.weap.MedusaHead);
         this.atkAoe = atkAoe;
@@ -55,7 +47,7 @@ class MedusaHeadBullet extends en.Bullet {
         if (this.onDirChange != null && this.dir != var49) {
             this.onDirChange(var49);
         }
-        this.dir = var49;
+        @:bypassAccessor this.dir = var49;
         this.dx *= this.dir;
         this.collisionMode = CollisionMode.Normal;
         this.ignoreOneWays = true;
@@ -192,7 +184,6 @@ class MedusaHeadBullet extends en.Bullet {
         sprPivot.usingFactor = true;
         sprPivot.isUndefined = false;
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation = 0.0;
         this.spr.get_anim().play("AtkMedusaSpinning", null, null).loop(null);
     }
@@ -200,7 +191,6 @@ class MedusaHeadBullet extends en.Bullet {
     public override function setSpriteTransform(): Void {
         var spr2: HSprite = this.spr;
         var sprScaleX: Float = this.spr.scaleX;
-        spr2.posChanged = true;
         spr2.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX) * this.dir;
     }
 
@@ -248,7 +238,7 @@ class MedusaHeadBullet extends en.Bullet {
         if (this.onDirChange != null && this.dir != var14) {
             this.onDirChange(var14);
         }
-        this.dir = var14;
+        @:bypassAccessor this.dir = var14;
         var dx2: Float = this.dx;
         this.dx = (dx2 < 0.0 ? -dx2 : dx2) * this.dir;
         this.storedCoveredDist = this.getCoveredDistSqr();
@@ -264,7 +254,7 @@ class MedusaHeadBullet extends en.Bullet {
         if (self.onDirChange != null && self.dir != var7) {
             self.onDirChange(var7);
         }
-        self.dir = var7;
+        @:bypassAccessor self.dir = var7;
     }
 
     public override function reachMaxDist(): Void {
@@ -602,7 +592,7 @@ class MedusaHeadBullet extends en.Bullet {
         );
         tween.onUpdate = () -> {
             if (this.outlineShader != null) {
-                this.outlineShader.color__.w = vec3.w;
+                this.outlineShader.color.w = vec3.w;
             }
         };
         this.spr.color = vec3;
@@ -623,21 +613,4 @@ class MedusaHeadBullet extends en.Bullet {
         return MedusaHeadBullet.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return MedusaHeadBullet.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.isMoving = true;
-        this.DEATH_FX_DURATION = 1.0;
-        this.DEATH_FX_DURATION_BEFORE_INVISIBLE = 0.1;
-        this.DEATH_FX_DISAPPEAR_TWEEN_DURATION = 0.1;
-        this.DEATH_FX_COLOR_1 = 16777215;
-        this.DEATH_FX_COLOR_2 = 16723712;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

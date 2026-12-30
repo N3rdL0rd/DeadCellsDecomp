@@ -148,9 +148,7 @@ class Saying extends Process {
         var var55: Float = Std.int(box3.wid + Std.int(box3.padH * box3.get_pixelScale()) * 2 - this.tWid) * 0.5;
         var box2: UIBox = this.box;
         var var68: Float = Std.int(box2.hei + Std.int(box2.padV * box2.get_pixelScale()) * 2 - this.tHei) * 0.5;
-        tf4.posChanged = true;
         tf4.x = var55;
-        tf4.posChanged = true;
         tf4.y = var68;
     }
 
@@ -168,7 +166,6 @@ class Saying extends Process {
         }
         var ox2: Float = this.ox;
         var var50: Int = Std.int(var27 + var40 + Std.int(this.get_pixelScale() * ox2));
-        root2.posChanged = true;
         root2.x = var50;
         var root3: h2d.Layers = this.root;
         var var59: Float = this.e.get_globalUiY() - this.e.hei * s;
@@ -176,7 +173,6 @@ class Saying extends Process {
         var var79: Float = var59 - (box3.hei + Std.int(box3.padV * box3.get_pixelScale()) * 2) - Std.int(this.get_pixelScale() * 20.0);
         var oy2: Float = this.oy;
         var var85: Int = Std.int(var79 - Std.int(this.get_pixelScale() * oy2));
-        root3.posChanged = true;
         root3.y = var85;
         while (true) {
             var rootY: Float = this.root.y;
@@ -185,7 +181,6 @@ class Saying extends Process {
                 break;
             }
             var root4: h2d.Layers = this.root;
-            root4.posChanged = true;
             root4.y += 5.0;
         }
         if (this.shake > 0.0) {
@@ -193,12 +188,10 @@ class Saying extends Process {
             var root5: h2d.Layers = this.root;
             var x2: Float = root5.x;
             var var120: Int = ((Std.int(this.ftime) : Int) % 2 == 0 ? -1 : 1);
-            root5.posChanged = true;
             root5.x = x2 + var120 * this.shake * 3.0;
             var root6: h2d.Layers = this.root;
             var y2: Float = root6.y;
             var var135: Int = ((Std.int(this.ftime) : Int) % 3 == 0 ? -1 : 1);
-            root6.posChanged = true;
             root6.y = y2 + var135 * this.shake * 5.0;
         }
     }

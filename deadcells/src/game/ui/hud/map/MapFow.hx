@@ -1,8 +1,8 @@
 // This file has been completely decompiled.
 package ui.hud.map;
 
-import format.png.Chunk;
-import format.png.Color;
+import format.png.Data.Chunk;
+import format.png.Data.Color;
 import format.png.Reader;
 import format.png.Tools;
 import shader.Macros.FowAdd;
@@ -13,7 +13,7 @@ class MapFow extends h2d.Drawable {
     public var width: Int;
     public var height: Int;
     public var tile: h2d.Tile;
-    public var wrapper: h2d.Object<Dynamic>;
+    public var wrapper: h2d.Object;
     public var circle: h2d.Graphics;
     public var shader: FowAdd;
     public var png: haxe.io.Bytes;
@@ -23,11 +23,9 @@ class MapFow extends h2d.Drawable {
         this.width = width;
         this.height = height;
         this.png = png;
-        this.wrapper = new h2d.Object<Dynamic>(this);
-        var wrapper2: h2d.Object<Dynamic> = this.wrapper;
-        wrapper2.posChanged = true;
+        this.wrapper = new h2d.Object(this);
+        var wrapper2: h2d.Object = this.wrapper;
         wrapper2.scaleX *= scale;
-        wrapper2.posChanged = true;
         wrapper2.scaleY *= scale;
         this.shader = new FowAdd();
         this.circle = this.createGraphics();
@@ -51,7 +49,7 @@ class MapFow extends h2d.Drawable {
 
     public function getTile(): h2d.Tile {
         if (this.tile == null) {
-            var tex: h3d.mat.Texture = new h3d.mat.Texture(this.width, this.height, [h3d.mat.TextureFlags.Target], null, null);
+            var tex: h3d.mat.Texture = new h3d.mat.Texture(this.width, this.height, [h3d.mat.Data.TextureFlags.Target], null, null);
             tex.realloc = null;
             if (this.png == null) {
                 tex.clear(0, cast 1, null);
@@ -72,7 +70,7 @@ class MapFow extends h2d.Drawable {
         return this.tile;
     }
 
-    public function syncPosRec(s: h2d.Object<Dynamic>): Void {
+    public function syncPosRec(s: h2d.Object): Void {
         s.calcAbsPos();
         s.posChanged = true;
         for (c in s.children) {
@@ -85,14 +83,14 @@ class MapFow extends h2d.Drawable {
 
     public override function drawRec(ctx: h2d.RenderContext): Void {
         var tile: h2d.Tile = this.getTile();
-        var c: h2d.Object<Dynamic> = null;
+        var c: h2d.Object = null;
         for (c_it in this.children) {
             c = c_it;
             this.syncPosRec(c);
         }
         var tgt: h3d.mat.Texture = ctx.textures.allocTarget(MapFow.TARGET_NAME, this.width, this.height, false, null, null);
         h3d.pass.Copy.run(tile.innerTex, tgt, h2d.BlendMode.None, null);
-        this.shader.texture__ = tgt;
+        this.shader.texture = tgt;
         ctx.pushTarget(tile.innerTex);
         for (c in this.children) {
             c.drawRec(ctx);

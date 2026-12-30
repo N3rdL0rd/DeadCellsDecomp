@@ -30,7 +30,7 @@ class QueenDefeated extends GameCinematic {
             if (queen.onDirChange != null && queen.dir != var58) {
                 queen.onDirChange(var58);
             }
-            queen.dir = var58;
+            @:bypassAccessor queen.dir = var58;
         }
         this.cm.__beginNewQueue();
         this.cm.__add(function(): Void {

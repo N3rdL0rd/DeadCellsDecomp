@@ -2,9 +2,7 @@
 package en.gr;
 class GrenadeSkill extends en.Grenade {
     public static var __eclids: Array<Int> = [27854, 27931, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.gr.GrenadeSkill);
-
-    public var item: tool.InventItem;
+    @:s public var item: tool.InventItem;
 
     public function new(h: en.Hero, i: tool.InventItem) {
         super(h, null);
@@ -24,25 +22,4 @@ class GrenadeSkill extends en.Grenade {
         return en.gr.GrenadeSkill.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.gr.GrenadeSkill.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.item);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.gr.GrenadeSkill.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-    }
 }

@@ -125,8 +125,8 @@ class Visibility {
     public function drawPolygon(g: LightGraphics, x: Float, y: Float, range: Float, absolute: Bool = false, group: Int = -1): Void {
         this.range = range;
         var center2: IPoint = this.center;
-        center2.x = x;
-        center2.y = y;
+        @:bypassAccessor center2.x = x;
+        @:bypassAccessor center2.y = y;
         this.center.index = -1;
         var closeWalls: Wall = null;
         var edges: Edge = null;
@@ -185,7 +185,7 @@ class Visibility {
             if(absolute){var count = 32; g.content.reset();
                 var buf = g.content; var col = g.col;
                 var positions=buf.tmp; var need=buf.pos+8;
-                if (positions.length<need) positions[need-1] = 0.0;
+                positions.grow(need);
                 var data=buf.tmp; var idx=buf.pos++;
                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = x;
                 var data=buf.tmp; var idx=buf.pos++;
@@ -209,7 +209,7 @@ class Visibility {
                 var first=x+range;
                 var buf = g.content; var col = g.col;
                 var positions=buf.tmp; var need=buf.pos+8;
-                if (positions.length<need) positions[need-1] = 0.0;
+                positions.grow(need);
                 var data=buf.tmp; var idx=buf.pos++;
                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = first;
                 var data=buf.tmp; var idx=buf.pos++;
@@ -234,7 +234,7 @@ class Visibility {
                     var px=x+Math.cos(6.283*(i+1)/count)*range; var py=y+Math.sin(6.283*(i+1)/count)*range;
                     var buf = g.content; var col = g.col;
                     var positions=buf.tmp; var need=buf.pos+8;
-                    if (positions.length<need) positions[need-1] = 0.0;
+                    positions.grow(need);
                     var data=buf.tmp; var idx=buf.pos++;
                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                     var data=buf.tmp; var idx=buf.pos++;
@@ -259,7 +259,7 @@ class Visibility {
             }else{var count = 32; g.content.reset();
                 var buf = g.content; var col = g.col;
                 var positions=buf.tmp; var need=buf.pos+8;
-                if (positions.length<need) positions[need-1] = 0.0;
+                positions.grow(need);
                 var data=buf.tmp; var idx=buf.pos++;
                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = 0;
                 var data=buf.tmp; var idx=buf.pos++;
@@ -282,7 +282,7 @@ class Visibility {
                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = component;
                 var buf = g.content; var col = g.col;
                 var positions=buf.tmp; var need=buf.pos+8;
-                if (positions.length<need) positions[need-1] = 0.0;
+                positions.grow(need);
                 var data=buf.tmp; var idx=buf.pos++;
                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = range;
                 var data=buf.tmp; var idx=buf.pos++;
@@ -307,7 +307,7 @@ class Visibility {
                     var px=Math.cos(6.283*(i+1)/count)*range; var py=Math.sin(6.283*(i+1)/count)*range;
                     var buf = g.content; var col = g.col;
                     var positions=buf.tmp; var need=buf.pos+8;
-                    if (positions.length<need) positions[need-1] = 0.0;
+                    positions.grow(need);
                     var data=buf.tmp; var idx=buf.pos++;
                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                     var data=buf.tmp; var idx=buf.pos++;
@@ -349,7 +349,7 @@ class Visibility {
                                 var py = absolute ? center6.y : center6.y - (this:Visibility).center.y;
                                 var buf = g.content; var col = g.col;
                                 var positions=buf.tmp; var need=buf.pos+8;
-                                if (positions.length<need) positions[need-1] = 0.0;
+                                positions.grow(need);
                                 var data=buf.tmp; var idx=buf.pos++;
                                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                 var data=buf.tmp; var idx=buf.pos++;
@@ -381,7 +381,7 @@ class Visibility {
                                 var py = absolute ? pe.y : pe.y - (this:Visibility).center.y;
                                 var buf = g.content; var col = g.col;
                                 var positions=buf.tmp; var need=buf.pos+8;
-                                if (positions.length<need) positions[need-1] = 0.0;
+                                positions.grow(need);
                                 var data=buf.tmp; var idx=buf.pos++;
                                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                 var data=buf.tmp; var idx=buf.pos++;
@@ -413,7 +413,7 @@ class Visibility {
                                 var py = absolute ? e.y : e.y - (this:Visibility).center.y;
                                 var buf = g.content; var col = g.col;
                                 var positions=buf.tmp; var need=buf.pos+8;
-                                if (positions.length<need) positions[need-1] = 0.0;
+                                positions.grow(need);
                                 var data=buf.tmp; var idx=buf.pos++;
                                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                 var data=buf.tmp; var idx=buf.pos++;
@@ -447,7 +447,7 @@ class Visibility {
                                 var py = absolute ? pe.y : pe.y - (this:Visibility).center.y;
                                 var buf = g.content; var col = g.col;
                                 var positions=buf.tmp; var need=buf.pos+8;
-                                if (positions.length<need) positions[need-1] = 0.0;
+                                positions.grow(need);
                                 var data=buf.tmp; var idx=buf.pos++;
                                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                 var data=buf.tmp; var idx=buf.pos++;
@@ -479,7 +479,7 @@ class Visibility {
                                 var py = absolute ? peProj2.y : peProj2.y - (this:Visibility).center.y;
                                 var buf = g.content; var col = g.col;
                                 var positions=buf.tmp; var need=buf.pos+8;
-                                if (positions.length<need) positions[need-1] = 0.0;
+                                positions.grow(need);
                                 var data=buf.tmp; var idx=buf.pos++;
                                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                 var data=buf.tmp; var idx=buf.pos++;
@@ -511,7 +511,7 @@ class Visibility {
                                 var py = absolute ? eProj.y : eProj.y - (this:Visibility).center.y;
                                 var buf = g.content; var col = g.col;
                                 var positions=buf.tmp; var need=buf.pos+8;
-                                if (positions.length<need) positions[need-1] = 0.0;
+                                positions.grow(need);
                                 var data=buf.tmp; var idx=buf.pos++;
                                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                 var data=buf.tmp; var idx=buf.pos++;
@@ -544,7 +544,7 @@ class Visibility {
                                 var py = absolute ? pe.y : pe.y - (this:Visibility).center.y;
                                 var buf = g.content; var col = g.col;
                                 var positions=buf.tmp; var need=buf.pos+8;
-                                if (positions.length<need) positions[need-1] = 0.0;
+                                positions.grow(need);
                                 var data=buf.tmp; var idx=buf.pos++;
                                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                 var data=buf.tmp; var idx=buf.pos++;
@@ -576,7 +576,7 @@ class Visibility {
                                 var py = absolute ? eProj2.y : eProj2.y - (this:Visibility).center.y;
                                 var buf = g.content; var col = g.col;
                                 var positions=buf.tmp; var need=buf.pos+8;
-                                if (positions.length<need) positions[need-1] = 0.0;
+                                positions.grow(need);
                                 var data=buf.tmp; var idx=buf.pos++;
                                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                 var data=buf.tmp; var idx=buf.pos++;
@@ -608,7 +608,7 @@ class Visibility {
                                 var py = absolute ? e.y : e.y - (this:Visibility).center.y;
                                 var buf = g.content; var col = g.col;
                                 var positions=buf.tmp; var need=buf.pos+8;
-                                if (positions.length<need) positions[need-1] = 0.0;
+                                positions.grow(need);
                                 var data=buf.tmp; var idx=buf.pos++;
                                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                 var data=buf.tmp; var idx=buf.pos++;
@@ -643,7 +643,7 @@ class Visibility {
                                     var py = absolute ? center23.y : center23.y - (this:Visibility).center.y;
                                     var buf = g.content; var col = g.col;
                                     var positions=buf.tmp; var need=buf.pos+8;
-                                    if (positions.length<need) positions[need-1] = 0.0;
+                                    positions.grow(need);
                                     var data=buf.tmp; var idx=buf.pos++;
                                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                     var data=buf.tmp; var idx=buf.pos++;
@@ -675,7 +675,7 @@ class Visibility {
                                     var py = absolute ? pe.y : pe.y - (this:Visibility).center.y;
                                     var buf = g.content; var col = g.col;
                                     var positions=buf.tmp; var need=buf.pos+8;
-                                    if (positions.length<need) positions[need-1] = 0.0;
+                                    positions.grow(need);
                                     var data=buf.tmp; var idx=buf.pos++;
                                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                     var data=buf.tmp; var idx=buf.pos++;
@@ -707,7 +707,7 @@ class Visibility {
                                     var py = absolute ? e.y : e.y - (this:Visibility).center.y;
                                     var buf = g.content; var col = g.col;
                                     var positions=buf.tmp; var need=buf.pos+8;
-                                    if (positions.length<need) positions[need-1] = 0.0;
+                                    positions.grow(need);
                                     var data=buf.tmp; var idx=buf.pos++;
                                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                     var data=buf.tmp; var idx=buf.pos++;
@@ -740,7 +740,7 @@ class Visibility {
                                     var py = absolute ? pe.y : pe.y - (this:Visibility).center.y;
                                     var buf = g.content; var col = g.col;
                                     var positions=buf.tmp; var need=buf.pos+8;
-                                    if (positions.length<need) positions[need-1] = 0.0;
+                                    positions.grow(need);
                                     var data=buf.tmp; var idx=buf.pos++;
                                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                     var data=buf.tmp; var idx=buf.pos++;
@@ -772,7 +772,7 @@ class Visibility {
                                     var py = absolute ? peProj3.y : peProj3.y - (this:Visibility).center.y;
                                     var buf = g.content; var col = g.col;
                                     var positions=buf.tmp; var need=buf.pos+8;
-                                    if (positions.length<need) positions[need-1] = 0.0;
+                                    positions.grow(need);
                                     var data=buf.tmp; var idx=buf.pos++;
                                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                     var data=buf.tmp; var idx=buf.pos++;
@@ -804,7 +804,7 @@ class Visibility {
                                     var py = absolute ? e.y : e.y - (this:Visibility).center.y;
                                     var buf = g.content; var col = g.col;
                                     var positions=buf.tmp; var need=buf.pos+8;
-                                    if (positions.length<need) positions[need-1] = 0.0;
+                                    positions.grow(need);
                                     var data=buf.tmp; var idx=buf.pos++;
                                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                     var data=buf.tmp; var idx=buf.pos++;
@@ -839,7 +839,7 @@ class Visibility {
                                         var py = absolute ? center36.y : center36.y - (this:Visibility).center.y;
                                         var buf = g.content; var col = g.col;
                                         var positions=buf.tmp; var need=buf.pos+8;
-                                        if (positions.length<need) positions[need-1] = 0.0;
+                                        positions.grow(need);
                                         var data=buf.tmp; var idx=buf.pos++;
                                         @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                         var data=buf.tmp; var idx=buf.pos++;
@@ -871,7 +871,7 @@ class Visibility {
                                         var py = absolute ? pe.y : pe.y - (this:Visibility).center.y;
                                         var buf = g.content; var col = g.col;
                                         var positions=buf.tmp; var need=buf.pos+8;
-                                        if (positions.length<need) positions[need-1] = 0.0;
+                                        positions.grow(need);
                                         var data=buf.tmp; var idx=buf.pos++;
                                         @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                         var data=buf.tmp; var idx=buf.pos++;
@@ -903,7 +903,7 @@ class Visibility {
                                         var py = absolute ? e.y : e.y - (this:Visibility).center.y;
                                         var buf = g.content; var col = g.col;
                                         var positions=buf.tmp; var need=buf.pos+8;
-                                        if (positions.length<need) positions[need-1] = 0.0;
+                                        positions.grow(need);
                                         var data=buf.tmp; var idx=buf.pos++;
                                         @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                         var data=buf.tmp; var idx=buf.pos++;
@@ -936,7 +936,7 @@ class Visibility {
                                         var py = absolute ? pe.y : pe.y - (this:Visibility).center.y;
                                         var buf = g.content; var col = g.col;
                                         var positions=buf.tmp; var need=buf.pos+8;
-                                        if (positions.length<need) positions[need-1] = 0.0;
+                                        positions.grow(need);
                                         var data=buf.tmp; var idx=buf.pos++;
                                         @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                         var data=buf.tmp; var idx=buf.pos++;
@@ -968,7 +968,7 @@ class Visibility {
                                         var py = absolute ? eProj3.y : eProj3.y - (this:Visibility).center.y;
                                         var buf = g.content; var col = g.col;
                                         var positions=buf.tmp; var need=buf.pos+8;
-                                        if (positions.length<need) positions[need-1] = 0.0;
+                                        positions.grow(need);
                                         var data=buf.tmp; var idx=buf.pos++;
                                         @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                         var data=buf.tmp; var idx=buf.pos++;
@@ -1000,7 +1000,7 @@ class Visibility {
                                         var py = absolute ? e.y : e.y - (this:Visibility).center.y;
                                         var buf = g.content; var col = g.col;
                                         var positions=buf.tmp; var need=buf.pos+8;
-                                        if (positions.length<need) positions[need-1] = 0.0;
+                                        positions.grow(need);
                                         var data=buf.tmp; var idx=buf.pos++;
                                         @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                         var data=buf.tmp; var idx=buf.pos++;
@@ -1034,7 +1034,7 @@ class Visibility {
                                         var py = absolute ? center49.y : center49.y - (this:Visibility).center.y;
                                         var buf = g.content; var col = g.col;
                                         var positions=buf.tmp; var need=buf.pos+8;
-                                        if (positions.length<need) positions[need-1] = 0.0;
+                                        positions.grow(need);
                                         var data=buf.tmp; var idx=buf.pos++;
                                         @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                         var data=buf.tmp; var idx=buf.pos++;
@@ -1066,7 +1066,7 @@ class Visibility {
                                         var py = absolute ? pe.y : pe.y - (this:Visibility).center.y;
                                         var buf = g.content; var col = g.col;
                                         var positions=buf.tmp; var need=buf.pos+8;
-                                        if (positions.length<need) positions[need-1] = 0.0;
+                                        positions.grow(need);
                                         var data=buf.tmp; var idx=buf.pos++;
                                         @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                         var data=buf.tmp; var idx=buf.pos++;
@@ -1098,7 +1098,7 @@ class Visibility {
                                         var py = absolute ? e.y : e.y - (this:Visibility).center.y;
                                         var buf = g.content; var col = g.col;
                                         var positions=buf.tmp; var need=buf.pos+8;
-                                        if (positions.length<need) positions[need-1] = 0.0;
+                                        positions.grow(need);
                                         var data=buf.tmp; var idx=buf.pos++;
                                         @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                                         var data=buf.tmp; var idx=buf.pos++;
@@ -1147,8 +1147,8 @@ class Visibility {
         }
         var angle: Float = angleLen / (npoints - 1);
         var tmpPoint3: IPoint = this.tmpPoint;
-        tmpPoint3.x = from.x;
-        tmpPoint3.y = from.y;
+        @:bypassAccessor tmpPoint3.x = from.x;
+        @:bypassAccessor tmpPoint3.y = from.y;
         this.tmpPoint.index = from.index;
         for (i in 1...(npoints-1)) {
             var a: Float = i * angle + startAngle;
@@ -1163,8 +1163,8 @@ class Visibility {
             var var57: Float = Math.sin(a);
             var range3: Float = this.range;
             var var59: Float = centerY + var57 * range3;
-            tmpPoint23.x = var54;
-            tmpPoint23.y = var59;
+            @:bypassAccessor tmpPoint23.x = var54;
+            @:bypassAccessor tmpPoint23.y = var59;
             var tmpPoint24: IPoint = this.tmpPoint2;
             tmpPoint24.index = -1;
             var center5: IPoint = this.center;
@@ -1176,7 +1176,7 @@ class Visibility {
                     var py = absolute ? center5.y : center5.y - (this:Visibility).center.y;
                     var buf = g.content; var col = g.col;
                     var positions=buf.tmp; var need=buf.pos+8;
-                    if (positions.length<need) positions[need-1] = 0.0;
+                    positions.grow(need);
                     var data=buf.tmp; var idx=buf.pos++;
                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                     var data=buf.tmp; var idx=buf.pos++;
@@ -1208,7 +1208,7 @@ class Visibility {
                     var py = absolute ? tmpPoint4.y : tmpPoint4.y - (this:Visibility).center.y;
                     var buf = g.content; var col = g.col;
                     var positions=buf.tmp; var need=buf.pos+8;
-                    if (positions.length<need) positions[need-1] = 0.0;
+                    positions.grow(need);
                     var data=buf.tmp; var idx=buf.pos++;
                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                     var data=buf.tmp; var idx=buf.pos++;
@@ -1240,7 +1240,7 @@ class Visibility {
                     var py = absolute ? tmpPoint22.y : tmpPoint22.y - (this:Visibility).center.y;
                     var buf = g.content; var col = g.col;
                     var positions=buf.tmp; var need=buf.pos+8;
-                    if (positions.length<need) positions[need-1] = 0.0;
+                    positions.grow(need);
                     var data=buf.tmp; var idx=buf.pos++;
                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                     var data=buf.tmp; var idx=buf.pos++;
@@ -1275,7 +1275,7 @@ class Visibility {
                         var py = absolute ? from.y : from.y - (this:Visibility).center.y;
                         var buf = g.content; var col = g.col;
                         var positions=buf.tmp; var need=buf.pos+8;
-                        if (positions.length<need) positions[need-1] = 0.0;
+                        positions.grow(need);
                         var data=buf.tmp; var idx=buf.pos++;
                         @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                         var data=buf.tmp; var idx=buf.pos++;
@@ -1307,7 +1307,7 @@ class Visibility {
                         var py = absolute ? fromProj.y : fromProj.y - (this:Visibility).center.y;
                         var buf = g.content; var col = g.col;
                         var positions=buf.tmp; var need=buf.pos+8;
-                        if (positions.length<need) positions[need-1] = 0.0;
+                        positions.grow(need);
                         var data=buf.tmp; var idx=buf.pos++;
                         @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                         var data=buf.tmp; var idx=buf.pos++;
@@ -1339,7 +1339,7 @@ class Visibility {
                         var py = absolute ? tmpPoint25.y : tmpPoint25.y - (this:Visibility).center.y;
                         var buf = g.content; var col = g.col;
                         var positions=buf.tmp; var need=buf.pos+8;
-                        if (positions.length<need) positions[need-1] = 0.0;
+                        positions.grow(need);
                         var data=buf.tmp; var idx=buf.pos++;
                         @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                         var data=buf.tmp; var idx=buf.pos++;
@@ -1368,9 +1368,9 @@ class Visibility {
             }
             var tmpPoint5: IPoint = this.tmpPoint;
             var tmpPoint26: IPoint = this.tmpPoint2;
-            tmpPoint5.x = tmpPoint26.x;
+            @:bypassAccessor tmpPoint5.x = tmpPoint26.x;
             var tmpPoint27: IPoint = this.tmpPoint2;
-            tmpPoint5.y = tmpPoint27.y;
+            @:bypassAccessor tmpPoint5.y = tmpPoint27.y;
             var tmpPoint6: IPoint = this.tmpPoint;
             var tmpPoint28: IPoint = this.tmpPoint2;
             tmpPoint6.index = tmpPoint28.index;
@@ -1383,7 +1383,7 @@ class Visibility {
                 var py = absolute ? center17.y : center17.y - (this:Visibility).center.y;
                 var buf = g.content; var col = g.col;
                 var positions=buf.tmp; var need=buf.pos+8;
-                if (positions.length<need) positions[need-1] = 0.0;
+                positions.grow(need);
                 var data=buf.tmp; var idx=buf.pos++;
                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                 var data=buf.tmp; var idx=buf.pos++;
@@ -1415,7 +1415,7 @@ class Visibility {
                 var py = absolute ? tmpPoint7.y : tmpPoint7.y - (this:Visibility).center.y;
                 var buf = g.content; var col = g.col;
                 var positions=buf.tmp; var need=buf.pos+8;
-                if (positions.length<need) positions[need-1] = 0.0;
+                positions.grow(need);
                 var data=buf.tmp; var idx=buf.pos++;
                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                 var data=buf.tmp; var idx=buf.pos++;
@@ -1447,7 +1447,7 @@ class Visibility {
                 var py = absolute ? to.y : to.y - (this:Visibility).center.y;
                 var buf = g.content; var col = g.col;
                 var positions=buf.tmp; var need=buf.pos+8;
-                if (positions.length<need) positions[need-1] = 0.0;
+                positions.grow(need);
                 var data=buf.tmp; var idx=buf.pos++;
                 @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                 var data=buf.tmp; var idx=buf.pos++;
@@ -1482,7 +1482,7 @@ class Visibility {
                     var py = absolute ? to.y : to.y - (this:Visibility).center.y;
                     var buf = g.content; var col = g.col;
                     var positions=buf.tmp; var need=buf.pos+8;
-                    if (positions.length<need) positions[need-1] = 0.0;
+                    positions.grow(need);
                     var data=buf.tmp; var idx=buf.pos++;
                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                     var data=buf.tmp; var idx=buf.pos++;
@@ -1514,7 +1514,7 @@ class Visibility {
                     var py = absolute ? tmpPoint8.y : tmpPoint8.y - (this:Visibility).center.y;
                     var buf = g.content; var col = g.col;
                     var positions=buf.tmp; var need=buf.pos+8;
-                    if (positions.length<need) positions[need-1] = 0.0;
+                    positions.grow(need);
                     var data=buf.tmp; var idx=buf.pos++;
                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                     var data=buf.tmp; var idx=buf.pos++;
@@ -1546,7 +1546,7 @@ class Visibility {
                     var py = absolute ? toProj.y : toProj.y - (this:Visibility).center.y;
                     var buf = g.content; var col = g.col;
                     var positions=buf.tmp; var need=buf.pos+8;
-                    if (positions.length<need) positions[need-1] = 0.0;
+                    positions.grow(need);
                     var data=buf.tmp; var idx=buf.pos++;
                     @:privateAccess (cast data : hl.types.ArrayBytes<Single>).bytes[idx] = px;
                     var data=buf.tmp; var idx=buf.pos++;

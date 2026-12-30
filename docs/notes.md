@@ -27,33 +27,33 @@ Mark a file as complete with this comment on its first line:
 
 ## Open-source libraries
 
-Dead Cells uses several open-source Haxe libraries, mostly from the Motion Twin GitHub organization.
+Dead Cells uses several open-source Haxe libraries. The build links them from upstream at the versions the game was built with.
 
 ### Compile-time layout
 
-The build targets Haxe 4.0.5.
+The build targets Haxe 4.0.5. `tools/setup_haxe405_libs.sh` installs the compiler into `.haxe-4.0.5`, clones each library into `.haxe405-libs/libs` and links `.haxelib` to the local repository, so `-lib` resolves without environment variables.
 
-- `castle` (`cdb`), `hscript`, and `hlsteam` are linked with `-lib` from patched upstream clones. Their patches are in `patches/castle-haxe405.patch`, `patches/hscript-haxe405.patch`, and `patches/hlsteam-haxe405.patch`. `tools/setup_haxe405_libs.sh` pins the matching commits and applies those patches.
-- `h2d`, `h3d`, `hxd`, `hxsl`, `format`, `sdl`, and `hxbit` come from `deadcells/src/vendor`. The upstream versions use macros or inlining that cause excessive compiler memory use during HashLink code generation.
+| Library | Source | Version |
+| --- | --- | --- |
+| `heaps` (`h2d`, `h3d`, `hxd`, `hxsl`) | [motion-twin/heaps](https://github.com/motion-twin/heaps), branch `haxe4.0.2` | `9bb88ba` |
+| `hxbit` | [HeapsIO/hxbit](https://github.com/HeapsIO/hxbit) | 1.5.0 (`875ab3c`) |
+| `format` | [HaxeFoundation/format](https://github.com/HaxeFoundation/format) | `ee49d81` |
+| `hlsdl`, `hlopenal`, `hldx` | [HaxeFoundation/hashlink](https://github.com/HaxeFoundation/hashlink) `libs/` | 1.11 |
+| `hscript` | [HaxeFoundation/hscript](https://github.com/HaxeFoundation/hscript) | `bcd421b` |
+| `spine-hx` | [jeremyfa/spine-hx](https://github.com/jeremyfa/spine-hx), patched | 3.6.1 (`25c2b73`) |
+| `castle` (`cdb`) | [motion-twin/castle](https://github.com/motion-twin/castle), patched | `413858b` |
+| `hlsteam` | [motion-twin/hlsteam](https://github.com/motion-twin/hlsteam), patched | `e9b9a8c` |
 
-`libs`, `spine`, and `tiled` are game-specific or not matched safely to upstream libraries, so their source remains in `deadcells/src/game` where present.
+The game's copy of `spine-hx` differs from the 3.6.1 release in its JSON reader (curve, slot name and skin formats) and a few method bodies; `patches/spine-hx-haxe405.patch` carries those changes.
 
-### Reference repositories
+`libs/GitVersion.hx` in the game source records the `heaps`, `format`, `hxbit`, `castle` and `hlsteam` versions.
 
-- https://github.com/motion-twin/heaps - includes the `dc_v10` branch for Dead Cells v1.0-era h2d/h3d/hxd/hxsl reference, plus branches such as `h3d_mt`, `dx_pad`, and `webgl`
-- https://github.com/motion-twin/hxbit
-- https://github.com/motion-twin/hscript
-- https://github.com/motion-twin/castle - includes the `cdb` module
-- https://github.com/motion-twin/format
-- https://github.com/motion-twin/hlsteam
-- https://github.com/motion-twin/hlchroma - Windows-only chroma bindings
-- https://github.com/motion-twin/hldiscord
-- https://github.com/motion-twin/deadcells_mods_samples - official modding samples; useful for understanding how `en` and `level` classes are scripted externally
-- https://github.com/HaxeFoundation/hashlink/tree/master/libs/directx/dx - DirectX bindings
+`libs`, `tiled` and the spine Heaps binding (`spine/SpineSprite`, `SpineAnimation`, `HeapsTextureLoader`, `HeapsSkeletonFileHandle`) have no matching public library, so their source is in `deadcells/src/game`.
+
+The game code is kept in its pre-macro form: `@:s` fields for hxbit, HXSL blocks for shaders. `deadcells/src/support/GameSetup.hx` keeps every game class under dead code elimination and grants the access to private library members that inlined library code needs.
 
 ### Library-specific notes
 
 - `libs.Process`, `libs.Cooldown`, `libs.Delayer`, `libs.RandDeck`, `libs.RandList`, and `libs.RandMap` correspond to deepnightLibs content, but Dead Cells uses the `libs.*` package instead of deepnightLibs' `dn.*` namespace. Keep them under `deadcells/src/game/libs`; use deepnightLibs as a reference for decompiling them.
 - `libs/signals/{Signal,Signal1,Signal2,BaseSignal}` do not match `msignal`, `signals`, or deepnightLibs. Treat them as bespoke Motion Twin code.
 - `tiled/{TmxGroupLayer,TmxLayerIterator,TmxBaseObject}` do not match the common Haxe Tiled libraries.
-- `spine/` shares some identifiers with older `hxspine` releases, but the external library is not a drop-in replacement.

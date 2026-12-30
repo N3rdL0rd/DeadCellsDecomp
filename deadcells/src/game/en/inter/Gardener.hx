@@ -6,13 +6,10 @@ import ui.LightTip;
 import libs.data.GetText;
 class Gardener extends en.Interactive {
     public static var __eclids: Array<Int> = [47793, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Gardener);
-
-    public var hasBeenActivated: Bool;
-    public var isGone: Bool;
+    @:s public var hasBeenActivated: Bool = false;
+    @:s public var isGone: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.hasBeenActivated = false;
         super(lvl, x, y);
         var var9: User = (this._level == null ? null : this._level.game.user);
         var story2: tool.StoryManager = var9.story;
@@ -61,11 +58,11 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var18: Float;
         var var37: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var25: String = GetText.inlineL113(Lang.t, "Tiens, un nouveau venu.", null);
         if (by.life > 0 && !by.destroyed) {
             by.say(var25, null, null, null);
@@ -92,11 +89,11 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var18: Float;
         var var37: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var25: String = GetText.inlineL113(Lang.t, "Les rats n'y ont pas encore touché...", null);
         if (by.life > 0 && !by.destroyed) {
             by.say(var25, null, null, null);
@@ -120,11 +117,11 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var18: Float;
         var var37: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var25: String = GetText.inlineL113(Lang.t, "...Peut-être reste-t-il quelque chose à récupérer!", null);
         if (by.life > 0 && !by.destroyed) {
             by.say(var25, null, null, null);
@@ -151,11 +148,11 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var18: Float;
         var var37: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var25: String = GetText.inlineL113(Lang.t, "Juste une vieille clef...", null);
         if (by.life > 0 && !by.destroyed) {
             by.say(var25, null, null, null);
@@ -181,11 +178,11 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var18: Float;
         var var37: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var25: String = GetText.inlineL113(Lang.t, "...et une lettre déchirée.", null);
         if (by.life > 0 && !by.destroyed) {
             by.say(var25, null, null, null);
@@ -211,11 +208,11 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var19: Float;
         var var41: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var26: String = GetText.inlineL113(Lang.t, "\"Monsieur le Jardinier Royal, avec tout le respect que je vous dois... OBÉISSEZ AUX ORDRES ou vous finirez dans le ventre des tiques.\"", null);
         var var7: Null<Int> = 16773299;
         if (var7 == null) {
@@ -244,11 +241,11 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var19: Float;
         var var41: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var26: String = GetText.inlineL113(Lang.t, "\"Pour notre salut à tous, ceci est votre dernier avertissement.\"", null);
         var var7: Null<Int> = 16773299;
         if (var7 == null) {
@@ -277,11 +274,11 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var19: Float;
         var var41: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var26: String = GetText.inlineL113(Lang.t, "\"Signé: Commandant Castaing.\"", null);
         var var7: Null<Int> = 16773299;
         if (var7 == null) {
@@ -313,11 +310,11 @@ class Gardener extends en.Interactive {
         gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var18: Float;
         var var37: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var25: String = GetText.inlineL113(Lang.t, "Non rien, définitivement rien d'intéressant...", null);
         if (by.life > 0 && !by.destroyed) {
             by.say(var25, null, null, null);
@@ -345,11 +342,11 @@ class Gardener extends en.Interactive {
             gc.cm.__add(function() {
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var18: Float;
         var var37: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var25: String = GetText.inlineL113(Lang.t, "A part le manteau.", null);
         if (by.life > 0 && !by.destroyed) {
             by.say(var25, null, null, null);
@@ -410,122 +407,75 @@ class Gardener extends en.Interactive {
         return en.inter.Gardener.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.Gardener.__clid;
+    @:generated public static function __anon_23911(): Void {
     }
 
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.hasBeenActivated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var14: Int = (this.isGone ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var14;
+    @:generated public static function __anon_23913(): Void {
     }
 
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("hasBeenActivated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("isGone");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.Gardener.__clid);
-        return schema;
+    @:generated public static function __anon_23915(): Void {
     }
 
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.hasBeenActivated = false;
+    @:generated public static function __anon_23917(): Void {
     }
 
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.hasBeenActivated = __ctx.input.get(__ctx.inPos++) != 0;
-        this.isGone = __ctx.input.get(__ctx.inPos++) != 0;
+    @:generated public static function __anon_23919(): Void {
     }
 
-    public static function __anon_23911(): Void {
+    @:generated public static function __anon_23922(): Void {
     }
 
-    public static function __anon_23913(): Void {
+    @:generated public static function __anon_23924(): Void {
     }
 
-    public static function __anon_23915(): Void {
+    @:generated public static function __anon_23926(): Void {
     }
 
-    public static function __anon_23917(): Void {
+    @:generated public static function __anon_23929(): Void {
     }
 
-    public static function __anon_23919(): Void {
+    @:generated public static function __anon_23931(): Void {
     }
 
-    public static function __anon_23922(): Void {
+    @:generated public static function __anon_23933(): Void {
     }
 
-    public static function __anon_23924(): Void {
+    @:generated public static function __anon_23935(): Void {
     }
 
-    public static function __anon_23926(): Void {
+    @:generated public static function __anon_23936(): Void {
     }
 
-    public static function __anon_23929(): Void {
+    @:generated public static function __anon_23938(): Void {
     }
 
-    public static function __anon_23931(): Void {
+    @:generated public static function __anon_23940(): Void {
     }
 
-    public static function __anon_23933(): Void {
+    @:generated public static function __anon_23942(): Void {
     }
 
-    public static function __anon_23935(): Void {
+    @:generated public static function __anon_23944(): Void {
     }
 
-    public static function __anon_23936(): Void {
+    @:generated public static function __anon_23946(): Void {
     }
 
-    public static function __anon_23938(): Void {
+    @:generated public static function __anon_23948(): Void {
     }
 
-    public static function __anon_23940(): Void {
+    @:generated public static function __anon_23950(): Void {
     }
 
-    public static function __anon_23942(): Void {
+    @:generated public static function __anon_23952(): Void {
     }
 
-    public static function __anon_23944(): Void {
+    @:generated public static function __anon_23954(): Void {
     }
 
-    public static function __anon_23946(): Void {
+    @:generated public static function __anon_23956(): Void {
     }
 
-    public static function __anon_23948(): Void {
-    }
-
-    public static function __anon_23950(): Void {
-    }
-
-    public static function __anon_23952(): Void {
-    }
-
-    public static function __anon_23954(): Void {
-    }
-
-    public static function __anon_23956(): Void {
-    }
-
-    public static function __anon_23959(): Void {
+    @:generated public static function __anon_23959(): Void {
     }
 }

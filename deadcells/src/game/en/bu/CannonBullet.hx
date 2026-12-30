@@ -10,12 +10,10 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class CannonBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [133, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.CannonBullet);
-
     public var reflectLight: HSprite;
-    public var weaponProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; };
+    public var weaponProps: Rows.ItemRowProps;
 
-    public function new(from: Entity, a: tool.atk.AttackData, ang: Float, weaponProps: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }, spd: Null<Float> = 1.0) {
+    public function new(from: Entity, a: tool.atk.AttackData, ang: Float, weaponProps: Rows.ItemRowProps, spd: Null<Float> = 1.0) {
         super(from, a, ang, spd, null);
         this.parent = from;
         this.weaponProps = weaponProps;
@@ -67,9 +65,7 @@ class CannonBullet extends en.Bullet {
     public override function postUpdate(): Void {
         super.postUpdate();
         var reflectLight2: HSprite = this.reflectLight;
-        reflectLight2.posChanged = true;
         reflectLight2.x = this.spr.x;
-        reflectLight2.posChanged = true;
         reflectLight2.y = this.spr.y;
     }
 
@@ -639,11 +635,10 @@ class CannonBullet extends en.Bullet {
         if (g.onDirChange != null && g.dir != var37) {
             g.onDirChange(var37);
         }
-        g.dir = var37;
+        @:bypassAccessor g.dir = var37;
         g.spr.pivot.copyFrom(this.spr.pivot);
         g.setPosPixel(this.spr.x, this.spr.y + 12.0);
         var gSpr: HSprite = g.spr;
-        gSpr.posChanged = true;
         gSpr.rotation = this.spr.rotation;
         var gCd: tool.Cooldown = g.cd;
         gCd._unsetK(364904448);
@@ -682,9 +677,5 @@ class CannonBullet extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.CannonBullet.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.CannonBullet.__clid;
     }
 }

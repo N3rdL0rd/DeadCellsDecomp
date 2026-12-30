@@ -11,10 +11,8 @@ import ui.Tooltip;
 
 class ShopCategory extends en.Interactive {
     public static var __eclids: Array<Int> = [26073, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ShopCategory);
-
     public var icon: h2d.Bitmap;
-    public var cat: String;
+    @:s public var cat: String;
 
     public function new(lvl: pr.Level, x: Int, y: Int, t: String) {
         super(lvl, x, y);
@@ -45,7 +43,7 @@ class ShopCategory extends en.Interactive {
                 case "Tactic":
                     var59 = "ColorlessTactic";
             }
-            var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get(var59);
+            var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get(var59);
             t = Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
         }
         this.icon = new h2d.Bitmap(t, null);
@@ -54,7 +52,7 @@ class ShopCategory extends en.Interactive {
         iconTile.dy = -Std.int(0.5 * iconTile.height);
         this._level.scroller.addChildAt(this.icon, Const.DP_ROOM_BACK);
         super.setPermanentLightTip(this.getCategoryName(), null, null);
-        this.pText.set_textAlign(h2d.Align.MultilineCenter);
+        this.pText.set_textAlign(h2d.Text.Align.MultilineCenter);
         var permanentLT2: LightTip = this.permanentLT;
         permanentLT2.uWidText = 70;
         permanentLT2.onResize();
@@ -512,9 +510,7 @@ class ShopCategory extends en.Interactive {
         var icon2: h2d.Bitmap = this.icon;
         var var12: Float = this.cx + this.xr;
         var var29: Float = (this.cy + this.yr) * 24.0 - 55.0 + 2.0 * Math.cos(pr.Game.ME.ftime * 0.06 + this.__uid);
-        icon2.posChanged = true;
         icon2.x = var12 * 24.0;
-        icon2.posChanged = true;
         icon2.y = var29;
     }
 
@@ -691,83 +687,4 @@ class ShopCategory extends en.Interactive {
         return en.inter.ShopCategory.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.ShopCategory.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var cat2: String = this.cat;
-        if (cat2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(cat2, null);
-            var var18: Int = ofString2.length + 1;
-            if (var18 >= 0 && var18 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var18;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var18);
-                @:privateAccess out5.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("cat");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ShopCategory.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var11: Int = __ctx.input.get(__ctx.inPos++);
-        if (var11 == 128) {
-            var11 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var v0: String;
-        if (var11 == 0) {
-            v0 = null;
-        } else {
-            v0 = __ctx.input.getString(__ctx.inPos, var11 - 1, null);
-            __ctx.inPos += var11 - 1;
-        }
-        this.cat = v0;
-    }
 }

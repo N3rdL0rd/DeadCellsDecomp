@@ -28,12 +28,10 @@ import tool.Cooldown.__ClosureCtx_12436;
 import tool.Cooldown.__ClosureCtx_12441;
 class BoilerRoom extends en.Mob {
     public static var __eclids: Array<Int> = [36676, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.BoilerRoom);
-
     public var areaVertUp: tool.Area;
     public var areaVertBot: tool.Area;
     public var tentacles: Array<en.mob.AnimatedPaw>;
-    public var tentacleCount: Int;
+    public var tentacleCount: Int = 10;
     public var hitPosition: tool.FPoint;
     public var chargePosition: tool.FPoint;
     public var cachedPosition: tool.FPoint;
@@ -53,14 +51,12 @@ class BoilerRoom extends en.Mob {
     public var targetPoint: tool.CPoint;
     public var eye: HSprite;
     public var eyeGlowShader: GlowKey;
-    public var inCeiling: Bool;
+    public var inCeiling: Bool = false;
     public var t: Float;
-    public var black: Bool;
+    @:s public var black: Bool;
     public var moveSounds: Array<hxd.res.Sound>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, _black: Bool) {
-        this.inCeiling = false;
-        this.tentacleCount = 10;
         var mobKind: String = (_black ? "BlackBoilerRoom" : "BoilerRoom");
         super(lvl, x, y, mobKind, dmgTier, lifeTier);
         this.hei = 19.200000000000003;
@@ -72,7 +68,7 @@ class BoilerRoom extends en.Mob {
         this.black = _black;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, _black: Bool): en.mob.BoilerRoom {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, _black: Bool): en.mob.BoilerRoom {
         var e: en.mob.BoilerRoom = new en.mob.BoilerRoom(lvl, x, y, dmgTier, lifeTier, _black);
         e.init();
         return e;
@@ -236,7 +232,6 @@ class BoilerRoom extends en.Mob {
         }
         this.eye = hSprite;
         var eye2: HSprite = this.eye;
-        eye2.posChanged = true;
         eye2.rotation = 1.57;
         this.eye.blendMode = h2d.BlendMode.Add;
         this.eyeGlowShader = new GlowKey(null);
@@ -336,9 +331,7 @@ class BoilerRoom extends en.Mob {
         }
         var spr2: HSprite = this.spr;
         var var59: Float = 0.9 + Math.random() * 0.09999999999999998;
-        spr2.posChanged = true;
         spr2.scaleX = var59;
-        spr2.posChanged = true;
         spr2.scaleY = var59;
         this.spr.get_anim().registerStateAnim("stun", 10, null, () -> this.affects[8].length > 0 && this.getHighestAffectDurationS(8) > 0.15 || this.moveBlocked());
         var anim: AnimManager = this.spr.get_anim();
@@ -367,7 +360,7 @@ class BoilerRoom extends en.Mob {
         if (this.black) {
             return;
         }
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccTop");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("ccTop");
         if (this.areaVertUp == null) {
             this.areaVertUp = new tool.Area(inf.radius * 24.0, cast(inf.props.height, Float) * 24.0);
             this.areaVertUp.setRelativePos(this, 0.0, -this.areaVertUp.heiPx * 0.5);
@@ -1239,7 +1232,7 @@ class BoilerRoom extends en.Mob {
             }
             return;
         };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("ccBody");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("ccBody");
         var announced2: Bool = false;
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atk1.addFrontRect(inf1.radius, cast(inf1.props.height, Float), null, null, null);
@@ -4659,14 +4652,14 @@ class BoilerRoom extends en.Mob {
             if (this.onDirChange != null && this.dir != d1) {
                 this.onDirChange(d1);
             }
-            this.dir = d1;
+            @:bypassAccessor this.dir = d1;
         } else {
             if (this.dx < 0.0) {
                 var d2:Int = -1;
                 if (this.onDirChange != null && this.dir != d2) {
                     this.onDirChange(d2);
                 }
-                this.dir = d2;
+                @:bypassAccessor this.dir = d2;
             }
         }
     }
@@ -4743,11 +4736,9 @@ class BoilerRoom extends en.Mob {
         }
         var eye2: HSprite = this.eye;
         var eyePosX: Float = this.get_eyePosX();
-        eye2.posChanged = true;
         eye2.x = eyePosX;
         var eye3: HSprite = this.eye;
         var eyePosY: Float = this.get_eyePosY();
-        eye3.posChanged = true;
         eye3.y = eyePosY;
     }
 
@@ -4786,7 +4777,7 @@ class BoilerRoom extends en.Mob {
                 }
                 var var155: Int;
                 var155 = cast(propsColor3, Int);
-                var props2: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; };
+                var props2: Rows.MobRowProps;
                 props2 = this._infos.props;
                 var color22: Null<Int>;
                 color22 = props2.color2;
@@ -5136,51 +5127,15 @@ class BoilerRoom extends en.Mob {
         return en.mob.BoilerRoom.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.BoilerRoom.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.black ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("black");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.BoilerRoom.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.tentacleCount = 10;
-        this.inCeiling = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.black = __ctx.input.get(__ctx.inPos++) != 0;
-    }
-
-    public static function __anon_6276(var0: (Void -> Dynamic)): Float {
+    @:generated public static function __anon_6276(var0: (Void -> Dynamic)): Float {
         return cast(var0(), Float);
     }
 
-    public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
+    @:generated public static function __anon_6278(var0: ((Dynamic) -> Void), var1: Float): Void {
         var0(var1);
     }
 
-    public static function __anon_27488(inf: __ClosureCtx_12410): Void {
+    @:generated public static function __anon_27488(inf: __ClosureCtx_12410): Void {
         if ((switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).chargeAnim != null && (switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).chargeAnimSpd != null) {
             var loop2: AnimManager = (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).spr.get_anim().play((switch (inf) { case __ClosureCtx_12410.Ctx(__param, _, _, _): __param; }).chargeAnim, null, null).loop(null);
             if (!loop2.destroyed && loop2.stack.length > 0) {
@@ -5432,7 +5387,7 @@ class BoilerRoom extends en.Mob {
         (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, _, __param): __param; }).hasCCTarget = false;
     }
 
-    public static function __anon_27491(inf: __ClosureCtx_12410, atk: Float): Void {
+    @:generated public static function __anon_27491(inf: __ClosureCtx_12410, atk: Float): Void {
         var var6: Bool = (switch (inf) { case __ClosureCtx_12410.Ctx(_, _, __param, _): __param; })[0];
         if (!var6) {
             var chargeF2: Float = (switch (inf) { case __ClosureCtx_12410.Ctx(_, __param, _, _): __param; }).chargeF;
@@ -5467,7 +5422,7 @@ class BoilerRoom extends en.Mob {
         }
     }
 
-    public static function __anon_27494(atk: __ClosureCtx_12415): Void {
+    @:generated public static function __anon_27494(atk: __ClosureCtx_12415): Void {
         (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).spr.get_anim().stopWithStateAnims();
         (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).hasCCTarget = false;
         (switch (atk) { case __ClosureCtx_12415.Ctx(__param, _): __param; }).playReleaseSfx(null, null);
@@ -5478,7 +5433,7 @@ class BoilerRoom extends en.Mob {
         _tween.onEnd = () -> (switch (atk) { case __ClosureCtx_12415.Ctx(_, __param): __param; }).bodyAnimatedY = false;
     }
 
-    public static function __anon_27498(inf: __ClosureCtx_12419, this_: Float): Void {
+    @:generated public static function __anon_27498(inf: __ClosureCtx_12419, this_: Float): Void {
         if ((switch (inf) { case __ClosureCtx_12419.Ctx(__param, _): __param; }).chargeAnim != null && (switch (inf) { case __ClosureCtx_12419.Ctx(__param, _): __param; }).chargeAnimSpd != null) {
             var play2: AnimManager = (switch (inf) { case __ClosureCtx_12419.Ctx(_, __param): __param; }).spr.get_anim().play((switch (inf) { case __ClosureCtx_12419.Ctx(__param, _): __param; }).execAnim, null, null);
             if (!play2.destroyed && play2.stack.length > 0) {
@@ -5743,14 +5698,14 @@ class BoilerRoom extends en.Mob {
         }
     }
 
-    public static function __anon_27499(inf: __ClosureCtx_12421): Void {
+    @:generated public static function __anon_27499(inf: __ClosureCtx_12421): Void {
         if ((switch (inf) { case __ClosureCtx_12421.Ctx(__param, _, _): __param; }).fxId != null) {
             var p: HParticle = (switch (inf) { case __ClosureCtx_12421.Ctx(_, _, __param): __param; })._level.fx.playEnmAnimTop((switch (inf) { case __ClosureCtx_12421.Ctx(__param, _, _): __param; }).fxId, ((switch (inf) { case __ClosureCtx_12421.Ctx(_, _, __param): __param; }).cx + (switch (inf) { case __ClosureCtx_12421.Ctx(_, _, __param): __param; }).xr) * 24.0, (switch (inf) { case __ClosureCtx_12421.Ctx(_, _, __param): __param; }).animPositionY, (switch (inf) { case __ClosureCtx_12421.Ctx(_, _, __param): __param; }).dir, 1.0, (switch (inf) { case __ClosureCtx_12421.Ctx(_, __param, _): __param; }).getCastSpeed(), null);
             (switch (inf) { case __ClosureCtx_12421.Ctx(_, _, __param): __param; })._level.fx.attachToEntity(p, (switch (inf) { case __ClosureCtx_12421.Ctx(_, _, __param): __param; }), null, null);
         }
     }
 
-    public static function __anon_27500(arg0: __ClosureCtx_12423): Void {
+    @:generated public static function __anon_27500(arg0: __ClosureCtx_12423): Void {
         if ((switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).chargeAnim != null && (switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).chargeAnimSpd != null) {
             var loop2: AnimManager = (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_12423.Ctx(_, __param, _, _): __param; }).chargeAnim, null, null).loop(null);
             if (!loop2.destroyed && loop2.stack.length > 0) {
@@ -6002,7 +5957,7 @@ class BoilerRoom extends en.Mob {
         (switch (arg0) { case __ClosureCtx_12423.Ctx(__param, _, _, _): __param; }).hasCCTarget = false;
     }
 
-    public static function __anon_27503(arg0: __ClosureCtx_12423, inf: Float): Void {
+    @:generated public static function __anon_27503(arg0: __ClosureCtx_12423, inf: Float): Void {
         var var6: Bool = (switch (arg0) { case __ClosureCtx_12423.Ctx(_, _, _, __param): __param; })[0];
         if (!var6) {
             var chargeF2: Float = (switch (arg0) { case __ClosureCtx_12423.Ctx(_, _, __param, _): __param; }).chargeF;
@@ -6037,7 +5992,7 @@ class BoilerRoom extends en.Mob {
         }
     }
 
-    public static function __anon_27506(arg0: __ClosureCtx_12428): Void {
+    @:generated public static function __anon_27506(arg0: __ClosureCtx_12428): Void {
         (switch (arg0) { case __ClosureCtx_12428.Ctx(__param, _): __param; }).spr.get_anim().stopWithStateAnims();
         (switch (arg0) { case __ClosureCtx_12428.Ctx(__param, _): __param; }).hasCCTarget = false;
         (switch (arg0) { case __ClosureCtx_12428.Ctx(_, __param): __param; }).playReleaseSfx(null, null);
@@ -6053,7 +6008,7 @@ class BoilerRoom extends en.Mob {
         _tween.onEnd = () -> (switch (arg0) { case __ClosureCtx_12428.Ctx(__param, _): __param; }).bodyAnimatedY = false;
     }
 
-    public static function __anon_27510(arg0: __ClosureCtx_12432, inf: Float): Void {
+    @:generated public static function __anon_27510(arg0: __ClosureCtx_12432, inf: Float): Void {
         if ((switch (arg0) { case __ClosureCtx_12432.Ctx(_, __param): __param; }).chargeAnim != null && (switch (arg0) { case __ClosureCtx_12432.Ctx(_, __param): __param; }).chargeAnimSpd != null) {
             var play2: AnimManager = (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_12432.Ctx(_, __param): __param; }).execAnim, null, null);
             if (!play2.destroyed && play2.stack.length > 0) {
@@ -6074,7 +6029,7 @@ class BoilerRoom extends en.Mob {
         (switch (arg0) { case __ClosureCtx_12432.Ctx(__param, _): __param; }).inCeiling = false;
     }
 
-    public static function __anon_27513(arg0: __ClosureCtx_12436): Void {
+    @:generated public static function __anon_27513(arg0: __ClosureCtx_12436): Void {
         if ((switch (arg0) { case __ClosureCtx_12436.Ctx(_, __param, _, _): __param; }).chargeAnim != null && (switch (arg0) { case __ClosureCtx_12436.Ctx(_, __param, _, _): __param; }).chargeAnimSpd != null) {
             var loop2: AnimManager = (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).spr.get_anim().play((switch (arg0) { case __ClosureCtx_12436.Ctx(_, __param, _, _): __param; }).chargeAnim, null, null).loop(null);
             if (!loop2.destroyed && loop2.stack.length > 0) {
@@ -6105,7 +6060,7 @@ class BoilerRoom extends en.Mob {
         (switch (arg0) { case __ClosureCtx_12436.Ctx(__param, _, _, _): __param; }).hasCCTarget = false;
     }
 
-    public static function __anon_27518(arg0: __ClosureCtx_12436, inf: Float): Void {
+    @:generated public static function __anon_27518(arg0: __ClosureCtx_12436, inf: Float): Void {
         var var6: Bool = (switch (arg0) { case __ClosureCtx_12436.Ctx(_, _, __param, _): __param; })[0];
         if (!var6) {
             var chargeF2: Float = (switch (arg0) { case __ClosureCtx_12436.Ctx(_, _, _, __param): __param; }).chargeF;
@@ -6151,7 +6106,7 @@ class BoilerRoom extends en.Mob {
         }
     }
 
-    public static function __anon_27523(arg0: __ClosureCtx_12441): Void {
+    @:generated public static function __anon_27523(arg0: __ClosureCtx_12441): Void {
         (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).spr.get_anim().stopWithStateAnims();
         (switch (arg0) { case __ClosureCtx_12441.Ctx(__param, _): __param; }).hasCCTarget = false;
         (switch (arg0) { case __ClosureCtx_12441.Ctx(_, __param): __param; }).playReleaseSfx(null, null);

@@ -109,9 +109,7 @@ class CollectorSaying extends Pkg_ui_Process {
         var var55: Float = Std.int(box3.wid + Std.int(box3.padH * box3.get_pixelScale()) * 2 - this.tWid) * 0.5;
         var box2: UIBox = this.box;
         var var68: Float = Std.int(box2.hei + Std.int(box2.padV * box2.get_pixelScale()) * 2 - this.tHei) * 0.5;
-        tf4.posChanged = true;
         tf4.x = var55;
-        tf4.posChanged = true;
         tf4.y = var68;
     }
 
@@ -122,12 +120,10 @@ class CollectorSaying extends Pkg_ui_Process {
             var root2: h2d.Layers = this.root;
             var x2: Float = root2.x;
             var var19: Int = ((Std.int(this.ftime) : Int) % 2 == 0 ? -1 : 1);
-            root2.posChanged = true;
             root2.x = x2 + var19 * this.shake * 3.0;
             var root3: h2d.Layers = this.root;
             var y2: Float = root3.y;
             var var31: Int = ((Std.int(this.ftime) : Int) % 3 == 0 ? -1 : 1);
-            root3.posChanged = true;
             root3.y = y2 + var31 * this.shake * 5.0;
         }
     }

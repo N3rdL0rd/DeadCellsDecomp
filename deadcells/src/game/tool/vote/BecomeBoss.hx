@@ -5,12 +5,9 @@ import libs.data.GetText;
 
 class BecomeBoss extends tool.Cooldown.TwitchVote {
     public static var ALL_COMMANDS: Array<String> = ["zombies", "flies", "bombs", "rain"];
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.vote.BecomeBoss);
-
-    public var prevNumVoter: Int;
+    public var prevNumVoter: Int = 0;
 
     public function new() {
-        this.prevNumVoter = 0;
         super();
         this.longVoteLabels = true;
         super.set_keepDisplayNames(true);
@@ -77,16 +74,4 @@ class BecomeBoss extends tool.Cooldown.TwitchVote {
         }
     }
 
-    public override function getCLID(): Int {
-        return tool.vote.BecomeBoss.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.prevNumVoter = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

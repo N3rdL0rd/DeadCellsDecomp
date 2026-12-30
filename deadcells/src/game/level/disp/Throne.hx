@@ -98,19 +98,14 @@ class Throne extends BiomeDisp {
         var vpH: Int = (this.lmap.viewportRect.yMax - this.lmap.viewportRect.yMin) * 24;
         var p: Parallax = super.createParallax(Const.DP_BACKGROUND, 0.0, 1.0);
         var sky: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("skyGradient", 0, cast 0, cast 0, null), p);
-        sky.posChanged = true;
         sky.y = vpY;
         var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
-        sky.posChanged = true;
         sky.scaleX = (lmapBounds.xMax - lmapBounds.xMin) / sky.tile.width;
-        sky.posChanged = true;
         sky.scaleY = (this.horizonY - sky.y) / sky.tile.height;
         sky.blendMode = h2d.BlendMode.None;
         p = super.createParallax(Const.DP_BACKGROUND, 0.5, 1.0);
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
-        p.posChanged = true;
         p.x = (lmapBounds2.xMax - lmapBounds2.xMin) * 0.4;
-        p.posChanged = true;
         p.y = vpY;
         var bmp: h2d.Bitmap = new h2d.Bitmap(atlas.getTile("milkyWay", 0, 0.5, 0.0, null), p);
         bmp.blendMode = h2d.BlendMode.Add;
@@ -181,9 +176,7 @@ class Throne extends BiomeDisp {
         }
         l.hfill(var209, this.horizonY, null, null, 0.5, this.rng.random, null);
         p = super.createParallax(0, 0.975, 1.0);
-        p.posChanged = true;
         p.x = this.centerX;
-        p.posChanged = true;
         p.y = this.horizonY;
         bmp = new h2d.Bitmap(atlas.getTile("smog", 0, 0.5, 1.0, null), p);
         bmp.blendMode = h2d.BlendMode.Add;

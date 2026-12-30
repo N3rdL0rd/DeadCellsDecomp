@@ -14,13 +14,11 @@ import tool.Cooldown.Weapon;
 import en.Active;
 class TimedItem extends en.Interactive {
     public static var __eclids: Array<Int> = [20707, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.TimedItem);
-
-    public var item: tool.InventItem;
+    @:s public var item: tool.InventItem;
     public var icon: Icon;
     public var floatCpt: Float;
-    public var limitS: Float;
-    public var frozenTime: Null<Float>;
+    @:s public var limitS: Float;
+    @:s public var frozenTime: Null<Float>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, i: tool.InventItem, sec: Float) {
         var var15: String;
@@ -939,7 +937,7 @@ class TimedItem extends en.Interactive {
             if (by.lastSay != null) {
                 var byCd: tool.Cooldown = by.cd;
                 var byCd2: tool.Cooldown = by.cd;
-                var get2: tool.Cooldown.CdInst = by.cd.fastCheck.get(226492416);
+                var get2: tool.Cooldown.ToolCdInst = by.cd.fastCheck.get(226492416);
                 var var65: Float;
                 if (get2 == null) {
                     var65 = 0.0;
@@ -1025,9 +1023,7 @@ class TimedItem extends en.Interactive {
         super.postUpdate();
         if (this.icon != null) {
             var icon2: Icon = this.icon;
-            icon2.posChanged = true;
             icon2.x = this.spr.x;
-            icon2.posChanged = true;
             icon2.y = this.spr.y - 38.0;
             var var11: Bool;
             if (this.frozenTime == null) {
@@ -1120,15 +1116,12 @@ class TimedItem extends en.Interactive {
             if (var77) {
                 icon3 = this.icon;
                 var88 = icon3.y + Math.sin(this.__uid + this.floatCpt * 0.1) * 2.0;
-                icon3.posChanged = true;
                 icon3.y = var88;
                 this.floatCpt += super.get_tmod();
             }
             var icon4: Icon = this.icon;
-            icon4.posChanged = true;
             icon4.scaleX = this.spr.scaleX;
             var icon5: Icon = this.icon;
-            icon5.posChanged = true;
             icon5.scaleY = this.spr.scaleY;
         }
     }
@@ -1616,85 +1609,4 @@ class TimedItem extends en.Interactive {
         return en.inter.TimedItem.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.TimedItem.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.item);
-        var limitS2: Float = this.limitS;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), limitS2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, limitS2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        if (this.frozenTime == null) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out3.b);
-            var pos2: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out4.b);
-            var pos3: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos3 + 1;
-            b3[pos3] = 1;
-            var frozenTime2: Float = cast(this.frozenTime, Float);
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                (@:privateAccess out5.__expand(0));
-            }
-            if ((@:privateAccess out5.pos) & 3 == 0) {
-                (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), frozenTime2);
-            } else {
-                var bytesAlignBuffer2: hl.Bytes;
-                bytesAlignBuffer2 = (@:privateAccess haxe.io.Bytes.alignBuffer);
-                bytesAlignBuffer2.setF32(0, frozenTime2);
-                ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-            }
-            @:privateAccess out5.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.fieldsNames.push("limitS");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("frozenTime");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PFloat : Dynamic)));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.TimedItem.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.limitS = float;
-        if (__ctx.input.get(__ctx.inPos++) == 0) {
-            this.frozenTime = null;
-        } else {
-            var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-            __ctx.inPos += 4;
-            this.frozenTime = float2;
-        }
-    }
 }

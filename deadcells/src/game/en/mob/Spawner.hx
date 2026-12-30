@@ -12,11 +12,9 @@ enum __ClosureCtx_14111 {
 
 class Spawner extends en.Mob {
     public static var __eclids: Array<Int> = [44590, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Spawner);
-
-    public var minPfWid: Int;
-    public var range: Int;
-    public var dr: Float;
+    public var minPfWid: Int = 7;
+    public var range: Int = 14;
+    public var dr: Float = 0.0;
     public var dh: tool.DecisionHelper<Dynamic>;
     public var bar: HSprite;
     public var barBottom: HSprite;
@@ -25,16 +23,13 @@ class Spawner extends en.Mob {
     public var pipe: HSprite;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.dr = 0.0;
-        this.range = 14;
-        this.minPfWid = 7;
         super(lvl, x, y, "Spawner", dmgTier, lifeTier);
         this.dr = 0.0;
         this.radius = 36.0;
         this.hei = 96.0;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Spawner {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Spawner {
         var e: en.mob.Spawner = new en.mob.Spawner(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -48,7 +43,7 @@ class Spawner extends en.Mob {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         super.initSprite(Assets.gameElements, "spawnerCenter", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
@@ -234,7 +229,7 @@ class Spawner extends en.Mob {
         } else {
             var5 = (this.cx + this.xr) * 24.0;
         }
-        meat2.x = var5 - this.dir * 35;
+        @:bypassAccessor meat2.x = var5 - this.dir * 35;
         meat2.posChanged = true;
         var var46: Float;
         if (this.spr != null) {
@@ -242,29 +237,29 @@ class Spawner extends en.Mob {
         } else {
             var46 = (this.cy + this.yr) * 24.0;
         }
-        meat2.y = var46;
+        @:bypassAccessor meat2.y = var46;
         var meat3: HSprite = this.meat;
         var damped = this;
         var var58: Float = 0.95 + 0.05 * Math.cos(pr.Game.ME.ftime * 0.1);
         meat3.posChanged = true;
-        meat3.scaleX = var58;
+        @:bypassAccessor meat3.scaleX = var58;
         var meat4: HSprite = this.meat;
         meat4.posChanged = true;
-        meat4.scaleY = 1.0 / this.meat.scaleX;
+        @:bypassAccessor meat4.scaleY = 1.0 / this.meat.scaleX;
         var pipe2: HSprite = this.pipe;
         var var69: Float = this.meat.x - 2.0;
         var var80: Float = this.meat.y - 18.0 + Math.cos(pr.Game.ME.ftime * 0.1);
         pipe2.posChanged = true;
-        pipe2.x = var69;
+        @:bypassAccessor pipe2.x = var69;
         pipe2.posChanged = true;
-        pipe2.y = var80;
+        @:bypassAccessor pipe2.y = var80;
         var pipe3: HSprite = this.pipe;
         var var93: Float = 0.92 + 0.08 * Math.sin(pr.Game.ME.ftime * 0.2);
         pipe3.posChanged = true;
-        pipe3.scaleX = var93;
+        @:bypassAccessor pipe3.scaleX = var93;
         var pipe4: HSprite = this.pipe;
         pipe4.posChanged = true;
-        pipe4.scaleY = 1.0 / this.pipe.scaleX;
+        @:bypassAccessor pipe4.scaleY = 1.0 / this.pipe.scaleX;
         var sprRotation: Float = this.spr.rotation;
         if ((sprRotation < 0.0 ? -sprRotation : sprRotation) > 0.03) {
             this.dr += 0.003 * (this.spr.rotation > 0.0 ? -1 : 1) * super.get_tmod();
@@ -275,13 +270,13 @@ class Spawner extends en.Mob {
                 var spr2: HSprite;
                 spr2 = this.spr;
                 spr2.posChanged = true;
-                spr2.rotation = 0.0;
+                @:bypassAccessor spr2.rotation = 0.0;
                 this.dr = 0.0;
             }
         }
         var spr3: HSprite = this.spr;
         spr3.posChanged = true;
-        spr3.rotation += this.dr;
+        @:bypassAccessor spr3.rotation += this.dr;
         damped.dr *= Math.pow(0.9, super.get_tmod());
         var l: tool.EntityLight = this.cachedLights[0];
         l.globalAlpha = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.06);
@@ -303,17 +298,17 @@ class Spawner extends en.Mob {
         }
         var var179: Float = var171 + Math.sin(a) * 37.0;
         bar2.posChanged = true;
-        bar2.x = var168;
+        @:bypassAccessor bar2.x = var168;
         bar2.posChanged = true;
-        bar2.y = var179;
+        @:bypassAccessor bar2.y = var179;
         var bar3: HSprite = this.bar;
         bar3.posChanged = true;
         var scaleY2: Float = bar3.scaleY;
         var var189: Float = (r - this.bar.scaleY) * 0.1;
-        bar3.scaleY = scaleY2 + var189;
+        @:bypassAccessor bar3.scaleY = scaleY2 + var189;
         var bar4: HSprite = this.bar;
         bar4.posChanged = true;
-        bar4.rotation = this.spr.rotation;
+        @:bypassAccessor bar4.rotation = this.spr.rotation;
         var barBottom2: HSprite = this.barBottom;
         var var198: Float;
         if (this.spr != null) {
@@ -330,12 +325,12 @@ class Spawner extends en.Mob {
         }
         var var219: Float = var210 + Math.sin(a) * 37.0;
         barBottom2.posChanged = true;
-        barBottom2.x = var207;
+        @:bypassAccessor barBottom2.x = var207;
         barBottom2.posChanged = true;
-        barBottom2.y = var219;
+        @:bypassAccessor barBottom2.y = var219;
         var barBottom3: HSprite = this.barBottom;
         barBottom3.posChanged = true;
-        barBottom3.rotation = this.spr.rotation;
+        @:bypassAccessor barBottom3.rotation = this.spr.rotation;
         var bar5: HSprite = this.bar;
         var var25: h2d.col.IPoint;
         if (!bar5.destroyed && bar5.lib != null && bar5.groupName != null && bar5.frameData != null) {
@@ -349,13 +344,13 @@ class Spawner extends en.Mob {
             var25 = new h2d.col.IPoint();
             var checkedPivot = bar5.pivot;
             if (!checkedPivot.isUndefined && !checkedPivot.usingFactor) {
-                var25.x = -Std.int(bar5.pivot.coordX + realX2);
-                var25.y = -Std.int(bar5.pivot.coordY + realY2);
+                @:bypassAccessor var25.x = -Std.int(bar5.pivot.coordX + realX2);
+                @:bypassAccessor var25.y = -Std.int(bar5.pivot.coordY + realY2);
             } else {
                 var checkedPivot2 = bar5.pivot;
                 if (!checkedPivot2.isUndefined && checkedPivot2.usingFactor) {
-                    var25.x = -Std.int(realWid2 * bar5.pivot.centerFactorX + realX2);
-                    var25.y = -Std.int(realHei2 * bar5.pivot.centerFactorY + realY2);
+                    @:bypassAccessor var25.x = -Std.int(realWid2 * bar5.pivot.centerFactorX + realX2);
+                    @:bypassAccessor var25.y = -Std.int(realHei2 * bar5.pivot.centerFactorY + realY2);
                 }
             }
         } else {
@@ -364,13 +359,13 @@ class Spawner extends en.Mob {
             var25 = new h2d.col.IPoint();
             var checkedPivot3 = bar5.pivot;
             if (!checkedPivot3.isUndefined && !checkedPivot3.usingFactor) {
-                var25.x = -Std.int(bar5.pivot.coordX);
-                var25.y = -Std.int(bar5.pivot.coordY);
+                @:bypassAccessor var25.x = -Std.int(bar5.pivot.coordX);
+                @:bypassAccessor var25.y = -Std.int(bar5.pivot.coordY);
             } else {
                 var checkedPivot4 = bar5.pivot;
                 if (!checkedPivot4.isUndefined && checkedPivot4.usingFactor) {
-                    var25.x = -Std.int(rawTileWidth * bar5.pivot.centerFactorX);
-                    var25.y = -Std.int(rawTileHeight * bar5.pivot.centerFactorY);
+                    @:bypassAccessor var25.x = -Std.int(rawTileWidth * bar5.pivot.centerFactorX);
+                    @:bypassAccessor var25.y = -Std.int(rawTileHeight * bar5.pivot.centerFactorY);
                 }
             }
         }
@@ -393,15 +388,15 @@ class Spawner extends en.Mob {
         }
         var var329: Float = var321 + Math.sin(a) * d;
         barTop2.posChanged = true;
-        barTop2.x = var318;
+        @:bypassAccessor barTop2.x = var318;
         barTop2.posChanged = true;
-        barTop2.y = var329;
+        @:bypassAccessor barTop2.y = var329;
         var barTop3: HSprite = this.barTop;
         barTop3.posChanged = true;
-        barTop3.scaleY = 0.3 + 0.7 * r;
+        @:bypassAccessor barTop3.scaleY = 0.3 + 0.7 * r;
         var barTop4: HSprite = this.barTop;
         barTop4.posChanged = true;
-        barTop4.rotation = this.spr.rotation;
+        @:bypassAccessor barTop4.rotation = this.spr.rotation;
         this.bar.alpha = this.barBottom.alpha = 0.2 + 0.8 * r;
         this.barTop.alpha = 0.5 + 0.5 * r;
     }
@@ -410,7 +405,6 @@ class Spawner extends en.Mob {
         super.fixedUpdate();
         var spr2: HSprite = this.spr;
         var sprScaleX: Float = this.spr.scaleX;
-        spr2.posChanged = true;
         spr2.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
         var var24: Bool;
         if (!this.cd._hasSetF(1002438656, 0.1 * this.cd.baseFps, false)) {
@@ -562,22 +556,7 @@ class Spawner extends en.Mob {
         return en.mob.Spawner.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Spawner.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.minPfWid = 7;
-        this.range = 14;
-        this.dr = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
-
-    public static function __anon_28755(closest: __ClosureCtx_14111): Void {
+    @:generated public static function __anon_28755(closest: __ClosureCtx_14111): Void {
         var e: en.mob.Spawnling = new en.mob.Spawnling((switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; })._level, (switch (closest) { case __ClosureCtx_14111.Ctx(_, _, __param, _, _): __param; }).cx, (switch (closest) { case __ClosureCtx_14111.Ctx(_, _, __param, _, _): __param; }).cy, Std.int(((switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; }).brutalityTier + (switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; }).survivalTier + (switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; }).tacticTier) / 3.0), Std.int(((switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; }).brutalityTier + (switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; }).survivalTier + (switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; }).tacticTier) / 3.0));
         e.init();
         e.source = (switch (closest) { case __ClosureCtx_14111.Ctx(_, __param, _, _, _): __param; });

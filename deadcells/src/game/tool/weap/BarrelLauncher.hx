@@ -42,14 +42,13 @@ class BarrelLauncher extends tool.weap.BaseBow {
         var barrel: en.inter.LauncherExplosiveBarrel = new en.inter.LauncherExplosiveBarrel(this.owner._level, this.get_shootX(), this.get_shootY(), atk, lessBright);
         barrel.init();
         var barrelSpr: HSprite = barrel.spr;
-        barrelSpr.posChanged = true;
         barrelSpr.rotation = Math.PI * 0.45;
         barrel.activate();
         var var35: Int = (this.owner.dir >= 0 ? 1 : -1);
         if (barrel.onDirChange != null && barrel.dir != var35) {
             barrel.onDirChange(var35);
         }
-        barrel.dir = var35;
+        @:bypassAccessor barrel.dir = var35;
         barrel.bounce(true, false);
         barrel.bump(cast(super.get_curSkillInf().props.bump, Float) * this.owner.dir, 0.2, null);
         barrel.setAffectS(5, 0.1);

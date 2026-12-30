@@ -12,12 +12,11 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
     public static var baseSpriteName: String = "animatedPainting/wallJunk_medusaPainting";
     public static var animSpriteName: String = "animatedPainting/wallJunk_medusa";
     public static var fadeSpriteName: String = "animatedPainting/wallJunk_medusaDissapear";
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.paintings.MedusaPainting);
-    public static var __eclids: Array<Int> = [16392, 19924, 56110, 38538];
+    @:generated public static var __eclids: Array<Int> = [16392, 19924, 56110, 38538];
 
-    public var playedAnim: Bool;
-    public var shouldReset: Bool;
-    public var resetDistCase: Float;
+    @:s public var playedAnim: Bool;
+    @:s public var shouldReset: Bool;
+    @:s public var resetDistCase: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, _speed: Float, _resetDistCase: Float) {
         super(lvl, x, y, en.deco.paintings.MedusaPainting.baseSpriteName, _speed);
@@ -112,66 +111,6 @@ class MedusaPainting extends en.deco.paintings.AnimatedPaintingBase {
             anim.stack[anim.stack.length - 1].speed = this.speed;
         }
         this.shouldReset = false;
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.paintings.MedusaPainting.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.playedAnim ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var18: Int = (this.shouldReset ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var18;
-        var resetDistCase2: Float = this.resetDistCase;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), resetDistCase2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, resetDistCase2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("playedAnim");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("shouldReset");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("resetDistCase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.deco.paintings.MedusaPainting.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.playedAnim = __ctx.input.get(__ctx.inPos++) != 0;
-        this.shouldReset = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.resetDistCase = float;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

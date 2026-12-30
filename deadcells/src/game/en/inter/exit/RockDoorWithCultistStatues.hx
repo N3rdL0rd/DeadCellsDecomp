@@ -4,8 +4,6 @@ package en.inter.exit;
 import en.CultistStatue;
 class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
     public static var __eclids: Array<Int> = [29730, 11313, 52268, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.exit.RockDoorWithCultistStatues);
-
     public var cultistStatues: Array<CultistStatue>;
     public var isFirstUpdate: Bool;
 
@@ -20,7 +18,7 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
         if (rightStatue.onDirChange != null && rightStatue.dir != -1) {
             rightStatue.onDirChange(-1);
         }
-        rightStatue.dir = -1;
+        @:bypassAccessor rightStatue.dir = -1;
         this.cultistStatues = ([] : Array<CultistStatue>);
         this.cultistStatues.push(leftStatue);
         this.cultistStatues.push(rightStatue);
@@ -102,10 +100,6 @@ class RockDoorWithCultistStatues extends en.inter.exit.RockDoor {
         return en.inter.exit.RockDoorWithCultistStatues.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.exit.RockDoorWithCultistStatues.__clid;
-    }
-
-    public static function __anon_25271(): Void {
+    @:generated public static function __anon_25271(): Void {
     }
 }

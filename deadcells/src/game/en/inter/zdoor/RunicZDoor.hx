@@ -17,17 +17,16 @@ import shader.DefLighted;
 import shader.NormalMap;
 
 class RunicZDoor extends en.inter.ZDoor {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.zdoor.RunicZDoor);
-    public static var __eclids: Array<Int> = [1594, 3929, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [1594, 3929, 47977, 38538];
 
     public var hsFront: HSprite;
     public var hsDoor: HSprite;
     public var hsDarkDoor: HSprite;
     public var hsIndicator: HSprite;
-    public var isArrival: Bool;
-    public var isOpen: Bool;
-    public var neededRunes: Int;
-    public var isSealed: Bool;
+    @:s public var isArrival: Bool;
+    @:s public var isOpen: Bool;
+    @:s public var neededRunes: Int;
+    @:s public var isSealed: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, destMap: LevelMap, linkId: Int, isArrival: Bool, neededRunes: Int) {
         super(lvl, x, y, destMap, linkId);
@@ -72,7 +71,7 @@ class RunicZDoor extends en.inter.ZDoor {
             var var82: Null<Float> = cast 1;
             var var84: Null<Float> = cast 1;
             var rtSpriteSmooth38: Null<Bool> = null;
-            var rtSpriteParent38: h2d.Object<Dynamic> = null;
+            var rtSpriteParent38: h2d.Object = null;
             if (var84 == null) {
                 var84 = 0.0;
             }
@@ -100,7 +99,7 @@ class RunicZDoor extends en.inter.ZDoor {
             var var99: Null<Float> = cast 1;
             var var101: Null<Float> = cast 1;
             var rtSpriteSmooth64: Null<Bool> = null;
-            var rtSpriteParent64: h2d.Object<Dynamic> = null;
+            var rtSpriteParent64: h2d.Object = null;
             if (var101 == null) {
                 var101 = 0.0;
             }
@@ -133,7 +132,7 @@ class RunicZDoor extends en.inter.ZDoor {
         var var142: Null<Float> = cast 1;
         var var144: Null<Float> = cast 1;
         var rtSpriteSmooth95: Null<Bool> = null;
-        var rtSpriteParent95: h2d.Object<Dynamic> = null;
+        var rtSpriteParent95: h2d.Object = null;
         if (var144 == null) {
             var144 = 0.0;
         }
@@ -158,7 +157,6 @@ class RunicZDoor extends en.inter.ZDoor {
         this.hsDarkDoor = hSprite3;
         this.hsDarkDoor.set_visible(false);
         var hsDarkDoor2: HSprite = this.hsDarkDoor;
-        hsDarkDoor2.posChanged = true;
         hsDarkDoor2.x = -1.0;
         this.hsDarkDoor.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.hsDarkDoor, "MainBackWalls");
@@ -167,7 +165,7 @@ class RunicZDoor extends en.inter.ZDoor {
         var var180: Null<Float> = 0.5;
         var var42: Null<Float> = cast 1;
         var rtSpriteSmooth127: Null<Bool> = null;
-        var rtSpriteParent127: h2d.Object<Dynamic> = null;
+        var rtSpriteParent127: h2d.Object = null;
         if (var42 == null) {
             var42 = 0.0;
         }
@@ -199,7 +197,7 @@ class RunicZDoor extends en.inter.ZDoor {
         var var221: Null<Float> = 0.5;
         var var47: Null<Float> = 0.5;
         var rtSpriteSmooth157: Null<Bool> = null;
-        var rtSpriteParent157: h2d.Object<Dynamic> = null;
+        var rtSpriteParent157: h2d.Object = null;
         if (var47 == null) {
             var47 = 0.0;
         }
@@ -232,7 +230,6 @@ class RunicZDoor extends en.inter.ZDoor {
         if (this.isOpen) {
             this.hsDarkDoor.set_visible(true);
             var hsDoor2: HSprite = this.hsDoor;
-            hsDoor2.posChanged = true;
             hsDoor2.scaleX = 0.25 * (this.isArrival ? -1 : 1);
         }
     }
@@ -328,7 +325,6 @@ class RunicZDoor extends en.inter.ZDoor {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
-        arg0HsDoor.posChanged = true;
         arg0HsDoor.scaleX = cast(_setV, Float);
     }, null, 0.08 * (this.isArrival ? -1 : 1), TType.TLinear, 100.0);
         _tween.end(function() {
@@ -340,7 +336,6 @@ class RunicZDoor extends en.inter.ZDoor {
 
         var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.hsDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0HsDoor: HSprite = this.hsDoor;
-        arg0HsDoor.posChanged = true;
         arg0HsDoor.scaleX = cast(_setV, Float);
         }, null, 0.25 * (this.isArrival ? -1 : 1), TType.TEaseOut, 1050.0);
     });
@@ -361,119 +356,18 @@ class RunicZDoor extends en.inter.ZDoor {
     public override function postUpdate(): Void {
         super.postUpdate();
         var hsIndicator2: HSprite = this.hsIndicator;
-        hsIndicator2.posChanged = true;
-        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsIndicator2.x = var4 - 1.0;
-        hsIndicator2.posChanged = true;
-        var var21: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        hsIndicator2.y = var21 - 85.0;
+        hsIndicator2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) - 1.0;
+        hsIndicator2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 85.0;
         var var33: Float = 0.2 * Math.cos(pr.Game.ME.ftime * 0.1);
         this.hsIndicator.alpha = 0.8 + var33;
         var hsFront2: HSprite = this.hsFront;
-        hsFront2.posChanged = true;
-        var var41: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsFront2.x = var41;
-        hsFront2.posChanged = true;
-        var var50: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        hsFront2.y = var50;
+        hsFront2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        hsFront2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var hsFront3: HSprite = this.hsFront;
-        hsFront3.posChanged = true;
         hsFront3.scaleX = this.dir;
         var hsDoor2: HSprite = this.hsDoor;
-        hsDoor2.posChanged = true;
-        var var64: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsDoor2.x = var64 + 27 * (this.isArrival ? -1 : 1);
-        hsDoor2.posChanged = true;
-        var var78: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        hsDoor2.y = var78;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.zdoor.RunicZDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isArrival ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var15: Int = (this.isOpen ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var15;
-        var neededRunes2: Int = this.neededRunes;
-        if (neededRunes2 >= 0 && neededRunes2 < 128) {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out4.b);
-            var pos4: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos4 + 1;
-            b4[pos4] = neededRunes2;
-        } else {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out5.b);
-            var pos5: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-                (@:privateAccess out6.__expand(0));
-            }
-            (@:privateAccess out6.b).setI32((@:privateAccess out6.pos), neededRunes2);
-            @:privateAccess out6.pos += 4;
-        }
-        var var55: Int = (this.isSealed ? 1 : 0);
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-            (@:privateAccess out7.__expand(0));
-        }
-        var b6: hl.Bytes = (@:privateAccess out7.b);
-        var pos6: Int = (@:privateAccess out7.pos);
-        @:privateAccess out7.pos = pos6 + 1;
-        b6[pos6] = var55;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isArrival");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("isOpen");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("neededRunes");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("isSealed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.zdoor.RunicZDoor.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isArrival = __ctx.input.get(__ctx.inPos++) != 0;
-        this.isOpen = __ctx.input.get(__ctx.inPos++) != 0;
-        var var22: Int = __ctx.input.get(__ctx.inPos++);
-        if (var22 == 128) {
-            var22 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.neededRunes = var22;
-        this.isSealed = __ctx.input.get(__ctx.inPos++) != 0;
+        hsDoor2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 27 * (this.isArrival ? -1 : 1);
+        hsDoor2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

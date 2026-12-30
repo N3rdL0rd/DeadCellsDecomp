@@ -12,7 +12,7 @@ import light.LightedLayers;
 import level.LevelAudio.Event;
 class DeathCustomChain extends tool.Chain {
     public function new() {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super(Assets.gameElements, "RottingCorps", false, null, 1);
         var hSprite: HSprite = new HSprite(Assets.gameElements, "RottingCorps", 0);
@@ -76,22 +76,18 @@ class DeathCustomChain extends tool.Chain {
 }
 
 class DeathChain extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(DeathChain);
-    public static var __eclids: Array<Int> = [58884, 38538];
+    @:generated public static var __eclids: Array<Int> = [58884, 38538];
 
-    public var target: Entity;
-    public var originX: Float;
-    public var originY: Float;
-    public var targetReached: Bool;
-    public var active: Bool;
+    @:s public var target: Entity;
+    @:s public var originX: Float;
+    @:s public var originY: Float;
+    @:s public var targetReached: Bool = false;
+    @:s public var active: Bool = true;
     public var gameCine: GameCinematic;
-    public var chainGrabSprite: HSprite;
+    public var chainGrabSprite: HSprite = null;
     public var chain: en.mob.boss.death.DeathChain.DeathCustomChain;
 
     public function new(lvl: pr.Level, x: Float, y: Float, parent: en.mob.boss.death.Death, target: Entity, gameCine: GameCinematic) {
-        this.chainGrabSprite = null;
-        this.active = true;
-        this.targetReached = false;
         super(lvl, 0, 0);
         this.target = target;
         this.parent = parent;
@@ -206,12 +202,9 @@ class DeathChain extends Entity {
                     chainGrabSpritePivot.usingFactor = true;
                     chainGrabSpritePivot.isUndefined = false;
                     var chainGrabSprite2: HSprite = this.chainGrabSprite;
-                    chainGrabSprite2.posChanged = true;
                     chainGrabSprite2.x = this.target.spr.x;
-                    chainGrabSprite2.posChanged = true;
                     chainGrabSprite2.y = this.target.spr.y + 72.0;
                     var chainGrabSprite3: HSprite = this.chainGrabSprite;
-                    chainGrabSprite3.posChanged = true;
                     chainGrabSprite3.scaleX = (this.target.dir > 0 ? 1.0 : -1.0);
                     if (this.gameCine != null && Std.is(this.gameCine, EnterDeathArena)) {
                         this.chainGrabSprite.setFrame(this.chainGrabSprite.group.frames.length - 1);
@@ -250,7 +243,7 @@ class DeathChain extends Entity {
                 if (this.onDirChange != null && this.dir != var288) {
                     this.onDirChange(var288);
                 }
-                this.dir = var288;
+                @:bypassAccessor this.dir = var288;
             }
         }
     }
@@ -264,12 +257,10 @@ class DeathChain extends Entity {
         if (this.dx != 0.0 || this.dy != 0.0) {
             var spr2: HSprite = this.spr;
             var var37: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.originY, (this.cx + this.xr) * 24.0 - this.originX);
-            spr2.posChanged = true;
             spr2.rotation = var37;
             if (Math.PI / 2.0 < this.spr.rotation) {
                 var spr3: HSprite;
                 spr3 = this.spr;
-                spr3.posChanged = true;
                 spr3.rotation -= Math.PI;
             } else {
                 var sprRotation: Float;
@@ -277,7 +268,6 @@ class DeathChain extends Entity {
                 if (sprRotation < -Math.PI / 2.0) {
                     var spr4: HSprite;
                     spr4 = this.spr;
-                    spr4.posChanged = true;
                     spr4.rotation += Math.PI;
                 }
             }
@@ -287,9 +277,7 @@ class DeathChain extends Entity {
             var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((target2.cy + target2.yr) * 24.0 - target2.hei * 0.5), (this.cx + this.xr) * 24.0 - (target2.cx + target2.xr) * 24.0);
             this.setPosPixel(this.target.spr.x + Math.cos(a) * 12.0, this.target.spr.y - this.target.hei * 0.5 + Math.sin(a) * 12.0);
             var chainGrabSprite2: HSprite = this.chainGrabSprite;
-            chainGrabSprite2.posChanged = true;
             chainGrabSprite2.x = this.target.spr.x;
-            chainGrabSprite2.posChanged = true;
             chainGrabSprite2.y = this.target.spr.y + 72.0;
         }
     }
@@ -303,100 +291,9 @@ class DeathChain extends Entity {
             var spr2: HSprite = this.spr;
             var targetSprPosX: Float = super.get_targetSprPosX();
             var targetSprPosY: Float = super.get_targetSprPosY();
-            spr2.posChanged = true;
             spr2.x = targetSprPosX;
-            spr2.posChanged = true;
             spr2.y = targetSprPosY;
         }
-    }
-
-    public override function getCLID(): Int {
-        return DeathChain.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.target);
-        var originX2: Float = this.originX;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), originX2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, originX2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var originY2: Float = this.originY;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), originY2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, originY2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var var60: Int = (this.targetReached ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out4.b);
-        var pos2: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos2 + 1;
-        b2[pos2] = var60;
-        var var70: Int = (this.active ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out5.b);
-        var pos3: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos3 + 1;
-        b3[pos3] = var70;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("target");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("Entity"));
-        schema.fieldsNames.push("originX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("originY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("targetReached");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("active");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(DeathChain.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.targetReached = false;
-        this.active = true;
-        this.chainGrabSprite = null;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.target = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.originX = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.originY = float2;
-        this.targetReached = __ctx.input.get(__ctx.inPos++) != 0;
-        this.active = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

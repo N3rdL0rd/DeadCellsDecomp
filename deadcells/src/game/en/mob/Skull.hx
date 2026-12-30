@@ -14,15 +14,13 @@ class Skull extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [46437, 32068, 38538];
-    public var wallSkill: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
-    public var ceilY: Float;
-    public var groundY: Float;
+    public var wallSkill: Rows.MobSkillRow;
+    public var ceilY: Float = -1.0;
+    public var groundY: Float = -1.0;
     public var floatLineY: Float;
     public var moveDir: Int;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.groundY = -1.0;
-        this.ceilY = -1.0;
         super(lvl, x, y, "Skull", dmgTier, lifeTier);
         this.floatLineY = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         this.radius = 16.799999999999997;
@@ -44,8 +42,6 @@ class Skull extends en.Mob {
         var cd6: tool.Cooldown = this.cd;
         cd5._setF(134217728, cast(super.getOldSkillInfos("wall").props.triggerDelay, Float) * cd6.baseFps, false);
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Skull);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -93,11 +89,9 @@ class Skull extends en.Mob {
         super.postUpdate();
         var spr2: HSprite = this.spr;
         var var56: Float = spr2.x + Math.cos(pr.Game.ME.ftime * 0.052 + this.__uid) * 2.0;
-        spr2.posChanged = true;
         spr2.x = var56;
         var spr3: HSprite = this.spr;
         var var70: Float = spr3.y + Math.sin(pr.Game.ME.ftime * 0.03 + this.__uid) * 3.0;
-        spr3.posChanged = true;
         spr3.y = var70;
         if (!this.cd.fastCheck.exists(2145386496)) {
             var cd2: tool.Cooldown = this.cd;
@@ -179,7 +173,7 @@ class Skull extends en.Mob {
         if (this.onDirChange != null && this.dir != var52) {
             this.onDirChange(var52);
         }
-        this.dir = var52;
+        @:bypassAccessor this.dir = var52;
         super.fixedUpdate();
         if (!super.aiLocked() && !super.moveBlocked()) {
             this.dx += this.dir * (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - (({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.maxSpeed - ({ if (this._infos == null) { this._infos = Data.mob.byId.get(this.type); } this._infos; }).props.minSpeed) * this.cd._getRatio(127926272)) * super.getMoveSpeedMul();
@@ -287,17 +281,4 @@ class Skull extends en.Mob {
         return en.mob.Skull.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Skull.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.ceilY = -1.0;
-        this.groundY = -1.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

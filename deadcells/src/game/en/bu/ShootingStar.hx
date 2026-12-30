@@ -2,8 +2,7 @@
 package en.bu;
 
 class ShootingStar extends en.bu.Homing {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.ShootingStar);
-    public static var __eclids: Array<Int> = [53208, 19797, 1428, 38538];
+    @:generated public static var __eclids: Array<Int> = [53208, 19797, 1428, 38538];
 
     public var maxY: Float;
 
@@ -55,10 +54,6 @@ class ShootingStar extends en.bu.Homing {
         if (!this.destroyed) {
             super.destroy();
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.ShootingStar.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

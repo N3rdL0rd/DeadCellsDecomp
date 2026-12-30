@@ -10,13 +10,11 @@ import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
 
 class RotatingBallChallenge extends en.ltrap.RotatingBall {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.ltrap.RotatingBallChallenge);
-    public static var __eclids: Array<Int> = [9167, 21092, 41441, 38538];
+    @:generated public static var __eclids: Array<Int> = [9167, 21092, 41441, 38538];
 
-    public var useOnChallenge: Bool;
+    @:s public var useOnChallenge: Bool = true;
 
     public function new(lvl: pr.Level, x: Int, y: Int, syncGroup: Int, radiusCase: Null<Float> = 3.5, newSpeed: Null<Float> = 1.0, forcedDir: Null<Int>, useOnChallenge: Bool = true) {
-        this.useOnChallenge = true;
         super(lvl, x, y, syncGroup, radiusCase);
         this.bRadius = 16.799999999999997 * (cast(radiusCase, Float) / 4.0);
         this.useOnChallenge = useOnChallenge;
@@ -26,7 +24,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
             if (this.onDirChange != null && this.dir != var29) {
                 this.onDirChange(var29);
             }
-            this.dir = var29;
+            @:bypassAccessor this.dir = var29;
         }
         this.speed = cast(newSpeed, Float);
         this.angOffset = 0.0;
@@ -152,9 +150,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
             eRawTile3 = e.rawTile;
             var var163: Float;
             var163 = var85 / e.rawTile.width;
-            e.posChanged = true;
             e.scaleX = var163;
-            e.posChanged = true;
             e.scaleY = var163;
             this._level.scroller.addChildAt(e, this.curLayer);
             this.chains[i] = e;
@@ -169,7 +165,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 var var84: Null<Float> = 0.5;
                 var var86: Null<Float> = 0.5;
                 var rtSpriteSmooth16: Null<Bool> = null;
-                var rtSpriteParent16: h2d.Object<Dynamic> = null;
+                var rtSpriteParent16: h2d.Object = null;
                 if (var86 == null) {
                     var86 = 0.0;
                 }
@@ -196,7 +192,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 var var107: Null<Float> = 0.5;
                 var var109: Null<Float> = 0.5;
                 var rtSpriteSmooth42: Null<Bool> = null;
-                var ball3: h2d.Object<Dynamic> = this.ball;
+                var ball3: h2d.Object = this.ball;
                 if (var109 == null) {
                     var109 = 0.0;
                 }
@@ -223,7 +219,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 var var131: Null<Float> = 0.5;
                 var var133: Null<Float> = 0.5;
                 var rtSpriteSmooth67: Null<Bool> = null;
-                var rtSpriteParent67: h2d.Object<Dynamic> = null;
+                var rtSpriteParent67: h2d.Object = null;
                 if (var133 == null) {
                     var133 = 0.0;
                 }
@@ -250,7 +246,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 var var154: Null<Float> = 0.5;
                 var var156: Null<Float> = 0.5;
                 var rtSpriteSmooth93: Null<Bool> = null;
-                var ball4: h2d.Object<Dynamic> = this.ball;
+                var ball4: h2d.Object = this.ball;
                 if (var156 == null) {
                     var156 = 0.0;
                 }
@@ -277,7 +273,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 var var6: Null<Float> = 0.5;
                 var var7: Null<Float> = 0.5;
                 var rtSpriteSmooth118: Null<Bool> = null;
-                var rtSpriteParent118: h2d.Object<Dynamic> = null;
+                var rtSpriteParent118: h2d.Object = null;
                 if (var7 == null) {
                     var7 = 0.0;
                 }
@@ -304,7 +300,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
                 var var66: Null<Float> = 0.5;
                 var var24: Null<Float> = 0.5;
                 var rtSpriteSmooth144: Null<Bool> = null;
-                var ball2: h2d.Object<Dynamic> = this.ball;
+                var ball2: h2d.Object = this.ball;
                 if (var24 == null) {
                     var24 = 0.0;
                 }
@@ -374,9 +370,7 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
         ball6.rawTile.dx = offset.x;
         ball6.rawTile.dy = offset.y;
         var var262: Float = var184 / ball6.rawTile.width;
-        ball5.posChanged = true;
         ball5.scaleX = var262;
-        ball5.posChanged = true;
         ball5.scaleY = var262;
     }
 
@@ -430,41 +424,6 @@ class RotatingBallChallenge extends en.ltrap.RotatingBall {
         if (challengeRoom != null) {
             challengeRoom.endChallenge();
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.ltrap.RotatingBallChallenge.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.useOnChallenge ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("useOnChallenge");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.ltrap.RotatingBallChallenge.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.useOnChallenge = true;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.useOnChallenge = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

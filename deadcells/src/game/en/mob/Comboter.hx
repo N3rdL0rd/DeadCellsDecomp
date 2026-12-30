@@ -20,15 +20,13 @@ enum __ClosureCtx_12729 {
 
 class Comboter extends en.Mob {
     public static var __eclids: Array<Int> = [42697, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Comboter);
-
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, "Comboter", dmgTier, lifeTier);
         this.hei = 72.0;
         this.radius = 28.799999999999997;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Comboter {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Comboter {
         var e: en.mob.Comboter = new en.mob.Comboter(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -41,9 +39,7 @@ class Comboter extends en.Mob {
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/comboter_n.png", hxd.res.Image) : hxd.res.Image)));
         var spr2: HSprite = this.spr;
         var var33: Float = 0.9 + Math.random() * 0.09999999999999998;
-        spr2.posChanged = true;
         spr2.scaleX = var33;
-        spr2.posChanged = true;
         spr2.scaleY = var33;
         this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
         if (this.cd != null && this.cd.fastCheck.exists(46137344)) {
@@ -249,7 +245,7 @@ class Comboter extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("slash0");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("slash0");
         var slash0: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         slash0.addFrontCircle(inf.radius, null, null);
         slash0.dynOnChargeStart = () -> {
@@ -786,7 +782,7 @@ class Comboter extends en.Mob {
             }
             return;
         };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("slash1");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("slash1");
         var slash1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         slash1.addFrontCircle(inf1.radius, false, null);
         slash1.dynOnBeforePrepare = function() {
@@ -1330,7 +1326,7 @@ class Comboter extends en.Mob {
             }
             return;
         };
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("slash2");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("slash2");
         var slash2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         slash2.addFrontCircle(inf2.radius, false, null);
         slash2.dynOnBeforePrepare = function() {
@@ -1346,7 +1342,7 @@ class Comboter extends en.Mob {
         };
         slash2.dynOnAttackAnim = function(): Void { this.spr.get_anim().playCustomSequence("atk", 6, 12, null).stopOnLastFrame(); };
         var shockWaveHit: ((Float, Float) -> Void) = (inf, x) -> {
-            var cdInst: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             var propsDuration: Float;
             this._level.fx.groundExplosion(inf, x, 13117457, cast 0);
             var e: tool.Team.TeamIterator;
@@ -1363,7 +1359,7 @@ class Comboter extends en.Mob {
                     var e1Cd: tool.Cooldown = e1.cd;
                     var var83: Int = -2084569088 | (this.__uid & 2097151);
                     var var91: Float = Math.ffloor(0.5 * e1.cd.baseFps * 1000.0) / 1000.0;
-                    var get2: tool.Cooldown.CdInst = e1Cd.fastCheck.get(var83);
+                    var get2: tool.Cooldown.ToolCdInst = e1Cd.fastCheck.get(var83);
                     if (get2 != null && var91 < get2.frames && false) {} else {
                         if (var91 <= 0.0 && get2 != null) {
                             if (get2 != null) {
@@ -1375,7 +1371,7 @@ class Comboter extends en.Mob {
                             if (get2 != null) {
                                 get2.frames = var91;
                             } else {
-                                cdInst = new tool.Cooldown.CdInst(var83, var91);
+                                cdInst = new tool.Cooldown.ToolCdInst(var83, var91);
                                 e1Cd.fastCheck.set(var83, cdInst);
                                 e1Cd.cdList.push(cdInst);
                             }
@@ -1510,7 +1506,7 @@ class Comboter extends en.Mob {
             var var641: Int;
             var var646: Int;
             var var647: Int;
-            var cdInst: tool.Cooldown.CdInst;
+            var cdInst: tool.Cooldown.ToolCdInst;
             var tr2_var9: level.LevelMap;
             var tr2_var129: level.LevelMap;
             var tr2_var16: level.LevelMap;
@@ -1913,7 +1909,7 @@ class Comboter extends en.Mob {
             }
             return;
         };
-        var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("blink");
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("blink");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         var maxDist: Null<Float> = inf3.props.distance;
         atk.addFrontRect(cast(maxDist, Float) - 8.0, 2.0, cast 8, null, null);
@@ -2117,15 +2113,11 @@ class Comboter extends en.Mob {
         return en.mob.Comboter.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Comboter.__clid;
-    }
-
-    public static function __anon_27712(f: __ClosureCtx_12071_Comboter): Void {
+    @:generated public static function __anon_27712(f: __ClosureCtx_12071_Comboter): Void {
         (switch (f) { case __ClosureCtx_12071_Comboter.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071_Comboter.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071_Comboter.Ctx(_, _, __param): __param; }));
     }
 
-    public static function __anon_27715(arg0: __ClosureCtx_12729, maxDist: Entity): Bool {
+    @:generated public static function __anon_27715(arg0: __ClosureCtx_12729, maxDist: Entity): Bool {
         var var3: Float;
         if (maxDist.get_pf() != null) {
             if (maxDist == null) {

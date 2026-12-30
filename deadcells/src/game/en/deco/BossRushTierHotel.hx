@@ -13,19 +13,18 @@ import libs.misc.Tweenie.Tween;
 import shader.GradientHiLo;
 
 class BossRushTierHotel extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.BossRushTierHotel);
-    public static var __eclids: Array<Int> = [45844, 38538];
+    @:generated public static var __eclids: Array<Int> = [45844, 38538];
 
-    public var activated: Bool;
+    @:s public var activated: Bool;
     public var brutalitySprite: HSprite;
     public var tacticSprite: HSprite;
     public var survivalSprite: HSprite;
     public var brutalityGlow: GradientHiLo;
     public var tacticGlow: GradientHiLo;
     public var survivalGlow: GradientHiLo;
-    public var brutalityButton: en.inter.button.BossRushTierButton;
-    public var tacticButton: en.inter.button.BossRushTierButton;
-    public var survivalButton: en.inter.button.BossRushTierButton;
+    @:s public var brutalityButton: en.inter.button.BossRushTierButton;
+    @:s public var tacticButton: en.inter.button.BossRushTierButton;
+    @:s public var survivalButton: en.inter.button.BossRushTierButton;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
@@ -54,7 +53,7 @@ class BossRushTierHotel extends Entity {
         var var61: Null<Float> = 0.5;
         var var63: Null<Float> = cast 1;
         var smooth = null;
-        var spr2: h2d.Object<Dynamic> = this.spr;
+        var spr2: h2d.Object = this.spr;
         if (var63 == null) {
             var63 = 0.0;
         }
@@ -82,7 +81,7 @@ class BossRushTierHotel extends Entity {
         var var79: Null<Float> = 0.5;
         var var33: Null<Float> = cast 1;
         var smooth2 = null;
-        var spr3: h2d.Object<Dynamic> = this.spr;
+        var spr3: h2d.Object = this.spr;
         if (var33 == null) {
             var33 = 0.0;
         }
@@ -110,7 +109,7 @@ class BossRushTierHotel extends Entity {
         var var98: Null<Float> = 0.5;
         var var41: Null<Float> = cast 1;
         var smooth3 = null;
-        var spr4: h2d.Object<Dynamic> = this.spr;
+        var spr4: h2d.Object = this.spr;
         if (var41 == null) {
             var41 = 0.0;
         }
@@ -150,37 +149,37 @@ class BossRushTierHotel extends Entity {
         var tacticColor: Int = Main.ME.options.getTierColor("Tactic");
         var survivalColor: Int = Main.ME.options.getTierColor("Survival");
         var activatedColor: Int = 2500647;
-        var brutalityGlowHiColor__: h3d.Vector = this.brutalityGlow.hiColor__;
+        var brutalityGlowHiColor__: h3d.Vector = this.brutalityGlow.hiColor;
         var var26: Int = (this.activated ? -16777216 | activatedColor : -1);
         brutalityGlowHiColor__.x = (var26 >> 16 & 255) / 255.0;
         brutalityGlowHiColor__.y = (var26 >> 8 & 255) / 255.0;
         brutalityGlowHiColor__.z = (var26 & 255) / 255.0;
         brutalityGlowHiColor__.w = (var26 >>> 24) / 255.0;
-        var brutalityGlowLoColor__: h3d.Vector = this.brutalityGlow.loColor__;
+        var brutalityGlowLoColor__: h3d.Vector = this.brutalityGlow.loColor;
         var var51: Int = (this.activated ? 0 | activatedColor : brutalityColor);
         brutalityGlowLoColor__.x = (var51 >> 16 & 255) / 255.0;
         brutalityGlowLoColor__.y = (var51 >> 8 & 255) / 255.0;
         brutalityGlowLoColor__.z = (var51 & 255) / 255.0;
         brutalityGlowLoColor__.w = (var51 >>> 24) / 255.0;
-        var tacticGlowHiColor__: h3d.Vector = this.tacticGlow.hiColor__;
+        var tacticGlowHiColor__: h3d.Vector = this.tacticGlow.hiColor;
         var var80: Int = (this.activated ? -16777216 | activatedColor : 16777215);
         tacticGlowHiColor__.x = (var80 >> 16 & 255) / 255.0;
         tacticGlowHiColor__.y = (var80 >> 8 & 255) / 255.0;
         tacticGlowHiColor__.z = (var80 & 255) / 255.0;
         tacticGlowHiColor__.w = (var80 >>> 24) / 255.0;
-        var tacticGlowLoColor__: h3d.Vector = this.tacticGlow.loColor__;
+        var tacticGlowLoColor__: h3d.Vector = this.tacticGlow.loColor;
         var var109: Int = (this.activated ? 0 | activatedColor : tacticColor);
         tacticGlowLoColor__.x = (var109 >> 16 & 255) / 255.0;
         tacticGlowLoColor__.y = (var109 >> 8 & 255) / 255.0;
         tacticGlowLoColor__.z = (var109 & 255) / 255.0;
         tacticGlowLoColor__.w = (var109 >>> 24) / 255.0;
-        var survivalGlowHiColor__: h3d.Vector = this.survivalGlow.hiColor__;
+        var survivalGlowHiColor__: h3d.Vector = this.survivalGlow.hiColor;
         var var138: Int = (this.activated ? -16777216 | activatedColor : 16777215);
         survivalGlowHiColor__.x = (var138 >> 16 & 255) / 255.0;
         survivalGlowHiColor__.y = (var138 >> 8 & 255) / 255.0;
         survivalGlowHiColor__.z = (var138 & 255) / 255.0;
         survivalGlowHiColor__.w = (var138 >>> 24) / 255.0;
-        var survivalGlowLoColor__: h3d.Vector = this.survivalGlow.loColor__;
+        var survivalGlowLoColor__: h3d.Vector = this.survivalGlow.loColor;
         var var167: Int = (this.activated ? 0 | activatedColor : survivalColor);
         survivalGlowLoColor__.x = (var167 >> 16 & 255) / 255.0;
         survivalGlowLoColor__.y = (var167 >> 8 & 255) / 255.0;
@@ -319,51 +318,9 @@ class BossRushTierHotel extends Entity {
         }
         var tween: Tween = this.tw.create_(function(): Dynamic { return spr.alpha; }, function(_setV: Dynamic): Void { spr.alpha = cast(_setV, Float); }, null, 0.0, TType.TEaseIn, cast 1000);
         tween.onEnd = function(): Void { spr.set_visible(false); };
-        this.tw.create_(function(): Dynamic { return glow.loColor__.x; }, function(_setV: Dynamic): Void { glow.loColor__.x = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
-        this.tw.create_(function(): Dynamic { return glow.loColor__.y; }, function(_setV: Dynamic): Void { glow.loColor__.y = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
-        this.tw.create_(function(): Dynamic { return glow.loColor__.z; }, function(_setV: Dynamic): Void { glow.loColor__.z = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.BossRushTierHotel.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.activated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        __ctx.addKnownRef(this.brutalityButton);
-        __ctx.addKnownRef(this.tacticButton);
-        __ctx.addKnownRef(this.survivalButton);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("activated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("brutalityButton");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.button.BossRushTierButton"));
-        schema.fieldsNames.push("tacticButton");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.button.BossRushTierButton"));
-        schema.fieldsNames.push("survivalButton");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.button.BossRushTierButton"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.deco.BossRushTierHotel.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.activated = __ctx.input.get(__ctx.inPos++) != 0;
-        this.brutalityButton = (cast __ctx.getRef(en.inter.button.BossRushTierButton, en.inter.button.BossRushTierButton.__clid) : en.inter.button.BossRushTierButton);
-        this.tacticButton = (cast __ctx.getRef(en.inter.button.BossRushTierButton, en.inter.button.BossRushTierButton.__clid) : en.inter.button.BossRushTierButton);
-        this.survivalButton = (cast __ctx.getRef(en.inter.button.BossRushTierButton, en.inter.button.BossRushTierButton.__clid) : en.inter.button.BossRushTierButton);
+        this.tw.create_(function(): Dynamic { return glow.loColor.x; }, function(_setV: Dynamic): Void { glow.loColor.x = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
+        this.tw.create_(function(): Dynamic { return glow.loColor.y; }, function(_setV: Dynamic): Void { glow.loColor.y = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
+        this.tw.create_(function(): Dynamic { return glow.loColor.z; }, function(_setV: Dynamic): Void { glow.loColor.z = cast(_setV, Float); }, null, 1.0, TType.TBurnIn, 500.0);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

@@ -8,23 +8,21 @@ import libs.data.SoundType;
 import libs.heaps.slib.HSprite;
 import tool.Cooldown.Weapon;
 class AnathemaProjectile extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.AnathemaProjectile);
-    public static var __eclids: Array<Int> = [25512, 38538];
+    @:generated public static var __eclids: Array<Int> = [25512, 38538];
 
     public var weapon: tool.Cooldown.Weapon;
-    public var infos: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+    public var infos: Rows.ItemRow2;
     public var attackData: tool.atk.AttackData;
     public var originCx: Int;
     public var originCy: Int;
     public var lastCx: Int;
     public var lastCy: Int;
     public var isGoingDown: Bool;
-    public var appliedCurse: Bool;
+    public var appliedCurse: Bool = false;
     public var canTouch: Bool;
 
     public function new(from: en.Hero, w: tool.Cooldown.Weapon, angle: Float) {
         var var17: String;
-        this.appliedCurse = false;
         super(from._level, from.cx, from.cy);
         this.parent = from;
         this.weapon = w;
@@ -75,7 +73,7 @@ class AnathemaProjectile extends Entity {
         if (this.onDirChange != null && this.dir != var63) {
             this.onDirChange(var63);
         }
-        this.dir = var63;
+        @:bypassAccessor this.dir = var63;
         this.set_canTouch(true);
         var speed: Null<Float> = this.infos.props.speed;
         this.dx = Math.cos(angle) * 0.9 * cast(speed, Float) * this.dir;
@@ -1221,15 +1219,12 @@ class AnathemaProjectile extends Entity {
         if (this.dx != 0.0 || this.dy != 0.0) {
             var spr2: HSprite = this.spr;
             var var27: Float = Math.atan2(this.dy, this.dx);
-            spr2.posChanged = true;
             spr2.rotation = var27;
             var spr3: HSprite = this.spr;
-            spr3.posChanged = true;
             spr3.scaleX = 1.0;
             if (this.dir > 0) {
                 var spr4: HSprite;
                 spr4 = this.spr;
-                spr4.posChanged = true;
                 spr4.scaleY = -1.0;
             }
         }
@@ -1245,19 +1240,6 @@ class AnathemaProjectile extends Entity {
         if (!var11 && this.canTouch) {
             this._level.fx.tailAnathema(this, cast(this.infos.props.color, Int), cast(this.infos.props.color2, Int));
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.AnathemaProjectile.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.appliedCurse = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

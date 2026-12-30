@@ -109,8 +109,8 @@ class DefaultPause extends Pause {
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "ÉQUIPEMENT", null), null, null, null);
         this.root.addChildAt(this.title, 0);
         this.botMenu = new h2d.Flow(null);
-        this.botMenu.set_verticalAlign(h2d.FlowAlign.Middle);
-        this.botMenu.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.botMenu.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        this.botMenu.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.root.addChildAt(this.botMenu, 2);
         this.tierBar = new TierBar(null, 18, 14, true);
         this.tierBar.brutalityTier.setValue(pr.Game.ME.hero.brutalityTier, false);
@@ -120,7 +120,7 @@ class DefaultPause extends Pause {
         this.options = ([] : Array<{ var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; }>);
         this.curOptionId = 0;
         var makeText5: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Retour", null), null, true, this.botMenu);
-        makeText5.set_textAlign(h2d.Align.Center);
+        makeText5.set_textAlign(h2d.Text.Align.Center);
         var interactive: h2d.Interactive = new h2d.Interactive(makeText5.get_textWidth(), makeText5.get_textHeight(), makeText5, null);
         var var54: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText5, inter: interactive, cb: function() {
                 var controller2: (Void -> Float);
@@ -193,16 +193,14 @@ class DefaultPause extends Pause {
                 var423.w = (var435 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.posChanged = true;
             selection2.x = var79;
             var selection3: HSprite = this.selection;
-            selection3.posChanged = true;
             selection3.y = var102;
             return;
         };
         this.btnBack = makeText5;
         var makeText2: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Infos", null), null, true, this.botMenu);
-        makeText2.set_textAlign(h2d.Align.Center);
+        makeText2.set_textAlign(h2d.Text.Align.Center);
         var interactive2: h2d.Interactive = new h2d.Interactive(makeText2.get_textWidth(), makeText2.get_textHeight(), makeText2, null);
         var var56: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText2, inter: interactive2, cb: function() {
                 this.root.set_visible(false);
@@ -263,16 +261,14 @@ class DefaultPause extends Pause {
                 var423.w = (var435 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.posChanged = true;
             selection2.x = var79;
             var selection3: HSprite = this.selection;
-            selection3.posChanged = true;
             selection3.y = var102;
             return;
         };
         this.btnInfos = makeText2;
         var makeText3: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Options", null), null, true, this.botMenu);
-        makeText3.set_textAlign(h2d.Align.Center);
+        makeText3.set_textAlign(h2d.Text.Align.Center);
         var interactive3: h2d.Interactive = new h2d.Interactive(makeText3.get_textWidth(), makeText3.get_textHeight(), makeText3, null);
         var var61: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText3, inter: interactive3, cb: function() {
                 this.root.set_visible(false);
@@ -333,17 +329,15 @@ class DefaultPause extends Pause {
                 var423.w = (var435 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.posChanged = true;
             selection2.x = var79;
             var selection3: HSprite = this.selection;
-            selection3.posChanged = true;
             selection3.y = var102;
             return;
         };
         this.btnOptions = makeText3;
         if (!pr.Game.ME.isScoring() || pr.Game.ME.scoring == null || pr.Game.ME.scoring.startedWithAssistMode != false) {
             var makeText4: Text = Assets.makeText(GetText.inlineL113(Lang.t, "U29_ASSIST_MODE", null), null, true, this.botMenu);
-            makeText4.set_textAlign(h2d.Align.Center);
+            makeText4.set_textAlign(h2d.Text.Align.Center);
             var interactive4: h2d.Interactive = new h2d.Interactive(makeText4.get_textWidth(), makeText4.get_textHeight(), makeText4, null);
             var var64: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText4, inter: interactive4, cb: function() {
                     this.root.set_visible(false);
@@ -404,10 +398,8 @@ class DefaultPause extends Pause {
                     var423.w = (var435 >>> 24) / 255.0;
                 }
                 var selection2: HSprite = this.selection;
-                selection2.posChanged = true;
                 selection2.x = var79;
                 var selection3: HSprite = this.selection;
-                selection3.posChanged = true;
                 selection3.y = var102;
                 return;
             };
@@ -417,7 +409,7 @@ class DefaultPause extends Pause {
             }
         }
         var makeText6: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Recommencer", null), null, true, this.botMenu);
-        makeText6.set_textAlign(h2d.Align.Center);
+        makeText6.set_textAlign(h2d.Text.Align.Center);
         var interactive6: h2d.Interactive = new h2d.Interactive(makeText6.get_textWidth(), makeText6.get_textHeight(), makeText6, null);
         var var467: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText6, inter: interactive6, cb: function() {
                 var isScoring: Bool = pr.Game.ME != null && pr.Game.ME.isScoring();
@@ -495,16 +487,14 @@ class DefaultPause extends Pause {
                 var423.w = (var435 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.posChanged = true;
             selection2.x = var79;
             var selection3: HSprite = this.selection;
-            selection3.posChanged = true;
             selection3.y = var102;
             return;
         };
         this.btnRetry = makeText6;
         var makeText7: Text = Assets.makeText(GetText.inlineL113(Lang.t, "Quitter", null), null, true, this.botMenu);
-        makeText7.set_textAlign(h2d.Align.Center);
+        makeText7.set_textAlign(h2d.Text.Align.Center);
         var interactive5: h2d.Interactive = new h2d.Interactive(makeText7.get_textWidth(), makeText7.get_textHeight(), makeText7, null);
         var var69: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText7, inter: interactive5, cb: function() {
                 new Confirmation(this, GetText.inlineL113(Lang.t, "Voulez vous retourner à l'écran titre ?", null), function() {
@@ -573,10 +563,8 @@ class DefaultPause extends Pause {
                 var423.w = (var435 >>> 24) / 255.0;
             }
             var selection2: HSprite = this.selection;
-            selection2.posChanged = true;
             selection2.x = var79;
             var selection3: HSprite = this.selection;
-            selection3.posChanged = true;
             selection3.y = var102;
             return;
         };
@@ -585,7 +573,7 @@ class DefaultPause extends Pause {
         var var74: Null<Float> = 0.5;
         var var75: Null<Float> = 0.5;
         var zzSmooth0: Null<Bool> = null;
-        var zzParent0: h2d.Object<Dynamic> = null;
+        var zzParent0: h2d.Object = null;
         if (var75 == null) {
             var75 = 0.0;
         }
@@ -611,13 +599,13 @@ class DefaultPause extends Pause {
         this.root.addChildAt(this.selection, 1);
         this.flowMiddleWea = new h2d.Flow(null);
         this.flowMiddleWea.set_isVertical(true);
-        this.flowMiddleWea.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.flowMiddleWea.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.root.addChildAt(this.flowMiddleWea, 2);
         var var518: Null<Int> = 0;
         var var520: Null<Float> = cast 0;
         var var522: Null<Float> = cast 0;
         var zzSmooth1: Null<Bool> = null;
-        var flowMiddleWea2: h2d.Object<Dynamic> = this.flowMiddleWea;
+        var flowMiddleWea2: h2d.Object = this.flowMiddleWea;
         if (var522 == null) {
             var522 = 0.0;
         }
@@ -646,7 +634,7 @@ class DefaultPause extends Pause {
         var var549: Null<Float> = cast 0;
         var var551: Null<Float> = cast 0;
         var zzSmooth2: Null<Bool> = null;
-        var flowMiddleWea3: h2d.Object<Dynamic> = this.flowMiddleWea;
+        var flowMiddleWea3: h2d.Object = this.flowMiddleWea;
         if (var551 == null) {
             var551 = 0.0;
         }
@@ -671,13 +659,13 @@ class DefaultPause extends Pause {
         this.arrowBotWea = hSprite5;
         this.flowMiddleSki = new h2d.Flow(null);
         this.flowMiddleSki.set_isVertical(true);
-        this.flowMiddleSki.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.flowMiddleSki.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.root.addChildAt(this.flowMiddleSki, 2);
         var var576: Null<Int> = 0;
         var var578: Null<Float> = cast 0;
         var var94: Null<Float> = cast 0;
         var zzSmooth3: Null<Bool> = null;
-        var flowMiddleSki2: h2d.Object<Dynamic> = this.flowMiddleSki;
+        var flowMiddleSki2: h2d.Object = this.flowMiddleSki;
         if (var94 == null) {
             var94 = 0.0;
         }
@@ -706,7 +694,7 @@ class DefaultPause extends Pause {
         var var603: Null<Float> = cast 0;
         var var605: Null<Float> = cast 0;
         var zzSmooth4: Null<Bool> = null;
-        var flowMiddleSki3: h2d.Object<Dynamic> = this.flowMiddleSki;
+        var flowMiddleSki3: h2d.Object = this.flowMiddleSki;
         if (var605 == null) {
             var605 = 0.0;
         }
@@ -733,15 +721,15 @@ class DefaultPause extends Pause {
         this.iiWRight = pr.Game.ME.hero.inventory.getEquippedWeaponOn(1);
         this.iiSLeft = pr.Game.ME.hero.inventory.getActiveOn(1);
         this.iiSRight = pr.Game.ME.hero.inventory.getActiveOn(0);
-        this.weaLeft = new NewItemDesc(this, this.iiWLeft, (null:h2d.Object<Dynamic>));
+        this.weaLeft = new NewItemDesc(this, this.iiWLeft, (null:h2d.Object));
         this.root.addChildAt(this.weaLeft, 2);
-        this.weaRight = new NewItemDesc(this, this.iiWRight, (null:h2d.Object<Dynamic>));
+        this.weaRight = new NewItemDesc(this, this.iiWRight, (null:h2d.Object));
         this.root.addChildAt(this.weaRight, 2);
-        this.skillLeft = new NewItemDesc(this, this.iiSLeft, (null:h2d.Object<Dynamic>));
+        this.skillLeft = new NewItemDesc(this, this.iiSLeft, (null:h2d.Object));
         this.root.addChildAt(this.skillLeft, 2);
-        this.skillRight = new NewItemDesc(this, this.iiSRight, (null:h2d.Object<Dynamic>));
+        this.skillRight = new NewItemDesc(this, this.iiSRight, (null:h2d.Object));
         this.root.addChildAt(this.skillRight, 2);
-        this.amulet = new NewItemDesc(this, pr.Game.ME.hero.inventory.getTalisman(), (null:h2d.Object<Dynamic>));
+        this.amulet = new NewItemDesc(this, pr.Game.ME.hero.inventory.getTalisman(), (null:h2d.Object));
         this.root.addChildAt(this.amulet, 2);
         this.hasBackpack = pr.Game.ME.hero.inventory.hasBackpackSlot();
         if (this.hasBackpack) {
@@ -749,7 +737,7 @@ class DefaultPause extends Pause {
             this.backpackBox.alpha = 0.2;
             this.root.addChildAt(this.backpackBox, 1);
             this.backpackFlow = new h2d.Flow(null);
-            this.backpackFlow.set_verticalAlign(h2d.FlowAlign.Top);
+            this.backpackFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             this.root.addChildAt(this.backpackFlow, 2);
             this.skillBackpack = new Skill(null, this.backpackFlow);
             var item: tool.InventItem = pr.Game.ME.hero.inventory.getBackpackWeapon();
@@ -762,7 +750,7 @@ class DefaultPause extends Pause {
             this.skillBackpack.setCustomIcon(backpackTile);
             this.backpackTextFlow = new h2d.Flow(this.backpackFlow);
             this.backpackTextFlow.set_isVertical(true);
-            this.backpackTextFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
+            this.backpackTextFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             this.backpackTextFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
             this.backpackTextFlow.set_borderHeight(Std.int(this.get_pixelScale() * 5.0));
             this.backpackName = new Text(this.backpackTextFlow, true, null);
@@ -2519,7 +2507,7 @@ class DefaultPause extends Pause {
         }
         this.flowPerks = new h2d.Flow(null);
         this.flowPerks.set_isVertical(true);
-        this.flowPerks.set_verticalAlign(h2d.FlowAlign.Middle);
+        this.flowPerks.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.root.addChildAt(this.flowPerks, 2);
         this.reflowPerks();
         this.flowPerks.onBeforeReflow = function() {
@@ -2568,11 +2556,9 @@ class DefaultPause extends Pause {
                     }
                     pL.rawTile.dx = var24.x;
                     pL.rawTile.dy = var24.y;
-                    pL2.posChanged = true;
                     pL2.scaleX = var40 / pL.rawTile.width;
                     var pL3: HSprite = p.l;
                     var pixelScale: Float = this.get_pixelScale();
-                    pL3.posChanged = true;
                     pL3.scaleY = pixelScale;
                 }
                 var pF: h2d.Flow = p.f;
@@ -2582,9 +2568,7 @@ class DefaultPause extends Pause {
                 p.f.set_horizontalSpacing(Std.int(2.0 * this.get_pixelScale()));
                 var pBmp: h2d.Bitmap = p.bmp;
                 var arg0PixelScale: Float = this.get_pixelScale();
-                pBmp.posChanged = true;
                 pBmp.scaleX = arg0PixelScale;
-                pBmp.posChanged = true;
                 pBmp.scaleY = arg0PixelScale;
                 var pT: Text = p.t;
                 var flowPerksMaxWidth: Float = cast(this.flowPerks.maxWidth, Int);
@@ -2642,7 +2626,7 @@ class DefaultPause extends Pause {
             line = null;
             if (!first) {
                 var zzSmooth5: Null<Bool> = null;
-                var flowPerks2: h2d.Object<Dynamic>;
+                var flowPerks2: h2d.Object;
                 flowPerks2 = this.flowPerks;
                 var hSprite: HSprite;
                 hSprite = new HSprite(Assets.ui, "walterWhite", 0);
@@ -2660,16 +2644,16 @@ class DefaultPause extends Pause {
                 }
                 line = hSprite;
                 line.alpha = 0.2;
-                this.flowPerks.getProperties(line).horizontalAlign = h2d.FlowAlign.Middle;
+                this.flowPerks.getProperties(line).horizontalAlign = h2d.Flow.FlowAlign.Middle;
             }
             first = false;
             var flow: h2d.Flow;
             flow = new h2d.Flow(this.flowPerks);
-            flow.set_verticalAlign(h2d.FlowAlign.Middle);
+            flow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
             var flowIcon: h2d.Flow;
             flowIcon = new h2d.Flow(flow);
             flowIcon.set_isVertical(true);
-            flowIcon.set_horizontalAlign(h2d.FlowAlign.Middle);
+            flowIcon.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             if (Main.ME.options.tierIcons) {
                 if (item._itemData == null) {
                     var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -2710,9 +2694,7 @@ class DefaultPause extends Pause {
                 var48 = mainTier;
                 tierIcon = new TierIcon(mainTier, flowIcon);
                 var111 = this.get_pixelScale() * 0.6;
-                tierIcon.posChanged = true;
                 tierIcon.scaleX = var111;
-                tierIcon.posChanged = true;
                 tierIcon.scaleY = var111;
                 flowIcon.set_paddingBottom(Std.int(10.0 * this.get_pixelScale()));
             }
@@ -2796,7 +2778,7 @@ class DefaultPause extends Pause {
         if (this.getPerkPagesCount() > 1) {
             var clScroll: ControlLabel = new ControlLabel([26, 27], Lang.t.untranslated((this.perkPage + 1) + "/" + this.getPerkPagesCount()), null, null, null, null);
             this.flowPerks.addChild(clScroll);
-            this.flowPerks.getProperties(clScroll).horizontalAlign = h2d.FlowAlign.Middle;
+            this.flowPerks.getProperties(clScroll).horizontalAlign = h2d.Flow.FlowAlign.Middle;
         }
     }
 
@@ -2866,7 +2848,7 @@ class DefaultPause extends Pause {
         var title2: Text = this.title;
         var var120: Float = Std.int(var113 - Std.int(title2.get_textWidth() * title2.scaleX)) >> 1;
         title3.posChanged = true;
-        title3.x = var120;
+        @:bypassAccessor title3.x = var120;
         var title4: Text = this.title;
         var bg4: BG = this.bg;
         var var16: String = (bg4.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
@@ -2880,7 +2862,7 @@ class DefaultPause extends Pause {
         var var136: Float = title5.get_textHeight() * title5.scaleY;
         var var144: Float = (cast(v02, Float) * 0.01 * var130 - Std.int(var136)) * 0.5;
         title4.posChanged = true;
-        title4.y = var144;
+        @:bypassAccessor title4.y = var144;
         }
         this.weaLeft.onResize();
         var var152: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
@@ -2912,7 +2894,7 @@ class DefaultPause extends Pause {
         }
         var var215: Float = cast(v04, Float) * this.get_pixelScale();
         weaLeft2.posChanged = true;
-        weaLeft2.x = var215;
+        @:bypassAccessor weaLeft2.x = var215;
         var weaLeft3: NewItemDesc = this.weaLeft;
         var bg2: BG = this.bg;
         rpGuiKey = (bg2.exceptionDeMerde ? "op_paddingBot" : "op_paddingTop");
@@ -2923,88 +2905,88 @@ class DefaultPause extends Pause {
         var process4: Process = bg2.process;
         var var231: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         weaLeft3.posChanged = true;
-        weaLeft3.y = cast(v08, Float) * 0.01 * var231 + padV;
+        @:bypassAccessor weaLeft3.y = cast(v08, Float) * 0.01 * var231 + padV;
         var arrowTopWea2: HSprite = this.arrowTopWea;
         var pixelScale: Float = this.get_pixelScale();
         arrowTopWea2.posChanged = true;
-        arrowTopWea2.scaleX = pixelScale;
+        @:bypassAccessor arrowTopWea2.scaleX = pixelScale;
         arrowTopWea2.posChanged = true;
-        arrowTopWea2.scaleY = pixelScale;
+        @:bypassAccessor arrowTopWea2.scaleY = pixelScale;
         this.ciSwapWea.onResize();
         var arrowBotWea2: HSprite = this.arrowBotWea;
         var pixelScale2: Float = this.get_pixelScale();
         arrowBotWea2.posChanged = true;
-        arrowBotWea2.scaleX = pixelScale2;
+        @:bypassAccessor arrowBotWea2.scaleX = pixelScale2;
         arrowBotWea2.posChanged = true;
-        arrowBotWea2.scaleY = pixelScale2;
+        @:bypassAccessor arrowBotWea2.scaleY = pixelScale2;
         this.flowMiddleWea.set_verticalSpacing(Std.int(2.0 * this.get_pixelScale()));
         this.flowMiddleWea.reflow();
         var flowMiddleWea2: h2d.Flow = this.flowMiddleWea;
         flowMiddleWea2.posChanged = true;
-        flowMiddleWea2.x = this.weaLeft.x + this.weaLeft.wid;
+        @:bypassAccessor flowMiddleWea2.x = this.weaLeft.x + this.weaLeft.wid;
         var flowMiddleWea3: h2d.Flow = this.flowMiddleWea;
         var var273: Float = this.weaLeft.y + (this.weaLeft.hei - this.flowMiddleWea.get_outerHeight()) * 0.5;
         flowMiddleWea3.posChanged = true;
-        flowMiddleWea3.y = var273;
+        @:bypassAccessor flowMiddleWea3.y = var273;
         this.weaRight.onResize();
         var weaRight2: NewItemDesc = this.weaRight;
         var var284: Float = this.flowMiddleWea.x + this.flowMiddleWea.get_outerWidth();
         weaRight2.posChanged = true;
-        weaRight2.x = var284;
+        @:bypassAccessor weaRight2.x = var284;
         var weaRight3: NewItemDesc = this.weaRight;
         weaRight3.posChanged = true;
-        weaRight3.y = this.weaLeft.y;
+        @:bypassAccessor weaRight3.y = this.weaLeft.y;
         this.skillLeft.onResize();
         var skillLeft2: NewItemDesc = this.skillLeft;
         skillLeft2.posChanged = true;
-        skillLeft2.x = this.weaLeft.x;
+        @:bypassAccessor skillLeft2.x = this.weaLeft.x;
         var skillLeft3: NewItemDesc = this.skillLeft;
         skillLeft3.posChanged = true;
-        skillLeft3.y = this.weaLeft.y + this.weaLeft.hei + padV;
+        @:bypassAccessor skillLeft3.y = this.weaLeft.y + this.weaLeft.hei + padV;
         var arrowTopSki2: HSprite = this.arrowTopSki;
         var pixelScale3: Float = this.get_pixelScale();
         arrowTopSki2.posChanged = true;
-        arrowTopSki2.scaleX = pixelScale3;
+        @:bypassAccessor arrowTopSki2.scaleX = pixelScale3;
         arrowTopSki2.posChanged = true;
-        arrowTopSki2.scaleY = pixelScale3;
+        @:bypassAccessor arrowTopSki2.scaleY = pixelScale3;
         this.ciSwapSki.onResize();
         var arrowBotSki2: HSprite = this.arrowBotSki;
         var pixelScale4: Float = this.get_pixelScale();
         arrowBotSki2.posChanged = true;
-        arrowBotSki2.scaleX = pixelScale4;
+        @:bypassAccessor arrowBotSki2.scaleX = pixelScale4;
         arrowBotSki2.posChanged = true;
-        arrowBotSki2.scaleY = pixelScale4;
+        @:bypassAccessor arrowBotSki2.scaleY = pixelScale4;
         this.flowMiddleSki.set_verticalSpacing(Std.int(2.0 * this.get_pixelScale()));
         this.flowMiddleSki.reflow();
         var flowMiddleSki2: h2d.Flow = this.flowMiddleSki;
         flowMiddleSki2.posChanged = true;
-        flowMiddleSki2.x = this.skillLeft.x + this.skillLeft.wid;
+        @:bypassAccessor flowMiddleSki2.x = this.skillLeft.x + this.skillLeft.wid;
         {
         var flowMiddleSki3: h2d.Flow = this.flowMiddleSki;
         var var342: Float = this.skillLeft.y + (this.skillLeft.hei - this.flowMiddleSki.get_outerHeight()) * 0.5;
         flowMiddleSki3.posChanged = true;
-        flowMiddleSki3.y = var342;
+        @:bypassAccessor flowMiddleSki3.y = var342;
         }
         this.skillRight.onResize();
         {
         var skillRight2: NewItemDesc = this.skillRight;
         var var353: Float = this.flowMiddleSki.x + this.flowMiddleSki.get_outerWidth();
         skillRight2.posChanged = true;
-        skillRight2.x = var353;
+        @:bypassAccessor skillRight2.x = var353;
         }
         var skillRight3: NewItemDesc = this.skillRight;
         skillRight3.posChanged = true;
-        skillRight3.y = this.skillLeft.y;
+        @:bypassAccessor skillRight3.y = this.skillLeft.y;
         var backpackFlowHeight: Int = Std.int(this.get_pixelScale() * 42.0);
         {
         var amulet2: NewItemDesc = this.amulet;
         var var51: Float = this.weaRight.x + this.weaRight.wid + Std.int(8.0 * this.get_pixelScale());
         amulet2.posChanged = true;
-        amulet2.x = var51;
+        @:bypassAccessor amulet2.x = var51;
         }
         var amulet3: NewItemDesc = this.amulet;
         amulet3.posChanged = true;
-        amulet3.y = this.weaLeft.y;
+        @:bypassAccessor amulet3.y = this.weaLeft.y;
         var amulet4: NewItemDesc = this.amulet;
         var var383: Float = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - this.amulet.x;
         rpGuiKey = "pa_paddingLeftRight";
@@ -3018,22 +3000,22 @@ class DefaultPause extends Pause {
             var backpackBox2: UIBox = this.backpackBox;
             backpackBox2.posChanged = true;
             backpackFlow2.posChanged = true;
-            backpackFlow2.x = backpackBox2.x = this.amulet.x;
+            @:bypassAccessor backpackFlow2.x = @:bypassAccessor backpackBox2.x = this.amulet.x;
             var backpackFlow3: h2d.Flow = this.backpackFlow;
             var backpackBox3: UIBox = this.backpackBox;
             backpackBox3.posChanged = true;
             backpackFlow3.posChanged = true;
             var var414: Float = this.skillLeft.y - backpackFlowHeight;
-            backpackFlow3.y = backpackBox3.y = var414 - padV;
+            @:bypassAccessor backpackFlow3.y = @:bypassAccessor backpackBox3.y = var414 - padV;
             this.backpackFlow.set_minWidth(this.backpackFlow.set_maxWidth(this.amulet.wid));
             this.backpackFlow.set_minHeight(this.backpackFlow.set_maxHeight(backpackFlowHeight));
             this.backpackBox.onResize(cast(this.backpackFlow.minWidth, Int), cast(this.backpackFlow.minHeight, Int));
             var skillBackpack2: Skill = this.skillBackpack;
             skillBackpack2.posChanged = true;
-            skillBackpack2.x = 0.0;
+            @:bypassAccessor skillBackpack2.x = 0.0;
             var skillBackpack3: Skill = this.skillBackpack;
             skillBackpack3.posChanged = true;
-            skillBackpack3.y = 0.0;
+            @:bypassAccessor skillBackpack3.y = 0.0;
             var rpTextA = this.backpackTextFlow;
             var rpTextB = this.backpackTextFlow;
             var amuletWid: Int = this.amulet.wid;
@@ -3056,16 +3038,16 @@ class DefaultPause extends Pause {
         this.flowPerks.reflow();
         var flowPerks3: h2d.Flow = this.flowPerks;
         flowPerks3.posChanged = true;
-        flowPerks3.x = this.amulet.x;
+        @:bypassAccessor flowPerks3.x = this.amulet.x;
         var flowPerks4: h2d.Flow = this.flowPerks;
         flowPerks4.posChanged = true;
-        flowPerks4.y = this.skillLeft.y;
+        @:bypassAccessor flowPerks4.y = this.skillLeft.y;
         this.fbPerks.onResize(cast(this.flowPerks.maxWidth, Int), this.skillRight.hei);
         var fbPerks2: UIBox = this.fbPerks;
         fbPerks2.posChanged = true;
-        fbPerks2.x = this.flowPerks.x;
+        @:bypassAccessor fbPerks2.x = this.flowPerks.x;
         fbPerks2.posChanged = true;
-        fbPerks2.y = this.flowPerks.y;
+        @:bypassAccessor fbPerks2.y = this.flowPerks.y;
         if (this.tierBar != null) {
             this.tierBar.onResize();
         }
@@ -3121,14 +3103,14 @@ class DefaultPause extends Pause {
         var process5: Process = bg3.process;
         var var668: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         botMenu5.posChanged = true;
-        botMenu5.y = var654 - cast(v06, Float) * 0.01 * var668;
+        @:bypassAccessor botMenu5.y = var654 - cast(v06, Float) * 0.01 * var668;
         }
         var selection2: HSprite = this.selection;
         var pixelScale5: Float = this.get_pixelScale();
         selection2.posChanged = true;
-        selection2.scaleX = pixelScale5;
+        @:bypassAccessor selection2.scaleX = pixelScale5;
         selection2.posChanged = true;
-        selection2.scaleY = pixelScale5;
+        @:bypassAccessor selection2.scaleY = pixelScale5;
         var var681: Int = this.curOptionId;
         if (var681 == this.options.length) {
             var681 = 0;
@@ -3152,8 +3134,8 @@ class DefaultPause extends Pause {
                 var755 = 1.0;
             }
             var var763: Int = Std.int(cast(var755, Float) * 255.0) << 24 | 10060031;
-            selectionColor.x = (var763 >> 16 & 255) / 255.0;
-            selectionColor.y = (var763 >> 8 & 255) / 255.0;
+            @:bypassAccessor selectionColor.x = (var763 >> 16 & 255) / 255.0;
+            @:bypassAccessor selectionColor.y = (var763 >> 8 & 255) / 255.0;
             selectionColor.z = (var763 & 255) / 255.0;
             selectionColor.w = (var763 >>> 24) / 255.0;
             }
@@ -3166,17 +3148,17 @@ class DefaultPause extends Pause {
                 var809 = 1.0;
             }
             var var819: Int = Std.int(cast(var809, Float) * 255.0) << 24 | 16777215;
-            var807.x = (var819 >> 16 & 255) / 255.0;
-            var807.y = (var819 >> 8 & 255) / 255.0;
+            @:bypassAccessor var807.x = (var819 >> 16 & 255) / 255.0;
+            @:bypassAccessor var807.y = (var819 >> 8 & 255) / 255.0;
             var807.z = (var819 & 255) / 255.0;
             var807.w = (var819 >>> 24) / 255.0;
         }
         var selection3: HSprite = this.selection;
         selection3.posChanged = true;
-        selection3.x = var718;
+        @:bypassAccessor selection3.x = var718;
         var selection4: HSprite = this.selection;
         selection4.posChanged = true;
-        selection4.y = var738;
+        @:bypassAccessor selection4.y = var738;
     }
 
     public override function onDispose(): Void {
@@ -3261,10 +3243,8 @@ class DefaultPause extends Pause {
                     var448.w = (var460 >>> 24) / 255.0;
                 }
                 var selection2: HSprite = this.selection;
-                selection2.posChanged = true;
                 selection2.x = var362;
                 var selection3: HSprite = this.selection;
-                selection3.posChanged = true;
                 selection3.y = var381;
                 var cd2: Cooldown = this.cd;
                 var rtTimer4324 = this.cd;
@@ -3323,10 +3303,8 @@ class DefaultPause extends Pause {
                     var942.w = (var954 >>> 24) / 255.0;
                 }
                 var selection4: HSprite = this.selection;
-                selection4.posChanged = true;
                 selection4.x = var844;
                 var selection5: HSprite = this.selection;
-                selection5.posChanged = true;
                 selection5.y = var866;
                 var cd4: Cooldown = this.cd;
                 var rtTimer8707 = this.cd;
@@ -3386,17 +3364,14 @@ class DefaultPause extends Pause {
                 if ((((weaLeft2.scrollableMask == null ? false : weaLeft2.scrollableContentHeight > weaLeft2.scrollableMask.height)) : Bool)) {
                     var scrollableContent2: h2d.Layers = weaLeft2.scrollableContent;
                     var var1679: Float = scrollableContent2.y - Std.int(weaLeft2.get_pixelScale() * 5.0);
-                    scrollableContent2.posChanged = true;
                     scrollableContent2.y = var1679;
                     var scrollableContentY: Float = weaLeft2.scrollableContent.y;
                     if (scrollableContentY > 0.0) {
                         var scrollableContent3: h2d.Layers = weaLeft2.scrollableContent;
-                        scrollableContent3.posChanged = true;
                         scrollableContent3.y = 0.0;
                     }
                     if (((weaLeft2.scrollableContent.y + weaLeft2.scrollableContentHeight) : Float) < weaLeft2.scrollableMask.height) {
                         var scrollableContent4: h2d.Layers = weaLeft2.scrollableContent;
-                        scrollableContent4.posChanged = true;
                         scrollableContent4.y = weaLeft2.scrollableMask.height - weaLeft2.scrollableContentHeight;
                     }
                 }
@@ -3404,17 +3379,14 @@ class DefaultPause extends Pause {
                 if ((((weaRight2.scrollableMask == null ? false : weaRight2.scrollableContentHeight > weaRight2.scrollableMask.height)) : Bool)) {
                     var scrollableContent5: h2d.Layers = weaRight2.scrollableContent;
                     var var1715: Float = scrollableContent5.y - Std.int(weaRight2.get_pixelScale() * 5.0);
-                    scrollableContent5.posChanged = true;
                     scrollableContent5.y = var1715;
                     var scrollableContentY2: Float = weaRight2.scrollableContent.y;
                     if (scrollableContentY2 > 0.0) {
                         var scrollableContent6: h2d.Layers = weaRight2.scrollableContent;
-                        scrollableContent6.posChanged = true;
                         scrollableContent6.y = 0.0;
                     }
                     if (((weaRight2.scrollableContent.y + weaRight2.scrollableContentHeight) : Float) < weaRight2.scrollableMask.height) {
                         var scrollableContent7: h2d.Layers = weaRight2.scrollableContent;
-                        scrollableContent7.posChanged = true;
                         scrollableContent7.y = weaRight2.scrollableMask.height - weaRight2.scrollableContentHeight;
                     }
                 }
@@ -3422,17 +3394,14 @@ class DefaultPause extends Pause {
                 if ((((skillLeft2.scrollableMask == null ? false : skillLeft2.scrollableContentHeight > skillLeft2.scrollableMask.height)) : Bool)) {
                     var scrollableContent8: h2d.Layers = skillLeft2.scrollableContent;
                     var var1751: Float = scrollableContent8.y - Std.int(skillLeft2.get_pixelScale() * 5.0);
-                    scrollableContent8.posChanged = true;
                     scrollableContent8.y = var1751;
                     var scrollableContentY3: Float = skillLeft2.scrollableContent.y;
                     if (scrollableContentY3 > 0.0) {
                         var scrollableContent9: h2d.Layers = skillLeft2.scrollableContent;
-                        scrollableContent9.posChanged = true;
                         scrollableContent9.y = 0.0;
                     }
                     if (((skillLeft2.scrollableContent.y + skillLeft2.scrollableContentHeight) : Float) < skillLeft2.scrollableMask.height) {
                         var scrollableContent10: h2d.Layers = skillLeft2.scrollableContent;
-                        scrollableContent10.posChanged = true;
                         scrollableContent10.y = skillLeft2.scrollableMask.height - skillLeft2.scrollableContentHeight;
                     }
                 }
@@ -3440,17 +3409,14 @@ class DefaultPause extends Pause {
                 if ((((skillRight2.scrollableMask == null ? false : skillRight2.scrollableContentHeight > skillRight2.scrollableMask.height)) : Bool)) {
                     var scrollableContent11: h2d.Layers = skillRight2.scrollableContent;
                     var var1787: Float = scrollableContent11.y - Std.int(skillRight2.get_pixelScale() * 5.0);
-                    scrollableContent11.posChanged = true;
                     scrollableContent11.y = var1787;
                     var scrollableContentY4: Float = skillRight2.scrollableContent.y;
                     if (scrollableContentY4 > 0.0) {
                         var scrollableContent12: h2d.Layers = skillRight2.scrollableContent;
-                        scrollableContent12.posChanged = true;
                         scrollableContent12.y = 0.0;
                     }
                     if (((skillRight2.scrollableContent.y + skillRight2.scrollableContentHeight) : Float) < skillRight2.scrollableMask.height) {
                         var scrollableContent13: h2d.Layers = skillRight2.scrollableContent;
-                        scrollableContent13.posChanged = true;
                         scrollableContent13.y = skillRight2.scrollableMask.height - skillRight2.scrollableContentHeight;
                     }
                 }
@@ -3458,17 +3424,14 @@ class DefaultPause extends Pause {
                 if ((((amulet2.scrollableMask == null ? false : amulet2.scrollableContentHeight > amulet2.scrollableMask.height)) : Bool)) {
                     var scrollableContent14: h2d.Layers = amulet2.scrollableContent;
                     var var1823: Float = scrollableContent14.y - Std.int(amulet2.get_pixelScale() * 5.0);
-                    scrollableContent14.posChanged = true;
                     scrollableContent14.y = var1823;
                     var scrollableContentY5: Float = amulet2.scrollableContent.y;
                     if (scrollableContentY5 > 0.0) {
                         var scrollableContent15: h2d.Layers = amulet2.scrollableContent;
-                        scrollableContent15.posChanged = true;
                         scrollableContent15.y = 0.0;
                     }
                     if (((amulet2.scrollableContent.y + amulet2.scrollableContentHeight) : Float) < amulet2.scrollableMask.height) {
                         var scrollableContent16: h2d.Layers = amulet2.scrollableContent;
-                        scrollableContent16.posChanged = true;
                         scrollableContent16.y = amulet2.scrollableMask.height - amulet2.scrollableContentHeight;
                     }
                 }
@@ -3503,17 +3466,14 @@ class DefaultPause extends Pause {
                 if ((((weaLeft3.scrollableMask == null ? false : weaLeft3.scrollableContentHeight > weaLeft3.scrollableMask.height)) : Bool)) {
                     var scrollableContent17: h2d.Layers = weaLeft3.scrollableContent;
                     var var2234: Float = scrollableContent17.y + Std.int(weaLeft3.get_pixelScale() * 5.0);
-                    scrollableContent17.posChanged = true;
                     scrollableContent17.y = var2234;
                     var scrollableContentY6: Float = weaLeft3.scrollableContent.y;
                     if (scrollableContentY6 > 0.0) {
                         var scrollableContent18: h2d.Layers = weaLeft3.scrollableContent;
-                        scrollableContent18.posChanged = true;
                         scrollableContent18.y = 0.0;
                     }
                     if (((weaLeft3.scrollableContent.y + weaLeft3.scrollableContentHeight) : Float) < weaLeft3.scrollableMask.height) {
                         var scrollableContent19: h2d.Layers = weaLeft3.scrollableContent;
-                        scrollableContent19.posChanged = true;
                         scrollableContent19.y = weaLeft3.scrollableMask.height - weaLeft3.scrollableContentHeight;
                     }
                 }
@@ -3521,17 +3481,14 @@ class DefaultPause extends Pause {
                 if ((((weaRight3.scrollableMask == null ? false : weaRight3.scrollableContentHeight > weaRight3.scrollableMask.height)) : Bool)) {
                     var scrollableContent20: h2d.Layers = weaRight3.scrollableContent;
                     var var2270: Float = scrollableContent20.y + Std.int(weaRight3.get_pixelScale() * 5.0);
-                    scrollableContent20.posChanged = true;
                     scrollableContent20.y = var2270;
                     var scrollableContentY7: Float = weaRight3.scrollableContent.y;
                     if (scrollableContentY7 > 0.0) {
                         var scrollableContent21: h2d.Layers = weaRight3.scrollableContent;
-                        scrollableContent21.posChanged = true;
                         scrollableContent21.y = 0.0;
                     }
                     if (((weaRight3.scrollableContent.y + weaRight3.scrollableContentHeight) : Float) < weaRight3.scrollableMask.height) {
                         var scrollableContent22: h2d.Layers = weaRight3.scrollableContent;
-                        scrollableContent22.posChanged = true;
                         scrollableContent22.y = weaRight3.scrollableMask.height - weaRight3.scrollableContentHeight;
                     }
                 }
@@ -3539,17 +3496,14 @@ class DefaultPause extends Pause {
                 if ((((skillLeft3.scrollableMask == null ? false : skillLeft3.scrollableContentHeight > skillLeft3.scrollableMask.height)) : Bool)) {
                     var scrollableContent23: h2d.Layers = skillLeft3.scrollableContent;
                     var var2306: Float = scrollableContent23.y + Std.int(skillLeft3.get_pixelScale() * 5.0);
-                    scrollableContent23.posChanged = true;
                     scrollableContent23.y = var2306;
                     var scrollableContentY8: Float = skillLeft3.scrollableContent.y;
                     if (scrollableContentY8 > 0.0) {
                         var scrollableContent24: h2d.Layers = skillLeft3.scrollableContent;
-                        scrollableContent24.posChanged = true;
                         scrollableContent24.y = 0.0;
                     }
                     if (((skillLeft3.scrollableContent.y + skillLeft3.scrollableContentHeight) : Float) < skillLeft3.scrollableMask.height) {
                         var scrollableContent25: h2d.Layers = skillLeft3.scrollableContent;
-                        scrollableContent25.posChanged = true;
                         scrollableContent25.y = skillLeft3.scrollableMask.height - skillLeft3.scrollableContentHeight;
                     }
                 }
@@ -3557,17 +3511,14 @@ class DefaultPause extends Pause {
                 if ((((skillRight3.scrollableMask == null ? false : skillRight3.scrollableContentHeight > skillRight3.scrollableMask.height)) : Bool)) {
                     var scrollableContent26: h2d.Layers = skillRight3.scrollableContent;
                     var var2342: Float = scrollableContent26.y + Std.int(skillRight3.get_pixelScale() * 5.0);
-                    scrollableContent26.posChanged = true;
                     scrollableContent26.y = var2342;
                     var scrollableContentY9: Float = skillRight3.scrollableContent.y;
                     if (scrollableContentY9 > 0.0) {
                         var scrollableContent27: h2d.Layers = skillRight3.scrollableContent;
-                        scrollableContent27.posChanged = true;
                         scrollableContent27.y = 0.0;
                     }
                     if (((skillRight3.scrollableContent.y + skillRight3.scrollableContentHeight) : Float) < skillRight3.scrollableMask.height) {
                         var scrollableContent28: h2d.Layers = skillRight3.scrollableContent;
-                        scrollableContent28.posChanged = true;
                         scrollableContent28.y = skillRight3.scrollableMask.height - skillRight3.scrollableContentHeight;
                     }
                 }
@@ -3575,17 +3526,14 @@ class DefaultPause extends Pause {
                 if ((((amulet3.scrollableMask == null ? false : amulet3.scrollableContentHeight > amulet3.scrollableMask.height)) : Bool)) {
                     var scrollableContent29: h2d.Layers = amulet3.scrollableContent;
                     var var2378: Float = scrollableContent29.y + Std.int(amulet3.get_pixelScale() * 5.0);
-                    scrollableContent29.posChanged = true;
                     scrollableContent29.y = var2378;
                     var scrollableContentY10: Float = amulet3.scrollableContent.y;
                     if (scrollableContentY10 > 0.0) {
                         var scrollableContent30: h2d.Layers = amulet3.scrollableContent;
-                        scrollableContent30.posChanged = true;
                         scrollableContent30.y = 0.0;
                     }
                     if (((amulet3.scrollableContent.y + amulet3.scrollableContentHeight) : Float) < amulet3.scrollableMask.height) {
                         var scrollableContent31: h2d.Layers = amulet3.scrollableContent;
-                        scrollableContent31.posChanged = true;
                         scrollableContent31.y = amulet3.scrollableMask.height - amulet3.scrollableContentHeight;
                     }
                 }
@@ -3698,13 +3646,11 @@ class DefaultPause extends Pause {
                         var tw3: Tweenie = this.tw;
                         this.tw1 = tw3.create_(function(): Dynamic { return this.weaLeft.x; }, function(var1: Dynamic) {
                             var arg0WeaLeft: NewItemDesc = this.weaLeft;
-                            arg0WeaLeft.posChanged = true;
                             arg0WeaLeft.x = cast(var1, Float);
                         }, null, weaLeftX, null, 200.0);
                         var tw4: Tweenie = this.tw;
                         this.tw2 = tw4.create_(function(): Dynamic { return this.weaRight.x; }, function(var1: Dynamic) {
                             var arg0WeaRight: NewItemDesc = this.weaRight;
-                            arg0WeaRight.posChanged = true;
                             arg0WeaRight.x = cast(var1, Float);
                         }, null, weaRightX, null, 200.0);
                         pr.Game.ME.hero.inventory.swapWeapons();
@@ -3725,13 +3671,11 @@ class DefaultPause extends Pause {
                         var tw5: Tweenie = this.tw;
                         this.tw1 = tw5.create_(function(): Dynamic { return this.skillLeft.x; }, function(var1: Dynamic) {
                             var arg0SkillLeft: NewItemDesc = this.skillLeft;
-                            arg0SkillLeft.posChanged = true;
                             arg0SkillLeft.x = cast(var1, Float);
                         }, null, skillLeftX, null, 200.0);
                         var tw6: Tweenie = this.tw;
                         this.tw2 = tw6.create_(function(): Dynamic { return this.skillRight.x; }, function(var1: Dynamic) {
                             var arg0SkillRight: NewItemDesc = this.skillRight;
-                            arg0SkillRight.posChanged = true;
                             arg0SkillRight.x = cast(var1, Float);
                         }, null, skillRightX, null, 200.0);
                         pr.Game.ME.hero.inventory.swapSkills();

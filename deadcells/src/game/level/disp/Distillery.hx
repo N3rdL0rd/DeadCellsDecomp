@@ -77,7 +77,7 @@ class Distillery extends BiomeDisp {
         this.fxTorch = "fxTorchBlue";
         this.junkDecoFlags = 262144;
         this.pshhtMachines = ([] : Array<{ var r: Float; var x: Float; var y: Float; }>);
-        var ctx: h2d.Object<Dynamic> = new h2d.Object<Dynamic>(null);
+        var ctx: h2d.Object = new h2d.Object(null);
         this.level.scroller.addChildAt(ctx, Const.DP_ROOM_WALLS_BG);
         var assetsFxDisplace: SpriteLib = Assets.fxDisplace;
         if (assetsFxDisplace.pages.length > 1) {
@@ -95,7 +95,7 @@ class Distillery extends BiomeDisp {
         this.sbEmberFx.hasRotationScale = true;
         this.sbEmberFx.smooth = true;
         this.sbEmberFx.blendMode = h2d.BlendMode.Add;
-        ctx = new h2d.Object<Dynamic>(null);
+        ctx = new h2d.Object(null);
         this.level.scroller.addChildAt(ctx, Const.DP_ROOM_BACK_FX);
         var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
         if (fxLevelCandle != null) {
@@ -1126,9 +1126,7 @@ class Distillery extends BiomeDisp {
         var pwidth: Int = width * 24;
         var pheight: Int = height * 24;
         var bgAddMask: h2d.Mask = new h2d.Mask(pwidth, pheight, null);
-        bgAddMask.posChanged = true;
         bgAddMask.x = px;
-        bgAddMask.posChanged = true;
         bgAddMask.y = py;
         var assetsFx: SpriteLib = Assets.fx;
         if (assetsFx.pages.length > 1) {
@@ -1137,9 +1135,7 @@ class Distillery extends BiomeDisp {
         var hSpriteBatch: HSpriteBatch = new HSpriteBatch(assetsFx.pages[0], bgAddMask);
         hSpriteBatch.hasRotationScale = true;
         hSpriteBatch.blendMode = h2d.BlendMode.Add;
-        hSpriteBatch.posChanged = true;
         hSpriteBatch.x = -px;
-        hSpriteBatch.posChanged = true;
         hSpriteBatch.y = -py;
         this.level.scroller.addChildAt(bgAddMask, Const.DP_BACKGROUND);
         var addColor: Int = -15033612;

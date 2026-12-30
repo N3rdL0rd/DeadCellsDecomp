@@ -11,12 +11,9 @@ import libs.heaps.slib.SpritePivot;
 
 class SkulTomb extends en.Interactive {
     public static var __eclids: Array<Int> = [14789, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.SkulTomb);
-
-    public var isBreak: Bool;
+    @:s public var isBreak: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.isBreak = false;
         super(lvl, x, y);
         this.xr = 0.2 + Math.random() * 0.6000000000000001;
         this.frict = 0.7;
@@ -106,38 +103,4 @@ class SkulTomb extends en.Interactive {
         return en.inter.SkulTomb.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.SkulTomb.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isBreak ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isBreak");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.SkulTomb.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.isBreak = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isBreak = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

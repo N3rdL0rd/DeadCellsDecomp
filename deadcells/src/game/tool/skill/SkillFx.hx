@@ -5,7 +5,7 @@ import libs.heaps.HParticle;
 
 class SkillFx extends tool.skill.SkillEvent {
     public var id: String;
-    public var allocMode: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; };
+    public var allocMode: { var icon: Rows.ItemRowIcon; var id: String; };
     public var innerColor: Null<Int>;
     public var outerColor: Null<Int>;
     public var offsetX: Float;
@@ -20,7 +20,7 @@ class SkillFx extends tool.skill.SkillEvent {
     public var particle: HParticle;
     public var dir: Int;
 
-    public function new(id: String, skill: tool.skill.Skill, startFrame: Int, customId: String, trigger: { var desc: String; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }, minMaxRatio: { var x: Float; var y: Float; }) {
+    public function new(id: String, skill: tool.skill.Skill, startFrame: Int, customId: String, trigger: { var desc: String; var icon: Rows.ItemRowIcon; var id: String; }, minMaxRatio: { var x: Float; var y: Float; }) {
         this.alpha = 1.0;
         this.speed = 1.0;
         this.scaleY = 1.0;
@@ -41,7 +41,7 @@ class SkillFx extends tool.skill.SkillEvent {
         return (skillOwner.cy + skillOwner.yr) * 24.0 + this.offsetY;
     }
 
-    public function setVisual(allocMode: { var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; }, innerColor: Null<Int>, outerColor: Null<Int>, alpha: Float = 1.0): Void {
+    public function setVisual(allocMode: { var icon: Rows.ItemRowIcon; var id: String; }, innerColor: Null<Int>, outerColor: Null<Int>, alpha: Float = 1.0): Void {
         if (allocMode == null) {
             allocMode = Data.fxAllocMode.byId.get("Add");
         }
@@ -89,7 +89,7 @@ class SkillFx extends tool.skill.SkillEvent {
 
     public override function trigger(overrideDir: Null<Int>): Void {
         var var2: Int = (overrideDir != null ? cast(overrideDir, Int) : this.skill.owner.dir);
-        this.dir = var2;
+        @:bypassAccessor this.dir = var2;
         this.playFx();
     }
 

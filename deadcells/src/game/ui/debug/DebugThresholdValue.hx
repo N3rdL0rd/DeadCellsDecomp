@@ -13,9 +13,9 @@ class DebugThresholdValueText {
     public var value: Int;
     public var color: Int;
 
-    public function new(font: h2d.Font, colorByThreshold: haxe.ds.IntMap<Int>, prefix: String, suffix: String, parent: h2d.Object<Dynamic>) {
+    public function new(font: h2d.Font, colorByThreshold: haxe.ds.IntMap<Int>, prefix: String, suffix: String, parent: h2d.Object) {
         this.root = new h2d.Flow(parent);
-        this.root.set_verticalAlign(h2d.FlowAlign.Top);
+        this.root.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         this.root.set_verticalSpacing(6);
         this.root.set_paddingTop(2);
         this.root.set_paddingRight(2);

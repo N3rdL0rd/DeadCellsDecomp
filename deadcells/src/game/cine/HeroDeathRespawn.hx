@@ -98,7 +98,7 @@ class HeroDeathRespawn extends GameCinematic {
             if (corpse2.onDirChange != null && corpse2.dir != var220) {
                 corpse2.onDirChange(var220);
             }
-            corpse2.dir = var220;
+            @:bypassAccessor corpse2.dir = var220;
             this.attacker.setSpriteParent(this.containerBack);
         }
         var assetsFx: SpriteLib = Assets.fx;
@@ -270,28 +270,20 @@ class HeroDeathRespawn extends GameCinematic {
     public override function postUpdate(): Void {
         super.postUpdate();
         var maskBack2: h2d.Bitmap = this.maskBack;
-        maskBack2.posChanged = true;
         maskBack2.scaleX = pr.Game.ME.curLevel.viewport.wid + 10;
         var maskBack3: h2d.Bitmap = this.maskBack;
-        maskBack3.posChanged = true;
         maskBack3.scaleY = pr.Game.ME.curLevel.viewport.hei + 10;
         var maskBack4: h2d.Bitmap = this.maskBack;
-        maskBack4.posChanged = true;
         maskBack4.x = pr.Game.ME.curLevel.viewport.x - this.maskBack.scaleX * 0.5;
         var maskBack5: h2d.Bitmap = this.maskBack;
-        maskBack5.posChanged = true;
         maskBack5.y = pr.Game.ME.curLevel.viewport.y - this.maskBack.scaleY * 0.5;
         var maskFront2: h2d.Bitmap = this.maskFront;
-        maskFront2.posChanged = true;
         maskFront2.scaleX = pr.Game.ME.curLevel.viewport.wid + 10;
         var maskFront3: h2d.Bitmap = this.maskFront;
-        maskFront3.posChanged = true;
         maskFront3.scaleY = pr.Game.ME.curLevel.viewport.hei + 10;
         var maskFront4: h2d.Bitmap = this.maskFront;
-        maskFront4.posChanged = true;
         maskFront4.x = pr.Game.ME.curLevel.viewport.x - this.maskFront.scaleX * 0.5;
         var maskFront5: h2d.Bitmap = this.maskFront;
-        maskFront5.posChanged = true;
         maskFront5.y = pr.Game.ME.curLevel.viewport.y - this.maskFront.scaleY * 0.5;
     }
 

@@ -1,5 +1,8 @@
 _base.hxml
 -D windowSize=1280x720
+-lib hlsdl
+-lib hlopenal
 -hl bin/hlboot.dat
--dce no
---macro include('', true, null, ['src/game', 'src/vendor'])
+-dce full
+--macro GameSetup.run(['src/game'])
+--macro include('', true, null, ['src/game'])

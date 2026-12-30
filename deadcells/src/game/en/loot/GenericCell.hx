@@ -16,18 +16,16 @@ class GenericCell extends en.Loot {
     }
     public static var __eclids: Array<Int> = [58390, 35645, 38538];
 
-    public var stuckToHead: Bool;
-    public var scale: Float;
+    @:s public var stuckToHead: Bool = false;
+    @:s public var scale: Float = 1.0;
     public var cell: UpgradeCell;
     public var smokeColor: Int;
-    public var hasLight: Bool;
-    public var disableStats: Bool;
-    public var value: Int;
-    public var colorOverride: Null<Int>;
+    @:s public var hasLight: Bool;
+    @:s public var disableStats: Bool;
+    @:s public var value: Int;
+    @:s public var colorOverride: Null<Int>;
 
     public function new(lvl: pr.Level, x: Int, y: Int, hasLight: Bool = true, scale: Float = 1.0, colorOverride: Null<Int>) {
-        this.scale = 1.0;
-        this.stuckToHead = false;
         super(lvl, x, y);
         if (hasLight && (pr.Level.inlineL41(this._level.entitiesByClass, 58390) : Array<Entity>).length > 3) {
             hasLight = false;
@@ -47,7 +45,7 @@ class GenericCell extends en.Loot {
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;
         }
-        this.floating = false;
+        @:bypassAccessor this.floating = false;
         this.activationPriority = 10.0;
         this.magnetMaxDurationS = 1.0;
         this.gravity = 0.065 * (0.8 + Math.random() * 0.3999999999999999);
@@ -66,8 +64,6 @@ class GenericCell extends en.Loot {
             }
         }
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.loot.GenericCell);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -257,18 +253,14 @@ class GenericCell extends en.Loot {
         if (!this.magneting) {
             var spr2: HSprite = this.spr;
             var var33: Float = spr2.x + Math.cos(this.__uid + pr.Game.ME.ftime * 0.01) * 2.0;
-            spr2.posChanged = true;
             spr2.x = var33;
             var spr3: HSprite = this.spr;
             var var49: Float = spr3.y - (3.0 + Math.sin(this.__uid + pr.Game.ME.ftime * 0.04) * 3.0);
-            spr3.posChanged = true;
             spr3.y = var49;
         }
         var cell2: UpgradeCell = this.cell;
-        cell2.posChanged = true;
         cell2.x = this.spr.x;
         var cell3: UpgradeCell = this.cell;
-        cell3.posChanged = true;
         cell3.y = this.spr.y - this.hei * 0.5;
         if (!this.cd._hasSetF(417333248, 0.06 * this.cd.baseFps, false)) {
             var var89: Float = this.dx + this.bdx;
@@ -281,180 +273,4 @@ class GenericCell extends en.Loot {
         return en.loot.GenericCell.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.loot.GenericCell.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.stuckToHead ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var scale2: Float = this.scale;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), scale2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, scale2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var var44: Int = (this.hasLight ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out4.b);
-        var pos3: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos3 + 1;
-        b3[pos3] = var44;
-        var var54: Int = (this.disableStats ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out5.b);
-        var pos4: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos4 + 1;
-        b4[pos4] = var54;
-        var value2: Int = this.value;
-        if (value2 >= 0 && value2 < 128) {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = value2;
-        } else {
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out7.b);
-            var pos6: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos6 + 1;
-            b6[pos6] = 128;
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                (@:privateAccess out8.__expand(0));
-            }
-            (@:privateAccess out8.b).setI32((@:privateAccess out8.pos), value2);
-            @:privateAccess out8.pos += 4;
-        }
-        if (this.colorOverride == null) {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out9.b);
-            var pos7: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos7 + 1;
-            b7[pos7] = 0;
-        } else {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out10.b);
-            var pos8: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos8 + 1;
-            b8[pos8] = 1;
-            var colorOverride2: Int = cast(this.colorOverride, Int);
-            if (colorOverride2 >= 0 && colorOverride2 < 128) {
-                var out11: haxe.io.BytesBuffer;
-                out11 = __ctx.out;
-                if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                    (@:privateAccess out11.__expand(0));
-                }
-                var b9: hl.Bytes;
-                b9 = (@:privateAccess out11.b);
-                var pos9: Int;
-                pos9 = (@:privateAccess out11.pos);
-                @:privateAccess out11.pos = pos9 + 1;
-                b9[pos9] = colorOverride2;
-            } else {
-                var out12: haxe.io.BytesBuffer;
-                out12 = __ctx.out;
-                if ((@:privateAccess out12.pos) == (@:privateAccess out12.size)) {
-                    (@:privateAccess out12.__expand(0));
-                }
-                var b10: hl.Bytes;
-                b10 = (@:privateAccess out12.b);
-                var pos10: Int;
-                pos10 = (@:privateAccess out12.pos);
-                @:privateAccess out12.pos = pos10 + 1;
-                b10[pos10] = 128;
-                var out13: haxe.io.BytesBuffer;
-                out13 = __ctx.out;
-                if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-                    (@:privateAccess out13.__expand(0));
-                }
-                (@:privateAccess out13.b).setI32((@:privateAccess out13.pos), colorOverride2);
-                @:privateAccess out13.pos += 4;
-            }
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("stuckToHead");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("scale");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("hasLight");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("disableStats");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("value");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("colorOverride");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.loot.GenericCell.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.stuckToHead = false;
-        this.scale = 1.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.stuckToHead = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.scale = float;
-        this.hasLight = __ctx.input.get(__ctx.inPos++) != 0;
-        this.disableStats = __ctx.input.get(__ctx.inPos++) != 0;
-        var var37: Int = __ctx.input.get(__ctx.inPos++);
-        if (var37 == 128) {
-            var37 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.value = var37;
-        var get2: Int = __ctx.input.get(__ctx.inPos++);
-        if (get2 == 0) {
-            this.colorOverride = null;
-        } else {
-            var var54: Int = __ctx.input.get(__ctx.inPos++);
-            if (var54 == 128) {
-                var54 = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            this.colorOverride = var54;
-        }
-    }
 }

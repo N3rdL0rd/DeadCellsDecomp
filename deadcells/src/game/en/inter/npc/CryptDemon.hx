@@ -13,20 +13,18 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 import shader.GlowKey;
 class CryptDemon extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.CryptDemon);
-    public static var __eclids: Array<Int> = [28251, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [28251, 151, 47977, 38538];
 
-    public var headFlip: Bool;
+    public var headFlip: Bool = false;
     public var rimLight: HSprite;
     public var flame: HSprite;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.headFlip = false;
         super(lvl, NpcId.CryptDemon);
         if (this.onDirChange != null && this.dir != -1) {
             this.onDirChange(-1);
         }
-        this.dir = -1;
+        @:bypassAccessor this.dir = -1;
         this.hei = 100.80000000000001;
         super.autoPlace(r, null, null);
     }
@@ -62,7 +60,7 @@ class CryptDemon extends en.inter.Npc {
         this.spr.get_anim().onEnterFrame = function(f: Int) {
             this.rimLight.set(null, this.headFlip ? "cryptDemonRimLightFlip" : "cryptDemonRimLight", f);
         };
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         var flame: HSprite = new HSprite(Assets.lib.get("atlas/cryptDemon.atlas"), "cryptDemonWillo", 0, null);
         if (__dcNp != null) {
@@ -121,7 +119,7 @@ class CryptDemon extends en.inter.Npc {
     public override function onActivate(by: en.Hero, lp: Bool): Void {
         var self = this;
         var cd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         var var20: Float;
         super.onActivate(by, lp);
         if (this.cd.fastCheck.exists(878706688)) {
@@ -191,7 +189,7 @@ class CryptDemon extends en.inter.Npc {
         if (arg0H.onDirChange != null && arg0H.dir != var8) {
             arg0H.onDirChange(var8);
         }
-        arg0H.dir = var8;
+        @:bypassAccessor arg0H.dir = var8;
     }, 0, null);
             gc.cm.__add(function() {}, 200, null);
             gc.cm.__add(function() { self.h.spr.get_anim().play("remain", null, null); }, 0, null);
@@ -214,7 +212,7 @@ class CryptDemon extends en.inter.Npc {
         if (arg0H.onDirChange != null && arg0H.dir != var8) {
             arg0H.onDirChange(var8);
         }
-        arg0H.dir = var8;
+        @:bypassAccessor arg0H.dir = var8;
     }, 0, null);
             gc.cm.__add(function() { self.h.spr.get_anim().play("yes", null, null); }, 0, null);
             gc.cm.__add(function() {}, 1200, null);
@@ -256,27 +254,16 @@ class CryptDemon extends en.inter.Npc {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.scaleX *= -1.0;
         var flame2: HSprite = this.flame;
-        flame2.posChanged = true;
-        var var22: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        flame2.x = var22;
-        flame2.posChanged = true;
-        var var30: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        flame2.y = var30 - 2.0;
+        flame2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        flame2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 2.0;
         var flame3: HSprite = this.flame;
-        flame3.posChanged = true;
         flame3.scaleX = this.spr.scaleX;
         var rimLight2: HSprite = this.rimLight;
-        rimLight2.posChanged = true;
-        var var46: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        rimLight2.x = var46;
-        rimLight2.posChanged = true;
-        var var55: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        rimLight2.y = var55;
+        rimLight2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        rimLight2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var rimLight3: HSprite = this.rimLight;
-        rimLight3.posChanged = true;
         rimLight3.scaleX = this.spr.scaleX;
         this.rimLight.blendMode = h2d.BlendMode.Add;
         var var78: Float = 0.3 * Math.cos(pr.Game.ME.ftime * 0.1) * Math.sin(2.0 + pr.Game.ME.ftime * 0.3);
@@ -756,92 +743,79 @@ class CryptDemon extends en.inter.Npc {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.inter.npc.CryptDemon.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.headFlip = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.CryptDemon.__eclids;
     }
 
-    public static function __anon_25503(): Void {
+    @:generated public static function __anon_25503(): Void {
     }
 
-    public static function __anon_25504(): Void {
+    @:generated public static function __anon_25504(): Void {
     }
 
-    public static function __anon_25506(): Void {
+    @:generated public static function __anon_25506(): Void {
     }
 
-    public static function __anon_25508(): Void {
+    @:generated public static function __anon_25508(): Void {
     }
 
-    public static function __anon_25511(): Void {
+    @:generated public static function __anon_25511(): Void {
     }
 
-    public static function __anon_25513(): Void {
+    @:generated public static function __anon_25513(): Void {
     }
 
-    public static function __anon_25515(): Void {
+    @:generated public static function __anon_25515(): Void {
     }
 
-    public static function __anon_25517(): Void {
+    @:generated public static function __anon_25517(): Void {
     }
 
-    public static function __anon_25519(): Void {
+    @:generated public static function __anon_25519(): Void {
     }
 
-    public static function __anon_25521(): Void {
+    @:generated public static function __anon_25521(): Void {
     }
 
-    public static function __anon_25523(): Void {
+    @:generated public static function __anon_25523(): Void {
     }
 
-    public static function __anon_25525(): Void {
+    @:generated public static function __anon_25525(): Void {
     }
 
-    public static function __anon_25527(): Void {
+    @:generated public static function __anon_25527(): Void {
     }
 
-    public static function __anon_25529(): Void {
+    @:generated public static function __anon_25529(): Void {
     }
 
-    public static function __anon_25532(): Void {
+    @:generated public static function __anon_25532(): Void {
     }
 
-    public static function __anon_25535(): Void {
+    @:generated public static function __anon_25535(): Void {
     }
 
-    public static function __anon_25537(): Void {
+    @:generated public static function __anon_25537(): Void {
     }
 
-    public static function __anon_25539(): Void {
+    @:generated public static function __anon_25539(): Void {
     }
 
-    public static function __anon_25541(): Void {
+    @:generated public static function __anon_25541(): Void {
     }
 
-    public static function __anon_25545(): Void {
+    @:generated public static function __anon_25545(): Void {
     }
 
-    public static function __anon_25547(): Void {
+    @:generated public static function __anon_25547(): Void {
     }
 
-    public static function __anon_25549(): Void {
+    @:generated public static function __anon_25549(): Void {
     }
 
-    public static function __anon_25552(): Void {
+    @:generated public static function __anon_25552(): Void {
     }
 
-    public static function __anon_25554(): Void {
+    @:generated public static function __anon_25554(): Void {
     }
 }

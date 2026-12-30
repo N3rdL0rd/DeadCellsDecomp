@@ -18,7 +18,7 @@ class DLCPUnlock extends GameCinematic {
         if (arg0Hero.onDirChange != null && arg0Hero.dir != -1) {
             arg0Hero.onDirChange(-1);
         }
-        arg0Hero.dir = -1;
+        @:bypassAccessor arg0Hero.dir = -1;
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
@@ -31,7 +31,7 @@ class DLCPUnlock extends GameCinematic {
         this.hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame();
     }, 0, null);
         this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var heroCd: tool.Cooldown = this.hero.cd;
         heroCd._setF(1033895936, 4.0 * this.hero.cd.baseFps, false);
     }, 0, null);
@@ -72,7 +72,7 @@ class DLCPUnlock extends GameCinematic {
         if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
             arg0Hero.onDirChange(1);
         }
-        arg0Hero.dir = 1;
+        @:bypassAccessor arg0Hero.dir = 1;
     }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(6.0, 6.0, 1.5);
@@ -172,7 +172,7 @@ class DLCPUnlock extends GameCinematic {
         if (arg0Hero.onDirChange != null && arg0Hero.dir != -1) {
             arg0Hero.onDirChange(-1);
         }
-        arg0Hero.dir = -1;
+        @:bypassAccessor arg0Hero.dir = -1;
     }, 0, null);
         this.cm.__add(function(): Void {
 
@@ -183,7 +183,7 @@ class DLCPUnlock extends GameCinematic {
         if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
             arg0Hero.onDirChange(1);
         }
-        arg0Hero.dir = 1;
+        @:bypassAccessor arg0Hero.dir = 1;
     }, 0, null);
         this.cm.__add(function(): Void {
 

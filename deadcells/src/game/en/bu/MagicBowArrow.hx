@@ -9,16 +9,15 @@ class MagicBowArrow extends en.Bullet {
     }
     public static var __eclids: Array<Int> = [11010, 1428, 38538];
 
-    public var target: Entity;
-    public var speed: Float;
-    public var currAng: Float;
-    public var homingRange: Float;
-    public var startHomingDist: Float;
-    public var homingAngleThreshold: Float;
-    public var distanceCheckPassed: Bool;
+    @:s public var target: Entity;
+    @:s public var speed: Float;
+    @:s public var currAng: Float;
+    @:s public var homingRange: Float;
+    @:s public var startHomingDist: Float;
+    @:s public var homingAngleThreshold: Float;
+    @:s public var distanceCheckPassed: Bool = false;
 
     public function new(from: Entity, atk: tool.atk.AttackData, ang: Float, range: Float, dist: Float, homingAng: Float, spd: Null<Float> = 1.0) {
-        this.distanceCheckPassed = false;
         super(from, atk, ang, spd, null);
         this.speed = cast(spd, Float);
         this.currAng = ang;
@@ -26,8 +25,6 @@ class MagicBowArrow extends en.Bullet {
         this.startHomingDist = dist;
         this.homingAngleThreshold = homingAng;
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.MagicBowArrow);
 
     public override function initOrigin(x: Float, y: Float): Void {
         super.initOrigin(x, y);
@@ -37,7 +34,7 @@ class MagicBowArrow extends en.Bullet {
         if (this.onDirChange != null && this.dir != var17) {
             this.onDirChange(var17);
         }
-        this.dir = var17;
+        @:bypassAccessor this.dir = var17;
         if (this.dx != 0.0 || this.dy != 0.0) {
             this.currAng = Math.atan2(this.dy, this.dx);
         }
@@ -653,135 +650,6 @@ class MagicBowArrow extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.MagicBowArrow.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.MagicBowArrow.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.target);
-        var speed2: Float = this.speed;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), speed2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, speed2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var currAng2: Float = this.currAng;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), currAng2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, currAng2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var homingRange2: Float = this.homingRange;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), homingRange2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, homingRange2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var startHomingDist2: Float = this.startHomingDist;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), startHomingDist2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, startHomingDist2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        var homingAngleThreshold2: Float = this.homingAngleThreshold;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), homingAngleThreshold2);
-        } else {
-            var bytesAlignBuffer5: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer5.setF32(0, homingAngleThreshold2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-        var var141: Int = (this.distanceCheckPassed ? 1 : 0);
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-            (@:privateAccess out7.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out7.b);
-        var pos2: Int = (@:privateAccess out7.pos);
-        @:privateAccess out7.pos = pos2 + 1;
-        b2[pos2] = var141;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("target");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("Entity"));
-        schema.fieldsNames.push("speed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("currAng");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("homingRange");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("startHomingDist");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("homingAngleThreshold");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("distanceCheckPassed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.bu.MagicBowArrow.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.distanceCheckPassed = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.target = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.speed = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.currAng = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.homingRange = float3;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.startHomingDist = float4;
-        var float5: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.homingAngleThreshold = float5;
-        this.distanceCheckPassed = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override dynamic function onReachMaxDist(): Void {

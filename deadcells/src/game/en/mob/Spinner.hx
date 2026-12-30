@@ -9,10 +9,8 @@ import libs.heaps.slib.HSprite;
 import tool.Cooldown.__ClosureCtx_14171;
 class Spinner extends en.Mob {
     public static var __eclids: Array<Int> = [52410, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Spinner);
-
     public var hitArea: tool.Area;
-    public var spin: Float;
+    @:s public var spin: Float;
     public var spinning: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
@@ -25,7 +23,7 @@ class Spinner extends en.Mob {
         }
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Spinner {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Spinner {
         var e: en.mob.Spinner = new en.mob.Spinner(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -38,9 +36,7 @@ class Spinner extends en.Mob {
         super.initSprite(get2, null, 0.5, 0.5, null, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/spinner_n.png", hxd.res.Image) : hxd.res.Image)));
         var spr2: HSprite = this.spr;
         var var32: Float = 0.9 + Math.random() * 0.09999999999999998;
-        spr2.posChanged = true;
         spr2.scaleX = var32;
-        spr2.posChanged = true;
         spr2.scaleY = var32;
         this.spr.get_anim().registerStateAnim("stun", 10, null, function(): Bool {
         if (this.cd != null && this.cd.fastCheck.exists(46137344)) {
@@ -253,7 +249,7 @@ class Spinner extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("spin");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("spin");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(9.0, 2.0, null, null, null);
         atk.dynOnChargeStart = () -> {
@@ -264,10 +260,10 @@ class Spinner extends en.Mob {
     };
         atk.dynOnExecute = function(__lam0: Float): Void {
             this.cd._setF(-2088763392, (cast(inf.props.duration, Float) + 0.01) * this.cd.baseFps, false);
-            var get2: tool.Cooldown.CdInst = this.cd.fastCheck.get(-2088763392);
+            var get2: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(-2088763392);
             this.setAffectS(6, (get2 == null ? 0.0 : get2.frames) / this.cd.baseFps);
             this.spr.get_anim().play("atk", null, null).loop(null);
-            var get3: tool.Cooldown.CdInst = this.cd.fastCheck.get(-2088763392);
+            var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(-2088763392);
             this.lockAiS((get3 == null ? 0.0 : get3.frames) / this.cd.baseFps + 0.2);
             this.spinning = true;
             atk.playReleaseSfx(1.0, this.isSpinning, false, 0.5, null);
@@ -281,7 +277,6 @@ class Spinner extends en.Mob {
         if (this.cd.fastCheck.exists(-2088763392)) {
             var spr2: HSprite = this.spr;
             var var25: Float = Math.sin(this.spin * 0.6) * this.sprScaleX;
-            spr2.posChanged = true;
             spr2.scaleX = var25;
             this.spin += super.get_tmod();
             if (!this.cd._hasSetF(1375731712, 0.06 * this.cd.baseFps, false)) {
@@ -326,7 +321,7 @@ class Spinner extends en.Mob {
         var self: en.mob.Spinner = this;
         if (this.cd.fastCheck.exists(-2088763392) && !this.cd.fastCheck.exists(-2086666240) && !super.isUnconscious()) {
             if (this.affects[23].length <= 0) {
-                var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+                var inf: Rows.MobSkillRow;
                 inf = super.getOldSkillInfos("spin");
                 var cd2: tool.Cooldown;
                 cd2 = this.cd;
@@ -357,7 +352,7 @@ class Spinner extends en.Mob {
                     if (self.onDirChange != null && self.dir != var107) {
                         self.onDirChange(var107);
                     }
-                    self.dir = var107;
+                    @:bypassAccessor self.dir = var107;
                 }
                 var var117: Float;
                 var117 = this.dir * cast(inf.props.bump, Float) * super.getMoveSpeedMul();
@@ -656,48 +651,12 @@ class Spinner extends en.Mob {
         return en.mob.Spinner.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Spinner.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var spin2: Float = this.spin;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), spin2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, spin2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("spin");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Spinner.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.spin = float;
-    }
-
-    public static function __anon_28789(inf: __ClosureCtx_14171, atk: Float): Void {
+    @:generated public static function __anon_28789(inf: __ClosureCtx_14171, atk: Float): Void {
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd;
         var var5: Float = cast((switch (inf) { case __ClosureCtx_14171.Ctx(__param, _, _): __param; }).props.duration, Float) + 0.01;
         var5 *= (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.baseFps;
         cd2._setF(-2088763392, var5, false);
-        var get3: tool.Cooldown.CdInst = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.fastCheck.get(-2088763392);
+        var get3: tool.Cooldown.ToolCdInst = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.fastCheck.get(-2088763392);
         var var52: en.mob.Spinner = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; });
         if (get3 == null) {
             var5 = 0.0;
@@ -707,7 +666,7 @@ class Spinner extends en.Mob {
         var5 /= (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.baseFps;
         var52.setAffectS(6, var5);
         (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).spr.get_anim().play("atk", null, null).loop(null);
-        var get4: tool.Cooldown.CdInst = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.fastCheck.get(-2088763392);
+        var get4: tool.Cooldown.ToolCdInst = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; }).cd.fastCheck.get(-2088763392);
         var var67: en.mob.Spinner = (switch (inf) { case __ClosureCtx_14171.Ctx(_, _, __param): __param; });
         if (get4 == null) {
             var5 = 0.0;

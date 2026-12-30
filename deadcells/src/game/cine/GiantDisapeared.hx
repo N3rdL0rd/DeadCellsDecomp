@@ -19,7 +19,7 @@ class GiantDisapeared extends GameCinematic {
         if (arg0Hero.onDirChange != null && arg0Hero.dir != -1) {
             arg0Hero.onDirChange(-1);
         }
-        arg0Hero.dir = -1;
+        @:bypassAccessor arg0Hero.dir = -1;
     }, 0, null);
         this.cm.__add(function(): Void {
 

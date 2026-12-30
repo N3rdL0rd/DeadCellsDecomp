@@ -14,8 +14,8 @@ class UIBox extends h2d.Layers {
     public var padV: Int;
     public var borderW: Int;
     public var borderH: Int;
-    public var sg: h2d.TileGroup.ScaleGrid;
-    public var secondarySg: h2d.TileGroup.ScaleGrid;
+    public var sg: h2d.ScaleGrid;
+    public var secondarySg: h2d.ScaleGrid;
     public var colorBG: Int;
     public var bg: h2d.Graphics;
     public var bgDuo: h2d.Graphics;
@@ -26,9 +26,7 @@ class UIBox extends h2d.Layers {
     public function new(idTile: String, wid: Float, hei: Float, padH: Int, padV: Int) {
         super(null);
         var pixelScale: Float = this.get_pixelScale();
-        this.posChanged = true;
         this.scaleX = pixelScale;
-        this.posChanged = true;
         this.scaleY = pixelScale;
         this.isAdjusted = false;
         this.padH = padH;
@@ -79,7 +77,7 @@ class UIBox extends h2d.Layers {
             var145 = Std.int(this.get_pixelScale() * var148);
         }
         this.hei = var145;
-        this.sg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile(idTile), this.borderW, this.borderH, null);
+        this.sg = new h2d.ScaleGrid(Assets.ui.getTile(idTile), this.borderW, this.borderH, null);
         this.sg.set_width(Std.int(this.wid / this.get_pixelScale() + 2 * padH));
         this.sg.set_height(Std.int(this.hei / this.get_pixelScale() + 2 * padV));
         super.addChildAt(this.sg, 2);
@@ -195,7 +193,7 @@ class UIBox extends h2d.Layers {
             default:
                 throw "You forget to set BorderW & BorderH in UIBox for " + idTile;
         }
-        this.secondarySg = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile(idTile), borderW, borderH, null);
+        this.secondarySg = new h2d.ScaleGrid(Assets.ui.getTile(idTile), borderW, borderH, null);
         this.secondarySg.set_width(Std.int(this.wid / this.get_pixelScale() + 2 * this.padH));
         this.secondarySg.set_height(Std.int(this.hei / this.get_pixelScale() + 2 * this.padV));
         super.addChildAt(this.secondarySg, 3);
@@ -205,9 +203,7 @@ class UIBox extends h2d.Layers {
         this.isAdjusted = true;
         var var12: Float = -Std.int(this.padH * this.get_pixelScale());
         var var16: Int = Std.int(this.padV * this.get_pixelScale());
-        this.posChanged = true;
         this.x = var12;
-        this.posChanged = true;
         this.y = -var16;
     }
 
@@ -230,9 +226,7 @@ class UIBox extends h2d.Layers {
         this.bg.beginFill(colBG, alpha);
         this.bg.drawRect(0.0, 0.0, this.sg.width - 4, this.sg.height - 4);
         var bg2: h2d.Graphics = this.bg;
-        bg2.posChanged = true;
         bg2.x = 2.0;
-        bg2.posChanged = true;
         bg2.y = 2.0;
     }
 
@@ -254,9 +248,7 @@ class UIBox extends h2d.Layers {
         if (this.bgDuo == null) {
             this.bgDuo = new h2d.Graphics(null);
             var bgDuo2: h2d.Graphics = this.bgDuo;
-            bgDuo2.posChanged = true;
             bgDuo2.x = 2.0;
-            bgDuo2.posChanged = true;
             bgDuo2.y = 2.0;
             super.addChildAt(this.bgDuo, 0);
         }
@@ -280,7 +272,7 @@ class UIBox extends h2d.Layers {
         var var9: Null<Float> = cast 1;
         var var10: Null<Float> = cast 1;
         var zzSmooth0: Null<Bool> = null;
-        var maskLogo2: h2d.Object<Dynamic> = this.maskLogo;
+        var maskLogo2: h2d.Object = this.maskLogo;
         if (var10 == null) {
             var10 = 0.0;
         }
@@ -304,9 +296,7 @@ class UIBox extends h2d.Layers {
         }
         this.logoDC = hSprite;
         var logoDC2: HSprite = this.logoDC;
-        logoDC2.posChanged = true;
         logoDC2.x = this.sg.width - 2;
-        logoDC2.posChanged = true;
         logoDC2.y = this.sg.height - 2;
     }
 
@@ -344,9 +334,7 @@ class UIBox extends h2d.Layers {
             this.maskLogo.width = this.sg.width;
             this.maskLogo.height = this.sg.height;
             var logoDC2: HSprite = this.logoDC;
-            logoDC2.posChanged = true;
             logoDC2.x = this.sg.width - 2;
-            logoDC2.posChanged = true;
             logoDC2.y = this.sg.height - 2;
         }
         if (this.bgDuo != null) {
@@ -359,21 +347,19 @@ class UIBox extends h2d.Layers {
             this.adjust();
         }
         var pixelScale: Float = this.get_pixelScale();
-        this.posChanged = true;
         this.scaleX = pixelScale;
-        this.posChanged = true;
         this.scaleY = pixelScale;
     }
 
     public function destroy(): Void {
         if (this.sg != null) {
-            var sg2: h2d.TileGroup.ScaleGrid = this.sg;
+            var sg2: h2d.ScaleGrid = this.sg;
             if (sg2 != null && sg2.parent != null) {
                 sg2.parent.removeChild(sg2);
             }
         }
         if (this.secondarySg != null) {
-            var secondarySg2: h2d.TileGroup.ScaleGrid = this.secondarySg;
+            var secondarySg2: h2d.ScaleGrid = this.secondarySg;
             if (secondarySg2 != null && secondarySg2.parent != null) {
                 secondarySg2.parent.removeChild(secondarySg2);
             }

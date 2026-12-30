@@ -15,7 +15,7 @@ class NewsPanel extends Process {
     public var bmp: h2d.Bitmap;
     public var title: Text;
     public var text: Text;
-    public var bg: h2d.Object<Dynamic>;
+    public var bg: h2d.Object;
     public var controller: tool.Controller.ControllerAccess;
     public var focused: Bool;
 
@@ -71,11 +71,11 @@ class NewsPanel extends Process {
             super.createRoot(null);
             this.flow = new h2d.Flow(this.root);
             this.flow.set_isVertical(true);
-            this.flow.set_horizontalAlign(h2d.FlowAlign.Middle);
+            this.flow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             this.root.addChildAt(this.flow, 1);
             var string2: String = Std.string(NewsPanel.data.title);
             this.title = Assets.makeText(string2, 16777215, true, this.flow);
-            this.title.set_textAlign(h2d.Align.MultilineCenter);
+            this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
             if (NewsPanel.data.image != null) {
                 var tile: h2d.Tile;
                 tile = (new hxd.res.Image(new hxd.fs.BytesFileSystem.BytesFileEntry("", haxe.crypto.Base64.decode(NewsPanel.data.image)))).toTile();
@@ -149,9 +149,7 @@ class NewsPanel extends Process {
             var s: Float = Math.min(160.0 / this.bmp.tile.width, 90.0 / this.bmp.tile.height);
             var bmp2: h2d.Bitmap = this.bmp;
             var var68: Float = s * this.get_pixelScale();
-            bmp2.posChanged = true;
             bmp2.scaleX = var68;
-            bmp2.posChanged = true;
             bmp2.scaleY = var68;
         }
         if (this.title != null) {
@@ -164,7 +162,7 @@ class NewsPanel extends Process {
         }
         this.flow.reflow();
         if (this.bg != null) {
-            var bg2: h2d.Object<Dynamic> = this.bg;
+            var bg2: h2d.Object = this.bg;
             if (bg2 != null && bg2.parent != null) {
                 bg2.parent.removeChild(bg2);
             }
@@ -192,11 +190,9 @@ class NewsPanel extends Process {
         var outerWidth2: Int = this.flow.get_outerWidth();
         var var130: Float = this.get_pixelScale() * 6.0;
         var var131: Float = var123 - outerWidth2 - var130;
-        root2.posChanged = true;
         root2.x = var131;
         var root3: h2d.Layers = this.root;
         var var137: Float = this.get_pixelScale() * 10.0;
-        root3.posChanged = true;
         root3.y = var137;
     }
 

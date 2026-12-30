@@ -11,15 +11,13 @@ import libs.misc.Tweenie.Tween;
 import shader.GlowKey;
 
 class AlucardCoffin extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.AlucardCoffin);
-    public static var __eclids: Array<Int> = [16246, 38538];
+    @:generated public static var __eclids: Array<Int> = [16246, 38538];
 
     public var glow: HSprite;
     public var glow_wireframe: HSprite;
-    public var shatterCount: Int;
+    public var shatterCount: Int = 12;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.shatterCount = 12;
         super(lvl, x, y);
         super.setAffectS(21, 99999.0);
         super.setAffectS(18, 99999.0);
@@ -28,7 +26,7 @@ class AlucardCoffin extends Entity {
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
-        this.dir = 1;
+        @:bypassAccessor this.dir = 1;
     }
 
     public override function initGfx(): Void {
@@ -48,7 +46,7 @@ class AlucardCoffin extends Entity {
         var baseY: Float = (this.cy + this.yr) * 24.0;
         {
             var smooth: Null<Bool> = null;
-            var parent: h2d.Object<Dynamic> = null;
+            var parent: h2d.Object = null;
             var hSprite = new HSprite(atlas, "ukood_coffin_glowWireframe", 0, null);
             if (parent != null) parent.addChild(hSprite);
             var pivot2 = hSprite.pivot;
@@ -66,9 +64,7 @@ class AlucardCoffin extends Entity {
         glow_wireframePivot.isUndefined = false;
         this.glow_wireframe.blendMode = h2d.BlendMode.Add;
         var glow_wireframe2: HSprite = this.glow_wireframe;
-        glow_wireframe2.posChanged = true;
         glow_wireframe2.x = this.spr.x;
-        glow_wireframe2.posChanged = true;
         glow_wireframe2.y = this.spr.y;
         this.glow_wireframe.alpha = 0.0;
         var glowColorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 16777215 }];
@@ -83,7 +79,6 @@ class AlucardCoffin extends Entity {
 
         var arg0Glow_wireframe: HSprite = this.glow_wireframe;
         var var19: Float = this.cy + this.yr;
-        arg0Glow_wireframe.posChanged = true;
         arg0Glow_wireframe.y = var19 * 24.0;
         var arg0Tw: Tweenie = this.tw;
 
@@ -105,7 +100,7 @@ class AlucardCoffin extends Entity {
     }
 
     public function flash(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         var atlas: SpriteLib = this._level.lDisp.level.slib;
         var hSprite: HSprite = new HSprite(atlas, "ukood_coffin_glow", 0, null);
@@ -128,9 +123,7 @@ class AlucardCoffin extends Entity {
         glowPivot.isUndefined = false;
         this.glow.blendMode = h2d.BlendMode.Add;
         var glow2: HSprite = this.glow;
-        glow2.posChanged = true;
         glow2.x = this.spr.x;
-        glow2.posChanged = true;
         glow2.y = this.spr.y;
         this.glow.alpha = 0.0;
         var var19: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
@@ -150,19 +143,6 @@ class AlucardCoffin extends Entity {
         var _tween2: Tween = Tweenie.inlineL357(this.tw, function():Dynamic { return this.glow_wireframe.alpha; }, function(_setV:Dynamic):Void { this.glow_wireframe.alpha = cast(_setV, Float); }, 1, 0.0, 1000.0);
         _tween2.onEnd = () -> this.destroy();
     };
-    }
-
-    public override function getCLID(): Int {
-        return en.AlucardCoffin.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.shatterCount = 12;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

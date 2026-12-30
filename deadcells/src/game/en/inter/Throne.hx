@@ -13,14 +13,11 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class Throne extends en.Interactive {
     public static var __eclids: Array<Int> = [7136, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Throne);
-
     public var fireSpots: Array<tool.CPoint>;
     public var glow: HSprite;
-    public var isEndingState: Bool;
+    @:s public var isEndingState: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.isEndingState = false;
         super(lvl, x, y);
         this.xr = 0.5;
         this.hei = 84.0;
@@ -279,14 +276,14 @@ class Throne extends en.Interactive {
         var var74: Float;
         var var28: LevelMap;
         var var429: LevelMap;
-        var infosProps: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; };
+        var infosProps: Rows.LevelRowProps;
         this.hitDistort = 0.0;
         super.postUpdate();
         if (!this.isEndingState) {
             if (this.kingIsDead()) {
                 var spr2: HSprite = this.spr;
                 spr2.posChanged = true;
-                spr2.x -= 24.0;
+                @:bypassAccessor spr2.x -= 24.0;
             }
             this.glow.set_visible(this.kingIsDead());
             var var58: Float = 0.1 * Math.cos(pr.Game.ME.ftime * 0.3 + Math.random() * 0.1 * (Std.random(2) * 2 - 1));
@@ -298,14 +295,14 @@ class Throne extends en.Interactive {
             } else {
                 var65 = (this.cx + this.xr) * 24.0;
             }
-            glow2.x = var65;
+            @:bypassAccessor glow2.x = var65;
             glow2.posChanged = true;
             if (this.spr != null) {
                 var74 = this.spr.y;
             } else {
                 var74 = (this.cy + this.yr) * 24.0;
             }
-            glow2.y = var74;
+            @:bypassAccessor glow2.y = var74;
             if (this.kingIsDead() && !this.cd._hasSetF(417333248, ({ var rate: tool.Cooldown = this.cd; (this.inBossBattle() ? 1.0 : 0.1) * rate.baseFps; }), false)) {
                                 this._level.fx.throneSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast((this._level == null ? null : this._level.map).infos.props.wind, Float), 790036);
             }
@@ -365,38 +362,4 @@ class Throne extends en.Interactive {
         return en.inter.Throne.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.Throne.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isEndingState ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isEndingState");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.Throne.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.isEndingState = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isEndingState = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

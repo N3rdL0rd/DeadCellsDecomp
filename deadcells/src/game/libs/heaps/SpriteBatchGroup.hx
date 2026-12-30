@@ -6,7 +6,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSpriteBatch;
 
 class SpriteBatchGroup extends MultiTileObject_libs_heaps_slib_HSpriteBatch {
-    public function new(libs_: Array<SpriteLib>, parent: h2d.Object<Dynamic>) {
+    public function new(libs_: Array<SpriteLib>, parent: h2d.Object) {
         super(libs_, parent);
     }
 

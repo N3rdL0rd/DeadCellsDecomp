@@ -43,7 +43,7 @@ class EndCollectorPostSmash extends GameCinematic {
         var var13: Null<Float> = 0.5;
         var var14: Null<Float> = 0.5;
         var rpSmooth0: Null<Bool> = null;
-        var rpParent0: h2d.Object<Dynamic> = null;
+        var rpParent0: h2d.Object = null;
         if (var14 == null) {
             var14 = 0.0;
         }
@@ -64,7 +64,7 @@ class EndCollectorPostSmash extends GameCinematic {
         }
         this.deadHero = hSprite;
         this.deadHero.set_visible(false);
-        var inf: { var colorMap: String; var consoleCmdId: String; var glowData: Array<DynElem>; var group: Int; var head: Bool; var incompatibleHeads: Array<{ var head: String; }>; var item: String; var model: String; var onlyDefaultHead: Bool; var scarfBlendMode: Int; var scarfs: Array<DynElem>; } = this.hero.getSkinInfo();
+        var inf: Rows.SkinRow = this.hero.getSkinInfo();
         var map: h3d.mat.Texture = Assets.getHeroColorMap(inf);
         var normalTexture: h3d.mat.Texture = spriteLib.getNormalMapFromGroup(animGroup);
         if (map != null) {
@@ -78,7 +78,7 @@ class EndCollectorPostSmash extends GameCinematic {
         }
         pr.Game.ME.curLevel.scroller.addChildAt(this.deadHero, Const.DP_ROOM_FRONT_HERO + 1);
         var rpSmooth1: Null<Bool> = null;
-        var rpParent1: h2d.Object<Dynamic> = null;
+        var rpParent1: h2d.Object = null;
         var hSprite2: HSprite = new HSprite(Assets.ui, "walterWhite", 0);
         if (rpParent1 != null) {
             rpParent1.addChild(hSprite2);
@@ -98,8 +98,8 @@ class EndCollectorPostSmash extends GameCinematic {
             var100 = 1.0;
         }
         var var33: Int = Std.int(cast(var100, Float) * 255.0) << 24 | 0;
-        blackBgColor.x = (var33 >> 16 & 255) / 255.0;
-        blackBgColor.y = (var33 >> 8 & 255) / 255.0;
+        @:bypassAccessor blackBgColor.x = (var33 >> 16 & 255) / 255.0;
+        @:bypassAccessor blackBgColor.y = (var33 >> 8 & 255) / 255.0;
         blackBgColor.z = (var33 & 255) / 255.0;
         blackBgColor.w = (var33 >>> 24) / 255.0;
         this.blackBg.alpha = 0.0;
@@ -107,7 +107,7 @@ class EndCollectorPostSmash extends GameCinematic {
         var var138: Null<Float> = 0.5;
         var var140: Null<Float> = cast 1;
         var rpSmooth2: Null<Bool> = null;
-        var rpParent2: h2d.Object<Dynamic> = null;
+        var rpParent2: h2d.Object = null;
         if (var140 == null) {
             var140 = 0.0;
         }
@@ -129,7 +129,7 @@ class EndCollectorPostSmash extends GameCinematic {
         this.rayOfLight = hSprite3;
         var rayOfLight2: HSprite = this.rayOfLight;
         rayOfLight2.posChanged = true;
-        rayOfLight2.scaleX = -this.hero.dir;
+        @:bypassAccessor rayOfLight2.scaleX = -this.hero.dir;
         this.rayOfLight.alpha = 0.0;
         pr.Game.ME.curLevel.scroller.addChildAt(this.rayOfLight, Const.DP_ROOM_MAIN_BACK);
         Audio.ME.overrideMusic(tool.MusicManager.get("obesvatory_end_loop", null), null, null);
@@ -261,9 +261,9 @@ class EndCollectorPostSmash extends GameCinematic {
         var hSprite: Float = (arg0Hero.cx + arg0Hero.xr) * 24.0 + this.hero.dir * 10;
         var arg0Hero2: en.Hero = this.hero;
         arg0RayOfLight.posChanged = true;
-        arg0RayOfLight.x = hSprite;
+        @:bypassAccessor arg0RayOfLight.x = hSprite;
         arg0RayOfLight.posChanged = true;
-        arg0RayOfLight.y = (arg0Hero2.cy + arg0Hero2.yr) * 24.0;
+        @:bypassAccessor arg0RayOfLight.y = (arg0Hero2.cy + arg0Hero2.yr) * 24.0;
     }, 0, null);
         this.cm.__add(function(): Void {
         this.cm.__addParallel(function(): Void {
@@ -317,14 +317,14 @@ class EndCollectorPostSmash extends GameCinematic {
         } else {
             var6 = (arg0Hero2.cx + arg0Hero2.xr) * 24.0;
         }
-        arg0DeadHero.x = var6;
+        @:bypassAccessor arg0DeadHero.x = var6;
         arg0DeadHero.posChanged = true;
         if (arg0Hero.spr != null) {
             var36 = arg0Hero.spr.y;
         } else {
             var36 = (arg0Hero.cy + arg0Hero.yr) * 24.0;
         }
-        arg0DeadHero.y = var36;
+        @:bypassAccessor arg0DeadHero.y = var36;
         var play2: AnimManager = this.deadHero.get_anim().play("knee", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = 0.1;
@@ -347,7 +347,7 @@ class EndCollectorPostSmash extends GameCinematic {
         if (arg0Hom.onDirChange != null && arg0Hom.dir != var35) {
             arg0Hom.onDirChange(var35);
         }
-        arg0Hom.dir = var35;
+        @:bypassAccessor arg0Hom.dir = var35;
 
         }, 500, null);
     }, 0, null);
@@ -490,17 +490,13 @@ class EndCollectorPostSmash extends GameCinematic {
     public override function update(): Void {
         super.update();
         var blackBg2: HSprite = this.blackBg;
-        blackBg2.posChanged = true;
         blackBg2.scaleX = pr.Game.ME.curLevel.viewport.wid;
         var blackBg3: HSprite = this.blackBg;
-        blackBg3.posChanged = true;
         blackBg3.scaleY = pr.Game.ME.curLevel.viewport.hei;
         var blackBg4: HSprite = this.blackBg;
         var curLevelViewport2: Viewport = pr.Game.ME.curLevel.viewport;
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
-        blackBg4.posChanged = true;
         blackBg4.x = curLevelViewport2.realX - curLevelViewport2.wid * 0.5;
-        blackBg4.posChanged = true;
         blackBg4.y = curLevelViewport.realY - curLevelViewport.hei * 0.5;
         var var101: Bool;
         if (this.dissolutionLevel > 0) {

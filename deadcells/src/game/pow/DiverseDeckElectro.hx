@@ -6,16 +6,12 @@ import libs.heaps.slib.SpritePivot;
 import tool.Cooldown.Weapon;
 import en.Active;
 class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
-    public static var __clid: Int = hxbit.Serializer.registerClass(pow.DiverseDeckElectro);
-
-    public var ddLightningBalls: Array<en.DiverseDeckLightningBall>;
-    public var endLightningCount: Int;
+    public var ddLightningBalls: Array<en.DiverseDeckLightningBall> = ([] : Array<en.DiverseDeckLightningBall>);
+    public var endLightningCount: Int = 0;
     public var legMaxOrbs: Int;
     public var posId: Int;
 
     public function new(o: Entity, i: tool.InventItem) {
-        this.endLightningCount = 0;
-        this.ddLightningBalls = ([] : Array<en.DiverseDeckLightningBall>);
         super(o, i);
     }
 
@@ -65,7 +61,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             var12 = item3._itemData;
         }
         this.endLightningCount = Std.int(cast(var12.props.count, Int));
-        this.legMaxOrbs = Std.int(cast((cast Data.affix.byId.get("Upgraded_Elec") : { var allowStacking: Bool; @:optional var bonusItem: Array<{ var item: String; }>; var chance: Int; @:optional var color: Null<Int>; @:optional var commonProps: { @:optional var isBadAffix: Null<Bool>; @:optional var isDmgAffix: Null<Bool>; @:optional var notInScoring: Null<Bool>; @:optional var syncBetweenPairedItems: Null<Bool>; }; var costImpact: Float; @:optional var desc: String; @:optional var forbiddenAffixes: Array<{ var affix: String; }>; @:optional var forbiddenItem: Array<{ var item: String; }>; @:optional var forbiddenTags: Array<DynElem>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var itemRestriction: Null<Int>; var keepOnReroll: Bool; var pickForTwitch: Bool; @:optional var props: { @:optional var aoeDuration: Null<Float>; @:optional var coolDown: Null<Float>; @:optional var count: Null<Int>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var item: String; @:optional var multiplier: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var radius: Null<Float>; }; @:optional var requiredTags: Array<{ var tag: String; }>; var sortPriority: Int; @:optional var synergy: Array<{ var tag: String; var trigger: Bool; }>; }).props.count, Int));
+        this.legMaxOrbs = Std.int(cast((cast Data.affix.byId.get("Upgraded_Elec") : Rows.AffixRow).props.count, Int));
         this.initBalls();
     }
 
@@ -156,7 +152,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var11: String;
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         if (this.item == null) {
@@ -264,8 +260,8 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var49: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var5: String = "lightning";
         if (k == "lightning") {
             this.endLightningCount--;
@@ -399,9 +395,7 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
             }
             var headX: Float = e.get_headX();
             var headY: Float = e.get_headY();
-            p.posChanged = true;
             p.x = headX;
-            p.posChanged = true;
             p.y = headY;
             var pPivot2: SpritePivot = p.pivot;
             pPivot2.centerFactorX = 0.5;
@@ -483,17 +477,4 @@ class DiverseDeckElectro extends pow.DiverseDeck.DiverseDeckBase {
         (cast this.owner : en.Hero).heroSignals.skillActivatedSignal.remove(this.onSkillActivated);
     }
 
-    public override function getCLID(): Int {
-        return pow.DiverseDeckElectro.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.ddLightningBalls = ([] : Array<en.DiverseDeckLightningBall>);
-        this.endLightningCount = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

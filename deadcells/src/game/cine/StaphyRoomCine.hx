@@ -20,7 +20,7 @@ class StaphyRoomCine extends GameCinematic {
         var x: Float = (manager.cx + manager.xr) * 24.0;
         var y: Float = (manager.cy + manager.yr) * 24.0 - manager.hei * 0.5;
         var __dcNs: Null<Bool> = null;
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var heart: HSprite = new HSprite(Assets.gameElements, "littleheart", 0);
         if (__dcNp != null) {
             __dcNp.addChild(heart);
@@ -145,11 +145,11 @@ class StaphyRoomCine extends GameCinematic {
         pr.Game.ME.curLevel.viewport.track(this.lilStaphy, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.lilStaphy.cd._setF(517996544, 99999.0 * this.lilStaphy.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.lilStaphy.cd._setF(490733568, 99999.0 * this.lilStaphy.cd.baseFps, false);
     }, 0, null);
         this.cm.__add(function(): Void {
@@ -163,7 +163,7 @@ class StaphyRoomCine extends GameCinematic {
         if (arg0LilStaphy.onDirChange != null && arg0LilStaphy.dir != var20) {
             arg0LilStaphy.onDirChange(var20);
         }
-        arg0LilStaphy.dir = var20;
+        @:bypassAccessor arg0LilStaphy.dir = var20;
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("idleRemain", null, null).play("remain", 99999, true);
@@ -269,25 +269,23 @@ class StaphyRoomCine extends GameCinematic {
         var lilStaphy2: en.mob.S_LilStaphy = this.lilStaphy;
         var moved10875: Float = ((lilStaphy2.cx + lilStaphy2.xr) * 24.0 + 20 * this.lilStaphy.dir);
         var lilStaphy3: en.mob.S_LilStaphy = this.lilStaphy;
-        heart.posChanged = true;
         heart.x = moved10875;
-        heart.posChanged = true;
         heart.y = (lilStaphy3.cy + lilStaphy3.yr) * 24.0 - lilStaphy3.hei * 0.5 - 20.0;
         return;
     }, 0, null);
         this.cm.__add(function(): Void {
 
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleX; }, function(_setV: Dynamic): Void { heart.posChanged = true; heart.scaleX = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 100.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleX; }, function(_setV: Dynamic): Void { heart.scaleX = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 100.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleY; }, function(_setV: Dynamic): Void { heart.posChanged = true; heart.scaleY = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 100.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleY; }, function(_setV: Dynamic): Void { heart.scaleY = cast(_setV, Float); }, cast 0, 1.0, TType.TEaseOut, 100.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.y; }, function(_setV: Dynamic): Void { heart.posChanged = true; heart.y = cast(_setV, Float); }, heart.y, heart.y - 20.0, TType.TEaseOut, 800.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.y; }, function(_setV: Dynamic): Void { heart.y = cast(_setV, Float); }, heart.y, heart.y - 20.0, TType.TEaseOut, 800.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
@@ -296,12 +294,12 @@ class StaphyRoomCine extends GameCinematic {
         }, 700, null);
         this.cm.__add(function(): Void {
 
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleX; }, function(_setV: Dynamic): Void { heart.posChanged = true; heart.scaleX = cast(_setV, Float); }, 1.0, 0.0, TType.TEaseIn, 100.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleX; }, function(_setV: Dynamic): Void { heart.scaleX = cast(_setV, Float); }, 1.0, 0.0, TType.TEaseIn, 100.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {
 
-        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleY; }, function(_setV: Dynamic): Void { heart.posChanged = true; heart.scaleY = cast(_setV, Float); }, 1.0, 0.0, TType.TEaseIn, 100.0);
+        var _tween: Tween = this.tw.create_(function(): Dynamic { return heart.scaleY; }, function(_setV: Dynamic): Void { heart.scaleY = cast(_setV, Float); }, 1.0, 0.0, TType.TEaseIn, 100.0);
     
         }, 0, null);
         this.cm.__add(function(): Void {

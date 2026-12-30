@@ -16,13 +16,13 @@ import libs.Rand;
 
 class MapBuilder {
     public var user: User;
-    public var infos: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; };
+    public var infos: Rows.LevelRow2;
     public var seed: Int;
     public var genMapData: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; };
     public var rnd: Rand;
     public var roomNodes: Array<RoomNode>;
 
-    public function new(user: User, infos: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<DynElem>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: { var biomeType: Int; @:optional var brutalityTier: Null<Int>; @:optional var chromaColor: Null<Int>; @:optional var defaultShopMusic: String; @:optional var doorColor: Null<Int>; @:optional var droneMusic: String; @:optional var flaskRefills: Null<Int>; @:optional var fogColor: Null<Int>; @:optional var glowTextureScale: Null<Float>; @:optional var glowTextureSpeed: Null<Float>; @:optional var healShopMusic: String; @:optional var horizon: Null<Float>; @:optional var levelSpecificTrap: Null<Int>; @:optional var levelTrapFrequency: Null<Float>; @:optional var loadingColor: Null<Int>; @:optional var loadingDescColor: Null<Int>; @:optional var minPerfectKillsMobCount: Null<Float>; @:optional var musicIntro: String; @:optional var musicLoop: String; @:optional var noAdditionalElite: Null<Bool>; @:optional var numHallway: Null<Int>; @:optional var perfectKillsBetterReward: Null<Bool>; @:optional var perfectKillsDoor: Null<Float>; @:optional var propsInnerGlow: Null<Int>; @:optional var propsOuterGlow: Null<Int>; @:optional var survivalTier: Null<Int>; @:optional var timedBlueprint: String; @:optional var timedDoor: Null<Float>; @:optional var timedGoldMul: Null<Float>; @:optional var timedScrolls: Null<Int>; @:optional var viewerColor: Null<Int>; @:optional var viewerOffsetX: Null<Float>; @:optional var viewerY: Null<Float>; @:optional var weaponShopMusic: String; @:optional var wind: Null<Float>; @:optional var zDoorColor: Null<Int>; }; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; }, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
+    public function new(user: User, infos: Rows.LevelRow2, seed: Int, genMapData: { var lastError: RoomNode; var placed: Array<DynElem>; var rects: haxe.ds.List<Dynamic>; var root: RoomNode; var score: Int; var tplRepeat: Int; var valid: Bool; }, rnd: Rand) {
         this.user = user;
         this.infos = infos;
         this.seed = seed;
@@ -344,13 +344,13 @@ class MapBuilder {
                 rr = r;
             }
             for (c in r.children) {
-                if (c == null || c.flags.value & 8 == 0) {
+                if (c == null || c.flags.toInt() & 8 == 0) {
                     continue;
                 }
                 s.push(c);
             }
         }
-        if (lr.flags.value & 8 != 0) {
+        if (lr.flags.toInt() & 8 != 0) {
             for (cy in 0...dat.hei) {
                 lrY = lr.y;
                 var162 = lr.y + lr.hei - 1;
@@ -375,7 +375,7 @@ class MapBuilder {
                 }
             }
         }
-        if (rr.flags.value & 8 != 0) {
+        if (rr.flags.toInt() & 8 != 0) {
             for (cy in 0...dat.hei) {
                 rrY = rr.y;
                 var265 = rr.y + rr.hei - 1;
@@ -395,13 +395,13 @@ class MapBuilder {
         }
         for (i in 0...drooms.length) {
             rd = drooms[i];
-            if (rd == null || rd.flags.value & 8 == 0) {
+            if (rd == null || rd.flags.toInt() & 8 == 0) {
                 continue;
             }
             var349 = rd.x + rd.wid;
             for (cx in rd.x...var349) {
                 if (!inRoomCells[cx + (rd.y - 1) * dat.wid]) {
-                    if (rd.flags.value & 64 == 0) {
+                    if (rd.flags.toInt() & 64 == 0) {
                         var366 = 2;
                         infosFlagsProps6 = this.infos.flagsProps;
                         var53 = (var366 != null ? infosFlagsProps6.genFlags & 1 << var366 != 0 : (noLoot != null ? infosFlagsProps6.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps6.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps6.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps6.visualFlags & 1 << noVisual != 0 : true)))));
@@ -464,7 +464,7 @@ class MapBuilder {
                     }
                 }
                 if (!inRoomCells[cx + (rd.y + rd.hei) * dat.wid]) {
-                    if (rd.flags.value & 128 == 0) {
+                    if (rd.flags.toInt() & 128 == 0) {
                         var593 = 3;
                         infosFlagsProps8 = this.infos.flagsProps;
                         var606 = (var593 != null ? infosFlagsProps8.genFlags & 1 << var593 != 0 : (noLoot != null ? infosFlagsProps8.lootFlags & 1 << noLoot != 0 : (noPlay != null ? infosFlagsProps8.gameplayFlags & 1 << noPlay != 0 : (noMeta != null ? infosFlagsProps8.metaFlags & 1 << noMeta != 0 : (noVisual != null ? infosFlagsProps8.visualFlags & 1 << noVisual != 0 : true)))));
@@ -534,31 +534,17 @@ class MapBuilder {
     rd.hei = rn.template.hei;
     rd.tplName = rn.template.name;
     rd.name = rn.uid;
-    rd.flags = new hxbit.EnumFlagsProxy.EnumFlagsData(rn.flags);
+    rd.flags = new hxbit.EnumFlagsProxy(rn.flags);
     rd.exitLevel = rn.exitLevel;
     rd.exitName = rn.exitName;
     rd.exitColor = rn.exitColor;
     if (rn.template.flip) {
-        var rdFlags: hxbit.EnumFlagsProxy.EnumFlagsData = rd.flags;
-        var var21: RoomFlag = RoomFlag.TemplateFlip;
-        var var72: Int = rdFlags.value & 1 << Type.enumIndex(var21);
-        if (var72 == 0) {
-            if (rdFlags.obj != null) {
-                rdFlags.obj.networkSetBit(rdFlags.bit);
-            }
-            rdFlags.value = rdFlags.value | 1 << Type.enumIndex(var21);
-        }
+        var rdFlags: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
+        rdFlags.set(RoomFlag.TemplateFlip);
     }
     if (rn.template.dat.flags & 1 << cast(3, Int) != 0) {
-        var rdFlags2: hxbit.EnumFlagsProxy.EnumFlagsData = rd.flags;
-        var var89: RoomFlag = RoomFlag.Holes;
-        var var94: Int = rdFlags2.value & 1 << Type.enumIndex(var89);
-        if (var94 == 0) {
-            if (rdFlags2.obj != null) {
-                rdFlags2.obj.networkSetBit(rdFlags2.bit);
-            }
-            rdFlags2.value = rdFlags2.value | 1 << Type.enumIndex(var89);
-        }
+        var rdFlags2: hxbit.EnumFlagsProxy<level.RoomFlag> = rd.flags;
+        rdFlags2.set(RoomFlag.Holes);
     }
     rd.spawnDistance = rn.spawnDistance;
     rd.npcs = rn.npcs;
@@ -588,7 +574,7 @@ class MapBuilder {
                 for (m in rd.markers.copy()) {
                     var dataRoomMarker: cdb.Types.IndexId<Dynamic, Dynamic> = Data.roomMarker;
                     var byId2: haxe.ds.StringMap<Dynamic> = dataRoomMarker.byId;
-                    if (!(cast byId2.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                    if (!(cast byId2.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
                         rd.markers.remove(m);
                     }
                 }
@@ -663,7 +649,7 @@ class MapBuilder {
             for (m in rd.markers.copy()) {
                 var dataRoomMarker2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.roomMarker;
                 var byId3: haxe.ds.StringMap<Dynamic> = dataRoomMarker2.byId;
-                if (!(cast byId3.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
+                if (!(cast byId3.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
                     rd.markers.remove(m);
                 }
             }

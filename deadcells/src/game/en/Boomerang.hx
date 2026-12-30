@@ -11,21 +11,19 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 
 class Boomerang extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.Boomerang);
-    public static var __eclids: Array<Int> = [48102, 38538];
+    @:generated public static var __eclids: Array<Int> = [48102, 38538];
 
     public var ang: Float;
     public var comingBack: Bool;
     public var isPowerful: Bool;
     public var item: tool.InventItem;
-    public var inf: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+    public var inf: Rows.ItemRow2;
     public var origin: tool.FPoint;
     public var maxDistCase: Float;
-    public var backHits: Int;
+    public var backHits: Int = 0;
 
     public function new(from: Entity, i: tool.InventItem, ang: Float) {
         var var16: String;
-        this.backHits = 0;
         super(from._level, 0, 0);
         this.item = i;
         if (i._itemData == null) {
@@ -80,7 +78,7 @@ class Boomerang extends Entity {
         if (this.onDirChange != null && this.dir != var88) {
             this.onDirChange(var88);
         }
-        this.dir = var88;
+        @:bypassAccessor this.dir = var88;
         this.isAlwaysUpdated = true;
         super.setPosPixel(from.get_shootX(), from.get_shootY());
         this.origin = new tool.FPoint((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
@@ -300,7 +298,7 @@ class Boomerang extends Entity {
             } else {
                 var37 = var69;
             }
-            item2.ammo = var37;
+            @:bypassAccessor item2.ammo = var37;
             HUD.ME.updateAmmo(this.item);
         }
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.3, 9742526);
@@ -332,7 +330,6 @@ class Boomerang extends Entity {
         this.onPostUpdate();
         var spr2: HSprite = this.spr;
         var var24: Float = spr2.rotation + 0.25 * this.dir * super.get_tmod();
-        spr2.posChanged = true;
         spr2.rotation = var24;
         if (!this.cd._hasSetF(-1679818752, 0.03 * this.cd.baseFps, false)) {
             this._level.fx.tailBoomerang(this, this.isPowerful, (this.isPowerful ? 16755712 : 8166321));
@@ -484,19 +481,6 @@ this.ang += ({
     public override function onDie(): Void {
         super.onDie();
         this.retrieve();
-    }
-
-    public override function getCLID(): Int {
-        return en.Boomerang.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.backHits = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

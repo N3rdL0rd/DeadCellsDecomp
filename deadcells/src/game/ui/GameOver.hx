@@ -28,7 +28,7 @@ class GameOver extends Process {
         this.tw.create_(function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 1500);
         this.f = new h2d.Flow(this.root);
         this.f.set_isVertical(true);
-        this.f.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.f.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         var zzSmooth0: Null<Bool> = null;
         var f2: h2d.Flow = this.f;
         var hSprite: HSprite = new HSprite(Assets.gameElements, "levelNameLine", 0);
@@ -114,9 +114,7 @@ class GameOver extends Process {
         this.f.set_verticalSpacing(Std.int(this.get_pixelScale() * 10.0));
         var s: HSprite = this.topLine;
         var p: Float = this.get_pixelScale();
-        s.posChanged = true;
         s.scaleX = p;
-        s.posChanged = true;
         s.scaleY = p;
         this.mainText.onResize();
         var var29: Int = Std.int(this.get_pixelScale() * 10.0);
@@ -126,18 +124,14 @@ class GameOver extends Process {
         }
         s = this.botLine;
         p = this.get_pixelScale();
-        s.posChanged = true;
         s.scaleX = p;
-        s.posChanged = true;
         s.scaleY = p;
         s = this.botLine;
-        s.posChanged = true;
         s.scaleY *= -1.0;
         this.f.set_minWidth(this.f.set_maxWidth((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width() : Int)));
         this.f.reflow();
         var f4: h2d.Flow = this.f;
         var var63: Float = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) * 0.25 - this.f.get_outerHeight() * 0.5;
-        f4.posChanged = true;
         f4.y = var63;
     }
 

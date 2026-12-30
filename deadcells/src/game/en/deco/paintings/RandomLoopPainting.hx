@@ -3,11 +3,10 @@ package en.deco.paintings;
 
 import libs.heaps.slib.AnimManager;
 class RandomLoopPainting extends en.deco.paintings.AnimatedPaintingBase {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.paintings.RandomLoopPainting);
-    public static var __eclids: Array<Int> = [46756, 19924, 56110, 38538];
+    @:generated public static var __eclids: Array<Int> = [46756, 19924, 56110, 38538];
 
-    public var minDelayS: Float;
-    public var maxDelayS: Float;
+    @:s public var minDelayS: Float;
+    @:s public var maxDelayS: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, _group: String, _minDelayS: Float, _maxDelayS: Float, _speed: Float, _hasNorm: Bool = false) {
         super(lvl, x, y, _group, _speed, _hasNorm);
@@ -35,60 +34,6 @@ class RandomLoopPainting extends en.deco.paintings.AnimatedPaintingBase {
         var delay: Float = minDelayS2 + var39 * var22;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(828375040, delay * this.cd.baseFps, false);
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.paintings.RandomLoopPainting.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var minDelayS2: Float = this.minDelayS;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), minDelayS2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, minDelayS2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var maxDelayS2: Float = this.maxDelayS;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), maxDelayS2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, maxDelayS2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("minDelayS");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("maxDelayS");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.deco.paintings.RandomLoopPainting.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.minDelayS = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.maxDelayS = float2;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

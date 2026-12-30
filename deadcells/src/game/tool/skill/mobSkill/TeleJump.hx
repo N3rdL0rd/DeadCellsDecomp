@@ -38,7 +38,7 @@ class TeleJump extends tool.skill.OldMobSkill {
         this.onJumpChargeStartCallback();
     }
 
-    public override function initWithInfo(inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }): Void {
+    public override function initWithInfo(inf: Rows.MobSkillRow): Void {
         super.initWithInfo(inf);
         this.maxDistance = Std.int(cast(this.infos.props.distance, Float));
     }
@@ -74,7 +74,7 @@ class TeleJump extends tool.skill.OldMobSkill {
             if (owner4.onDirChange != null && owner4.dir != var100) {
                 owner4.onDirChange(var100);
             }
-            owner4.dir = var100;
+            @:bypassAccessor owner4.dir = var100;
             for (e in this.listAlikes()) {
                 if (e != this.owner && e.life > 0 && !e.destroyed) {
                     var owner6: Entity = this.owner;
@@ -930,10 +930,10 @@ class TeleJump extends tool.skill.OldMobSkill {
                 var843 = false;
             }
             if (var843) {
-                var infosProps: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; } = this.infos.props;
+                var infosProps: Rows.MobSkillRowProps = this.infos.props;
                 e1.setAffectS(8, cast(infosProps.stunTime, Float));
                 var owner9: Entity = this.owner;
-                var infosProps2: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; } = this.infos.props;
+                var infosProps2: Rows.MobSkillRowProps = this.infos.props;
                 var bump3: Float = cast(infosProps2.bump, Float);
                 var var855: Int;
                 if (e1 == null) {
@@ -959,79 +959,11 @@ class TeleJump extends tool.skill.OldMobSkill {
 }
 
 class TeleJumpData implements hxbit.Serializable {
-    public static var __clid: Int = hxbit.Serializer.registerClass(tool.skill.mobSkill.TeleJump.TeleJumpData);
-
-    public var jumpFrom: tool.FPoint;
-    public var jumpTo: tool.FPoint;
-    public var jumpRatio: Float;
-    public var jumpSpeed: Float;
-    public var __uid: Int;
-
+    @:s public var jumpFrom: tool.FPoint;
+    @:s public var jumpTo: tool.FPoint;
+    @:s public var jumpRatio: Float;
+    @:s public var jumpSpeed: Float;
     public function new() {
-        var var5: Int = hxbit.Serializer.SEQ << 24;
-        this.__uid = var5 | (++hxbit.Serializer.UID);
     }
 
-    public function getCLID(): Int {
-        return tool.skill.mobSkill.TeleJump.TeleJumpData.__clid;
-    }
-
-    public function serialize(__ctx: hxbit.Serializer): Void {
-        __ctx.addKnownRef(this.jumpFrom);
-        __ctx.addKnownRef(this.jumpTo);
-        var jumpRatio2: Float = this.jumpRatio;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), jumpRatio2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, jumpRatio2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var jumpSpeed2: Float = this.jumpSpeed;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), jumpSpeed2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, jumpSpeed2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-    }
-
-    public function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = new hxbit.Schema();
-        schema.fieldsNames.push("jumpFrom");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.FPoint"));
-        schema.fieldsNames.push("jumpTo");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.FPoint"));
-        schema.fieldsNames.push("jumpRatio");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("jumpSpeed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(tool.skill.mobSkill.TeleJump.TeleJumpData.__clid);
-        return schema;
-    }
-
-    public function unserializeInit(): Void {
-    }
-
-    public function unserialize(__ctx: hxbit.Serializer): Void {
-        this.jumpFrom = (cast __ctx.getRef(tool.FPoint, tool.FPoint.__clid) : tool.FPoint);
-        this.jumpTo = (cast __ctx.getRef(tool.FPoint, tool.FPoint.__clid) : tool.FPoint);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.jumpRatio = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.jumpSpeed = float2;
-    }
 }

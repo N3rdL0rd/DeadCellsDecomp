@@ -40,7 +40,7 @@ class Loot extends Entity {
                 var var24: Bool = lvl.game.user.itemMeta.hasRevealedItem(ik);
                 if (!var24 && !lvl.game.hero.hasBlueprint(ik)) {
                     var dlc2: String;
-                    dlc2 = (cast Data.item.byId.get(ik) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).dlc;
+                    dlc2 = (cast Data.item.byId.get(ik) : Rows.ItemRow2).dlc;
                     if (dlc2 != null) {
                         var enumFromCdbId: tool.DLCId;
                         enumFromCdbId = tool.DLC.getEnumFromCdbId(dlc2);
@@ -94,7 +94,7 @@ class Loot extends Entity {
                 e.droppedByMob(spr);
                 return e;
             case LeechDrop:
-                var healDrop: en.loot.HealDrop = new en.loot.HealDrop(lvl, cx, cy, cast((cast Data.item.byId.get("LeechBuff") : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.prct, Float));
+                var healDrop: en.loot.HealDrop = new en.loot.HealDrop(lvl, cx, cy, cast((cast Data.item.byId.get("LeechBuff") : Rows.ItemRow2).props.prct, Float));
                 healDrop.init();
                 return healDrop;
             case HealDrop(pct):
@@ -123,28 +123,31 @@ class Loot extends Entity {
                 return null;
         }
     }
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.Loot);
+    @:s public var floating(default, set): Bool;
 
-    public var floating: Bool;
-    public var lifeTimer: Float;
-    public var magnetDist: Float;
-    public var pickDist: Float;
-    public var magneting: Bool;
-    public var magnetedTo: Entity;
-    public var magnetFrames: Float;
-    public var tailColor: Null<Int>;
-    public var destroyOnEnd: Bool;
-    public var needSightToMagnet: Bool;
-    public var magnetMaxDurationS: Float;
-    public var canBePickedByEntity: Bool;
+    @:extern inline function set_floating(v: Bool): Bool {
+        if (this.spr != null) {
+            var sprPivot: libs.heaps.slib.SpritePivot = this.spr.pivot;
+            sprPivot.centerFactorX = 0.5;
+            sprPivot.centerFactorY = (v ? 0.5 : 1.0);
+            sprPivot.usingFactor = true;
+            sprPivot.isUndefined = false;
+        }
+        return this.floating = v;
+    }
+    @:s public var lifeTimer: Float;
+    @:s public var magnetDist: Float;
+    @:s public var pickDist: Float;
+    @:s public var magneting: Bool = false;
+    @:s public var magnetedTo: Entity;
+    @:s public var magnetFrames: Float = 0.0;
+    @:s public var tailColor: Null<Int>;
+    @:s public var destroyOnEnd: Bool = false;
+    @:s public var needSightToMagnet: Bool = true;
+    @:s public var magnetMaxDurationS: Float = 2.7;
+    @:s public var canBePickedByEntity: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.canBePickedByEntity = false;
-        this.magnetMaxDurationS = 2.7;
-        this.needSightToMagnet = true;
-        this.destroyOnEnd = false;
-        this.magnetFrames = 0.0;
-        this.magneting = false;
         super(lvl, x, y);
         this.tailColor = 33023;
         this.magnetDist = 1.5;
@@ -156,7 +159,7 @@ class Loot extends Entity {
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;
         }
-        this.floating = true;
+        @:bypassAccessor this.floating = true;
         this.baseWeight = 0.0;
         if ((cast -1) <= 0.0) {
             this.lifeTimer = -1.0;
@@ -176,7 +179,7 @@ class Loot extends Entity {
         this.colLayer = 0;
     }
 
-    public static var __eclids: Array<Int> = [35645, 38538];
+    @:generated public static var __eclids: Array<Int> = [35645, 38538];
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -236,11 +239,9 @@ class Loot extends Entity {
         if (this.floating) {
             var spr2: HSprite = this.spr;
             var var39: Float = spr2.x + 8.0 * Math.cos((pr.Game.ME.ftime + this.__uid * 50) * 0.03);
-            spr2.posChanged = true;
             spr2.x = var39;
             var spr3: HSprite = this.spr;
             var var57: Float = spr3.y + (-15.0 + 6.0 * Math.cos((pr.Game.ME.ftime + this.__uid * 50) * 0.1));
-            spr3.posChanged = true;
             spr3.y = var57;
         }
         if (this.magnetedTo == null && this.lifeTimer >= 0.0) {
@@ -510,7 +511,7 @@ class Loot extends Entity {
                                             var29 = this._level.map;
                                         }
                                         if (var133 >= 0 && var133 < var29.wid && var146 >= 0 && var146 < var29.hei) {
-                                            var209 = var29.collisions;
+                                            var209 = cast var29.collisions;
                                             var210 = var29.wid;
                                             var212 = var133 + var146 * var210;
                                             var214 = var209[var212];
@@ -543,7 +544,7 @@ class Loot extends Entity {
                                     var29 = this._level.map;
                                 }
                                 if (var133 >= 0 && var133 < var29.wid && var146 >= 0 && var146 < var29.hei) {
-                                    var209 = var29.collisions;
+                                    var209 = cast var29.collisions;
                                     var210 = var29.wid;
                                     var212 = var133 + var146 * var210;
                                     var214 = var209[var212];
@@ -613,7 +614,7 @@ class Loot extends Entity {
                                                 var42 = this._level.map;
                                             }
                                             if (var155 >= 0 && var155 < var42.wid && var168 >= 0 && var168 < var42.hei) {
-                                                var316 = var42.collisions;
+                                                var316 = cast var42.collisions;
                                                 var317 = var42.wid;
                                                 var319 = var155 + var168 * var317;
                                                 var321 = var316[var319];
@@ -646,7 +647,7 @@ class Loot extends Entity {
                                         var42 = this._level.map;
                                     }
                                     if (var155 >= 0 && var155 < var42.wid && var168 >= 0 && var168 < var42.hei) {
-                                        var316 = var42.collisions;
+                                        var316 = cast var42.collisions;
                                         var317 = var42.wid;
                                         var319 = var155 + var168 * var317;
                                         var321 = var316[var319];
@@ -766,7 +767,7 @@ class Loot extends Entity {
                                                         var441 = this._level.map;
                                                     }
                                                     if (var53 >= 0 && var53 < var441.wid && var406 >= 0 && var406 < var441.hei) {
-                                                        var447 = var441.collisions;
+                                                        var447 = cast var441.collisions;
                                                         var448 = var441.wid;
                                                         var450 = var53 + var406 * var448;
                                                         var452 = var447[var450];
@@ -799,7 +800,7 @@ class Loot extends Entity {
                                                 var441 = this._level.map;
                                             }
                                             if (var53 >= 0 && var53 < var441.wid && var406 >= 0 && var406 < var441.hei) {
-                                                var447 = var441.collisions;
+                                                var447 = cast var441.collisions;
                                                 var448 = var441.wid;
                                                 var450 = var53 + var406 * var448;
                                                 var452 = var447[var450];
@@ -883,7 +884,7 @@ class Loot extends Entity {
                                                         var560 = this._level.map;
                                                     }
                                                     if (var522 >= 0 && var522 < var560.wid && var53 >= 0 && var53 < var560.hei) {
-                                                        var566 = var560.collisions;
+                                                        var566 = cast var560.collisions;
                                                         var567 = var560.wid;
                                                         var569 = var522 + var53 * var567;
                                                         var571 = var566[var569];
@@ -916,7 +917,7 @@ class Loot extends Entity {
                                                 var560 = this._level.map;
                                             }
                                             if (var522 >= 0 && var522 < var560.wid && var53 >= 0 && var53 < var560.hei) {
-                                                var566 = var560.collisions;
+                                                var566 = cast var560.collisions;
                                                 var567 = var560.wid;
                                                 var569 = var522 + var53 * var567;
                                                 var571 = var566[var569];
@@ -1229,7 +1230,7 @@ class Loot extends Entity {
                                             var869 = this._level.map;
                                         }
                                         if (var792 >= 0 && var792 < var869.wid && var805 >= 0 && var805 < var869.hei) {
-                                            var875 = var869.collisions;
+                                            var875 = cast var869.collisions;
                                             var876 = var869.wid;
                                             var878 = var792 + var805 * var876;
                                             var880 = var875[var878];
@@ -1262,7 +1263,7 @@ class Loot extends Entity {
                                     var869 = this._level.map;
                                 }
                                 if (var792 >= 0 && var792 < var869.wid && var805 >= 0 && var805 < var869.hei) {
-                                    var875 = var869.collisions;
+                                    var875 = cast var869.collisions;
                                     var876 = var869.wid;
                                     var878 = var792 + var805 * var876;
                                     var880 = var875[var878];
@@ -1332,7 +1333,7 @@ class Loot extends Entity {
                                                 var983 = this._level.map;
                                             }
                                             if (var814 >= 0 && var814 < var983.wid && var827 >= 0 && var827 < var983.hei) {
-                                                var989 = var983.collisions;
+                                                var989 = cast var983.collisions;
                                                 var990 = var983.wid;
                                                 var992 = var814 + var827 * var990;
                                                 var994 = var989[var992];
@@ -1365,7 +1366,7 @@ class Loot extends Entity {
                                         var983 = this._level.map;
                                     }
                                     if (var814 >= 0 && var814 < var983.wid && var827 >= 0 && var827 < var983.hei) {
-                                        var989 = var983.collisions;
+                                        var989 = cast var983.collisions;
                                         var990 = var983.wid;
                                         var992 = var814 + var827 * var990;
                                         var994 = var989[var992];
@@ -1485,7 +1486,7 @@ class Loot extends Entity {
                                                         var1127 = this._level.map;
                                                     }
                                                     if (var1083 >= 0 && var1083 < var1127.wid && var1089 >= 0 && var1089 < var1127.hei) {
-                                                        var1133 = var1127.collisions;
+                                                        var1133 = cast var1127.collisions;
                                                         var1134 = var1127.wid;
                                                         var1136 = var1083 + var1089 * var1134;
                                                         var1138 = var1133[var1136];
@@ -1518,7 +1519,7 @@ class Loot extends Entity {
                                                 var1127 = this._level.map;
                                             }
                                             if (var1083 >= 0 && var1083 < var1127.wid && var1089 >= 0 && var1089 < var1127.hei) {
-                                                var1133 = var1127.collisions;
+                                                var1133 = cast var1127.collisions;
                                                 var1134 = var1127.wid;
                                                 var1136 = var1083 + var1089 * var1134;
                                                 var1138 = var1133[var1136];
@@ -1602,7 +1603,7 @@ class Loot extends Entity {
                                                         var1250 = this._level.map;
                                                     }
                                                     if (var1212 >= 0 && var1212 < var1250.wid && var1083 >= 0 && var1083 < var1250.hei) {
-                                                        var1256 = var1250.collisions;
+                                                        var1256 = cast var1250.collisions;
                                                         var1257 = var1250.wid;
                                                         var1259 = var1212 + var1083 * var1257;
                                                         var1261 = var1256[var1259];
@@ -1635,7 +1636,7 @@ class Loot extends Entity {
                                                 var1250 = this._level.map;
                                             }
                                             if (var1212 >= 0 && var1212 < var1250.wid && var1083 >= 0 && var1083 < var1250.hei) {
-                                                var1256 = var1250.collisions;
+                                                var1256 = cast var1250.collisions;
                                                 var1257 = var1250.wid;
                                                 var1259 = var1212 + var1083 * var1257;
                                                 var1261 = var1256[var1259];
@@ -1805,7 +1806,7 @@ class Loot extends Entity {
         if (this.canBePickedByEntity) {
             var mobStealing: en.Mob = null;
             var mobDistance: Float = -1.0;
-            var maxVacuumDist: Float = cast((cast Data.mob.byId.get("U28_VacuumCleaner") : { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<{ var direction: String; var offsetCase: { var x: Float; var y: Float; }; var shape: String; var size: { var x: Float; var y: Float; }; var triggerParams: { var customId: String; var delay: Float; @:optional var noAttack: Null<Bool>; @:optional var noAutoHit: Null<Bool>; @:optional var noDamage: Null<Bool>; @:optional var noTrigger: Null<Bool>; }; }>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var commonEffects: Array<{ var effects: { var bump: { var x: Float; var y: Float; }; var cautiousBump: { var x: Float; var y: Float; }; @:optional var stun: Null<Float>; }; var target: String; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var cooldown: Float; var execAnim: { @:optional var duration: Null<Float>; var loop: Bool; var name: String; @:optional var speed: Null<Float>; }; var fx: Array<{ var allocMode: String; var color: { @:optional var alpha: Null<Float>; @:optional var innerColor: Null<Int>; @:optional var outerColor: Null<Int>; }; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<{ var collision: { @:optional var ignoreWalls: Null<Bool>; var pierce: Int; }; var movement: { @:optional var ang: Null<Float>; var rangeCase: Float; var spawnOffsetPixel: { var x: Float; var y: Float; }; var speed: Float; }; var spawnRepeat: { var angOffset: Float; var count: Int; @:optional var tick: Null<Float>; }; var sprite: String; var tail: { @:optional var color: Null<Int>; @:optional var lineAlpha: Null<Float>; @:optional var lineThickness: Null<Float>; var type: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; var type: String; }>; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; @:optional var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; @:optional var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; @:optional var cannotBeNecromanced: Null<Bool>; @:optional var cannotBeShield: Null<Bool>; @:optional var cannotChangeDir: Null<Bool>; @:optional var cellLoot: Null<Int>; @:optional var cellRatioCount: Null<Float>; @:optional var chainSegmentCount: Null<Int>; @:optional var climbEndDist: Null<Int>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var combatMusic: String; @:optional var combatMusicIntro: String; @:optional var delay: Null<Float>; @:optional var directHitBumpForce: Null<Float>; @:optional var directHitStunChance: Null<Float>; @:optional var directHitStunDuration: Null<Float>; @:optional var disableEliteSidekicks: Null<Bool>; @:optional var dmgSoftCap: Dynamic; @:optional var doNotScaleLife: Null<Bool>; @:optional var dontSpatialiseSounds: Null<Bool>; @:optional var duration: Null<Float>; @:optional var evolveThreshold: Dynamic; @:optional var fallResistance: Null<Float>; @:optional var far: Null<Float>; @:optional var fixedCD: Null<Float>; @:optional var gemDropSize: Null<Int>; @:optional var hideInStatPanel: Null<Bool>; @:optional var highlightOnKill: Null<Bool>; @:optional var idleAnimSpeed: Null<Float>; @:optional var immortalityDuration: Null<Float>; @:optional var immortalityLifeMul: Null<Float>; @:optional var insensitiveSpike: Null<Bool>; @:optional var isTrashMob: Null<Bool>; @:optional var lockAiPhase: Null<Float>; @:optional var maxSpeed: Null<Float>; @:optional var minSpeed: Null<Float>; @:optional var moveCD: Null<Float>; @:optional var movePauseMul: Null<Float>; @:optional var moveSpeedMul: Null<Float>; @:optional var near: Null<Float>; @:optional var noCollideHero: Null<Bool>; @:optional var noContactAttack: Null<Bool>; @:optional var noHitDistort: Null<Bool>; @:optional var obstruateDoors: Null<Bool>; @:optional var pickUpScale: Null<Float>; @:optional var prct: Null<Float>; @:optional var range: Null<Float>; @:optional var reducedGravityFactor: Null<Float>; @:optional var runFactor: Null<Float>; @:optional var sfxMaxDistance: Null<Float>; @:optional var speed: Null<Float>; @:optional var stunDurationAfterFall: Null<Float>; @:optional var walkAnimSpeed: Null<Float>; @:optional var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<{ var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; var execAnim: String; @:optional var execAnimSpd: Null<Float>; var fxId: String; var hitFrame: Int; var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; var power: Dynamic; var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; var mob: String; @:optional var move: Null<Float>; var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; var sfxCharge: String; var sfxHit: String; var sfxRelease: String; }>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }).props.range, Float);
+            var maxVacuumDist: Float = cast((cast Data.mob.byId.get("U28_VacuumCleaner") : Rows.MobRow).props.range, Float);
             for (m in (cast pr.Level.inlineL41(this._level.entitiesByClass, 40139) : Array<en.mob.U28_VacuumCleaner>)) {
                 if (m == null) {
                     dist = 99999.0;
@@ -1835,261 +1836,6 @@ class Loot extends Entity {
                 return;
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.Loot.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.floating ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var lifeTimer2: Float = this.lifeTimer;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), lifeTimer2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, lifeTimer2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var magnetDist2: Float = this.magnetDist;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), magnetDist2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, magnetDist2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var pickDist2: Float = this.pickDist;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), pickDist2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, pickDist2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        var var100: Int = (this.magneting ? 1 : 0);
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-            (@:privateAccess out6.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out6.b);
-        var pos3: Int = (@:privateAccess out6.pos);
-        @:privateAccess out6.pos = pos3 + 1;
-        b3[pos3] = var100;
-        __ctx.addKnownRef(this.magnetedTo);
-        var magnetFrames2: Float = this.magnetFrames;
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-            (@:privateAccess out7.__expand(0));
-        }
-        if ((@:privateAccess out7.pos) & 3 == 0) {
-            (@:privateAccess out7.b).setF32((@:privateAccess out7.pos), magnetFrames2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, magnetFrames2);
-            ((@:privateAccess out7.b)).blit((@:privateAccess out7.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out7.pos += 4;
-        if (this.tailColor == null) {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out8.b);
-            var pos4: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos4 + 1;
-            b4[pos4] = 0;
-        } else {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out9.b);
-            var pos5: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos5 + 1;
-            b5[pos5] = 1;
-            var tailColor2: Int = cast(this.tailColor, Int);
-            if (tailColor2 >= 0 && tailColor2 < 128) {
-                var out10: haxe.io.BytesBuffer;
-                out10 = __ctx.out;
-                if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                    (@:privateAccess out10.__expand(0));
-                }
-                var b6: hl.Bytes;
-                b6 = (@:privateAccess out10.b);
-                var pos6: Int;
-                pos6 = (@:privateAccess out10.pos);
-                @:privateAccess out10.pos = pos6 + 1;
-                b6[pos6] = tailColor2;
-            } else {
-                var out11: haxe.io.BytesBuffer;
-                out11 = __ctx.out;
-                if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                    (@:privateAccess out11.__expand(0));
-                }
-                var b7: hl.Bytes;
-                b7 = (@:privateAccess out11.b);
-                var pos7: Int;
-                pos7 = (@:privateAccess out11.pos);
-                @:privateAccess out11.pos = pos7 + 1;
-                b7[pos7] = 128;
-                var out12: haxe.io.BytesBuffer;
-                out12 = __ctx.out;
-                if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-                    (@:privateAccess out12.__expand(0));
-                }
-                (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), tailColor2);
-                @:privateAccess out12.pos += 4;
-            }
-        }
-        var var187: Int = (this.destroyOnEnd ? 1 : 0);
-        var out13: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-            (@:privateAccess out13.__expand(0));
-        }
-        var b8: hl.Bytes = (@:privateAccess out13.b);
-        var pos8: Int = (@:privateAccess out13.pos);
-        @:privateAccess out13.pos = pos8 + 1;
-        b8[pos8] = var187;
-        var var197: Int = (this.needSightToMagnet ? 1 : 0);
-        var out14: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-            (@:privateAccess out14.__expand(0));
-        }
-        var b9: hl.Bytes = (@:privateAccess out14.b);
-        var pos9: Int = (@:privateAccess out14.pos);
-        @:privateAccess out14.pos = pos9 + 1;
-        b9[pos9] = var197;
-        var magnetMaxDurationS2: Float = this.magnetMaxDurationS;
-        var out15: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
-            (@:privateAccess out15.__expand(0));
-        }
-        if ((@:privateAccess out15.pos) & 3 == 0) {
-            (@:privateAccess out15.b).setF32((@:privateAccess out15.pos), magnetMaxDurationS2);
-        } else {
-            var bytesAlignBuffer5: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer5.setF32(0, magnetMaxDurationS2);
-            ((@:privateAccess out15.b)).blit((@:privateAccess out15.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out15.pos += 4;
-        var var234: Int = (this.canBePickedByEntity ? 1 : 0);
-        var out16: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-            (@:privateAccess out16.__expand(0));
-        }
-        var b10: hl.Bytes = (@:privateAccess out16.b);
-        var pos10: Int = (@:privateAccess out16.pos);
-        @:privateAccess out16.pos = pos10 + 1;
-        b10[pos10] = var234;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("floating");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("lifeTimer");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("magnetDist");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("pickDist");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("magneting");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("magnetedTo");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("Entity"));
-        schema.fieldsNames.push("magnetFrames");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("tailColor");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)));
-        schema.fieldsNames.push("destroyOnEnd");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("needSightToMagnet");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("magnetMaxDurationS");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("canBePickedByEntity");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.Loot.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.magneting = false;
-        this.magnetFrames = 0.0;
-        this.destroyOnEnd = false;
-        this.needSightToMagnet = true;
-        this.magnetMaxDurationS = 2.7;
-        this.canBePickedByEntity = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var3: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-        if (this.spr != null) {
-            var sprPivot: SpritePivot = this.spr.pivot;
-            sprPivot.centerFactorX = 0.5;
-            sprPivot.centerFactorY = (var3 ? 0.5 : 1.0);
-            sprPivot.usingFactor = true;
-            sprPivot.isUndefined = false;
-        }
-        this.floating = var3;
-        var float5: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.lifeTimer = float5;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.magnetDist = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.pickDist = float2;
-        this.magneting = __ctx.input.get(__ctx.inPos++) != 0;
-        this.magnetedTo = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.magnetFrames = float3;
-        var get2: Int = __ctx.input.get(__ctx.inPos++);
-        if (get2 == 0) {
-            this.tailColor = null;
-        } else {
-            var var66: Int = __ctx.input.get(__ctx.inPos++);
-            if (var66 == 128) {
-                var66 = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            this.tailColor = var66;
-        }
-        this.destroyOnEnd = __ctx.input.get(__ctx.inPos++) != 0;
-        this.needSightToMagnet = __ctx.input.get(__ctx.inPos++) != 0;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.magnetMaxDurationS = float4;
-        this.canBePickedByEntity = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

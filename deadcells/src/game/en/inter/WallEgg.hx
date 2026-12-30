@@ -19,13 +19,11 @@ enum __ClosureCtx_10810 {
 class WallEgg extends en.Interactive {
     public static var HATCH_DURATION: Float = 0.7;
     public static var __eclids: Array<Int> = [35915, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.WallEgg);
-
     public var links: Array<HSprite>;
     public var gibs: Array<{ var e: HSprite; var sy: Float; }>;
     public var veins: Array<HSprite>;
     public var core2: HSprite;
-    public var mobData: Pkg_level_LevelTypes_Mob;
+    @:s public var mobData: Pkg_level_LevelTypes_Mob;
 
     public function new(l: pr.Level, cx: Int, cy: Int, m: Pkg_level_LevelTypes_Mob) {
         super(l, cx, cy);
@@ -189,11 +187,11 @@ class WallEgg extends en.Interactive {
         var spr2: HSprite = this.spr;
         var var100: Float = Math.random() * 6.28;
         spr2.posChanged = true;
-        spr2.rotation = var100;
+        @:bypassAccessor spr2.rotation = var100;
         {    super.colorize(c, null);
             var assetsGameElements2: SpriteLib = Assets.gameElements;
             var var105: String = (this.mobData == null ? "wallEggOpen" : "wallEgg");
-            var rpParent8: h2d.Object<Dynamic> = null;
+            var rpParent8: h2d.Object = null;
             var picker:Int->Int = null;
             var rpFrame8: Int = 0;
             if (var105 == null || rpFrame8 < 0 || !assetsGameElements2.groups.exists(var105) || (assetsGameElements2.groups.get(var105) : LibGroup).frames.length <= rpFrame8) {
@@ -228,7 +226,7 @@ class WallEgg extends en.Interactive {
             var core22: HSprite = this.core2;
             var var143: Float = this.spr.rotation + (1.57 + Math.random() * 1.57) * (Std.random(2) * 2 - 1);
             core22.posChanged = true;
-            core22.rotation = var143;
+            @:bypassAccessor core22.rotation = var143;
             this._level.lDisp.applyLayerConf(this.core2, "MainFrontWalls");
             var core2Color: h3d.Vector = this.core2.color;
             var var153: Null<Float> = 1.0;
@@ -236,8 +234,8 @@ class WallEgg extends en.Interactive {
                 var153 = 1.0;
             }
             var var161: Int = Std.int(cast(var153, Float) * 255.0) << 24 | c;
-            core2Color.x = (var161 >> 16 & 255) / 255.0;
-            core2Color.y = (var161 >> 8 & 255) / 255.0;
+            @:bypassAccessor core2Color.x = (var161 >> 16 & 255) / 255.0;
+            @:bypassAccessor core2Color.y = (var161 >> 8 & 255) / 255.0;
             core2Color.z = (var161 & 255) / 255.0;
             core2Color.w = (var161 >>> 24) / 255.0;}
         this.links = ([] : Array<HSprite>);
@@ -300,7 +298,7 @@ class WallEgg extends en.Interactive {
                     var tx=(pt.cx+0.5)*24.0+Math.random()*12.0*(Std.random(2)*2-1);var ty=(pt.cy+0.5)*24.0+Math.random()*12.0*(Std.random(2)*2-1);
                     for(idx in 0...dh.elementsCount) if(!dh.all[idx].out && dh.all[idx].item == pt) dh.all[idx].out=true;
                     var assetsGameElements: SpriteLib = Assets.gameElements;
-                    var rpParent7: h2d.Object<Dynamic> = null;
+                    var rpParent7: h2d.Object = null;
                     var picker:Int->Int = null;
                     var rpFrame7: Int = 0;
                     if (rpFrame7 < 0 || !assetsGameElements.groups.exists("eggLink") || (assetsGameElements.groups.get("eggLink") : LibGroup).frames.length <= rpFrame7) {
@@ -332,13 +330,13 @@ class WallEgg extends en.Interactive {
                     ePivot4.isUndefined = false;
                     var newX=(this.cx+this.xr)*24.0+Math.random()*6.0*(Std.random(2)*2-1);
                     var newY=(this.cy+this.yr)*24.0-this.hei*0.5+Math.random()*5.0*(Std.random(2)*2-1);
-                    e.posChanged=true; e.x=newX; e.posChanged=true; e.y=newY;
+                    e.posChanged=true; @:bypassAccessor e.x=newX; e.posChanged=true; @:bypassAccessor e.y=newY;
                     var eY: Float = e.y;
                     var var371: Float = ty - eY;
                     var eX: Float = e.x;
                     var var374: Float = Math.atan2(var371, tx - eX);
                     e.posChanged = true;
-                    e.rotation = var374;
+                    @:bypassAccessor e.rotation = var374;
                     var eX2: Float = e.x;
                     var eY2: Float = e.y;
                     var var385: Float = Math.sqrt((eX2 - tx) * (eX2 - tx) + (eY2 - ty) * (eY2 - ty));
@@ -360,22 +358,22 @@ class WallEgg extends en.Interactive {
                             var ePivot: SpritePivot = e.pivot;
                             var61 = Std.int(ePivot.coordX + var392);
                             var61 = -var61;
-                            var86.x = var61;
+                            @:bypassAccessor var86.x = var61;
                             var ePivot5: SpritePivot = e.pivot;
                             var61 = Std.int(ePivot5.coordY + var393);
                             var61 = -var61;
-                            var86.y = var61;
+                            @:bypassAccessor var86.y = var61;
                         } else {
                             var rpPivot2 = e.pivot;
                             if (!rpPivot2.isUndefined && rpPivot2.usingFactor) {
                                 var ePivot2: SpritePivot = e.pivot;
                                 var61 = Std.int(var394 * ePivot2.centerFactorX + var392);
                                 var61 = -var61;
-                                var86.x = var61;
+                                @:bypassAccessor var86.x = var61;
                                 var ePivot6: SpritePivot = e.pivot;
                                 var61 = Std.int(var78 * ePivot6.centerFactorY + var393);
                                 var61 = -var61;
-                                var86.y = var61;
+                                @:bypassAccessor var86.y = var61;
                             }
                         }
                     } else {
@@ -391,22 +389,22 @@ class WallEgg extends en.Interactive {
                             var ePivot7: SpritePivot = e.pivot;
                             var61 = Std.int(ePivot7.coordX);
                             var61 = -var61;
-                            var86.x = var61;
+                            @:bypassAccessor var86.x = var61;
                             var ePivot8: SpritePivot = e.pivot;
                             var61 = Std.int(ePivot8.coordY);
                             var61 = -var61;
-                            var86.y = var61;
+                            @:bypassAccessor var86.y = var61;
                         } else {
                             var rpPivot4 = e.pivot;
                             if (!rpPivot4.isUndefined && rpPivot4.usingFactor) {
                                 var ePivot9: SpritePivot = e.pivot;
                                 var61 = Std.int(var412 * ePivot9.centerFactorX);
                                 var61 = -var61;
-                                var86.x = var61;
+                                @:bypassAccessor var86.x = var61;
                                 var ePivot10: SpritePivot = e.pivot;
                                 var61 = Std.int(var414 * ePivot10.centerFactorY);
                                 var61 = -var61;
-                                var86.y = var61;
+                                @:bypassAccessor var86.y = var61;
                             }
                         }
                     }
@@ -414,15 +412,15 @@ class WallEgg extends en.Interactive {
                     e.posChanged = true;
                     var eRawTile5: h2d.Tile = e.rawTile;
                     var var61 = eRawTile5.width;
-                    e.scaleX = var385 / var61;
+                    @:bypassAccessor e.scaleX = var385 / var61;
                     var eColor: h3d.Vector = e.color;
                     var var441: Null<Float> = 1.0;
                     if (var441 == null) {
                         var441 = 1.0;
                     }
                     var col=Std.int(cast(var441, Float)*255.0)<<24|c;
-                    eColor.x = (col >> 16 & 255) / 255.0;
-                    eColor.y = (col >> 8 & 255) / 255.0;
+                    @:bypassAccessor eColor.x = (col >> 16 & 255) / 255.0;
+                    @:bypassAccessor eColor.y = (col >> 8 & 255) / 255.0;
                     eColor.z = (col & 255) / 255.0;
                     eColor.w = (col >>> 24) / 255.0;
                     this.links.push(e);
@@ -432,7 +430,7 @@ class WallEgg extends en.Interactive {
         this._level.scroller.over(this.spr);
         this.veins = ([] : Array<HSprite>);
         {    var assetsGameElements3: SpriteLib = Assets.gameElements;
-            var rpParent6: h2d.Object<Dynamic> = null;
+            var rpParent6: h2d.Object = null;
             var picker:Int->Int = null;
             var rpFrame6: Int = 0;
             if (rpFrame6 < 0 || !assetsGameElements3.groups.exists("wallEggVein") || (assetsGameElements3.groups.get("wallEggVein") : LibGroup).frames.length <= rpFrame6) {
@@ -468,29 +466,29 @@ class WallEgg extends en.Interactive {
                 var518 = 1.0;
             }
             var var51 = Std.int(cast(var518, Float) * 255.0) << 24 | 14100572;
-            eColor2.x = (var51 >> 16 & 255) / 255.0;
-            eColor2.y = (var51 >> 8 & 255) / 255.0;
+            @:bypassAccessor eColor2.x = (var51 >> 16 & 255) / 255.0;
+            @:bypassAccessor eColor2.y = (var51 >> 8 & 255) / 255.0;
             eColor2.z = (var51 & 255) / 255.0;
             eColor2.w = (var51 >>> 24) / 255.0;
             var var552: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             var var567: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             e.posChanged = true;
-            e.x = var552;
+            @:bypassAccessor e.x = var552;
             e.posChanged = true;
-            e.y = var567;
+            @:bypassAccessor e.y = var567;
             var var572: Float = Math.random() * 6.28;
             e.posChanged = true;
-            e.rotation = var572;
+            @:bypassAccessor e.rotation = var572;
             var var580: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
             e.posChanged = true;
-            e.scaleX = var580;
+            @:bypassAccessor e.scaleX = var580;
             var var588: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
             e.posChanged = true;
-            e.scaleY = var588;
+            @:bypassAccessor e.scaleY = var588;
             e.alpha = 0.3 + Math.random() * 0.3;
             this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);}
         {    var assetsGameElements4: SpriteLib = Assets.gameElements;
-            var rpParent5: h2d.Object<Dynamic> = null;
+            var rpParent5: h2d.Object = null;
             var picker:Int->Int = null;
             var rpFrame5: Int = 0;
             if (rpFrame5 < 0 || !assetsGameElements4.groups.exists("wallEggVein") || (assetsGameElements4.groups.get("wallEggVein") : LibGroup).frames.length <= rpFrame5) {
@@ -526,29 +524,29 @@ class WallEgg extends en.Interactive {
                 var639 = 1.0;
             }
             var var61 = Std.int(cast(var639, Float) * 255.0) << 24 | 14100572;
-            e1Color.x = (var61 >> 16 & 255) / 255.0;
-            e1Color.y = (var61 >> 8 & 255) / 255.0;
+            @:bypassAccessor e1Color.x = (var61 >> 16 & 255) / 255.0;
+            @:bypassAccessor e1Color.y = (var61 >> 8 & 255) / 255.0;
             e1Color.z = (var61 & 255) / 255.0;
             e1Color.w = (var61 >>> 24) / 255.0;
             var var677: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             var var694: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             e1.posChanged = true;
-            e1.x = var677;
+            @:bypassAccessor e1.x = var677;
             e1.posChanged = true;
-            e1.y = var694;
+            @:bypassAccessor e1.y = var694;
             var var699: Float = Math.random() * 6.28;
             e1.posChanged = true;
-            e1.rotation = var699;
+            @:bypassAccessor e1.rotation = var699;
             var var709: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
             e1.posChanged = true;
-            e1.scaleX = var709;
+            @:bypassAccessor e1.scaleX = var709;
             var var719: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
             e1.posChanged = true;
-            e1.scaleY = var719;
+            @:bypassAccessor e1.scaleY = var719;
             e1.alpha = 0.3 + Math.random() * 0.3;
             this._level.scroller.addChildAt(e1, Const.DP_FOREGROUND);}
         {    var assetsGameElements5: SpriteLib = Assets.gameElements;
-            var rpParent4: h2d.Object<Dynamic> = null;
+            var rpParent4: h2d.Object = null;
             var picker:Int->Int = null;
             var rpFrame4: Int = 0;
             if (rpFrame4 < 0 || !assetsGameElements5.groups.exists("wallEggVein") || (assetsGameElements5.groups.get("wallEggVein") : LibGroup).frames.length <= rpFrame4) {
@@ -584,31 +582,31 @@ class WallEgg extends en.Interactive {
                 var772 = 1.0;
             }
             var var780: Int = Std.int(cast(var772, Float) * 255.0) << 24 | 14100572;
-            e11Color.x = (var780 >> 16 & 255) / 255.0;
-            e11Color.y = (var780 >> 8 & 255) / 255.0;
+            @:bypassAccessor e11Color.x = (var780 >> 16 & 255) / 255.0;
+            @:bypassAccessor e11Color.y = (var780 >> 8 & 255) / 255.0;
             e11Color.z = (var780 & 255) / 255.0;
             e11Color.w = (var780 >>> 24) / 255.0;
             var var808: Float = (this.cx + this.xr) * 24.0 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             var var828: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 4.0 * (Std.random(2) * 2 - 1);
             e11.posChanged = true;
-            e11.x = var808;
+            @:bypassAccessor e11.x = var808;
             e11.posChanged = true;
-            e11.y = var828;
+            @:bypassAccessor e11.y = var828;
             var var833: Float = Math.random() * 6.28;
             e11.posChanged = true;
-            e11.rotation = var833;
+            @:bypassAccessor e11.rotation = var833;
             var var845: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
             e11.posChanged = true;
-            e11.scaleX = var845;
+            @:bypassAccessor e11.scaleX = var845;
             var var857: Float = (0.8 + Math.random() * 0.30000000000000004) * (Std.random(2) * 2 - 1);
             e11.posChanged = true;
-            e11.scaleY = var857;
+            @:bypassAccessor e11.scaleY = var857;
             e11.alpha = 0.3 + Math.random() * 0.3;
             this._level.scroller.addChildAt(e11, Const.DP_FOREGROUND);}
         this.gibs = ([] : Array<{ var e: HSprite; var sy: Float; }>);
         var n: Int = 3;
         {    var assetsGameElements6: SpriteLib = Assets.gameElements;
-            var rpParent3: h2d.Object<Dynamic> = null;
+            var rpParent3: h2d.Object = null;
             var picker:Int->Int = null;
             var rpFrame3: Int = 0;
             if (rpFrame3 < 0 || !assetsGameElements6.groups.exists("wallEggGib") || (assetsGameElements6.groups.get("wallEggGib") : LibGroup).frames.length <= rpFrame3) {
@@ -641,14 +639,14 @@ class WallEgg extends en.Interactive {
             ePivot14.isUndefined = false;
             var var932: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 0.0 / (n - 1);
             e.posChanged = true;
-            e.x = var932;
+            @:bypassAccessor e.x = var932;
             var var942: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var var945: Float = Math.random() * 6.0;
             e.posChanged = true;
-            e.y = var942 + var945;
+            @:bypassAccessor e.y = var942 + var945;
             var var952: Float = (0.8 + Math.random()) * (Std.random(2) * 2 - 1);
             e.posChanged = true;
-            e.scaleX = var952;
+            @:bypassAccessor e.scaleX = var952;
             e.set_visible(false);
             var eColor3: h3d.Vector = e.color;
             var var958: Null<Float> = 1.0;
@@ -656,14 +654,14 @@ class WallEgg extends en.Interactive {
                 var958 = 1.0;
             }
             var var69 = Std.int(cast(var958, Float) * 255.0) << 24 | c;
-            eColor3.x = (var69 >> 16 & 255) / 255.0;
-            eColor3.y = (var69 >> 8 & 255) / 255.0;
+            @:bypassAccessor eColor3.x = (var69 >> 16 & 255) / 255.0;
+            @:bypassAccessor eColor3.y = (var69 >> 8 & 255) / 255.0;
             eColor3.z = (var69 & 255) / 255.0;
             eColor3.w = (var69 >>> 24) / 255.0;
             this._level.scroller.addChildAt(e, Const.DP_FOREGROUND);
             this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e });}
         {    var assetsGameElements7: SpriteLib = Assets.gameElements;
-            var rpParent2: h2d.Object<Dynamic> = null;
+            var rpParent2: h2d.Object = null;
             var picker:Int->Int = null;
             var rpFrame2: Int = 0;
             if (rpFrame2 < 0 || !assetsGameElements7.groups.exists("wallEggGib") || (assetsGameElements7.groups.get("wallEggGib") : LibGroup).frames.length <= rpFrame2) {
@@ -696,14 +694,14 @@ class WallEgg extends en.Interactive {
             e1Pivot4.isUndefined = false;
             var var1054: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 12.0 / (n - 1);
             e1.posChanged = true;
-            e1.x = var1054;
+            @:bypassAccessor e1.x = var1054;
             var var1064: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var var1067: Float = Math.random() * 6.0;
             e1.posChanged = true;
-            e1.y = var1064 + var1067;
+            @:bypassAccessor e1.y = var1064 + var1067;
             var var1076: Float = (0.8 + Math.random()) * (Std.random(2) * 2 - 1);
             e1.posChanged = true;
-            e1.scaleX = var1076;
+            @:bypassAccessor e1.scaleX = var1076;
             e1.set_visible(false);
             var e1Color2: h3d.Vector = e1.color;
             var var1082: Null<Float> = 1.0;
@@ -711,14 +709,14 @@ class WallEgg extends en.Interactive {
                 var1082 = 1.0;
             }
             var var71 = Std.int(cast(var1082, Float) * 255.0) << 24 | c;
-            e1Color2.x = (var71 >> 16 & 255) / 255.0;
-            e1Color2.y = (var71 >> 8 & 255) / 255.0;
+            @:bypassAccessor e1Color2.x = (var71 >> 16 & 255) / 255.0;
+            @:bypassAccessor e1Color2.y = (var71 >> 8 & 255) / 255.0;
             e1Color2.z = (var71 & 255) / 255.0;
             e1Color2.w = (var71 >>> 24) / 255.0;
             this._level.scroller.addChildAt(e1, Const.DP_FOREGROUND);
             this.gibs.push({ sy: 0.8 + Math.random() * 0.8, e: e1 });}
         {    var assetsGameElements8: SpriteLib = Assets.gameElements;
-            var rpParent: h2d.Object<Dynamic> = null;
+            var rpParent: h2d.Object = null;
             var picker:Int->Int = null;
             var rpFrame: Int = 0;
             if (rpFrame < 0 || !assetsGameElements8.groups.exists("wallEggGib") || (assetsGameElements8.groups.get("wallEggGib") : LibGroup).frames.length <= rpFrame) {
@@ -751,14 +749,14 @@ class WallEgg extends en.Interactive {
             e11Pivot4.isUndefined = false;
             var var1192: Float = (this.cx + this.xr) * 24.0 - 6.0 + Math.random() * 2.0 * (Std.random(2) * 2 - 1) + 24.0 / (n - 1);
             e11.posChanged = true;
-            e11.x = var1192;
+            @:bypassAccessor e11.x = var1192;
             var var1203: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var var1206: Float = Math.random() * 6.0;
             e11.posChanged = true;
-            e11.y = var1203 + var1206;
+            @:bypassAccessor e11.y = var1203 + var1206;
             var var1219: Float = (0.8 + Math.random()) * (Std.random(2) * 2 - 1);
             e11.posChanged = true;
-            e11.scaleX = var1219;
+            @:bypassAccessor e11.scaleX = var1219;
             e11.set_visible(false);
             var e11Color2: h3d.Vector = e11.color;
             var var1225: Null<Float> = 1.0;
@@ -766,8 +764,8 @@ class WallEgg extends en.Interactive {
                 var1225 = 1.0;
             }
             var var1234: Int = Std.int(cast(var1225, Float) * 255.0) << 24 | c;
-            e11Color2.x = (var1234 >> 16 & 255) / 255.0;
-            e11Color2.y = (var1234 >> 8 & 255) / 255.0;
+            @:bypassAccessor e11Color2.x = (var1234 >> 16 & 255) / 255.0;
+            @:bypassAccessor e11Color2.y = (var1234 >> 8 & 255) / 255.0;
             e11Color2.z = (var1234 & 255) / 255.0;
             e11Color2.w = (var1234 >>> 24) / 255.0;
             this._level.scroller.addChildAt(e11, Const.DP_FOREGROUND);
@@ -826,41 +824,30 @@ class WallEgg extends en.Interactive {
             var spd: Float = (this.cd.fastCheck.exists(870318080) ? 3.0 : 0.5);
             var spr2: HSprite = this.spr;
             var var41: Float = spr2.scaleX + 0.05 * Math.cos(this.__uid + pr.Game.ME.ftime * 0.17 * spd);
-            spr2.posChanged = true;
             spr2.scaleX = var41;
             var spr3: HSprite = this.spr;
             var var57: Float = spr3.scaleY + 0.05 * Math.sin(this.__uid + pr.Game.ME.ftime * 0.12 * spd);
-            spr3.posChanged = true;
             spr3.scaleY = var57;
             var core22: HSprite = this.core2;
             var var73: Float = 1.0 + 0.05 * Math.cos(this.__uid + pr.Game.ME.ftime * 0.11 * spd);
-            core22.posChanged = true;
             core22.scaleX = var73;
             var core23: HSprite = this.core2;
             var var89: Float = 1.0 + 0.05 * Math.sin(this.__uid + pr.Game.ME.ftime * 0.09 * spd);
-            core23.posChanged = true;
             core23.scaleY = var89;
             var spr4: HSprite = this.spr;
             var x2: Float = spr4.x;
             var var108: Float = (this.cd.fastCheck.exists(870318080) && this.cd._getRatio(870318080) <= 0.5 ? Math.random() * (Std.random(2) * 2 - 1) : 0.0);
-            spr4.posChanged = true;
             spr4.x = x2 + var108;
             var spr5: HSprite = this.spr;
             var y2: Float = spr5.y;
             var var129: Float = (this.cd.fastCheck.exists(870318080) && this.cd._getRatio(870318080) <= 0.5 ? Math.random() * (Std.random(2) * 2 - 1) : 0.0);
-            spr5.posChanged = true;
             spr5.y = y2 + var129;
         }
         var spr6: HSprite = this.spr;
-        spr6.posChanged = true;
         spr6.y -= this.hei * 0.5;
         var core24: HSprite = this.core2;
-        core24.posChanged = true;
-        var var141: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        core24.x = var141;
-        core24.posChanged = true;
-        var var150: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        core24.y = var150;
+        core24.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        core24.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var e1: HSprite;
         for (e1_it in this.veins) {
             e1 = e1_it;
@@ -869,7 +856,6 @@ class WallEgg extends en.Interactive {
             } else {
                 var var173: Float;
                 var173 = e1.rotation + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-                e1.posChanged = true;
                 e1.rotation = var173;
             }
         }
@@ -881,7 +867,6 @@ class WallEgg extends en.Interactive {
             var185 = pr.Game.ME;
             var var194: Float;
             var194 = Math.cos(var183 + var185.ftime * 0.1 + i * 2);
-            e1.posChanged = true;
             e1.scaleY = 1.0 + 0.1 * var194;
             i++;
         }
@@ -897,7 +882,6 @@ class WallEgg extends en.Interactive {
             var209 = pr.Game.ME;
             var var218: Float;
             var218 = Math.cos(var207 + var209.ftime * 0.03 + i * 2);
-            eE.posChanged = true;
             eE.scaleY = eSy + 0.1 * var218;
             e.e.set_visible(this.mobData == null);
             i++;
@@ -1787,29 +1771,7 @@ class WallEgg extends en.Interactive {
         return en.inter.WallEgg.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.WallEgg.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.mobData);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("mobData");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("level.Mob"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.WallEgg.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.mobData = (cast __ctx.getRef(Pkg_level_LevelTypes_Mob, Pkg_level_LevelTypes_Mob.__clid) : Pkg_level_LevelTypes_Mob);
-    }
-
-    public static function __anon_25022(pts: __ClosureCtx_10810, marks: Int, this_: Int): Void {
+    @:generated public static function __anon_25022(pts: __ClosureCtx_10810, marks: Int, this_: Int): Void {
         var var4: LevelMap = ((switch (pts) { case __ClosureCtx_10810.Ctx(_, _, __param): __param; })._level == null ? null : (switch (pts) { case __ClosureCtx_10810.Ctx(_, _, __param): __param; })._level.map);
         var var38: Bool;
         if (var4.hasColl(marks, this_)) {

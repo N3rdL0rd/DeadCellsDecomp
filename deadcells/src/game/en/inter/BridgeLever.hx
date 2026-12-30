@@ -18,9 +18,7 @@ import libs.Cooldown.CdInst;
 import ui.LightTip;
 class BridgeLever extends en.Interactive {
     public static var __eclids: Array<Int> = [53248, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(BridgeLever);
-
-    public var bridge: en.inter.PurpleBridge;
+    @:s public var bridge: en.inter.PurpleBridge;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int) {
         super(lvl, cx, cy);
@@ -239,45 +237,23 @@ class BridgeLever extends en.Interactive {
         return BridgeLever.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return BridgeLever.__clid;
+    @:generated public static function __anon_23383(): Void {
     }
 
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.bridge);
+    @:generated public static function __anon_23386(): Void {
     }
 
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("bridge");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.PurpleBridge"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(BridgeLever.__clid);
-        return schema;
+    @:generated public static function __anon_23389(): Void {
     }
 
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.bridge = (cast __ctx.getRef(en.inter.PurpleBridge, en.inter.PurpleBridge.__clid) : en.inter.PurpleBridge);
-    }
-
-    public static function __anon_23383(): Void {
-    }
-
-    public static function __anon_23386(): Void {
-    }
-
-    public static function __anon_23389(): Void {
-    }
-
-    public static function __anon_23393(arg0: Viewport, var1: Dynamic): Void {
+    @:generated public static function __anon_23393(arg0: Viewport, var1: Dynamic): Void {
         arg0.set_zoom(cast(var1, Float));
     }
 
-    public static function __anon_23396(): Void {
+    @:generated public static function __anon_23396(): Void {
     }
 
-    public static function __anon_23401(arg0: Viewport, var1: Dynamic): Void {
+    @:generated public static function __anon_23401(arg0: Viewport, var1: Dynamic): Void {
         arg0.set_zoom(cast(var1, Float));
     }
 }

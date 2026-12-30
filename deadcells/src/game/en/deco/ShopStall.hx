@@ -7,9 +7,7 @@ import light.PointLight;
 import shader.GlowKey;
 class ShopStall extends en.Deco {
     public static var __eclids: Array<Int> = [3732, 56110, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.ShopStall);
-
-    public var type: MerchantType;
+    @:s public var type: MerchantType;
     public var lights: Array<tool.EntityLight>;
     public var lightFlickers: Array<Null<Bool>>;
 
@@ -20,14 +18,14 @@ class ShopStall extends en.Deco {
         if (this.onDirChange != null && this.dir != var7) {
             this.onDirChange(var7);
         }
-        this.dir = var7;
+        @:bypassAccessor this.dir = var7;
         if (type == MerchantType.Heals) {
             var e: Entity = this;
             var var17: Int = (e.dir * -1 >= 0 ? 1 : -1);
             if (e.onDirChange != null && e.dir != var17) {
                 e.onDirChange(var17);
             }
-            e.dir = var17;
+            @:bypassAccessor e.dir = var17;
         }
         this.onScreenPadding = 300;
     }
@@ -121,7 +119,7 @@ class ShopStall extends en.Deco {
                     var97 = intensity * ((cast this.lightFlickers : Array<Bool>)[i] ? 0.95 : 1.0);
                     intensity = var97;
                     l.invalidateDebug = true;
-                    l.l.shader.intensity__ = var97 * l.globalAlpha;
+                    l.l.shader.intensity = var97 * l.globalAlpha;
                     l.intensity = intensity;
                 }
             case 2:
@@ -131,7 +129,7 @@ class ShopStall extends en.Deco {
                     intensity = (0.5 + Math.cos(offset + pr.Game.ME.ftime * 0.05) * 0.5) * (0.5 + Math.sin(offset + pr.Game.ME.ftime * 0.033) * 0.5);
                     intensity = (0.75 + intensity * 0.25) * 3.0;
                     l.invalidateDebug = true;
-                    l.l.shader.intensity__ = intensity * l.globalAlpha;
+                    l.l.shader.intensity = intensity * l.globalAlpha;
                     l.intensity = intensity;
                 }
             case 3, 4:
@@ -151,7 +149,7 @@ class ShopStall extends en.Deco {
                     var230 = intensity * ((cast this.lightFlickers : Array<Bool>)[i] ? 0.95 : 1.0);
                     intensity = var230;
                     l.invalidateDebug = true;
-                    l.l.shader.intensity__ = var230 * l.globalAlpha;
+                    l.l.shader.intensity = var230 * l.globalAlpha;
                     l.intensity = intensity;
                 }
         }
@@ -165,26 +163,4 @@ class ShopStall extends en.Deco {
         return en.deco.ShopStall.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.deco.ShopStall.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        hxbit.enumSer.Macros.Level_MerchantType.doSerialize(__ctx, this.type);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("type");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("level.MerchantType"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.deco.ShopStall.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var __e: MerchantType = hxbit.enumSer.Macros.Level_MerchantType.doUnserialize(__ctx);
-        this.type = __e;
-    }
 }

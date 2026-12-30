@@ -13,7 +13,7 @@ class EntranceTeleportation extends GameCinematic {
         var tDir: Int = (teleporter.cx < t.cx ? 1 : -1);
         var endAnim: (Void -> Void) = function(): Void {
 
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var cd2: tool.Cooldown = hero.cd;
         cd2._setF(1128267776, 0.5 * hero.cd.baseFps, false);
         this.cm.__beginNewQueue();
@@ -105,7 +105,7 @@ class EntranceTeleportation extends GameCinematic {
     
         }, 500, null);
             this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var teleporterCd: tool.Cooldown = teleporter.cd;
         teleporterCd._setF(641728512, teleporter.cd.baseFps, false);
     }, 0, null);
@@ -146,7 +146,7 @@ class EntranceTeleportation extends GameCinematic {
     
         }, 500, null);
             this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var teleporterCd: tool.Cooldown = teleporter.cd;
         teleporterCd._setF(641728512, teleporter.cd.baseFps, false);
     }, 0, null);

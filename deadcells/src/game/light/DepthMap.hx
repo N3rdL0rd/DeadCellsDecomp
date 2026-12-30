@@ -6,7 +6,7 @@ class DepthMap {
     public var maxDepth: Int;
     public var objectsCount: Int;
     public var currentObjectIndex: Int;
-    public var objectHierarchyBuffer: Array<h2d.Object<Dynamic>>;
+    public var objectHierarchyBuffer: Array<h2d.Object>;
 
     public function new(layerCount: Int) {
         this.depthByObjects = new haxe.ds.ObjectMap<Dynamic,Dynamic>();
@@ -22,14 +22,14 @@ class DepthMap {
         this.objectsCount = this.currentObjectIndex + 1;
     }
 
-    public function getLayerDepth(object: h2d.Object<Dynamic>): Float {
+    public function getLayerDepth(object: h2d.Object): Float {
         if (this.depthByObjects.exists(object)) {
             return this.computeLayerDepth((cast this.depthByObjects.get(object) : { var layerIndex: Int; var objectIndex: Int; }).layerIndex);
         }
         return 0.0;
     }
 
-    public function getObjectDepth(object: h2d.Object<Dynamic>): Float {
+    public function getObjectDepth(object: h2d.Object): Float {
         if (this.depthByObjects.exists(object)) {
             return this.computeObjectDepth((cast this.depthByObjects.get(object) : { var layerIndex: Int; var objectIndex: Int; }).objectIndex);
         }
@@ -53,7 +53,7 @@ class DepthMap {
         var layerIndex: Int = 0;
         var childrenLength: Int = layer.children.length;
         for (i in 0...childrenLength) {
-            var objectInLayer: h2d.Object<Dynamic>;
+            var objectInLayer: h2d.Object;
             objectInLayer = layer.children[i];
             var var21: Int;
             var21 = layer.layersIndexes[layerIndex];
@@ -70,11 +70,11 @@ class DepthMap {
         }
     }
 
-    public function addObjectHierarchy(root: h2d.Object<Dynamic>, layerIndex: Int): Void {
+    public function addObjectHierarchy(root: h2d.Object, layerIndex: Int): Void {
         this.objectHierarchyBuffer.resize(0);
         this.objectHierarchyBuffer.push(root);
         while (this.objectHierarchyBuffer.length > 0) {
-            var object: h2d.Object<Dynamic>;
+            var object: h2d.Object;
             object = this.objectHierarchyBuffer.pop();
             if (object.visible) {
                 this.addObject(object, layerIndex);
@@ -87,7 +87,7 @@ class DepthMap {
         }
     }
 
-    public function addObject(object: h2d.Object<Dynamic>, layerIndex: Int): Void {
+    public function addObject(object: h2d.Object, layerIndex: Int): Void {
         if (this.depthByObjects.exists(object)) {
             (cast this.depthByObjects.get(object) : { var layerIndex: Int; var objectIndex: Int; }).layerIndex = layerIndex;
             (cast this.depthByObjects.get(object) : { var layerIndex: Int; var objectIndex: Int; }).objectIndex = this.currentObjectIndex++;

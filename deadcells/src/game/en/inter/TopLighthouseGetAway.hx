@@ -7,8 +7,6 @@ import libs.data.GetText;
 
 class TopLighthouseGetAway extends en.Interactive {
     public static var __eclids: Array<Int> = [51492, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.TopLighthouseGetAway);
-
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.xr = 0.5;
@@ -58,9 +56,5 @@ class TopLighthouseGetAway extends en.Interactive {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.TopLighthouseGetAway.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.TopLighthouseGetAway.__clid;
     }
 }

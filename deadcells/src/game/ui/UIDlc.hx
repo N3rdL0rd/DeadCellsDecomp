@@ -22,7 +22,7 @@ class UIDlc extends Process {
     public var controller: tool.Controller.ControllerAccess;
     public var fb: FlowBox;
     public var title: Text;
-    public var selection: h2d.TileGroup.ScaleGrid;
+    public var selection: h2d.ScaleGrid;
     public var dlcs: Array<DLCWindow>;
     public var mask: h2d.Mask;
     public var inter: h2d.Interactive;
@@ -40,22 +40,21 @@ class UIDlc extends Process {
         this.fb = FlowBox.createBoxValidationWithBiomeParam(null, cast 5, cast 7);
         this.root.addChildAt(this.fb, 0);
         this.fb.set_isVertical(true);
-        this.fb.set_horizontalAlign(h2d.FlowAlign.Middle);
+        this.fb.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.title = Assets.makeMedievalText(GetText.inlineL113(Lang.t, "Contenu Additionnel", null), null, this.fb, null);
-        this.title.set_textAlign(h2d.Align.MultilineCenter);
+        this.title.set_textAlign(h2d.Text.Align.MultilineCenter);
         var var30: hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }> = new hl.NativeArray<{ var acts: Array<Int>; var cond: (Void -> Bool); var label: String; var onAdd: ((ControlLabel) -> Void); }>(2);
         var30[0] = cast { acts: [14], label: Lang.t.get("Valider", null), cond: (null : (Void -> Bool)) };
         var30[1] = cast { acts: [16], label: Lang.t.get("Retour", null), cond: (null : (Void -> Bool)) };
         super.createControlLabel(cast hl.types.ArrayObj.alloc(var30));
         this.mask = new h2d.Mask(0, 0, this.fb);
         this.fMenu = new h2d.Flow(this.mask);
-        this.selection = new h2d.TileGroup.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
+        this.selection = new h2d.ScaleGrid(Assets.ui.getTile("boxSelect"), 8, 8, null);
         this.fMenu.onBeforeReflow = function() {
         var var36: Int;
         var dlcId: tool.DLCId;
         var sw: DLCWindow;
         var arg0FMenu: h2d.Flow = this.fMenu;
-        arg0FMenu.posChanged = true;
         arg0FMenu.x = 0.0;
         this.fMenu.removeChildren();
         if (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0) {
@@ -85,7 +84,7 @@ class UIDlc extends Process {
         var var56: Null<Float> = 0.5;
         var var57: Null<Float> = 0.5;
         var zzSmooth0: Null<Bool> = null;
-        var mask2: h2d.Object<Dynamic> = this.mask;
+        var mask2: h2d.Object = this.mask;
         if (var57 == null) {
             var57 = 0.0;
         }
@@ -142,18 +141,15 @@ class UIDlc extends Process {
             var arg0BoxScroller: UIBox = this.boxScroller;
             var var83: Int = arg0BoxScroller.wid + Std.int(arg0BoxScroller.padH * arg0BoxScroller.get_pixelScale()) * 2;
             var var93: Float = -(this.fMenu.x / (this.fMenu.get_outerWidth() - this.mask.width));
-            arg0SliderScroller2.posChanged = true;
             arg0SliderScroller2.x = boxScrollerX + var83 * (var93 < 0.0 ? 0.0 : (var93 > 1.0 ? 1.0 : var93));
             if (e.wheelDelta > 0.0) {
                 arg0FMenu = this.fMenu;
                 var108 = arg0FMenu.x - Std.int(this.get_pixelScale() * 50.0);
-                arg0FMenu.posChanged = true;
                 arg0FMenu.x = var108;
             } else {
                 if (e.wheelDelta < 1.0) {
                     arg0FMenu2 = this.fMenu;
                     var120 = arg0FMenu2.x + Std.int(this.get_pixelScale() * 50.0);
-                    arg0FMenu2.posChanged = true;
                     arg0FMenu2.x = var120;
                 }
             }
@@ -161,7 +157,6 @@ class UIDlc extends Process {
             if (Std.int(this.get_pixelScale() * 10.0) < fMenuX) {
                 arg0FMenu3 = this.fMenu;
                 var135 = Std.int(this.get_pixelScale() * 10.0);
-                arg0FMenu3.posChanged = true;
                 arg0FMenu3.x = var135;
             }
             var fMenuX2: Float = this.fMenu.x;
@@ -170,7 +165,6 @@ class UIDlc extends Process {
                 outerWidth = this.fMenu.get_outerWidth();
                 maskWidth = this.mask.width;
                 var163 = Std.int(this.get_pixelScale() * 10.0);
-                arg0FMenu4.posChanged = true;
                 arg0FMenu4.x = -outerWidth + maskWidth - var163;
             }
             var arg0Tw: Tweenie = this.tw;
@@ -188,7 +182,6 @@ class UIDlc extends Process {
 
             var _tween: Tween = arg0Tw.create_(function(): Dynamic { return this.sliderScroller.x; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
         arg0SliderScroller.x = cast(_setV, Float);
         }, null, boxScrollerX2 + var178 * (var187 < 0.0 ? 0.0 : (var187 > 1.0 ? 1.0 : var187)), TType.TEaseOut, cast(v02, Float) * 1000.0);
         }
@@ -198,7 +191,6 @@ class UIDlc extends Process {
         var fb2: FlowBox = this.fb;
         var y2: Float = fb2.y;
         var var153: Int = (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        fb2.posChanged = true;
         fb2.y = y2 - var153;
         this.fControlLabel.alpha = 0.0;
         var tw2: Tweenie = this.tw;
@@ -209,7 +201,6 @@ class UIDlc extends Process {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.fb.y; }, function(_setV: Dynamic) {
         var arg0Fb: FlowBox = this.fb;
-        arg0Fb.posChanged = true;
         arg0Fb.y = cast(_setV, Float);
     }, null, this.fb.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0);
         _tween.onEnd = function() {
@@ -255,7 +246,6 @@ class UIDlc extends Process {
             if (instant) {
                 var fMenu2: h2d.Flow;
                 fMenu2 = this.fMenu;
-                fMenu2.posChanged = true;
                 fMenu2.x = newX;
                 var sliderScroller2: HSprite;
                 sliderScroller2 = this.sliderScroller;
@@ -267,7 +257,6 @@ class UIDlc extends Process {
                 var180 = boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2;
                 var var187: Float;
                 var187 = -(newX / (this.fMenu.get_outerWidth() - this.mask.width));
-                sliderScroller2.posChanged = true;
                 sliderScroller2.x = boxScrollerX + var180 * (var187 < 0.0 ? 0.0 : (var187 > 1.0 ? 1.0 : var187));
             } else {
                 var tw2: Tweenie;
@@ -296,7 +285,6 @@ class UIDlc extends Process {
                 var _tween: Tween;
                 _tween = tw2.create_(function(): Dynamic { return this.sliderScroller.x; }, function(_setV: Dynamic) {
         var arg0SliderScroller: HSprite = this.sliderScroller;
-        arg0SliderScroller.posChanged = true;
         arg0SliderScroller.x = cast(_setV, Float);
     }, null, boxScrollerX2 + var205 * (var213 < 0.0 ? 0.0 : (var213 > 1.0 ? 1.0 : var213)), TType.TEaseOut, cast(v02, Float) * 1000.0);
                 var tw3: Tweenie;
@@ -316,14 +304,12 @@ class UIDlc extends Process {
 
                 _tween = tw3.create_(function(): Dynamic { return this.fMenu.x; }, function(_setV: Dynamic) {
         var arg0FMenu: h2d.Flow = this.fMenu;
-        arg0FMenu.posChanged = true;
         arg0FMenu.x = cast(_setV, Float);
     }, null, newX, TType.TEaseOut, cast(v03, Float) * 1000.0);
             }
         } else {
             var fMenu3: h2d.Flow = this.fMenu;
             var var256: Int = Std.int(this.mask.width - this.fMenu.get_innerWidth()) >> 1;
-            fMenu3.posChanged = true;
             fMenu3.x = var256;
         }
         this.boxScroller.set_visible(this.sliderScroller.set_visible(this.hasScroll()));
@@ -336,19 +322,17 @@ class UIDlc extends Process {
     }
 
     public function moveSelection(): Void {
-        var selection2: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection2: h2d.ScaleGrid = this.selection;
         var var23: Float = this.dlcs[this.curDLCId].x - Std.int(this.get_pixelScale() * 4.0);
         var var34: Float = this.dlcs[this.curDLCId].y - Std.int(this.get_pixelScale() * 4.0);
-        selection2.posChanged = true;
         selection2.x = var23;
-        selection2.posChanged = true;
         selection2.y = var34;
-        var selection4: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection4: h2d.ScaleGrid = this.selection;
         var wid2: Int = this.dlcs[this.curDLCId].wid;
         var var19: Int = Std.int(this.get_pixelScale() * 7.0);
         var pixelScale: Float = this.get_pixelScale();
         selection4.set_width(Std.int((wid2 + var19) / pixelScale));
-        var selection3: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection3: h2d.ScaleGrid = this.selection;
         var hei2: Int = this.dlcs[this.curDLCId].hei;
         var var20: Int = Std.int(this.get_pixelScale() * 8.0);
         var pixelScale2: Float = this.get_pixelScale();
@@ -378,7 +362,6 @@ class UIDlc extends Process {
         this.fMenu.reflow();
         var fMenu2: h2d.Flow = this.fMenu;
         var var6: Int = Std.int(this.get_pixelScale() * 3.0);
-        fMenu2.posChanged = true;
         fMenu2.y = var6;
         var outerHeight: Int = this.fMenu.get_outerHeight();
         var var9: Int = Std.int(this.get_pixelScale() * 10.0);
@@ -395,21 +378,16 @@ class UIDlc extends Process {
         var boxScroller2: UIBox = this.boxScroller;
         var var72: Float = maskWidth2 - (boxScroller2.wid + Std.int(boxScroller2.padH * boxScroller2.get_pixelScale()) * 2) >> 1;
         var var82: Float = this.fMenu.y + this.fMenu.get_outerHeight() + Std.int(this.get_pixelScale() * 8.0);
-        boxScroller3.posChanged = true;
         boxScroller3.x = var72;
-        boxScroller3.posChanged = true;
         boxScroller3.y = var82;
         var sliderScroller2: HSprite = this.sliderScroller;
         var pixelScale: Float = this.get_pixelScale();
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleX = pixelScale;
-        sliderScroller2.posChanged = true;
         sliderScroller2.scaleY = pixelScale;
         var sliderScroller3: HSprite = this.sliderScroller;
         var boxScrollerY: Float = this.boxScroller.y;
         var boxScroller4: UIBox = this.boxScroller;
         var var106: Float = boxScrollerY + (boxScroller4.hei + Std.int(boxScroller4.padV * boxScroller4.get_pixelScale()) * 2 >> 1);
-        sliderScroller3.posChanged = true;
         sliderScroller3.y = var106;
         this.fb.set_verticalSpacing(Std.int(this.get_pixelScale() * 2.0));
         var var118: Int = Std.int(this.get_pixelScale() * 5.0);
@@ -423,15 +401,11 @@ class UIDlc extends Process {
         var fControlLabelY: Float = this.fControlLabel.y;
         var fbBox2: UIBox = this.fb.box;
         var var157: Int = Std.int(fControlLabelY - (fbBox2.hei + Std.int(fbBox2.padV * fbBox2.get_pixelScale()) * 2)) >> 1;
-        fb2.posChanged = true;
         fb2.x = var141;
-        fb2.posChanged = true;
         fb2.y = var157;
-        var selection2: h2d.TileGroup.ScaleGrid = this.selection;
+        var selection2: h2d.ScaleGrid = this.selection;
         var pixelScale2: Float = this.get_pixelScale();
-        selection2.posChanged = true;
         selection2.scaleX = pixelScale2;
-        selection2.posChanged = true;
         selection2.scaleY = pixelScale2;
         this.select(this.curDLCId, true);
     }
@@ -548,7 +522,6 @@ class UIDlc extends Process {
         this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(var1: Dynamic): Void { this.fControlLabel.alpha = cast(var1, Float); }, null, 0.0, null, 100.0);
         this.tw.create_(function(): Dynamic { return this.fb.y; }, function(var1: Dynamic): Void {
             var fb3: FlowBox = this.fb;
-            fb3.posChanged = true;
             fb3.y = cast(var1, Float);
         }, null, this.fb.y - (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), TType.TBurnIn, 150.0).onEnd = function(): Void { this.destroyed = true; };
         if (this.controller != null) {

@@ -22,7 +22,7 @@ class Librarian extends en.Mob {
     }
 
     public static var __eclids: Array<Int> = [13049, 32068, 38538];
-    public var dest: tool.FPoint;
+    @:s public var dest: tool.FPoint;
     public var flyOverPf: Platform;
     public var isUsingLasers: Bool;
     public var curLaser: Int;
@@ -40,8 +40,6 @@ class Librarian extends en.Mob {
         super.disableAllPhysics(true);
         this.dest = new tool.FPoint(0.0, 0.0);
     }
-
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Librarian);
 
     public override function initGfx(): Void {
         super.initGfx();
@@ -82,7 +80,7 @@ class Librarian extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("laserBeam");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("laserBeam");
         this.laserBeamArea = new tool.Area(48.0 * inf.radius, 24.0 * cast(inf.props.height, Float));
         this.laserBeamArea.setRelativePos(this, 0.0, (this.laserBeamArea.heiPx + this.hei) * 0.5 + 24.0);
         var announced = false;
@@ -100,7 +98,7 @@ class Librarian extends en.Mob {
         var var33: Float;
         var var11: Bool;
         var var19: Bool;
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var75: Float;
         var relativeTo2: Entity;
         var var89: Float;
@@ -128,7 +126,7 @@ class Librarian extends en.Mob {
             var19 = true;
         } else {
             var var52: Float = Math.ffloor(var47 * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2080374784);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(2080374784);
             if (get2 == null || !(var52 < get2.frames) || !false) {
                 if (var52 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -140,7 +138,7 @@ class Librarian extends en.Mob {
                     if (get2 != null) {
                         get2.frames = var52;
                     } else {
-                        cdInst = new tool.Cooldown.CdInst(2080374784, var52);
+                        cdInst = new tool.Cooldown.ToolCdInst(2080374784, var52);
                         cd2.fastCheck.set(2080374784, cdInst);
                         cd2.cdList.push(cdInst);
                     }
@@ -182,7 +180,7 @@ class Librarian extends en.Mob {
         this._level.fx.attachToEntity(p, this, null, null);
     };
         this.laserBeamSkill.dynOnExecute = (this_) -> {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var o: tool.Team.TeamIterator;
     
         var var93: Float;
@@ -1235,12 +1233,8 @@ class Librarian extends en.Mob {
         super.postUpdate();
         if (this.isUsingLasers) {
             var fxLaserBeam2: HSprite = this.fxLaserBeam;
-            fxLaserBeam2.posChanged = true;
-            var var5: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            fxLaserBeam2.x = var5;
-            fxLaserBeam2.posChanged = true;
-            var var50: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            fxLaserBeam2.y = var50;
+            fxLaserBeam2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+            fxLaserBeam2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             var fxLaserBeam3: HSprite = this.fxLaserBeam;
             var alpha2: Float = fxLaserBeam3.alpha;
             var var58: Int = (this.spr.groupName == "laserLoad" ? 1 : 0);
@@ -1350,25 +1344,4 @@ class Librarian extends en.Mob {
         return en.mob.Librarian.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Librarian.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.dest);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("dest");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.FPoint"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Librarian.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.dest = (cast __ctx.getRef(tool.FPoint, tool.FPoint.__clid) : tool.FPoint);
-    }
 }

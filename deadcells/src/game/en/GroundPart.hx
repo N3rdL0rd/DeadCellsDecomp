@@ -8,16 +8,15 @@ import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class GroundPart extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.GroundPart);
-    public static var __eclids: Array<Int> = [45246, 38538];
+    @:generated public static var __eclids: Array<Int> = [45246, 38538];
 
-    public var bounces: Int;
-    public var rot: Float;
-    public var scaleFade: Float;
-    public var canDamage: Bool;
-    public var isWood: Bool;
-    public var canHit: Bool;
-    public var source: Entity;
+    @:s public var bounces: Int;
+    @:s public var rot: Float;
+    @:s public var scaleFade: Float;
+    @:s public var canDamage: Bool;
+    @:s public var isWood: Bool;
+    @:s public var canHit: Bool;
+    @:s public var source: Entity;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, _source: Entity, fastDestroy: Null<Bool> = false, _isWood: Bool = false) {
         super(lvl, cx, cy);
@@ -149,7 +148,6 @@ class GroundPart extends Entity {
         if (this.bounces > 0) {
             var spr2: HSprite = this.spr;
             var var27: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            spr2.posChanged = true;
             spr2.rotation = var27;
             this.dy = -this.dy * (0.3 + Math.random() * 0.10000000000000003);
             if (!this.cd._hasSetF(404750336, 99999.0 * this.cd.baseFps, false)) {
@@ -169,10 +167,7 @@ class GroundPart extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
-        var rotation2: Float = spr2.rotation;
-        var var10: Float = (this.rot - this.spr.rotation) * 0.16;
-        spr2.rotation = rotation2 + var10;
+        spr2.rotation += ((this.rot - this.spr.rotation) * 0.16);
     }
 
     public override function onFatalFallStart(delay: Float = 1.0): Void {
@@ -248,134 +243,6 @@ class GroundPart extends Entity {
                 this.destroy();
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.GroundPart.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var bounces2: Int = this.bounces;
-        if (bounces2 >= 0 && bounces2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = bounces2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), bounces2);
-            @:privateAccess out4.pos += 4;
-        }
-        var rot2: Float = this.rot;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), rot2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, rot2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        var scaleFade2: Float = this.scaleFade;
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-            (@:privateAccess out6.__expand(0));
-        }
-        if ((@:privateAccess out6.pos) & 3 == 0) {
-            (@:privateAccess out6.b).setF32((@:privateAccess out6.pos), scaleFade2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, scaleFade2);
-            ((@:privateAccess out6.b)).blit((@:privateAccess out6.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out6.pos += 4;
-        var var91: Int = (this.canDamage ? 1 : 0);
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-            (@:privateAccess out7.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out7.b);
-        var pos4: Int = (@:privateAccess out7.pos);
-        @:privateAccess out7.pos = pos4 + 1;
-        b4[pos4] = var91;
-        var var101: Int = (this.isWood ? 1 : 0);
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-            (@:privateAccess out8.__expand(0));
-        }
-        var b5: hl.Bytes = (@:privateAccess out8.b);
-        var pos5: Int = (@:privateAccess out8.pos);
-        @:privateAccess out8.pos = pos5 + 1;
-        b5[pos5] = var101;
-        var var111: Int = (this.canHit ? 1 : 0);
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-            (@:privateAccess out9.__expand(0));
-        }
-        var b6: hl.Bytes = (@:privateAccess out9.b);
-        var pos6: Int = (@:privateAccess out9.pos);
-        @:privateAccess out9.pos = pos6 + 1;
-        b6[pos6] = var111;
-        __ctx.addKnownRef(this.source);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("bounces");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("rot");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("scaleFade");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("canDamage");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("isWood");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("canHit");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("source");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("Entity"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.GroundPart.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var15: Int = __ctx.input.get(__ctx.inPos++);
-        if (var15 == 128) {
-            var15 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.bounces = var15;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.rot = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.scaleFade = float2;
-        this.canDamage = __ctx.input.get(__ctx.inPos++) != 0;
-        this.isWood = __ctx.input.get(__ctx.inPos++) != 0;
-        this.canHit = __ctx.input.get(__ctx.inPos++) != 0;
-        this.source = (cast __ctx.getRef(Entity, Entity.__clid) : Entity);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

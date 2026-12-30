@@ -51,9 +51,7 @@ class MajorItemFound extends GameCinematic {
         this.icon.setCenterRatio(0.5, 0.5);
         pr.Game.ME.curLevel.scroller.addChildAt(this.icon, Const.DP_FOREGROUND);
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.x = iconX;
-        icon2.posChanged = true;
         icon2.y = iconY - ih * 0.5;
         e.visible = false;
         e.disableAllPhysics();
@@ -91,7 +89,6 @@ class MajorItemFound extends GameCinematic {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, null, 1200.0);
         _tween.end(this.cm.signal.bind((null : Dynamic)));
@@ -107,7 +104,6 @@ class MajorItemFound extends GameCinematic {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.y = cast(this_, Float);
     }, null, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5, null, 800.0);
     
@@ -165,7 +161,6 @@ class MajorItemFound extends GameCinematic {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.x = cast(this_, Float);
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0);
         _tween.end(this.cm.signal.bind((null : Dynamic)));
@@ -206,7 +201,6 @@ class MajorItemFound extends GameCinematic {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.x; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.x = cast(this_, Float);
     }, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, (hero.cx + hero.xr) * 24.0, null, 300.0);
     
@@ -221,7 +215,6 @@ class MajorItemFound extends GameCinematic {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.icon.y; }, function(this_: Dynamic) {
         var icon2: Icon = this.icon;
-        icon2.posChanged = true;
         icon2.y = cast(this_, Float);
     }, null, hero.get_headY() - 20.0, null, 450.0);
     

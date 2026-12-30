@@ -6,22 +6,17 @@ import libs.misc.TType;
 import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 class SoulOrb extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.death.SoulOrb);
-    public static var __eclids: Array<Int> = [23627, 38538];
+    @:generated public static var __eclids: Array<Int> = [23627, 38538];
 
-    public var angOffset: Float;
-    public var speed: Float;
-    public var curDist: Float;
-    public var initPos: Bool;
+    @:s public var angOffset: Float;
+    @:s public var speed: Float = 0.05;
+    @:s public var curDist: Float = 3.0;
+    @:s public var initPos: Bool = true;
     public var startX: Float;
     public var startY: Float;
-    public var initPosRatio: Float;
+    public var initPosRatio: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, death: en.mob.boss.death.Death, offset: Float) {
-        this.initPosRatio = 0.0;
-        this.initPos = true;
-        this.curDist = 3.0;
-        this.speed = 0.05;
         super(lvl, x, y);
         this.parent = death;
         this.angOffset = offset;
@@ -49,7 +44,7 @@ class SoulOrb extends Entity {
             if (this.onDirChange != null && this.dir != var38) {
                 this.onDirChange(var38);
             }
-            this.dir = var38;
+            @:bypassAccessor this.dir = var38;
             this.startX = this._level.game.hero.get_headX();
             this.startY = this._level.game.hero.get_headY() + 18.0;
             this.setPosPixel(this.startX, this.startY);
@@ -65,7 +60,7 @@ class SoulOrb extends Entity {
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
-        this.dir = 1;
+        @:bypassAccessor this.dir = 1;
         this.spr.get_anim().play("soulShard", null, null).loop(null);
     };
         } else {
@@ -121,9 +116,7 @@ class SoulOrb extends Entity {
         var spr2: HSprite = this.spr;
         var targetSprPosX: Float = super.get_targetSprPosX();
         var targetSprPosY: Float = super.get_targetSprPosY();
-        spr2.posChanged = true;
         spr2.x = targetSprPosX;
-        spr2.posChanged = true;
         spr2.y = targetSprPosY;
     }
 
@@ -133,98 +126,6 @@ class SoulOrb extends Entity {
         }, function(_setV: Dynamic): Void {
             this.curDist = cast(_setV, Float);
         }, null, 0.0, TType.TElasticEnd, duration * 1000.0);
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.boss.death.SoulOrb.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var angOffset2: Float = this.angOffset;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), angOffset2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, angOffset2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var speed2: Float = this.speed;
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.size) < (@:privateAccess out3.pos) + 4) {
-            (@:privateAccess out3.__expand(0));
-        }
-        if ((@:privateAccess out3.pos) & 3 == 0) {
-            (@:privateAccess out3.b).setF32((@:privateAccess out3.pos), speed2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, speed2);
-            ((@:privateAccess out3.b)).blit((@:privateAccess out3.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out3.pos += 4;
-        var curDist2: Float = this.curDist;
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-            (@:privateAccess out4.__expand(0));
-        }
-        if ((@:privateAccess out4.pos) & 3 == 0) {
-            (@:privateAccess out4.b).setF32((@:privateAccess out4.pos), curDist2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, curDist2);
-            ((@:privateAccess out4.b)).blit((@:privateAccess out4.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out4.pos += 4;
-        var var85: Int = (this.initPos ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out5.b);
-        var pos2: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos2 + 1;
-        b2[pos2] = var85;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("angOffset");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("speed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("curDist");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("initPos");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.death.SoulOrb.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.speed = 0.05;
-        this.curDist = 3.0;
-        this.initPos = true;
-        this.initPosRatio = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.angOffset = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.speed = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.curDist = float3;
-        this.initPos = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

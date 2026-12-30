@@ -7,8 +7,7 @@ import libs.heaps.slib.HSpriteBatch;
 import libs.heaps.slib.SpriteLib.FrameData;
 import libs.heaps.slib.SpritePivot;
 class RorMagmaWorm extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.RorMagmaWorm);
-    public static var __eclids: Array<Int> = [27546, 38538];
+    @:generated public static var __eclids: Array<Int> = [27546, 38538];
 
     public var bodySprites: Array<HSprite>;
     public var fxBgBatch: HSpriteBatch;
@@ -36,7 +35,6 @@ class RorMagmaWorm extends Entity {
         this.dy = -0.7;
         var spr2: HSprite = this.spr;
         var var20: Float = Math.atan2(this.dx, -this.dy);
-        spr2.posChanged = true;
         spr2.rotation = var20;
         this.fxBgBatch = this._level.fx.createExternalBatch();
         this.fxBgBatch.blendMode = h2d.BlendMode.Add;
@@ -102,7 +100,6 @@ class RorMagmaWorm extends Entity {
             var bodySprRawTile3: h2d.Tile = bodySpr.rawTile;
             var var133: Int = bodyHeight + bodySpr.rawTile.height;
             bodyHeight = var133;
-            bodySpr.posChanged = true;
             bodySpr.y = var133;
             super.setGlowColor(16769576, null, glowPower, bodySpr);
             this.bodySprites.push(bodySpr);
@@ -149,7 +146,6 @@ class RorMagmaWorm extends Entity {
         }
         tailSpr.rawTile.dx = var167.x;
         tailSpr.rawTile.dy = var167.y;
-        tailSpr.posChanged = true;
         tailSpr.y = bodyHeight + tailSpr.rawTile.height;
         super.setGlowColor(16769576, null, glowPower, tailSpr);
         var audioRecv = this._level.lAudio;
@@ -168,7 +164,6 @@ class RorMagmaWorm extends Entity {
         this.dy = -dy2;
         var spr3: HSprite = this.spr;
         var var26: Float = Math.atan2(this.dx, -this.dy);
-        spr3.posChanged = true;
         spr3.rotation = var26;
         this.delayer.addS(null, this.destroy, 5.0);
     }
@@ -376,10 +371,6 @@ class RorMagmaWorm extends Entity {
     }
 
     public override function onLeaveMap(): Void {
-    }
-
-    public override function getCLID(): Int {
-        return en.RorMagmaWorm.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

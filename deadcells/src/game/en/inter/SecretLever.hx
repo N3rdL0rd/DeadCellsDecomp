@@ -10,19 +10,14 @@ import libs.heaps.slib.SpritePivot;
 import shader.Outline;
 class SecretLever extends en.Interactive {
     public static var __eclids: Array<Int> = [48324, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.SecretLever);
-
-    public var portal: en.inter.Portal;
-    public var isUsed: Bool;
-    public var runeScale: Float;
-    public var runeShake: Float;
+    @:s public var portal: en.inter.Portal;
+    @:s public var isUsed: Bool;
+    public var runeScale: Float = 1.0;
+    public var runeShake: Float = 0.0;
     public var rune: HSprite;
-    public var int: Float;
+    public var int: Float = 0.0;
 
     public function new(lvl: pr.Level, x: Int, y: Int, portal: en.inter.Portal) {
-        this.int = 0.0;
-        this.runeShake = 0.0;
-        this.runeScale = 1.0;
         super(lvl, x, y);
         this.portal = portal;
         this.isUsed = false;
@@ -36,7 +31,7 @@ class SecretLever extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         var var3: Null<Int> = 0;
@@ -93,12 +88,8 @@ class SecretLever extends en.Interactive {
         this.outlineDummy = hSprite2;
         this.outlineDummy.alpha = 0.0;
         var outlineDummy2: HSprite = this.outlineDummy;
-        outlineDummy2.posChanged = true;
-        var var67: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        outlineDummy2.x = var67;
-        outlineDummy2.posChanged = true;
-        var var74: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        outlineDummy2.y = var74 + 12.0;
+        outlineDummy2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        outlineDummy2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) + 12.0;
         this._level.scroller.addChildAt(this.outlineDummy, Const.DP_FOREGROUND);
         this.outlineColor = Main.ME.options.outlineSecretsColor;
         if (Main.ME.options.outlineSecrets) {
@@ -214,18 +205,14 @@ class SecretLever extends en.Interactive {
         this.rune.set_visible(!this.isUsed);
         var rune2: HSprite = this.rune;
         var runeScale2: Float = this.runeScale;
-        rune2.posChanged = true;
         rune2.scaleX = runeScale2;
-        rune2.posChanged = true;
         rune2.scaleY = runeScale2;
         var rune3: HSprite = this.rune;
         var var50: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         var var60: Float = var50 + Math.sin(0.8 + pr.Game.ME.ftime * 1.2) * this.runeShake;
         var var63: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var var79: Float = var63 + Math.cos(pr.Game.ME.ftime * 1.5) * 2.0 * this.runeShake;
-        rune3.posChanged = true;
         rune3.x = var60;
-        rune3.posChanged = true;
         rune3.y = var79 + 12.0;
         if (!this.isUsed && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
             var max: Int = 9;
@@ -300,7 +287,7 @@ class SecretLever extends en.Interactive {
                 heroCd._setF(427819008, (cast 25) * this._level.game.hero.cd.baseFps, false);
             }
             if (this.outlineShader != null) {
-                this.outlineShader.color__.w = this.int;
+                this.outlineShader.color.w = this.int;
             }
         }
         if (!this.isUsed && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false)) {
@@ -334,44 +321,4 @@ class SecretLever extends en.Interactive {
         return en.inter.SecretLever.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.SecretLever.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.portal);
-        var var5: Int = (this.isUsed ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var5;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("portal");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.Portal"));
-        schema.fieldsNames.push("isUsed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.SecretLever.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.runeScale = 1.0;
-        this.runeShake = 0.0;
-        this.int = 0.0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.portal = (cast __ctx.getRef(en.inter.Portal, en.inter.Portal.__clid) : en.inter.Portal);
-        this.isUsed = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

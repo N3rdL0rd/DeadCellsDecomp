@@ -5,8 +5,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 import libs.misc.Color;
 class PrisonBatCine extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.PrisonBatCine);
-    public static var __eclids: Array<Int> = [20967, 38538];
+    @:generated public static var __eclids: Array<Int> = [20967, 38538];
 
     public var speed: Float;
     public var big: Bool;
@@ -20,7 +19,7 @@ class PrisonBatCine extends Entity {
         if (this.onDirChange != null && this.dir != var8) {
             this.onDirChange(var8);
         }
-        this.dir = var8;
+        @:bypassAccessor this.dir = var8;
         this.big = big;
         var var26: Float = (big ? 9.0 : 0.7 + Math.random() * 0.7);
         this.speed = var26;
@@ -91,10 +90,6 @@ class PrisonBatCine extends Entity {
         if (k == "kill") {
             super.destroy();
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.PrisonBatCine.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

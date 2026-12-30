@@ -18,17 +18,16 @@ class CellFlask extends en.deco.Pendulum {
     public static var DP_FLASK: Int = en.deco.CellFlask.num++;
     public static var DP_GLOW: Int = en.deco.CellFlask.num++;
     public static var tingleSounds: Array<hxd.res.Sound>;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.CellFlask);
-    public static var __eclids: Array<Int> = [8566, 23585, 56110, 38538];
+    @:generated public static var __eclids: Array<Int> = [8566, 23585, 56110, 38538];
 
     public var flask: HSprite;
     public var liquid: HSprite;
     public var glow: HSprite;
     public var item: h2d.Bitmap;
-    public var nameFlask: String;
-    public var invItem: tool.InventItem;
-    public var zone: Int;
-    public var isFree: Bool;
+    @:s public var nameFlask: String;
+    @:s public var invItem: tool.InventItem;
+    @:s public var zone: Int;
+    @:s public var isFree: Bool;
 
     public function new(lvl: pr.Level, posX: Float, posY: Float, idRand: Int, item: tool.InventItem) {
         super(lvl, "maillon", posX, posY);
@@ -101,7 +100,7 @@ class CellFlask extends en.deco.Pendulum {
             var var30: Null<Float> = 0.5;
             var var31: Null<Float> = 0.5;
             var rtSpriteSmooth72: Null<Bool> = null;
-            var rtSpriteParent72: h2d.Object<Dynamic> = null;
+            var rtSpriteParent72: h2d.Object = null;
             if (var31 == null) {
                 var31 = 0.0;
             }
@@ -129,7 +128,7 @@ class CellFlask extends en.deco.Pendulum {
             var var95: Null<Float> = 0.5;
             var var97: Null<Float> = 0.5;
             var rtSpriteSmooth95: Null<Bool> = null;
-            var rtSpriteParent95: h2d.Object<Dynamic> = null;
+            var rtSpriteParent95: h2d.Object = null;
             if (var97 == null) {
                 var97 = 0.0;
             }
@@ -840,7 +839,7 @@ class CellFlask extends en.deco.Pendulum {
         var var30: Null<Float> = 0.5;
         var var31: Null<Float> = 0.5;
         var smooth1: Null<Bool> = null;
-        var parent1: h2d.Object<Dynamic> = null;
+        var parent1: h2d.Object = null;
         if (var31 == null) {
             var31 = 0.0;
         }
@@ -862,14 +861,13 @@ class CellFlask extends en.deco.Pendulum {
         this.liquid = hSprite;
         if (flip) {
             var liquid2: HSprite = this.liquid;
-            liquid2.posChanged = true;
             liquid2.scaleX = -1.0;
         }
         this.cont.addChildAt(this.liquid, en.deco.CellFlask.DP_LIQU);
         var var478: Null<Float> = 0.5;
         var var43: Null<Float> = 0.5;
         var smooth2: Null<Bool> = null;
-        var parent2: h2d.Object<Dynamic> = null;
+        var parent2: h2d.Object = null;
         if (var43 == null) {
             var43 = 0.0;
         }
@@ -894,7 +892,6 @@ class CellFlask extends en.deco.Pendulum {
         this.glow.alpha = var498;
         var glow2: HSprite = this.glow;
         var var509: Float = Math.random() * 3.14 * (Std.random(2) * 2 - 1);
-        glow2.posChanged = true;
         glow2.rotation = var509;
         this.cont.addChildAt(this.glow, en.deco.CellFlask.DP_GLOW);
         this.isFree = false;
@@ -964,141 +961,10 @@ class CellFlask extends en.deco.Pendulum {
         if (!this.isFree && this.item != null && this.glow != null) {
             var item2: h2d.Bitmap = this.item;
             var var16: Float = Math.sin(Std.int(pr.Game.ME.ftime) / this.dVItem) * this.dItem;
-            item2.posChanged = true;
             item2.y = var16;
             var var25: Float = Math.cos(Std.int(pr.Game.ME.ftime) / this.dGlow);
             this.glow.alpha = var25 * 0.1 + 0.25;
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.deco.CellFlask.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var nameFlask2: String = this.nameFlask;
-        if (nameFlask2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(nameFlask2, null);
-            var var21: Int = ofString2.length + 1;
-            if (var21 >= 0 && var21 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var21;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var21);
-                @:privateAccess out5.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-        __ctx.addKnownRef(this.invItem);
-        var zone2: Int = this.zone;
-        if (zone2 >= 0 && zone2 < 128) {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = zone2;
-        } else {
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out7.b);
-            var pos6: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos6 + 1;
-            b6[pos6] = 128;
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                (@:privateAccess out8.__expand(0));
-            }
-            (@:privateAccess out8.b).setI32((@:privateAccess out8.pos), zone2);
-            @:privateAccess out8.pos += 4;
-        }
-        var var86: Int = (this.isFree ? 1 : 0);
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-            (@:privateAccess out9.__expand(0));
-        }
-        var b7: hl.Bytes = (@:privateAccess out9.b);
-        var pos7: Int = (@:privateAccess out9.pos);
-        @:privateAccess out9.pos = pos7 + 1;
-        b7[pos7] = var86;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("nameFlask");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.fieldsNames.push("invItem");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.fieldsNames.push("zone");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("isFree");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.deco.CellFlask.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var17: Int = __ctx.input.get(__ctx.inPos++);
-        if (var17 == 128) {
-            var17 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var8: String;
-        if (var17 == 0) {
-            var8 = null;
-        } else {
-            var8 = __ctx.input.getString(__ctx.inPos, var17 - 1, null);
-            __ctx.inPos += var17 - 1;
-        }
-        this.nameFlask = var8;
-        this.invItem = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var var35: Int = __ctx.input.get(__ctx.inPos++);
-        if (var35 == 128) {
-            var35 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.zone = var35;
-        this.isFree = __ctx.input.get(__ctx.inPos++) != 0;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

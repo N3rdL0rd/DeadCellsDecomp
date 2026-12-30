@@ -6,14 +6,12 @@ import libs.heaps.ImageExtender;
 import libs.heaps.slib.AnimManager.SpriteLib;
 
 class MessengerTtcl extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.MessengerTtcl);
-    public static var __eclids: Array<Int> = [18055, 38538];
+    @:generated public static var __eclids: Array<Int> = [18055, 38538];
 
     public var spot: Int;
-    public var isInGround: Bool;
+    public var isInGround: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int, dir: Int) {
-        this.isInGround = false;
         super(lvl, x, y);
         super.set_targetable(false);
         super.disableAllPhysics();
@@ -24,7 +22,7 @@ class MessengerTtcl extends Entity {
         if (this.onDirChange != null && this.dir != var24) {
             this.onDirChange(var24);
         }
-        this.dir = var24;
+        @:bypassAccessor this.dir = var24;
         super.set_easeSpritePos(true);
         this.frict = 1.0;
     }
@@ -63,19 +61,6 @@ class MessengerTtcl extends Entity {
         if (!this.isInGround) {
             this._level.fx.dirtSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 20.0);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.MessengerTtcl.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.isInGround = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

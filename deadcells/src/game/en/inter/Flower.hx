@@ -11,8 +11,6 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class Flower extends en.Interactive {
     public static var __eclids: Array<Int> = [57154, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Flower);
-
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
         this.xr = 0.2 + Math.random() * 0.6000000000000001;
@@ -92,7 +90,7 @@ class Flower extends en.Interactive {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
                 var var43: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var43 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -128,9 +126,5 @@ class Flower extends en.Interactive {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.Flower.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.Flower.__clid;
     }
 }

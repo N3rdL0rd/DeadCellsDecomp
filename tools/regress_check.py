@@ -33,14 +33,14 @@ def edited_files(wt: Path) -> list[str]:
         if line.startswith("??") or not line.endswith(".hx"):
             continue
         path = line[3:]
-        if re.match(r"deadcells/src/(game|vendor|windows)/", path):
+        if re.match(r"deadcells/src/(game|windows)/", path):
             files.append(path)
     return files
 
 
 def prefixes(path: str) -> tuple[str, str]:
     """('en.Hero', 'en._Hero') style prefixes for a file's classes."""
-    rel = re.sub(r"^deadcells/src/(game|vendor|windows)/", "", path)[:-3]
+    rel = re.sub(r"^deadcells/src/(game|windows)/", "", path)[:-3]
     parts = rel.split("/")
     pkg, cls = ".".join(parts[:-1]), parts[-1]
     dot = pkg + "." if pkg else ""

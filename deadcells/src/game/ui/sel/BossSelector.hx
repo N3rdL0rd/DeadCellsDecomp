@@ -68,15 +68,15 @@ class BossSelector extends GridSelector {
         this.rightFlow = FlowBox.createBoxInfo(null, 5, 5, null, null);
         this.rightFlow.set_isVertical(false);
         this.rightFlow.set_horizontalSpacing(10);
-        this.rightFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
-        this.rightFlow.set_verticalAlign(h2d.FlowAlign.Middle);
+        this.rightFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        this.rightFlow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.mainFlow.addChild(this.rightFlow);
     }
 
     public override function createNewSectionText(f: h2d.Flow, sectionName: String): Text {
         var text: Text = Assets.makeText(sectionName, 9147597, true, f);
         f.set_isVertical(true);
-        f.set_verticalAlign(h2d.FlowAlign.Top);
+        f.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         var smooth: Null<Bool> = null;
         var separator: HSprite = new HSprite(Assets.ui, "walterWhite", 0, null);
         if (f != null) {
@@ -156,7 +156,7 @@ class BossSelector extends GridSelector {
     public function addOrderListSection(lastSection: h2d.Flow): FlowBox {
         if (lastSection != null) {
             var arrow: HSprite = new HSprite(Assets.ui, "listArrowROff", 0, null);
-            var zzParent0: h2d.Object<Dynamic> = null;
+            var zzParent0: h2d.Object = null;
             if (zzParent0 != null) {
                 zzParent0.addChild(arrow);
             }
@@ -170,17 +170,15 @@ class BossSelector extends GridSelector {
                 arrow.smooth = zzSmooth0;
             }
             var var27: Float = 0.3 * this.get_pixelScale();
-            arrow.posChanged = true;
             arrow.scaleX = var27;
-            arrow.posChanged = true;
             arrow.scaleY = var27;
             this.rightFlow.addChild(arrow);
         }
         var newSection: FlowBox = FlowBox.createBoxInfo(null, 3, 3, null, null);
         newSection.set_isVertical(true);
         newSection.set_verticalSpacing(10);
-        newSection.set_horizontalAlign(h2d.FlowAlign.Middle);
-        newSection.set_verticalAlign(h2d.FlowAlign.Middle);
+        newSection.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+        newSection.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
         this.rightFlow.addChild(newSection);
         return newSection;
     }
@@ -203,7 +201,7 @@ class BossSelector extends GridSelector {
             curSectionIndex = entryIndex;
         } else {
             var arrowSmooth: Null<Bool> = null;
-            var arrowParent: h2d.Object<Dynamic> = null;
+            var arrowParent: h2d.Object = null;
             var arrow: HSprite = new HSprite(Assets.ui, "listArrowDownOff", 0, null);
             if (arrowParent != null) {
                 arrowParent.addChild(arrow);
@@ -217,9 +215,7 @@ class BossSelector extends GridSelector {
                 arrow.smooth = arrowSmooth;
             }
             var arrowScale: Float = 0.3 * this.get_pixelScale();
-            arrow.posChanged = true;
             arrow.scaleX = arrowScale;
-            arrow.posChanged = true;
             arrow.scaleY = arrowScale;
             curSection.addChild(arrow);
         }
@@ -265,9 +261,7 @@ class BossSelector extends GridSelector {
         spr.rawTile.dx = offset.x;
         spr.rawTile.dy = offset.y;
         var scale: Float = sprScale / spr.rawTile.width;
-        spr.posChanged = true;
         spr.scaleX = scale;
-        spr.posChanged = true;
         spr.scaleY = scale;
         curSection.addChild(spr);
     }
@@ -292,7 +286,7 @@ class BossSelector extends GridSelector {
 
     public function getBossSpr(i: Int, modified: Bool = false): HSprite {
         var zzSmooth2: Null<Bool> = null;
-        var zzParent2: h2d.Object<Dynamic> = null;
+        var zzParent2: h2d.Object = null;
         var boss: HSprite = new HSprite(Assets.ui, 'iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id}${(modified ? "_shiny" : "")}', 0, null);
         if (zzParent2 != null) {
             zzParent2.addChild(boss);
@@ -313,10 +307,10 @@ class BossSelector extends GridSelector {
         bossSpr.set(null, 'iconBRCustom${(this.bossEntry.get(i) : Data.BossRush_bosses).boss.id}${(modified ? "_shiny" : "")}');
     }
 
-    public override function getIconBmp(i: Int, p: h2d.Object<Dynamic>): h2d.Object<Dynamic> {
+    public override function getIconBmp(i: Int, p: h2d.Object): h2d.Object {
         var layer: h2d.Layers = new h2d.Layers(p);
         var bgBorder: HSprite = new HSprite(Assets.ui, "iconBRCustomFrame", 0, null);
-        var zzParent3: h2d.Object<Dynamic> = null;
+        var zzParent3: h2d.Object = null;
         if (zzParent3 != null) {
             zzParent3.addChild(bgBorder);
         }
@@ -337,7 +331,7 @@ class BossSelector extends GridSelector {
             layer.addChildAt(boss, 1);
         }
         var bg: HSprite = new HSprite(Assets.ui, "iconBRCustomBack", 0, null);
-        var zzParent4: h2d.Object<Dynamic> = null;
+        var zzParent4: h2d.Object = null;
         if (zzParent4 != null) {
             zzParent4.addChild(bg);
         }
@@ -356,7 +350,7 @@ class BossSelector extends GridSelector {
         return layer;
     }
 
-    public override function getLockSprite(p: h2d.Object<Dynamic>, i: Null<Int>): h2d.Object<Dynamic> {
+    public override function getLockSprite(p: h2d.Object, i: Null<Int>): h2d.Object {
         var layer: h2d.Layers = new h2d.Layers(p);
         var boss: HSprite = this.getBossSpr(cast(i, Int));
         var bossColor: h3d.Vector = boss.color;
@@ -371,7 +365,7 @@ class BossSelector extends GridSelector {
         bossColor.w = (var7 >>> 24) / 255.0;
         layer.addChildAt(boss, 1);
         var lock: HSprite = new HSprite(Assets.ui, "locked", 0, null);
-        var zzParent5: h2d.Object<Dynamic> = null;
+        var zzParent5: h2d.Object = null;
         if (zzParent5 != null) {
             zzParent5.addChild(lock);
         }
@@ -407,9 +401,9 @@ class BossSelector extends GridSelector {
 
     public function updateItemBackground(sectionIndex: Int, itemIndex: Int, state: Int, hasCursor: Bool): Void {
         var index: Int = this.sections[sectionIndex].firstIndex + itemIndex;
-        var bossSpr: h2d.Object<Dynamic> = this.entries[index].f.getObjectByName("bossSpr");
-        var bgObject: h2d.Object<Dynamic> = this.entries[index].f.getObjectByName("bg");
-        var bgBorderObject: h2d.Object<Dynamic> = this.entries[index].f.getObjectByName("bgBorder");
+        var bossSpr: h2d.Object = this.entries[index].f.getObjectByName("bossSpr");
+        var bgObject: h2d.Object = this.entries[index].f.getObjectByName("bg");
+        var bgBorderObject: h2d.Object = this.entries[index].f.getObjectByName("bgBorder");
         if (Std.is(bgObject, HSprite)) {
             var bgSpr: HSprite = (cast bgObject : HSprite);
             var bgFrontSpr: HSprite = (cast bgBorderObject : HSprite);
@@ -420,7 +414,7 @@ class BossSelector extends GridSelector {
         }
     }
 
-    public function updateBackground(bgSpr: HSprite, bgFrontSpr: HSprite, state: Int, hasCursor: Bool): Void { var bgGroup:String = "iconBRCustomBack"; var bgFrontGroup:String = "iconBRCustomFrame"; if (state > 0) { bgFrontGroup += "Selected"; } if (state > 1) { bgFrontGroup += "Mod"; } if (hasCursor) { bgGroup += "Highlight"; } var entryWid:Int = this.get_entryWid(); var offset:h2d.col.IPoint; if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) { var frameData:FrameData = bgFrontSpr.frameData; bgFrontSpr.rawTile.setPosition(frameData.x, frameData.y); bgFrontSpr.rawTile.setSize(frameData.wid, frameData.hei); var realX:Float = frameData.realX; var realY:Float = frameData.realY; var realWid:Float = frameData.realWid; var realHei:Float = frameData.realHei; offset = new h2d.col.IPoint(); var pivot1:SpritePivot = bgFrontSpr.pivot; if (!pivot1.isUndefined && !pivot1.usingFactor) { offset.x = -Std.int(bgFrontSpr.pivot.coordX + realX); offset.y = -Std.int(bgFrontSpr.pivot.coordY + realY); } else { var pivot2:SpritePivot = bgFrontSpr.pivot; if (!pivot2.isUndefined && pivot2.usingFactor) { offset.x = -Std.int(realWid * bgFrontSpr.pivot.centerFactorX + realX); offset.y = -Std.int(realHei * bgFrontSpr.pivot.centerFactorY + realY); } } } else { var rawTileWidth:Float = bgFrontSpr.rawTile.width; var rawTileHeight:Float = bgFrontSpr.rawTile.height; offset = new h2d.col.IPoint(); var pivot3:SpritePivot = bgFrontSpr.pivot; if (!pivot3.isUndefined && !pivot3.usingFactor) { offset.x = -Std.int(bgFrontSpr.pivot.coordX); offset.y = -Std.int(bgFrontSpr.pivot.coordY); } else { var pivot4:SpritePivot = bgFrontSpr.pivot; if (!pivot4.isUndefined && pivot4.usingFactor) { offset.x = -Std.int(rawTileWidth * bgFrontSpr.pivot.centerFactorX); offset.y = -Std.int(rawTileHeight * bgFrontSpr.pivot.centerFactorY); } } } bgFrontSpr.rawTile.dx = offset.x; bgFrontSpr.rawTile.dy = offset.y; bgFrontSpr.posChanged = true; bgSpr.posChanged = true; bgSpr.scaleX = bgFrontSpr.scaleX = entryWid / bgFrontSpr.rawTile.width; var entryHei:Int = this.get_entryHei(); var offset2:h2d.col.IPoint; if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) { var frameData2:FrameData = bgFrontSpr.frameData; bgFrontSpr.rawTile.setPosition(frameData2.x, frameData2.y); bgFrontSpr.rawTile.setSize(frameData2.wid, frameData2.hei); var realX2:Float = frameData2.realX; var realY2:Float = frameData2.realY; var realWid2:Float = frameData2.realWid; var realHei2:Float = frameData2.realHei; offset2 = new h2d.col.IPoint(); var pivot5:SpritePivot = bgFrontSpr.pivot; if (!pivot5.isUndefined && !pivot5.usingFactor) { offset2.x = -Std.int(bgFrontSpr.pivot.coordX + realX2); offset2.y = -Std.int(bgFrontSpr.pivot.coordY + realY2); } else { var pivot6:SpritePivot = bgFrontSpr.pivot; if (!pivot6.isUndefined && pivot6.usingFactor) { offset2.x = -Std.int(realWid2 * bgFrontSpr.pivot.centerFactorX + realX2); offset2.y = -Std.int(realHei2 * bgFrontSpr.pivot.centerFactorY + realY2); } } } else { var rawTileWidth2:Float = bgFrontSpr.rawTile.width; var rawTileHeight2:Float = bgFrontSpr.rawTile.height; offset2 = new h2d.col.IPoint(); var pivot7:SpritePivot = bgFrontSpr.pivot; if (!pivot7.isUndefined && !pivot7.usingFactor) { offset2.x = -Std.int(bgFrontSpr.pivot.coordX); offset2.y = -Std.int(bgFrontSpr.pivot.coordY); } else { var pivot8:SpritePivot = bgFrontSpr.pivot; if (!pivot8.isUndefined && pivot8.usingFactor) { offset2.x = -Std.int(rawTileWidth2 * bgFrontSpr.pivot.centerFactorX); offset2.y = -Std.int(rawTileHeight2 * bgFrontSpr.pivot.centerFactorY); } } } bgFrontSpr.rawTile.dx = offset2.x; bgFrontSpr.rawTile.dy = offset2.y; bgFrontSpr.posChanged = true; bgSpr.posChanged = true; bgSpr.scaleY = bgFrontSpr.scaleY = entryHei / bgFrontSpr.rawTile.height; bgSpr.set(null, bgGroup); bgFrontSpr.set(null, bgFrontGroup); }
+    public function updateBackground(bgSpr: HSprite, bgFrontSpr: HSprite, state: Int, hasCursor: Bool): Void { var bgGroup:String = "iconBRCustomBack"; var bgFrontGroup:String = "iconBRCustomFrame"; if (state > 0) { bgFrontGroup += "Selected"; } if (state > 1) { bgFrontGroup += "Mod"; } if (hasCursor) { bgGroup += "Highlight"; } var entryWid:Int = this.get_entryWid(); var offset:h2d.col.IPoint; if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) { var frameData:FrameData = bgFrontSpr.frameData; bgFrontSpr.rawTile.setPosition(frameData.x, frameData.y); bgFrontSpr.rawTile.setSize(frameData.wid, frameData.hei); var realX:Float = frameData.realX; var realY:Float = frameData.realY; var realWid:Float = frameData.realWid; var realHei:Float = frameData.realHei; offset = new h2d.col.IPoint(); var pivot1:SpritePivot = bgFrontSpr.pivot; if (!pivot1.isUndefined && !pivot1.usingFactor) { @:bypassAccessor offset.x = -Std.int(bgFrontSpr.pivot.coordX + realX); @:bypassAccessor offset.y = -Std.int(bgFrontSpr.pivot.coordY + realY); } else { var pivot2:SpritePivot = bgFrontSpr.pivot; if (!pivot2.isUndefined && pivot2.usingFactor) { @:bypassAccessor offset.x = -Std.int(realWid * bgFrontSpr.pivot.centerFactorX + realX); @:bypassAccessor offset.y = -Std.int(realHei * bgFrontSpr.pivot.centerFactorY + realY); } } } else { var rawTileWidth:Float = bgFrontSpr.rawTile.width; var rawTileHeight:Float = bgFrontSpr.rawTile.height; offset = new h2d.col.IPoint(); var pivot3:SpritePivot = bgFrontSpr.pivot; if (!pivot3.isUndefined && !pivot3.usingFactor) { @:bypassAccessor offset.x = -Std.int(bgFrontSpr.pivot.coordX); @:bypassAccessor offset.y = -Std.int(bgFrontSpr.pivot.coordY); } else { var pivot4:SpritePivot = bgFrontSpr.pivot; if (!pivot4.isUndefined && pivot4.usingFactor) { @:bypassAccessor offset.x = -Std.int(rawTileWidth * bgFrontSpr.pivot.centerFactorX); @:bypassAccessor offset.y = -Std.int(rawTileHeight * bgFrontSpr.pivot.centerFactorY); } } } bgFrontSpr.rawTile.dx = offset.x; bgFrontSpr.rawTile.dy = offset.y; bgFrontSpr.posChanged = true; bgSpr.posChanged = true; @:bypassAccessor bgSpr.scaleX = @:bypassAccessor bgFrontSpr.scaleX = entryWid / bgFrontSpr.rawTile.width; var entryHei:Int = this.get_entryHei(); var offset2:h2d.col.IPoint; if (!bgFrontSpr.destroyed && bgFrontSpr.lib != null && bgFrontSpr.groupName != null && bgFrontSpr.frameData != null) { var frameData2:FrameData = bgFrontSpr.frameData; bgFrontSpr.rawTile.setPosition(frameData2.x, frameData2.y); bgFrontSpr.rawTile.setSize(frameData2.wid, frameData2.hei); var realX2:Float = frameData2.realX; var realY2:Float = frameData2.realY; var realWid2:Float = frameData2.realWid; var realHei2:Float = frameData2.realHei; offset2 = new h2d.col.IPoint(); var pivot5:SpritePivot = bgFrontSpr.pivot; if (!pivot5.isUndefined && !pivot5.usingFactor) { @:bypassAccessor offset2.x = -Std.int(bgFrontSpr.pivot.coordX + realX2); @:bypassAccessor offset2.y = -Std.int(bgFrontSpr.pivot.coordY + realY2); } else { var pivot6:SpritePivot = bgFrontSpr.pivot; if (!pivot6.isUndefined && pivot6.usingFactor) { @:bypassAccessor offset2.x = -Std.int(realWid2 * bgFrontSpr.pivot.centerFactorX + realX2); @:bypassAccessor offset2.y = -Std.int(realHei2 * bgFrontSpr.pivot.centerFactorY + realY2); } } } else { var rawTileWidth2:Float = bgFrontSpr.rawTile.width; var rawTileHeight2:Float = bgFrontSpr.rawTile.height; offset2 = new h2d.col.IPoint(); var pivot7:SpritePivot = bgFrontSpr.pivot; if (!pivot7.isUndefined && !pivot7.usingFactor) { @:bypassAccessor offset2.x = -Std.int(bgFrontSpr.pivot.coordX); @:bypassAccessor offset2.y = -Std.int(bgFrontSpr.pivot.coordY); } else { var pivot8:SpritePivot = bgFrontSpr.pivot; if (!pivot8.isUndefined && pivot8.usingFactor) { @:bypassAccessor offset2.x = -Std.int(rawTileWidth2 * bgFrontSpr.pivot.centerFactorX); @:bypassAccessor offset2.y = -Std.int(rawTileHeight2 * bgFrontSpr.pivot.centerFactorY); } } } bgFrontSpr.rawTile.dx = offset2.x; bgFrontSpr.rawTile.dy = offset2.y; bgFrontSpr.posChanged = true; bgSpr.posChanged = true; @:bypassAccessor bgSpr.scaleY = @:bypassAccessor bgFrontSpr.scaleY = entryHei / bgFrontSpr.rawTile.height; bgSpr.set(null, bgGroup); bgFrontSpr.set(null, bgFrontGroup); }
 
     public function getSelectedState(index: Int): Null<Int> {
         var self: BossSelector = this;
@@ -437,7 +431,7 @@ class BossSelector extends GridSelector {
     }
 
     public override function isEntryLocked(i: Int): Bool {
-        var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; } = this.bossEntry.get(i);
+        var bossData: Rows.BossRushBossesRow = this.bossEntry.get(i);
         var dlc2: String = (bossData : Data.BossRush_bosses).boss.dlc;
         var var10: Bool;
         if (dlc2 != null) {
@@ -528,11 +522,9 @@ class BossSelector extends GridSelector {
         var var23: Float = var22 * 0.5;
         var totalWidth: Int = Std.int(var23);
         for (s in this.separators) {
-            s.posChanged = true;
             s.scaleX = totalWidth;
             var pixelScale: Float;
             pixelScale = this.get_pixelScale();
-            s.posChanged = true;
             s.scaleY = pixelScale;
         }
         this.updateOrderList();
@@ -666,14 +658,14 @@ class BossSelector extends GridSelector {
     }
 
     public function confirm(): Void {
-        var choosedBosses: Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; var tier: Int; }> = ([] : Array<{ var bossData: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; }; var state: Int; var tier: Int; }>);
+        var choosedBosses: Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }> = ([] : Array<{ var bossData: Rows.BossRushBossesRow; var state: Int; var tier: Int; }>);
         for (entry in this.pickedBoss) {
             if (entry.state > 0) {
                 var sectionIndex: Int;
                 sectionIndex = this.getSectionIndex(entry.idx);
                 var entryState: Int;
                 entryState = entry.state;
-                var get2: { var boss: String; var level: String; var props: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }; };
+                var get2: Rows.BossRushBossesRow;
                 get2 = this.bossEntry.get(entry.idx);
                 choosedBosses.push({ tier: sectionIndex, state: entryState, bossData: get2 });
             }

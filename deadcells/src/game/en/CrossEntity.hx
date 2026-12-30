@@ -31,11 +31,9 @@ class CrossFake extends HSprite {
 
     public function init(parentCross: en.CrossEntity, posX: Float, posY: Float, dx: Float, dr: Float, alpha: Float): Void {
         this.parentCross = parentCross;
-        this.posChanged = true;
         this.x = posX;
         this.oldX = posX;
         this.nextX = posX;
-        this.posChanged = true;
         this.y = posY;
         this.dx = dx * 24.0;
         this.dr = dr;
@@ -54,7 +52,6 @@ class CrossFake extends HSprite {
     public function activate(angle: Float): Void {
         this.active = true;
         super.set_visible(true);
-        this.posChanged = true;
         this.rotation = angle;
     }
 
@@ -90,7 +87,6 @@ class CrossFake extends HSprite {
     public function postUpdate(tmod: Float): Void {
         var r: Float = this.parentCross._level.accu * 0.5;
         var oldX2: Float = this.oldX;
-        this.posChanged = true;
         this.x = (this.nextX - oldX2) * r + oldX2;
         if (this.parentCross.stayBeginCounter > 0 && this.counter >= this.parentCross.stayBeginCounter && (this.parentCross.returnBeginCounter < 0 || this.counter < this.parentCross.returnBeginCounter)) {
             this.alpha -= 0.05 * tmod;
@@ -110,7 +106,6 @@ class CrossFake extends HSprite {
             mul = 2;
         }
         var self: CrossFake = this;
-        self.posChanged = true;
         self.rotation += self.dr * tmod * mul;
     }
 }
@@ -118,12 +113,11 @@ class CrossFake extends HSprite {
 class CrossEntity extends Entity {
     public static var NB_ONION: Int = 4;
     public static var DELAY_COUNTER: Int = 1;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.CrossEntity);
-    public static var __eclids: Array<Int> = [57501, 38538];
+    @:generated public static var __eclids: Array<Int> = [57501, 38538];
 
     public var weapon: tool.weap.Cross;
     public var item: tool.InventItem;
-    public var infos: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+    public var infos: Rows.ItemRow2;
     public var isReturning: Bool;
     public var targetX: Float;
     public var counter: Int;
@@ -186,7 +180,7 @@ class CrossEntity extends Entity {
         if (this.onDirChange != null && this.dir != var57) {
             this.onDirChange(var57);
         }
-        this.dir = var57;
+        @:bypassAccessor this.dir = var57;
         this.isReturning = false;
         this.targetX = this.cx + this.xr + cast(this.infos.props.range, Float) * this.dir;
         this.dx = cast(this.infos.props.speed, Float) * this.dir;
@@ -407,7 +401,6 @@ class CrossEntity extends Entity {
         }
         var spr2: HSprite = this.spr;
         var var33: Float = spr2.rotation + cast(this.infos.props.speed2, Float) * super.get_tmod() * mul;
-        spr2.posChanged = true;
         spr2.rotation = var33;
     }
 
@@ -436,7 +429,7 @@ class CrossEntity extends Entity {
         if (this.onDirChange != null && this.dir != var21) {
             this.onDirChange(var21);
         }
-        this.dir = var21;
+        @:bypassAccessor this.dir = var21;
         this.dx = 0.05 * this.dir;
         this.isReturning = true;
         var cd2: tool.Cooldown = this.cd;
@@ -567,7 +560,7 @@ class CrossEntity extends Entity {
             } else {
                 var37 = var74;
             }
-            item2.ammo = var37;
+            @:bypassAccessor item2.ammo = var37;
             HUD.ME.updateAmmo(this.item);
             this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 0.3, 9742526);
         }
@@ -619,10 +612,6 @@ class CrossEntity extends Entity {
             atk.sourceWeapon = attackData2.sourceWeapon;
             tool.atk.AttackUtils.hit(atk, opponent);
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.CrossEntity.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

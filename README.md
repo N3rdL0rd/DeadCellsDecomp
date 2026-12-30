@@ -2,22 +2,30 @@
 
 This project reconstructs the Haxe source of Dead Cells v35 for PC. Modders and speedrunners can use the source to study game mechanics. The project does not provide a mod loader.
 
-The source builds to HashLink bytecode. In the Linux build, every compared game function matches the original, either opcode for opcode or by behavioural equivalence. The [Linux](docs/progress/index.html) and [Windows](docs/progress/windows/index.html) progress pages show match counts and per-class scores.
+## Status
+
+The project is a work in progress. The source builds HashLink bytecode images for Linux and Windows (OpenGL), and nearly all of their code is functionally equivalent to the original:
+
+- **Game code (Linux):** every compared function but one is equivalent to the original, either opcode for opcode or by behavioural equivalence.
+- **Game code (Windows):** all but a handful of compared functions are equivalent.
+- **Libraries:** the game links the upstream libraries at the versions it was built with. A few of their functions do not match the original.
+
+Many equivalent functions are not yet byte-matching, and making them so is ongoing work. The [Linux](docs/progress/index.html) and [Windows](docs/progress/windows/index.html) progress pages show current counts and per-class scores for game code.
 
 ## Structure
 
 - `deadcells/src/game` - Decompiled game source.
-- `deadcells/src/vendor` - Decompiled libraries. See the [library reference](docs/notes.md#open-source-libraries).
+- `deadcells/src/support` - Compile-time helpers. The libraries themselves are linked from upstream; see the [library reference](docs/notes.md#open-source-libraries).
 - `deadcells/build.opengl.hxml` - Linux OpenGL build.
 - `deadcells/build.windows.hxml` - Windows OpenGL build. See [platform differences](docs/platform_differences.md).
 - `deadcells/build.directx.hxml` - Experimental DirectX target.
 - `tools` - Matching, diff reporting, progress site generation, decompilation automation, and library setup scripts.
-- `patches` - Patches applied to pinned upstream libraries for Haxe 4.0.5.
+- `patches` - Patches for the upstream libraries that need them to build with Haxe 4.0.5.
 - `docs` - Contributor guides, notes, and generated progress reports.
 
 ## Building and matching
 
-Follow [Getting Started](docs/gettingstarted.md) to install Haxe 4.0.5 and the patched libraries. From the repository root, choose the build that matches your game:
+Follow [Getting Started](docs/gettingstarted.md) to install Haxe 4.0.5 and the libraries. From the repository root, choose the build that matches your game:
 
 ```bash
 (cd deadcells && haxe build.opengl.hxml)   # deadcells/bin/hlboot.dat

@@ -7,8 +7,7 @@ import ui.StatsPanel;
 import libs.RandDeck;
 import libs.data.GetText;
 class Scribe extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.Scribe);
-    public static var __eclids: Array<Int> = [36050, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [36050, 151, 47977, 38538];
 
     public function new(lvl: pr.Level, r: Room) {
         super(lvl, NpcId.Scribe);
@@ -16,7 +15,7 @@ class Scribe extends en.inter.Npc {
         if (this.onDirChange != null && this.dir != -1) {
             this.onDirChange(-1);
         }
-        this.dir = -1;
+        @:bypassAccessor this.dir = -1;
         this.greetDistance = 10;
         this.hei = 72.0;
     }
@@ -62,7 +61,7 @@ class Scribe extends en.inter.Npc {
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
                     var var20: Float;
-                    var get2: tool.Cooldown.CdInst;
+                    var get2: tool.Cooldown.ToolCdInst;
                     get2 = this.cd.fastCheck.get(226492416);
                     if (get2 == null) {
                         var20 = 0.0;
@@ -89,7 +88,7 @@ class Scribe extends en.inter.Npc {
                     cd4 = this.cd;
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    var get4: tool.Cooldown.CdInst;
+                    var get4: tool.Cooldown.ToolCdInst;
                     get4 = this.cd.fastCheck.get(226492416);
                     var var98: Float;
                     if (get4 == null) {
@@ -103,10 +102,6 @@ class Scribe extends en.inter.Npc {
                 }
             }
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.npc.Scribe.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

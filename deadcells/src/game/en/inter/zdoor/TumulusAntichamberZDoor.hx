@@ -16,18 +16,17 @@ import shader.DefLighted;
 import shader.NormalMap;
 
 class TumulusAntichamberZDoor extends en.inter.ZDoor {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.zdoor.TumulusAntichamberZDoor);
-    public static var __eclids: Array<Int> = [48490, 3929, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [48490, 3929, 47977, 38538];
 
     public var hsFront: HSprite;
     public var hsDoor: HSprite;
     public var hsDarkDoor: HSprite;
-    public var state: Int;
+    @:s public var state: Int;
     public var type: ZDoorType;
-    public var frozenLabelValue: String;
-    public var currentNumberOfDefenders: Int;
-    public var fxLockFactor: Float;
-    public var lockFactor: Float;
+    @:s public var frozenLabelValue: String;
+    @:s public var currentNumberOfDefenders: Int;
+    @:s public var fxLockFactor: Float;
+    @:s public var lockFactor: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, destMap: LevelMap, linkId: Int, isArrival: Bool, type: ZDoorType, nbOfDefenders: Int) {
         super(lvl, x, y, destMap, linkId);
@@ -311,23 +310,14 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
     public override function postUpdate(): Void {
         super.postUpdate();
         var hsFront2: HSprite = this.hsFront;
-        hsFront2.posChanged = true;
-        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        hsFront2.x = var4;
-        hsFront2.posChanged = true;
-        var var23: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        hsFront2.y = var23;
+        hsFront2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        hsFront2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var hsFront3: HSprite = this.hsFront;
-        hsFront3.posChanged = true;
         hsFront3.scaleX = this.dir;
         if (this.hsDoor != null) {
             var hsDoor2: HSprite = this.hsDoor;
-            hsDoor2.posChanged = true;
-            var var38: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            hsDoor2.x = var38 + 131.0;
-            hsDoor2.posChanged = true;
-            var var49: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-            hsDoor2.y = var49 - 1.0;
+            hsDoor2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 131.0;
+            hsDoor2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 1.0;
             var animLength: Int = this.hsDoor.group.anim.length;
             var var10: Int = Math.round(animLength * (1.0 - this.fxLockFactor));
             var var12: Int = animLength - 1;
@@ -771,190 +761,6 @@ class TumulusAntichamberZDoor extends en.inter.ZDoor {
         if (var688) {
             this.checkChallengeCondition();
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.inter.zdoor.TumulusAntichamberZDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var state2: Int = this.state;
-        if (state2 >= 0 && state2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = state2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), state2);
-            @:privateAccess out4.pos += 4;
-        }
-        var frozenLabelValue2: String = this.frozenLabelValue;
-        if (frozenLabelValue2 == null) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(frozenLabelValue2, null);
-            var var52: Int = ofString2.length + 1;
-            if (var52 >= 0 && var52 < 128) {
-                var out6: haxe.io.BytesBuffer;
-                out6 = __ctx.out;
-                if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                    (@:privateAccess out6.__expand(0));
-                }
-                var b5: hl.Bytes;
-                b5 = (@:privateAccess out6.b);
-                var pos5: Int;
-                pos5 = (@:privateAccess out6.pos);
-                @:privateAccess out6.pos = pos5 + 1;
-                b5[pos5] = var52;
-            } else {
-                var out7: haxe.io.BytesBuffer;
-                out7 = __ctx.out;
-                if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                    (@:privateAccess out7.__expand(0));
-                }
-                var b6: hl.Bytes;
-                b6 = (@:privateAccess out7.b);
-                var pos6: Int;
-                pos6 = (@:privateAccess out7.pos);
-                @:privateAccess out7.pos = pos6 + 1;
-                b6[pos6] = 128;
-                var out8: haxe.io.BytesBuffer;
-                out8 = __ctx.out;
-                if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                (@:privateAccess out8.b).setI32((@:privateAccess out8.pos), var52);
-                @:privateAccess out8.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-        var currentNumberOfDefenders2: Int = this.currentNumberOfDefenders;
-        if (currentNumberOfDefenders2 >= 0 && currentNumberOfDefenders2 < 128) {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out9.b);
-            var pos7: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos7 + 1;
-            b7[pos7] = currentNumberOfDefenders2;
-        } else {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out10.b);
-            var pos8: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos8 + 1;
-            b8[pos8] = 128;
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.size) < (@:privateAccess out11.pos) + 4) {
-                (@:privateAccess out11.__expand(0));
-            }
-            (@:privateAccess out11.b).setI32((@:privateAccess out11.pos), currentNumberOfDefenders2);
-            @:privateAccess out11.pos += 4;
-        }
-        var fxLockFactor2: Float = this.fxLockFactor;
-        var out12: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-            (@:privateAccess out12.__expand(0));
-        }
-        if ((@:privateAccess out12.pos) & 3 == 0) {
-            (@:privateAccess out12.b).setF32((@:privateAccess out12.pos), fxLockFactor2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, fxLockFactor2);
-            ((@:privateAccess out12.b)).blit((@:privateAccess out12.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out12.pos += 4;
-        var lockFactor2: Float = this.lockFactor;
-        var out13: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-            (@:privateAccess out13.__expand(0));
-        }
-        if ((@:privateAccess out13.pos) & 3 == 0) {
-            (@:privateAccess out13.b).setF32((@:privateAccess out13.pos), lockFactor2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, lockFactor2);
-            ((@:privateAccess out13.b)).blit((@:privateAccess out13.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out13.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("state");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("frozenLabelValue");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.fieldsNames.push("currentNumberOfDefenders");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("fxLockFactor");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("lockFactor");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.zdoor.TumulusAntichamberZDoor.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var15: Int = __ctx.input.get(__ctx.inPos++);
-        if (var15 == 128) {
-            var15 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.state = var15;
-        var var26: Int = __ctx.input.get(__ctx.inPos++);
-        if (var26 == 128) {
-            var26 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var9: String;
-        if (var26 == 0) {
-            var9 = null;
-        } else {
-            var9 = __ctx.input.getString(__ctx.inPos, var26 - 1, null);
-            __ctx.inPos += var26 - 1;
-        }
-        this.frozenLabelValue = var9;
-        var v0: Int = __ctx.input.get(__ctx.inPos++);
-        if (v0 == 128) {
-            v0 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.currentNumberOfDefenders = v0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.fxLockFactor = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.lockFactor = float2;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

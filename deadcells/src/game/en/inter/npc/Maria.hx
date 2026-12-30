@@ -6,14 +6,12 @@ import libs.Rand;
 import libs.RandDeck;
 import libs.data.GetText;
 class Maria extends en.inter.Npc {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.npc.Maria);
-    public static var __eclids: Array<Int> = [19054, 151, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [19054, 151, 47977, 38538];
 
-    public var headFlip: Bool;
+    public var headFlip: Bool = false;
     public var rseed: Rand;
 
     public function new(lvl: pr.Level, r: Room) {
-        this.headFlip = false;
         super(lvl, NpcId.Maria);
         super.autoPlace(r, "maria", 1);
         this.radius = 24.0;
@@ -21,7 +19,7 @@ class Maria extends en.inter.Npc {
         if (this.onDirChange != null && this.dir != 1) {
             this.onDirChange(1);
         }
-        this.dir = 1;
+        @:bypassAccessor this.dir = 1;
     }
 
     public override function initSpeechDeck(): Void {
@@ -90,7 +88,7 @@ class Maria extends en.inter.Npc {
                         cd4 = this.cd;
                         var cd5: tool.Cooldown;
                         cd5 = this.cd;
-                        var get4: tool.Cooldown.CdInst;
+                        var get4: tool.Cooldown.ToolCdInst;
                         get4 = this.cd.fastCheck.get(226492416);
                         var var87: Float = (get4 == null ? 0.0 : get4.frames);
                         cd4._setF(226492416, var87 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
@@ -107,7 +105,7 @@ class Maria extends en.inter.Npc {
                         cd6 = this.cd;
                         var cd7: tool.Cooldown;
                         cd7 = this.cd;
-                        var get6: tool.Cooldown.CdInst;
+                        var get6: tool.Cooldown.ToolCdInst;
                         get6 = this.cd.fastCheck.get(226492416);
                         var var143: Float = (get6 == null ? 0.0 : get6.frames);
                         cd6._setF(226492416, var143 / this.cd.baseFps * 0.7 * cd7.baseFps, false);
@@ -124,7 +122,7 @@ class Maria extends en.inter.Npc {
                         cd8 = this.cd;
                         var cd9: tool.Cooldown;
                         cd9 = this.cd;
-                        var get8: tool.Cooldown.CdInst;
+                        var get8: tool.Cooldown.ToolCdInst;
                         get8 = this.cd.fastCheck.get(226492416);
                         var var199: Float = (get8 == null ? 0.0 : get8.frames);
                         cd8._setF(226492416, var199 / this.cd.baseFps * 0.7 * cd9.baseFps, false);
@@ -141,7 +139,7 @@ class Maria extends en.inter.Npc {
                         cd10 = this.cd;
                         var cd11: tool.Cooldown;
                         cd11 = this.cd;
-                        var get10: tool.Cooldown.CdInst;
+                        var get10: tool.Cooldown.ToolCdInst;
                         get10 = this.cd.fastCheck.get(226492416);
                         var var255: Float = (get10 == null ? 0.0 : get10.frames);
                         cd10._setF(226492416, var255 / this.cd.baseFps * 0.7 * cd11.baseFps, false);
@@ -158,7 +156,7 @@ class Maria extends en.inter.Npc {
                         cd2 = this.cd;
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        var get2: tool.Cooldown.CdInst;
+                        var get2: tool.Cooldown.ToolCdInst;
                         get2 = this.cd.fastCheck.get(226492416);
                         var var37: Float = (get2 == null ? 0.0 : get2.frames);
                         cd2._setF(226492416, var37 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -202,7 +200,7 @@ class Maria extends en.inter.Npc {
                 cd2 = this.cd;
                 var cd3: tool.Cooldown;
                 cd3 = this.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = this.cd.fastCheck.get(226492416);
                 var var19: Float = (get2 == null ? 0.0 : get2.frames);
                 cd2._setF(226492416, var19 / this.cd.baseFps * 0.7 * cd3.baseFps, false);
@@ -219,38 +217,25 @@ class Maria extends en.inter.Npc {
         this.headFlip = var6 != this.dir;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.npc.Maria.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.headFlip = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.npc.Maria.__eclids;
     }
 
-    public static function __anon_25928(): Void {
+    @:generated public static function __anon_25928(): Void {
     }
 
-    public static function __anon_25930(): Void {
+    @:generated public static function __anon_25930(): Void {
     }
 
-    public static function __anon_25932(): Void {
+    @:generated public static function __anon_25932(): Void {
     }
 
-    public static function __anon_25934(): Void {
+    @:generated public static function __anon_25934(): Void {
     }
 
-    public static function __anon_25936(): Void {
+    @:generated public static function __anon_25936(): Void {
     }
 
-    public static function __anon_25938(): Void {
+    @:generated public static function __anon_25938(): Void {
     }
 }

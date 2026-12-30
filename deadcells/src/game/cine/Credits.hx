@@ -39,8 +39,8 @@ class Section extends h2d.Flow {
         super(null);
         this.scrolling = scroll;
         super.set_isVertical(true);
-        super.set_verticalAlign(h2d.FlowAlign.Top);
-        super.set_horizontalAlign(h2d.FlowAlign.Middle);
+        super.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+        super.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
         this.lastWasBig = lastWasBig;
         if (Section.BIG_SPACER_TILE == null) {
             var t: h2d.Tile = h2d.Tile.fromColor(0, 1, 1, null, null);
@@ -74,20 +74,20 @@ class Section extends h2d.Flow {
         if (big) {
             var leftFlow: h2d.Flow = new h2d.Flow(null);
             leftFlow.set_isVertical(true);
-            leftFlow.set_horizontalAlign(h2d.FlowAlign.Right);
-            leftFlow.set_verticalAlign(h2d.FlowAlign.Top);
+            leftFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
+            leftFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             this.nameFlows.push(leftFlow);
             leftFlow.set_minWidth(leftFlow.set_maxWidth(512));
             var rightFlow: h2d.Flow = new h2d.Flow(null);
             rightFlow.set_isVertical(true);
-            rightFlow.set_horizontalAlign(h2d.FlowAlign.Left);
-            rightFlow.set_verticalAlign(h2d.FlowAlign.Top);
+            rightFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
+            rightFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             this.nameFlows.push(rightFlow);
             rightFlow.set_minWidth(rightFlow.set_maxWidth(512));
             var mainFlow: h2d.Flow = new h2d.Flow(null);
             mainFlow.set_isVertical(false);
-            mainFlow.set_verticalAlign(h2d.FlowAlign.Top);
-            mainFlow.set_horizontalAlign(h2d.FlowAlign.Middle);
+            mainFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             this.splitFlows.push(mainFlow);
             mainFlow.addChild(leftFlow);
             mainFlow.addChild(rightFlow);
@@ -99,20 +99,20 @@ class Section extends h2d.Flow {
         } else {
             var titleFlow: h2d.Flow = new h2d.Flow(null);
             titleFlow.set_isVertical(true);
-            titleFlow.set_horizontalAlign(h2d.FlowAlign.Right);
-            titleFlow.set_verticalAlign(h2d.FlowAlign.Top);
+            titleFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Right);
+            titleFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             this.nameFlows.push(titleFlow);
             titleFlow.set_minWidth(titleFlow.set_maxWidth(512));
             var nameFlow: h2d.Flow = new h2d.Flow(null);
             nameFlow.set_isVertical(true);
-            nameFlow.set_horizontalAlign(h2d.FlowAlign.Left);
-            nameFlow.set_verticalAlign(h2d.FlowAlign.Top);
+            nameFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Left);
+            nameFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             this.nameFlows.push(nameFlow);
             nameFlow.set_minWidth(nameFlow.set_maxWidth(512));
             var mainFlow2: h2d.Flow = new h2d.Flow(null);
             mainFlow2.set_isVertical(false);
-            mainFlow2.set_verticalAlign(h2d.FlowAlign.Top);
-            mainFlow2.set_horizontalAlign(h2d.FlowAlign.Middle);
+            mainFlow2.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            mainFlow2.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             this.splitFlows.push(mainFlow2);
             titleFlow.addChild(title);
             mainFlow2.addChild(titleFlow);
@@ -140,8 +140,8 @@ class Section extends h2d.Flow {
         if (this.lastNameFlow == null) {
             var flow: h2d.Flow = new h2d.Flow(null);
             flow.set_isVertical(true);
-            flow.set_horizontalAlign(h2d.FlowAlign.Middle);
-            flow.set_verticalAlign(h2d.FlowAlign.Top);
+            flow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+            flow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             this.nameFlows.push(flow);
             this.lastNameFlow = flow;
             super.addChild(this.lastNameFlow);
@@ -197,7 +197,7 @@ class Credits extends GameCinematic {
     public var LAST_NAMES: Array<String>;
     public var bg: h2d.Graphics;
     public var fg: h2d.Graphics;
-    public var cont: h2d.Object<Dynamic>;
+    public var cont: h2d.Object;
     public var fadeSections: Array<Pkg_cine_Credits_Section>;
     public var activeSections: Array<Pkg_cine_Credits_Section>;
     public var lastFadeSection: Pkg_cine_Credits_Section;
@@ -391,7 +391,7 @@ class Credits extends GameCinematic {
         pr.Game.ME.user.consecutiveCompletedRuns++;
         pr.Game.ME.user.deathCells = pr.Game.ME.hero.cells;
         var customHeadItem3: String = "VortexAndSea";
-        if (pr.Game.ME.user.consecutiveCompletedRuns >= (cast((cast Data.item.byId.get(customHeadItem3) : { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; }).props.count, Int)) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(customHeadItem3)) {
+        if (pr.Game.ME.user.consecutiveCompletedRuns >= (cast((cast Data.item.byId.get(customHeadItem3) : Rows.ItemRow2).props.count, Int)) && !pr.Game.ME.user.itemMeta.hasUnlockedItem(customHeadItem3)) {
             this.delayer.addS(null, () -> pr.Game.ME.log.head(customHeadItem3), t);
             t += 2;
             pr.Game.ME.user.itemMeta.unlockItem(customHeadItem3);
@@ -406,7 +406,7 @@ class Credits extends GameCinematic {
         pr.Game.ME.root.addChildAt(this.root, Const.ROOT_DP_MENU);
         this.bg = new h2d.Graphics(null);
         this.root.addChildAt(this.bg, Credits.DP_BACKGROUND);
-        this.cont = new h2d.Object<Dynamic>(null);
+        this.cont = new h2d.Object(null);
         this.root.addChildAt(this.cont, Credits.DP_CONTENT);
         this.fg = new h2d.Graphics(null);
         this.fg.set_visible(false);
@@ -740,7 +740,6 @@ class Credits extends GameCinematic {
         this.bullshitCredits = true;
         var s: Pkg_cine_Credits_Section = this.createRandomSection(true, false);
         var var14: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        s.posChanged = true;
         s.y = var14;
         this.activeSections.push(s);
         this.cont.addChild(s);
@@ -761,7 +760,6 @@ class Credits extends GameCinematic {
             var s2: Pkg_cine_Credits_Section;
             for (s2 in this.activeSections) {
                 s = s2;
-                s.posChanged = true;
                 s.y = s.y - step;
                 lastY = s.y;
                 lastY += s.get_outerHeight();
@@ -789,7 +787,6 @@ class Credits extends GameCinematic {
                         lastWasBig = this.activeSections[this.activeSections.length - 1].lastWasBig;
                     }
                     s = this.createRandomSection(false, lastWasBig);
-                    s.posChanged = true;
                     s.y = lastY;
                     lastY = s.y;
                     lastY += s.get_outerHeight();
@@ -818,11 +815,9 @@ class Credits extends GameCinematic {
             for (s in this.activeSections) {
                 s.onResize();
                 var var65: Float = ((Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) - s.get_outerWidth()) >> 1;
-                s.posChanged = true;
                 s.x = var65;
                 if (!s.scrolling) {
                     var var77: Float = ((Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()) - s.get_outerHeight()) >> 1;
-                    s.posChanged = true;
                     s.y = var77;
                 }
             }

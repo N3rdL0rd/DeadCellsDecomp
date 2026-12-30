@@ -4,8 +4,7 @@ package en.mob;
 import libs.heaps.slib.AnimManager.SpriteLib;
 import libs.heaps.slib.HSprite;
 class HauntedArmorAxe extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.HauntedArmorAxe);
-    public static var __eclids: Array<Int> = [34484, 38538];
+    @:generated public static var __eclids: Array<Int> = [34484, 38538];
 
     public var attackData: tool.atk.AttackData;
     public var tick: Float;
@@ -21,7 +20,7 @@ class HauntedArmorAxe extends Entity {
         if (this.onDirChange != null && this.dir != var24) {
             this.onDirChange(var24);
         }
-        this.dir = var24;
+        @:bypassAccessor this.dir = var24;
         this.dx = Math.cos(angle) * speed * this.dir;
         this.dy = -Math.sin(angle) * speed;
         this.frict = 1.0;
@@ -57,7 +56,6 @@ class HauntedArmorAxe extends Entity {
         super.initGfx();
         this.initSprite(Assets.gameElements, "throwingAxe", 0.5, 0.5, Const.DP_FOREGROUND, null, null, null);
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation = Math.PI;
         super.set_easeSpritePos(true);
         var mobParent: en.Mob = (cast this.parent : en.Mob);
@@ -83,7 +81,6 @@ class HauntedArmorAxe extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation += this.rotationSpeed;
     }
 
@@ -92,10 +89,6 @@ class HauntedArmorAxe extends Entity {
         if (!this.isOnScreen && this.isOutOfGame || this.parent.isOutOfGame) {
             super.destroy();
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.mob.HauntedArmorAxe.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

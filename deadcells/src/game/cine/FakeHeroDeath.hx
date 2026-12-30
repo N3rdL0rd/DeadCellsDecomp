@@ -26,7 +26,7 @@ class FakeHeroDeath extends GameCinematic {
     public var mask: h2d.Bitmap;
     public var queen: en.mob.boss.Queen;
     public var gameOverScreen: GameOver;
-    public var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var inf: Rows.MobSkillRow;
     public var hom: en.Homunculus;
     public var pool: ParticlePool;
     public var fxSb: HSpriteBatch;
@@ -39,7 +39,7 @@ class FakeHeroDeath extends GameCinematic {
     public var recoverX: Float;
     public var recoverY: Float;
 
-    public function new(e: en.Hero, q: en.mob.boss.Queen, lostBody: Bool, skillInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, heroDeathChannel: hxd.snd.Channel) {
+    public function new(e: en.Hero, q: en.mob.boss.Queen, lostBody: Bool, skillInf: Rows.MobSkillRow, heroDeathChannel: hxd.snd.Channel) {
         this.recoverY = -0.25;
         this.recoverX = -1.0;
         this.recoveringHero = false;
@@ -94,7 +94,7 @@ class FakeHeroDeath extends GameCinematic {
             if (corpse2.onDirChange != null && corpse2.dir != var337) {
                 corpse2.onDirChange(var337);
             }
-            corpse2.dir = var337;
+            @:bypassAccessor corpse2.dir = var337;
             this.queen.setSpriteParent(this.container);
         }
         var homunculus: en.Homunculus = new en.Homunculus(this.hero._level, 0, 0, true, false, null);
@@ -109,7 +109,7 @@ class FakeHeroDeath extends GameCinematic {
         if (hom2.onDirChange != null && hom2.dir != var361) {
             hom2.onDirChange(var361);
         }
-        hom2.dir = var361;
+        @:bypassAccessor hom2.dir = var361;
         var assetsFx: SpriteLib = Assets.fx;
         if (assetsFx.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
@@ -294,7 +294,7 @@ class FakeHeroDeath extends GameCinematic {
         if (arg0Hero.onDirChange != null && arg0Hero.dir != var20) {
             arg0Hero.onDirChange(var20);
         }
-        arg0Hero.dir = var20;
+        @:bypassAccessor arg0Hero.dir = var20;
     }, 0, null);
         this.cm.__add(function() {
         var loop2: AnimManager = this.hero.spr.get_anim().play("Choke", null, null).loop(null);
@@ -479,8 +479,8 @@ class FakeHeroDeath extends GameCinematic {
         this.queen.unlockAi();
     }, 0, null);
         this.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var queenCd: tool.Cooldown = this.queen.cd;
         queenCd._setF(-1755316224, 3.0 * this.queen.cd.baseFps, false);
     }, 0, null);
@@ -537,7 +537,7 @@ class FakeHeroDeath extends GameCinematic {
     public function prepareForThrow(): Void {
         this.queen.throwHeroSkill.prepare(null);
         this.hero.lockControlsS(2.0);
-        var throwInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = this.queen.getOldSkillInfos("throwHero");
+        var throwInf: Rows.MobSkillRow = this.queen.getOldSkillInfos("throwHero");
         this.queen.throwHeroSkill.chargeF = throwInf.hitFrame * 2;
     }
 
@@ -852,16 +852,12 @@ class FakeHeroDeath extends GameCinematic {
         super.postUpdate();
         this.pool.update(this.tmod * 0.5, null);
         var mask2: h2d.Bitmap = this.mask;
-        mask2.posChanged = true;
         mask2.scaleX = pr.Game.ME.curLevel.viewport.wid + 10;
         var mask3: h2d.Bitmap = this.mask;
-        mask3.posChanged = true;
         mask3.scaleY = pr.Game.ME.curLevel.viewport.hei + 10;
         var mask4: h2d.Bitmap = this.mask;
-        mask4.posChanged = true;
         mask4.x = pr.Game.ME.curLevel.viewport.x - this.mask.scaleX * 0.5;
         var mask5: h2d.Bitmap = this.mask;
-        mask5.posChanged = true;
         mask5.y = pr.Game.ME.curLevel.viewport.y - this.mask.scaleY * 0.5;
         if (this.recoveringHero) {
             this.hero.setPosPixel(this.recoverX, this.recoverY);

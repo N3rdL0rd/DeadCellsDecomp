@@ -44,10 +44,8 @@ class EnterDualBehemoth extends GameCinematic {
             game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
             var var76: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var84: Int = Std.int(var76 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-            nameBossTxt.posChanged = true;
             nameBossTxt.x = var84;
             var var90: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-            nameBossTxt.posChanged = true;
             nameBossTxt.y = var90 * 0.18;
             nameBossTxt.alpha = 0.0;
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));

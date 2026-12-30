@@ -9,9 +9,7 @@ import libs.heaps.slib.AnimManager.SpriteLib;
 import tool.Cooldown.__ClosureCtx_12071;
 class Minimoth extends en.Mob {
     public static var __eclids: Array<Int> = [12519, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Minimoth);
-
-    public var rollInfo: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var rollInfo: Rows.MobSkillRow;
     public var roll: tool.skill.OldMobSkill;
     public var wave: tool.skill.OldMobSkill;
 
@@ -21,7 +19,7 @@ class Minimoth extends en.Mob {
         this.radius = 16.32;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Minimoth {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Minimoth {
         var e: en.mob.Minimoth = new en.mob.Minimoth(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -126,7 +124,7 @@ class Minimoth extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shockWave");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("shockWave");
         this.wave = super.createOldMobSkill(inf);
         this.wave.addFrontRect(cast(inf.props.range, Int), 3.0, inf.props.distance, null, null);
         this.wave.canUse = () -> this.get_pf() != null && this.aTarget != null && this.get_pf() == this.aTarget.get_pf();
@@ -144,7 +142,7 @@ class Minimoth extends en.Mob {
         var var42: Float;
         var var50: Float;
         var var26: Bool;
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var var82: Bool;
         this._level.fx.behemothAttack(this_, x, 0.3);
         if (this._team == null) {
@@ -290,14 +288,14 @@ class Minimoth extends en.Mob {
         this.rollInfo = super.getOldSkillInfos("roll");
         this.roll = super.createOldMobSkill(this.rollInfo);
         this.roll.dynOnExecute = function(_arg: Float) {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var arg0ATarget: Entity = this.aTarget;
         var var4: Int = (arg0ATarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (arg0ATarget.cx + arg0ATarget.xr) * 24.0 ? -1 : 1));
         var var43: Int = (-var4 >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != var43) {
             this.onDirChange(var43);
         }
-        this.dir = var43;
+        @:bypassAccessor this.dir = var43;
         this._level.fx.dash(this, this.dir, 7628951);
         this.roll.playReleaseSfx(null, null);
         this.bump(this.dir * 0.2, -0.1, null);
@@ -522,15 +520,11 @@ class Minimoth extends en.Mob {
         return en.mob.Minimoth.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Minimoth.__clid;
-    }
-
-    public static function __anon_28314(f: __ClosureCtx_12071): Void {
+    @:generated public static function __anon_28314(f: __ClosureCtx_12071): Void {
         (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
     }
 
-    public static function __anon_28315(f: __ClosureCtx_12071): Void {
+    @:generated public static function __anon_28315(f: __ClosureCtx_12071): Void {
         (switch (f) { case __ClosureCtx_12071.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_12071.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_12071.Ctx(_, _, __param): __param; }));
     }
 }

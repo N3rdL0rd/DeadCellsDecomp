@@ -21,16 +21,14 @@ import en.Active;
 import UserStats;
 class CursedChest extends en.Interactive {
     public static var __eclids: Array<Int> = [9101, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.CursedChest);
-
-    public var isOpen: Bool;
-    public var opener: en.Hero;
-    public var contents: Array<tool.InventItem>;
-    public var popDir: Int;
-    public var popIdx: Int;
-    public var originX: Float;
-    public var originY: Float;
-    public var chainFall: Float;
+    @:s public var isOpen: Bool = false;
+    @:s public var opener: en.Hero;
+    @:s public var contents: Array<tool.InventItem>;
+    @:s public var popDir: Int;
+    @:s public var popIdx: Int;
+    @:s public var originX: Float;
+    @:s public var originY: Float;
+    @:s public var chainFall: Float = 0.0;
     public var rockFront: HSprite;
     public var rockBack: HSprite;
     public var top: HSprite;
@@ -44,13 +42,10 @@ class CursedChest extends en.Interactive {
     public var godRays: HSpriteBE;
     public var talks: Array<String>;
     public var catReacts: Array<String>;
-    public var talkId: Int;
-    public var isFocused: Bool;
+    public var talkId: Int = 0;
+    @:s public var isFocused: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, items: Array<tool.InventItem>) {
-        this.talkId = 0;
-        this.chainFall = 0.0;
-        this.isOpen = false;
         super(lvl, x, y);
         this.frict = 0.7;
         this.radius = 26.400000000000002;
@@ -92,7 +87,7 @@ class CursedChest extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         super.initGfx();
         var var3: hl.NativeArray<String> = new hl.NativeArray<String>(9);
@@ -179,9 +174,7 @@ class CursedChest extends en.Interactive {
         this.chainLeft = hSprite2;
         this._level.scroller.addChildAt(this.chainLeft, Const.DP_ROOM_BACK);
         var chainLeft2: HSprite = this.chainLeft;
-        chainLeft2.posChanged = true;
         chainLeft2.x = (this.cx + this.xr) * 24.0 - 85.0;
-        chainLeft2.posChanged = true;
         chainLeft2.y = (this.cy + this.yr) * 24.0;
         super.initSprite(Assets.common, "chestBot", 0.5, cast 1, Const.DP_ROOM_BACK, null, null, null);
         this.spr.blendMode = h2d.BlendMode.None;
@@ -238,9 +231,7 @@ class CursedChest extends en.Interactive {
         this.chainRight = hSprite4;
         this._level.scroller.addChildAt(this.chainRight, Const.DP_ROOM_BACK);
         var chainRight2: HSprite = this.chainRight;
-        chainRight2.posChanged = true;
         chainRight2.x = (this.cx + this.xr) * 24.0 + 80.0;
-        chainRight2.posChanged = true;
         chainRight2.y = (this.cy + this.yr) * 24.0;
         var var319: Null<Int> = 0;
         var var321: Null<Float> = 0.5;
@@ -350,9 +341,7 @@ class CursedChest extends en.Interactive {
         var eye02: HSprite = this.eye0;
         var headX: Float = this.get_headX();
         var headY: Float = this.get_headY();
-        eye02.posChanged = true;
         eye02.x = headX;
-        eye02.posChanged = true;
         eye02.y = headY;
         this._level.scroller.addChildAt(this.eye0, Const.DP_ROOM_BACK);
         var var414: Null<Int> = 0;
@@ -384,9 +373,7 @@ class CursedChest extends en.Interactive {
         var eye12: HSprite = this.eye1;
         var headX2: Float = this.get_headX();
         var headY2: Float = this.get_headY();
-        eye12.posChanged = true;
         eye12.x = headX2;
-        eye12.posChanged = true;
         eye12.y = headY2;
         this._level.scroller.addChildAt(this.eye1, Const.DP_ROOM_BACK);
         var var447: Null<Int> = 0;
@@ -419,14 +406,10 @@ class CursedChest extends en.Interactive {
         this._level.lDisp.applyLayerConf(this.rockFront, "MainProps");
         (cast this.rockFront.addShader(new NormalMap(this.rockFront.lib.getNormalMapFromSprite(this.rockFront))) : NormalMap);
         var rockBack2: HSprite = this.rockBack;
-        rockBack2.posChanged = true;
         rockBack2.x = (this.cx + this.xr) * 24.0;
-        rockBack2.posChanged = true;
         rockBack2.y = (this.cy + this.yr) * 24.0;
         var rockFront2: HSprite = this.rockFront;
-        rockFront2.posChanged = true;
         rockFront2.x = (this.cx + this.xr) * 24.0;
-        rockFront2.posChanged = true;
         rockFront2.y = (this.cy + this.yr) * 24.0;
         var assetsFx: SpriteLib = Assets.fx;
         var fxMidAddSb: HSpriteBatch = this._level.fx.midAddSb;
@@ -637,14 +620,10 @@ class CursedChest extends en.Interactive {
         this.headSurprise.set_visible(true);
         this.headTop.set_visible(this.headBot.set_visible(false));
         var eye02: HSprite = this.eye0;
-        eye02.posChanged = true;
         eye02.scaleX *= 3.0;
-        eye02.posChanged = true;
         eye02.scaleY *= 3.0;
         var eye12: HSprite = this.eye1;
-        eye12.posChanged = true;
         eye12.scaleX *= 2.0;
-        eye12.posChanged = true;
         eye12.scaleY *= 2.0;
     }
 
@@ -744,7 +723,7 @@ class CursedChest extends en.Interactive {
         var var195: Float;
         var var205: Float;
         var var216: Float;
-        var get5: tool.Cooldown.CdInst;
+        var get5: tool.Cooldown.ToolCdInst;
         var var264: Float;
         var var30: Bool;
         var top3: HSprite;
@@ -836,9 +815,9 @@ class CursedChest extends en.Interactive {
             }
             var top2: HSprite = this.top;
             top2.posChanged = true;
-            top2.x = this.spr.x;
+            @:bypassAccessor top2.x = this.spr.x;
             top2.posChanged = true;
-            top2.y = this.spr.y - 37.0;
+            @:bypassAccessor top2.y = this.spr.y - 37.0;
             if (!this.cd._hasSetS(1195376640, (0.7 + Math.random() * 0.5), false)) {
                 this.cd._setS(1197473792, (0.1 + Math.random() * 0.19999999999999998), false);
             }
@@ -847,23 +826,23 @@ class CursedChest extends en.Interactive {
                 y2 = top3.y;
                 random2 = Math.random();
                 top3.posChanged = true;
-                top3.y = y2 - random2;
+                @:bypassAccessor top3.y = y2 - random2;
             }
             var headTop2: HSprite = this.headTop;
             var headX: Float = this.get_headX();
             var var385: Float = this.get_headY() + 3.0;
             var var27: Float = Math.sin(pr.Game.ME.ftime * 0.04);
             headTop2.posChanged = true;
-            headTop2.x = headX;
+            @:bypassAccessor headTop2.x = headX;
             headTop2.posChanged = true;
-            headTop2.y = var385 + 2.0 * var27;
+            @:bypassAccessor headTop2.y = var385 + 2.0 * var27;
             var headSurprise2: HSprite = this.headSurprise;
             var var396: Float = this.get_headX() + 2.0;
             var var399: Float = this.get_headY() - 8.0;
             headSurprise2.posChanged = true;
-            headSurprise2.x = var396;
+            @:bypassAccessor headSurprise2.x = var396;
             headSurprise2.posChanged = true;
-            headSurprise2.y = var399;
+            @:bypassAccessor headSurprise2.y = var399;
             this.eye0.set_visible(this.eye1.set_visible(!this.cd.fastCheck.exists(1189085184)));
             if (afraid) {
                 headBot2 = this.headBot;
@@ -871,40 +850,40 @@ class CursedChest extends en.Interactive {
                 var414 = this.get_headY() - 4.0;
                 var27 = Math.cos(pr.Game.ME.ftime * 0.2);
                 headBot2.posChanged = true;
-                headBot2.x = headX2;
+                @:bypassAccessor headBot2.x = headX2;
                 headBot2.posChanged = true;
-                headBot2.y = var414 + 4.0 * var27;
+                @:bypassAccessor headBot2.y = var414 + 4.0 * var27;
                 headBot3 = this.headBot;
                 var432 = 0.93 + 0.07 * Math.cos(pr.Game.ME.ftime * 0.2);
                 headBot3.posChanged = true;
-                headBot3.scaleY = var432;
+                @:bypassAccessor headBot3.scaleY = var432;
             } else {
                 if (this.cd.fastCheck.exists(1189085184)) {
                     headBot4 = this.headBot;
                     headX3 = this.get_headX();
                     headBot4.posChanged = true;
-                    headBot4.x = headX3;
+                    @:bypassAccessor headBot4.x = headX3;
                     headBot5 = this.headBot;
                     var451 = headBot5.y + (this.get_headY() - 16.0 - this.headBot.y) * 0.3;
                     headBot5.posChanged = true;
-                    headBot5.y = var451;
+                    @:bypassAccessor headBot5.y = var451;
                     headBot6 = this.headBot;
                     var462 = 0.97 + 0.03 * Math.sin(pr.Game.ME.ftime * 0.6);
                     headBot6.posChanged = true;
-                    headBot6.scaleY = var462;
+                    @:bypassAccessor headBot6.scaleY = var462;
                 } else {
                     headBot7 = this.headBot;
                     headX4 = this.get_headX();
                     var468 = this.get_headY() - 2.0;
                     var27 = Math.cos(pr.Game.ME.ftime * 0.03);
                     headBot7.posChanged = true;
-                    headBot7.x = headX4;
+                    @:bypassAccessor headBot7.x = headX4;
                     headBot7.posChanged = true;
-                    headBot7.y = var468 + 2.0 * var27;
+                    @:bypassAccessor headBot7.y = var468 + 2.0 * var27;
                     headBot8 = this.headBot;
                     var486 = 0.93 + 0.07 * Math.sin(pr.Game.ME.ftime * 0.045);
                     headBot8.posChanged = true;
-                    headBot8.scaleY = var486;
+                    @:bypassAccessor headBot8.scaleY = var486;
                 }
             }
             var var498: Float = ((h.cx + h.xr) * 24.0 - this.headTop.x) / 40.0;
@@ -913,12 +892,12 @@ class CursedChest extends en.Interactive {
             eye02.posChanged = true;
             var x2: Float = eye02.x;
             var27 = (this.headTop.x - 10.0 + ex - this.eye0.x) * 0.2;
-            eye02.x = x2 + var27;
+            @:bypassAccessor eye02.x = x2 + var27;
             var eye12: HSprite = this.eye1;
             eye12.posChanged = true;
             var x3: Float = eye12.x;
             var27 = (this.headTop.x + 4.0 + ex - this.eye1.x) * 0.2;
-            eye12.x = x3 + var27;
+            @:bypassAccessor eye12.x = x3 + var27;
             if ((h.cy + h.yr) * 24.0 < this.headTop.y - 20.0) {
                 ey = -1;
             } else {
@@ -926,10 +905,10 @@ class CursedChest extends en.Interactive {
             }
             var eye03: HSprite = this.eye0;
             eye03.posChanged = true;
-            eye03.y = this.headTop.y - 18.0 + ey;
+            @:bypassAccessor eye03.y = this.headTop.y - 18.0 + ey;
             var eye13: HSprite = this.eye1;
             eye13.posChanged = true;
-            eye13.y = this.eye0.y;
+            @:bypassAccessor eye13.y = this.eye0.y;
             var47 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             if (var47 && afraid && !this.cd._hasSetS(140509184, (0.1 + Math.random() * 0.19999999999999998), false)) {
                 if (!this.cd._hasSetS(1199570944, (0.2 + Math.random() * 0.39999999999999997), false)) {
@@ -942,54 +921,54 @@ class CursedChest extends en.Interactive {
                 oy = Math.random() * (Std.random(2) * 2 - 1);
                 spr2 = this.spr;
                 spr2.posChanged = true;
-                spr2.x += ox;
+                @:bypassAccessor spr2.x += ox;
                 spr3 = this.spr;
                 spr3.posChanged = true;
-                spr3.y += oy;
+                @:bypassAccessor spr3.y += oy;
                 top4 = this.top;
                 top4.posChanged = true;
-                top4.x += ox;
+                @:bypassAccessor top4.x += ox;
                 top5 = this.top;
                 top5.posChanged = true;
-                top5.y += oy;
+                @:bypassAccessor top5.y += oy;
                 eye04 = this.eye0;
                 eye04.posChanged = true;
-                eye04.x += ox;
+                @:bypassAccessor eye04.x += ox;
                 eye05 = this.eye0;
                 eye05.posChanged = true;
-                eye05.y += oy;
+                @:bypassAccessor eye05.y += oy;
                 eye14 = this.eye1;
                 eye14.posChanged = true;
-                eye14.x += ox;
+                @:bypassAccessor eye14.x += ox;
                 eye15 = this.eye1;
                 eye15.posChanged = true;
-                eye15.y += oy;
+                @:bypassAccessor eye15.y += oy;
                 headTop3 = this.headTop;
                 headTop3.posChanged = true;
-                headTop3.x += ox;
+                @:bypassAccessor headTop3.x += ox;
                 headTop4 = this.headTop;
                 headTop4.posChanged = true;
-                headTop4.y += oy;
+                @:bypassAccessor headTop4.y += oy;
                 headBot9 = this.headBot;
                 headBot9.posChanged = true;
-                headBot9.x += ox;
+                @:bypassAccessor headBot9.x += ox;
                 headBot10 = this.headBot;
                 headBot10.posChanged = true;
-                headBot10.y += oy;
+                @:bypassAccessor headBot10.y += oy;
             }
         }
         var chainLeft2: HSprite = this.chainLeft;
         chainLeft2.posChanged = true;
-        chainLeft2.scaleX = 1.0 - (this.originX - (this.cx + this.xr) * 24.0) * 0.02;
+        @:bypassAccessor chainLeft2.scaleX = 1.0 - (this.originX - (this.cx + this.xr) * 24.0) * 0.02;
         var chainLeft3: HSprite = this.chainLeft;
         chainLeft3.posChanged = true;
-        chainLeft3.scaleY = (1.0 + (this.originY - (this.cy + this.yr) * 24.0) * 0.02) * (1.0 - this.chainFall);
+        @:bypassAccessor chainLeft3.scaleY = (1.0 + (this.originY - (this.cy + this.yr) * 24.0) * 0.02) * (1.0 - this.chainFall);
         var chainRight2: HSprite = this.chainRight;
         chainRight2.posChanged = true;
-        chainRight2.scaleX = 1.0 + (this.originX - (this.cx + this.xr) * 24.0) * 0.02;
+        @:bypassAccessor chainRight2.scaleX = 1.0 + (this.originX - (this.cx + this.xr) * 24.0) * 0.02;
         var chainRight3: HSprite = this.chainRight;
         chainRight3.posChanged = true;
-        chainRight3.scaleY = (1.0 + (this.originY - (this.cy + this.yr) * 24.0) * 0.02) * (1.0 - this.chainFall);
+        @:bypassAccessor chainRight3.scaleY = (1.0 + (this.originY - (this.cy + this.yr) * 24.0) * 0.02) * (1.0 - this.chainFall);
         if (!this.isOpen) {
             var ctlRays = this.godRays; ctlRays.a = 0.8 + 0.2 * Math.cos(pr.Game.ME.ftime * 0.03);
         } else {
@@ -1009,7 +988,7 @@ class CursedChest extends en.Interactive {
         if (this.onDirChange != null && this.dir != rtDirection) {
             this.onDirChange(rtDirection);
         }
-        this.dir = rtDirection;
+        @:bypassAccessor this.dir = rtDirection;
         super.fixedUpdate();
         var var20: Bool;
         if (!this.cd.fastCheck.exists(914358272)) {
@@ -2350,7 +2329,7 @@ class CursedChest extends en.Interactive {
                     cd4 = this.cd;
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    var get4: tool.Cooldown.CdInst;
+                    var get4: tool.Cooldown.ToolCdInst;
                     get4 = this.cd.fastCheck.get(226492416);
                     var var2232: Float = (get4 == null ? 0.0 : get4.frames);
                     cd4._setF(226492416, var2232 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
@@ -2373,7 +2352,7 @@ class CursedChest extends en.Interactive {
                     cd4 = this.cd;
                     var cd5: tool.Cooldown;
                     cd5 = this.cd;
-                    var get4: tool.Cooldown.CdInst;
+                    var get4: tool.Cooldown.ToolCdInst;
                     get4 = this.cd.fastCheck.get(226492416);
                     var var100: Float = (get4 == null ? 0.0 : get4.frames);
                     cd4._setF(226492416, var100 / this.cd.baseFps * 0.7 * cd5.baseFps, false);
@@ -2388,246 +2367,4 @@ class CursedChest extends en.Interactive {
         return en.inter.CursedChest.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.CursedChest.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isOpen ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        __ctx.addKnownRef(this.opener);
-        var contents2: Array<tool.InventItem> = cast this.contents;
-        if (contents2 == null) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 0;
-        } else {
-            var var35: Int = contents2.length + 1;
-            if (var35 >= 0 && var35 < 128) {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = var35;
-            } else {
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                var b5: hl.Bytes;
-                b5 = (@:privateAccess out5.b);
-                var pos5: Int;
-                pos5 = (@:privateAccess out5.pos);
-                @:privateAccess out5.pos = pos5 + 1;
-                b5[pos5] = 128;
-                var out6: haxe.io.BytesBuffer;
-                out6 = __ctx.out;
-                if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-                    (@:privateAccess out6.__expand(0));
-                }
-                (@:privateAccess out6.b).setI32((@:privateAccess out6.pos), var35);
-                @:privateAccess out6.pos += 4;
-            }
-            for (var14 in contents2) {
-                __ctx.addKnownRef(var14);
-            }
-        }
-        var popDir2: Int = this.popDir;
-        if (popDir2 >= 0 && popDir2 < 128) {
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out7.b);
-            var pos6: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos6 + 1;
-            b6[pos6] = popDir2;
-        } else {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out8.b);
-            var pos7: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos7 + 1;
-            b7[pos7] = 128;
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                (@:privateAccess out9.__expand(0));
-            }
-            (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), popDir2);
-            @:privateAccess out9.pos += 4;
-        }
-        var popIdx2: Int = this.popIdx;
-        if (popIdx2 >= 0 && popIdx2 < 128) {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out10.b);
-            var pos8: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos8 + 1;
-            b8[pos8] = popIdx2;
-        } else {
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                (@:privateAccess out11.__expand(0));
-            }
-            var b9: hl.Bytes = (@:privateAccess out11.b);
-            var pos9: Int = (@:privateAccess out11.pos);
-            @:privateAccess out11.pos = pos9 + 1;
-            b9[pos9] = 128;
-            var out12: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-                (@:privateAccess out12.__expand(0));
-            }
-            (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), popIdx2);
-            @:privateAccess out12.pos += 4;
-        }
-        var originX2: Float = this.originX;
-        var out13: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out13.size) < (@:privateAccess out13.pos) + 4) {
-            (@:privateAccess out13.__expand(0));
-        }
-        if ((@:privateAccess out13.pos) & 3 == 0) {
-            (@:privateAccess out13.b).setF32((@:privateAccess out13.pos), originX2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, originX2);
-            ((@:privateAccess out13.b)).blit((@:privateAccess out13.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out13.pos += 4;
-        var originY2: Float = this.originY;
-        var out14: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out14.size) < (@:privateAccess out14.pos) + 4) {
-            (@:privateAccess out14.__expand(0));
-        }
-        if ((@:privateAccess out14.pos) & 3 == 0) {
-            (@:privateAccess out14.b).setF32((@:privateAccess out14.pos), originY2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, originY2);
-            ((@:privateAccess out14.b)).blit((@:privateAccess out14.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out14.pos += 4;
-        var chainFall2: Float = this.chainFall;
-        var out15: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
-            (@:privateAccess out15.__expand(0));
-        }
-        if ((@:privateAccess out15.pos) & 3 == 0) {
-            (@:privateAccess out15.b).setF32((@:privateAccess out15.pos), chainFall2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, chainFall2);
-            ((@:privateAccess out15.b)).blit((@:privateAccess out15.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out15.pos += 4;
-        var var209: Int = (this.isFocused ? 1 : 0);
-        var out16: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-            (@:privateAccess out16.__expand(0));
-        }
-        var b10: hl.Bytes = (@:privateAccess out16.b);
-        var pos10: Int = (@:privateAccess out16.pos);
-        @:privateAccess out16.pos = pos10 + 1;
-        b10[pos10] = var209;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isOpen");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("opener");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.Hero"));
-        schema.fieldsNames.push("contents");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PArray((hxbit.PropTypeDesc.PSerializable("tool.InventItem") : Dynamic)));
-        schema.fieldsNames.push("popDir");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("popIdx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("originX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("originY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("chainFall");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("isFocused");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.CursedChest.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.isOpen = false;
-        this.chainFall = 0.0;
-        this.talkId = 0;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isOpen = __ctx.input.get(__ctx.inPos++) != 0;
-        this.opener = (cast __ctx.getRef(en.Hero, en.Hero.__clid) : en.Hero);
-        var var33: Int = __ctx.input.get(__ctx.inPos++);
-        if (var33 == 128) {
-            var33 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var13: Array<tool.InventItem>;
-        if (var33 == 0) {
-            var13 = null;
-        } else {
-            var13 = ([] : Array<tool.InventItem>);
-            var var44: Int = var33 - 1;
-            for (var16 in 0...var44) {
-                var e0: tool.InventItem;
-                e0 = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-                var13[var16] = e0;
-            }
-        }
-        this.contents = var13;
-        var var51: Int = __ctx.input.get(__ctx.inPos++);
-        if (var51 == 128) {
-            var51 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.popDir = var51;
-        var var63: Int = __ctx.input.get(__ctx.inPos++);
-        if (var63 == 128) {
-            var63 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.popIdx = var63;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.originX = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.originY = float2;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.chainFall = float3;
-        this.isFocused = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

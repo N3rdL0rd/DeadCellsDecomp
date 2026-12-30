@@ -9,7 +9,7 @@ class ParallaxBatch extends HSpriteBatch {
     public var vwid: Float;
     public var vhei: Float;
 
-    public function new(tile: h2d.Tile, bounds: h2d.col.Bounds, viewport: Viewport, p: h2d.Object<Dynamic>) {
+    public function new(tile: h2d.Tile, bounds: h2d.col.Bounds, viewport: Viewport, p: h2d.Object) {
         super(tile, p);
         this.bounds = bounds;
         this.view = viewport;

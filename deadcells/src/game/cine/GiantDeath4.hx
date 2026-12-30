@@ -34,7 +34,7 @@ class GiantDeath4 extends GameCinematic {
         var heroTarget: Float = (this.boss.combatZoneCXMin + 4.25) * 24.0;
         var groundY: Float = (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24;
         var get2: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var bossSpr2: h2d.Object<Dynamic> = this.boss.spr;
+        var bossSpr2: h2d.Object = this.boss.spr;
         var hSprite: HSprite = new HSprite(get2, "explosionHead", 0);
         if (bossSpr2 != null) {
             bossSpr2.addChild(hSprite);
@@ -55,7 +55,7 @@ class GiantDeath4 extends GameCinematic {
         bossHeadFxPivot.usingFactor = true;
         bossHeadFxPivot.isUndefined = false;
         var get3: SpriteLib = Assets.lib.get("atlas/giant.atlas");
-        var bossJaws: h2d.Object<Dynamic> = this.boss.jaws;
+        var bossJaws: h2d.Object = this.boss.jaws;
         var hSprite2: HSprite = new HSprite(get3, "explosionMouth", 0);
         if (bossJaws != null) {
             bossJaws.addChild(hSprite2);
@@ -75,7 +75,7 @@ class GiantDeath4 extends GameCinematic {
         bossJawsFxPivot.centerFactorY = this.boss.jaws.pivot.centerFactorY;
         bossJawsFxPivot.usingFactor = true;
         bossJawsFxPivot.isUndefined = false;
-        var bossSpr3: h2d.Object<Dynamic> = this.boss.spr;
+        var bossSpr3: h2d.Object = this.boss.spr;
         var hSprite3: HSprite = new HSprite(Assets.fx, "fxGlowWhite", 0);
         if (bossSpr3 != null) {
             bossSpr3.addChild(hSprite3);
@@ -96,7 +96,6 @@ class GiantDeath4 extends GameCinematic {
         bossGlobalFxPivot.isUndefined = false;
         this.bossGlobalFx.blendMode = h2d.BlendMode.Add;
         var bossGlobalFx2: HSprite = this.bossGlobalFx;
-        bossGlobalFx2.posChanged = true;
         bossGlobalFx2.y = -24.0;
         var var37: Null<Float> = 1.0;
         if (var37 == null) {
@@ -547,7 +546,6 @@ class GiantDeath4 extends GameCinematic {
         var var4: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0BossGlobalFx: HSprite = this.bossGlobalFx;
-        arg0BossGlobalFx.posChanged = true;
         arg0BossGlobalFx.scaleX = cast(_setV, Float);
         };
         var6 = var5;
@@ -560,7 +558,6 @@ class GiantDeath4 extends GameCinematic {
         var var4: (Void -> Float) = (boss3 == null ? null : () -> cast(boss3(), Float));
         var var5: ((Dynamic) -> Void) = function(_setV: Dynamic) {
         var arg0BossGlobalFx: HSprite = this.bossGlobalFx;
-        arg0BossGlobalFx.posChanged = true;
         arg0BossGlobalFx.scaleY = cast(_setV, Float);
         };
         var6 = var5;

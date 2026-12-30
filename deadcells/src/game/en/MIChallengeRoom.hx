@@ -6,19 +6,15 @@ import level.Room;
 import ui.HUD;
 
 class MIChallengeRoom extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.MIChallengeRoom);
-    public static var __eclids: Array<Int> = [37352, 38538];
+    @:generated public static var __eclids: Array<Int> = [37352, 38538];
 
     public var hero: en.Hero;
-    public var respawnSpot: tool.CPoint;
-    public var active: Bool;
-    public var retryCount: Int;
-    public var mainDoor: en.inter.door.BossDoor;
+    @:s public var respawnSpot: tool.CPoint;
+    @:s public var active: Bool = false;
+    @:s public var retryCount: Int = 0;
+    @:s public var mainDoor: en.inter.door.BossDoor = null;
 
     public function new(lvl: pr.Level, cx: Int, cy: Int, hero: en.Hero) {
-        this.mainDoor = null;
-        this.retryCount = 0;
-        this.active = false;
         super(lvl, cx, cy);
         this.collisionMode = CollisionMode.None;
         this.hero = hero;
@@ -204,7 +200,7 @@ class MIChallengeRoom extends Entity {
                     if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
                         arg0Hero.onDirChange(1);
                     }
-                    arg0Hero.dir = 1;
+                    @:bypassAccessor arg0Hero.dir = 1;
                 }, 0, null);
                 gc.cm.__add(function() { this.openDoor(); }, 0, null);
                 gc.cm.__add(function() {}, 200, null);
@@ -230,7 +226,7 @@ class MIChallengeRoom extends Entity {
                     if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
                         arg0Hero.onDirChange(1);
                     }
-                    arg0Hero.dir = 1;
+                    @:bypassAccessor arg0Hero.dir = 1;
                 }, 0, null);
                 gc1.cm.__add(function() { this.hero.spr.get_anim().play("fuckOff", null, null).stopOnLastFrame(); }, 0, null);
                 gc1.cm.__add(function() {}, 1500, null);
@@ -243,85 +239,6 @@ class MIChallengeRoom extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-    }
-
-    public override function getCLID(): Int {
-        return en.MIChallengeRoom.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.respawnSpot);
-        var var5: Int = (this.active ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var5;
-        var retryCount2: Int = this.retryCount;
-        if (retryCount2 >= 0 && retryCount2 < 128) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = retryCount2;
-        } else {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out4.b);
-            var pos4: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos4 + 1;
-            b4[pos4] = 128;
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                (@:privateAccess out5.__expand(0));
-            }
-            (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), retryCount2);
-            @:privateAccess out5.pos += 4;
-        }
-        __ctx.addKnownRef(this.mainDoor);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("respawnSpot");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.CPoint"));
-        schema.fieldsNames.push("active");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("retryCount");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("mainDoor");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("en.inter.door.BossDoor"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.MIChallengeRoom.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.active = false;
-        this.retryCount = 0;
-        this.mainDoor = null;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.respawnSpot = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        this.active = __ctx.input.get(__ctx.inPos++) != 0;
-        var var23: Int = __ctx.input.get(__ctx.inPos++);
-        if (var23 == 128) {
-            var23 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.retryCount = var23;
-        this.mainDoor = (cast __ctx.getRef(en.inter.door.BossDoor, en.inter.door.BossDoor.__clid) : en.inter.door.BossDoor);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

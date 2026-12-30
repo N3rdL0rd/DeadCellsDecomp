@@ -13,8 +13,6 @@ import tool.Cooldown.__ClosureCtx_10465;
 import tool.Cooldown.__ClosureCtx_10467;
 class ScoringDoor extends en.Interactive {
     public static var __eclids: Array<Int> = [50700, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.ScoringDoor);
-
     public var glowDoor: HSprite;
     public var leftTriangle: HSprite;
     public var rightTriangle: HSprite;
@@ -24,14 +22,11 @@ class ScoringDoor extends en.Interactive {
     public var circleClock: HSprite;
     public var minutesClock: HSprite;
     public var hourClock: HSprite;
-    public var offsetDoorGlowAlpha: Float;
-    public var speedClock: Int;
-    public var isOpening: Bool;
+    public var offsetDoorGlowAlpha: Float = 0.3;
+    public var speedClock: Int = 2;
+    @:s public var isOpening: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.isOpening = false;
-        this.speedClock = 2;
-        this.offsetDoorGlowAlpha = 0.3;
         super(lvl, x, y);
         this.xr = 0.5;
         this.hei = 96.0;
@@ -46,7 +41,7 @@ class ScoringDoor extends en.Interactive {
     }
 
     public function drawDoor(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         var var2: Null<Float> = 0.5;
         var var5: Null<Float> = cast 1;
@@ -94,10 +89,8 @@ class ScoringDoor extends en.Interactive {
         super.setGlowColor(296110, null, null, this.bg);
         this._level.scroller.addChildAt(this.bg, this.curLayer - 1);
         var bg2: HSprite = this.bg;
-        bg2.posChanged = true;
         bg2.scaleX = 4.5;
         var bg3: HSprite = this.bg;
-        bg3.posChanged = true;
         bg3.scaleY = 4.6;
         var var107: Null<Int> = 0;
         var var109: Null<Float> = cast 0;
@@ -177,10 +170,8 @@ class ScoringDoor extends en.Interactive {
         }
         this.leftTriangle = hSprite5;
         var leftTriangle2: HSprite = this.leftTriangle;
-        leftTriangle2.posChanged = true;
         leftTriangle2.scaleX = 2.0;
         var leftTriangle3: HSprite = this.leftTriangle;
-        leftTriangle3.posChanged = true;
         leftTriangle3.scaleY = 0.0;
         super.setGlowColor(296110, null, null, this.leftTriangle);
         this.rightDoor.addChild(this.leftTriangle);
@@ -210,10 +201,8 @@ class ScoringDoor extends en.Interactive {
         }
         this.rightTriangle = hSprite6;
         var rightTriangle2: HSprite = this.rightTriangle;
-        rightTriangle2.posChanged = true;
         rightTriangle2.scaleX = -2.0;
         var rightTriangle3: HSprite = this.rightTriangle;
-        rightTriangle3.posChanged = true;
         rightTriangle3.scaleY = 0.0;
         super.setGlowColor(296110, null, null, this.rightTriangle);
         this.leftDoor.addChild(this.rightTriangle);
@@ -326,7 +315,7 @@ class ScoringDoor extends en.Interactive {
         var var6: User;
         var byCd: tool.Cooldown;
         var byCd2: tool.Cooldown;
-        var get2: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
         super.onActivate(by, longPress);
         if (this._level == null) {
             var6 = null;
@@ -391,7 +380,6 @@ class ScoringDoor extends en.Interactive {
         var arg0Tw: Tweenie = this.tw;
         var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.leftTriangle.scaleY; }, function(_setV: Dynamic) {
         var arg0LeftTriangle: HSprite = this.leftTriangle;
-        arg0LeftTriangle.posChanged = true;
         arg0LeftTriangle.scaleY = cast(_setV, Float);
         }, null, 1.5, TType.TBurnOut, 500.0);
     }, 0, null);
@@ -400,7 +388,6 @@ class ScoringDoor extends en.Interactive {
         var arg0Tw: Tweenie = this.tw;
         var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.rightTriangle.scaleY; }, function(_setV: Dynamic) {
         var arg0RightTriangle: HSprite = this.rightTriangle;
-        arg0RightTriangle.posChanged = true;
         arg0RightTriangle.scaleY = cast(_setV, Float);
         }, null, 1.5, TType.TBurnOut, 500.0);
     }, 0, null);
@@ -409,7 +396,6 @@ class ScoringDoor extends en.Interactive {
         var arg0Tw: Tweenie = this.tw;
         var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.rightDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0RightDoor: HSprite = this.rightDoor;
-        arg0RightDoor.posChanged = true;
         arg0RightDoor.scaleX = cast(_setV, Float);
         }, null, 0.5, TType.TBurnOut, 500.0);
     }, 0, null);
@@ -422,7 +408,6 @@ class ScoringDoor extends en.Interactive {
 
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.leftDoor.scaleX; }, function(this_: Dynamic) {
             var leftDoor2: HSprite = this.leftDoor;
-            leftDoor2.posChanged = true;
             leftDoor2.scaleX = cast(this_, Float);
         }, null, 0.5, TType.TBurnOut, 500.0);
             _tween.end(() -> gc.cm.signal("endOpening"));
@@ -449,7 +434,6 @@ class ScoringDoor extends en.Interactive {
         var arg0Tw: Tweenie = this.tw;
         var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.leftTriangle.scaleY; }, function(_setV: Dynamic) {
         var arg0LeftTriangle: HSprite = this.leftTriangle;
-        arg0LeftTriangle.posChanged = true;
         arg0LeftTriangle.scaleY = cast(_setV, Float);
         }, null, 0.0, TType.TBurnOut, 500.0);
     }, 0, null);
@@ -458,7 +442,6 @@ class ScoringDoor extends en.Interactive {
         var arg0Tw: Tweenie = this.tw;
         var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.rightTriangle.scaleY; }, function(_setV: Dynamic) {
         var arg0RightTriangle: HSprite = this.rightTriangle;
-        arg0RightTriangle.posChanged = true;
         arg0RightTriangle.scaleY = cast(_setV, Float);
         }, null, 0.0, TType.TBurnOut, 500.0);
     }, 0, null);
@@ -467,7 +450,6 @@ class ScoringDoor extends en.Interactive {
         var arg0Tw: Tweenie = this.tw;
         var _tween:Tween = arg0Tw.create_(function():Dynamic { return this.rightDoor.scaleX; }, function(_setV: Dynamic) {
         var arg0RightDoor: HSprite = this.rightDoor;
-        arg0RightDoor.posChanged = true;
         arg0RightDoor.scaleX = cast(_setV, Float);
         }, null, 1.0, TType.TBurnOut, 500.0);
     }, 0, null);
@@ -475,7 +457,6 @@ class ScoringDoor extends en.Interactive {
             var tw2: Tweenie = this.tw;
             var _tween: Tween = tw2.create_(function():Dynamic { return this.leftDoor.scaleX; }, function(this_: Dynamic) {
             var leftDoor2: HSprite = this.leftDoor;
-            leftDoor2.posChanged = true;
             leftDoor2.scaleX = cast(this_, Float);
         }, null, 1.0, TType.TBurnOut, 500.0);
             _tween.end(() -> gc.cm.signal("endOpening"));
@@ -532,7 +513,7 @@ class ScoringDoor extends en.Interactive {
         } else {
             var5 = (this.cx + this.xr) * 24.0;
         }
-        glowDoor2.x = var5;
+        @:bypassAccessor glowDoor2.x = var5;
         glowDoor2.posChanged = true;
         var var36: Float;
         if (this.spr != null) {
@@ -540,7 +521,7 @@ class ScoringDoor extends en.Interactive {
         } else {
             var36 = (this.cy + this.yr) * 24.0;
         }
-        glowDoor2.y = var36;
+        @:bypassAccessor glowDoor2.y = var36;
         if (!this.isOpening) {
             var var45: Float = 1.0 - this.offsetDoorGlowAlpha;
             var var51: Float = Math.cos(Std.int(pr.Game.ME.ftime) / 20.0) * this.offsetDoorGlowAlpha;
@@ -548,9 +529,9 @@ class ScoringDoor extends en.Interactive {
         }
         var bg2: libs.heaps.slib.HSprite = this.bg;
         bg2.posChanged = true;
-        bg2.x = this.spr.x - this.bg.scaleX * 0.5 * 24.0;
+        @:bypassAccessor bg2.x = this.spr.x - this.bg.scaleX * 0.5 * 24.0;
         bg2.posChanged = true;
-        bg2.y = this.spr.y - this.bg.scaleY * 24.0;
+        @:bypassAccessor bg2.y = this.spr.y - this.bg.scaleY * 24.0;
         var leftTriangle2: libs.heaps.slib.HSprite = this.leftTriangle;
         var rightDoor2: libs.heaps.slib.HSprite = this.rightDoor;
         var var20: h2d.col.IPoint;
@@ -565,14 +546,14 @@ class ScoringDoor extends en.Interactive {
             var20 = new h2d.col.IPoint();
             var pivot2: libs.heaps.slib.SpritePivot = rightDoor2.pivot;
             if (!pivot2.isUndefined && !pivot2.usingFactor) {
-                var20.x = -Std.int(rightDoor2.pivot.coordX + realX2);
-                var20.y = -Std.int(rightDoor2.pivot.coordY + realY2);
+                @:bypassAccessor var20.x = -Std.int(rightDoor2.pivot.coordX + realX2);
+                @:bypassAccessor var20.y = -Std.int(rightDoor2.pivot.coordY + realY2);
             } else {
                 var pivot3: libs.heaps.slib.SpritePivot;
                 pivot3 = rightDoor2.pivot;
                 if (!pivot3.isUndefined && pivot3.usingFactor) {
-                    var20.x = -Std.int(realWid2 * rightDoor2.pivot.centerFactorX + realX2);
-                    var20.y = -Std.int(realHei2 * rightDoor2.pivot.centerFactorY + realY2);
+                    @:bypassAccessor var20.x = -Std.int(realWid2 * rightDoor2.pivot.centerFactorX + realX2);
+                    @:bypassAccessor var20.y = -Std.int(realHei2 * rightDoor2.pivot.centerFactorY + realY2);
                 }
             }
         } else {
@@ -581,14 +562,14 @@ class ScoringDoor extends en.Interactive {
             var20 = new h2d.col.IPoint();
             var pivot4: libs.heaps.slib.SpritePivot = rightDoor2.pivot;
             if (!pivot4.isUndefined && !pivot4.usingFactor) {
-                var20.x = -Std.int(rightDoor2.pivot.coordX);
-                var20.y = -Std.int(rightDoor2.pivot.coordY);
+                @:bypassAccessor var20.x = -Std.int(rightDoor2.pivot.coordX);
+                @:bypassAccessor var20.y = -Std.int(rightDoor2.pivot.coordY);
             } else {
                 var pivot5: libs.heaps.slib.SpritePivot;
                 pivot5 = rightDoor2.pivot;
                 if (!pivot5.isUndefined && pivot5.usingFactor) {
-                    var20.x = -Std.int(rawTileWidth * rightDoor2.pivot.centerFactorX);
-                    var20.y = -Std.int(rawTileHeight * rightDoor2.pivot.centerFactorY);
+                    @:bypassAccessor var20.x = -Std.int(rawTileWidth * rightDoor2.pivot.centerFactorX);
+                    @:bypassAccessor var20.y = -Std.int(rawTileHeight * rightDoor2.pivot.centerFactorY);
                 }
             }
         }
@@ -608,14 +589,14 @@ class ScoringDoor extends en.Interactive {
             var174 = new h2d.col.IPoint();
             var pivot6: libs.heaps.slib.SpritePivot = rightDoor3.pivot;
             if (!pivot6.isUndefined && !pivot6.usingFactor) {
-                var174.x = -Std.int(rightDoor3.pivot.coordX + realX3);
-                var174.y = -Std.int(rightDoor3.pivot.coordY + realY3);
+                @:bypassAccessor var174.x = -Std.int(rightDoor3.pivot.coordX + realX3);
+                @:bypassAccessor var174.y = -Std.int(rightDoor3.pivot.coordY + realY3);
             } else {
                 var pivot7: libs.heaps.slib.SpritePivot;
                 pivot7 = rightDoor3.pivot;
                 if (!pivot7.isUndefined && pivot7.usingFactor) {
-                    var174.x = -Std.int(realWid3 * rightDoor3.pivot.centerFactorX + realX3);
-                    var174.y = -Std.int(realHei3 * rightDoor3.pivot.centerFactorY + realY3);
+                    @:bypassAccessor var174.x = -Std.int(realWid3 * rightDoor3.pivot.centerFactorX + realX3);
+                    @:bypassAccessor var174.y = -Std.int(realHei3 * rightDoor3.pivot.centerFactorY + realY3);
                 }
             }
         } else {
@@ -624,23 +605,23 @@ class ScoringDoor extends en.Interactive {
             var174 = new h2d.col.IPoint();
             var pivot8: libs.heaps.slib.SpritePivot = rightDoor3.pivot;
             if (!pivot8.isUndefined && !pivot8.usingFactor) {
-                var174.x = -Std.int(rightDoor3.pivot.coordX);
-                var174.y = -Std.int(rightDoor3.pivot.coordY);
+                @:bypassAccessor var174.x = -Std.int(rightDoor3.pivot.coordX);
+                @:bypassAccessor var174.y = -Std.int(rightDoor3.pivot.coordY);
             } else {
                 var pivot9: libs.heaps.slib.SpritePivot;
                 pivot9 = rightDoor3.pivot;
                 if (!pivot9.isUndefined && pivot9.usingFactor) {
-                    var174.x = -Std.int(rawTileWidth2 * rightDoor3.pivot.centerFactorX);
-                    var174.y = -Std.int(rawTileHeight2 * rightDoor3.pivot.centerFactorY);
+                    @:bypassAccessor var174.x = -Std.int(rawTileWidth2 * rightDoor3.pivot.centerFactorX);
+                    @:bypassAccessor var174.y = -Std.int(rawTileHeight2 * rightDoor3.pivot.centerFactorY);
                 }
             }
         }
         rightDoor3.rawTile.dx = var174.x;
         rightDoor3.rawTile.dy = var174.y;
         leftTriangle2.posChanged = true;
-        leftTriangle2.x = var153;
+        @:bypassAccessor leftTriangle2.x = var153;
         leftTriangle2.posChanged = true;
-        leftTriangle2.y = -rightDoor3.rawTile.height;
+        @:bypassAccessor leftTriangle2.y = -rightDoor3.rawTile.height;
         var rightTriangle2: libs.heaps.slib.HSprite = this.rightTriangle;
         var rightDoor4: libs.heaps.slib.HSprite = this.rightDoor;
         var var267: h2d.col.IPoint;
@@ -655,14 +636,14 @@ class ScoringDoor extends en.Interactive {
             var267 = new h2d.col.IPoint();
             var pivot10: libs.heaps.slib.SpritePivot = rightDoor4.pivot;
             if (!pivot10.isUndefined && !pivot10.usingFactor) {
-                var267.x = -Std.int(rightDoor4.pivot.coordX + realX4);
-                var267.y = -Std.int(rightDoor4.pivot.coordY + realY4);
+                @:bypassAccessor var267.x = -Std.int(rightDoor4.pivot.coordX + realX4);
+                @:bypassAccessor var267.y = -Std.int(rightDoor4.pivot.coordY + realY4);
             } else {
                 var pivot11: libs.heaps.slib.SpritePivot;
                 pivot11 = rightDoor4.pivot;
                 if (!pivot11.isUndefined && pivot11.usingFactor) {
-                    var267.x = -Std.int(realWid4 * rightDoor4.pivot.centerFactorX + realX4);
-                    var267.y = -Std.int(realHei4 * rightDoor4.pivot.centerFactorY + realY4);
+                    @:bypassAccessor var267.x = -Std.int(realWid4 * rightDoor4.pivot.centerFactorX + realX4);
+                    @:bypassAccessor var267.y = -Std.int(realHei4 * rightDoor4.pivot.centerFactorY + realY4);
                 }
             }
         } else {
@@ -671,14 +652,14 @@ class ScoringDoor extends en.Interactive {
             var267 = new h2d.col.IPoint();
             var pivot12: libs.heaps.slib.SpritePivot = rightDoor4.pivot;
             if (!pivot12.isUndefined && !pivot12.usingFactor) {
-                var267.x = -Std.int(rightDoor4.pivot.coordX);
-                var267.y = -Std.int(rightDoor4.pivot.coordY);
+                @:bypassAccessor var267.x = -Std.int(rightDoor4.pivot.coordX);
+                @:bypassAccessor var267.y = -Std.int(rightDoor4.pivot.coordY);
             } else {
                 var pivot13: libs.heaps.slib.SpritePivot;
                 pivot13 = rightDoor4.pivot;
                 if (!pivot13.isUndefined && pivot13.usingFactor) {
-                    var267.x = -Std.int(rawTileWidth3 * rightDoor4.pivot.centerFactorX);
-                    var267.y = -Std.int(rawTileHeight3 * rightDoor4.pivot.centerFactorY);
+                    @:bypassAccessor var267.x = -Std.int(rawTileWidth3 * rightDoor4.pivot.centerFactorX);
+                    @:bypassAccessor var267.y = -Std.int(rawTileHeight3 * rightDoor4.pivot.centerFactorY);
                 }
             }
         }
@@ -698,14 +679,14 @@ class ScoringDoor extends en.Interactive {
             var359 = new h2d.col.IPoint();
             var pivot14: libs.heaps.slib.SpritePivot = rightDoor5.pivot;
             if (!pivot14.isUndefined && !pivot14.usingFactor) {
-                var359.x = -Std.int(rightDoor5.pivot.coordX + realX5);
-                var359.y = -Std.int(rightDoor5.pivot.coordY + realY5);
+                @:bypassAccessor var359.x = -Std.int(rightDoor5.pivot.coordX + realX5);
+                @:bypassAccessor var359.y = -Std.int(rightDoor5.pivot.coordY + realY5);
             } else {
                 var pivot15: libs.heaps.slib.SpritePivot;
                 pivot15 = rightDoor5.pivot;
                 if (!pivot15.isUndefined && pivot15.usingFactor) {
-                    var359.x = -Std.int(realWid5 * rightDoor5.pivot.centerFactorX + realX5);
-                    var359.y = -Std.int(realHei5 * rightDoor5.pivot.centerFactorY + realY5);
+                    @:bypassAccessor var359.x = -Std.int(realWid5 * rightDoor5.pivot.centerFactorX + realX5);
+                    @:bypassAccessor var359.y = -Std.int(realHei5 * rightDoor5.pivot.centerFactorY + realY5);
                 }
             }
         } else {
@@ -714,23 +695,23 @@ class ScoringDoor extends en.Interactive {
             var359 = new h2d.col.IPoint();
             var pivot16: libs.heaps.slib.SpritePivot = rightDoor5.pivot;
             if (!pivot16.isUndefined && !pivot16.usingFactor) {
-                var359.x = -Std.int(rightDoor5.pivot.coordX);
-                var359.y = -Std.int(rightDoor5.pivot.coordY);
+                @:bypassAccessor var359.x = -Std.int(rightDoor5.pivot.coordX);
+                @:bypassAccessor var359.y = -Std.int(rightDoor5.pivot.coordY);
             } else {
                 var pivot17: libs.heaps.slib.SpritePivot;
                 pivot17 = rightDoor5.pivot;
                 if (!pivot17.isUndefined && pivot17.usingFactor) {
-                    var359.x = -Std.int(rawTileWidth4 * rightDoor5.pivot.centerFactorX);
-                    var359.y = -Std.int(rawTileHeight4 * rightDoor5.pivot.centerFactorY);
+                    @:bypassAccessor var359.x = -Std.int(rawTileWidth4 * rightDoor5.pivot.centerFactorX);
+                    @:bypassAccessor var359.y = -Std.int(rawTileHeight4 * rightDoor5.pivot.centerFactorY);
                 }
             }
         }
         rightDoor5.rawTile.dx = var359.x;
         rightDoor5.rawTile.dy = var359.y;
         rightTriangle2.posChanged = true;
-        rightTriangle2.x = var338;
+        @:bypassAccessor rightTriangle2.x = var338;
         rightTriangle2.posChanged = true;
-        rightTriangle2.y = -rightDoor5.rawTile.height;
+        @:bypassAccessor rightTriangle2.y = -rightDoor5.rawTile.height;
         var leftDoor2: libs.heaps.slib.HSprite = this.leftDoor;
         var var435: Float;
         if (this.spr != null) {
@@ -751,14 +732,14 @@ class ScoringDoor extends en.Interactive {
             var461 = new h2d.col.IPoint();
             var pivot18: libs.heaps.slib.SpritePivot = leftDoor3.pivot;
             if (!pivot18.isUndefined && !pivot18.usingFactor) {
-                var461.x = -Std.int(leftDoor3.pivot.coordX + realX6);
-                var461.y = -Std.int(leftDoor3.pivot.coordY + realY6);
+                @:bypassAccessor var461.x = -Std.int(leftDoor3.pivot.coordX + realX6);
+                @:bypassAccessor var461.y = -Std.int(leftDoor3.pivot.coordY + realY6);
             } else {
                 var pivot19: libs.heaps.slib.SpritePivot;
                 pivot19 = leftDoor3.pivot;
                 if (!pivot19.isUndefined && pivot19.usingFactor) {
-                    var461.x = -Std.int(realWid6 * leftDoor3.pivot.centerFactorX + realX6);
-                    var461.y = -Std.int(realHei6 * leftDoor3.pivot.centerFactorY + realY6);
+                    @:bypassAccessor var461.x = -Std.int(realWid6 * leftDoor3.pivot.centerFactorX + realX6);
+                    @:bypassAccessor var461.y = -Std.int(realHei6 * leftDoor3.pivot.centerFactorY + realY6);
                 }
             }
         } else {
@@ -767,21 +748,21 @@ class ScoringDoor extends en.Interactive {
             var461 = new h2d.col.IPoint();
             var pivot20: libs.heaps.slib.SpritePivot = leftDoor3.pivot;
             if (!pivot20.isUndefined && !pivot20.usingFactor) {
-                var461.x = -Std.int(leftDoor3.pivot.coordX);
-                var461.y = -Std.int(leftDoor3.pivot.coordY);
+                @:bypassAccessor var461.x = -Std.int(leftDoor3.pivot.coordX);
+                @:bypassAccessor var461.y = -Std.int(leftDoor3.pivot.coordY);
             } else {
                 var pivot21: libs.heaps.slib.SpritePivot;
                 pivot21 = leftDoor3.pivot;
                 if (!pivot21.isUndefined && pivot21.usingFactor) {
-                    var461.x = -Std.int(rawTileWidth5 * leftDoor3.pivot.centerFactorX);
-                    var461.y = -Std.int(rawTileHeight5 * leftDoor3.pivot.centerFactorY);
+                    @:bypassAccessor var461.x = -Std.int(rawTileWidth5 * leftDoor3.pivot.centerFactorX);
+                    @:bypassAccessor var461.y = -Std.int(rawTileHeight5 * leftDoor3.pivot.centerFactorY);
                 }
             }
         }
         leftDoor3.rawTile.dx = var461.x;
         leftDoor3.rawTile.dy = var461.y;
         leftDoor2.posChanged = true;
-        leftDoor2.x = var435 - leftDoor3.rawTile.width;
+        @:bypassAccessor leftDoor2.x = var435 - leftDoor3.rawTile.width;
         leftDoor2.posChanged = true;
         var var536: Float;
         if (this.spr != null) {
@@ -789,7 +770,7 @@ class ScoringDoor extends en.Interactive {
         } else {
             var536 = (this.cy + this.yr) * 24.0;
         }
-        leftDoor2.y = var536;
+        @:bypassAccessor leftDoor2.y = var536;
         var rightDoor6: libs.heaps.slib.HSprite = this.rightDoor;
         var var545: Float;
         if (this.spr != null) {
@@ -810,14 +791,14 @@ class ScoringDoor extends en.Interactive {
             var571 = new h2d.col.IPoint();
             var pivot22: libs.heaps.slib.SpritePivot = rightDoor7.pivot;
             if (!pivot22.isUndefined && !pivot22.usingFactor) {
-                var571.x = -Std.int(rightDoor7.pivot.coordX + realX7);
-                var571.y = -Std.int(rightDoor7.pivot.coordY + realY7);
+                @:bypassAccessor var571.x = -Std.int(rightDoor7.pivot.coordX + realX7);
+                @:bypassAccessor var571.y = -Std.int(rightDoor7.pivot.coordY + realY7);
             } else {
                 var pivot23: libs.heaps.slib.SpritePivot;
                 pivot23 = rightDoor7.pivot;
                 if (!pivot23.isUndefined && pivot23.usingFactor) {
-                    var571.x = -Std.int(realWid7 * rightDoor7.pivot.centerFactorX + realX7);
-                    var571.y = -Std.int(realHei7 * rightDoor7.pivot.centerFactorY + realY7);
+                    @:bypassAccessor var571.x = -Std.int(realWid7 * rightDoor7.pivot.centerFactorX + realX7);
+                    @:bypassAccessor var571.y = -Std.int(realHei7 * rightDoor7.pivot.centerFactorY + realY7);
                 }
             }
         } else {
@@ -826,21 +807,21 @@ class ScoringDoor extends en.Interactive {
             var571 = new h2d.col.IPoint();
             var pivot24: libs.heaps.slib.SpritePivot = rightDoor7.pivot;
             if (!pivot24.isUndefined && !pivot24.usingFactor) {
-                var571.x = -Std.int(rightDoor7.pivot.coordX);
-                var571.y = -Std.int(rightDoor7.pivot.coordY);
+                @:bypassAccessor var571.x = -Std.int(rightDoor7.pivot.coordX);
+                @:bypassAccessor var571.y = -Std.int(rightDoor7.pivot.coordY);
             } else {
                 var pivot25: libs.heaps.slib.SpritePivot;
                 pivot25 = rightDoor7.pivot;
                 if (!pivot25.isUndefined && pivot25.usingFactor) {
-                    var571.x = -Std.int(rawTileWidth6 * rightDoor7.pivot.centerFactorX);
-                    var571.y = -Std.int(rawTileHeight6 * rightDoor7.pivot.centerFactorY);
+                    @:bypassAccessor var571.x = -Std.int(rawTileWidth6 * rightDoor7.pivot.centerFactorX);
+                    @:bypassAccessor var571.y = -Std.int(rawTileHeight6 * rightDoor7.pivot.centerFactorY);
                 }
             }
         }
         rightDoor7.rawTile.dx = var571.x;
         rightDoor7.rawTile.dy = var571.y;
         rightDoor6.posChanged = true;
-        rightDoor6.x = var545 + rightDoor7.rawTile.width;
+        @:bypassAccessor rightDoor6.x = var545 + rightDoor7.rawTile.width;
         rightDoor6.posChanged = true;
         var var646: Float;
         if (this.spr != null) {
@@ -848,119 +829,82 @@ class ScoringDoor extends en.Interactive {
         } else {
             var646 = (this.cy + this.yr) * 24.0;
         }
-        rightDoor6.y = var646;
+        @:bypassAccessor rightDoor6.y = var646;
         var circleClock2: libs.heaps.slib.HSprite = this.circleClock;
         circleClock2.posChanged = true;
-        circleClock2.x = (this.cx + this.xr) * 24.0;
+        @:bypassAccessor circleClock2.x = (this.cx + this.xr) * 24.0;
         circleClock2.posChanged = true;
-        circleClock2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        @:bypassAccessor circleClock2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var minutesClock2: libs.heaps.slib.HSprite = this.minutesClock;
         minutesClock2.posChanged = true;
-        minutesClock2.x = (this.cx + this.xr) * 24.0;
+        @:bypassAccessor minutesClock2.x = (this.cx + this.xr) * 24.0;
         minutesClock2.posChanged = true;
-        minutesClock2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        @:bypassAccessor minutesClock2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var hourClock2: libs.heaps.slib.HSprite = this.hourClock;
         hourClock2.posChanged = true;
-        hourClock2.x = (this.cx + this.xr) * 24.0;
+        @:bypassAccessor hourClock2.x = (this.cx + this.xr) * 24.0;
         hourClock2.posChanged = true;
-        hourClock2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        @:bypassAccessor hourClock2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var minutesClock3: libs.heaps.slib.HSprite = this.minutesClock;
         var var717: Float = minutesClock3.rotation + super.get_tmod() / 10.0 * this.speedClock;
         minutesClock3.posChanged = true;
-        minutesClock3.rotation = var717;
+        @:bypassAccessor minutesClock3.rotation = var717;
         var hourClock3: libs.heaps.slib.HSprite = this.hourClock;
         var var727: Float = hourClock3.rotation + super.get_tmod() / 120.0 * this.speedClock;
         hourClock3.posChanged = true;
-        hourClock3.rotation = var727;
+        @:bypassAccessor hourClock3.rotation = var727;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.ScoringDoor.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.ScoringDoor.__clid;
+    @:generated public static function __anon_24439(): Void {
     }
 
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isOpening ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isOpening");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.ScoringDoor.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.offsetDoorGlowAlpha = 0.3;
-        this.speedClock = 2;
-        this.isOpening = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isOpening = __ctx.input.get(__ctx.inPos++) != 0;
-    }
-
-    public static function __anon_24439(): Void {
-    }
-
-    public static function __anon_24441(gc: __ClosureCtx_10467): Void {
+    @:generated public static function __anon_24441(gc: __ClosureCtx_10467): Void {
         (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.8, null, null), 300, null);
     }
 
-    public static function __anon_24443(gc: __ClosureCtx_10467): Void {
+    @:generated public static function __anon_24443(gc: __ClosureCtx_10467): Void {
         (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.viewport.shakeS(0.0, 0.5, 0.25), 300, null);
     }
 
-    public static function __anon_24445(by: __ClosureCtx_10465): Void {
+    @:generated public static function __anon_24445(by: __ClosureCtx_10465): Void {
         (switch (by) { case __ClosureCtx_10465.Ctx(_, __param, _): __param; }).cm.__addParallel(() -> (switch (by) { case __ClosureCtx_10465.Ctx(_, _, __param): __param; })._level.fx.knockDoor(((switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).xr) * 24.0 + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).dir * 20, ((switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).cy + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).yr) * 24.0 - 60.0, -(switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).dir), 300, null);
     }
 
-    public static function __anon_24447(gc: __ClosureCtx_10467): Void {
+    @:generated public static function __anon_24447(gc: __ClosureCtx_10467): Void {
         (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null), 550, null);
     }
 
-    public static function __anon_24449(gc: __ClosureCtx_10467): Void {
+    @:generated public static function __anon_24449(gc: __ClosureCtx_10467): Void {
         (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.viewport.shakeS(0.0, 0.5, 0.25), 550, null);
     }
 
-    public static function __anon_24451(by: __ClosureCtx_10465): Void {
+    @:generated public static function __anon_24451(by: __ClosureCtx_10465): Void {
         (switch (by) { case __ClosureCtx_10465.Ctx(_, __param, _): __param; }).cm.__addParallel(() -> (switch (by) { case __ClosureCtx_10465.Ctx(_, _, __param): __param; })._level.fx.knockDoor(((switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).xr) * 24.0 + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).dir * 20, ((switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).cy + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).yr) * 24.0 - 60.0, -(switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).dir), 550, null);
     }
 
-    public static function __anon_24453(gc: __ClosureCtx_10467): Void {
+    @:generated public static function __anon_24453(gc: __ClosureCtx_10467): Void {
         (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/inter/door_knock.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.6, null, null), 800, null);
     }
 
-    public static function __anon_24455(gc: __ClosureCtx_10467): Void {
+    @:generated public static function __anon_24455(gc: __ClosureCtx_10467): Void {
         (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; })._level.viewport.shakeS(0.0, 0.5, 0.25), 800, null);
     }
 
-    public static function __anon_24457(by: __ClosureCtx_10465): Void {
+    @:generated public static function __anon_24457(by: __ClosureCtx_10465): Void {
         (switch (by) { case __ClosureCtx_10465.Ctx(_, __param, _): __param; }).cm.__addParallel(() -> (switch (by) { case __ClosureCtx_10465.Ctx(_, _, __param): __param; })._level.fx.knockDoor(((switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).cx + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).xr) * 24.0 + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).dir * 20, ((switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).cy + (switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).yr) * 24.0 - 60.0, -(switch (by) { case __ClosureCtx_10465.Ctx(__param, _, _): __param; }).dir), 800, null);
     }
 
-    public static function __anon_24459(): Void {
+    @:generated public static function __anon_24459(): Void {
     }
 
-    public static function __anon_24471(): Void {
+    @:generated public static function __anon_24471(): Void {
     }
 
-    public static function __anon_24482(gc: __ClosureCtx_10467): Void {
+    @:generated public static function __anon_24482(gc: __ClosureCtx_10467): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).tw;
         
         
@@ -969,31 +913,30 @@ class ScoringDoor extends en.Interactive {
 
         var _tween: Tween = tw2.create_(function(): Dynamic { return (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor.scaleX; }, function(this_: Dynamic) {
         var leftDoor2: HSprite = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor;
-        leftDoor2.posChanged = true;
         leftDoor2.scaleX = cast(this_, Float);
     }, null, 0.5, TType.TBurnOut, 500.0);
         _tween.end(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.signal("endOpening"));
     }
 
-    public static function __anon_24486(): Void {
+    @:generated public static function __anon_24486(): Void {
     }
 
-    public static function __anon_24488(): Void {
+    @:generated public static function __anon_24488(): Void {
     }
 
-    public static function __anon_24490(): Void {
+    @:generated public static function __anon_24490(): Void {
     }
 
-    public static function __anon_24493(): Void {
+    @:generated public static function __anon_24493(): Void {
     }
 
-    public static function __anon_24497(): Void {
+    @:generated public static function __anon_24497(): Void {
     }
 
-    public static function __anon_24499(): Void {
+    @:generated public static function __anon_24499(): Void {
     }
 
-    public static function __anon_24511(gc: __ClosureCtx_10467): Void {
+    @:generated public static function __anon_24511(gc: __ClosureCtx_10467): Void {
         var tw2: Tweenie = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).tw;
         var var4: (Void -> Dynamic) = () -> (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor.scaleX;
         var var5: (Void -> Float) = (var4 == null ? null : () -> cast(var4(), Float));
@@ -1002,15 +945,14 @@ class ScoringDoor extends en.Interactive {
 
         var _tween: Tween = tw2.create_(var5, function(this_: Dynamic) {
         var leftDoor2: HSprite = (switch (gc) { case __ClosureCtx_10467.Ctx(_, __param): __param; }).leftDoor;
-        leftDoor2.posChanged = true;
         leftDoor2.scaleX = cast(this_, Float);
     }, null, 1.0, TType.TBurnOut, 500.0);
         _tween.end(() -> (switch (gc) { case __ClosureCtx_10467.Ctx(__param, _): __param; }).cm.signal("endOpening"));
     }
 
-    public static function __anon_24515(): Void {
+    @:generated public static function __anon_24515(): Void {
     }
 
-    public static function __anon_24526(): Void {
+    @:generated public static function __anon_24526(): Void {
     }
 }

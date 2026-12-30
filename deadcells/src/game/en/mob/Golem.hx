@@ -14,16 +14,14 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
 enum __ClosureCtx_13081 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.Golem);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.Golem);
 }
 
 class Golem extends en.Mob {
     public static var __eclids: Array<Int> = [10527, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.Golem);
-
-    public var tcx: Null<Int>;
+    @:s public var tcx: Null<Int>;
     public var punchArea: tool.Area;
-    public var isAngry: Bool;
+    @:s public var isAngry: Bool;
     public var fxPunch: HSprite;
     public var orgues: Array<{ var e: HSprite; var s: Float; var t: Float; }>;
 
@@ -37,7 +35,7 @@ class Golem extends en.Mob {
         this.isAngry = false;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Golem {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.Golem {
         var e: en.mob.Golem = new en.mob.Golem(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -143,7 +141,7 @@ class Golem extends en.Mob {
         var var95: Null<Float> = 0.5;
         var var97: Null<Float> = 0.5;
         var smoothSprite = null;
-        var parentSprite: h2d.Object<Dynamic> = null;
+        var parentSprite: h2d.Object = null;
         if (var97 == null) {
             var97 = 0.0;
         }
@@ -190,7 +188,7 @@ class Golem extends en.Mob {
         super.initSkills();
         this.punchArea = new tool.Area(72.0, cast 48);
         this.punchArea.setRelativePos(this, this.punchArea.widPx * 0.5, 0.0);
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("megaPunch");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("megaPunch");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addFrontRect(cast(inf.props.distance, Float), 3.0, null, null, null);
         atk.dynOnChargeStart = () -> {
@@ -211,7 +209,7 @@ class Golem extends en.Mob {
                 var lockAfter: Float = this.getOldSkillInfos("megaPunch").lockAiAfter;
                 this.lockAiS(lockAfter);
                 this.cd._unsetK(1170210816);
-                var cdInst: tool.Cooldown.CdInst;
+                var cdInst: tool.Cooldown.ToolCdInst;
 
 
 
@@ -221,7 +219,7 @@ class Golem extends en.Mob {
                 }, null, 0.0, null, 100.0);
                 this.cancelVelocities();
             };
-                var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(1170210816);
+                var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(1170210816);
                 this.lockAiS(((get4 == null ? 0.0 : get4.frames)) / this.cd.baseFps + cast(inf.props.duration, Float));
                 atk.playReleaseSfx(null, null);
                 var _tween: Tween = Tweenie.inlineL357(this.tw, function(): Dynamic { return this.fxPunch.alpha; }, function(atk_in: Dynamic): Void { this.fxPunch.alpha = cast(atk_in, Float); }, null, 1.0, 100.0);
@@ -507,7 +505,7 @@ class Golem extends en.Mob {
         };
         atk.canUse = () -> this.isOnScreen;
         if (this.isAngry) {
-            var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stunGround");
+            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("stunGround");
             var stunGroundAttack: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
             stunGroundAttack.addFrontRect(cast(inf1.props.range, Int), 3.0, null, null, null);
             stunGroundAttack.setTimers(inf1.charge, inf1.coolDown, null);
@@ -596,7 +594,7 @@ class Golem extends en.Mob {
     };
             stunGroundAttack.canUse = () -> this.isOnScreen;
         }
-        var inf11: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("teleport");
+        var inf11: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
         var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf11);
         atk1.addSurroundingCircle(inf11.radius);
         atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
@@ -656,7 +654,7 @@ class Golem extends en.Mob {
             var assetsFxEnemy: SpriteLib;
             assetsFxEnemy = Assets.fxEnemy;
             var rtChooser:Int->Int = null;
-            var rtParent:Null<h2d.Object<Dynamic>> = null;
+            var rtParent:Null<h2d.Object> = null;
             var rtFirst = 0;
             if (rtFirst < 0 || !assetsFxEnemy.groups.exists("golemOrgue") || (assetsFxEnemy.groups.get("golemOrgue") : LibGroup).frames.length <= rtFirst) {
                 throw "Unknown group " + "golemOrgue";
@@ -689,17 +687,13 @@ class Golem extends en.Mob {
             ePivot2.usingFactor = true;
             ePivot2.isUndefined = false;
             this._level.scroller.addChildAt(e, Const.DP_ROOM_MAIN);
-            e.posChanged = true;
             e.x = (tcx + 0.2 + 0.6 * i / n) * 24.0;
-            e.posChanged = true;
             e.y = (tcy + 1) * 24;
             var s: Float;
             s = 0.5 + Math.random() * 0.5;
             var var80: Float;
             var80 = s * 1.5;
-            e.posChanged = true;
             e.scaleX = var80;
-            e.posChanged = true;
             e.scaleY = var80;
             this.orgues.push({ e: e, s: s, t: -0.2 + Math.random() * 0.2 });
         }
@@ -1110,14 +1104,9 @@ class Golem extends en.Mob {
     public override function postUpdate(): Void {
         super.postUpdate();
         var fxPunch2: HSprite = this.fxPunch;
-        fxPunch2.posChanged = true;
-        var var4: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        fxPunch2.x = var4;
-        fxPunch2.posChanged = true;
-        var var39: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        fxPunch2.y = var39;
+        fxPunch2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
+        fxPunch2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var fxPunch3: HSprite = this.fxPunch;
-        fxPunch3.posChanged = true;
         fxPunch3.scaleX = this.spr.scaleX;
         if (this.cd.fastCheck.exists(1170210816) && !this.cd._hasSetF(-2051014656, 0.05 * this.cd.baseFps, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737792);
@@ -1128,55 +1117,25 @@ class Golem extends en.Mob {
             if (e.t < 0.4) {
                 var eE: HSprite;
                 eE = e.e;
-                eE.posChanged = true;
-                var scaleX2: Float;
-                scaleX2 = eE.scaleX;
-                var var103: Float;
-                var103 = (e.s - e.e.scaleX) * 0.15;
-                eE.scaleX = scaleX2 + var103;
+                eE.scaleX += ((e.s - e.e.scaleX) * 0.15);
                 var eE2: HSprite;
                 eE2 = e.e;
-                eE2.posChanged = true;
-                var scaleY2: Float;
-                scaleY2 = eE2.scaleY;
-                var var113: Float;
-                var113 = (e.s - e.e.scaleY) * 0.15;
-                eE2.scaleY = scaleY2 + var113;
+                eE2.scaleY += ((e.s - e.e.scaleY) * 0.15);
             } else {
                 if (e.t >= 0.7 && e.t < 1.0) {
                     var eE3: HSprite;
                     eE3 = e.e;
-                    eE3.posChanged = true;
-                    var scaleX3: Float;
-                    scaleX3 = eE3.scaleX;
-                    var var127: Float;
-                    var127 = e.s * 1.5 - e.e.scaleX;
-                    eE3.scaleX = scaleX3 + var127 * 0.1;
+                    eE3.scaleX += (e.s * 1.5 - e.e.scaleX) * 0.1;
                     var eE4: HSprite;
                     eE4 = e.e;
-                    eE4.posChanged = true;
-                    var scaleY3: Float;
-                    scaleY3 = eE4.scaleY;
-                    var var139: Float;
-                    var139 = e.s * 1.5 - e.e.scaleY;
-                    eE4.scaleY = scaleY3 + var139 * 0.1;
+                    eE4.scaleY += (e.s * 1.5 - e.e.scaleY) * 0.1;
                 } else {
                     var eE5: HSprite;
                     eE5 = e.e;
-                    eE5.posChanged = true;
-                    var scaleX4: Float;
-                    scaleX4 = eE5.scaleX;
-                    var var151: Float;
-                    var151 = (0.0 - e.e.scaleX) * 0.25;
-                    eE5.scaleX = scaleX4 + var151;
+                    eE5.scaleX += ((0.0 - e.e.scaleX) * 0.25);
                     var eE6: HSprite;
                     eE6 = e.e;
-                    eE6.posChanged = true;
-                    var scaleY4: Float;
-                    scaleY4 = eE6.scaleY;
-                    var var161: Float;
-                    var161 = (0.0 - e.e.scaleY) * 0.25;
-                    eE6.scaleY = scaleY4 + var161;
+                    eE6.scaleY += ((0.0 - e.e.scaleY) * 0.25);
                     if (e.e.scaleY <= 0.05) {
                         var eE7: HSprite;
                         eE7 = e.e;
@@ -1194,102 +1153,7 @@ class Golem extends en.Mob {
         return en.mob.Golem.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.Golem.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        if (this.tcx == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 1;
-            var tcx2: Int = cast(this.tcx, Int);
-            if (tcx2 >= 0 && tcx2 < 128) {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = tcx2;
-            } else {
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                var b5: hl.Bytes;
-                b5 = (@:privateAccess out5.b);
-                var pos5: Int;
-                pos5 = (@:privateAccess out5.pos);
-                @:privateAccess out5.pos = pos5 + 1;
-                b5[pos5] = 128;
-                var out6: haxe.io.BytesBuffer;
-                out6 = __ctx.out;
-                if ((@:privateAccess out6.size) < (@:privateAccess out6.pos) + 4) {
-                    (@:privateAccess out6.__expand(0));
-                }
-                (@:privateAccess out6.b).setI32((@:privateAccess out6.pos), tcx2);
-                @:privateAccess out6.pos += 4;
-            }
-        }
-        var var55: Int = (this.isAngry ? 1 : 0);
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-            (@:privateAccess out7.__expand(0));
-        }
-        var b6: hl.Bytes = (@:privateAccess out7.b);
-        var pos6: Int = (@:privateAccess out7.pos);
-        @:privateAccess out7.pos = pos6 + 1;
-        b6[pos6] = var55;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("tcx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PNull((hxbit.PropTypeDesc.PInt : Dynamic)));
-        schema.fieldsNames.push("isAngry");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.Golem.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var get2: Int = __ctx.input.get(__ctx.inPos++);
-        if (get2 == 0) {
-            this.tcx = null;
-        } else {
-            var var16: Int = __ctx.input.get(__ctx.inPos++);
-            if (var16 == 128) {
-                var16 = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            this.tcx = var16;
-        }
-        this.isAngry = __ctx.input.get(__ctx.inPos++) != 0;
-    }
-
-    public static function __anon_27976(inf: __ClosureCtx_13081, atk: Float): Void {
+    @:generated public static function __anon_27976(inf: __ClosureCtx_13081, atk: Float): Void {
         (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).spr.get_anim().play("atk", null, null).loop(null).stopOnLastFrame();
         var cd3: tool.Cooldown = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd;
         cd3._setF(1170210816, 0.5 * (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.baseFps, false);
@@ -1304,7 +1168,7 @@ class Golem extends en.Mob {
         var cd2: tool.Cooldown = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd;
         cd2._unsetK(1170210816);
         var tw2: Tweenie = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).tw;
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         
         
         
@@ -1312,7 +1176,7 @@ class Golem extends en.Mob {
         tw2.create_(function(): Dynamic { return var1.fxPunch.alpha; }, (__anon_27979).bind(var1, _), null, 0.0, null, 100.0);
         (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cancelVelocities();
     };
-        var get4: tool.Cooldown.CdInst = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.fastCheck.get(1170210816);
+        var get4: tool.Cooldown.ToolCdInst = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.fastCheck.get(1170210816);
         var var105: en.mob.Golem = (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; });
         var var106: Float = (get4 == null ? 0.0 : get4.frames);
         var105.lockAiS(var106 / (switch (inf) { case __ClosureCtx_13081.Ctx(_, _, __param): __param; }).cd.baseFps + cast((switch (inf) { case __ClosureCtx_13081.Ctx(__param, _, _): __param; }).props.duration, Float));
@@ -1611,7 +1475,7 @@ class Golem extends en.Mob {
         }
     }
 
-    public static function __anon_27979(arg0: en.mob.Golem, var1: Dynamic): Void {
+    @:generated public static function __anon_27979(arg0: en.mob.Golem, var1: Dynamic): Void {
         arg0.fxPunch.alpha = cast(var1, Float);
     }
 }

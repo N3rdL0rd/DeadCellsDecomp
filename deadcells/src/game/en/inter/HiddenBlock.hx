@@ -17,9 +17,7 @@ import tool.Cooldown.Weapon;
 import en.Active;
 class HiddenBlock extends en.Interactive {
     public static var __eclids: Array<Int> = [9440, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.HiddenBlock);
-
-    public var item: tool.InventItem;
+    @:s public var item: tool.InventItem;
     public var back: HSprite;
     public var rune: HSprite;
     public var lightSegment: Wall;
@@ -33,7 +31,7 @@ class HiddenBlock extends en.Interactive {
         if (this.onDirChange != null && this.dir != var8) {
             this.onDirChange(var8);
         }
-        this.dir = var8;
+        @:bypassAccessor this.dir = var8;
         this.xr = 0.5;
         this.item = i;
         this.bumpResistance = 1.0;
@@ -106,7 +104,7 @@ class HiddenBlock extends en.Interactive {
             var var76: Null<Float> = 0.5;
             var var78: Null<Float> = 0.5;
             var smooth: Null<Bool> = null;
-            var parent: h2d.Object<Dynamic> = null;
+            var parent: h2d.Object = null;
             if (var78 == null) {
                 var78 = 0.0;
             }
@@ -134,7 +132,7 @@ class HiddenBlock extends en.Interactive {
             var var91: Null<Float> = 0.5;
             var var93: Null<Float> = 0.5;
             var smooth2: Null<Bool> = null;
-            var parent2: h2d.Object<Dynamic> = null;
+            var parent2: h2d.Object = null;
             if (var93 == null) {
                 var93 = 0.0;
             }
@@ -165,7 +163,7 @@ class HiddenBlock extends en.Interactive {
         var var124: Null<Float> = 0.5;
         var var126: Null<Float> = 0.5;
         var smooth3: Null<Bool> = null;
-        var parent3: h2d.Object<Dynamic> = null;
+        var parent3: h2d.Object = null;
         if (var126 == null) {
             var126 = 0.0;
         }
@@ -212,7 +210,7 @@ class HiddenBlock extends en.Interactive {
             if (this.onDirChange != null && this.dir != dir) {
                 this.onDirChange(dir);
             }
-            this.dir = dir;
+            @:bypassAccessor this.dir = dir;
             this.lightSegment.x = (this.cx + this.xr) * 24.0 + 11.76 * -this.dir;
             this._level.fx.hiddenBlockHit(this.dir == 1 ? (this.cx + this.xr) * 24.0 + this.radius : (this.cx + this.xr) * 24.0 - this.radius, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 4940167);
         }
@@ -425,7 +423,7 @@ class HiddenBlock extends en.Interactive {
             heroCd._unsetK(427819008);
         }
         if (this.outlineShader != null) {
-            this.outlineShader.color__.w = 0.0;
+            this.outlineShader.color.w = 0.0;
         }
     }
 
@@ -503,24 +501,17 @@ class HiddenBlock extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.scaleX *= -1.0;
         var spr3: HSprite = this.spr;
-        spr3.posChanged = true;
         spr3.y -= 12.0;
         this.rune.set_visible(this.item != null);
         var rune2: HSprite = this.rune;
-        rune2.posChanged = true;
         rune2.x = this.spr.x;
-        rune2.posChanged = true;
         rune2.y = this.spr.y;
         var back2: HSprite = this.back;
-        back2.posChanged = true;
         back2.x = (this.cx + this.xr) * 24.0;
-        back2.posChanged = true;
         back2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var back3: HSprite = this.back;
-        back3.posChanged = true;
         back3.scaleX = this.spr.scaleX;
         if (this.item != null && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
             var int: Float = 0.0;
@@ -589,7 +580,7 @@ class HiddenBlock extends en.Interactive {
             runeColor.z = (var261 & 255) / 255.0;
             runeColor.w = (var261 >>> 24) / 255.0;
             if (this.outlineShader != null) {
-                this.outlineShader.color__.w = int;
+                this.outlineShader.color.w = int;
             }
             var var294: Bool;
             if (this._level.game.hero != null) {
@@ -680,7 +671,7 @@ class HiddenBlock extends en.Interactive {
             var var5: tool.EntityLight = this.cachedLights[0];
             var var36: Float = 0.4 + 0.05 * Math.sin(pr.Game.ME.ftime * 0.06);
             var5.invalidateDebug = true;
-            var5.l.shader.decayStart__ = var36;
+            var5.l.shader.decayStart = var36;
         }
         if (Main.ME != null && Main.ME.options != null && this.foodKind != FoodKind.Random && !this.cd._hasSetF(452984832, this.cd.baseFps, false)) {
             this.patchUsingOptions();
@@ -696,25 +687,4 @@ class HiddenBlock extends en.Interactive {
         return en.inter.HiddenBlock.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.HiddenBlock.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.item);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.HiddenBlock.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-    }
 }

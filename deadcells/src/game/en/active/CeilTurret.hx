@@ -14,15 +14,14 @@ enum __ClosureCtx_8264 {
 }
 
 class CeilTurret extends en.active.Turret {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.active.CeilTurret);
-    public static var __eclids: Array<Int> = [56728, 41031, 30318, 38538];
+    @:generated public static var __eclids: Array<Int> = [56728, 41031, 30318, 38538];
 
-    public var rangeCase: Int;
-    public var snapTimer: Float;
-    public var snapped: Bool;
-    public var floating: Bool;
-    public var target: tool.CPoint;
-    public var launchCy: Int;
+    @:s public var rangeCase: Int;
+    @:s public var snapTimer: Float;
+    @:s public var snapped: Bool;
+    @:s public var floating: Bool;
+    @:s public var target: tool.CPoint;
+    @:s public var launchCy: Int;
     public var links: Array<HSprite>;
     public var balloons: Array<HSprite>;
 
@@ -32,7 +31,7 @@ class CeilTurret extends en.active.Turret {
         this.hei = 14.399999999999999;
         this.radius = 12.0;
         this.hasGravity = false;
-        this.floating = false;
+        @:bypassAccessor this.floating = false;
         this.frict = 0.9;
         this.snapTimer = 0.0;
         this.snapped = false;
@@ -174,7 +173,7 @@ class CeilTurret extends en.active.Turret {
         audioRecv.playEventAt(loader.loadCache("sfx/active/active_ceillingturret_deploy.wav", hxd.res.Sound), cx * 24, cy * 24, 0.6, null, null);
     }
 
-    public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.CeilTurret {
+    @:generated public static function create(h: en.Hero, cx: Int, cy: Int, i: tool.InventItem): en.active.CeilTurret {
         var e: en.active.CeilTurret = new en.active.CeilTurret(h, cx, cy, i);
         e.init();
         return e;
@@ -187,7 +186,7 @@ class CeilTurret extends en.active.Turret {
         this.balloons = ([] : Array<HSprite>);
         var assetsGameElements: SpriteLib = Assets.gameElements;
         var rtChooser:Int->Int = null;
-        var rtParent:Null<h2d.Object<Dynamic>> = null;
+        var rtParent:Null<h2d.Object> = null;
         var rtFirst = 0;
         if (rtFirst < 0 || !assetsGameElements.groups.exists("ceilTurretBalloon") || (assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length <= rtFirst) {
             throw "Unknown group " + "ceilTurretBalloon";
@@ -253,7 +252,7 @@ class CeilTurret extends en.active.Turret {
     }
 
     public override function initStats(): Void {
-        var var5: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var5: Rows.ItemRow2;
         var item3: tool.InventItem;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
@@ -332,12 +331,12 @@ class CeilTurret extends en.active.Turret {
     }
 
     public override function shoot(e: Entity): Void {
-        var var16: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var16: Rows.ItemRow2;
         var var114: Float;
         var var226: String;
         var var135: Float;
         var var165: Float;
-        var var44: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var44: Rows.ItemRow2;
         var var261: Float;
         var var54: LibGroup;
         var var314: LibGroup;
@@ -552,21 +551,17 @@ class CeilTurret extends en.active.Turret {
         if (this.cd.fastCheck.exists(413138944)) {
             var spr2: HSprite = this.spr;
             var var38: Float = tool.Cooldown.inlineL243(spr2.x, Math.random() * 2.0 * (Std.random(2) * 2 - 1), this.cd, 413138944);
-            spr2.posChanged = true;
             spr2.x = var38;
             var spr3: HSprite = this.spr;
             var var55: Float = tool.Cooldown.inlineL243(spr3.y, Math.random() * (Std.random(2) * 2 - 1), this.cd, 413138944);
-            spr3.posChanged = true;
             spr3.y = var55;
         }
         if (!this.snapped && !this.floating) {
             var spr4: HSprite = this.spr;
             var var66: Float = spr4.scaleX + 0.2 * Math.cos(pr.Game.ME.ftime * 0.6);
-            spr4.posChanged = true;
             spr4.scaleX = var66;
             var spr5: HSprite = this.spr;
             var var78: Float = spr5.scaleY + 0.3 * Math.sin(pr.Game.ME.ftime * 0.6);
-            spr5.posChanged = true;
             spr5.scaleY = var78;
         } else {
             if (this.floating) {
@@ -574,25 +569,21 @@ class CeilTurret extends en.active.Turret {
                 spr6 = this.spr;
                 var var91: Float;
                 var91 = spr6.scaleX + 0.07 * Math.cos(pr.Game.ME.ftime * 0.1);
-                spr6.posChanged = true;
                 spr6.scaleX = var91;
                 var spr7: HSprite;
                 spr7 = this.spr;
                 var var103: Float;
                 var103 = spr7.scaleY + 0.05 * Math.sin(pr.Game.ME.ftime * 0.1);
-                spr7.posChanged = true;
                 spr7.scaleY = var103;
                 var spr8: HSprite;
                 spr8 = this.spr;
                 var var115: Float;
                 var115 = spr8.x + 3.0 * Math.cos(pr.Game.ME.ftime * 0.028);
-                spr8.posChanged = true;
                 spr8.x = var115;
                 var spr9: HSprite;
                 spr9 = this.spr;
                 var var127: Float;
                 var127 = spr9.y + 7.0 * Math.cos(pr.Game.ME.ftime * 0.017);
-                spr9.posChanged = true;
                 spr9.y = var127;
             }
         }
@@ -606,7 +597,6 @@ class CeilTurret extends en.active.Turret {
             ftime2 = var134.ftime;
             var var141: Float;
             var141 = Math.cos(var134.ftime * 0.1 + i * 2);
-            e.posChanged = true;
             e.scaleY = 1.0 + 0.1 * var141;
             i++;
         }
@@ -614,31 +604,27 @@ class CeilTurret extends en.active.Turret {
         var w: Int = 15;
         for (e in this.balloons) {
             var r: Float = (this.balloons.length == 1 ? 0.5 : i / (this.balloons.length - 1));
-            e.posChanged = true;
-            var var161: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-            e.x = var161 - w * 0.5 + w * r;
+            e.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) - w * 0.5 + w * r;
             var var175: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
             var var184: Float;
             var184 = Math.cos(i);
-            e.posChanged = true;
             e.y = var175 - 20.0 + var184 * 2.0;
             var var203: Float;
             var203 = Math.cos(i * 2 + pr.Game.ME.ftime * (0.04 + i * 0.02));
-            e.posChanged = true;
             e.rotation = -0.1 + 0.2 * r + var203 * 0.1;
             i++;
         }
     }
 
     public function startFloating(): Void {
-        var var15: { var ambiantDesc: String; var castCD: Float; var cellCost: Int; var commonProps: { @:optional var actcdr: Null<Float>; @:optional var actcdrIncPerTier: Null<Float>; @:optional var ammo: Null<Int>; @:optional var ammoRecoveryStart: Null<Float>; @:optional var ammoRecoveryTick: Null<Float>; @:optional var autoTransformAfter: Null<Float>; @:optional var ceilToolTipValues: Null<Bool>; @:optional var chance: Null<Float>; @:optional var customScaling: Null<Float>; @:optional var deployTimer: Null<Float>; @:optional var disableFloatAnim: Null<Bool>; @:optional var enableAutoPick: Null<Bool>; @:optional var explosionRange: Null<Float>; @:optional var grenadeKickPow: Null<Float>; @:optional var highActivationPriority: Null<Bool>; @:optional var item: String; @:optional var legendaryForm: String; @:optional var linkedItems: Array<DynElem>; @:optional var longPressPickup: Null<Bool>; @:optional var minPerks: Null<Int>; @:optional var neverCompensateCost: Null<Bool>; @:optional var perkInFirstShopOnly: Null<Bool>; @:optional var reqItem: String; @:optional var reqUnlocks: Null<Int>; @:optional var revealedAtStart: Null<Bool>; @:optional var scaledValueCap: Null<Float>; @:optional var targetable: Null<Bool>; }; var dlc: String; var droppable: Bool; var gameplayDesc: String; var group: Int; var icon: { @:optional var file: String; @:optional var height: Null<Int>; var size: Int; @:optional var width: Null<Int>; var x: Int; var y: Int; }; var id: String; var legendAffixes: Array<{ var affix: String; }>; var moneyCost: Int; var name: String; var props: { @:optional var ang: Null<Float>; @:optional var aoeDuration: Null<Float>; @:optional var bonus: Null<Float>; @:optional var buff: Null<Float>; @:optional var bump: Null<Float>; @:optional var castTime: Null<Float>; @:optional var chance: Null<Float>; @:optional var color: Null<Int>; @:optional var color2: Null<Int>; @:optional var cooldown: Null<Float>; @:optional var count: Null<Int>; @:optional var debuff: Null<Float>; @:optional var distance: Null<Float>; @:optional var dotDps: Null<Float>; @:optional var dps: Dynamic; @:optional var dps2: Dynamic; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var duration3: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var effectCharge: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var item2: String; @:optional var life: Null<Int>; @:optional var limit: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var maxNumberOfMarks: Null<Int>; @:optional var min: Null<Float>; @:optional var mob: String; @:optional var offsetX: Null<Float>; @:optional var offsetY: Null<Float>; @:optional var power: Dynamic; @:optional var power2: Dynamic; @:optional var power3: Dynamic; @:optional var prct: Null<Float>; @:optional var prct2: Null<Float>; @:optional var prct3: Null<Float>; @:optional var range: Null<Float>; @:optional var size: Null<Float>; @:optional var speed: Null<Float>; @:optional var speed2: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerOnHit: Null<Bool>; @:optional var uses: Null<Int>; @:optional var width: Null<Float>; }; var synergy: Array<DynElem>; var tags: Array<{ var tag: String; }>; var tier1: String; var tier2: String; };
+        var var15: Rows.ItemRow2;
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind2: tool.InventItemKind;
         var var20: String;
         super.cancelVelocities();
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(413138944, 0.7 * this.cd.baseFps, false);
-        this.floating = true;
+        @:bypassAccessor this.floating = true;
         var cd3: tool.Cooldown = this.cd;
         var cd4: tool.Cooldown = this.cd;
         if (this.item == null) {
@@ -690,7 +676,7 @@ class CeilTurret extends en.active.Turret {
         {
             var assetsGameElements: SpriteLib = Assets.gameElements;
             var rtSpriteRandom61: ((Int) -> Int) = null;
-            var rtSpriteParent71: h2d.Object<Dynamic> = null;
+            var rtSpriteParent71: h2d.Object = null;
             var rtSpriteZero61: Int = 0;
             if (rtSpriteZero61 < 0 || !assetsGameElements.groups.exists("ceilTurretBalloon") || rtSpriteZero61 >= (assetsGameElements.groups.get("ceilTurretBalloon") : LibGroup).frames.length) {
                 throw "Unknown group " + "ceilTurretBalloon";
@@ -721,15 +707,13 @@ class CeilTurret extends en.active.Turret {
             ePivot2.usingFactor = true;
             ePivot2.isUndefined = false;
             var var150: Float = 0.6 + Math.random() * 0.20000000000000007;
-            e.posChanged = true;
             e.scaleX = var150;
-            e.posChanged = true;
             e.scaleY = var150;
         }
         {
             var assetsGameElements2: SpriteLib = Assets.gameElements;
             var rtSpriteRandom96: ((Int) -> Int) = null;
-            var rtSpriteParent106: h2d.Object<Dynamic> = null;
+            var rtSpriteParent106: h2d.Object = null;
             var rtSpriteZero96: Int = 0;
             if (rtSpriteZero96 < 0 || !assetsGameElements2.groups.exists("ceilTurretBalloon") || rtSpriteZero96 >= (assetsGameElements2.groups.get("ceilTurretBalloon") : LibGroup).frames.length) {
                 throw "Unknown group " + "ceilTurretBalloon";
@@ -760,15 +744,13 @@ class CeilTurret extends en.active.Turret {
             ePivot2.usingFactor = true;
             ePivot2.isUndefined = false;
             var var199: Float = 0.9 + Math.random() * 0.09999999999999998;
-            e.posChanged = true;
             e.scaleX = var199;
-            e.posChanged = true;
             e.scaleY = var199;
         }
         {
             var assetsGameElements3: SpriteLib = Assets.gameElements;
             var rtSpriteRandom131: ((Int) -> Int) = null;
-            var rtSpriteParent141: h2d.Object<Dynamic> = null;
+            var rtSpriteParent141: h2d.Object = null;
             var rtSpriteZero131: Int = 0;
             if (rtSpriteZero131 < 0 || !assetsGameElements3.groups.exists("ceilTurretBalloon") || rtSpriteZero131 >= (assetsGameElements3.groups.get("ceilTurretBalloon") : LibGroup).frames.length) {
                 throw "Unknown group " + "ceilTurretBalloon";
@@ -799,15 +781,13 @@ class CeilTurret extends en.active.Turret {
             ePivot2.usingFactor = true;
             ePivot2.isUndefined = false;
             var var248: Float = 0.9 + Math.random() * 0.09999999999999998;
-            e.posChanged = true;
             e.scaleX = var248;
-            e.posChanged = true;
             e.scaleY = var248;
         }
         {
             var assetsGameElements4: SpriteLib = Assets.gameElements;
             var rtSpriteRandom166: ((Int) -> Int) = null;
-            var rtSpriteParent176: h2d.Object<Dynamic> = null;
+            var rtSpriteParent176: h2d.Object = null;
             var rtSpriteZero166: Int = 0;
             if (rtSpriteZero166 < 0 || !assetsGameElements4.groups.exists("ceilTurretBalloon") || rtSpriteZero166 >= (assetsGameElements4.groups.get("ceilTurretBalloon") : LibGroup).frames.length) {
                 throw "Unknown group " + "ceilTurretBalloon";
@@ -838,9 +818,7 @@ class CeilTurret extends en.active.Turret {
             ePivot4.usingFactor = true;
             ePivot4.isUndefined = false;
             var var299: Float = 0.6 + Math.random() * 0.20000000000000007;
-            e.posChanged = true;
             e.scaleX = var299;
-            e.posChanged = true;
             e.scaleY = var299;
         }
         this.initStats();
@@ -852,7 +830,7 @@ class CeilTurret extends en.active.Turret {
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(413138944, 0.7 * this.cd.baseFps, false);
         this.snapped = true;
-        this.floating = false;
+        @:bypassAccessor this.floating = false;
         this.snapTimer = 0.0;
         this.initStats();
         var audioRecv = this._level.lAudio;
@@ -924,7 +902,7 @@ class CeilTurret extends en.active.Turret {
                 }
                 var assetsGameElements: SpriteLib = Assets.gameElements;
                 var rpRandom: Int->Int = null;
-                var rpParent: h2d.Object<Dynamic> = null;
+                var rpParent: h2d.Object = null;
                 var rpFrame = 0;
                 if (rpFrame < 0 || !assetsGameElements.groups.exists("ceilTurretLink") || (assetsGameElements.groups.get("ceilTurretLink") : LibGroup).frames.length <= rpFrame) {
                     throw "Unknown group " + "ceilTurretLink";
@@ -955,12 +933,9 @@ class CeilTurret extends en.active.Turret {
                 ePivot2.isUndefined = false;
                 var var336: Float = (this.cx + this.xr) * 24.0 + Math.random() * 6.0 * (Std.random(2) * 2 - 1);
                 var var358: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.random() * 5.0 * (Std.random(2) * 2 - 1);
-                e.posChanged = true;
                 e.x = var336;
-                e.posChanged = true;
                 e.y = var358;
                 var var365: Float = Math.atan2(ty - e.y, tx - e.x);
-                e.posChanged = true;
                 e.rotation = var365;
                 var eX: Float = e.x;
                 var eY: Float = e.y;
@@ -1011,7 +986,6 @@ class CeilTurret extends en.active.Turret {
                 }
                 e.rawTile.dx = var70.x;
                 e.rawTile.dy = var70.y;
-                e.posChanged = true;
                 e.scaleX = var376 / e.rawTile.width;
                 this.links.push(e);
             }
@@ -1094,143 +1068,11 @@ class CeilTurret extends en.active.Turret {
         }
     }
 
-    public override function getCLID(): Int {
-        return en.active.CeilTurret.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var rangeCase2: Int = this.rangeCase;
-        if (rangeCase2 >= 0 && rangeCase2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = rangeCase2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), rangeCase2);
-            @:privateAccess out4.pos += 4;
-        }
-        var snapTimer2: Float = this.snapTimer;
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-            (@:privateAccess out5.__expand(0));
-        }
-        if ((@:privateAccess out5.pos) & 3 == 0) {
-            (@:privateAccess out5.b).setF32((@:privateAccess out5.pos), snapTimer2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, snapTimer2);
-            ((@:privateAccess out5.b)).blit((@:privateAccess out5.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out5.pos += 4;
-        var var64: Int = (this.snapped ? 1 : 0);
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-            (@:privateAccess out6.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out6.b);
-        var pos4: Int = (@:privateAccess out6.pos);
-        @:privateAccess out6.pos = pos4 + 1;
-        b4[pos4] = var64;
-        var var74: Int = (this.floating ? 1 : 0);
-        var out7: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-            (@:privateAccess out7.__expand(0));
-        }
-        var b5: hl.Bytes = (@:privateAccess out7.b);
-        var pos5: Int = (@:privateAccess out7.pos);
-        @:privateAccess out7.pos = pos5 + 1;
-        b5[pos5] = var74;
-        __ctx.addKnownRef(this.target);
-        var launchCy2: Int = this.launchCy;
-        if (launchCy2 >= 0 && launchCy2 < 128) {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out8.b);
-            var pos6: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos6 + 1;
-            b6[pos6] = launchCy2;
-        } else {
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-                (@:privateAccess out9.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out9.b);
-            var pos7: Int = (@:privateAccess out9.pos);
-            @:privateAccess out9.pos = pos7 + 1;
-            b7[pos7] = 128;
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-                (@:privateAccess out10.__expand(0));
-            }
-            (@:privateAccess out10.b).setI32((@:privateAccess out10.pos), launchCy2);
-            @:privateAccess out10.pos += 4;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("rangeCase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("snapTimer");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("snapped");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("floating");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("target");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.CPoint"));
-        schema.fieldsNames.push("launchCy");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.active.CeilTurret.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var15: Int = __ctx.input.get(__ctx.inPos++);
-        if (var15 == 128) {
-            var15 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.rangeCase = var15;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.snapTimer = float;
-        this.snapped = __ctx.input.get(__ctx.inPos++) != 0;
-        this.floating = __ctx.input.get(__ctx.inPos++) != 0;
-        this.target = (cast __ctx.getRef(tool.CPoint, tool.CPoint.__clid) : tool.CPoint);
-        var var45: Int = __ctx.input.get(__ctx.inPos++);
-        if (var45 == 128) {
-            var45 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.launchCy = var45;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.active.CeilTurret.__eclids;
     }
 
-    public static function __anon_21598(pts: __ClosureCtx_8264, marks: Int, this_: Int): Void {
+    @:generated public static function __anon_21598(pts: __ClosureCtx_8264, marks: Int, this_: Int): Void {
         var var4: LevelMap = ((switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level == null ? null : (switch (pts) { case __ClosureCtx_8264.Ctx(_, _, __param): __param; })._level.map);
         var var38: Bool;
         if (var4.hasColl(marks, this_)) {

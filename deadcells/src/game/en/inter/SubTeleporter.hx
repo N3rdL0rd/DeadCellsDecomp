@@ -15,10 +15,8 @@ enum __ClosureCtx_9503 {
 
 class SubTeleporter extends en.Interactive {
     public static var __eclids: Array<Int> = [46206, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.SubTeleporter);
-
-    public var targetRoomId: Int;
-    public var tpId: String;
+    @:s public var targetRoomId: Int;
+    @:s public var tpId: String;
 
     public function new(lvl: pr.Level, x: Int, y: Int, toRid: Int, id: String) {
         super(lvl, x, y);
@@ -297,7 +295,7 @@ class SubTeleporter extends en.Interactive {
                 hCd = h.cd;
                 var hCd2: tool.Cooldown;
                 hCd2 = h.cd;
-                var get2: tool.Cooldown.CdInst;
+                var get2: tool.Cooldown.ToolCdInst;
                 get2 = h.cd.fastCheck.get(226492416);
                 var var19: Float = (get2 == null ? 0.0 : get2.frames);
                 hCd._setF(226492416, var19 / h.cd.baseFps * 0.7 * hCd2.baseFps, false);
@@ -311,124 +309,10 @@ class SubTeleporter extends en.Interactive {
         return en.inter.SubTeleporter.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.SubTeleporter.__clid;
+    @:generated public static function __anon_23248(): Void {
     }
 
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var targetRoomId2: Int = this.targetRoomId;
-        if (targetRoomId2 >= 0 && targetRoomId2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = targetRoomId2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), targetRoomId2);
-            @:privateAccess out4.pos += 4;
-        }
-        var tpId2: String = this.tpId;
-        if (tpId2 == null) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(tpId2, null);
-            var var48: Int = ofString2.length + 1;
-            if (var48 >= 0 && var48 < 128) {
-                var out6: haxe.io.BytesBuffer;
-                out6 = __ctx.out;
-                if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                    (@:privateAccess out6.__expand(0));
-                }
-                var b5: hl.Bytes;
-                b5 = (@:privateAccess out6.b);
-                var pos5: Int;
-                pos5 = (@:privateAccess out6.pos);
-                @:privateAccess out6.pos = pos5 + 1;
-                b5[pos5] = var48;
-            } else {
-                var out7: haxe.io.BytesBuffer;
-                out7 = __ctx.out;
-                if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                    (@:privateAccess out7.__expand(0));
-                }
-                var b6: hl.Bytes;
-                b6 = (@:privateAccess out7.b);
-                var pos6: Int;
-                pos6 = (@:privateAccess out7.pos);
-                @:privateAccess out7.pos = pos6 + 1;
-                b6[pos6] = 128;
-                var out8: haxe.io.BytesBuffer;
-                out8 = __ctx.out;
-                if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                    (@:privateAccess out8.__expand(0));
-                }
-                (@:privateAccess out8.b).setI32((@:privateAccess out8.pos), var48);
-                @:privateAccess out8.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("targetRoomId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("tpId");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.SubTeleporter.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var12: Int = __ctx.input.get(__ctx.inPos++);
-        if (var12 == 128) {
-            var12 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.targetRoomId = var12;
-        var var23: Int = __ctx.input.get(__ctx.inPos++);
-        if (var23 == 128) {
-            var23 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var9: String;
-        if (var23 == 0) {
-            var9 = null;
-        } else {
-            var9 = __ctx.input.getString(__ctx.inPos, var23 - 1, null);
-            __ctx.inPos += var23 - 1;
-        }
-        this.tpId = var9;
-    }
-
-    public static function __anon_23248(): Void {
-    }
-
-    public static function __anon_23250(by: __ClosureCtx_9503): Void {
+    @:generated public static function __anon_23250(by: __ClosureCtx_9503): Void {
         if (!(switch (by) { case __ClosureCtx_9503.Ctx(_, _, __param): __param; }).isTeleporter) {
             for (e in (cast pr.Level.inlineL41((switch (by) { case __ClosureCtx_9503.Ctx(_, __param, _): __param; })._level.entitiesByClass, 32068) : Array<en.Mob>)) {
                 var var14: Float;

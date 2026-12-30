@@ -12,9 +12,7 @@ import tool.Cooldown.Weapon;
 import en.Active;
 class HiddenGroundBlock extends en.Interactive {
     public static var __eclids: Array<Int> = [56837, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.HiddenGroundBlock);
-
-    public var item: tool.InventItem;
+    @:s public var item: tool.InventItem;
     public var back: HSprite;
     public var rune: HSprite;
     public var dmgSounds: Array<hxd.res.Sound>;
@@ -66,7 +64,7 @@ class HiddenGroundBlock extends en.Interactive {
             var var67: Null<Int> = 0;
             var var69: Null<Float> = 0.5;
             var var71: Null<Float> = 0.5;
-            var parent: h2d.Object<Dynamic> = null;
+            var parent: h2d.Object = null;
             var smooth: Null<Bool> = null;
             if (var71 == null) {
                 var71 = 0.0;
@@ -94,7 +92,7 @@ class HiddenGroundBlock extends en.Interactive {
             var var82: Null<Int> = 0;
             var var84: Null<Float> = 0.5;
             var var86: Null<Float> = 0.5;
-            var parent2: h2d.Object<Dynamic> = null;
+            var parent2: h2d.Object = null;
             var smooth2: Null<Bool> = null;
             if (var86 == null) {
                 var86 = 0.0;
@@ -125,7 +123,7 @@ class HiddenGroundBlock extends en.Interactive {
         var var114: Null<Int> = 0;
         var var116: Null<Float> = 0.5;
         var var118: Null<Float> = 0.5;
-        var parent3: h2d.Object<Dynamic> = null;
+        var parent3: h2d.Object = null;
         var smooth3: Null<Bool> = null;
         if (var118 == null) {
             var118 = 0.0;
@@ -353,7 +351,7 @@ class HiddenGroundBlock extends en.Interactive {
             heroCd._unsetK(427819008);
         }
         if (this.outlineShader != null) {
-            this.outlineShader.color__.w = 0.0;
+            this.outlineShader.color.w = 0.0;
         }
     }
 
@@ -431,24 +429,17 @@ class HiddenGroundBlock extends en.Interactive {
     public override function postUpdate(): Void {
         super.postUpdate();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.scaleX *= -1.0;
         var spr3: HSprite = this.spr;
-        spr3.posChanged = true;
         spr3.y -= 12.0;
         this.rune.set_visible(this.item != null);
         var rune2: HSprite = this.rune;
-        rune2.posChanged = true;
         rune2.x = this.spr.x;
-        rune2.posChanged = true;
         rune2.y = this.spr.y;
         var back2: HSprite = this.back;
-        back2.posChanged = true;
         back2.x = (this.cx + this.xr) * 24.0;
-        back2.posChanged = true;
         back2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var back3: HSprite = this.back;
-        back3.posChanged = true;
         back3.scaleX = this.spr.scaleX;
         if (this.item != null && !this.cd._hasSetF(396361728, 0.1 * this.cd.baseFps, false)) {
             var int: Float = 0.0;
@@ -530,7 +521,7 @@ class HiddenGroundBlock extends en.Interactive {
             runeColor.z = (var300 & 255) / 255.0;
             runeColor.w = (var300 >>> 24) / 255.0;
             if (this.outlineShader != null) {
-                this.outlineShader.color__.w = int;
+                this.outlineShader.color.w = int;
             }
             if (this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
                 var gameHero2: en.Hero;
@@ -558,10 +549,8 @@ class HiddenGroundBlock extends en.Interactive {
         }
         if (this.item == null) {
             var back4: HSprite = this.back;
-            back4.posChanged = true;
             back4.rotation = -1.57;
             var spr4: HSprite = this.spr;
-            spr4.posChanged = true;
             spr4.rotation = -1.57;
         }
     }
@@ -572,7 +561,7 @@ class HiddenGroundBlock extends en.Interactive {
             var var5: tool.EntityLight = this.cachedLights[0];
             var var30: Float = 0.4 + 0.05 * Math.sin(pr.Game.ME.ftime * 0.06);
             var5.invalidateDebug = true;
-            var5.l.shader.decayStart__ = var30;
+            var5.l.shader.decayStart = var30;
         }
         if (!this.cd._hasSetF(452984832, this.cd.baseFps, false)) {
             this.patchUsingOptions();
@@ -588,25 +577,4 @@ class HiddenGroundBlock extends en.Interactive {
         return en.inter.HiddenGroundBlock.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.HiddenGroundBlock.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.item);
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.HiddenGroundBlock.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-    }
 }

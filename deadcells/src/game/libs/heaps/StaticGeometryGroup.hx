@@ -7,7 +7,7 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.TileFlipMode;
 
 class StaticGeometryGroup extends MultiTileObject_h2d_TileGroup {
-    public function new(libs_: Array<SpriteLib>, parent: h2d.Object<Dynamic>) {
+    public function new(libs_: Array<SpriteLib>, parent: h2d.Object) {
         super(libs_, parent);
     }
 

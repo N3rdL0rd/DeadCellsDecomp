@@ -18,11 +18,9 @@ import libs.heaps.slib.SpritePivot;
 import ui.Tooltip;
 class Teleport extends en.Interactive {
     public static var __eclids: Array<Int> = [1386, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.Teleport);
-
-    public var opened: Bool;
-    public var revealed: Bool;
-    public var broken: Bool;
+    @:s public var opened: Bool;
+    @:s public var revealed: Bool;
+    @:s public var broken: Bool;
     public var pentagram: HSpriteBE;
     public var runes: Array<HSpriteBE>;
     public var tLight: tool.EntityLight;
@@ -1004,57 +1002,4 @@ class Teleport extends en.Interactive {
         return en.inter.Teleport.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.Teleport.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.opened ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var14: Int = (this.revealed ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var14;
-        var var24: Int = (this.broken ? 1 : 0);
-        var out4: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-            (@:privateAccess out4.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out4.b);
-        var pos4: Int = (@:privateAccess out4.pos);
-        @:privateAccess out4.pos = pos4 + 1;
-        b4[pos4] = var24;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("opened");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("revealed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("broken");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.Teleport.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.opened = __ctx.input.get(__ctx.inPos++) != 0;
-        this.revealed = __ctx.input.get(__ctx.inPos++) != 0;
-        this.broken = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

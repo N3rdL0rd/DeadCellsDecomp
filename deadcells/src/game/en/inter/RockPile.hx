@@ -9,14 +9,11 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class RockPile extends en.Interactive {
     public static var __eclids: Array<Int> = [3848, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.RockPile);
-
     public var blocks: Array<{ var dx: Float; var dy: Float; var e: HSprite; var fixed: Bool; var onGround: Bool; var x: Float; var y: Float; }>;
-    public var rockColor: Int;
+    public var rockColor: Int = 3237767;
     public var hole: tool.FPoint;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.rockColor = 3237767;
         super(lvl, x, y);
         this.xr = 0.5;
         this.hei = 48.0;
@@ -39,7 +36,7 @@ class RockPile extends en.Interactive {
             var slib2: SpriteLib;
             slib2 = this._level.slib;
             var rtSpriteRandom14: ((Int) -> Int) = null;
-            var rtSpriteParent33: h2d.Object<Dynamic> = null;
+            var rtSpriteParent33: h2d.Object = null;
             var rtSpriteZero14: Int = 0;
             if (rtSpriteZero14 < 0 || !slib2.groups.exists("gravatsParticle") || (slib2.groups.get("gravatsParticle") : LibGroup).frames.length <= rtSpriteZero14) {
                 throw "Unknown group " + "gravatsParticle";
@@ -67,13 +64,10 @@ class RockPile extends en.Interactive {
             var121 = Math.random() * 0.3;
             var var126: Float;
             var126 = Std.random(2) * 2 - 1;
-            e.posChanged = true;
             e.rotation = var121 * var126;
             var var132: Float;
             var132 = 0.9 + Math.random() * 0.20000000000000007;
-            e.posChanged = true;
             e.scaleX = var132;
-            e.posChanged = true;
             e.scaleY = var132;
             var ePivot2: SpritePivot;
             ePivot2 = e.pivot;
@@ -82,9 +76,7 @@ class RockPile extends en.Interactive {
             ePivot2.usingFactor = true;
             ePivot2.isUndefined = false;
             if (i == 0) {
-                e.posChanged = true;
                 e.x = this.hole.x;
-                e.posChanged = true;
                 e.y = this.hole.y;
                                 e.set(null, "gravatsRock");
             } else {
@@ -92,9 +84,7 @@ class RockPile extends en.Interactive {
                 var225 = this.hole.x + Math.cos(a) * d + Math.random() * 8.0 * (Std.random(2) * 2 - 1);
                 var var239: Float;
                 var239 = this.hole.y + Math.sin(a) * d + Math.random() * 8.0 * (Std.random(2) * 2 - 1);
-                e.posChanged = true;
                 e.x = var225;
-                e.posChanged = true;
                 e.y = var239;
             }
             this.blocks.push({ e: e, x: e.x, y: e.y, fixed: true, onGround: false, dx: cast 0, dy: cast 0 });
@@ -143,17 +133,14 @@ class RockPile extends en.Interactive {
     this.visible = var40;
     super.postUpdate();
     var spr2: HSprite = this.spr;
-    spr2.posChanged = true;
     spr2.x -= 10.0;
     var i: Int = 0;
     for (e in this.blocks) {
         var eE: HSprite;
         eE = e.e;
-        eE.posChanged = true;
         eE.x = e.x;
         var eE2: HSprite;
         eE2 = e.e;
-        eE2.posChanged = true;
         eE2.y = e.y;
         e.e.set_visible(this.visible);
         if (this.cd.fastCheck.exists(1163919360)) {
@@ -161,13 +148,11 @@ class RockPile extends en.Interactive {
             eE3 = e.e;
             var var70: Float;
             var70 = tool.Cooldown.inlineL243(eE3.x, Math.cos(pr.Game.ME.ftime * 1.5 + i * (2.0 + Math.random() * 0.5)), this.cd, 1163919360);
-            eE3.posChanged = true;
             eE3.x = var70;
             var eE4: HSprite;
             eE4 = e.e;
             var var94: Float;
             var94 = tool.Cooldown.inlineL243(eE4.y, Math.cos(4.0 + pr.Game.ME.ftime * 1.3 + i * (2.0 + Math.random() * 0.5)), this.cd, 1163919360);
-            eE4.posChanged = true;
             eE4.y = var94;
         }
         i++;
@@ -175,7 +160,6 @@ class RockPile extends en.Interactive {
     if (this.cd.fastCheck.exists(1163919360)) {
         var spr3: HSprite = this.spr;
         var var112: Float = tool.Cooldown.inlineL243(spr3.x, Math.cos(pr.Game.ME.ftime * 1.5), this.cd, 1163919360);
-        spr3.posChanged = true;
         spr3.x = var112;
     }
 }
@@ -230,7 +214,6 @@ class RockPile extends en.Interactive {
             } else {
                 var129 = false;
             }
-            eE.posChanged = true;
             eE.rotation = rotation2 + (var74 < 0.0 ? -var74 : var74) * (var129 ? 1.0 : 0.5);
             var var168: Bool;
             if (!e.onGround) {
@@ -252,16 +235,4 @@ class RockPile extends en.Interactive {
         return en.inter.RockPile.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.RockPile.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.rockColor = 3237767;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

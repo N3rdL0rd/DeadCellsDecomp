@@ -38,7 +38,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
     public var birds: Array<{ var e: HSprite; var ox: Float; var oy: Float; var x: Float; var y: Float; }>;
     public var grass: Array<{ var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; }>;
 
-    public function new(wrapper: h2d.Object<Dynamic>, titleLib: SpriteLib, gameOverVersion: Bool = false) {
+    public function new(wrapper: h2d.Object, titleLib: SpriteLib, gameOverVersion: Bool = false) {
         this.gameOverVersion = false;
         super(wrapper, titleLib);
         this.gameOverVersion = gameOverVersion;
@@ -262,12 +262,10 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         this.sb_bats.hasRotationScale = true;
         {
             var sb_bats2: HSpriteBatch = this.sb_bats;
-            sb_bats2.posChanged = true;
             sb_bats2.x = this.wrapper.x;
         }
         {
             var sb_bats3: HSpriteBatch = this.sb_bats;
-            sb_bats3.posChanged = true;
             sb_bats3.y = this.wrapper.y;
         }
         var sb_bats4: HSpriteBatch = this.sb_bats;
@@ -359,9 +357,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg3.rawTile.dy = var204.y;
         bg3.rawTile;
         }).height;
-        sb_bats4.posChanged = true;
-        var var276: Float = (var274 < var179 ? var179 : var274);
-        sb_bats4.scaleX = var276;
+        sb_bats4.scaleX = (var274 < var179 ? var179 : var274);
         var sb_bats5: HSpriteBatch = this.sb_bats;
         var var282: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var375: Float = var282 / ({
@@ -451,9 +447,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         bg5.rawTile.dy = var402.y;
         bg5.rawTile;
         }).height;
-        sb_bats5.posChanged = true;
-        var var475: Float = (var473 < var375 ? var375 : var473);
-        sb_bats5.scaleY = var475;
+        sb_bats5.scaleY = (var473 < var375 ? var375 : var473);
         Main.ME.root.addChildAt(this.sb_bats, Const.ROOT_DP_MAIN);
         var titleLib3: SpriteLib = this.titleLib;
         if (titleLib3.pages.length > 1) {
@@ -602,7 +596,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
 
     public function makeBird(id: String, c: Int): HSprite {
         var __dcNs: Null<Bool> = null;
-        var wrapper2: h2d.Object<Dynamic> = this.wrapper;
+        var wrapper2: h2d.Object = this.wrapper;
         var e: HSprite = new HSprite(this.titleLib, id, 0, null);
         if (wrapper2 != null) {
             wrapper2.addChild(e);
@@ -702,9 +696,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg2.rawTile.dx = var15.x;
         bg2.rawTile.dy = var15.y;
-        front2.posChanged = true;
         front2.x = -30.0;
-        front2.posChanged = true;
         front2.y = bg2.rawTile.height + 5.0;
         var frontRock2: HSprite = this.frontRock;
         var bg3: HSprite = this.bg;
@@ -747,9 +739,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg3.rawTile.dx = var150.x;
         bg3.rawTile.dy = var150.y;
-        frontRock2.posChanged = true;
         frontRock2.x = 0.0;
-        frontRock2.posChanged = true;
         frontRock2.y = bg3.rawTile.height;
         var pineTreeFront12: HSprite = this.pineTreeFront1;
         var bg4: HSprite = this.bg;
@@ -792,9 +782,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg4.rawTile.dx = var244.x;
         bg4.rawTile.dy = var244.y;
-        pineTreeFront12.posChanged = true;
         pineTreeFront12.x = 690.0;
-        pineTreeFront12.posChanged = true;
         pineTreeFront12.y = bg4.rawTile.height + 5.0;
         var pineTreeFront22: HSprite = this.pineTreeFront2;
         var bg5: HSprite = this.bg;
@@ -837,9 +825,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg5.rawTile.dx = var340.x;
         bg5.rawTile.dy = var340.y;
-        pineTreeFront22.posChanged = true;
         pineTreeFront22.x = 70.0;
-        pineTreeFront22.posChanged = true;
         pineTreeFront22.y = bg5.rawTile.height;
         var pineTreeFront32: HSprite = this.pineTreeFront3;
         var bg6: HSprite = this.bg;
@@ -882,9 +868,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg6.rawTile.dx = var434.x;
         bg6.rawTile.dy = var434.y;
-        pineTreeFront32.posChanged = true;
         pineTreeFront32.x = 123.0;
-        pineTreeFront32.posChanged = true;
         pineTreeFront32.y = bg6.rawTile.height;
         var pineTreeMid12: HSprite = this.pineTreeMid1;
         var bg7: HSprite = this.bg;
@@ -927,9 +911,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg7.rawTile.dx = var528.x;
         bg7.rawTile.dy = var528.y;
-        pineTreeMid12.posChanged = true;
         pineTreeMid12.x = 123.0;
-        pineTreeMid12.posChanged = true;
         pineTreeMid12.y = bg7.rawTile.height;
         var pineTreeMid22: HSprite = this.pineTreeMid2;
         var bg8: HSprite = this.bg;
@@ -972,9 +954,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg8.rawTile.dx = var622.x;
         bg8.rawTile.dy = var622.y;
-        pineTreeMid22.posChanged = true;
         pineTreeMid22.x = 123.0;
-        pineTreeMid22.posChanged = true;
         pineTreeMid22.y = bg8.rawTile.height;
         var pineTreeBack12: HSprite = this.pineTreeBack1;
         var bg9: HSprite = this.bg;
@@ -1017,14 +997,10 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg9.rawTile.dx = var716.x;
         bg9.rawTile.dy = var716.y;
-        pineTreeBack12.posChanged = true;
         pineTreeBack12.x = 123.0;
-        pineTreeBack12.posChanged = true;
         pineTreeBack12.y = bg9.rawTile.height - 4.0;
         var lightWindow2: HSprite = this.lightWindow;
-        lightWindow2.posChanged = true;
         lightWindow2.x = 478.0;
-        lightWindow2.posChanged = true;
         lightWindow2.y = 151.0;
         var castle2: HSprite = this.castle;
         var bg10: HSprite = this.bg;
@@ -1067,9 +1043,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg10.rawTile.dx = var817.x;
         bg10.rawTile.dy = var817.y;
-        castle2.posChanged = true;
         castle2.x = 250.0;
-        castle2.posChanged = true;
         castle2.y = bg10.rawTile.height;
         var mountainBG2: HSprite = this.mountainBG;
         var bg11: HSprite = this.bg;
@@ -1112,9 +1086,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg11.rawTile.dx = var911.x;
         bg11.rawTile.dy = var911.y;
-        mountainBG2.posChanged = true;
         mountainBG2.x = 0.0;
-        mountainBG2.posChanged = true;
         mountainBG2.y = bg11.rawTile.height;
         var lowCloudsFront2: HSprite = this.lowCloudsFront;
         var bg12: HSprite = this.bg;
@@ -1157,9 +1129,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg12.rawTile.dx = var1005.x;
         bg12.rawTile.dy = var1005.y;
-        lowCloudsFront2.posChanged = true;
         lowCloudsFront2.x = 0.0;
-        lowCloudsFront2.posChanged = true;
         lowCloudsFront2.y = bg12.rawTile.height;
         var lowCloudsBack2: HSprite = this.lowCloudsBack;
         var bg13: HSprite = this.bg;
@@ -1202,14 +1172,10 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg13.rawTile.dx = var1099.x;
         bg13.rawTile.dy = var1099.y;
-        lowCloudsBack2.posChanged = true;
         lowCloudsBack2.x = 0.0;
-        lowCloudsBack2.posChanged = true;
         lowCloudsBack2.y = bg13.rawTile.height;
         var topClouds2: HSprite = this.topClouds;
-        topClouds2.posChanged = true;
         topClouds2.x = 0.0;
-        topClouds2.posChanged = true;
         topClouds2.y = 0.0;
         var i: Int = 0;
         for (b in this.birds) {
@@ -1225,7 +1191,6 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             ftime2 = this.ftime;
             var var1190: Float;
             var1190 = Math.cos(off + this.ftime * 0.016);
-            bE.posChanged = true;
             bE.x = var1183 + 8.0 * var1190;
             var bE2: HSprite;
             bE2 = b.e;
@@ -1237,7 +1202,6 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             ftime3 = this.ftime;
             var var1206: Float;
             var1206 = Math.sin(off + this.ftime * 0.009);
-            bE2.posChanged = true;
             bE2.y = var1197 + (2 + i) * var1206;
             i++;
         }
@@ -1258,7 +1222,6 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             ftime5 = this.ftime;
             var var1229: Float;
             var1229 = Math.sin(this.ftime * 0.01);
-            lE.posChanged = true;
             lE.rotation = var1218 * (0.06 * var1223 + 0.1 * var1229);
             var lE2: HSprite;
             lE2 = l.e;
@@ -1270,7 +1233,6 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             ftime6 = this.ftime;
             var var1241: Float;
             var1241 = Math.cos(this.ftime * 0.1);
-            lE2.posChanged = true;
             lE2.scaleX = 1.0 + var1237 * var1241;
             var lE3: HSprite;
             lE3 = l.e;
@@ -1282,7 +1244,6 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             ftime7 = this.ftime;
             var var1252: Float;
             var1252 = Math.sin(this.ftime * 0.12);
-            lE3.posChanged = true;
             lE3.scaleY = 1.0 + var1248 * var1252;
         }
         var i = 0;
@@ -1693,16 +1654,11 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         eColor.z = (var86 & 255) / 255.0;
         eColor.w = (var86 >>> 24) / 255.0;
         var var115: Float = (0.7 + Math.random() * 0.30000000000000004) * z;
-        e.posChanged = true;
         e.scaleX = var115;
-        e.posChanged = true;
         e.scaleY = var115;
         e.alpha = 1.0;
-        e.posChanged = true;
         e.scaleX *= dir;
-        e.posChanged = true;
         e.x = x;
-        e.posChanged = true;
         e.y = y;
         var dx: Float = dir * (5.0 + (Math.random() * 2.0)) * spd;
         var dy: Float = -(dx < 0.0 ? -dx : dx) * vy * (0.9 + Math.random() * 0.20000000000000007) * spd;
@@ -1710,17 +1666,14 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
 
         var var2: HSprite = e;
         var var32: Float = var2.x + spdMul * dx * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
-        var2.posChanged = true;
         var2.x = var32;
         if (!this.gameOverVersion) {
             var var35: HSprite = e;
             var var59: Float = var35.y + spdMul * dy * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
-            var35.posChanged = true;
             var35.y = var59;
         }
         var var61: HSprite = e;
         var var73: Float = var61.y + 0.5 * Math.cos(this.ftime * 0.2) * this.tmod;
-        var61.posChanged = true;
         var61.y = var73;
         spdMul += (1.0 - spdMul) * 0.025 * this.tmod;
         var x2: Float = e.x;

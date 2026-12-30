@@ -2,8 +2,7 @@
 package en;
 
 class LevelTrap extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.LevelTrap);
-    public static var __eclids: Array<Int> = [41441, 38538];
+    @:generated public static var __eclids: Array<Int> = [41441, 38538];
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
         super(lvl, x, y);
@@ -52,10 +51,6 @@ class LevelTrap extends Entity {
         switch (x) {
             case 8, 23:
         }
-    }
-
-    public override function getCLID(): Int {
-        return en.LevelTrap.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

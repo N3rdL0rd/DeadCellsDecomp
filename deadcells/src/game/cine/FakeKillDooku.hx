@@ -20,8 +20,7 @@ import libs.Cooldown.CdInst;
 import ui.HUD;
 
 class SpawnTheBeast extends Entity {
-    public static var __clid: Int = hxbit.Serializer.registerClass(SpawnTheBeast);
-    public static var __eclids: Array<Int> = [41276, 38538];
+    @:generated public static var __eclids: Array<Int> = [41276, 38538];
 
     public var boss: en.mob.boss.DookuBeast;
     public var bossRoom: Room;
@@ -72,10 +71,8 @@ class SpawnTheBeast extends Entity {
         this._level.game.root.addChildAt(nameBossTxt, Const.ROOT_DP_CTX_UI);
         var var76: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var var85: Float = Std.int(var76 - Std.int(nameBossTxt.get_textWidth() * nameBossTxt.scaleX)) >> 1;
-        nameBossTxt.posChanged = true;
         nameBossTxt.x = var85;
         var var91: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-        nameBossTxt.posChanged = true;
         nameBossTxt.y = var91 * 0.18;
         nameBossTxt.alpha = 0.0;
         if (this.boss.get_hardMode()) {
@@ -117,7 +114,7 @@ class SpawnTheBeast extends Entity {
         if (arg0Boss.onDirChange != null && arg0Boss.dir != rtBatchDir) {
             arg0Boss.onDirChange(rtBatchDir);
         }
-        arg0Boss.dir = rtBatchDir;
+        @:bypassAccessor arg0Boss.dir = rtBatchDir;
     }, 0, null);
         gc.cm.__add(function(): Void {
 
@@ -149,7 +146,7 @@ class SpawnTheBeast extends Entity {
         if (hero.onDirChange != null && hero.dir != rtBatchDir) {
             hero.onDirChange(rtBatchDir);
         }
-        hero.dir = rtBatchDir;
+        @:bypassAccessor hero.dir = rtBatchDir;
     }, 0, null);
         gc.cm.__add(function(): Void {
 
@@ -160,7 +157,7 @@ class SpawnTheBeast extends Entity {
         if (hero.onDirChange != null && hero.dir != rtBatchDir) {
             hero.onDirChange(rtBatchDir);
         }
-        hero.dir = rtBatchDir;
+        @:bypassAccessor hero.dir = rtBatchDir;
     }, 0, null);
         gc.cm.__add(function(): Void {
 
@@ -177,281 +174,11 @@ class SpawnTheBeast extends Entity {
         this.boss.sprite.anim.blendMode = h2d.BlendMode.Alpha;
     }, 0, null);
         gc.cm.__add(function() {
-        var var980: spine.AnimationState.TrackEntry;
-        var queue2: spine.AnimationState.EventQueue;
-        var queue3: spine.AnimationState.EventQueue;
-        var var88: spine.AnimationState.TrackEntry;
-        var queue4: spine.AnimationState.EventQueue;
-        var var98: spine.AnimationState.TrackEntry;
-        var queue5: spine.AnimationState.EventQueue;
-        var var129: Float;
-        var data2: spine.AnimationStateData;
-        var animation2: spine.Animation;
-        var tempAnimationStateDataKey2: spine.AnimationStateData.AnimationStateDataKey;
-        var defaultMix2: Float;
-        var get2: Array<spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>>;
-        var var39: Float;
         var length3: Int;
-        var var40: spine.support.utils.AnimationStateMap.Entry_AnimationStateMap<spine.AnimationStateData.AnimationStateDataKey>;
-        var queue6: spine.AnimationState.EventQueue;
-        var timelinesRotation2: Array<Float>;
-        var objects3: Array<Dynamic>;
-        var listeners2: Array<spine.AnimationStateListener>;
-        var var211: Int;
-        var dyn: Dynamic;
-        var var214: Int;
-        var dyn2: Dynamic;
-        var var218: spine.AnimationState.TrackEntry;
         var var275: Int;
-        var dyn3: Dynamic;
-        var var51: spine.Event;
-        var objects2: Array<Dynamic>;
         var bossSprite: en.mob.boss.DookuBeastSpr = this.boss.sprite;
         if (bossSprite.dooku.cd == null || !bossSprite.dooku.cd.fastCheck.exists(1629487104)) {
-            var animState: spine.AnimationState = bossSprite.anim.state;
-            var findAnimation2: spine.Animation = animState.data.skeletonData.findAnimation("introduction");
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("Animation not found: " + "introduction");
-            }
-            if (findAnimation2 == null) {
-                throw new spine.support.error.IllegalArgumentException("animation cannot be null.");
-            }
-            var var60: Bool = true;
-            var rtIndexvar980 = 0;
-            var rtEntry = if (animState.tracks.length > rtIndexvar980) {
-                animState.tracks[0];
-            } else {
-                var tracks2: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-                var rtSizevar980 = 1;
-                var length2: Int = tracks2.length;
-                if (length2 > rtSizevar980) {
-                    tracks2.splice(rtSizevar980, rtSizevar980 - length2);
-                } else {
-                    if (length2 < rtSizevar980) {
-                        tracks2[rtSizevar980 - 1] = null;
-                    }
-                }
-                null;
-            };
-            var980 = rtEntry;
-            if (var980 != null) {
-                if (var980.nextTrackLast == -1.0) {
-                    var rtTracks: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-                    rtTracks[0] = var980.mixingFrom;
-                    queue2 = animState.queue;
-                    queue2.objects.push(1);
-                    queue2.objects.push(var980);
-                    queue3 = animState.queue;
-                    queue3.objects.push(2);
-                    queue3.objects.push(var980);
-                    queue3.AnimationState_this.animationsChanged = true;
-                    var88 = var980.next;
-                    while (var88 != null) {
-                        queue4 = animState.queue;
-                        queue4.objects.push(3);
-                        queue4.objects.push(var88);
-                        var88 = var88.next;
-                    }
-                    var980.next = null;
-                    var980 = var980.mixingFrom;
-                    var60 = false;
-                } else {
-                    var98 = var980.next;
-                    while (var98 != null) {
-                        queue5 = animState.queue;
-                        queue5.objects.push(3);
-                        queue5.objects.push(var98);
-                        var98 = var98.next;
-                    }
-                    var980.next = null;
-                }
-            }
-            var obtain2: spine.AnimationState.TrackEntry = animState.trackEntryPool.obtain();
-            obtain2.trackIndex = 0;
-            obtain2.animation = findAnimation2;
-            obtain2.loop = false;
-            obtain2.eventThreshold = 0.0;
-            obtain2.attachmentThreshold = 0.0;
-            obtain2.drawOrderThreshold = 0.0;
-            obtain2.animationStart = 0.0;
-            obtain2.animationEnd = findAnimation2.getDuration();
-            obtain2.animationLast = -1.0;
-            obtain2.nextAnimationLast = -1.0;
-            obtain2.delay = 0.0;
-            obtain2.trackTime = 0.0;
-            obtain2.trackLast = -1.0;
-            obtain2.nextTrackLast = -1.0;
-            obtain2.trackEnd = 999999999.0;
-            obtain2.timeScale = 1.0;
-            obtain2.alpha = 1.0;
-            obtain2.interruptAlpha = 1.0;
-            obtain2.mixTime = 0.0;
-            if (var980 == null) {
-                var129 = 0.0;
-            } else {
-                data2 = animState.data;
-                animation2 = var980.animation;
-                if (animation2 == null) {
-                    throw new spine.support.error.IllegalArgumentException("from cannot be null.");
-                }
-                if (findAnimation2 == null) {
-                    throw new spine.support.error.IllegalArgumentException("to cannot be null.");
-                }
-                data2.tempAnimationStateDataKey.a1 = animation2;
-                data2.tempAnimationStateDataKey.a2 = findAnimation2;
-                tempAnimationStateDataKey2 = data2.tempAnimationStateDataKey;
-                defaultMix2 = data2.defaultMix;
-                get2 = cast data2.animationToMixTime.get(tempAnimationStateDataKey2.getHashCode());
-                var39 = defaultMix2;
-                if (get2 != null) {
-                    for (var144 in 0...get2.length) {
-                        var40 = get2[var144];
-                        if ((var40.key : spine.AnimationStateData.AnimationStateDataKey).equals(tempAnimationStateDataKey2)) {
-                            var39 = cast(var40.value, Float);
-                            break;
-                        }
-                    }
-                }
-                var129 = var39;
-            }
-            obtain2.mixDuration = var129;
-            var rtIndexvar42 = 0;
-            var var42:spine.AnimationState.TrackEntry;
-            var rtNext = if (animState.tracks.length > rtIndexvar42) {
-                animState.tracks[0];
-            } else {
-                var tracks3: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-                var rtSizevar42 = 1;
-                var length4: Int = tracks3.length;
-                if (length4 > rtSizevar42) {
-                    tracks3.splice(rtSizevar42, rtSizevar42 - length4);
-                } else {
-                    if (length4 < rtSizevar42) {
-                        tracks3[rtSizevar42 - 1] = null;
-                    }
-                }
-                null;
-            };
-            var42 = rtNext;
-            var rtNextTracks: Array<spine.AnimationState.TrackEntry> = cast animState.tracks;
-            rtNextTracks[0] = obtain2;
-            if (var42 != null) {
-                if (var60) {
-                    queue6 = animState.queue;
-                    queue6.objects.push(1);
-                    queue6.objects.push(var42);
-                }
-                obtain2.mixingFrom = var42;
-                obtain2.mixTime = 0.0;
-                if (var42.mixingFrom != null && var42.mixDuration > 0.0) {
-                    var rtRatio = var42.mixTime / var42.mixDuration;
-                    obtain2.interruptAlpha *= Std.int(Math.min(1.0, Std.int(rtRatio)));
-                }
-                timelinesRotation2 = var42.timelinesRotation;
-                (cast timelinesRotation2.splice(0, timelinesRotation2.length) : Array<Float>);
-            }
-            var queue7: spine.AnimationState.EventQueue = animState.queue;
-            queue7.objects.push(0);
-            queue7.objects.push(obtain2);
-            queue7.AnimationState_this.animationsChanged = true;
-            var queue8: spine.AnimationState.EventQueue = animState.queue;
-            if (!queue8.drainDisabled) {
-                queue8.drainDisabled = true;
-                objects3 = queue8.objects;
-                listeners2 = cast queue8.AnimationState_this.listeners;
-                var211 = 0;
-                while (var211 < objects3.length) {
-                    dyn = objects3[var211];
-                    var214 = cast(dyn, Int);
-                    dyn2 = objects3[var211 + 1];
-                    var218 = dyn2;
-                    while (true) {
-                        var var222:Int;
-                        if (var214 == 0) {
-                                if (var218.listener != null) {
-                                    var218.listener.start(var218);
-                                }
-                                var var222 = 0;
-                                while (var222 < listeners2.length) {
-                                    listeners2[var222].start(var218);
-                                    var222++;
-                                }
-                            break;
-                        }
-                        if (var214 == 1) {
-                                if (var218.listener != null) {
-                                    var218.listener.interrupt(var218);
-                                }
-                                var var222 = 0;
-                                while (var222 < listeners2.length) {
-                                    listeners2[var222].interrupt(var218);
-                                    var222++;
-                                }
-                            break;
-                        }
-                        if (var214 == 2) {
-                                if (var218.listener != null) {
-                                    var218.listener.end(var218);
-                                }
-                                var var222 = 0;
-                                while (var222 < listeners2.length) {
-                                    listeners2[var222].end(var218);
-                                    var222++;
-                                }
-                                if (var218.listener != null) {
-                                    var218.listener.dispose(var218);
-                                }
-                                var var222 = 0;
-                                while (var222 < listeners2.length) {
-                                    listeners2[var222].dispose(var218);
-                                    var222++;
-                                }
-                                queue8.AnimationState_this.trackEntryPool.free(var218);
-                            break;
-                        }
-                        if (var214 == 3) {
-                                if (var218.listener != null) {
-                                    var218.listener.dispose(var218);
-                                }
-                                var var222 = 0;
-                                while (var222 < listeners2.length) {
-                                    listeners2[var222].dispose(var218);
-                                    var222++;
-                                }
-                                queue8.AnimationState_this.trackEntryPool.free(var218);
-                            break;
-                        }
-                        if (var214 == 4) {
-                                if (var218.listener != null) {
-                                    var218.listener.complete(var218);
-                                }
-                                var var222 = 0;
-                                while (var222 < listeners2.length) {
-                                    listeners2[var222].complete(var218);
-                                    var222++;
-                                }
-                            break;
-                        }
-                        if (var214 == 5) {
-                                dyn3 = objects3[var211++ + 2];
-                                var51 = dyn3;
-                                if (var218.listener != null) {
-                                    var218.listener.event(var218, var51);
-                                }
-                                var var222 = 0;
-                                while (var222 < listeners2.length) {
-                                    listeners2[var222].event(var218, var51);
-                                    var222++;
-                                }
-                        }
-                        break;
-                    }
-                    var211 += 2;
-                }
-                objects2 = queue8.objects;
-                objects2.splice(0, objects2.length);
-                queue8.drainDisabled = false;
-            }
+            bossSprite.anim.state.setAnimationByName(0, "introduction", false);
         }
     }, 0, null);
         gc.cm.__add(function(): Void {
@@ -505,7 +232,7 @@ class SpawnTheBeast extends Entity {
         if (hero.onDirChange != null && hero.dir != rtBatchDir) {
             hero.onDirChange(rtBatchDir);
         }
-        hero.dir = rtBatchDir;
+        @:bypassAccessor hero.dir = rtBatchDir;
     }, 0, null);
         gc.cm.__add(function() {
         var play2: AnimManager = hero.spr.get_anim().play("idleHoulala", null, null);
@@ -682,7 +409,7 @@ class SpawnTheBeast extends Entity {
         this.boss.setNemesisTarget(hero);
     }, 0, null);
         gc.cm.__add(function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var bossCd: tool.Cooldown = this.boss.cd;
         bossCd._setF(180355072, 2.0 * this.boss.cd.baseFps, false);
     }, 0, null);
@@ -717,21 +444,13 @@ class SpawnTheBeast extends Entity {
     public override function postUpdate(): Void {
         super.postUpdate();
         var mask2: h2d.Bitmap = this.mask;
-        mask2.posChanged = true;
         mask2.scaleX = this._level.viewport.wid + 10;
         var mask3: h2d.Bitmap = this.mask;
-        mask3.posChanged = true;
         mask3.scaleY = this._level.viewport.hei + 10;
         var mask4: h2d.Bitmap = this.mask;
-        mask4.posChanged = true;
         mask4.x = this._level.viewport.x - this.mask.scaleX * 0.5;
         var mask5: h2d.Bitmap = this.mask;
-        mask5.posChanged = true;
         mask5.y = this._level.viewport.y - this.mask.scaleY * 0.5;
-    }
-
-    public override function getCLID(): Int {
-        return SpawnTheBeast.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

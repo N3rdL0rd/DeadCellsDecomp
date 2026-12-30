@@ -28,9 +28,7 @@ class StartBow extends tool.weap.BaseBow {
         b.tail = en.BulletTail.Line(cast(super.get_curSkillInf().glowColor, Int), 0.7, null);
         b.spr.set(null, super.isLastCycle() ? "markArrow" : "smallBolt");
         var bSpr2: HSprite = b.spr;
-        bSpr2.posChanged = true;
         bSpr2.scaleX *= 0.5;
-        bSpr2.posChanged = true;
         bSpr2.scaleY *= 0.5;
         var glowColor2: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.removeAllLights(true);

@@ -13,14 +13,14 @@ import libs.Cooldown;
 import pr.ts.DlcPTitleScreenBg;
 import libs.Cooldown.CdInst;
 class HeroDeathDLCP extends HeroDeathBase {
-    public var wrapper: h2d.Object<Dynamic>;
+    public var wrapper: h2d.Object;
     public var titleMask: h2d.Bitmap;
     public var titleScreenBg: DlcPTitleScreenBg;
 
     public function new(e: en.Hero, lostBody: Bool) {
         super(e, lostBody);
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MAIN);
-        this.wrapper = new h2d.Object<Dynamic>(this.root);
+        this.wrapper = new h2d.Object(this.root);
         this.titleMask = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, null, null), this.root);
         this.wrapper.alpha = 0.0;
         this.titleMask.alpha = 0.0;
@@ -240,20 +240,16 @@ class HeroDeathDLCP extends HeroDeathBase {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var wrapper2: h2d.Object<Dynamic> = this.wrapper;
-        wrapper2.posChanged = true;
+        var wrapper2: h2d.Object = this.wrapper;
         wrapper2.x = 0.0;
-        var wrapper3: h2d.Object<Dynamic> = this.wrapper;
-        wrapper3.posChanged = true;
+        var wrapper3: h2d.Object = this.wrapper;
         wrapper3.y = 0.0;
         var titleMask2: h2d.Bitmap = this.titleMask;
-        titleMask2.posChanged = true;
         titleMask2.x = 0.0;
         var titleMask3: h2d.Bitmap = this.titleMask;
-        titleMask3.posChanged = true;
         titleMask3.y = 0.0;
         if (this.titleScreenBg != null) {
-            var wrapper4: h2d.Object<Dynamic> = this.wrapper;
+            var wrapper4: h2d.Object = this.wrapper;
             var var39: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var titleScreenBgBg: HSprite = this.titleScreenBg.bg;
             var var20: h2d.col.IPoint;
@@ -302,9 +298,8 @@ class HeroDeathDLCP extends HeroDeathBase {
             }
             titleScreenBgBg.rawTile.dx = var20.x;
             titleScreenBgBg.rawTile.dy = var20.y;
-            wrapper4.posChanged = true;
             wrapper4.scaleX = var39 / titleScreenBgBg.rawTile.width;
-            var wrapper5: h2d.Object<Dynamic> = this.wrapper;
+            var wrapper5: h2d.Object = this.wrapper;
             var var121: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var titleScreenBgBg2: HSprite = this.titleScreenBg.bg;
             var var144: h2d.col.IPoint;
@@ -353,7 +348,6 @@ class HeroDeathDLCP extends HeroDeathBase {
             }
             titleScreenBgBg2.rawTile.dx = var144.x;
             titleScreenBgBg2.rawTile.dy = var144.y;
-            wrapper5.posChanged = true;
             wrapper5.scaleY = var121 / titleScreenBgBg2.rawTile.height;
             var titleMaskTile: h2d.Tile = this.titleMask.tile;
             var var223: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());

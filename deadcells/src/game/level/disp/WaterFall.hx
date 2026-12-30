@@ -48,10 +48,8 @@ class WaterFall extends Process {
             this.wid *= _scaleX;
         }
         var water2: h2d.Bitmap = this.water;
-        water2.posChanged = true;
         water2.scaleX = this.wid / this.water.tile.width;
         var water3: h2d.Bitmap = this.water;
-        water3.posChanged = true;
         water3.scaleY = sY;
         var waterColor: h3d.Vector = this.water.color;
         var var91: Int = Std.int(255.0) << 24 | this.color;
@@ -60,10 +58,8 @@ class WaterFall extends Process {
         waterColor.z = (var91 & 255) / 255.0;
         waterColor.w = (var91 >>> 24) / 255.0;
         var water4: h2d.Bitmap = this.water;
-        water4.posChanged = true;
         water4.x = this.x;
         var water5: h2d.Bitmap = this.water;
-        water5.posChanged = true;
         water5.y = this.ymin;
         this.lDisp.level.scroller.addChildAt(this.water, waterTileLayer);
         this.speedWater = 5.0 + Math.random() * 5.0;
@@ -112,7 +108,6 @@ class WaterFall extends Process {
         var var59: Float = this.lDisp.level.viewport.x + this.lDisp.level.viewport.wid * 0.5 - this.cx * 24;
         this.x = var2 - var59 / this.speedPara;
         var water2: h2d.Bitmap = this.water;
-        water2.posChanged = true;
         water2.x = this.x;
         this.water.tile.setPosition(0, Std.int(this.ftime * -this.speedWater));
         var vp: Viewport = this.lDisp.level.viewport;

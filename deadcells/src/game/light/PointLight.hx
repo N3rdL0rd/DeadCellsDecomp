@@ -17,7 +17,7 @@ class PointLight extends Light {
     public var maxRange: Float;
     public var lastPos: h2d.col.Point;
 
-    public function new(p: h2d.Object<Dynamic>) {
+    public function new(p: h2d.Object) {
         this.ignoredByHero = false;
         super(p);
         this.shader = new Pkg_shader_PointLight();
@@ -48,8 +48,8 @@ class PointLight extends Light {
             return;
         }
         PointLight.nvisible++;
-        this.shader.depth__ = this.depth;
-        this.shader.range__ = this.range;
+        this.shader.depth = this.depth;
+        this.shader.range = this.range;
         var lastPosX: Float = this.lastPos.x;
         if (lastPosX != this.x || this.lastPos.y != this.y) {
             this.needUpdate = true;

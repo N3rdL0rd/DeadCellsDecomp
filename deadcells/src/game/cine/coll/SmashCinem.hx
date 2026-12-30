@@ -115,9 +115,7 @@ class SmashCinem extends KeyframesCinematic {
             var var24: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var28: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var bounds: h2d.col.Bounds = this.cs.root.getBounds(null, null);
-            csRoot.posChanged = true;
             csRoot.x = var24 * 0.2;
-            csRoot.posChanged = true;
             csRoot.y = var28 * 0.3 - (bounds.yMax - bounds.yMin) * 0.5;
         }
     }
@@ -141,9 +139,7 @@ class SmashCinem extends KeyframesCinematic {
             var var65 = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             var var70 = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
             var bounds: h2d.col.Bounds = this.cs.root.getBounds(null, null);
-            csRoot.posChanged = true;
             csRoot.x = var65 * 0.2;
-            csRoot.posChanged = true;
             csRoot.y = var70 * 0.3 - (bounds.yMax - bounds.yMin) * 0.5;
         }
         if (this.clb != null) {
@@ -151,9 +147,7 @@ class SmashCinem extends KeyframesCinematic {
             var clb2: ControlLabel = this.clb;
             var var106: Float = Std.int(cast(Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width(), Int) * 0.95) - this.clb.get_outerWidth() - Std.int(this.get_pixelScale() * 5.0);
             var var118: Float = Std.int(cast(Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height(), Int) * 0.95) - this.clb.get_outerHeight() - Std.int(this.get_pixelScale() * 5.0);
-            clb2.posChanged = true;
             clb2.x = var106;
-            clb2.posChanged = true;
             clb2.y = var118;
         }
     }

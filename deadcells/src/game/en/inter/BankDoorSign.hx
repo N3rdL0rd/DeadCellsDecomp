@@ -6,12 +6,9 @@ import libs.data.GetText;
 
 class BankDoorSign extends en.Interactive {
     public static var __eclids: Array<Int> = [35093, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.BankDoorSign);
-
-    public var droppedKey: Bool;
+    @:s public var droppedKey: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.droppedKey = false;
         super(lvl, x, y);
         this.activationPriority = 1.0;
         this.radius = 12.0;
@@ -31,7 +28,7 @@ class BankDoorSign extends en.Interactive {
         if (this.onDirChange != null && this.dir != var45) {
             this.onDirChange(var45);
         }
-        this.dir = var45;
+        @:bypassAccessor this.dir = var45;
         if (cast(pr.Game.ME.getBiomeVisitCount("Bank"), Int) > 1 && !this.droppedKey) {
             this.droppedKey = true;
             var key: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("BankFloor1Keycard", null), true, false);
@@ -76,47 +73,12 @@ class BankDoorSign extends en.Interactive {
         return en.inter.BankDoorSign.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.BankDoorSign.__clid;
+    @:generated public static function __anon_23221(): Void {
     }
 
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.droppedKey ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
+    @:generated public static function __anon_23224(): Void {
     }
 
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("droppedKey");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.BankDoorSign.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.droppedKey = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.droppedKey = __ctx.input.get(__ctx.inPos++) != 0;
-    }
-
-    public static function __anon_23221(): Void {
-    }
-
-    public static function __anon_23224(): Void {
-    }
-
-    public static function __anon_23226(): Void {
+    @:generated public static function __anon_23226(): Void {
     }
 }

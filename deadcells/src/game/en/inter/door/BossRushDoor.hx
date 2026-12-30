@@ -21,15 +21,13 @@ import ui.sel.BossSelector;
 
 class BossRushDoor extends en.Interactive {
     public static var __eclids: Array<Int> = [64105, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.door.BossRushDoor);
-
     public var glowSprite: HSprite;
     public var gadd: HSpriteBE;
     public var glowColor: Int;
-    public var bossRushType: String;
-    public var typeIdx: Int;
-    public var locked: Bool;
-    public var lockFactor: Float;
+    @:s public var bossRushType: String;
+    @:s public var typeIdx: Int;
+    @:s public var locked: Bool;
+    @:s public var lockFactor: Float;
     public var fxLockFactor: Float;
     public var grid: HSprite;
     public var isCustomBossRushUIOpen: Bool;
@@ -77,7 +75,7 @@ class BossRushDoor extends en.Interactive {
             var var109: Null<Float> = 0.5;
             var var111: Null<Float> = cast 1;
             var rtSpriteSmooth49: Null<Bool> = null;
-            var spr2: h2d.Object<Dynamic> = this.spr;
+            var spr2: h2d.Object = this.spr;
             if (var111 == null) {
                 var111 = 0.0;
             }
@@ -171,7 +169,7 @@ class BossRushDoor extends en.Interactive {
         var var243: Null<Float> = 0.5;
         var var65: Null<Float> = cast 1;
         var rtSpriteSmooth138: Null<Bool> = null;
-        var rtSpriteParent138: h2d.Object<Dynamic> = null;
+        var rtSpriteParent138: h2d.Object = null;
         if (var65 == null) {
             var65 = 0.0;
         }
@@ -249,9 +247,7 @@ class BossRushDoor extends en.Interactive {
         super.postUpdate();
         if (this.grid != null) {
             var grid2: HSprite = this.grid;
-            grid2.posChanged = true;
             grid2.x = this.spr.x;
-            grid2.posChanged = true;
             grid2.y = this.spr.y;
             var l: Int = this.grid.group.anim.length;
             var var9: Int = Math.round(l * (1.0 - this.fxLockFactor));
@@ -424,150 +420,6 @@ class BossRushDoor extends en.Interactive {
         return en.inter.door.BossRushDoor.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.door.BossRushDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var bossRushType2: String = this.bossRushType;
-        if (bossRushType2 == null) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = 0;
-        } else {
-            var ofString2: haxe.io.Bytes = haxe.io.Bytes.ofString(bossRushType2, null);
-            var var23: Int = ofString2.length + 1;
-            if (var23 >= 0 && var23 < 128) {
-                var out3: haxe.io.BytesBuffer;
-                out3 = __ctx.out;
-                if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                    (@:privateAccess out3.__expand(0));
-                }
-                var b3: hl.Bytes;
-                b3 = (@:privateAccess out3.b);
-                var pos3: Int;
-                pos3 = (@:privateAccess out3.pos);
-                @:privateAccess out3.pos = pos3 + 1;
-                b3[pos3] = var23;
-            } else {
-                var out4: haxe.io.BytesBuffer;
-                out4 = __ctx.out;
-                if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                    (@:privateAccess out4.__expand(0));
-                }
-                var b4: hl.Bytes;
-                b4 = (@:privateAccess out4.b);
-                var pos4: Int;
-                pos4 = (@:privateAccess out4.pos);
-                @:privateAccess out4.pos = pos4 + 1;
-                b4[pos4] = 128;
-                var out5: haxe.io.BytesBuffer;
-                out5 = __ctx.out;
-                if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                    (@:privateAccess out5.__expand(0));
-                }
-                (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), var23);
-                @:privateAccess out5.pos += 4;
-            }
-            (@:privateAccess __ctx.out.__add((@:privateAccess ofString2.b), 0, ofString2.length));
-        }
-        var typeIdx2: Int = this.typeIdx;
-        if (typeIdx2 >= 0 && typeIdx2 < 128) {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = typeIdx2;
-        } else {
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out7.b);
-            var pos6: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos6 + 1;
-            b6[pos6] = 128;
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-                (@:privateAccess out8.__expand(0));
-            }
-            (@:privateAccess out8.b).setI32((@:privateAccess out8.pos), typeIdx2);
-            @:privateAccess out8.pos += 4;
-        }
-        var var88: Int = (this.locked ? 1 : 0);
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.pos) == (@:privateAccess out9.size)) {
-            (@:privateAccess out9.__expand(0));
-        }
-        var b7: hl.Bytes = (@:privateAccess out9.b);
-        var pos7: Int = (@:privateAccess out9.pos);
-        @:privateAccess out9.pos = pos7 + 1;
-        b7[pos7] = var88;
-        var lockFactor2: Float = this.lockFactor;
-        var out10: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out10.size) < (@:privateAccess out10.pos) + 4) {
-            (@:privateAccess out10.__expand(0));
-        }
-        if ((@:privateAccess out10.pos) & 3 == 0) {
-            (@:privateAccess out10.b).setF32((@:privateAccess out10.pos), lockFactor2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, lockFactor2);
-            ((@:privateAccess out10.b)).blit((@:privateAccess out10.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out10.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("bossRushType");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PString);
-        schema.fieldsNames.push("typeIdx");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("locked");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("lockFactor");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.door.BossRushDoor.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var14: Int = __ctx.input.get(__ctx.inPos++);
-        if (var14 == 128) {
-            var14 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var var8: String;
-        if (var14 == 0) {
-            var8 = null;
-        } else {
-            var8 = __ctx.input.getString(__ctx.inPos, var14 - 1, null);
-            __ctx.inPos += var14 - 1;
-        }
-        this.bossRushType = var8;
-        var var31: Int = __ctx.input.get(__ctx.inPos++);
-        if (var31 == 128) {
-            var31 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.typeIdx = var31;
-        this.locked = __ctx.input.get(__ctx.inPos++) != 0;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.lockFactor = float;
-    }
-
-    public static function __anon_25113(): Void {
+    @:generated public static function __anon_25113(): Void {
     }
 }

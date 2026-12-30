@@ -12,19 +12,13 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class TrainingArmoryButton extends en.Interactive {
     public static var __eclids: Array<Int> = [6096, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.TrainingArmoryButton);
-
     public var isActivated: Bool;
-    public var linkedSpawners: Array<en.inter.RandomWeaponSpawner>;
-    public var hasLinkedSpawners: Bool;
-    public var spawnedItemsWaves: Array<Array<en.inter.ItemDrop>>;
-    public var flushLimit: Int;
+    public var linkedSpawners: Array<en.inter.RandomWeaponSpawner> = ([] : Array<en.inter.RandomWeaponSpawner>);
+    public var hasLinkedSpawners: Bool = false;
+    public var spawnedItemsWaves: Array<Array<en.inter.ItemDrop>> = [];
+    public var flushLimit: Int = 2;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.flushLimit = 2;
-        this.spawnedItemsWaves = [];
-        this.hasLinkedSpawners = false;
-        this.linkedSpawners = ([] : Array<en.inter.RandomWeaponSpawner>);
         super(lvl, x, y);
         this.hei = 31.200000000000003;
         this.isActivated = false;
@@ -101,20 +95,4 @@ class TrainingArmoryButton extends en.Interactive {
         return en.inter.TrainingArmoryButton.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.TrainingArmoryButton.__clid;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.linkedSpawners = ([] : Array<en.inter.RandomWeaponSpawner>);
-        this.hasLinkedSpawners = false;
-        
-        this.spawnedItemsWaves = [];
-        this.flushLimit = 2;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-    }
 }

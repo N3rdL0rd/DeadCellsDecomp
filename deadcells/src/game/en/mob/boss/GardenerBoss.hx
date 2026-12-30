@@ -26,57 +26,56 @@ enum __ClosureCtx_14867 {
 class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public static var actionDeck1: RandDeck;
     public static var actionDeck2: RandDeck;
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.boss.GardenerBoss);
-    public static var __eclids: Array<Int> = [65130, 44161, 32068, 38538];
+    @:generated public static var __eclids: Array<Int> = [65130, 44161, 32068, 38538];
 
-    public var action: en.mob.boss.BossAction;
-    public var lastAction: en.mob.boss.BossAction;
-    public var phaseName: en.mob.boss.Phase;
-    public var phase: Int;
-    public var walkPhase: Bool;
-    public var isJumping: Bool;
-    public var shortRangeMax: Int;
-    public var midRangeMin: Int;
-    public var midRangeMax: Int;
-    public var rangeDash: Int;
-    public var longRangeMin: Int;
-    public var maxSpeed: Float;
-    public var currentNbLoop: Int;
-    public var limitDistMushroom: Int;
-    public var curActionTimeF: Float;
+    @:s public var action: en.mob.boss.BossAction;
+    @:s public var lastAction: en.mob.boss.BossAction;
+    @:s public var phaseName: en.mob.boss.Phase;
+    @:s public var phase: Int;
+    @:s public var walkPhase: Bool = false;
+    @:s public var isJumping: Bool = false;
+    @:s public var shortRangeMax: Int = 4;
+    @:s public var midRangeMin: Int = 0;
+    @:s public var midRangeMax: Int = 4;
+    @:s public var rangeDash: Int = 7;
+    @:s public var longRangeMin: Int = 16;
+    @:s public var maxSpeed: Float = 1.8;
+    @:s public var currentNbLoop: Int = 3;
+    @:s public var limitDistMushroom: Int = 3;
+    @:s public var curActionTimeF: Float = 0.0;
     public var defaultZoom: Float;
-    public var nbBounce: Int;
+    @:s public var nbBounce: Int = 0;
     public var newAction: en.mob.boss.ActionDeck;
-    public var nbPitchFork: Int;
-    public var nbShovel: Int;
-    public var nbSickle: Int;
-    public var nbHoe: Int;
+    public var nbPitchFork: Int = 0;
+    public var nbShovel: Int = 0;
+    public var nbSickle: Int = 0;
+    public var nbHoe: Int = 0;
     public var currentPhaseStep: Int;
-    public var hoeLoop: Int;
-    public var forkLoop: Int;
-    public var sicklesLoop: Int;
-    public var shovelLoop: Int;
-    public var mainRoomCenterX: Int;
-    public var mainRoomLeftX: Int;
-    public var mainRoomRightX: Int;
-    public var roomOffsetX: Int;
-    public var roomOffsetY: Int;
-    public var roomFloorY: Int;
-    public var phaseTimer: Float;
-    public var initialTimer: Float;
-    public var bossRushModifiers: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; };
-    public var isBeaten: Bool;
-    public var isBuried: Bool;
-    public var plantAMush: Bool;
+    @:s public var hoeLoop: Int;
+    @:s public var forkLoop: Int;
+    @:s public var sicklesLoop: Int;
+    @:s public var shovelLoop: Int;
+    @:s public var mainRoomCenterX: Int;
+    @:s public var mainRoomLeftX: Int;
+    @:s public var mainRoomRightX: Int;
+    @:s public var roomOffsetX: Int;
+    @:s public var roomOffsetY: Int;
+    @:s public var roomFloorY: Int;
+    @:s public var phaseTimer: Float;
+    @:s public var initialTimer: Float;
+    @:s public var bossRushModifiers: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; };
+    public var isBeaten: Bool = false;
+    public var isBuried: Bool = false;
+    public var plantAMush: Bool = true;
     public var looped: Bool;
     public var tryToPreventDeathBool: Bool;
-    public var leftCarn: Bool;
-    public var rightCarn: Bool;
-    public var spawnCarn: Bool;
-    public var leftLigamentAttacked: Bool;
-    public var rightLigamentAttacked: Bool;
-    public var upLigamentFromSource: Bool;
-    public var duringVineLaunch: Bool;
+    public var leftCarn: Bool = false;
+    public var rightCarn: Bool = false;
+    public var spawnCarn: Bool = false;
+    public var leftLigamentAttacked: Bool = false;
+    public var rightLigamentAttacked: Bool = false;
+    public var upLigamentFromSource: Bool = false;
+    public var duringVineLaunch: Bool = false;
     public var ligamentSb: HSpriteBatch;
     public var ligamentsLeft1: Array<tool.BrambleLigament>;
     public var ligamentsRight1: Array<tool.BrambleLigament>;
@@ -84,29 +83,29 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var ligamentsRight2: Array<tool.BrambleLigament>;
     public var ligamentsLeft3: Array<tool.BrambleLigament>;
     public var ligamentsRight3: Array<tool.BrambleLigament>;
-    public var isDashing: Bool;
-    public var onCeiling: Bool;
-    public var onCeilingPitchFork: Bool;
-    public var newStepCreation: Bool;
-    public var isNextStepANewPhase: Bool;
-    public var currentLifeQuarter: Int;
-    public var totalLifeQuarter: Int;
-    public var extraOffsetY: Int;
-    public var sicklesFloatingAround: Bool;
-    public var isLigamentRemoval: Bool;
-    public var counter: Int;
-    public var currentSpeed: Float;
-    public var currentHoeNbHit: Int;
+    public var isDashing: Bool = false;
+    public var onCeiling: Bool = false;
+    public var onCeilingPitchFork: Bool = false;
+    public var newStepCreation: Bool = false;
+    public var isNextStepANewPhase: Bool = false;
+    public var currentLifeQuarter: Int = 4;
+    public var totalLifeQuarter: Int = 4;
+    public var extraOffsetY: Int = 100;
+    public var sicklesFloatingAround: Bool = false;
+    public var isLigamentRemoval: Bool = false;
+    public var counter: Int = 0;
+    public var currentSpeed: Float = 1.0;
+    public var currentHoeNbHit: Int = 0;
     public var timeLockBetweenPhase: Float;
     public var atkHoe: tool.skill.OldMobSkill;
-    public var ligamentTargetPos: Array<Int>;
-    public var mushes: Array<en.mob.boss.gardener.Mushroom>;
-    public var mushesCx: Array<Int>;
-    public var mushesSide: Array<en.mob.boss.gardener.Mushroom>;
-    public var mobs: Array<en.Mob>;
-    public var sicklesAr: Array<en.mob.boss.gardener.Sickle>;
-    public var seeds: Array<en.mob.boss.gardener.GardenerSeed>;
-    public var butterflyColors: Array<Int>;
+    public var ligamentTargetPos: Array<Int> = new Array<Int>();
+    public var mushes: Array<en.mob.boss.gardener.Mushroom> = new Array();
+    public var mushesCx: Array<Int> = new Array<Int>();
+    public var mushesSide: Array<en.mob.boss.gardener.Mushroom> = new Array();
+    public var mobs: Array<en.Mob> = new Array();
+    public var sicklesAr: Array<en.mob.boss.gardener.Sickle> = new Array();
+    public var seeds: Array<en.mob.boss.gardener.GardenerSeed> = new Array();
+    public var butterflyColors: Array<Int> = new Array<Int>();
     public var roomLeftPointX: Int;
     public var roomRightPointX: Int;
     public var roomTopPointY: Int;
@@ -116,63 +115,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public var tw_roomTopRightPointY: Int;
     public var waterColorLight: Int;
     public var waterPoisonColorLight: Int;
-    public var isHittable: Bool;
-    public var isWateringIntroAnim: Bool;
-    public var isAngryIntroAnim: Bool;
-    public var tmp: SpriteLib;
+    public var isHittable(default, set): Bool = true;
+    public var isWateringIntroAnim: Bool = false;
+    public var isAngryIntroAnim: Bool = false;
+    public var tmp: SpriteLib = Assets.lib.get("atlas/mushroom.atlas");
 
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
-        this.tmp = Assets.lib.get("atlas/mushroom.atlas");
-        this.isAngryIntroAnim = false;
-        this.isWateringIntroAnim = false;
-        this.isHittable = true;
-        this.butterflyColors = new Array<Int>();
-        this.seeds = new Array();
-        this.sicklesAr = new Array();
-        this.mobs = new Array();
-        this.mushesSide = new Array();
-        this.mushesCx = new Array<Int>();
-        this.mushes = new Array();
-        this.ligamentTargetPos = new Array<Int>();
-        this.currentHoeNbHit = 0;
-        this.currentSpeed = 1.0;
-        this.counter = 0;
-        this.isLigamentRemoval = false;
-        this.sicklesFloatingAround = false;
-        this.extraOffsetY = 100;
-        this.totalLifeQuarter = 4;
-        this.currentLifeQuarter = 4;
-        this.isNextStepANewPhase = false;
-        this.newStepCreation = false;
-        this.onCeilingPitchFork = false;
-        this.onCeiling = false;
-        this.isDashing = false;
-        this.duringVineLaunch = false;
-        this.upLigamentFromSource = false;
-        this.rightLigamentAttacked = false;
-        this.leftLigamentAttacked = false;
-        this.spawnCarn = false;
-        this.rightCarn = false;
-        this.leftCarn = false;
-        this.plantAMush = true;
-        this.isBuried = false;
-        this.isBeaten = false;
-        this.nbHoe = 0;
-        this.nbSickle = 0;
-        this.nbShovel = 0;
-        this.nbPitchFork = 0;
-        this.nbBounce = 0;
-        this.curActionTimeF = 0.0;
-        this.limitDistMushroom = 3;
-        this.currentNbLoop = 3;
-        this.maxSpeed = 1.8;
-        this.longRangeMin = 16;
-        this.rangeDash = 7;
-        this.midRangeMax = 4;
-        this.midRangeMin = 0;
-        this.shortRangeMax = 4;
-        this.isJumping = false;
-        this.walkPhase = false;
         super(lvl, x, y, "GardenerBoss", dmgTier, lifeTier);
         this.hei = 96.0;
         this.radius = 26.400000000000002;
@@ -188,7 +136,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.bossRushModifiers = { enabled: false, sicklesOnEveryAttack: false, spawnPitcher: false, moreSeeds: 0, spawnSpiker: false };
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.GardenerBoss {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int): en.mob.boss.GardenerBoss {
         var e: en.mob.boss.GardenerBoss = new en.mob.boss.GardenerBoss(lvl, x, y, dmgTier, lifeTier);
         e.init();
         return e;
@@ -518,7 +466,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.onDirChange != null && this.dir != rtDirection) {
                 this.onDirChange(rtDirection);
             }
-            this.dir = rtDirection;
+            @:bypassAccessor this.dir = rtDirection;
         }
     }
 
@@ -585,7 +533,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function initSkills(): Void {
         this.initRoomInfos();
         super.initSkills();
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("hoe");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("hoe");
         this.atkHoe = super.createOldMobSkill(inf);
         this.atkHoe.addFrontCircle(inf.radius, false, 0.5);
         this.atkHoe.dynOnChargeStart = () -> {
@@ -614,8 +562,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.atkHoe.dynOnExecute = function(_arg: Float) {
         var arg0Cd: tool.Cooldown;
         var var46: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         if (this.spawnCarn) {
             this.initMushroomSide();
         } else {
@@ -642,7 +590,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (get2 != null) {
                                 get2.frames = var46;
                             } else {
-                                cdInst = new tool.Cooldown.CdInst(1979711488, var46);
+                                cdInst = new tool.Cooldown.ToolCdInst(1979711488, var46);
                                 arg0Cd.fastCheck.set(1979711488, cdInst);
                                 arg0Cd.cdList.push(cdInst);
                             }
@@ -728,7 +676,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, var8, null, this_);
         return;
     };
-        var inf1: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("pitchForkAtk");
+        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("pitchForkAtk");
         var atkPitchFork: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         atkPitchFork.addBelowRect(2.0, 8.0, 0.5, null, false);
         atkPitchFork.dynOnChargeStart = () -> {
@@ -742,8 +690,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atkPitchFork.dynOnAttackAnim = () -> {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
+        var cdInst2: tool.Cooldown.ToolCdInst;
         this.spr.get_anim().play(inf1.execAnim, null, null).stopOnLastFrame();
         var anim: AnimManager = this.spr.get_anim();
         if (!anim.destroyed && anim.stack.length > 0) {
@@ -758,7 +706,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var min2: Float = Math.min(8.0, distY * 1.35);
         this.bump(0.0, min2, null);
         var cd2: tool.Cooldown = this.cd;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1981808640);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1981808640);
         if (get2 != null) {
             cd2.cdList.remove(get2);
             get2.frames = 0.0;
@@ -766,7 +714,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var cd3: tool.Cooldown = this.cd;
         var var109: Float = Math.ffloor(0.3 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1981808640);
+        var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(1981808640);
         if (get3 == null || !(var109 < get3.frames) || !false) {
             if (var109 <= 0.0 && get3 != null) {
                 if (get3 != null) {
@@ -778,7 +726,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (get3 != null) {
                     get3.frames = var109;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(1981808640, var109);
+                    cdInst = new tool.Cooldown.ToolCdInst(1981808640, var109);
                     cd3.fastCheck.set(1981808640, cdInst);
                     cd3.cdList.push(cdInst);
                 }
@@ -788,7 +736,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         cd4._unsetK(1983905792);
         var cd5: tool.Cooldown = this.cd;
         var var154: Float = Math.ffloor(0.8 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get5: tool.Cooldown.CdInst = cd5.fastCheck.get(1983905792);
+        var get5: tool.Cooldown.ToolCdInst = cd5.fastCheck.get(1983905792);
         if (get5 == null || !(var154 < get5.frames) || !false) {
             if (var154 <= 0.0 && get5 != null) {
                 if (get5 != null) {
@@ -800,7 +748,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (get5 != null) {
                     get5.frames = var154;
                 } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1983905792, var154);
+                    cdInst2 = new tool.Cooldown.ToolCdInst(1983905792, var154);
                     cd5.fastCheck.set(1983905792, cdInst2);
                     cd5.cdList.push(cdInst2);
                 }
@@ -887,7 +835,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         tool.atk.AttackUtils.hit(a, inf);
         return;
     };
-        var inf2: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("sickleAtkA");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("sickleAtkA");
         var atkSickle: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atkSickle.addFrontRect(3.0, 2.0, cast 0, cast 0, true);
         atkSickle.dynOnChargeStart = () -> {
@@ -984,7 +932,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, var8, null, inf);
         return;
     };
-        var inf3: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("sickleAtkB");
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("sickleAtkB");
         var atkSickle1: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         atkSickle1.addFrontRect(3.0, 2.0, cast 0, cast 0, true);
         atkSickle1.dynOnChargeStart = () -> {
@@ -1081,11 +1029,11 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, var8, null, inf);
         return;
     };
-        var inf4: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shovel");
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("shovel");
         var atkShovel: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         atkShovel.addFrontRect(7.0, 2.0, cast 0, cast 0, false);
         atkShovel.dynOnChargeStart = () -> {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.setAffectResist(15, 1.0);
         this.setAffectResist(23, 1.0);
         this.setAffectResist(46, 1.0);
@@ -1094,7 +1042,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.setAffectResist(9, 1.0);
         var cd2: tool.Cooldown = this.cd;
         var var63: Float = Math.ffloor(inf4.charge * 2.0 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1977614336);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1977614336);
         if (get2 == null || !(var63 < get2.frames) || !false) {
             if (var63 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1106,7 +1054,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (get2 != null) {
                     get2.frames = var63;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(1977614336, var63);
+                    cdInst = new tool.Cooldown.ToolCdInst(1977614336, var63);
                     cd2.fastCheck.set(1977614336, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -1124,7 +1072,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atkShovel.dynOnAttackAnim = () -> {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.setAffectResist(15, 0.75);
         this.setAffectResist(23, 0.75);
         this.setAffectResist(46, 0.75);
@@ -1136,7 +1084,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.action = en.mob.boss.BossAction.ShovelAtk;
         var cd2: tool.Cooldown = this.cd;
         var var55: Float = Math.ffloor(inf4.charge * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1992294400);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1992294400);
         if (get2 == null || !(var55 < get2.frames) || !false) {
             if (var55 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1148,7 +1096,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (get2 != null) {
                     get2.frames = var55;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(1992294400, var55);
+                    cdInst = new tool.Cooldown.ToolCdInst(1992294400, var55);
                     cd2.fastCheck.set(1992294400, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -1236,7 +1184,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atkShovel.dynOnInterrupt = (inf) -> {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.setAffectResist(15, 0.75);
         this.setAffectResist(23, 0.75);
         this.setAffectResist(46, 0.75);
@@ -1246,7 +1194,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.action = en.mob.boss.BossAction.ShovelAtk;
         var cd2: tool.Cooldown = this.cd;
         var var41: Float = Math.ffloor(inf4.charge * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1992294400);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1992294400);
         if (get2 == null || !(var41 < get2.frames) || !false) {
             if (var41 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1258,7 +1206,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (get2 != null) {
                     get2.frames = var41;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(1992294400, var41);
+                    cdInst = new tool.Cooldown.ToolCdInst(1992294400, var41);
                     cd2.fastCheck.set(1992294400, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -1266,15 +1214,15 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     };
-        var inf5: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("shovelUp");
+        var inf5: Rows.MobSkillRow = super.getOldSkillInfos("shovelUp");
         var atkShovelUp: tool.skill.OldMobSkill = super.createOldMobSkill(inf5);
         atkShovelUp.addAboveRect(3.0, 6.0, cast 0, null);
         atkShovelUp.dynOnChargeStart = function(): Void { this.spr.get_anim().stopWithStateAnims(); };
         atkShovelUp.dynOnAttackAnim = () -> {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var cd2: tool.Cooldown = this.cd;
         var var41: Float = Math.ffloor(inf5.coolDown / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1994391552);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1994391552);
         if (get2 == null || !(var41 < get2.frames) || !false) {
             if (var41 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1286,7 +1234,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (get2 != null) {
                     get2.frames = var41;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(1994391552, var41);
+                    cdInst = new tool.Cooldown.ToolCdInst(1994391552, var41);
                     cd2.fastCheck.set(1994391552, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -1377,14 +1325,14 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, var8, null, inf);
         return;
     };
-        var inf6: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("vineAtk");
+        var inf6: Rows.MobSkillRow = super.getOldSkillInfos("vineAtk");
         var atkVine: tool.skill.OldMobSkill = super.createOldMobSkill(inf6);
         atkVine.dynOnChargeStart = function(): Void {
     this.spr.get_anim().play(inf6.chargeAnim, null, null).loop(null);
 };
         atkVine.dynOnAttackAnim = () -> {
-        var cdInst: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
+        var cdInst2: tool.Cooldown.ToolCdInst;
         this.spr.get_anim().play(inf6.execAnim, null, null);
         this.gravity = 0.0;
         this.hasGravity = false;
@@ -1394,7 +1342,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.onCeiling = true;
         var cd2: tool.Cooldown = this.cd;
         var var53: Float = Math.ffloor(0.15 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(1996488704);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1996488704);
         if (get2 == null || !(var53 < get2.frames) || !false) {
             if (var53 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1406,7 +1354,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (get2 != null) {
                     get2.frames = var53;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(1996488704, var53);
+                    cdInst = new tool.Cooldown.ToolCdInst(1996488704, var53);
                     cd2.fastCheck.set(1996488704, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -1414,7 +1362,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var cd3: tool.Cooldown = this.cd;
         var var81: Float = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(1998585856);
+        var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(1998585856);
         if (get3 == null || !(var81 < get3.frames) || !false) {
             if (var81 <= 0.0 && get3 != null) {
                 if (get3 != null) {
@@ -1426,7 +1374,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (get3 != null) {
                     get3.frames = var81;
                 } else {
-                    cdInst2 = new tool.Cooldown.CdInst(1998585856, var81);
+                    cdInst2 = new tool.Cooldown.ToolCdInst(1998585856, var81);
                     cd3.fastCheck.set(1998585856, cdInst2);
                     cd3.cdList.push(cdInst2);
                 }
@@ -1439,7 +1387,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atkVine.dynOnChargeComplete = () -> {
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+        var inf: Rows.MobSkillRow;
         var infPower: Dynamic;
         var var16: Float;
         var typeof2: Type.ValueType;
@@ -1457,12 +1405,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var sickle: en.mob.boss.gardener.Sickle;
         var sickleCd: tool.Cooldown;
         var var188: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var sickleCd2: tool.Cooldown;
         var var223: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst2: tool.Cooldown.ToolCdInst;
         atkVine.playReleaseSfx(null, null);
         var bossRushModifiers2: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; } = this.bossRushModifiers;
         if (bossRushModifiers2.enabled) {
@@ -1532,17 +1480,17 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atkVine.dynOnTouchEntity = (e) -> {};
-        var inf7: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("wateringCan");
+        var inf7: Rows.MobSkillRow = super.getOldSkillInfos("wateringCan");
         var atkRoots: tool.skill.OldMobSkill = super.createOldMobSkill(inf7);
         atkRoots.dynOnChargeStart = () -> {};
         atkRoots.dynOnAttackAnim = function() {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.gravity = 0.0;
         this.hasGravity = false;
         this.set_isHittable(false);
         var arg0Cd: tool.Cooldown = this.cd;
         var var24: Float = Math.ffloor(0.5 / this.currentSpeed * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = arg0Cd.fastCheck.get(1998585856);
+        var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(1998585856);
         if (get2 == null || !(var24 < get2.frames) || !false) {
             if (var24 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1554,7 +1502,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (get2 != null) {
                     get2.frames = var24;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(1998585856, var24);
+                    cdInst = new tool.Cooldown.ToolCdInst(1998585856, var24);
                     arg0Cd.fastCheck.set(1998585856, cdInst);
                     arg0Cd.cdList.push(cdInst);
                 }
@@ -1633,18 +1581,18 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         tool.atk.AttackUtils.hit(a, inf);
         return;
     };
-        var inf8: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("sporeAtk");
+        var inf8: Rows.MobSkillRow = super.getOldSkillInfos("sporeAtk");
         var atkSpore: tool.skill.OldMobSkill = super.createOldMobSkill(inf8);
         atkSpore.dynOnChargeStart = function(): Void {
     this.spr.get_anim().play(inf8.chargeAnim, null, null).loop(null);
 };
         atkSpore.dynOnAttackAnim = () -> {
-        var cdInst: tool.Cooldown.CdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         this.spr.get_anim().play(inf8.execAnim, null, null);
         this.action = en.mob.boss.BossAction.Spore;
         var cd2: tool.Cooldown = this.cd;
         var var30: Float = Math.ffloor(0.2 * this.cd.baseFps * 1000.0) / 1000.0;
-        var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2000683008);
+        var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(2000683008);
         if (get2 == null || !(var30 < get2.frames) || !false) {
             if (var30 <= 0.0 && get2 != null) {
                 if (get2 != null) {
@@ -1656,7 +1604,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (get2 != null) {
                     get2.frames = var30;
                 } else {
-                    cdInst = new tool.Cooldown.CdInst(2000683008, var30);
+                    cdInst = new tool.Cooldown.ToolCdInst(2000683008, var30);
                     cd2.fastCheck.set(2000683008, cdInst);
                     cd2.cdList.push(cdInst);
                 }
@@ -1665,7 +1613,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atkSpore.dynOnChargeComplete = () -> {
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+        var inf: Rows.MobSkillRow;
         var infPower: Dynamic;
         var var16: Float;
         var typeof2: Type.ValueType;
@@ -1683,12 +1631,12 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var sickle: en.mob.boss.gardener.Sickle;
         var sickleCd: tool.Cooldown;
         var var188: Float;
-        var get2: tool.Cooldown.CdInst;
-        var cdInst: tool.Cooldown.CdInst;
+        var get2: tool.Cooldown.ToolCdInst;
+        var cdInst: tool.Cooldown.ToolCdInst;
         var sickleCd2: tool.Cooldown;
         var var223: Float;
-        var get3: tool.Cooldown.CdInst;
-        var cdInst2: tool.Cooldown.CdInst;
+        var get3: tool.Cooldown.ToolCdInst;
+        var cdInst2: tool.Cooldown.ToolCdInst;
         atkSpore.playReleaseSfx(null, null);
         var bossRushModifiers2: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; } = this.bossRushModifiers;
         if (bossRushModifiers2.enabled) {
@@ -1758,7 +1706,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return;
     };
         atkSpore.dynOnTouchEntity = (e) -> {};
-        var inf9: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("stomp");
+        var inf9: Rows.MobSkillRow = super.getOldSkillInfos("stomp");
         var atkStomp: tool.skill.OldMobSkill = super.createOldMobSkill(inf9);
         atkStomp.addBelowRect(5.0, 3.0, cast 0, null, false);
         atkStomp.dynOnChargeStart = () -> {};
@@ -1909,7 +1857,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.onDirChange != null && this.dir != var262) {
                     this.onDirChange(var262);
                 }
-                this.dir = var262;
+                @:bypassAccessor this.dir = var262;
             case "isHittableTimer":
                 this.set_isHittable(true);
                 this.duringVineLaunch = false;
@@ -1957,7 +1905,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.onDirChange != null && this.dir != var362) {
                     this.onDirChange(var362);
                 }
-                this.dir = var362;
+                @:bypassAccessor this.dir = var362;
                 this.spr.get_anim().play("introAngryLoop", null, null).loop(null);
                 Audio.ME.playSpeechEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_gardener_hoe_charge.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null);
             case "wateringAnticipation":
@@ -3092,7 +3040,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.onDirChange != null && this.dir != -1) {
                     this.onDirChange(-1);
                 }
-                this.dir = -1;
+                @:bypassAccessor this.dir = -1;
             }
             if (this.cx < this.aTarget.cx) {
                 if (this.dx < 0.6 * this.currentSpeed) {
@@ -3106,7 +3054,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.onDirChange != null && this.dir != 1) {
                     this.onDirChange(1);
                 }
-                this.dir = 1;
+                @:bypassAccessor this.dir = 1;
             }
             this.action = en.mob.boss.BossAction.Run;
             var anim: AnimManager = this.spr.get_anim();
@@ -3127,7 +3075,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.onDirChange != null && this.dir != var300) {
                     this.onDirChange(var300);
                 }
-                this.dir = var300;
+                @:bypassAccessor this.dir = var300;
             }
             this.plantAMush = false;
             if (this.looped && this.spawnCarn == false) {
@@ -3399,7 +3347,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var var3: Float = (this.looped ? this.maxSpeed : speed);
         this.currentSpeed = var3;
         this.currentNbLoop = nbLoop;
-        var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("wateringCan");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("wateringCan");
         if (!this.onCeiling && this.action != en.mob.boss.BossAction.Vine && !this.cd.fastCheck.exists(2006974464) && !this.cd.fastCheck.exists(2027945984)) {
             if (!this.cd._hasSetF(2051014656, 2.0 * this.cd.baseFps, false)) {
                 this.toggleVisibility(true);
@@ -3458,16 +3406,14 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.dx -= cast(inf.props.speed, Float) * (1.0 + (this.currentSpeed - 1.0) / 2.0);
                 }
                 var spr2: HSprite = this.spr;
-                spr2.posChanged = true;
                 spr2.scaleX = -1.0;
                 if (this.onDirChange != null && this.dir != -1) {
                     this.onDirChange(-1);
                 }
-                this.dir = -1;
+                @:bypassAccessor this.dir = -1;
             }
             if (this.cx < this.aTarget.cx) {
                 var spr3: HSprite = this.spr;
-                spr3.posChanged = true;
                 spr3.scaleX = 1.0;
                 if (this.dx < 0.6 * this.currentSpeed) {
                     this.dx += cast(inf.props.speed, Float) * (1.0 + (this.currentSpeed - 1.0) / 2.0);
@@ -3475,7 +3421,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.onDirChange != null && this.dir != 1) {
                     this.onDirChange(1);
                 }
-                this.dir = 1;
+                @:bypassAccessor this.dir = 1;
             }
         }
     }
@@ -3557,18 +3503,16 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     var spr2: HSprite;
                     spr2 = this.spr;
-                    spr2.posChanged = true;
                     spr2.scaleX = -1.0;
                     var rtBatchDir = -1;
                     if (this.onDirChange != null && this.dir != rtBatchDir) {
                         this.onDirChange(rtBatchDir);
                     }
-                    this.dir = rtBatchDir;
+                    @:bypassAccessor this.dir = rtBatchDir;
                 }
                 if (this.cx < this.aTarget.cx) {
                     var spr3: HSprite;
                     spr3 = this.spr;
-                    spr3.posChanged = true;
                     spr3.scaleX = 1.0;
                     var dx3: Float;
                     dx3 = this.dx;
@@ -3579,7 +3523,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (this.onDirChange != null && this.dir != rtDirection) {
                         this.onDirChange(rtDirection);
                     }
-                    this.dir = rtDirection;
+                    @:bypassAccessor this.dir = rtDirection;
                 }
             } else {
                 if (!this.cd.fastCheck.exists(2004877312)) {
@@ -3667,16 +3611,14 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     this.dx -= 0.15 * this.currentSpeed;
                 }
                 var spr2: HSprite = this.spr;
-                spr2.posChanged = true;
                 spr2.scaleX = -1.0;
                 if (this.onDirChange != null && this.dir != -1) {
                     this.onDirChange(-1);
                 }
-                this.dir = -1;
+                @:bypassAccessor this.dir = -1;
             }
             if (this.cx < this.mainRoomCenterX + this.roomOffsetX) {
                 var spr3: HSprite = this.spr;
-                spr3.posChanged = true;
                 spr3.scaleX = 1.0;
                 if (this.dx < 0.6 * this.currentSpeed) {
                     this.dx += 0.15 * this.currentSpeed;
@@ -3684,7 +3626,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (this.onDirChange != null && this.dir != 1) {
                     this.onDirChange(1);
                 }
-                this.dir = 1;
+                @:bypassAccessor this.dir = 1;
             }
             this.action = en.mob.boss.BossAction.Sickles;
             var var34: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
@@ -3721,7 +3663,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cd2: tool.Cooldown = this.cd;
                     var49 = Math.ffloor(1.0 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     var49 /= 1000.0;
-                    var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(2040528896);
+                    var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(2040528896);
                     if (get2 == null || !(var49 < get2.frames) || !false) {
                         if (var49 <= 0.0 && get2 != null) {
                             if (get2 != null) {
@@ -3733,7 +3675,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (get2 != null) {
                                 get2.frames = var49;
                             } else {
-                                var cdInst: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(2040528896, var49);
+                                var cdInst: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2040528896, var49);
                                 cd2.fastCheck.set(2040528896, cdInst);
                                 cd2.cdList.push(cdInst);
                             }
@@ -3747,7 +3689,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cd3: tool.Cooldown = this.cd;
                     var49 = Math.ffloor(0.4 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     var49 /= 1000.0;
-                    var get3: tool.Cooldown.CdInst = cd3.fastCheck.get(2044723200);
+                    var get3: tool.Cooldown.ToolCdInst = cd3.fastCheck.get(2044723200);
                     if (get3 == null || !(var49 < get3.frames) || !false) {
                         if (var49 <= 0.0 && get3 != null) {
                             if (get3 != null) {
@@ -3759,7 +3701,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (get3 != null) {
                                 get3.frames = var49;
                             } else {
-                                var cdInst2: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(2044723200, var49);
+                                var cdInst2: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2044723200, var49);
                                 cd3.fastCheck.set(2044723200, cdInst2);
                                 cd3.cdList.push(cdInst2);
                             }
@@ -3768,7 +3710,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var cd4: tool.Cooldown = this.cd;
                     var49 = Math.ffloor(0.7 / this.currentSpeed * this.cd.baseFps * 1000.0);
                     var49 /= 1000.0;
-                    var get4: tool.Cooldown.CdInst = cd4.fastCheck.get(2046820352);
+                    var get4: tool.Cooldown.ToolCdInst = cd4.fastCheck.get(2046820352);
                     if (get4 == null || !(var49 < get4.frames) || !false) {
                         if (var49 <= 0.0 && get4 != null) {
                             if (get4 != null) {
@@ -3780,7 +3722,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (get4 != null) {
                                 get4.frames = var49;
                             } else {
-                                var cdInst3: tool.Cooldown.CdInst = new tool.Cooldown.CdInst(2046820352, var49);
+                                var cdInst3: tool.Cooldown.ToolCdInst = new tool.Cooldown.ToolCdInst(2046820352, var49);
                                 cd4.fastCheck.set(2046820352, cdInst3);
                                 cd4.cdList.push(cdInst3);
                             }
@@ -3834,7 +3776,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var cd3: tool.Cooldown = this.cd;
             cd3._setF(1986002944, 1.0 / this.currentSpeed * this.cd.baseFps, false);
             this.action = en.mob.boss.BossAction.Attack;
-            var inf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("sickle");
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("sickle");
             var infPower: Dynamic = inf.power;
             var trR0_var2: libs.Rand = null;
             var trR0_var3: Bool = false;
@@ -4110,7 +4052,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var loaderTmp16 = hxd.Res.get_loader();
                 audioTmp16.playEventAt((cast loaderTmp16.loadCache("sfx/enm/enm_gardener_burry.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
-            var get4: tool.Cooldown.CdInst = this.cd.fastCheck.get(2034237440);
+            var get4: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(2034237440);
             var var188: Float = (get4 == null ? 0.0 : get4.frames);
             if (var188 / this.cd.baseFps < 1.0 / this.currentSpeed && this.mushes.length > 0) {
                 var var42: en.mob.boss.gardener.Mushroom = this.mushes[0];
@@ -4122,7 +4064,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     audioTmp17.playEventAt((cast loaderTmp17.loadCache("sfx/enm/enm_gardener_shovelDig.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 }
             }
-            var get6: tool.Cooldown.CdInst = this.cd.fastCheck.get(2034237440);
+            var get6: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(2034237440);
             var var277: Float = (get6 == null ? 0.0 : get6.frames);
             if (var277 / this.cd.baseFps < 0.3 / this.currentSpeed) {
                 this.isBuried = true;
@@ -4170,9 +4112,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 if (this.onDirChange != null && this.dir != rpDir) {
                                     this.onDirChange(rpDir);
                                 }
-                                this.dir = rpDir;
+                                @:bypassAccessor this.dir = rpDir;
                                 var437 = this.spr;
-                                var437.posChanged = true;
                                 var437.scaleX = 1.0;
                                 this.xr = 0.5;
                             } else {
@@ -4181,9 +4122,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 if (this.onDirChange != null && this.dir != rpDir) {
                                     this.onDirChange(rpDir);
                                 }
-                                this.dir = rpDir;
+                                @:bypassAccessor this.dir = rpDir;
                                 var451 = this.spr;
-                                var451.posChanged = true;
                                 var451.scaleX = -1.0;
                                 this.xr = 0.5;
                             }
@@ -4386,7 +4326,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this.cd.fastCheck.exists(1977614336)) {
             var cd2: tool.Cooldown = this.cd;
             var var19: Float = Math.ffloor(sec * this.cd.baseFps * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(54525952);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(54525952);
             if (get2 == null || !(var19 < get2.frames)) {
                 if (var19 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -4398,8 +4338,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (get2 != null) {
                         get2.frames = var19;
                     } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(54525952, var19);
+                        var cdInst: tool.Cooldown.ToolCdInst;
+                        cdInst = new tool.Cooldown.ToolCdInst(54525952, var19);
                         cd2.fastCheck.set(54525952, cdInst);
                         cd2.cdList.push(cdInst);
                     }
@@ -4412,7 +4352,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (!this.cd.fastCheck.exists(1977614336)) {
             var cd2: tool.Cooldown = this.cd;
             var var16: Float = Math.ffloor(frames * 1000.0) / 1000.0;
-            var get2: tool.Cooldown.CdInst = cd2.fastCheck.get(54525952);
+            var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(54525952);
             if (get2 == null || !(var16 < get2.frames)) {
                 if (var16 <= 0.0 && get2 != null) {
                     if (get2 != null) {
@@ -4424,8 +4364,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     if (get2 != null) {
                         get2.frames = var16;
                     } else {
-                        var cdInst: tool.Cooldown.CdInst;
-                        cdInst = new tool.Cooldown.CdInst(54525952, var16);
+                        var cdInst: tool.Cooldown.ToolCdInst;
+                        cdInst = new tool.Cooldown.ToolCdInst(54525952, var16);
                         cd2.fastCheck.set(54525952, cdInst);
                         cd2.cdList.push(cdInst);
                     }
@@ -4715,7 +4655,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function applyBossRushModifier(bossRushProps: { @:optional var buff: Null<Float>; @:optional var cd: Null<Float>; @:optional var charge: Null<Float>; @:optional var delay: Null<Float>; @:optional var extraAtk: Null<Bool>; @:optional var extraMob0: Null<Bool>; @:optional var extraMob1: Null<Bool>; @:optional var heal: Null<Float>; @:optional var invincibility: Null<Bool>; @:optional var lock: Null<Float>; @:optional var max: Null<Float>; @:optional var mul: Null<Float>; @:optional var speed: Null<Float>; @:optional var teleportExit: Null<Bool>; }): Void {
+    public function applyBossRushModifier(bossRushProps: Rows.BossRushBossesRowProps): Void {
         this.bossRushModifiers.enabled = true;
         if (bossRushProps.extraAtk != null) {
             this.bossRushModifiers.sicklesOnEveryAttack = cast(bossRushProps.extraAtk, Bool);
@@ -4733,992 +4673,24 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         super.setColorMap("Gardener", "bossRushHard", null);
     }
 
-    public override function getCLID(): Int {
-        return en.mob.boss.GardenerBoss.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        hxbit.enumSer.Macros.En_mob_boss_BossAction.doSerialize(__ctx, this.action);
-        hxbit.enumSer.Macros.En_mob_boss_BossAction.doSerialize(__ctx, this.lastAction);
-        hxbit.enumSer.Macros.En_mob_boss_Phase.doSerialize(__ctx, this.phaseName);
-        var phase2: Int = this.phase;
-        if (phase2 >= 0 && phase2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = phase2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), phase2);
-            @:privateAccess out4.pos += 4;
-        }
-        var var44: Int = (this.walkPhase ? 1 : 0);
-        var out5: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-            (@:privateAccess out5.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out5.b);
-        var pos4: Int = (@:privateAccess out5.pos);
-        @:privateAccess out5.pos = pos4 + 1;
-        b4[pos4] = var44;
-        var var54: Int = (this.isJumping ? 1 : 0);
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-            (@:privateAccess out6.__expand(0));
-        }
-        var b5: hl.Bytes = (@:privateAccess out6.b);
-        var pos5: Int = (@:privateAccess out6.pos);
-        @:privateAccess out6.pos = pos5 + 1;
-        b5[pos5] = var54;
-        var shortRangeMax2: Int = this.shortRangeMax;
-        if (shortRangeMax2 >= 0 && shortRangeMax2 < 128) {
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.pos) == (@:privateAccess out7.size)) {
-                (@:privateAccess out7.__expand(0));
-            }
-            var b6: hl.Bytes = (@:privateAccess out7.b);
-            var pos6: Int = (@:privateAccess out7.pos);
-            @:privateAccess out7.pos = pos6 + 1;
-            b6[pos6] = shortRangeMax2;
-        } else {
-            var out8: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out8.pos) == (@:privateAccess out8.size)) {
-                (@:privateAccess out8.__expand(0));
-            }
-            var b7: hl.Bytes = (@:privateAccess out8.b);
-            var pos7: Int = (@:privateAccess out8.pos);
-            @:privateAccess out8.pos = pos7 + 1;
-            b7[pos7] = 128;
-            var out9: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-                (@:privateAccess out9.__expand(0));
-            }
-            (@:privateAccess out9.b).setI32((@:privateAccess out9.pos), shortRangeMax2);
-            @:privateAccess out9.pos += 4;
-        }
-        var midRangeMin2: Int = this.midRangeMin;
-        if (midRangeMin2 >= 0 && midRangeMin2 < 128) {
-            var out10: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out10.pos) == (@:privateAccess out10.size)) {
-                (@:privateAccess out10.__expand(0));
-            }
-            var b8: hl.Bytes = (@:privateAccess out10.b);
-            var pos8: Int = (@:privateAccess out10.pos);
-            @:privateAccess out10.pos = pos8 + 1;
-            b8[pos8] = midRangeMin2;
-        } else {
-            var out11: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out11.pos) == (@:privateAccess out11.size)) {
-                (@:privateAccess out11.__expand(0));
-            }
-            var b9: hl.Bytes = (@:privateAccess out11.b);
-            var pos9: Int = (@:privateAccess out11.pos);
-            @:privateAccess out11.pos = pos9 + 1;
-            b9[pos9] = 128;
-            var out12: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out12.size) < (@:privateAccess out12.pos) + 4) {
-                (@:privateAccess out12.__expand(0));
-            }
-            (@:privateAccess out12.b).setI32((@:privateAccess out12.pos), midRangeMin2);
-            @:privateAccess out12.pos += 4;
-        }
-        var midRangeMax2: Int = this.midRangeMax;
-        if (midRangeMax2 >= 0 && midRangeMax2 < 128) {
-            var out13: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out13.pos) == (@:privateAccess out13.size)) {
-                (@:privateAccess out13.__expand(0));
-            }
-            var b10: hl.Bytes = (@:privateAccess out13.b);
-            var pos10: Int = (@:privateAccess out13.pos);
-            @:privateAccess out13.pos = pos10 + 1;
-            b10[pos10] = midRangeMax2;
-        } else {
-            var out14: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out14.pos) == (@:privateAccess out14.size)) {
-                (@:privateAccess out14.__expand(0));
-            }
-            var b11: hl.Bytes = (@:privateAccess out14.b);
-            var pos11: Int = (@:privateAccess out14.pos);
-            @:privateAccess out14.pos = pos11 + 1;
-            b11[pos11] = 128;
-            var out15: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out15.size) < (@:privateAccess out15.pos) + 4) {
-                (@:privateAccess out15.__expand(0));
-            }
-            (@:privateAccess out15.b).setI32((@:privateAccess out15.pos), midRangeMax2);
-            @:privateAccess out15.pos += 4;
-        }
-        var rangeDash2: Int = this.rangeDash;
-        if (rangeDash2 >= 0 && rangeDash2 < 128) {
-            var out16: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out16.pos) == (@:privateAccess out16.size)) {
-                (@:privateAccess out16.__expand(0));
-            }
-            var b12: hl.Bytes = (@:privateAccess out16.b);
-            var pos12: Int = (@:privateAccess out16.pos);
-            @:privateAccess out16.pos = pos12 + 1;
-            b12[pos12] = rangeDash2;
-        } else {
-            var out17: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out17.pos) == (@:privateAccess out17.size)) {
-                (@:privateAccess out17.__expand(0));
-            }
-            var b13: hl.Bytes = (@:privateAccess out17.b);
-            var pos13: Int = (@:privateAccess out17.pos);
-            @:privateAccess out17.pos = pos13 + 1;
-            b13[pos13] = 128;
-            var out18: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out18.size) < (@:privateAccess out18.pos) + 4) {
-                (@:privateAccess out18.__expand(0));
-            }
-            (@:privateAccess out18.b).setI32((@:privateAccess out18.pos), rangeDash2);
-            @:privateAccess out18.pos += 4;
-        }
-        var longRangeMin2: Int = this.longRangeMin;
-        if (longRangeMin2 >= 0 && longRangeMin2 < 128) {
-            var out19: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out19.pos) == (@:privateAccess out19.size)) {
-                (@:privateAccess out19.__expand(0));
-            }
-            var b14: hl.Bytes = (@:privateAccess out19.b);
-            var pos14: Int = (@:privateAccess out19.pos);
-            @:privateAccess out19.pos = pos14 + 1;
-            b14[pos14] = longRangeMin2;
-        } else {
-            var out20: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out20.pos) == (@:privateAccess out20.size)) {
-                (@:privateAccess out20.__expand(0));
-            }
-            var b15: hl.Bytes = (@:privateAccess out20.b);
-            var pos15: Int = (@:privateAccess out20.pos);
-            @:privateAccess out20.pos = pos15 + 1;
-            b15[pos15] = 128;
-            var out21: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out21.size) < (@:privateAccess out21.pos) + 4) {
-                (@:privateAccess out21.__expand(0));
-            }
-            (@:privateAccess out21.b).setI32((@:privateAccess out21.pos), longRangeMin2);
-            @:privateAccess out21.pos += 4;
-        }
-        var maxSpeed2: Float = this.maxSpeed;
-        var out22: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out22.size) < (@:privateAccess out22.pos) + 4) {
-            (@:privateAccess out22.__expand(0));
-        }
-        if ((@:privateAccess out22.pos) & 3 == 0) {
-            (@:privateAccess out22.b).setF32((@:privateAccess out22.pos), maxSpeed2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, maxSpeed2);
-            ((@:privateAccess out22.b)).blit((@:privateAccess out22.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out22.pos += 4;
-        var currentNbLoop2: Int = this.currentNbLoop;
-        if (currentNbLoop2 >= 0 && currentNbLoop2 < 128) {
-            var out23: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out23.pos) == (@:privateAccess out23.size)) {
-                (@:privateAccess out23.__expand(0));
-            }
-            var b16: hl.Bytes = (@:privateAccess out23.b);
-            var pos16: Int = (@:privateAccess out23.pos);
-            @:privateAccess out23.pos = pos16 + 1;
-            b16[pos16] = currentNbLoop2;
-        } else {
-            var out24: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out24.pos) == (@:privateAccess out24.size)) {
-                (@:privateAccess out24.__expand(0));
-            }
-            var b17: hl.Bytes = (@:privateAccess out24.b);
-            var pos17: Int = (@:privateAccess out24.pos);
-            @:privateAccess out24.pos = pos17 + 1;
-            b17[pos17] = 128;
-            var out25: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out25.size) < (@:privateAccess out25.pos) + 4) {
-                (@:privateAccess out25.__expand(0));
-            }
-            (@:privateAccess out25.b).setI32((@:privateAccess out25.pos), currentNbLoop2);
-            @:privateAccess out25.pos += 4;
-        }
-        var limitDistMushroom2: Int = this.limitDistMushroom;
-        if (limitDistMushroom2 >= 0 && limitDistMushroom2 < 128) {
-            var out26: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out26.pos) == (@:privateAccess out26.size)) {
-                (@:privateAccess out26.__expand(0));
-            }
-            var b18: hl.Bytes = (@:privateAccess out26.b);
-            var pos18: Int = (@:privateAccess out26.pos);
-            @:privateAccess out26.pos = pos18 + 1;
-            b18[pos18] = limitDistMushroom2;
-        } else {
-            var out27: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out27.pos) == (@:privateAccess out27.size)) {
-                (@:privateAccess out27.__expand(0));
-            }
-            var b19: hl.Bytes = (@:privateAccess out27.b);
-            var pos19: Int = (@:privateAccess out27.pos);
-            @:privateAccess out27.pos = pos19 + 1;
-            b19[pos19] = 128;
-            var out28: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out28.size) < (@:privateAccess out28.pos) + 4) {
-                (@:privateAccess out28.__expand(0));
-            }
-            (@:privateAccess out28.b).setI32((@:privateAccess out28.pos), limitDistMushroom2);
-            @:privateAccess out28.pos += 4;
-        }
-        var curActionTimeF2: Float = this.curActionTimeF;
-        var out29: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out29.size) < (@:privateAccess out29.pos) + 4) {
-            (@:privateAccess out29.__expand(0));
-        }
-        if ((@:privateAccess out29.pos) & 3 == 0) {
-            (@:privateAccess out29.b).setF32((@:privateAccess out29.pos), curActionTimeF2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, curActionTimeF2);
-            ((@:privateAccess out29.b)).blit((@:privateAccess out29.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out29.pos += 4;
-        var nbBounce2: Int = this.nbBounce;
-        if (nbBounce2 >= 0 && nbBounce2 < 128) {
-            var out30: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out30.pos) == (@:privateAccess out30.size)) {
-                (@:privateAccess out30.__expand(0));
-            }
-            var b20: hl.Bytes = (@:privateAccess out30.b);
-            var pos20: Int = (@:privateAccess out30.pos);
-            @:privateAccess out30.pos = pos20 + 1;
-            b20[pos20] = nbBounce2;
-        } else {
-            var out31: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out31.pos) == (@:privateAccess out31.size)) {
-                (@:privateAccess out31.__expand(0));
-            }
-            var b21: hl.Bytes = (@:privateAccess out31.b);
-            var pos21: Int = (@:privateAccess out31.pos);
-            @:privateAccess out31.pos = pos21 + 1;
-            b21[pos21] = 128;
-            var out32: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out32.size) < (@:privateAccess out32.pos) + 4) {
-                (@:privateAccess out32.__expand(0));
-            }
-            (@:privateAccess out32.b).setI32((@:privateAccess out32.pos), nbBounce2);
-            @:privateAccess out32.pos += 4;
-        }
-        var hoeLoop2: Int = this.hoeLoop;
-        if (hoeLoop2 >= 0 && hoeLoop2 < 128) {
-            var out33: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out33.pos) == (@:privateAccess out33.size)) {
-                (@:privateAccess out33.__expand(0));
-            }
-            var b22: hl.Bytes = (@:privateAccess out33.b);
-            var pos22: Int = (@:privateAccess out33.pos);
-            @:privateAccess out33.pos = pos22 + 1;
-            b22[pos22] = hoeLoop2;
-        } else {
-            var out34: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out34.pos) == (@:privateAccess out34.size)) {
-                (@:privateAccess out34.__expand(0));
-            }
-            var b23: hl.Bytes = (@:privateAccess out34.b);
-            var pos23: Int = (@:privateAccess out34.pos);
-            @:privateAccess out34.pos = pos23 + 1;
-            b23[pos23] = 128;
-            var out35: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out35.size) < (@:privateAccess out35.pos) + 4) {
-                (@:privateAccess out35.__expand(0));
-            }
-            (@:privateAccess out35.b).setI32((@:privateAccess out35.pos), hoeLoop2);
-            @:privateAccess out35.pos += 4;
-        }
-        var forkLoop2: Int = this.forkLoop;
-        if (forkLoop2 >= 0 && forkLoop2 < 128) {
-            var out36: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out36.pos) == (@:privateAccess out36.size)) {
-                (@:privateAccess out36.__expand(0));
-            }
-            var b24: hl.Bytes = (@:privateAccess out36.b);
-            var pos24: Int = (@:privateAccess out36.pos);
-            @:privateAccess out36.pos = pos24 + 1;
-            b24[pos24] = forkLoop2;
-        } else {
-            var out37: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out37.pos) == (@:privateAccess out37.size)) {
-                (@:privateAccess out37.__expand(0));
-            }
-            var b25: hl.Bytes = (@:privateAccess out37.b);
-            var pos25: Int = (@:privateAccess out37.pos);
-            @:privateAccess out37.pos = pos25 + 1;
-            b25[pos25] = 128;
-            var out38: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out38.size) < (@:privateAccess out38.pos) + 4) {
-                (@:privateAccess out38.__expand(0));
-            }
-            (@:privateAccess out38.b).setI32((@:privateAccess out38.pos), forkLoop2);
-            @:privateAccess out38.pos += 4;
-        }
-        var sicklesLoop2: Int = this.sicklesLoop;
-        if (sicklesLoop2 >= 0 && sicklesLoop2 < 128) {
-            var out39: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out39.pos) == (@:privateAccess out39.size)) {
-                (@:privateAccess out39.__expand(0));
-            }
-            var b26: hl.Bytes = (@:privateAccess out39.b);
-            var pos26: Int = (@:privateAccess out39.pos);
-            @:privateAccess out39.pos = pos26 + 1;
-            b26[pos26] = sicklesLoop2;
-        } else {
-            var out40: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out40.pos) == (@:privateAccess out40.size)) {
-                (@:privateAccess out40.__expand(0));
-            }
-            var b27: hl.Bytes = (@:privateAccess out40.b);
-            var pos27: Int = (@:privateAccess out40.pos);
-            @:privateAccess out40.pos = pos27 + 1;
-            b27[pos27] = 128;
-            var out41: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out41.size) < (@:privateAccess out41.pos) + 4) {
-                (@:privateAccess out41.__expand(0));
-            }
-            (@:privateAccess out41.b).setI32((@:privateAccess out41.pos), sicklesLoop2);
-            @:privateAccess out41.pos += 4;
-        }
-        var shovelLoop2: Int = this.shovelLoop;
-        if (shovelLoop2 >= 0 && shovelLoop2 < 128) {
-            var out42: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out42.pos) == (@:privateAccess out42.size)) {
-                (@:privateAccess out42.__expand(0));
-            }
-            var b28: hl.Bytes = (@:privateAccess out42.b);
-            var pos28: Int = (@:privateAccess out42.pos);
-            @:privateAccess out42.pos = pos28 + 1;
-            b28[pos28] = shovelLoop2;
-        } else {
-            var out43: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out43.pos) == (@:privateAccess out43.size)) {
-                (@:privateAccess out43.__expand(0));
-            }
-            var b29: hl.Bytes = (@:privateAccess out43.b);
-            var pos29: Int = (@:privateAccess out43.pos);
-            @:privateAccess out43.pos = pos29 + 1;
-            b29[pos29] = 128;
-            var out44: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out44.size) < (@:privateAccess out44.pos) + 4) {
-                (@:privateAccess out44.__expand(0));
-            }
-            (@:privateAccess out44.b).setI32((@:privateAccess out44.pos), shovelLoop2);
-            @:privateAccess out44.pos += 4;
-        }
-        var mainRoomCenterX2: Int = this.mainRoomCenterX;
-        if (mainRoomCenterX2 >= 0 && mainRoomCenterX2 < 128) {
-            var out45: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out45.pos) == (@:privateAccess out45.size)) {
-                (@:privateAccess out45.__expand(0));
-            }
-            var b30: hl.Bytes = (@:privateAccess out45.b);
-            var pos30: Int = (@:privateAccess out45.pos);
-            @:privateAccess out45.pos = pos30 + 1;
-            b30[pos30] = mainRoomCenterX2;
-        } else {
-            var out46: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out46.pos) == (@:privateAccess out46.size)) {
-                (@:privateAccess out46.__expand(0));
-            }
-            var b31: hl.Bytes = (@:privateAccess out46.b);
-            var pos31: Int = (@:privateAccess out46.pos);
-            @:privateAccess out46.pos = pos31 + 1;
-            b31[pos31] = 128;
-            var out47: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out47.size) < (@:privateAccess out47.pos) + 4) {
-                (@:privateAccess out47.__expand(0));
-            }
-            (@:privateAccess out47.b).setI32((@:privateAccess out47.pos), mainRoomCenterX2);
-            @:privateAccess out47.pos += 4;
-        }
-        var mainRoomLeftX2: Int = this.mainRoomLeftX;
-        if (mainRoomLeftX2 >= 0 && mainRoomLeftX2 < 128) {
-            var out48: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out48.pos) == (@:privateAccess out48.size)) {
-                (@:privateAccess out48.__expand(0));
-            }
-            var b32: hl.Bytes = (@:privateAccess out48.b);
-            var pos32: Int = (@:privateAccess out48.pos);
-            @:privateAccess out48.pos = pos32 + 1;
-            b32[pos32] = mainRoomLeftX2;
-        } else {
-            var out49: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out49.pos) == (@:privateAccess out49.size)) {
-                (@:privateAccess out49.__expand(0));
-            }
-            var b33: hl.Bytes = (@:privateAccess out49.b);
-            var pos33: Int = (@:privateAccess out49.pos);
-            @:privateAccess out49.pos = pos33 + 1;
-            b33[pos33] = 128;
-            var out50: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out50.size) < (@:privateAccess out50.pos) + 4) {
-                (@:privateAccess out50.__expand(0));
-            }
-            (@:privateAccess out50.b).setI32((@:privateAccess out50.pos), mainRoomLeftX2);
-            @:privateAccess out50.pos += 4;
-        }
-        var mainRoomRightX2: Int = this.mainRoomRightX;
-        if (mainRoomRightX2 >= 0 && mainRoomRightX2 < 128) {
-            var out51: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out51.pos) == (@:privateAccess out51.size)) {
-                (@:privateAccess out51.__expand(0));
-            }
-            var b34: hl.Bytes = (@:privateAccess out51.b);
-            var pos34: Int = (@:privateAccess out51.pos);
-            @:privateAccess out51.pos = pos34 + 1;
-            b34[pos34] = mainRoomRightX2;
-        } else {
-            var out52: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out52.pos) == (@:privateAccess out52.size)) {
-                (@:privateAccess out52.__expand(0));
-            }
-            var b35: hl.Bytes = (@:privateAccess out52.b);
-            var pos35: Int = (@:privateAccess out52.pos);
-            @:privateAccess out52.pos = pos35 + 1;
-            b35[pos35] = 128;
-            var out53: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out53.size) < (@:privateAccess out53.pos) + 4) {
-                (@:privateAccess out53.__expand(0));
-            }
-            (@:privateAccess out53.b).setI32((@:privateAccess out53.pos), mainRoomRightX2);
-            @:privateAccess out53.pos += 4;
-        }
-        var roomOffsetX2: Int = this.roomOffsetX;
-        if (roomOffsetX2 >= 0 && roomOffsetX2 < 128) {
-            var out54: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out54.pos) == (@:privateAccess out54.size)) {
-                (@:privateAccess out54.__expand(0));
-            }
-            var b36: hl.Bytes = (@:privateAccess out54.b);
-            var pos36: Int = (@:privateAccess out54.pos);
-            @:privateAccess out54.pos = pos36 + 1;
-            b36[pos36] = roomOffsetX2;
-        } else {
-            var out55: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out55.pos) == (@:privateAccess out55.size)) {
-                (@:privateAccess out55.__expand(0));
-            }
-            var b37: hl.Bytes = (@:privateAccess out55.b);
-            var pos37: Int = (@:privateAccess out55.pos);
-            @:privateAccess out55.pos = pos37 + 1;
-            b37[pos37] = 128;
-            var out56: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out56.size) < (@:privateAccess out56.pos) + 4) {
-                (@:privateAccess out56.__expand(0));
-            }
-            (@:privateAccess out56.b).setI32((@:privateAccess out56.pos), roomOffsetX2);
-            @:privateAccess out56.pos += 4;
-        }
-        var roomOffsetY2: Int = this.roomOffsetY;
-        if (roomOffsetY2 >= 0 && roomOffsetY2 < 128) {
-            var out57: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out57.pos) == (@:privateAccess out57.size)) {
-                (@:privateAccess out57.__expand(0));
-            }
-            var b38: hl.Bytes = (@:privateAccess out57.b);
-            var pos38: Int = (@:privateAccess out57.pos);
-            @:privateAccess out57.pos = pos38 + 1;
-            b38[pos38] = roomOffsetY2;
-        } else {
-            var out58: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out58.pos) == (@:privateAccess out58.size)) {
-                (@:privateAccess out58.__expand(0));
-            }
-            var b39: hl.Bytes = (@:privateAccess out58.b);
-            var pos39: Int = (@:privateAccess out58.pos);
-            @:privateAccess out58.pos = pos39 + 1;
-            b39[pos39] = 128;
-            var out59: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out59.size) < (@:privateAccess out59.pos) + 4) {
-                (@:privateAccess out59.__expand(0));
-            }
-            (@:privateAccess out59.b).setI32((@:privateAccess out59.pos), roomOffsetY2);
-            @:privateAccess out59.pos += 4;
-        }
-        var roomFloorY2: Int = this.roomFloorY;
-        if (roomFloorY2 >= 0 && roomFloorY2 < 128) {
-            var out60: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out60.pos) == (@:privateAccess out60.size)) {
-                (@:privateAccess out60.__expand(0));
-            }
-            var b40: hl.Bytes = (@:privateAccess out60.b);
-            var pos40: Int = (@:privateAccess out60.pos);
-            @:privateAccess out60.pos = pos40 + 1;
-            b40[pos40] = roomFloorY2;
-        } else {
-            var out61: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out61.pos) == (@:privateAccess out61.size)) {
-                (@:privateAccess out61.__expand(0));
-            }
-            var b41: hl.Bytes = (@:privateAccess out61.b);
-            var pos41: Int = (@:privateAccess out61.pos);
-            @:privateAccess out61.pos = pos41 + 1;
-            b41[pos41] = 128;
-            var out62: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out62.size) < (@:privateAccess out62.pos) + 4) {
-                (@:privateAccess out62.__expand(0));
-            }
-            (@:privateAccess out62.b).setI32((@:privateAccess out62.pos), roomFloorY2);
-            @:privateAccess out62.pos += 4;
-        }
-        var phaseTimer2: Float = this.phaseTimer;
-        var out63: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out63.size) < (@:privateAccess out63.pos) + 4) {
-            (@:privateAccess out63.__expand(0));
-        }
-        if ((@:privateAccess out63.pos) & 3 == 0) {
-            (@:privateAccess out63.b).setF32((@:privateAccess out63.pos), phaseTimer2);
-        } else {
-            var bytesAlignBuffer3: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer3.setF32(0, phaseTimer2);
-            ((@:privateAccess out63.b)).blit((@:privateAccess out63.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out63.pos += 4;
-        var initialTimer2: Float = this.initialTimer;
-        var out64: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out64.size) < (@:privateAccess out64.pos) + 4) {
-            (@:privateAccess out64.__expand(0));
-        }
-        if ((@:privateAccess out64.pos) & 3 == 0) {
-            (@:privateAccess out64.b).setF32((@:privateAccess out64.pos), initialTimer2);
-        } else {
-            var bytesAlignBuffer4: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer4.setF32(0, initialTimer2);
-            ((@:privateAccess out64.b)).blit((@:privateAccess out64.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out64.pos += 4;
-        var v: { var enabled: Bool; var moreSeeds: Int; var sicklesOnEveryAttack: Bool; var spawnPitcher: Bool; var spawnSpiker: Bool; } = this.bossRushModifiers;
-        if (v == null) {
-            var out65: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out65.pos) == (@:privateAccess out65.size)) {
-                (@:privateAccess out65.__expand(0));
-            }
-            var b42: hl.Bytes = (@:privateAccess out65.b);
-            var pos42: Int = (@:privateAccess out65.pos);
-            @:privateAccess out65.pos = pos42 + 1;
-            b42[pos42] = 0;
-        } else {
-            var fbits: Int = 0;
-            var var735: Int = fbits + 1;
-            if (fbits + 1 >= 0 && fbits + 1 < 128) {
-                var out66: haxe.io.BytesBuffer;
-                out66 = __ctx.out;
-                if ((@:privateAccess out66.pos) == (@:privateAccess out66.size)) {
-                    (@:privateAccess out66.__expand(0));
-                }
-                var b43: hl.Bytes;
-                b43 = (@:privateAccess out66.b);
-                var pos43: Int;
-                pos43 = (@:privateAccess out66.pos);
-                @:privateAccess out66.pos = pos43 + 1;
-                b43[pos43] = var735;
-            } else {
-                var out67: haxe.io.BytesBuffer;
-                out67 = __ctx.out;
-                if ((@:privateAccess out67.pos) == (@:privateAccess out67.size)) {
-                    (@:privateAccess out67.__expand(0));
-                }
-                var b44: hl.Bytes;
-                b44 = (@:privateAccess out67.b);
-                var pos44: Int;
-                pos44 = (@:privateAccess out67.pos);
-                @:privateAccess out67.pos = pos44 + 1;
-                b44[pos44] = 128;
-                var out68: haxe.io.BytesBuffer;
-                out68 = __ctx.out;
-                if ((@:privateAccess out68.size) < (@:privateAccess out68.pos) + 4) {
-                    (@:privateAccess out68.__expand(0));
-                }
-                (@:privateAccess out68.b).setI32((@:privateAccess out68.pos), var735);
-                @:privateAccess out68.pos += 4;
-            }
-            var var766: Int = (v.enabled ? 1 : 0);
-            var out69: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out69.pos) == (@:privateAccess out69.size)) {
-                (@:privateAccess out69.__expand(0));
-            }
-            var b45: hl.Bytes = (@:privateAccess out69.b);
-            var pos45: Int = (@:privateAccess out69.pos);
-            @:privateAccess out69.pos = pos45 + 1;
-            b45[pos45] = var766;
-            var vMoreSeeds: Int = v.moreSeeds;
-            if (vMoreSeeds >= 0 && vMoreSeeds < 128) {
-                var out70: haxe.io.BytesBuffer;
-                out70 = __ctx.out;
-                if ((@:privateAccess out70.pos) == (@:privateAccess out70.size)) {
-                    (@:privateAccess out70.__expand(0));
-                }
-                var b46: hl.Bytes;
-                b46 = (@:privateAccess out70.b);
-                var pos46: Int;
-                pos46 = (@:privateAccess out70.pos);
-                @:privateAccess out70.pos = pos46 + 1;
-                b46[pos46] = vMoreSeeds;
-            } else {
-                var out71: haxe.io.BytesBuffer;
-                out71 = __ctx.out;
-                if ((@:privateAccess out71.pos) == (@:privateAccess out71.size)) {
-                    (@:privateAccess out71.__expand(0));
-                }
-                var b47: hl.Bytes;
-                b47 = (@:privateAccess out71.b);
-                var pos47: Int;
-                pos47 = (@:privateAccess out71.pos);
-                @:privateAccess out71.pos = pos47 + 1;
-                b47[pos47] = 128;
-                var out72: haxe.io.BytesBuffer;
-                out72 = __ctx.out;
-                if ((@:privateAccess out72.size) < (@:privateAccess out72.pos) + 4) {
-                    (@:privateAccess out72.__expand(0));
-                }
-                (@:privateAccess out72.b).setI32((@:privateAccess out72.pos), vMoreSeeds);
-                @:privateAccess out72.pos += 4;
-            }
-            var var807: Int = (v.sicklesOnEveryAttack ? 1 : 0);
-            var out73: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out73.pos) == (@:privateAccess out73.size)) {
-                (@:privateAccess out73.__expand(0));
-            }
-            var b48: hl.Bytes = (@:privateAccess out73.b);
-            var pos48: Int = (@:privateAccess out73.pos);
-            @:privateAccess out73.pos = pos48 + 1;
-            b48[pos48] = var807;
-            var var817: Int = (v.spawnPitcher ? 1 : 0);
-            var out74: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out74.pos) == (@:privateAccess out74.size)) {
-                (@:privateAccess out74.__expand(0));
-            }
-            var b49: hl.Bytes = (@:privateAccess out74.b);
-            var pos49: Int = (@:privateAccess out74.pos);
-            @:privateAccess out74.pos = pos49 + 1;
-            b49[pos49] = var817;
-            var var827: Int = (v.spawnSpiker ? 1 : 0);
-            var out75: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out75.pos) == (@:privateAccess out75.size)) {
-                (@:privateAccess out75.__expand(0));
-            }
-            var b50: hl.Bytes = (@:privateAccess out75.b);
-            var pos50: Int = (@:privateAccess out75.pos);
-            @:privateAccess out75.pos = pos50 + 1;
-            b50[pos50] = var827;
-        }
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("action");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("en.mob.boss.BossAction"));
-        schema.fieldsNames.push("lastAction");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("en.mob.boss.BossAction"));
-        schema.fieldsNames.push("phaseName");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PEnum("en.mob.boss.Phase"));
-        schema.fieldsNames.push("phase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("walkPhase");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("isJumping");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("shortRangeMax");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("midRangeMin");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("midRangeMax");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("rangeDash");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("longRangeMin");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("maxSpeed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("currentNbLoop");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("limitDistMushroom");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("curActionTimeF");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("nbBounce");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("hoeLoop");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("forkLoop");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("sicklesLoop");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("shovelLoop");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("mainRoomCenterX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("mainRoomLeftX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("mainRoomRightX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("roomOffsetX");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("roomOffsetY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("roomFloorY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("phaseTimer");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("initialTimer");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("bossRushModifiers");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PObj([{ name: "enabled", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "moreSeeds", opt: false, type: hxbit.PropTypeDesc.PInt }, { name: "sicklesOnEveryAttack", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "spawnPitcher", opt: false, type: hxbit.PropTypeDesc.PBool }, { name: "spawnSpiker", opt: false, type: hxbit.PropTypeDesc.PBool }]));
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.mob.boss.GardenerBoss.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.walkPhase = false;
-        this.isJumping = false;
-        this.shortRangeMax = 4;
-        this.midRangeMin = 0;
-        this.midRangeMax = 4;
-        this.rangeDash = 7;
-        this.longRangeMin = 16;
-        this.maxSpeed = 1.8;
-        this.currentNbLoop = 3;
-        this.limitDistMushroom = 3;
-        this.curActionTimeF = 0.0;
-        this.nbBounce = 0;
-        this.nbPitchFork = 0;
-        this.nbShovel = 0;
-        this.nbSickle = 0;
-        this.nbHoe = 0;
-        this.isBeaten = false;
-        this.isBuried = false;
-        this.plantAMush = true;
-        this.leftCarn = false;
-        this.rightCarn = false;
-        this.spawnCarn = false;
-        this.leftLigamentAttacked = false;
-        this.rightLigamentAttacked = false;
-        this.upLigamentFromSource = false;
-        this.duringVineLaunch = false;
-        this.isDashing = false;
-        this.onCeiling = false;
-        this.onCeilingPitchFork = false;
-        this.newStepCreation = false;
-        this.isNextStepANewPhase = false;
-        this.currentLifeQuarter = 4;
-        this.totalLifeQuarter = 4;
-        this.extraOffsetY = 100;
-        this.sicklesFloatingAround = false;
-        this.isLigamentRemoval = false;
-        this.counter = 0;
-        this.currentSpeed = 1.0;
-        this.currentHoeNbHit = 0;
-        this.ligamentTargetPos = new Array<Int>();
-        this.mushes = new Array();
-        this.mushesCx = new Array<Int>();
-        this.mushesSide = new Array();
-        this.mobs = new Array();
-        this.sicklesAr = new Array();
-        this.seeds = new Array();
-        this.butterflyColors = new Array<Int>();
-        this.set_isHittable(true);
-        this.isWateringIntroAnim = false;
-        this.isAngryIntroAnim = false;
-        this.tmp = Assets.lib.get("atlas/mushroom.atlas");
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var __e: en.mob.boss.BossAction = hxbit.enumSer.Macros.En_mob_boss_BossAction.doUnserialize(__ctx);
-        this.action = __e;
-        __e = hxbit.enumSer.Macros.En_mob_boss_BossAction.doUnserialize(__ctx);
-        this.lastAction = __e;
-        var __e1: en.mob.boss.Phase = hxbit.enumSer.Macros.En_mob_boss_Phase.doUnserialize(__ctx);
-        this.phaseName = __e1;
-        var var41: Int = __ctx.input.get(__ctx.inPos++);
-        if (var41 == 128) {
-            var41 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.phase = var41;
-        this.walkPhase = __ctx.input.get(__ctx.inPos++) != 0;
-        this.isJumping = __ctx.input.get(__ctx.inPos++) != 0;
-        var var65: Int = __ctx.input.get(__ctx.inPos++);
-        if (var65 == 128) {
-            var65 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.shortRangeMax = var65;
-        var var76: Int = __ctx.input.get(__ctx.inPos++);
-        if (var76 == 128) {
-            var76 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.midRangeMin = var76;
-        var var87: Int = __ctx.input.get(__ctx.inPos++);
-        if (var87 == 128) {
-            var87 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.midRangeMax = var87;
-        var var98: Int = __ctx.input.get(__ctx.inPos++);
-        if (var98 == 128) {
-            var98 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.rangeDash = var98;
-        var var109: Int = __ctx.input.get(__ctx.inPos++);
-        if (var109 == 128) {
-            var109 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.longRangeMin = var109;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.maxSpeed = float;
-        var var125: Int = __ctx.input.get(__ctx.inPos++);
-        if (var125 == 128) {
-            var125 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.currentNbLoop = var125;
-        var var136: Int = __ctx.input.get(__ctx.inPos++);
-        if (var136 == 128) {
-            var136 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.limitDistMushroom = var136;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.curActionTimeF = float2;
-        var var152: Int = __ctx.input.get(__ctx.inPos++);
-        if (var152 == 128) {
-            var152 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.nbBounce = var152;
-        var var163: Int = __ctx.input.get(__ctx.inPos++);
-        if (var163 == 128) {
-            var163 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.hoeLoop = var163;
-        var var174: Int = __ctx.input.get(__ctx.inPos++);
-        if (var174 == 128) {
-            var174 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.forkLoop = var174;
-        var var185: Int = __ctx.input.get(__ctx.inPos++);
-        if (var185 == 128) {
-            var185 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.sicklesLoop = var185;
-        var var196: Int = __ctx.input.get(__ctx.inPos++);
-        if (var196 == 128) {
-            var196 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.shovelLoop = var196;
-        var var207: Int = __ctx.input.get(__ctx.inPos++);
-        if (var207 == 128) {
-            var207 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.mainRoomCenterX = var207;
-        var var218: Int = __ctx.input.get(__ctx.inPos++);
-        if (var218 == 128) {
-            var218 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.mainRoomLeftX = var218;
-        var var229: Int = __ctx.input.get(__ctx.inPos++);
-        if (var229 == 128) {
-            var229 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.mainRoomRightX = var229;
-        var var240: Int = __ctx.input.get(__ctx.inPos++);
-        if (var240 == 128) {
-            var240 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.roomOffsetX = var240;
-        var var251: Int = __ctx.input.get(__ctx.inPos++);
-        if (var251 == 128) {
-            var251 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.roomOffsetY = var251;
-        var var262: Int = __ctx.input.get(__ctx.inPos++);
-        if (var262 == 128) {
-            var262 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.roomFloorY = var262;
-        var float3: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.phaseTimer = float3;
-        var float4: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.initialTimer = float4;
-        var var283: Int = __ctx.input.get(__ctx.inPos++);
-        if (var283 == 128) {
-            var283 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        var fbits: Int = var283;
-        if (var283 == 0) {
-            this.bossRushModifiers = null;
-        } else {
-            fbits--;
-            var enabled: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            var moreSeeds: Int = __ctx.input.get(__ctx.inPos++);
-            if (moreSeeds == 128) {
-                moreSeeds = __ctx.input.getInt32(__ctx.inPos);
-                __ctx.inPos += 4;
-            }
-            var sicklesOnEveryAttack: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            var spawnPitcher: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            var spawnSpiker: Bool = __ctx.input.get(__ctx.inPos++) != 0;
-            this.bossRushModifiers = { enabled: enabled, moreSeeds: moreSeeds, sicklesOnEveryAttack: sicklesOnEveryAttack, spawnPitcher: spawnPitcher, spawnSpiker: spawnSpiker };
-        }
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.mob.boss.GardenerBoss.__eclids;
     }
 
-    public static function __anon_29505(): Void {
+    @:generated public static function __anon_29505(): Void {
     }
 
-    public static function __anon_29510(): Void {
+    @:generated public static function __anon_29510(): Void {
     }
 
-    public static function __anon_29538(gc: __ClosureCtx_14867): Void {
+    @:generated public static function __anon_29538(gc: __ClosureCtx_14867): Void {
         (switch (gc) { case __ClosureCtx_14867.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; })._level.viewport.shakeS(0.1, 1.1, 3.0), 1600, null);
     }
 
-    public static function __anon_29540(gc: __ClosureCtx_14867): Void {
+    @:generated public static function __anon_29540(gc: __ClosureCtx_14867): Void {
         (switch (gc) { case __ClosureCtx_14867.Ctx(__param, _): __param; }).cm.__addParallel(() -> (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; })._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_gardener_die.wav", hxd.res.Sound); }) : hxd.res.Sound), ((switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).cx + (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).xr) * 24.0, ((switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).cy + (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).yr) * 24.0 - (switch (gc) { case __ClosureCtx_14867.Ctx(_, __param): __param; }).hei * 0.5, null, null, null), 1600, null);
     }
 
-    public static function __anon_29542(): Void {
+    @:generated public static function __anon_29542(): Void {
     }
 }

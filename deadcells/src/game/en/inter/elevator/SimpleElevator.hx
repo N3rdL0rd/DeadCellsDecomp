@@ -5,8 +5,7 @@ import ui.LightTip;
 import libs.data.GetText;
 import level.LevelAudio.Event;
 class SimpleElevator extends en.inter.Elevator {
-    public static var __clid: Int = hxbit.Serializer.registerClass(SimpleElevator);
-    public static var __eclids: Array<Int> = [51935, 63654, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [51935, 63654, 47977, 38538];
 
     public function new(lvl: pr.Level, x: Int, y: Int, w: Int, h: Int, initAtTop: Bool) {
         super(lvl, x, y, w, h, initAtTop);
@@ -41,10 +40,6 @@ class SimpleElevator extends en.inter.Elevator {
             playEventOn2.fadeInTime = 1.5;
             playEventOn2.holdWhile(this.isMoving, true, (null : Null<(hxd.snd.Channel) -> Void>));
         }
-    }
-
-    public override function getCLID(): Int {
-        return SimpleElevator.__clid;
     }
 
     public override function getEntityCLIDS(): Array<Int> {

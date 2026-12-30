@@ -72,7 +72,7 @@ class RedTeleportation extends GameCinematic {
             if (hero.onDirChange != null && hero.dir != nd) {
                 hero.onDirChange(nd);
             }
-            hero.dir = nd;
+            @:bypassAccessor hero.dir = nd;
         }, 0, null);
         this.cm.__add(function(): Void {
             hero.spr.get_anim().stopWithoutStateAnims("secretPortal", 23);

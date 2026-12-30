@@ -44,16 +44,14 @@ class PopDamage extends Process {
             col = 16760576;
         }
         this.text = new Text(this.flow, ad.hitResult == HitResult.Critical || ad.dmgType == DamageType.BleedExplosion, null, (null : Null<Float>), null, customFont);
-        this.text.set_textAlign(h2d.Align.Center);
+        this.text.set_textAlign(h2d.Text.Align.Center);
         this.text.set_text(Std.string(ad.finalDmg) + ((1.0 < ad.dmgBonusMul || 0.0 < ad.dmgScaledAdd) ? "+" : ""));
         this.text.set_textColor(col);
         this.text.canHaveBackground = false;
         var flow2:h2d.Flow = this.flow;
-        flow2.posChanged = true;
         flow2.x = 0.0;
         var d:Int = Std.int(this.get_pixelScale() * 9.0);
         var flow3:h2d.Flow = this.flow;
-        flow3.posChanged = true;
         flow3.y = switch (dmgIdx) {
             case 0: 0.0;
             case 1: d;
@@ -97,21 +95,18 @@ class PopDamage extends Process {
         var var40: Int = Std.int(var38);
         var _tween: Tween = tw2.create_(function(): Dynamic { return this.flow.x; }, function(_setV: Dynamic) {
         var arg0Flow: h2d.Flow = this.flow;
-        arg0Flow.posChanged = true;
         arg0Flow.x = cast(_setV, Float);
     }, null, var9 + var40, TType.TEaseOut, cast 120);
         var tw4: Tweenie = this.tw;
         var var53: Int = Std.int(this.get_pixelScale() * 5.0);
         _tween = tw4.create_(function(): Dynamic { return this.flow.y; }, function(_setV: Dynamic) {
         var arg0Flow: h2d.Flow = this.flow;
-        arg0Flow.posChanged = true;
         arg0Flow.y = cast(_setV, Float);
     }, null, -var53, TType.TEaseOut, cast 100);
         _tween.chainMs(this.flow.y - Std.int(this.get_pixelScale() * 4.0), null, cast 200);
         var tw3: Tweenie = this.tw;
         _tween = tw3.create_(function(): Dynamic { return this.flow.scaleY; }, function(_setV: Dynamic) {
         var arg0Flow: h2d.Flow = this.flow;
-        arg0Flow.posChanged = true;
         arg0Flow.scaleY = cast(_setV, Float);
     }, cast 1, 1.5, TType.TLinear, cast 50);
         _tween.chainMs(1.0, null, cast 100);
@@ -134,9 +129,7 @@ class PopDamage extends Process {
         var root2: h2d.Layers = this.root;
         var toGlobalX2: Float = this.tracked._level.toGlobalX(this.startIGX);
         var toGlobalY2: Float = this.tracked._level.toGlobalY(this.startIGY);
-        root2.posChanged = true;
         root2.x = toGlobalX2;
-        root2.posChanged = true;
         root2.y = toGlobalY2;
     }
 }

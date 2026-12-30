@@ -13,16 +13,14 @@ import libs.misc.Tweenie;
 import libs.misc.Tweenie.Tween;
 
 enum __ClosureCtx_13172 {
-    Ctx(arg0: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; }, arg1: tool.skill.OldMobSkill, arg2: en.mob.HauntedArmor);
+    Ctx(arg0: Rows.MobSkillRow, arg1: tool.skill.OldMobSkill, arg2: en.mob.HauntedArmor);
 }
 
 class HauntedArmor extends en.Mob {
     public static var __eclids: Array<Int> = [62075, 32068, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.mob.HauntedArmor);
-
     public var canWakeUp: Bool;
     public var awaken: Bool;
-    public var throwInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; };
+    public var throwInf: Rows.MobSkillRow;
     public var throwAtk: tool.skill.OldMobSkill;
     public var fakeStatue: HSprite;
 
@@ -35,7 +33,7 @@ class HauntedArmor extends en.Mob {
         this.hei = 72.0;
     }
 
-    public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, canWakeUp: Bool): en.mob.HauntedArmor {
+    @:generated public static function create(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int, canWakeUp: Bool): en.mob.HauntedArmor {
         var e: en.mob.HauntedArmor = new en.mob.HauntedArmor(lvl, x, y, dmgTier, lifeTier, canWakeUp);
         e.init();
         return e;
@@ -44,9 +42,7 @@ class HauntedArmor extends en.Mob {
     public override function setPosPixel(x: Float, y: Float): Void {
         super.setPosPixel(x, y);
         var fakeStatue2: HSprite = this.fakeStatue;
-        fakeStatue2.posChanged = true;
         fakeStatue2.x = this.spr.x;
-        fakeStatue2.posChanged = true;
         fakeStatue2.y = this.spr.y;
     }
 
@@ -239,7 +235,7 @@ class HauntedArmor extends en.Mob {
         var var123: Null<Float> = 0.5;
         var var125: Null<Float> = 1.0;
         var smoothSprite = null;
-        var parentSprite: h2d.Object<Dynamic> = null;
+        var parentSprite: h2d.Object = null;
         if (var125 == null) {
             var125 = 0.0;
         }
@@ -263,9 +259,7 @@ class HauntedArmor extends en.Mob {
         }
         this.fakeStatue = hSprite;
         var fakeStatue2: HSprite = this.fakeStatue;
-        fakeStatue2.posChanged = true;
         fakeStatue2.x = (this.cx + this.xr) * 24.0;
-        fakeStatue2.posChanged = true;
         fakeStatue2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         this._level.scroller.addChildAt(this.fakeStatue, Const.DP_ROOM_WALLS);
         this._level.lDisp.applyLayerConf(this.fakeStatue, "MainBackWalls");
@@ -283,7 +277,7 @@ class HauntedArmor extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var ccInf: { var allowInAir: Bool; var allowSameSkillNearby: Bool; var breachResistance: Float; var charge: Float; @:optional var chargeAnim: String; @:optional var chargeAnimSpd: Null<Float>; var coolDown: Float; var disableAnnounceFx: Bool; @:optional var execAnim: String; @:optional var execAnimSpd: Null<Float>; @:optional var fxId: String; var hitFrame: Int; @:optional var id: String; var ignoreGlobalCD: Bool; var lockAiAfter: Float; var manual: Bool; @:optional var power: Dynamic; @:optional var props: { @:optional var ang: Null<Float>; @:optional var bump: Null<Float>; @:optional var canCancelOtherSkills: Null<Bool>; @:optional var canTriggerThroughWall: Null<Bool>; @:optional var chance: Null<Float>; @:optional var count: Null<Int>; @:optional var delay: Null<Float>; @:optional var distance: Null<Float>; @:optional var dps: Null<Int>; @:optional var duration: Null<Float>; @:optional var duration2: Null<Float>; @:optional var effectCD: Null<Float>; @:optional var frict: Null<Float>; @:optional var height: Null<Float>; @:optional var life: Null<Float>; @:optional var lock: Null<Float>; @:optional var max: Null<Int>; @:optional var mob: String; @:optional var move: Null<Float>; @:optional var power2: Dynamic; @:optional var range: Null<Int>; @:optional var speed: Null<Float>; @:optional var stayDuration: Null<Float>; @:optional var stunTime: Null<Float>; @:optional var tick: Null<Float>; @:optional var triggerDelay: Null<Float>; @:optional var triggerDelay2: Null<Float>; @:optional var triggerDistance: Null<Float>; @:optional var width: Null<Float>; @:optional var x: Null<Float>; @:optional var y: Null<Float>; }; var radius: Float; @:optional var sfxCharge: String; @:optional var sfxHit: String; @:optional var sfxRelease: String; } = super.getOldSkillInfos("cc");
+        var ccInf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
         var ccAtk: tool.skill.OldMobSkill = super.createOldMobSkill(ccInf);
         ccAtk.addFrontRect(ccInf.radius, cast(ccInf.props.height, Float), null, null, null);
         ccAtk.dynOnChargeStart = () -> {
@@ -1225,7 +1219,7 @@ class HauntedArmor extends en.Mob {
                 if (this.onDirChange != null && this.dir != var691) {
                     this.onDirChange(var691);
                 }
-                this.dir = var691;
+                @:bypassAccessor this.dir = var691;
                 this.throwAtk.prepare(null);
                 return;
             }
@@ -1387,9 +1381,7 @@ class HauntedArmor extends en.Mob {
         super.postUpdate();
         if (this.fakeStatue != null) {
             var fakeStatue2: HSprite = this.fakeStatue;
-            fakeStatue2.posChanged = true;
             fakeStatue2.x = this.spr.x;
-            fakeStatue2.posChanged = true;
             fakeStatue2.y = this.spr.y;
         }
     }
@@ -1398,11 +1390,7 @@ class HauntedArmor extends en.Mob {
         return en.mob.HauntedArmor.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.mob.HauntedArmor.__clid;
-    }
-
-    public static function __anon_28044(_arg: __ClosureCtx_13172, ccInf: Float): Void {
+    @:generated public static function __anon_28044(_arg: __ClosureCtx_13172, ccInf: Float): Void {
         (switch (_arg) { case __ClosureCtx_13172.Ctx(_, _, __param): __param; }).spr.get_anim().play((switch (_arg) { case __ClosureCtx_13172.Ctx(__param, _, _): __param; }).execAnim, null, null);
         (switch (_arg) { case __ClosureCtx_13172.Ctx(_, __param, _): __param; }).playReleaseSfx(null, null);
     }

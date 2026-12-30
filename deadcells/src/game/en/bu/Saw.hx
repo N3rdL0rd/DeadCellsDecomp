@@ -10,8 +10,6 @@ import libs.heaps.slib.SpritePivot;
 
 class Saw extends en.Bullet {
     public static var __eclids: Array<Int> = [36044, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.Saw);
-
     public var rot: Float;
     public var lightPow: Float;
 
@@ -64,15 +62,10 @@ class Saw extends en.Bullet {
         super.postUpdate();
         this.rot += 0.15 * this.dir * super.get_tmod();
         var spr2: HSprite = this.spr;
-        spr2.posChanged = true;
         spr2.rotation = this.rot;
     }
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.Saw.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.Saw.__clid;
     }
 }

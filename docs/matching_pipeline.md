@@ -25,7 +25,7 @@ uv run tools/diff_opcodes.py --game-only --json report.json
 
 Options:
 
-- `--game-only` excludes vendored libraries and the Haxe/HashLink/SDL standard libraries.
+- `--game-only` excludes the libraries and the Haxe/HashLink/SDL standard libraries.
 - `--no-equivalence` skips behavioural signature checks.
 - `--relaxed` ignores checks that can throw. Do not use it to establish a strict match.
 - `--jobs N` controls worker processes for signature checks. The default is 4
@@ -82,7 +82,7 @@ uv run tools/build_site.py
 uv run tools/build_site.py --variant windows --original hlboot-windows.dat --recompiled deadcells/bin/windows/hlboot.dat
 ```
 
-Each page shows match counts, average opcode score, a searchable per-class table, and a separate count of files with the [completion marker](notes.md#completion-marker). The history chart uses `history.json` beside each page. Rerunning on the same commit updates its snapshot.
+Each page shows match counts, including byte-matching functions, a searchable per-class table of opcode scores, and a separate count of files with the [completion marker](notes.md#completion-marker). The history chart plots the average opcode score from `history.json` beside each page. Rerunning on the same commit updates its snapshot.
 
 ## Variant batching
 
@@ -100,11 +100,11 @@ uv run tools/variants.py check
 
 `--variants` reports each sibling against the original method and prints `BEST:` for each requested name. Matches rank ahead of partial results, then by opcode score. Pass multiple names for a batch across methods, or `--pair ORIGINAL RECOMPILED` for an explicit comparison. Use the bytecode name for static methods (for example, `'$Assets.getItem'`) and constructors (for example, `'tool.$CPoint.__constructor__'`). `variants.py list` shows temporary methods; `apply` replaces only the original body and removes that method's siblings.
 
-Use the variant build only to score the siblings: appending methods can shift subclass method slots. The helper works on braced class methods, not interfaces or abstract members; constructor variants are ordinary instance methods and cannot use constructor-only operations such as `super(...)`. Keep `-dce no` or make sure the build retains the temporary methods (for example, with `@:keep` on the siblings). Run `clean` and `check` before committing or reporting results, and use a regular build to confirm the chosen body in its original position.
+Use the variant build only to score the siblings: appending methods can shift subclass method slots. The helper works on braced class methods, not interfaces or abstract members; constructor variants are ordinary instance methods and cannot use constructor-only operations such as `super(...)`. The siblings are kept with the rest of the game code. Run `clean` and `check` before committing or reporting results, and use a regular build to confirm the chosen body in its original position.
 
 ## Which classes are included?
 
-Haxe normally emits only classes reachable from `-main`. Both OpenGL builds use `Boot` as the entry point, disable dead-code elimination (`-dce no`), and explicitly include [game and vendor modules](notes.md#compile-time-layout). The [Windows build](platform_differences.md#building-for-windows-opengl) also includes `src/windows` and defines `deadcells_windows`.
+Haxe normally emits only classes reachable from `-main`. Both OpenGL builds use `Boot` as the entry point and include every module under `src/game`. Dead code elimination is on (`-dce full`), as in the original build, with `GameSetup` keeping all game classes. The [Windows build](platform_differences.md#building-for-windows-opengl) also includes `src/windows` and defines `deadcells_windows`.
 
 ## Continuous integration
 

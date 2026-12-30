@@ -16,15 +16,14 @@ import steam.Api;
 import tool.Cooldown.__ClosureCtx_10273;
 import tool.Cooldown.__ClosureCtx_5315;
 class MonsterDoor extends en.inter.ZDoor {
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.MonsterDoor);
-    public static var __eclids: Array<Int> = [32100, 3929, 47977, 38538];
+    @:generated public static var __eclids: Array<Int> = [32100, 3929, 47977, 38538];
 
     public var doorBack: HSprite;
     public var circle: HSprite;
     public var shadow: HSprite;
     public var shakePow: Float;
-    public var isBroken: Bool;
-    public var isExit: Bool;
+    @:s public var isBroken: Bool;
+    @:s public var isExit: Bool;
 
     public function new(lvl: pr.Level, x: Int, y: Int, destMap: LevelMap, linkId: Int, isExit: Bool) {
         super(lvl, x, y, destMap, linkId);
@@ -56,7 +55,7 @@ class MonsterDoor extends en.inter.ZDoor {
         var var7: Null<Float> = 0.5;
         var var8: Null<Float> = cast 1;
         var __dcNs: Null<Bool> = null;
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         if (var8 == null) {
             var8 = 0.0;
         }
@@ -90,7 +89,7 @@ class MonsterDoor extends en.inter.ZDoor {
         var var120: Null<Float> = 0.5;
         var var122: Null<Float> = 0.1;
         var __dcNs: Null<Bool> = null;
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         if (var122 == null) {
             var122 = 0.0;
         }
@@ -119,7 +118,7 @@ class MonsterDoor extends en.inter.ZDoor {
         var var146: Null<Float> = 0.5;
         var var40: Null<Float> = 0.1;
         var __dcNs: Null<Bool> = null;
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         if (var40 == null) {
             var40 = 0.0;
         }
@@ -147,9 +146,7 @@ class MonsterDoor extends en.inter.ZDoor {
         this._level.lDisp.applyLayerConf(this.circle, "MainBackProps");
         this.shakePow = 0.0;
         var doorBack2: HSprite = this.doorBack;
-        doorBack2.posChanged = true;
         doorBack2.x = this.spr.x;
-        doorBack2.posChanged = true;
         doorBack2.y = this.spr.y;
         this.updateDoorSkin();
         if (this.isBroken) {
@@ -158,7 +155,7 @@ class MonsterDoor extends en.inter.ZDoor {
             var var183: Null<Float> = 0.0;
             var var49: Null<Float> = 0.0;
             var __dcNs: Null<Bool> = null;
-            var __dcNp: Null<h2d.Object<Dynamic>> = null;
+            var __dcNp: Null<h2d.Object> = null;
             if (var49 == null) {
                 var49 = 0.0;
             }
@@ -184,7 +181,7 @@ class MonsterDoor extends en.inter.ZDoor {
             var var198: Null<Float> = 0.0;
             var var55: Null<Float> = 0.0;
             var __dcNs: Null<Bool> = null;
-            var __dcNp: Null<h2d.Object<Dynamic>> = null;
+            var __dcNp: Null<h2d.Object> = null;
             if (var55 == null) {
                 var55 = 0.0;
             }
@@ -210,7 +207,7 @@ class MonsterDoor extends en.inter.ZDoor {
             var var213: Null<Float> = 0.0;
             var var61: Null<Float> = 0.0;
             var __dcNs: Null<Bool> = null;
-            var __dcNp: Null<h2d.Object<Dynamic>> = null;
+            var __dcNp: Null<h2d.Object> = null;
             if (var61 == null) {
                 var61 = 0.0;
             }
@@ -253,11 +250,8 @@ class MonsterDoor extends en.inter.ZDoor {
                 var var265: LevelMap = (this._level == null ? null : this._level.map);
                 var263 = var265.getRoomAt(this.cx, this.cy);
             }
-            w1.posChanged = true;
             w1.x = var261;
-            w1.posChanged = true;
-            var var275: Int = (var263.y + 13) * 24;
-            w1.y = var275;
+            w1.y = (var263.y + 13) * 24;
             var var277: Room;
             if (this._level == null) {
                 var277 = null;
@@ -273,11 +267,8 @@ class MonsterDoor extends en.inter.ZDoor {
                 var var292: LevelMap = (this._level == null ? null : this._level.map);
                 var290 = var292.getRoomAt(this.cx, this.cy);
             }
-            w2.posChanged = true;
             w2.x = var288;
-            w2.posChanged = true;
-            var var302: Int = (var290.y + 14) * 24;
-            w2.y = var302;
+            w2.y = (var290.y + 14) * 24;
             var var305: Room;
             if (this._level == null) {
                 var305 = null;
@@ -293,11 +284,8 @@ class MonsterDoor extends en.inter.ZDoor {
                 var var320: LevelMap = (this._level == null ? null : this._level.map);
                 var318 = var320.getRoomAt(this.cx, this.cy);
             }
-            w3.posChanged = true;
             w3.x = var316;
-            w3.posChanged = true;
-            var var330: Int = (var318.y + 14) * 24;
-            w3.y = var330;
+            w3.y = (var318.y + 14) * 24;
             if (this.isExit) {
                 var fx2: Fx = this._level.fx;
                 var var342: Null<Float> = (this.cx + this.xr) * 24.0 - 48.0;
@@ -511,14 +499,10 @@ class MonsterDoor extends en.inter.ZDoor {
     public override function postUpdate(): Void {
         super.postUpdate();
         var circle2: HSprite = this.circle;
-        circle2.posChanged = true;
         circle2.x = this.doorBack.x - 2.0;
-        circle2.posChanged = true;
         circle2.y = this.doorBack.y - 72.0;
         var shadow2: HSprite = this.shadow;
-        shadow2.posChanged = true;
         shadow2.x = this.circle.x + 3.0;
-        shadow2.posChanged = true;
         shadow2.y = this.circle.y;
         if (this.cd.fastCheck.exists(413138944)) {
             var r: Float = this.cd._getRatio(413138944) * this.shakePow;
@@ -527,107 +511,53 @@ class MonsterDoor extends en.inter.ZDoor {
                 doorBack2 = this.doorBack;
                 var var43: Float;
                 var43 = 1.0 - (0.02 + Math.random() * 0.039999999999999994) * r;
-                doorBack2.posChanged = true;
                 doorBack2.scaleX = var43;
-                doorBack2.posChanged = true;
                 doorBack2.scaleY = var43;
                 var circle3: HSprite;
                 circle3 = this.circle;
-                circle3.posChanged = true;
                 circle3.x += r;
                 var circle4: HSprite;
                 circle4 = this.circle;
-                circle4.posChanged = true;
                 circle4.rotation = r * 0.12;
                 var circle5: HSprite;
                 circle5 = this.circle;
                 var var69: Float;
                 var69 = circle5.y + (1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * r;
-                circle5.posChanged = true;
                 circle5.y = var69;
                 var shadow3: HSprite;
                 shadow3 = this.shadow;
-                shadow3.posChanged = true;
                 shadow3.y += 3.0 * r;
             } else {
                 var doorBack3: HSprite;
                 doorBack3 = this.doorBack;
                 var var85: Float;
                 var85 = 1.0 + (0.02 + Math.random() * 0.039999999999999994) * r;
-                doorBack3.posChanged = true;
                 doorBack3.scaleX = var85;
-                doorBack3.posChanged = true;
                 doorBack3.scaleY = var85;
                 var circle6: HSprite;
                 circle6 = this.circle;
-                circle6.posChanged = true;
                 circle6.x -= r;
                 var circle7: HSprite;
                 circle7 = this.circle;
-                circle7.posChanged = true;
                 circle7.rotation = r * 0.12;
                 var circle8: HSprite;
                 circle8 = this.circle;
                 var var112: Float;
                 var112 = circle8.y + (0.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1) * r;
-                circle8.posChanged = true;
                 circle8.y = var112;
                 var shadow4: HSprite;
                 shadow4 = this.shadow;
-                shadow4.posChanged = true;
                 shadow4.y += r;
             }
         }
         this.arrow.set_visible(false);
     }
 
-    public override function getCLID(): Int {
-        return en.inter.MonsterDoor.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.isBroken ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-        var var14: Int = (this.isExit ? 1 : 0);
-        var out3: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-            (@:privateAccess out3.__expand(0));
-        }
-        var b3: hl.Bytes = (@:privateAccess out3.b);
-        var pos3: Int = (@:privateAccess out3.pos);
-        @:privateAccess out3.pos = pos3 + 1;
-        b3[pos3] = var14;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("isBroken");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.fieldsNames.push("isExit");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.MonsterDoor.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.isBroken = __ctx.input.get(__ctx.inPos++) != 0;
-        this.isExit = __ctx.input.get(__ctx.inPos++) != 0;
-    }
-
     public override function getEntityCLIDS(): Array<Int> {
         return en.inter.MonsterDoor.__eclids;
     }
 
-    public static function __anon_24232(arg0: __ClosureCtx_5315): Bool {
+    @:generated public static function __anon_24232(arg0: __ClosureCtx_5315): Bool {
         var viewport2: Viewport = (switch (arg0) { case __ClosureCtx_5315.Ctx(__param, _): __param; }).viewport;
         var x2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).x;
         var y2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).y;
@@ -651,11 +581,11 @@ class MonsterDoor extends en.inter.ZDoor {
         return false;
     }
 
-    public static function __anon_24233(arg0: __ClosureCtx_10273): Void {
+    @:generated public static function __anon_24233(arg0: __ClosureCtx_10273): Void {
         (switch (arg0) { case __ClosureCtx_10273.Ctx(__param, _): __param; })._level.fx.aoeFire((switch (arg0) { case __ClosureCtx_10273.Ctx(_, __param): __param; }).x + Math.random() * 50.0 * (Std.random(2) * 2 - 1), (switch (arg0) { case __ClosureCtx_10273.Ctx(_, __param): __param; }).y, false);
     }
 
-    public static function __anon_24234(arg0: __ClosureCtx_5315): Bool {
+    @:generated public static function __anon_24234(arg0: __ClosureCtx_5315): Bool {
         var viewport2: Viewport = (switch (arg0) { case __ClosureCtx_5315.Ctx(__param, _): __param; }).viewport;
         var x2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).x;
         var y2: Float = (switch (arg0) { case __ClosureCtx_5315.Ctx(_, __param): __param; }).y;
@@ -679,7 +609,7 @@ class MonsterDoor extends en.inter.ZDoor {
         return false;
     }
 
-    public static function __anon_24235(arg0: __ClosureCtx_10273): Void {
+    @:generated public static function __anon_24235(arg0: __ClosureCtx_10273): Void {
         (switch (arg0) { case __ClosureCtx_10273.Ctx(__param, _): __param; })._level.fx.dustSmoke((switch (arg0) { case __ClosureCtx_10273.Ctx(_, __param): __param; }).x - 144.0 + Math.random() * 40.0 * (Std.random(2) * 2 - 1), (switch (arg0) { case __ClosureCtx_10273.Ctx(_, __param): __param; }).y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1);
         (switch (arg0) { case __ClosureCtx_10273.Ctx(__param, _): __param; })._level.fx.dustSmoke((switch (arg0) { case __ClosureCtx_10273.Ctx(_, __param): __param; }).x + 120.0 + Math.random() * 40.0 * (Std.random(2) * 2 - 1), (switch (arg0) { case __ClosureCtx_10273.Ctx(_, __param): __param; }).y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1);
     }

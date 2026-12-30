@@ -8,17 +8,15 @@ import libs.heaps.slib.HSprite;
 import libs.heaps.slib.SpritePivot;
 class GreenhouseFountain extends en.Deco {
     public static var __eclids: Array<Int> = [1039, 56110, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.deco.GreenhouseFountain);
-
-    public var cont: h2d.Object<Dynamic>;
+    public var cont: h2d.Object;
     public var water: h2d.Bitmap;
     public var smallWater: h2d.Bitmap;
     public var top: HSprite;
     public var spec: HSprite;
-    public var heiWater: Int;
-    public var widWater: Int;
-    public var speedWater: Float;
-    public var waterSurfaceY: Float;
+    @:s public var heiWater: Int;
+    @:s public var widWater: Int;
+    @:s public var speedWater: Float;
+    @:s public var waterSurfaceY: Float;
 
     public function new(lvl: pr.Level, x: Int, y: Int, h: Int) {
         super(lvl, x, y);
@@ -45,16 +43,12 @@ class GreenhouseFountain extends en.Deco {
         this.widWater = tileWater.width;
         var var30: LevelMap = (this._level == null ? null : this._level.map);
         var color: Int = var30.biome.water;
-        this.cont = new h2d.Object<Dynamic>(null);
-        var cont2: h2d.Object<Dynamic> = this.cont;
-        cont2.posChanged = true;
-        var var72: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        cont2.x = var72;
-        cont2.posChanged = true;
+        this.cont = new h2d.Object(null);
+        var cont2: h2d.Object = this.cont;
+        cont2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         cont2.y = this.waterSurfaceY - this.heiWater;
-        var cont3: h2d.Object<Dynamic> = this.cont;
+        var cont3: h2d.Object = this.cont;
         var var83: Float = 0.4 + Math.random() * 0.19999999999999996;
-        cont3.posChanged = true;
         cont3.scaleX = var83;
         this._level.scroller.addChildAt(this.cont, Const.DP_ROOM_BACK_DECO);
         tileWater.setSize(this.widWater, this.heiWater);
@@ -63,7 +57,6 @@ class GreenhouseFountain extends en.Deco {
         var var93: Float = 0.5 + Math.random() * 0.19999999999999996;
         this.water.alpha = var93;
         var water2: h2d.Bitmap = this.water;
-        water2.posChanged = true;
         water2.x = -25.0;
         var waterColor: h3d.Vector = this.water.color;
         var var98: pr.Level = this._level;
@@ -79,7 +72,6 @@ class GreenhouseFountain extends en.Deco {
         var var137: Float = 0.5 + Math.random() * 0.19999999999999996;
         this.smallWater.alpha = var137;
         var smallWater2: h2d.Bitmap = this.smallWater;
-        smallWater2.posChanged = true;
         smallWater2.y = -12.0;
         var smallWaterColor: h3d.Vector = this.smallWater.color;
         var var143: pr.Level = this._level;
@@ -113,12 +105,9 @@ class GreenhouseFountain extends en.Deco {
         this.spec.get_anim().play("pipeWaterSpec", null, null).loop(null);
         this.spec.get_anim().genSpeed = 0.2;
         var spec2: HSprite = this.spec;
-        spec2.posChanged = true;
         spec2.x = this.cont.x + 6.0;
-        spec2.posChanged = true;
         spec2.y = this.cont.y + 7.0;
         var spec3: HSprite = this.spec;
-        spec3.posChanged = true;
         spec3.scaleX = this.cont.scaleX + 0.1;
         var specColor: h3d.Vector = this.spec.color;
         var var220: Null<Float> = 1.0;
@@ -166,125 +155,4 @@ class GreenhouseFountain extends en.Deco {
         return en.deco.GreenhouseFountain.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.deco.GreenhouseFountain.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var heiWater2: Int = this.heiWater;
-        if (heiWater2 >= 0 && heiWater2 < 128) {
-            var out2: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-                (@:privateAccess out2.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out2.b);
-            var pos2: Int = (@:privateAccess out2.pos);
-            @:privateAccess out2.pos = pos2 + 1;
-            b2[pos2] = heiWater2;
-        } else {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out3.b);
-            var pos3: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.size) < (@:privateAccess out4.pos) + 4) {
-                (@:privateAccess out4.__expand(0));
-            }
-            (@:privateAccess out4.b).setI32((@:privateAccess out4.pos), heiWater2);
-            @:privateAccess out4.pos += 4;
-        }
-        var widWater2: Int = this.widWater;
-        if (widWater2 >= 0 && widWater2 < 128) {
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.pos) == (@:privateAccess out5.size)) {
-                (@:privateAccess out5.__expand(0));
-            }
-            var b4: hl.Bytes = (@:privateAccess out5.b);
-            var pos4: Int = (@:privateAccess out5.pos);
-            @:privateAccess out5.pos = pos4 + 1;
-            b4[pos4] = widWater2;
-        } else {
-            var out6: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-                (@:privateAccess out6.__expand(0));
-            }
-            var b5: hl.Bytes = (@:privateAccess out6.b);
-            var pos5: Int = (@:privateAccess out6.pos);
-            @:privateAccess out6.pos = pos5 + 1;
-            b5[pos5] = 128;
-            var out7: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out7.size) < (@:privateAccess out7.pos) + 4) {
-                (@:privateAccess out7.__expand(0));
-            }
-            (@:privateAccess out7.b).setI32((@:privateAccess out7.pos), widWater2);
-            @:privateAccess out7.pos += 4;
-        }
-        var speedWater2: Float = this.speedWater;
-        var out8: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out8.size) < (@:privateAccess out8.pos) + 4) {
-            (@:privateAccess out8.__expand(0));
-        }
-        if ((@:privateAccess out8.pos) & 3 == 0) {
-            (@:privateAccess out8.b).setF32((@:privateAccess out8.pos), speedWater2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, speedWater2);
-            ((@:privateAccess out8.b)).blit((@:privateAccess out8.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out8.pos += 4;
-        var waterSurfaceY2: Float = this.waterSurfaceY;
-        var out9: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out9.size) < (@:privateAccess out9.pos) + 4) {
-            (@:privateAccess out9.__expand(0));
-        }
-        if ((@:privateAccess out9.pos) & 3 == 0) {
-            (@:privateAccess out9.b).setF32((@:privateAccess out9.pos), waterSurfaceY2);
-        } else {
-            var bytesAlignBuffer2: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer2.setF32(0, waterSurfaceY2);
-            ((@:privateAccess out9.b)).blit((@:privateAccess out9.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out9.pos += 4;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("heiWater");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("widWater");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("speedWater");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("waterSurfaceY");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.deco.GreenhouseFountain.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        var var11: Int = __ctx.input.get(__ctx.inPos++);
-        if (var11 == 128) {
-            var11 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.heiWater = var11;
-        var var22: Int = __ctx.input.get(__ctx.inPos++);
-        if (var22 == 128) {
-            var22 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.widWater = var22;
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.speedWater = float;
-        var float2: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.waterSurfaceY = float2;
-    }
 }

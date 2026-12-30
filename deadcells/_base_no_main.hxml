@@ -1,7 +1,11 @@
 -cp src/game
--cp src/vendor
+-cp src/support
 -D hl_check_align
 
 -lib castle
 -lib hscript
 -lib hlsteam
+-lib heaps
+-lib format
+-lib spine-hx
+-lib hxbit

@@ -96,7 +96,7 @@ class PrisonRoof extends BiomeDisp {
                     if (var145) {
                         var r: Room;
                         r = this.lmap.getRoomAt(cx, cy);
-                        if (r != null && r.flags.value & 8 != 0) {
+                        if (r != null && r.flags.toInt() & 8 != 0) {
                             found = true;
                             if (cy < min) {
                                 min = cy;
@@ -502,13 +502,11 @@ class PrisonRoof extends BiomeDisp {
         {
         var var24: Float = p.vwid;
         var pBounds: h2d.col.Bounds = p.bounds;
-        sky.posChanged = true;
         sky.scaleX = ((pBounds.xMax - pBounds.xMin - var24) * p.scrollX + var24) / sky.tile.width;
         }
         {
         var var24 = p.vhei;
         var pBounds2: h2d.col.Bounds = p.bounds;
-        sky.posChanged = true;
         sky.scaleY = ((pBounds2.yMax - pBounds2.yMin - var24) * p.scrollY + var24) / sky.tile.height;
         }
         sky.blendMode = h2d.BlendMode.None;
@@ -517,9 +515,7 @@ class PrisonRoof extends BiomeDisp {
         {
         var sunX: Float = (this.level.map.infos.group == 1 ? 0.6 : 0.25);
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
-        p.posChanged = true;
         p.x = (lmapBounds4.xMax - lmapBounds4.xMin) * sunX;
-        p.posChanged = true;
         p.y = horizonT1;
         var scat: Scatterer;
         var sun: h2d.Bitmap;
@@ -722,21 +718,17 @@ class PrisonRoof extends BiomeDisp {
             var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
             var rpKey247 = "bg/" + "linearGradientAlpha";
             var e1 = new h2d.Bitmap(atlas.getTile(rpKey247, 0), p);
-            e1.posChanged = true;
             e1.y = -1.0;
         {
             var var127 = p.vwid;
             var pBounds3: h2d.col.Bounds = p.bounds;
-            e1.posChanged = true;
             e1.scaleX = ((pBounds3.xMax - pBounds3.xMin - var127) * p.scrollX + var127) / e1.tile.width;
         }
         {
             var var127 = p.vhei;
             var pBounds4: h2d.col.Bounds = p.bounds;
-            e1.posChanged = true;
             e1.scaleY = ((pBounds4.yMax - pBounds4.yMin - var127) * p.scrollY + var127) / e1.tile.height;
         }
-            e1.posChanged = true;
             e1.scaleY *= 0.4;
             var e1Color: h3d.Vector = e1.color;
             e1Color.x = 0.06666666666666667;
@@ -748,21 +740,17 @@ class PrisonRoof extends BiomeDisp {
             var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
             var rpKey268 = "bg/" + "linearGradientAlpha";
             var e1 = new h2d.Bitmap(atlas.getTile(rpKey268, 0), p);
-            e1.posChanged = true;
             e1.y = -1.0;
         {
             var var127 = p.vwid;
             var pBounds5: h2d.col.Bounds = p.bounds;
-            e1.posChanged = true;
             e1.scaleX = ((pBounds5.xMax - pBounds5.xMin - var127) * p.scrollX + var127) / e1.tile.width;
         }
         {
             var var127 = p.vhei;
             var pBounds6: h2d.col.Bounds = p.bounds;
-            e1.posChanged = true;
             e1.scaleY = ((pBounds6.yMax - pBounds6.yMin - var127) * p.scrollY + var127) / e1.tile.height;
         }
-            e1.posChanged = true;
             e1.scaleY *= 0.33;
             var e1Color2: h3d.Vector = e1.color;
             e1Color2.x = 0.7843137254901961;
@@ -856,9 +844,7 @@ class PrisonRoof extends BiomeDisp {
         }
         var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var pBounds7: h2d.col.Bounds = p.bounds;
-        p.posChanged = true;
         p.x = 0.0;
-        p.posChanged = true;
         p.y = pBounds7.yMax - pBounds7.yMin;
         var rpKey384 = "bg/" + "linearGradientAlpha";
         var t = atlas.getTile(rpKey384, 0);
@@ -870,13 +856,10 @@ class PrisonRoof extends BiomeDisp {
             var e11 = new h2d.Bitmap(t, p);
             var pVwid: Float = p.vwid;
             var pBounds8: h2d.col.Bounds = p.bounds;
-            e11.posChanged = true;
             e11.scaleX = ((pBounds8.xMax - pBounds8.xMin - pVwid) * p.scrollX + pVwid) / e11.tile.width;
             var pVhei: Float = p.vhei;
             var pBounds9: h2d.col.Bounds = p.bounds;
-            e11.posChanged = true;
             e11.scaleY = ((pBounds9.yMax - pBounds9.yMin - pVhei) * p.scrollY + pVhei) / e11.tile.height;
-            e11.posChanged = true;
             e11.scaleY *= 0.45;
             var e11Color: h3d.Vector = e11.color;
             e11Color.x = 0.6901960784313725;
@@ -888,13 +871,10 @@ class PrisonRoof extends BiomeDisp {
             var e11 = new h2d.Bitmap(t, p);
             var pVwid2: Float = p.vwid;
             var pBounds10: h2d.col.Bounds = p.bounds;
-            e11.posChanged = true;
             e11.scaleX = ((pBounds10.xMax - pBounds10.xMin - pVwid2) * p.scrollX + pVwid2) / e11.tile.width;
             var pVhei2: Float = p.vhei;
             var pBounds11: h2d.col.Bounds = p.bounds;
-            e11.posChanged = true;
             e11.scaleY = ((pBounds11.yMax - pBounds11.yMin - pVhei2) * p.scrollY + pVhei2) / e11.tile.height;
-            e11.posChanged = true;
             e11.scaleY *= 0.33;
             var e11Color2: h3d.Vector = e11.color;
             e11Color2.x = 0.0;

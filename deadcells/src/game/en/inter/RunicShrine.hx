@@ -17,12 +17,10 @@ import tool.Cooldown.Weapon;
 import en.Active;
 class RunicShrine extends en.Interactive {
     public static var __eclids: Array<Int> = [29284, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.RunicShrine);
-
-    public var item: tool.InventItem;
-    public var floatCpt: Float;
-    public var neededRunes: Int;
-    public var isSealed: Bool;
+    @:s public var item: tool.InventItem;
+    @:s public var floatCpt: Float;
+    @:s public var neededRunes: Int;
+    @:s public var isSealed: Bool;
     public var icon: Icon;
     public var glowingCells: HSprite;
 
@@ -42,7 +40,7 @@ class RunicShrine extends en.Interactive {
     }
 
     public override function initGfx(): Void {
-        var __dcNp: Null<h2d.Object<Dynamic>> = null;
+        var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         var var24: String;
         super.initGfx();
@@ -494,15 +492,11 @@ class RunicShrine extends en.Interactive {
             var icon2: Icon = this.icon;
             var var32: Float = this.spr.x + 1.0;
             var var42: Float = this.spr.y - 15.0 + Math.sin(this.__uid + this.floatCpt * 0.1) * 2.0;
-            icon2.posChanged = true;
             icon2.x = var32;
-            icon2.posChanged = true;
             icon2.y = var42;
             var icon3: Icon = this.icon;
-            icon3.posChanged = true;
             icon3.scaleX = this.spr.scaleX;
             var icon4: Icon = this.icon;
-            icon4.posChanged = true;
             icon4.scaleY = this.spr.scaleY;
             var icon5: Icon = this.icon;
             var var53: Float = this.icon.rotation;
@@ -512,19 +506,14 @@ class RunicShrine extends en.Interactive {
             while (var53 > 3.141592653589793) {
                 var53 -= 6.283185307179586;
             }
-            icon5.posChanged = true;
             icon5.rotation = var53;
         }
         if (this.item != null && !this.cd._hasSetF(423624704, 0.06 * this.cd.baseFps, false) && !this.isSealed) {
             this._level.fx.upgradeShrine((this.cx + this.xr) * 24.0 + 2.0, (this.cy + this.yr) * 24.0 - 26.400000000000002 + 2.0, this.getColor());
         }
         var glowingCells2: HSprite = this.glowingCells;
-        glowingCells2.posChanged = true;
-        var var111: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
-        glowingCells2.x = var111 + (this.neededRunes > 3 ? 1 : 0);
-        glowingCells2.posChanged = true;
-        var var124: Float = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        glowingCells2.y = var124 - (this.neededRunes > 3 ? 41 : 43);
+        glowingCells2.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + (this.neededRunes > 3 ? 1 : 0);
+        glowingCells2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - (this.neededRunes > 3 ? 41 : 43);
         var var140: Float = 0.2 * Math.cos(pr.Game.ME.ftime * 0.1);
         this.glowingCells.alpha = 0.8 + var140;
     }
@@ -1260,89 +1249,4 @@ class RunicShrine extends en.Interactive {
         return en.inter.RunicShrine.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.RunicShrine.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        __ctx.addKnownRef(this.item);
-        var floatCpt2: Float = this.floatCpt;
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.size) < (@:privateAccess out2.pos) + 4) {
-            (@:privateAccess out2.__expand(0));
-        }
-        if ((@:privateAccess out2.pos) & 3 == 0) {
-            (@:privateAccess out2.b).setF32((@:privateAccess out2.pos), floatCpt2);
-        } else {
-            var bytesAlignBuffer: hl.Bytes = (@:privateAccess haxe.io.Bytes.alignBuffer);
-            bytesAlignBuffer.setF32(0, floatCpt2);
-            ((@:privateAccess out2.b)).blit((@:privateAccess out2.pos), (@:privateAccess haxe.io.Bytes.alignBuffer), 0, 4);
-        }
-        @:privateAccess out2.pos += 4;
-        var neededRunes2: Int = this.neededRunes;
-        if (neededRunes2 >= 0 && neededRunes2 < 128) {
-            var out3: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out3.pos) == (@:privateAccess out3.size)) {
-                (@:privateAccess out3.__expand(0));
-            }
-            var b2: hl.Bytes = (@:privateAccess out3.b);
-            var pos2: Int = (@:privateAccess out3.pos);
-            @:privateAccess out3.pos = pos2 + 1;
-            b2[pos2] = neededRunes2;
-        } else {
-            var out4: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out4.pos) == (@:privateAccess out4.size)) {
-                (@:privateAccess out4.__expand(0));
-            }
-            var b3: hl.Bytes = (@:privateAccess out4.b);
-            var pos3: Int = (@:privateAccess out4.pos);
-            @:privateAccess out4.pos = pos3 + 1;
-            b3[pos3] = 128;
-            var out5: haxe.io.BytesBuffer = __ctx.out;
-            if ((@:privateAccess out5.size) < (@:privateAccess out5.pos) + 4) {
-                (@:privateAccess out5.__expand(0));
-            }
-            (@:privateAccess out5.b).setI32((@:privateAccess out5.pos), neededRunes2);
-            @:privateAccess out5.pos += 4;
-        }
-        var var64: Int = (this.isSealed ? 1 : 0);
-        var out6: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out6.pos) == (@:privateAccess out6.size)) {
-            (@:privateAccess out6.__expand(0));
-        }
-        var b4: hl.Bytes = (@:privateAccess out6.b);
-        var pos4: Int = (@:privateAccess out6.pos);
-        @:privateAccess out6.pos = pos4 + 1;
-        b4[pos4] = var64;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("item");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PSerializable("tool.InventItem"));
-        schema.fieldsNames.push("floatCpt");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PFloat);
-        schema.fieldsNames.push("neededRunes");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PInt);
-        schema.fieldsNames.push("isSealed");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.RunicShrine.__clid);
-        return schema;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.item = (cast __ctx.getRef(tool.InventItem, tool.InventItem.__clid) : tool.InventItem);
-        var float: Float = __ctx.input.getFloat(__ctx.inPos);
-        __ctx.inPos += 4;
-        this.floatCpt = float;
-        var var20: Int = __ctx.input.get(__ctx.inPos++);
-        if (var20 == 128) {
-            var20 = __ctx.input.getInt32(__ctx.inPos);
-            __ctx.inPos += 4;
-        }
-        this.neededRunes = var20;
-        this.isSealed = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

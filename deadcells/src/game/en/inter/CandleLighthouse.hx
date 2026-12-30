@@ -6,12 +6,9 @@ import cine.EnterLighthouse;
 import libs.heaps.slib.HSprite;
 class CandleLighthouse extends en.Interactive {
     public static var __eclids: Array<Int> = [41079, 47977, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.inter.CandleLighthouse);
-
-    public var hasBeenActivated: Bool;
+    @:s public var hasBeenActivated: Bool = false;
 
     public function new(lvl: pr.Level, x: Int, y: Int) {
-        this.hasBeenActivated = false;
         this.radius = 0.5;
         super(lvl, x, y);
         this.activationPriority = 100.0;
@@ -57,11 +54,11 @@ class CandleLighthouse extends en.Interactive {
                 var spr2: HSprite;
                 spr2 = this.spr;
                 spr2.posChanged = true;
-                var spriteReceiver: h2d.Object<Dynamic> = spr2;
+                var spriteReceiver: h2d.Object = spr2;
                 var rotation2: Float = spr2.rotation;
                 spr2 = this.spr;
                 var var89: Float = spr2.rotation + 0.1;
-                spriteReceiver.rotation = rotation2 + var89;
+                @:bypassAccessor spriteReceiver.rotation = rotation2 + var89;
             }
         }
     }
@@ -85,38 +82,4 @@ class CandleLighthouse extends en.Interactive {
         return en.inter.CandleLighthouse.__eclids;
     }
 
-    public override function getCLID(): Int {
-        return en.inter.CandleLighthouse.__clid;
-    }
-
-    public override function serialize(__ctx: hxbit.Serializer): Void {
-        super.serialize(__ctx);
-        var var3: Int = (this.hasBeenActivated ? 1 : 0);
-        var out2: haxe.io.BytesBuffer = __ctx.out;
-        if ((@:privateAccess out2.pos) == (@:privateAccess out2.size)) {
-            (@:privateAccess out2.__expand(0));
-        }
-        var b2: hl.Bytes = (@:privateAccess out2.b);
-        var pos2: Int = (@:privateAccess out2.pos);
-        @:privateAccess out2.pos = pos2 + 1;
-        b2[pos2] = var3;
-    }
-
-    public override function getSerializeSchema(): hxbit.Schema {
-        var schema: hxbit.Schema = super.getSerializeSchema();
-        schema.fieldsNames.push("hasBeenActivated");
-        schema.fieldsTypes.push(hxbit.PropTypeDesc.PBool);
-        schema.isFinal = hxbit.Serializer.isClassFinal(en.inter.CandleLighthouse.__clid);
-        return schema;
-    }
-
-    public override function unserializeInit(): Void {
-        super.unserializeInit();
-        this.hasBeenActivated = false;
-    }
-
-    public override function unserialize(__ctx: hxbit.Serializer): Void {
-        super.unserialize(__ctx);
-        this.hasBeenActivated = __ctx.input.get(__ctx.inPos++) != 0;
-    }
 }

@@ -4,8 +4,6 @@ package level.lore;
 import level.LoreManager;
 import level.Room;
 class ConsoleVideo extends LoreManager {
-    public static var __clid: Int = hxbit.Serializer.registerClass(level.lore.ConsoleVideo);
-
     public var _pt: tool.CPoint;
     public var treasure: en.inter.TreasureChest;
 
@@ -102,9 +100,5 @@ class ConsoleVideo extends LoreManager {
             var fx: Fx = this.level.fx;
             fx.flies(((this._pt == null ? this._pt = super.getMarkerPoint("treasure") : this._pt).cx + 0.5) * 24.0, ((this._pt == null ? this._pt = super.getMarkerPoint("treasure") : this._pt).cy + 1) * 24 - 72.0, 72, 60.0);
         }
-    }
-
-    public override function getCLID(): Int {
-        return ConsoleVideo.__clid;
     }
 }

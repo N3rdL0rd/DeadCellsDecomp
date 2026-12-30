@@ -135,7 +135,7 @@ class EncounterAlucard extends GameCinematic {
         if (npc.onDirChange != null && npc.dir != var22) {
             npc.onDirChange(var22);
         }
-        npc.dir = var22;
+        @:bypassAccessor npc.dir = var22;
     
         }, 0, null);
         this.cm.__add(function(): Void {

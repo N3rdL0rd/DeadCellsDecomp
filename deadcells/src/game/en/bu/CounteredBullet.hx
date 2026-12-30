@@ -8,8 +8,6 @@ import libs.heaps.slib.SpriteLib.LibGroup;
 import libs.heaps.slib.SpritePivot;
 class CounteredBullet extends en.Bullet {
     public static var __eclids: Array<Int> = [47596, 1428, 38538];
-    public static var __clid: Int = hxbit.Serializer.registerClass(en.bu.CounteredBullet);
-
     public var color: Int;
 
     public function new(from: Entity, bullet: en.Bullet, atk: tool.atk.AttackData, ang: Float, spd: Float, c: Int) {
@@ -25,9 +23,7 @@ class CounteredBullet extends en.Bullet {
         var spr2: HSprite = this.spr;
                 spr2.set(null, "iceArrow");
         var spr3: HSprite = this.spr;
-        spr3.posChanged = true;
         spr3.scaleX = 1.5;
-        spr3.posChanged = true;
         spr3.scaleY = 1.5;
         this.spr.blendMode = h2d.BlendMode.Add;
         var color2: Int = this.color;
@@ -60,10 +56,6 @@ class CounteredBullet extends en.Bullet {
 
     public override function getEntityCLIDS(): Array<Int> {
         return en.bu.CounteredBullet.__eclids;
-    }
-
-    public override function getCLID(): Int {
-        return en.bu.CounteredBullet.__clid;
     }
 
     public override dynamic function onBlock(byEnt: Bool): Void {
