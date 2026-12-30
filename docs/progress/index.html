@@ -155,7 +155,7 @@
     snapshot <strong>f9885f13</strong> (working tree dirty)<br><time>2026-12-30T07:26:35Z</time><br><a href="windows/">Windows build &rarr;</a>
   </div>
 </header>
-<p class="lede">Function-level match between the rebuilt <code>hlboot.dat</code> and the original Linux <code>hlboot.dat</code>. Scores cover only game classes under <code>deadcells/src/game</code>; vendored libraries and the Haxe, HashLink, and SDL standard libraries are excluded.</p>
+<p class="lede">Function-level match between the rebuilt <code>hlboot.dat</code> and the original Linux <code>hlboot.dat</code>. Scores cover only game classes under <code>deadcells/src/game</code>; libraries and the Haxe, HashLink, and SDL standard libraries are excluded.</p>
 
 <section class="overview" aria-label="Current match overview">
   <div class="overview-top">
@@ -164,7 +164,7 @@
       <div class="match-number">100.0% <small>20,404 of 20,404</small></div>
     </div>
     <div class="overview-side">
-      <div class="metric"><span class="metric-value">100.0%</span><span class="metric-label">average opcode score</span></div>
+      <div class="metric"><span class="metric-value">12,740</span><span class="metric-label">functions byte-matching</span></div>
       <div class="metric"><span class="metric-value">1,770/1,772</span><span class="metric-label">files marked complete</span></div>
       <div class="metric"><span class="metric-value">0</span><span class="metric-label">functions partial</span></div>
       <div class="metric"><span class="metric-value">0</span><span class="metric-label">functions missing</span></div>
@@ -181,7 +181,7 @@
   </ul>
   <details class="method">
     <summary>How matching and file completion are measured</summary>
-    <p>The opcode score is the average per-function opcode similarity, adjusted when hlbc-equiv behavioural signatures prove two implementations are equivalent despite different opcodes. A file is marked complete by the first-line <code>// This file has been completely decompiled.</code> marker. Missing means the function exists in the original but not in the recompiled image.</p>
+    <p>A matched function is either byte-matching (identical opcodes) or proven equivalent: hlbc-equiv behavioural signatures agree although the opcodes differ. The opcode score in the chart and class table is the average per-function opcode similarity, with proven-equivalent functions counted as full matches. A file is marked complete by the first-line <code>// This file has been completely decompiled.</code> marker. Missing means the function exists in the original but not in the recompiled image.</p>
   </details>
 </section>
 

@@ -342,7 +342,7 @@ PAGE = """<!doctype html>
     snapshot <strong>__COMMIT__</strong>__DIRTY__<br><time>__TIMESTAMP__</time><br>__SITE_LINK__
   </div>
 </header>
-<p class="lede">__LEDE__ Scores cover only game classes under <code>deadcells/src/game</code>; vendored libraries and the Haxe, HashLink, and SDL standard libraries are excluded.</p>
+<p class="lede">__LEDE__ Scores cover only game classes under <code>deadcells/src/game</code>; libraries and the Haxe, HashLink, and SDL standard libraries are excluded.</p>
 
 <section class="overview" aria-label="Current match overview">
   <div class="overview-top">
@@ -351,7 +351,7 @@ PAGE = """<!doctype html>
       <div class="match-number">__MATCH_PCT__ <small>__MATCHED__ of __TOTAL__</small></div>
     </div>
     <div class="overview-side">
-      <div class="metric"><span class="metric-value">__AVG_SCORE__</span><span class="metric-label">average opcode score</span></div>
+      <div class="metric"><span class="metric-value">__EXACT__</span><span class="metric-label">functions byte-matching</span></div>
       <div class="metric"><span class="metric-value">__DONE_FILES__/__TOTAL_FILES__</span><span class="metric-label">files marked complete</span></div>
       <div class="metric"><span class="metric-value">__PARTIAL__</span><span class="metric-label">functions partial</span></div>
       <div class="metric"><span class="metric-value">__MISSING__</span><span class="metric-label">functions missing</span></div>
@@ -368,7 +368,7 @@ PAGE = """<!doctype html>
   </ul>
   <details class="method">
     <summary>How matching and file completion are measured</summary>
-    <p>The opcode score is the average per-function opcode similarity, adjusted when hlbc-equiv behavioural signatures prove two implementations are equivalent despite different opcodes. A file is marked complete by the first-line <code>// This file has been completely decompiled.</code> marker. Missing means the function exists in the original but not in the recompiled image.</p>
+    <p>A matched function is either byte-matching (identical opcodes) or proven equivalent: hlbc-equiv behavioural signatures agree although the opcodes differ. The opcode score in the chart and class table is the average per-function opcode similarity, with proven-equivalent functions counted as full matches. A file is marked complete by the first-line <code>// This file has been completely decompiled.</code> marker. Missing means the function exists in the original but not in the recompiled image.</p>
   </details>
 </section>
 
@@ -573,7 +573,6 @@ def build(
         "__EQUIV_PCT__": f"{pct_of_total(equiv_funcs):.2f}",
         "__PARTIAL_PCT__": f"{pct_of_total(partial_funcs):.2f}",
         "__MISSING_PCT__": f"{pct_of_total(missing_funcs):.2f}",
-        "__AVG_SCORE__": f"{avg_score:.1%}",
         "__DONE_FILES__": f"{done_files:,}",
         "__TOTAL_FILES__": f"{total_files:,}",
         "__UNSUPPORTED__": f"{unsupported_funcs:,}",
