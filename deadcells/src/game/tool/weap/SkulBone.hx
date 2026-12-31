@@ -38,8 +38,10 @@ class SkulBone extends tool.Cooldown.Weapon {
             var var21: (Void -> Void);
             var21 = var13;
             s.dynOnChargeComplete = var21;
-            s.dynOnAttackAnim = __anon_36258;
-            s.dynOnExecute = __anon_36259;
+            s.dynOnAttackAnim = function(): Void {
+            };
+            s.dynOnExecute = function(r: Float): Void {
+            };
             var var14: ((Float) -> Int) = function(r: Float): Int {
         var curSkill: tool.Weapon.WeaponSkill = this.get_curSkill();
         curSkill.chargeMaxF = curSkill.secToFrames(this.get_curSkillInf().charge);
@@ -287,9 +289,5 @@ class SkulBone extends tool.Cooldown.Weapon {
         curSkill.chargeF += secToFrames2;
     }
 
-    public static function __anon_36258(): Void {
-    }
 
-    public static function __anon_36259(r: Float): Void {
-    }
 }

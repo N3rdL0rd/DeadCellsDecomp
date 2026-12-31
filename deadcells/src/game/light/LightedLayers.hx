@@ -229,7 +229,13 @@ class LightedLayers extends h2d.Layers {
         if (!h3d.Engine.CURRENT.driver.hasFeature(h3d.impl.Driver.Feature.MultipleRenderTargets)) {
             throw "no mrt";
         }
-        var initTargetsArray: ((Array<h3d.mat.Texture>, Int) -> Void) = __anon_33717;
+        var initTargetsArray: ((Array<h3d.mat.Texture>, Int) -> Void) = function(targetArray: Array<h3d.mat.Texture>, count: Int): Void {
+            var i: Int = 0;
+            while (i < count) {
+                i++;
+                targetArray.push(null);
+            }
+        };
         this.opaqueTargets = new Array();
         this.opaqueReflectedTargets = new Array();
         this.transparentTargets = new Array();
@@ -1358,13 +1364,6 @@ class LightedLayers extends h2d.Layers {
         this.depthBuffer = null;
     }
 
-    public static function __anon_33717(targetArray: Array<h3d.mat.Texture>, count: Int): Void {
-        var i: Int = 0;
-        while (i < count) {
-            i++;
-            targetArray.push(null);
-        }
-    }
 }
 
 class DeferredSprite extends h2d.Object {

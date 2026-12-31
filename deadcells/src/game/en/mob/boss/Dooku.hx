@@ -425,7 +425,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__add(function(): Void {
             this.spr.get_anim().play("death", null, null).stopOnLastFrame().onEnd(() -> gc.cm.signal("next1"));
         }, 0, null);
-        gc.cm.__add(__anon_29176, 0, "next1");
+        gc.cm.__add(function(): Void {
+        }, 0, "next1");
         gc.cm.__add(function(): Void { FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16777215, 432.0, cast 4, cast 1, null); }, 0, null);
         gc.cm.__add(function(): Void { this._level.fx.playDookuAnim(this.sbDookuFx, "fxDookuDeath", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 400.79999999999995, this.dir, false, 1.0, cast 1); }, 0, null);
         gc.cm.__add(function(): Void {
@@ -433,11 +434,13 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.spr.alpha; }, function(rpValue: Dynamic): Void { this.spr.alpha = cast(rpValue, Float); }, cast 1, 0.0, null, 800.0);
             _tween.end(() -> gc.cm.signal("next2"));
         }, 0, null);
-        gc.cm.__add(__anon_29183, 0, "next2");
+        gc.cm.__add(function(): Void {
+        }, 0, "next2");
         gc.cm.__add(function(): Void { this.spr.alpha = 0.0; }, 0, null);
         gc.cm.__add(function(): Void { this.spr.set_visible(false); }, 0, null);
         gc.cm.__add(function(): Void { this.visible = false; }, 0, null);
-        gc.cm.__add(__anon_29187, 1000, null);
+        gc.cm.__add(function(): Void {
+        }, 1000, null);
         gc.cm.__add(function(): Void { this.kill(); }, 0, null);
         gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
         super.notifyHeroOfDeath();
@@ -2098,15 +2101,9 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
 
-    @:generated public static function __anon_29176(): Void {
-    }
 
 
-    @:generated public static function __anon_29183(): Void {
-    }
 
-    @:generated public static function __anon_29187(): Void {
-    }
 
 
 

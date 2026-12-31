@@ -126,7 +126,15 @@ class DookuCastle extends level.LevelStruct {
             room.addFlag(RoomFlag.Outside);
         }
         super.addRooms("Combat", null, 119, this.combatRoomCountBeforeSpecialRoom, "bigRoom1-ExitEnd", "specialRoom7", null);
-        var isRoomNodeInBigRoomGroup: ((RoomNode) -> Bool) = __anon_33538;
+        var isRoomNodeInBigRoomGroup: ((RoomNode) -> Bool) = function(r: RoomNode): Bool {
+            var rGroup: Int = r.group;
+            switch (rGroup) {
+                case 122, 123, 124, 125:
+                default:
+                    return false;
+            }
+            return true;
+        };
         var rooms: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var13 in this.all) {
             if (!var13.isInZBranch() && var13.spawnDistance > 2 && var13.parent != null && var13.rType != "Special" && var13.parent.rType != "BreakableGroundGate" && !isRoomNodeInBigRoomGroup(var13)) {
@@ -350,13 +358,4 @@ class DookuCastle extends level.LevelStruct {
         super.createNode(null, lore.room, null, null).addAfter(parent, null);
     }
 
-    public static function __anon_33538(r: RoomNode): Bool {
-        var rGroup: Int = r.group;
-        switch (rGroup) {
-            case 122, 123, 124, 125:
-            default:
-                return false;
-        }
-        return true;
-    }
 }

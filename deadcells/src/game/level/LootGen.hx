@@ -1951,7 +1951,11 @@ class LootGen {
                     }
                 }
                 if (data.roomLoot != null) {
-                    var getInfectedFood=__anon_32434;
+                    var getInfectedFood=function(big: Bool): tool.InventItem {
+                        var food: tool.InventItem = (big ? tool.InventItem.fromItem(level.LootGen.getLargeHealingKind(), 1) : tool.InventItem.fromItem(level.LootGen.getSmallHealingKind(), 1));
+                        food.addAffix("InfectedFood", true);
+                        return food;
+                    };
                     switch(cast(data.roomLoot,Int)){
                         case 0:
                             item = this.weaponPool.draw();
@@ -2063,7 +2067,16 @@ class LootGen {
         var var39120: tool.InventItem;
         if(this.lFlags & (1 << ((0:Int)))==0){
             if(this.lFlags & (1 << ((1:Int)))==0){
-                isSpotValid = __anon_32437;
+                isSpotValid = function(spot: { var pf: Platform; var pt: tool.CPoint; }): Bool {
+                    if (spot.pf != null && spot.pf.lMap != null) {
+                        var room: Room = spot.pf.lMap.getRoomAt(spot.pt.cx, spot.pt.cy);
+                        if (room != null) {
+                            return !room.isInZBranch();
+                        }
+                        return false;
+                    }
+                    return false;
+                };
                 var1395 = ([] : Array<{ var pf: Platform; var pt: tool.CPoint; }>);
                 for (var105 in this.hiddenBlockSpots) {
                     if (isSpotValid(var105)) {
@@ -7386,24 +7399,9 @@ class LootGen {
 
 
 
-    public static function __anon_32434(big: Bool): tool.InventItem {
-        var food: tool.InventItem = (big ? tool.InventItem.fromItem(level.LootGen.getLargeHealingKind(), 1) : tool.InventItem.fromItem(level.LootGen.getSmallHealingKind(), 1));
-        food.addAffix("InfectedFood", true);
-        return food;
-    }
 
 
 
-    public static function __anon_32437(spot: { var pf: Platform; var pt: tool.CPoint; }): Bool {
-        if (spot.pf != null && spot.pf.lMap != null) {
-            var room: Room = spot.pf.lMap.getRoomAt(spot.pt.cx, spot.pt.cy);
-            if (room != null) {
-                return !room.isInZBranch();
-            }
-            return false;
-        }
-        return false;
-    }
 
 
 

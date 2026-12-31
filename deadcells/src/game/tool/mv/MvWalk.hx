@@ -410,7 +410,8 @@ class MvWalk extends tool.AutoMove {
     public function cancelJump(): Void {
         this.curJump = null;
         this.onEndJump();
-        this.onEndJump = __anon_36117;
+        this.onEndJump = function(): Void {
+        };
     }
 
     public override function hasTarget(): Bool {
@@ -543,6 +544,4 @@ class MvWalk extends tool.AutoMove {
         }
     }
 
-    public static function __anon_36117(): Void {
-    }
 }

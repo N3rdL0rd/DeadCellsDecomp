@@ -1816,12 +1816,14 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__add(function(): Void {
             gc.cm.__addParallel(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/weapon_stunmace_release3.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.35, null, null); }, 1500, null);
         }, 0, null);
-        gc.cm.__add(__anon_29651, 2900, null);
+        gc.cm.__add(function(): Void {
+        }, 2900, null);
         gc.cm.__add(function(): Void { this._level.viewport.bumpAng(-1.57, cast 2); }, 0, null);
         gc.cm.__add(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_char2.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 0, null);
         gc.cm.__add(function(): Void { this._level.fx.khDeathLand((this.cx + this.xr) * 24.0 + this.dir * 12, (this.cy + this.yr) * 24.0); }, 0, null);
         gc.cm.__add(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_hand_bigjump.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.7, null, null); }, 0, null);
-        gc.cm.__add(__anon_29656, 100, null);
+        gc.cm.__add(function(): Void {
+        }, 100, null);
         gc.cm.__add(function() {
         var var9: ((Float) -> Void);
         var viewport2: Viewport = this._level.viewport;
@@ -1835,7 +1837,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
         gc.cm.__add(function(): Void { this._level.viewport.bumpAng(-1.57, cast 1); }, 0, null);
         gc.cm.__add(function(): Void { this._level.fx.khDeathCharge((this.cx + this.xr) * 24.0 + this.dir * 12, (this.cy + this.yr) * 24.0, 3.0); }, 0, null);
         gc.cm.__add(function(): Void { this._level.viewport.shakeS(0.2, 0.2, 7.0); }, 0, null);
-        gc.cm.__add(__anon_29663, 3000, null);
+        gc.cm.__add(function(): Void {
+        }, 3000, null);
         gc.cm.__add(function(): Void { this._level.game.hero.spr.get_anim().play("crouch", null, null).stopOnLastFrame(); }, 0, null);
         gc.cm.__add(function(): Void { this._level.game.delayer.addS(null, () -> this._level.game.hero.spr.get_anim().stopWithStateAnims(), 0.75); }, 0, null);
         gc.cm.__add(function(): Void { this._level.game.hero.lockControlsS(1.0); }, 0, null);
@@ -3501,14 +3504,8 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
 
 
-    @:generated public static function __anon_29651(): Void {
-    }
-
-    @:generated public static function __anon_29656(): Void {
-    }
 
 
-    @:generated public static function __anon_29663(): Void {
-    }
+
 
 }

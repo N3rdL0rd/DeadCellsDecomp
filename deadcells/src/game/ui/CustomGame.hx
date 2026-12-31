@@ -950,7 +950,8 @@ class CustomGame extends Process {
                             return v;
                         });
                     } else {
-                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en obtenant les 4 Runes.", null), __anon_36623);
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en obtenant les 4 Runes.", null), function(): Void {
+                        });
                             var v02: Null<Float>;
                             var rpGuiKey = "op_paddingLeftMain";
                             v02 = (cast Data.gui.byId.get(rpGuiKey) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1077,7 +1078,8 @@ class CustomGame extends Process {
                         var1057 = var1056;
                         this.createToggleWidget(get13, var1053, cgDataOldShopCategories, var1057);
                     } else {
-                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en terminant la recherche \"::researchName::\".", { _researchName: Lang.t.get((cast Data.item.byId.get("ShopCategories") : Rows.ItemRow2).name, null) }), __anon_36635);
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en terminant la recherche \"::researchName::\".", { _researchName: Lang.t.get((cast Data.item.byId.get("ShopCategories") : Rows.ItemRow2).name, null) }), function(): Void {
+                        });
                             var v03: Null<Float>;
                             var rpGuiKey2 = "op_paddingLeftMain";
                             v03 = (cast Data.gui.byId.get(rpGuiKey2) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1156,7 +1158,8 @@ class CustomGame extends Process {
                         var1188 = var1187;
                         this.createToggleWidget(get14, var1184, cgDataUnlockFountain, var1188).disableAchievement();
                     } else {
-                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(0) }), __anon_36641);
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(0) }), function(): Void {
+                        });
                             var v04: Null<Float>;
                             var rpGuiKey3 = "op_paddingLeftMain";
                             v04 = (cast Data.gui.byId.get(rpGuiKey3) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1166,7 +1169,8 @@ class CustomGame extends Process {
                             var var1212: Float;
                             var1212 = cast(v04, Float) * 0.01;
                             var padding = var1212 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
-                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(0) }), __anon_36642);
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(0) }), function(): Void {
+                        });
                             var v05: Null<Float>;
                             var rpGuiKey4 = "op_paddingLeftMain";
                             v05 = (cast Data.gui.byId.get(rpGuiKey4) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1176,7 +1180,8 @@ class CustomGame extends Process {
                             var var1242: Float;
                             var1242 = cast(v05, Float) * 0.01;
                             var padding = var1242 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
-                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(0) }), __anon_36643);
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(0) }), function(): Void {
+                        });
                             var v06: Null<Float>;
                             var rpGuiKey5 = "op_paddingLeftMain";
                             v06 = (cast Data.gui.byId.get(rpGuiKey5) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1243,7 +1248,8 @@ class CustomGame extends Process {
                         var1335 = var1334;
                         this.createToggleWidget(var1326, var1331, cgDataFreeObjectDisabled, var1335);
                     } else {
-                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), __anon_36648);
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), function(): Void {
+                        });
                             var v07: Null<Float>;
                             var rpGuiKey6 = "op_paddingLeftMain";
                             v07 = (cast Data.gui.byId.get(rpGuiKey6) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1253,7 +1259,8 @@ class CustomGame extends Process {
                             var var1359: Float;
                             var1359 = cast(v07, Float) * 0.01;
                             var padding = var1359 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
-                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), __anon_36649);
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), function(): Void {
+                        });
                             var v08: Null<Float>;
                             var rpGuiKey7 = "op_paddingLeftMain";
                             v08 = (cast Data.gui.byId.get(rpGuiKey7) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1263,7 +1270,8 @@ class CustomGame extends Process {
                             var var1389: Float;
                             var1389 = cast(v08, Float) * 0.01;
                             var padding = var1389 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
-                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), __anon_36650);
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), function(): Void {
+                        });
                             var v09: Null<Float>;
                             var rpGuiKey8 = "op_paddingLeftMain";
                             v09 = (cast Data.gui.byId.get(rpGuiKey8) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1273,7 +1281,8 @@ class CustomGame extends Process {
                             var var1419: Float;
                             var1419 = cast(v09, Float) * 0.01;
                             var padding = var1419 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
-                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), __anon_36651);
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(1) }), function(): Void {
+                        });
                             var v010: Null<Float>;
                             var rpGuiKey9 = "op_paddingLeftMain";
                             v010 = (cast Data.gui.byId.get(rpGuiKey9) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1322,7 +1331,8 @@ class CustomGame extends Process {
                         var1489 = var1488;
                         this.createToggleWidget(var1484, desc, cgDataPerkDisabled, var1489);
                     } else {
-                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(2) }), __anon_36655);
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(2) }), function(): Void {
+                        });
                             var v011: Null<Float>;
                             var rpGuiKey10 = "op_paddingLeftMain";
                             v011 = (cast Data.gui.byId.get(rpGuiKey10) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1332,7 +1342,8 @@ class CustomGame extends Process {
                             var var1513: Float;
                             var1513 = cast(v011, Float) * 0.01;
                             var padding = var1513 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
-                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(2) }), __anon_36656);
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(2) }), function(): Void {
+                        });
                             var v012: Null<Float>;
                             var rpGuiKey11 = "op_paddingLeftMain";
                             v012 = (cast Data.gui.byId.get(rpGuiKey11) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -1342,7 +1353,8 @@ class CustomGame extends Process {
                             var var1543: Float;
                             var1543 = cast(v012, Float) * 0.01;
                             var padding = var1543 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 1.5; cgw.set_paddingLeft(Std.int(padding)); }
-                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(2) }), __anon_36657);
+                        {                     cgw = this.createButtonWidget(Lang.t.untranslated("???"), GetText.inlineL113(Lang.t, "Débloquez cette option en finissant le jeu en difficulté \"::diff::\".", { _diff: Lang.getDifficultyName(2) }), function(): Void {
+                        });
                             var v013: Null<Float>;
                             var rpGuiKey12 = "op_paddingLeftMain";
                             v013 = (cast Data.gui.byId.get(rpGuiKey12) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
@@ -3762,42 +3774,18 @@ class CustomGame extends Process {
 
 
 
-    public static function __anon_36623(): Void {
-    }
-
-    public static function __anon_36635(): Void {
-    }
 
 
-    public static function __anon_36641(): Void {
-    }
 
-    public static function __anon_36642(): Void {
-    }
 
-    public static function __anon_36643(): Void {
-    }
 
-    public static function __anon_36648(): Void {
-    }
 
-    public static function __anon_36649(): Void {
-    }
 
-    public static function __anon_36650(): Void {
-    }
 
-    public static function __anon_36651(): Void {
-    }
 
-    public static function __anon_36655(): Void {
-    }
 
-    public static function __anon_36656(): Void {
-    }
 
-    public static function __anon_36657(): Void {
-    }
+
 
 
 

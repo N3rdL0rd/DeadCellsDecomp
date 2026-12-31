@@ -7,7 +7,12 @@ import libs.Rand;
 class ItemUtils {
     public static function dropAndUnlockItem(game: pr.Game, itemKind: String, cx: Int, cy: Int): en.inter.ItemDrop {
         var isCustomMode: (Void -> Bool) = () -> pr.Game.ME != null && pr.Game.ME.data.cgData != null;
-        var isScoring: (Void -> Bool) = __anon_36131;
+        var isScoring: (Void -> Bool) = function(): Bool {
+            if (pr.Game.ME != null) {
+                return pr.Game.ME.isScoring();
+            }
+            return false;
+        };
         var cgData: (Void -> CustomGameData) = function(): CustomGameData {
         if (isCustomMode()) {
             return pr.Game.ME.data.cgData;
@@ -39,10 +44,4 @@ class ItemUtils {
         return item;
     }
 
-    public static function __anon_36131(): Bool {
-        if (pr.Game.ME != null) {
-            return pr.Game.ME.isScoring();
-        }
-        return false;
-    }
 }

@@ -371,7 +371,11 @@ class Fx extends Process {
         p.fadeIn(1.0, 0.15);
         p.set_lifeS(0.7);
         p.fadeOutSpeed = 0.08;
-        p.onUpdate = __anon_6983;
+        p.onUpdate = function(p: HParticle): Void {
+            var pScaleX: Float = p.scaleX;
+            var var7: Float = (1.0 - p.scaleX) * 0.3;
+            p.scaleX = p.scaleY = pScaleX + var7;
+        };
     }
 
     public function wings(e: Entity, c: Int): Void {
@@ -542,7 +546,11 @@ class Fx extends Process {
             p.dx = 0.5 * r;
             p.set_lifeS(0.3);
             p.fadeOutSpeed = 0.05;
-            p.onUpdate = __anon_6984;
+            p.onUpdate = function(hp: HParticle): Void {
+                if (hp.get_remainingLifeS() <= 0.0) {
+                    hp.scaleYMul = 0.8;
+                }
+            };
         }
     }
 
@@ -52370,7 +52378,11 @@ class Fx extends Process {
         var color: Int = 43775;
         var thickness: Float = 3.0;
         var duration: Int = 99999;
-        var updateFunction: (({ var mulLife(default, never): ((Int) -> Void); var userData: { var isActive: Bool; }; }) -> Void) = __anon_8213;
+        var updateFunction: (({ var mulLife(default, never): ((Int) -> Void); var userData: { var isActive: Bool; }; }) -> Void) = function(p: { var mulLife(default, never): ((Int) -> Void); var userData: { var isActive: Bool; }; }): Void {
+            if (p.userData != null && !p.userData.isActive) {
+                p.mulLife(0);
+            }
+        };
         var clamp: ((Float, Float, Float) -> Float) = MLib.fclamp;
         var ceil: ((Float) -> Int) = MLib.ceil;
         var brightnessInt: ((Int, Float) -> Int) = Color.brightnessInt;
@@ -52701,17 +52713,6 @@ class Fx extends Process {
         return p;
     }
 
-    public static function __anon_6983(p: HParticle): Void {
-        var pScaleX: Float = p.scaleX;
-        var var7: Float = (1.0 - p.scaleX) * 0.3;
-        p.scaleX = p.scaleY = pScaleX + var7;
-    }
-
-    public static function __anon_6984(hp: HParticle): Void {
-        if (hp.get_remainingLifeS() <= 0.0) {
-            hp.scaleYMul = 0.8;
-        }
-    }
 
 
 
@@ -52728,9 +52729,5 @@ class Fx extends Process {
 
 
 
-    public static function __anon_8213(p: { var mulLife(default, never): ((Int) -> Void); var userData: { var isActive: Bool; }; }): Void {
-        if (p.userData != null && !p.userData.isActive) {
-            p.mulLife(0);
-        }
-    }
+
 }

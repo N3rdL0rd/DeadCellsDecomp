@@ -1022,12 +1022,14 @@ class LoreManager implements hxbit.Serializable {
         this.gc.cm.__add(function(): Void { this.get_viewport().track(e, null); }, 0, null);
         if (by.cx != standX) {
             this.gc.cm.__add((function(): Void { this.gc.heroWalkUntil(by, (cast(standX, Int) + 0.5) * 24.0, null, (null : (Void -> Void))); }), 0, null);
-            this.gc.cm.__add(__anon_32502, 0, "");
+            this.gc.cm.__add(function(): Void {
+            }, 0, "");
         } else {
             this.gc.cm.__add(function(): Void { by.xr = 0.5; }, 0, null);
         }
         this.gc.cm.__add(function(): Void { by.lookAt(e); }, 0, null);
-        this.gc.cm.__add(__anon_32505, 100, null);
+        this.gc.cm.__add(function(): Void {
+        }, 100, null);
         if (e.cy == gy) {
             this.gc.cm.__add(function(): Void { by.spr.get_anim().play("crouchInteract", null, null).stopOnLastFrame(); }, 0, null);
         } else {
@@ -1118,7 +1120,8 @@ class LoreManager implements hxbit.Serializable {
         return;
     }, 0, null);
                     }
-                    this.gc.cm.__add(__anon_32517, 0, "");
+                    this.gc.cm.__add(function(): Void {
+                    }, 0, "");
                 case LE_InvItem(i):
                     this.gc.cm.__add(() -> {
         var itemDrop: en.inter.ItemDrop = new en.inter.ItemDrop(this.level, by.cx, by.cy, i, true, false);
@@ -1185,7 +1188,8 @@ class LoreManager implements hxbit.Serializable {
         this.level.delayer.addS(null, var5, t);
         return;
     }, 0, null);
-                    this.gc.cm.__add(__anon_32546, 0, "pause");
+                    this.gc.cm.__add(function(): Void {
+                    }, 0, "pause");
                 case LE_CustomLoreEvent(id1):
                     this.gc.cm.__add(function(): Void { this.onCustomEvent(id1, e); }, 0, null);
             }
@@ -1783,18 +1787,10 @@ class LoreManager implements hxbit.Serializable {
 
 
 
-    public static function __anon_32502(): Void {
-    }
-
-    public static function __anon_32505(): Void {
-    }
-
-    public static function __anon_32517(): Void {
-    }
 
 
 
 
-    public static function __anon_32546(): Void {
-    }
+
+
 }

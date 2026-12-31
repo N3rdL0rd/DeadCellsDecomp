@@ -686,7 +686,10 @@ class Arbiter extends en.Mob {
             b = new en.bu.MagicBall(var52, a, ang, cast(var53.props.speed, Float), c);
             b.init();
             b.canHit = (e) -> !e.cd.fastCheck.exists(-2122317824);
-            b.onBulletHit = __anon_27343;
+            b.onBulletHit = function(e: Entity, a: tool.atk.AttackData): Void {
+                var eCd: tool.Cooldown = e.cd;
+                eCd._setF(-2122317824, 0.4 * e.cd.baseFps, false);
+            };
             b.maxDist = (cast 11) * 24.0;
             b.tail = en.BulletTail.Line(c, 1.0, null);
             bSpr = b.spr;
@@ -978,8 +981,4 @@ class Arbiter extends en.Mob {
 
 
 
-    @:generated public static function __anon_27343(e: Entity, a: tool.atk.AttackData): Void {
-        var eCd: tool.Cooldown = e.cd;
-        eCd._setF(-2122317824, 0.4 * e.cd.baseFps, false);
-    }
 }

@@ -74,7 +74,12 @@ class Shark extends tool.Cooldown.Weapon {
         var owner2: en.Hero = this.owner;
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
         th.filterOnlyInFront();
-        th.removeIf(__anon_36255);
+        th.removeIf(function(e: Entity): Bool {
+            if (!Std.is(e, en.inter.Door)) {
+                return Std.is(e, en.inter.HiddenBlock);
+            }
+            return true;
+        });
         th.filterAng((this.owner.dir == 1 ? 0.0 : 3.14), cast(maxAngDist, Float), cast(maxAngDist, Float) * 1.5, null);
         th.filterByDistance(rcase * 2.0, cast 0, null);
         th.scoreDistance(rcase, cast 1);
@@ -206,10 +211,4 @@ class Shark extends tool.Cooldown.Weapon {
         }
     }
 
-    public static function __anon_36255(e: Entity): Bool {
-        if (!Std.is(e, en.inter.Door)) {
-            return Std.is(e, en.inter.HiddenBlock);
-        }
-        return true;
-    }
 }

@@ -422,7 +422,8 @@ class DefaultPause extends Pause {
                     var cd2: LaunchMode;
                     if (isScoring) {
                         var baseFlags = 0; var ef = baseFlags | 2;
-                        tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, __anon_37781);
+                        tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, function(_arg: tool.Result): Void {
+                        });
                     }
                     this.destroyed = true;
                     Audio.ME.stopMusic(0.3);
@@ -501,7 +502,8 @@ class DefaultPause extends Pause {
                     Main.ME.writeSave();
                     if (pr.Game.ME.isScoring()) {
                         var baseFlags = 0; var ef = baseFlags | 2;
-                        tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, __anon_37787);
+                        tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, function(_arg: tool.Result): Void {
+                        });
                     }
                     this.destroyed = true;
                     Main.ME.transition(null, () -> new TitleScreen(null), (null:Null<Float>), null);
@@ -3723,9 +3725,5 @@ class DefaultPause extends Pause {
         this.selection.alpha = 0.8 + var19;
     }
 
-    public static function __anon_37781(_arg: tool.Result): Void {
-    }
 
-    public static function __anon_37787(_arg: tool.Result): Void {
-    }
 }

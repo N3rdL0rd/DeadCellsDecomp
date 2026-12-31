@@ -68,8 +68,13 @@ class Boot extends hxd.App {
     }
 
     public static function initPlatform(args: Array<String>): Void {
-        Api.customTrace = __anon_6446;
-        Api.onOverlay = __anon_6447;
+        Api.customTrace = function(s: String): Void {
+        };
+        Api.onOverlay = function(active: Bool): Void {
+            if (pr.Game.ME != null) {
+                pr.Game.ME.onSteamOverlay(active);
+            }
+        };
         Sys.println("Steam init... ");
         Api.init(cast(Std.parseInt("588650"), Int));
         if (!Api.active) {
@@ -357,14 +362,7 @@ class Boot extends hxd.App {
         Boot.isInForceRender = false;
     }
 
-    public static function __anon_6446(s: String): Void {
-    }
 
-    public static function __anon_6447(active: Bool): Void {
-        if (pr.Game.ME != null) {
-            pr.Game.ME.onSteamOverlay(active);
-        }
-    }
 
 
 

@@ -139,7 +139,12 @@ class SewerDepths extends level.LevelStruct {
         });
         super.createNode(null, "SewerSecret2", null, null).addBefore(dh.getBest(), null);
         dh = new tool.DecisionHelper<RoomNode>((cast sTargets : Array<RoomNode>));
-        dh.score(function(element3) return element3.calcDistanceCond(__anon_33554, true) * 2);
+        dh.score(function(element3) return element3.calcDistanceCond(function(var0: RoomNode): Bool {
+            if (var0.forcedTemplate != null && var0.forcedTemplate.id == "SewerSecret") {
+                return true;
+            }
+            return var0.forcedTemplate != null && var0.forcedTemplate.id == "SewerSecret2";
+        }, true) * 2);
         dh.score(function(element4) {
             element4;
             var rng3: Rand = this.rng;
@@ -161,10 +166,4 @@ class SewerDepths extends level.LevelStruct {
         }
     }
 
-    public static function __anon_33554(var0: RoomNode): Bool {
-        if (var0.forcedTemplate != null && var0.forcedTemplate.id == "SewerSecret") {
-            return true;
-        }
-        return var0.forcedTemplate != null && var0.forcedTemplate.id == "SewerSecret2";
-    }
 }

@@ -118,7 +118,13 @@ class BoilerRoomNavigation extends Process {
                     }
                 }
             }
-            var var39: ((Dynamic, Dynamic) -> Int) = (__anon_34827 == null ? null : __anon_34827);
+            var var39: ((Dynamic, Dynamic) -> Int) = function(a: CrashlinkStructs.Rec21129, b: CrashlinkStructs.Rec21129): Int {
+                var diff: Int = a.fCost - b.fCost;
+                if (diff == 0) {
+                    diff = a.hCost - b.hCost;
+                }
+                return (diff > 0 ? 1 : -1);
+            };
             open.sort(var39);
         }
         var var116: Int = Std.int(Math.abs(currentCX - targetCX));
@@ -192,11 +198,4 @@ class BoilerRoomNavigation extends Process {
         }
     }
 
-    public static function __anon_34827(a: CrashlinkStructs.Rec21129, b: CrashlinkStructs.Rec21129): Int {
-        var diff: Int = a.fCost - b.fCost;
-        if (diff == 0) {
-            diff = a.hCost - b.hCost;
-        }
-        return (diff > 0 ? 1 : -1);
-    }
 }

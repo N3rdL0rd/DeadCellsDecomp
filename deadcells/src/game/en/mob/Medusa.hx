@@ -996,8 +996,10 @@ class Medusa extends en.mob.Boss {
         gc.cm.__add(function(): Void {
             gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
         }, 0, null);
-        gc.cm.__add(__anon_28278, 0, "anim");
-        gc.cm.__add(__anon_28279, 500, null);
+        gc.cm.__add(function(): Void {
+        }, 0, "anim");
+        gc.cm.__add(function(): Void {
+        }, 500, null);
         gc.cm.__add(function(): Void { this.isPlayingDeathAnim = false; }, 0, null);
         gc.cm.__add(function(): Void { this.kill(); }, 0, null);
         gc.cm.__add(function(): Void { gc.destroyed = true; }, 0, null);
@@ -1053,9 +1055,5 @@ class Medusa extends en.mob.Boss {
 
 
 
-    @:generated public static function __anon_28278(): Void {
-    }
 
-    @:generated public static function __anon_28279(): Void {
-    }
 }

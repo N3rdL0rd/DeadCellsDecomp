@@ -223,7 +223,27 @@ class PerkSelect extends Process {
             }
         }
         var perkItems: Array<Rows.ItemRow2> = var271;
-        perkItems.sort(__anon_37307);
+        perkItems.sort(function(a: Rows.ItemRow2, b: Rows.ItemRow2): Int {
+            if (a.tier1 == "Brutality" && b.tier1 != "Brutality") {
+                return -1;
+            }
+            if (b.tier1 == "Brutality" && a.tier1 != "Brutality") {
+                return 1;
+            }
+            if (a.tier1 == "Tactic" && b.tier1 != "Tactic") {
+                return -1;
+            }
+            if (b.tier1 == "Tactic" && a.tier1 != "Tactic") {
+                return 1;
+            }
+            if (a.tier1 == "Survival" && b.tier1 != "Survival") {
+                return -1;
+            }
+            if (b.tier1 == "Survival" && a.tier1 != "Survival") {
+                return 1;
+            }
+            return Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null));
+        });
         this.perks = ([] : Array<{ var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; }>);
         var texts: Array<Text> = ([] : Array<Text>);
         var lines: Array<HSprite> = ([] : Array<HSprite>);
@@ -3285,7 +3305,8 @@ class PerkSelect extends Process {
         if (!pr.Game.ME.isTraining() && (!pr.Game.ME.isBossRush() || !pr.Game.ME.bossRush.shouldPerkResetBeFree())) {
             var var45: String = GetText.inlineL113(Lang.t, "Voulez vous vraiment réinitialiser vos mutations pour {::gold::@GO}{iconCoin@img} ?", { _gold: this.getResetCost() });
             var loader: hxd.res.Loader = hxd.Res.get_loader();
-            new Confirmation(this, var45, () -> this.resetPerks(), __anon_37336, null, null, (cast loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound) : hxd.res.Sound));
+            new Confirmation(this, var45, () -> this.resetPerks(), function(): Void {
+            }, null, null, (cast loader.loadCache("sfx/inter/pick_buy.wav", hxd.res.Sound) : hxd.res.Sound));
         } else {
             this.resetPerks();
             this.onResize();
@@ -4645,28 +4666,5 @@ class PerkSelect extends Process {
     }
 
 
-    public static function __anon_37307(a: Rows.ItemRow2, b: Rows.ItemRow2): Int {
-        if (a.tier1 == "Brutality" && b.tier1 != "Brutality") {
-            return -1;
-        }
-        if (b.tier1 == "Brutality" && a.tier1 != "Brutality") {
-            return 1;
-        }
-        if (a.tier1 == "Tactic" && b.tier1 != "Tactic") {
-            return -1;
-        }
-        if (b.tier1 == "Tactic" && a.tier1 != "Tactic") {
-            return 1;
-        }
-        if (a.tier1 == "Survival" && b.tier1 != "Survival") {
-            return -1;
-        }
-        if (b.tier1 == "Survival" && a.tier1 != "Survival") {
-            return 1;
-        }
-        return Reflect.compare(Lang.t.get(a.name, null), Lang.t.get(b.name, null));
-    }
 
-    public static function __anon_37336(): Void {
-    }
 }

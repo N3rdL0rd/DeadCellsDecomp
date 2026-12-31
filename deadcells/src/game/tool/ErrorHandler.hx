@@ -380,69 +380,68 @@ class ErrorHandler {
     }
 
     public static function init(): Void {
-        var report: ((Dynamic) -> Void) = __anon_34847;
+        var report: ((Dynamic) -> Void) = function(e: Dynamic): Void {
+            var obj: { var error: String; } = null;
+            var var16: String = null;
+            var err: String = null;
+            var wDisplayMode: sdl.Window.DisplayMode;
+            var output: Dynamic = tool.log.LogUtils.getOutput(tool.log.BufferedFileOutput);
+            var bufferedOutput: tool.log.BufferedFileOutput = output;
+            if (bufferedOutput != null) {
+                bufferedOutput.saveLogs();
+            }
+            var stack: String = haxe.CallStack.toString(haxe.CallStack.exceptionStack());
+            var inclSave: Bool = tool.ErrorHandler.shouldIncludeSave(e);
+            try {
+                obj = tool.ErrorHandler.prepareErrorReportObj(e, inclSave, true);
+            } catch (output:Dynamic) {
+                obj = null;
+            }
+            try {
+                if (obj == null) {
+                    obj = { error: Std.string(e) };
+                }
+            } catch (var13:Dynamic) {
+            }
+            tool.ErrorHandler.sendReport(cast obj);
+            try {
+                var16 = Std.string(e);
+                err = var16;
+            } catch (var15:Dynamic) {
+                var16 = "????";
+                err = "????";
+            }
+            Sys.println(var16 + stack);
+            for (w in sdl.Window.windows) {
+                wDisplayMode = w.displayMode;
+                switch (wDisplayMode) {
+                    case Windowed, Borderless:
+                    default:
+                        w.displayMode = Windowed;
+                }
+            }
+            try {
+                Native.n34076_set_relative_mouse_mode(false);
+            } catch (var23:Dynamic) {
+            }
+            var f: hl.UI.WinLog = new hl.UI.WinLog("Uncaught Exception", 500, 400);
+            var str: String = err + "\n" + stack;
+            var activeMods: Array<haxe.Int64> = ([] : Array<haxe.Int64>);
+            tool.mod.ModManager.instance.retrieveActivatedModsIDs(activeMods);
+            if (activeMods.length > 0) {
+                str = "This error may be due to one of the mods currently enabled.\n\n" + str;
+            }
+            f.setTextContent(str);
+            var but: hl.UI.Button = new hl.UI.Button(f, "Exit");
+            but.onClick = () -> hxd.System.exit();
+            while ((cast hl.UI.loop(true) : Int) != 2) {
+                hxd.System.timeoutTick();
+            }
+            f.destroy();
+        };
         hxd.System.reportError = report;
     }
 
-    public static function __anon_34847(e: Dynamic): Void {
-        var obj: { var error: String; } = null;
-        var var16: String = null;
-        var err: String = null;
-        var wDisplayMode: sdl.Window.DisplayMode;
-        var output: Dynamic = tool.log.LogUtils.getOutput(tool.log.BufferedFileOutput);
-        var bufferedOutput: tool.log.BufferedFileOutput = output;
-        if (bufferedOutput != null) {
-            bufferedOutput.saveLogs();
-        }
-        var stack: String = haxe.CallStack.toString(haxe.CallStack.exceptionStack());
-        var inclSave: Bool = tool.ErrorHandler.shouldIncludeSave(e);
-        try {
-            obj = tool.ErrorHandler.prepareErrorReportObj(e, inclSave, true);
-        } catch (output:Dynamic) {
-            obj = null;
-        }
-        try {
-            if (obj == null) {
-                obj = { error: Std.string(e) };
-            }
-        } catch (var13:Dynamic) {
-        }
-        tool.ErrorHandler.sendReport(cast obj);
-        try {
-            var16 = Std.string(e);
-            err = var16;
-        } catch (var15:Dynamic) {
-            var16 = "????";
-            err = "????";
-        }
-        Sys.println(var16 + stack);
-        for (w in sdl.Window.windows) {
-            wDisplayMode = w.displayMode;
-            switch (wDisplayMode) {
-                case Windowed, Borderless:
-                default:
-                    w.displayMode = Windowed;
-            }
-        }
-        try {
-            Native.n34076_set_relative_mouse_mode(false);
-        } catch (var23:Dynamic) {
-        }
-        var f: hl.UI.WinLog = new hl.UI.WinLog("Uncaught Exception", 500, 400);
-        var str: String = err + "\n" + stack;
-        var activeMods: Array<haxe.Int64> = ([] : Array<haxe.Int64>);
-        tool.mod.ModManager.instance.retrieveActivatedModsIDs(activeMods);
-        if (activeMods.length > 0) {
-            str = "This error may be due to one of the mods currently enabled.\n\n" + str;
-        }
-        f.setTextContent(str);
-        var but: hl.UI.Button = new hl.UI.Button(f, "Exit");
-        but.onClick = () -> hxd.System.exit();
-        while ((cast hl.UI.loop(true) : Int) != 2) {
-            hxd.System.timeoutTick();
-        }
-        f.destroy();
-    }
 }
 
 @:native("tool._ErrorHandler.CustomHttp")

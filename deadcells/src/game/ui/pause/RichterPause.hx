@@ -362,14 +362,16 @@ class RichterPause extends Pause {
                 new Confirmation(this, confirmText, () -> {
                     if (isScoring) {
                         var baseFlags = 0; var ef = baseFlags | 2;
-                        tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, __anon_37826);
+                        tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, function(_arg: tool.Result): Void {
+                        });
                     }
                     this.destroyed = true;
                     Audio.ME.stopMusic(0.3);
                     Main.ME.writeSave();
                     Main.ME.launchGame(isScoring ? LaunchMode.NewScoringGame : LaunchMode.NewGame(pr.Game.ME.data.cgData != null, pr.Game.ME.data._twitchMode),null,null);
                     return;
-                }, __anon_37827, null, null, loadCache2);
+                }, function(): Void {
+                }, null, null, loadCache2);
             } };
         this.options.push(var288);
         interactive6.onClick = function(var1: hxd.Event) {
@@ -431,11 +433,13 @@ class RichterPause extends Pause {
                     Main.ME.writeSave();
                     if (pr.Game.ME.isScoring()) {
                         var baseFlags = 0; var ef = baseFlags | 2;
-                        tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, __anon_37832);
+                        tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, function(_arg: tool.Result): Void {
+                        });
                     }
                     this.destroyed = true;
                     Main.ME.transition(null, () -> new TitleScreen(null), (null:Null<Float>), null);
-                }, __anon_37834, null, null, null); } };
+                }, function(): Void {
+                }, null, null, null); } };
         this.options.push(var76);
         interactive5.onClick = function(var1: hxd.Event) {
             Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
@@ -1052,16 +1056,8 @@ class RichterPause extends Pause {
         this.selection.alpha = 0.8 + var19;
     }
 
-    public static function __anon_37826(_arg: tool.Result): Void {
-    }
-
-    public static function __anon_37827(): Void {
-    }
 
 
-    public static function __anon_37832(_arg: tool.Result): Void {
-    }
 
-    public static function __anon_37834(): Void {
-    }
+
 }

@@ -2797,7 +2797,12 @@ class BiomeDisp extends LevelDisp {
     }
 
     public function mergeOverStructureRects(rects: Array<Pkg_level_BiomeDisp_MarkerRect>): Array<Pkg_level_BiomeDisp_MarkerRect> {
-        var var5: ((Dynamic, Dynamic) -> Int) = (__anon_31593 == null ? null : __anon_31593);
+        var var5: ((Dynamic, Dynamic) -> Int) = function(a: Pkg_level_BiomeDisp_MarkerRect, b: Pkg_level_BiomeDisp_MarkerRect): Int {
+            if (a.cy == b.cy) {
+                return a.xmin - b.xmin;
+            }
+            return a.cy - b.cy;
+        };
         rects.sort(var5);
         var i: Int = 0;
         var mergedRects: Array<Pkg_level_BiomeDisp_MarkerRect> = ([] : Array<Pkg_level_BiomeDisp_MarkerRect>);
@@ -5772,12 +5777,6 @@ class BiomeDisp extends LevelDisp {
 
 
 
-    public static function __anon_31593(a: Pkg_level_BiomeDisp_MarkerRect, b: Pkg_level_BiomeDisp_MarkerRect): Int {
-        if (a.cy == b.cy) {
-            return a.xmin - b.xmin;
-        }
-        return a.cy - b.cy;
-    }
 
 
 

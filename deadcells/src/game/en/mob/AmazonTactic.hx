@@ -3119,11 +3119,13 @@ class AmazonTactic extends en.mob.AmazonBase {
                     gc.cm.__add(function(): Void { this.spr.get_anim().play("death", null, null); }, 0, null);
                     gc.cm.__add(function(): Void { this.startPotionAnim(); }, 0, null);
                     gc.cm.__add(function(): Void { this.gravity = 0.065; }, 0, null);
-                    gc.cm.__add(__anon_27242, 800, null);
+                    gc.cm.__add(function(): Void {
+                    }, 800, null);
                 }
             }
             gc.cm.__add(function(): Void { this.drinkPotion(cast 0); }, 0, null);
-            gc.cm.__add(__anon_27244, 400, null);
+            gc.cm.__add(function(): Void {
+            }, 400, null);
             if (this.inSecondBossFight) {
                 gc.cm.__add(function(): Void { this.inSecondBossFight = false; }, 0, null);
                 gc.cm.__add(function(): Void { this.secondBossFightPotionTaken = true; }, 0, null);
@@ -3152,9 +3154,11 @@ class AmazonTactic extends en.mob.AmazonBase {
                 }
             }
             if (this.inSecondBossFight) {
-                gc.cm.__add(__anon_27253, 500, null);
+                gc.cm.__add(function(): Void {
+                }, 500, null);
             }
-            gc.cm.__add(__anon_27254, 1000, null);
+            gc.cm.__add(function(): Void {
+            }, 1000, null);
             if (this.inSecondBossFight) {
                 gc.cm.__add(function(): Void { this.endBossFight(0.1); }, 0, null);
                 gc.cm.__add(function(): Void { this.inFirstBossFight = false; }, 0, null);
@@ -3178,7 +3182,8 @@ class AmazonTactic extends en.mob.AmazonBase {
             if (this.inSecondBossFight) {
                 gc.cm.__add(function(): Void { this.secondBossFightPotionTaken = true; }, 0, null);
             }
-            gc.cm.__add(__anon_27264, 500, null);
+            gc.cm.__add(function(): Void {
+            }, 500, null);
             if (this.inSecondBossFight) {
                 gc.cm.__add(function(): Void { this.inSecondBossFight = false; }, 0, null);
             }
@@ -3207,7 +3212,8 @@ class AmazonTactic extends en.mob.AmazonBase {
                 gc.cm.__add(function(): Void {
                     this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
                 }, 0, null);
-                gc.cm.__add(__anon_27280, 0, "deathAnim");
+                gc.cm.__add(function(): Void {
+                }, 0, "deathAnim");
                 gc.cm.__add(function(): Void {
                     gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
                 }, 0, null);
@@ -3217,7 +3223,8 @@ class AmazonTactic extends en.mob.AmazonBase {
             } else {
                 gc.cm.__add(function(): Void { this.checkForBossRushEnrage(); }, 0, null);
                 gc.cm.__add(function(): Void { this.spr.get_anim().play("death", null, null).stopOnLastFrame(); }, 0, null);
-                gc.cm.__add(__anon_27287, 1300, null);
+                gc.cm.__add(function(): Void {
+                }, 1300, null);
                 gc.cm.__add(function(): Void {
                     gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
                 }, 0, null);
@@ -3225,7 +3232,8 @@ class AmazonTactic extends en.mob.AmazonBase {
                     gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
                 }, 0, null);
             }
-            gc.cm.__add(__anon_27292, 350, null);
+            gc.cm.__add(function(): Void {
+            }, 350, null);
             gc.cm.__add(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 0, null);
             gc.cm.__add(function(): Void { this.kill(); }, 0, null);
             gc.cm.__add(function(): Void { this._level.viewport.track(this._level.game.hero, null); }, 0, null);
@@ -3282,33 +3290,17 @@ class AmazonTactic extends en.mob.AmazonBase {
 
 
 
-    @:generated public static function __anon_27242(): Void {
-    }
-
-    @:generated public static function __anon_27244(): Void {
-    }
-
-    @:generated public static function __anon_27253(): Void {
-    }
-
-    @:generated public static function __anon_27254(): Void {
-    }
-
-    @:generated public static function __anon_27264(): Void {
-    }
 
 
 
-    @:generated public static function __anon_27280(): Void {
-    }
 
 
 
-    @:generated public static function __anon_27287(): Void {
-    }
 
 
 
-    @:generated public static function __anon_27292(): Void {
-    }
+
+
+
+
 }

@@ -45,7 +45,16 @@ class ParallaxGroup extends h2d.TileGroup {
 
     public override function calcAbsPos(): Void {
         var oldPosChanged: Bool = this.posChanged;
-        var computeAutoScroll: ((Float, Float, Float, Float, Float) -> Float) = __anon_8442;
+        var computeAutoScroll: ((Float, Float, Float, Float, Float) -> Float) = function(autoScroll: Float, scroll: Float, curOffset: Float, maxOffset: Float, origin: Float): Float {
+            curOffset += autoScroll * scroll * pr.Game.ME.tmod;
+            var absCur: Float = Math.abs(curOffset + origin);
+            var absMax: Float = Math.abs(maxOffset);
+            if (absCur >= absMax) {
+                var overflow: Float = absCur - absMax;
+                curOffset = overflow * (autoScroll > 0.0 ? 1 : (autoScroll < 0.0 ? -1 : 0)) - origin;
+            }
+            return curOffset;
+        };
         if (this.autoScrollX != 0.0) {
             this.curOffsetX = computeAutoScroll(this.autoScrollX, this.scrollX, this.curOffsetX, this.maxOffsetX, this.originX);
         }
@@ -408,16 +417,6 @@ class ParallaxGroup extends h2d.TileGroup {
         }
     }
 
-    public static function __anon_8442(autoScroll: Float, scroll: Float, curOffset: Float, maxOffset: Float, origin: Float): Float {
-        curOffset += autoScroll * scroll * pr.Game.ME.tmod;
-        var absCur: Float = Math.abs(curOffset + origin);
-        var absMax: Float = Math.abs(maxOffset);
-        if (absCur >= absMax) {
-            var overflow: Float = absCur - absMax;
-            curOffset = overflow * (autoScroll > 0.0 ? 1 : (autoScroll < 0.0 ? -1 : 0)) - origin;
-        }
-        return curOffset;
-    }
 
 
 

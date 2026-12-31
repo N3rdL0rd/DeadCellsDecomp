@@ -169,7 +169,11 @@ class Options extends OptionsBase {
     }, 5, null);
         }
         super.addSimpleWidget(GetText.inlineL113(Lang.t, "Options par défaut", null), null, function() {
-            new Confirmation(this, GetText.inlineL113(Lang.t, "Restaurer les valeurs par défaut de toutes les options ?", null), __anon_37138, __anon_37139, null, null, null);
+            new Confirmation(this, GetText.inlineL113(Lang.t, "Restaurer les valeurs par défaut de toutes les options ?", null), function(): Void {
+                std.Options.reset();
+                Pkg_libs_Process.resizeAll();
+            }, function(): Void {
+            }, null, null, null);
         }, 5, null);
     }
 
@@ -524,7 +528,12 @@ class Options extends OptionsBase {
         super.addRadioWidget(GetText.inlineL113(Lang.t, "Plein écran fenêtré", null), null, () -> { Main.ME.options.displayMode = 2; }, Main.ME.options.displayMode == 2, this.scrollerFlow);
 #end
         super.addRadioWidget(GetText.inlineL113(Lang.t, "Fenêtré", null), null, function(): Void { Main.ME.options.displayMode = 0; }, Main.ME.options.displayMode == 0, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer VSync", null), null, __anon_37183, Main.ME.options.vsync, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer VSync", null), null, function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsVsync: Bool = Main.ME.options.vsync;
+            options2.vsync = !optionsVsync;
+            return !optionsVsync;
+        }, Main.ME.options.vsync, this.scrollerFlow);
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_VIDEO_SEPARATOR_INTERFACE", null), this.scrollerFlow);
         if (tool.DLC.installMaskCacheDirty) {
             var var106: Int = 0;
@@ -554,9 +563,19 @@ class Options extends OptionsBase {
         }
         if (var24) {
             var var145: String = GetText.inlineL113(Lang.t, "CHANGE_TITLESCREEN", null);
-            super.addListWidget(var145, null, __anon_37184, Main.ME.options.titleScreen, 2, [GetText.inlineL113(Lang.t, "CHANGE_TITLESCREEN_BASE", null), GetText.inlineL113(Lang.t, "CHANGE_TITLESCREEN_DLCP", null)], 0, this.scrollerFlow);
+            super.addListWidget(var145, null, function(v: Int): Void {
+                Main.ME.options.titleScreen = v;
+                if (TitleScreen.ME != null && TitleScreen.ME.titleScreenBg != null) {
+                    TitleScreen.ME.resetTitleScreen();
+                }
+            }, Main.ME.options.titleScreen, 2, [GetText.inlineL113(Lang.t, "CHANGE_TITLESCREEN_BASE", null), GetText.inlineL113(Lang.t, "CHANGE_TITLESCREEN_DLCP", null)], 0, this.scrollerFlow);
         }
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_SYNERGY_FEEDBACK", null), null, __anon_37185, Main.ME.options.synergyFeedback, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_SYNERGY_FEEDBACK", null), null, function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsSynergyFeedback: Bool = Main.ME.options.synergyFeedback;
+            options2.synergyFeedback = !optionsSynergyFeedback;
+            return Main.ME.options.synergyFeedback;
+        }, Main.ME.options.synergyFeedback, this.scrollerFlow);
         var available_fonts: Array<String> = ([] : Array<String>);
         available_fonts = cast Lang.getCompatibleFonts(Lang.getCurrentCharset()).copy();
         var i: Int = 0;
@@ -602,7 +621,12 @@ class Options extends OptionsBase {
         if (Main.ME.options.speedrunMode) {
             this.addForbiddenAlertText(GetText.inlineL113(Lang.t, "U34_OPTIONS_BLOCKED_SPEEDRUN_MODE", null));
         } else {
-            super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_DISABLE_CURSE_POPUP", null), GetText.inlineL113(Lang.t, "La pop-up expliquant le fonctionnement de la malédiction n'apparaitra plus.", null), __anon_37187, Main.ME.options.hideCursePopup, this.scrollerFlow);
+            super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_DISABLE_CURSE_POPUP", null), GetText.inlineL113(Lang.t, "La pop-up expliquant le fonctionnement de la malédiction n'apparaitra plus.", null), function(): Bool {
+                var options2: std.Options = Main.ME.options;
+                var optionsHideCursePopup: Bool = Main.ME.options.hideCursePopup;
+                options2.hideCursePopup = !optionsHideCursePopup;
+                return !optionsHideCursePopup;
+            }, Main.ME.options.hideCursePopup, this.scrollerFlow);
         }
         super.addSeparator(GetText.inlineL113(Lang.t, "U35_VIDEO_SEPARATOR_CONTROL_ICONS", null), this.scrollerFlow);
         var var260: String = GetText.inlineL113(Lang.t, "U35_CONTROL_ICONS_TYPES", null);
@@ -628,19 +652,56 @@ class Options extends OptionsBase {
         super.addSliderWidget(var394, var396, Main.ME.options.hudSize, 0.1, this.scrollerFlow, true, 0.5, 1.5, null);
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_VIDEO_SEPARATOR_HUD_ELEMENTS", null), this.scrollerFlow);
         var hideControlsDesc: String = GetText.inlineL113(Lang.t, "Masque les touches de l'interface. || XBox terminology", null);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Masquer contrôles", null), hideControlsDesc, __anon_37191, Main.ME.options.hideControls, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_CRIT_FEEDBACK", null), null, __anon_37192, Main.ME.options.critFeedback, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Afficher le pourcentage de vie restant", null), GetText.inlineL113(Lang.t, "La barre de vie indiquera le pourcentage de vie restant en plus du nombre de points de vie actuel.", null), __anon_37193, Main.ME.options.showLifeAsPct, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Afficher le nombre de monstres tués sans être touché", null), null, __anon_37194, Main.ME.options.showKillCount, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Masquer contrôles", null), hideControlsDesc, function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsHideControls: Bool = Main.ME.options.hideControls;
+            options2.hideControls = !optionsHideControls;
+            return !optionsHideControls;
+        }, Main.ME.options.hideControls, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_CRIT_FEEDBACK", null), null, function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsCritFeedback: Bool = Main.ME.options.critFeedback;
+            options2.critFeedback = !optionsCritFeedback;
+            if (pr.Game.ME != null && pr.Game.ME.hero != null && !Main.ME.options.critFeedback) {
+                for (weapon in pr.Game.ME.hero.weaponsManager.mainWeapons) {
+                    if (weapon != null) {
+                        weapon.stopCritFeedback();
+                    }
+                }
+            }
+            return Main.ME.options.critFeedback;
+        }, Main.ME.options.critFeedback, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Afficher le pourcentage de vie restant", null), GetText.inlineL113(Lang.t, "La barre de vie indiquera le pourcentage de vie restant en plus du nombre de points de vie actuel.", null), function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsShowLifeAsPct: Bool = Main.ME.options.showLifeAsPct;
+            options2.showLifeAsPct = !optionsShowLifeAsPct;
+            return !optionsShowLifeAsPct;
+        }, Main.ME.options.showLifeAsPct, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Afficher le nombre de monstres tués sans être touché", null), null, function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsShowKillCount: Bool = Main.ME.options.showKillCount;
+            options2.showKillCount = !optionsShowKillCount;
+            return !optionsShowKillCount;
+        }, Main.ME.options.showKillCount, this.scrollerFlow);
         if (Main.ME.options.speedrunMode) {
             this.addForbiddenAlertText(GetText.inlineL113(Lang.t, "U34_OPTIONS_BLOCKED_SPEEDRUN_MODE", null));
         } else {
-            super.addToggleWidget(GetText.inlineL113(Lang.t, "Afficher les millisecondes", null), GetText.inlineL113(Lang.t, "Les millisecondes seront affichées dans le temps de jeu et entre les niveaux.", null), __anon_37195, Main.ME.options.displayMilliseconds, this.scrollerFlow);
+            super.addToggleWidget(GetText.inlineL113(Lang.t, "Afficher les millisecondes", null), GetText.inlineL113(Lang.t, "Les millisecondes seront affichées dans le temps de jeu et entre les niveaux.", null), function(): Bool {
+                var options2: std.Options = Main.ME.options;
+                var optionsDisplayMilliseconds: Bool = Main.ME.options.displayMilliseconds;
+                options2.displayMilliseconds = !optionsDisplayMilliseconds;
+                return !optionsDisplayMilliseconds;
+            }, Main.ME.options.displayMilliseconds, this.scrollerFlow);
         }
         if (Main.ME.options.speedrunMode) {
             this.addForbiddenAlertText(GetText.inlineL113(Lang.t, "U34_OPTIONS_BLOCKED_SPEEDRUN_MODE", null));
         } else {
-            super.addToggleWidget(GetText.inlineL113(Lang.t, "Afficher la seed", null), GetText.inlineL113(Lang.t, "Affiche les informations de seed et de build au dessus de la minimap.", null), __anon_37196, Main.ME.options.displaySeed, this.scrollerFlow);
+            super.addToggleWidget(GetText.inlineL113(Lang.t, "Afficher la seed", null), GetText.inlineL113(Lang.t, "Affiche les informations de seed et de build au dessus de la minimap.", null), function(): Bool {
+                var options2: std.Options = Main.ME.options;
+                var optionsDisplaySeed: Bool = Main.ME.options.displaySeed;
+                options2.displaySeed = !optionsDisplaySeed;
+                return !optionsDisplaySeed;
+            }, Main.ME.options.displaySeed, this.scrollerFlow);
         }
         this.scrollerFlow.reflow();
     }
@@ -681,10 +742,20 @@ class Options extends OptionsBase {
     public function showAccessibility(): Void {
         super.createScroller(0.0);
         this.title.set_text(GetText.inlineL113(Lang.t, "U29_ACCESSIBILITY_NAME", null));
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les Flash Lumineux", null), GetText.inlineL113(Lang.t, "U29_ENABLE_BRIGHT_FLASHES_DESC", null), __anon_37197, Main.ME.options.lightFlashes, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "Activer les Flash Lumineux", null), GetText.inlineL113(Lang.t, "U29_ENABLE_BRIGHT_FLASHES_DESC", null), function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsLightFlashes: Bool = Main.ME.options.lightFlashes;
+            options2.lightFlashes = !optionsLightFlashes;
+            return !optionsLightFlashes;
+        }, Main.ME.options.lightFlashes, this.scrollerFlow);
         super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_PARTICLE_LIMIT", null), this.particleLimiterChanged, Main.ME.options.particleLimiterValue, 0.1, this.scrollerFlow, true, 0.1);
         if (this.pauseUI == null) {
-            super.addToggleWidget(GetText.inlineL113(Lang.t, "NO_BLOOD_OPTION", null), GetText.inlineL113(Lang.t, "NO_BLOOD_OPTION_DESC", null), __anon_37198, Main.ME.options.noBlood, this.scrollerFlow);
+            super.addToggleWidget(GetText.inlineL113(Lang.t, "NO_BLOOD_OPTION", null), GetText.inlineL113(Lang.t, "NO_BLOOD_OPTION_DESC", null), function(): Bool {
+                var options2: std.Options = Main.ME.options;
+                var optionsNoBlood: Bool = Main.ME.options.noBlood;
+                options2.noBlood = !optionsNoBlood;
+                return !optionsNoBlood;
+            }, Main.ME.options.noBlood, this.scrollerFlow);
         } else {
             var text: Text = new Text(this.scrollerFlow, true, null);
             text.set_text(GetText.inlineL113(Lang.t, "NO_BLOOD_OPTION_IMPOSSIBLE", null));
@@ -700,28 +771,76 @@ class Options extends OptionsBase {
             var var144: Int = Std.int(var139 * var43);
             this.scrollerFlow.getProperties(text).paddingLeft = var144;
         }
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_ALT_FAKE_BLACK_WALLS_OPTION", null), GetText.inlineL113(Lang.t, "U29_ALT_FAKE_BLACK_WALLS_OPTION_DESC", null), __anon_37199, Main.ME.options.altFakeBlackWalls, this.scrollerFlow);
-        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_BG_FILTER", null), GetText.inlineL113(Lang.t, "U29_BG_FILTER_DESC", null), __anon_37200, Main.ME.options.backgroundDarkenerShow, function(v: Int): Void { Main.ME.options.backgroundDarkenerColor = v; }, Main.ME.options.backgroundDarkenerColor, this.scrollerFlow).needResize = true;
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_ALT_FAKE_BLACK_WALLS_OPTION", null), GetText.inlineL113(Lang.t, "U29_ALT_FAKE_BLACK_WALLS_OPTION_DESC", null), function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsAltFakeBlackWalls: Bool = Main.ME.options.altFakeBlackWalls;
+            options2.altFakeBlackWalls = !optionsAltFakeBlackWalls;
+            return !optionsAltFakeBlackWalls;
+        }, Main.ME.options.altFakeBlackWalls, this.scrollerFlow);
+        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_BG_FILTER", null), GetText.inlineL113(Lang.t, "U29_BG_FILTER_DESC", null), function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var v: Bool = !Main.ME.options.backgroundDarkenerShow;
+            options2.backgroundDarkenerShow = v;
+            return v;
+        }, Main.ME.options.backgroundDarkenerShow, function(v: Int): Void { Main.ME.options.backgroundDarkenerColor = v; }, Main.ME.options.backgroundDarkenerColor, this.scrollerFlow).needResize = true;
         if (Main.ME.options.backgroundDarkenerShow) {
             super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_BG_FILTER_OPACITY", null), function(v: Float): Void { Main.ME.options.backgroundDarkenerAlpha = v; }, Main.ME.options.backgroundDarkenerAlpha, 0.1, this.scrollerFlow, true);
         }
-        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U35_TEXT_BACKGROUND", null), GetText.inlineL113(Lang.t, "U35_TEXT_BACKGROUND_DESC", null), __anon_37203, Main.ME.options.textBackground, function(v: Int): Void { Main.ME.options.textBackgroundColor = v; }, Main.ME.options.textBackgroundColor, this.scrollerFlow).needResize = true;
+        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U35_TEXT_BACKGROUND", null), GetText.inlineL113(Lang.t, "U35_TEXT_BACKGROUND_DESC", null), function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var v: Bool = !Main.ME.options.textBackground;
+            options2.textBackground = v;
+            return v;
+        }, Main.ME.options.textBackground, function(v: Int): Void { Main.ME.options.textBackgroundColor = v; }, Main.ME.options.textBackgroundColor, this.scrollerFlow).needResize = true;
         if (Main.ME.options.textBackground) {
             super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_TEXT_BACKGROUND_OPACITY", null), function(v: Float): Void { Main.ME.options.textBackgroundAlpha = v; }, Main.ME.options.textBackgroundAlpha, 0.1, this.scrollerFlow, true);
         }
         super.addSeparator(GetText.inlineL113(Lang.t, "U35_ACCESS_SEPARATOR_INVERT", null), this.scrollerFlow);
         var invertPlayerMovement: String = GetText.inlineL113(Lang.t, "U35_INVERT_PLAYER_MOVEMENT", null);
-        super.addToggleWidget(invertPlayerMovement, null, __anon_37206, Main.ME.options.invertPlayerMovements, this.scrollerFlow);
+        super.addToggleWidget(invertPlayerMovement, null, function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsInvertPlayerMovements: Bool = Main.ME.options.invertPlayerMovements;
+            options2.invertPlayerMovements = !optionsInvertPlayerMovements;
+            return !optionsInvertPlayerMovements;
+        }, Main.ME.options.invertPlayerMovements, this.scrollerFlow);
         var invertCamMovementTxt: String = GetText.inlineL113(Lang.t, "U35_INVERT_CAM_MOVEMENT", null);
-        super.addToggleWidget(invertCamMovementTxt, null, __anon_37207, Main.ME.options.invertCameraMovements, this.scrollerFlow);
+        super.addToggleWidget(invertCamMovementTxt, null, function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsInvertCameraMovements: Bool = Main.ME.options.invertCameraMovements;
+            options2.invertCameraMovements = !optionsInvertCameraMovements;
+            return !optionsInvertCameraMovements;
+        }, Main.ME.options.invertCameraMovements, this.scrollerFlow);
         super.addSeparator(GetText.inlineL113(Lang.t, "U35_ACCESS_SEPARATOR_CAMERA", null), this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_ENABLE_SCREEN_SHAKE", null), GetText.inlineL113(Lang.t, "U29_ENABLE_SCREEN_SHAKE_DESC", null), __anon_37208, Main.ME.options.screenShakes, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_ENABLE_SCREEN_SHAKE", null), GetText.inlineL113(Lang.t, "U29_ENABLE_SCREEN_SHAKE_DESC", null), function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsScreenShakes: Bool = Main.ME.options.screenShakes;
+            options2.screenShakes = !optionsScreenShakes;
+            return !optionsScreenShakes;
+        }, Main.ME.options.screenShakes, this.scrollerFlow);
         super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_CAMERA_PLAYER_MOVEMENT_INFLUENCE", null), function(v: Float): Void { Main.ME.options.cameraPlayerMovementInfluence = v; }, Main.ME.options.cameraPlayerMovementInfluence, 0.1, this.scrollerFlow, true);
         super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_CAMERA_COMBAT_INFLUENCE", null), function(v: Float): Void { Main.ME.options.cameraCombatInfluence = v; }, Main.ME.options.cameraCombatInfluence, 0.1, this.scrollerFlow, true);
         super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_PLAYER_CAMERA_SPEED", null), function(v: Float): Void { Main.ME.options.playerCameraSpeed = v; }, Main.ME.options.playerCameraSpeed, 0.1, this.scrollerFlow, true, 0.5, 3.0, null);
         super.addSliderWidget(GetText.inlineL113(Lang.t, "U35_POI_CAMERA_SPEED", null), function(v: Float): Void { Main.ME.options.poiCameraSpeed = v; }, Main.ME.options.poiCameraSpeed, 0.1, this.scrollerFlow, true, 0.5, 3.0, null);
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_ACCESS_SEPARATOR_OUTLINES", null), this.scrollerFlow);
-        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_HERO_OUTLINE", null), GetText.inlineL113(Lang.t, "U29_HERO_OUTLINE_DESC", null), __anon_37213, Main.ME.options.outlineHero, __anon_37214, Main.ME.options.outlineHeroColor, this.scrollerFlow).needResize = true;
+        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_HERO_OUTLINE", null), GetText.inlineL113(Lang.t, "U29_HERO_OUTLINE_DESC", null), function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsOutlineHero: Bool = Main.ME.options.outlineHero;
+            options2.outlineHero = !optionsOutlineHero;
+            if (pr.Game.ME != null && pr.Game.ME.hero != null) {
+                if (Main.ME.options.outlineHero) {
+                    pr.Game.ME.hero.enableOutline();
+                } else {
+                    pr.Game.ME.hero.disableOutline();
+                }
+            }
+            return Main.ME.options.outlineHero;
+        }, Main.ME.options.outlineHero, function(v: Int): Void {
+            Main.ME.options.outlineHeroColor = v;
+            if (pr.Game.ME != null && pr.Game.ME.hero != null) {
+                pr.Game.ME.hero.setOutlineColor(-16777216 | v);
+                pr.Game.ME.hero.enableOutline();
+            }
+        }, Main.ME.options.outlineHeroColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_MOBS_OUTLINE", null), GetText.inlineL113(Lang.t, "U29_MOBS_OUTLINE_DESC", null), function(): Bool {
         Main.ME.options.outlineMobs = !Main.ME.options.outlineMobs;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
@@ -780,7 +899,12 @@ class Options extends OptionsBase {
             this.setOutlineColorFor(rpEntities, Main.ME.options.outlineActivesColor, pr.Game.ME.curLevel.teamHero); }
         }
     }, Main.ME.options.outlineActivesColor, this.scrollerFlow).needResize = true;
-        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_PROJECTILES_OUTLINE", null), GetText.inlineL113(Lang.t, "U29_PROJECTILES_OUTLINE_DESC", null), __anon_37221, Main.ME.options.outlineProjectiles, function(v: Int): Void { Main.ME.options.outlineProjectilesColor = v; }, Main.ME.options.outlineProjectilesColor, this.scrollerFlow).needResize = true;
+        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_PROJECTILES_OUTLINE", null), GetText.inlineL113(Lang.t, "U29_PROJECTILES_OUTLINE_DESC", null), function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsOutlineProjectiles: Bool = Main.ME.options.outlineProjectiles;
+            options2.outlineProjectiles = !optionsOutlineProjectiles;
+            return !optionsOutlineProjectiles;
+        }, Main.ME.options.outlineProjectiles, function(v: Int): Void { Main.ME.options.outlineProjectilesColor = v; }, Main.ME.options.outlineProjectilesColor, this.scrollerFlow).needResize = true;
         super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_SECRETS_OUTLINE", null), GetText.inlineL113(Lang.t, "U29_SECRETS_OUTLINE_DESC", null), function(): Bool {
         Main.ME.options.outlineSecrets = !Main.ME.options.outlineSecrets;
         if (pr.Game.ME != null && pr.Game.ME.curLevel != null) {
@@ -824,10 +948,45 @@ class Options extends OptionsBase {
         }
     }, Main.ME.options.outlineSpikesColor, this.scrollerFlow).needResize = true;
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_ACCESS_SEPARATOR_TIERS", null), this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_HUD_TIER_ICONS", null), null, __anon_37227, Main.ME.options.tierIcons, this.scrollerFlow);
-        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_OVERRIDE_COLOR_{BRUTALITY@BR}_OPTION", null), null, __anon_37228, Main.ME.options.doOverrideBrutalityColor, __anon_37229, Main.ME.options.overrideBrutalityColor, this.scrollerFlow).needResize = true;
-        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_OVERRIDE_COLOR_{TACTIC@TA}_OPTION", null), null, __anon_37230, Main.ME.options.doOverrideTacticColor, __anon_37231, Main.ME.options.overrideTacticColor, this.scrollerFlow).needResize = true;
-        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_OVERRIDE_COLOR_{SURVIVAL@SU}_OPTION", null), null, __anon_37232, Main.ME.options.doOverrideSurvivalColor, __anon_37233, Main.ME.options.overrideSurvivalColor, this.scrollerFlow).needResize = true;
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_HUD_TIER_ICONS", null), null, function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var optionsTierIcons: Bool = Main.ME.options.tierIcons;
+            options2.tierIcons = !optionsTierIcons;
+            if (HUD != null && HUD.ME != null && pr.Game.ME.hero != null) {
+                HUD.ME.refreshItems();
+            }
+            return Main.ME.options.tierIcons;
+        }, Main.ME.options.tierIcons, this.scrollerFlow);
+        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_OVERRIDE_COLOR_{BRUTALITY@BR}_OPTION", null), null, function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var v: Bool = !Main.ME.options.doOverrideBrutalityColor;
+            options2.doOverrideBrutalityColor = v;
+            Text.applyTierColors();
+            return v;
+        }, Main.ME.options.doOverrideBrutalityColor, function(v: Int): Void {
+            Main.ME.options.overrideBrutalityColor = v;
+            Text.applyTierColors();
+        }, Main.ME.options.overrideBrutalityColor, this.scrollerFlow).needResize = true;
+        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_OVERRIDE_COLOR_{TACTIC@TA}_OPTION", null), null, function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var v: Bool = !Main.ME.options.doOverrideTacticColor;
+            options2.doOverrideTacticColor = v;
+            Text.applyTierColors();
+            return v;
+        }, Main.ME.options.doOverrideTacticColor, function(v: Int): Void {
+            Main.ME.options.overrideTacticColor = v;
+            Text.applyTierColors();
+        }, Main.ME.options.overrideTacticColor, this.scrollerFlow).needResize = true;
+        super.addHSVColorWidget(GetText.inlineL113(Lang.t, "U29_OVERRIDE_COLOR_{SURVIVAL@SU}_OPTION", null), null, function(): Bool {
+            var options2: std.Options = Main.ME.options;
+            var v: Bool = !Main.ME.options.doOverrideSurvivalColor;
+            options2.doOverrideSurvivalColor = v;
+            Text.applyTierColors();
+            return v;
+        }, Main.ME.options.doOverrideSurvivalColor, function(v: Int): Void {
+            Main.ME.options.overrideSurvivalColor = v;
+            Text.applyTierColors();
+        }, Main.ME.options.overrideSurvivalColor, this.scrollerFlow).needResize = true;
         super.addSeparator(GetText.inlineL113(Lang.t, "U29_ACCESS_SEPARATOR_TEXTS", null), this.scrollerFlow);
         super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ITEM_NAME_TEXTS_SIZE_NAME", null), function(v: Float): Void { Main.ME.options.itemNameTextScale = v; }, Main.ME.options.itemNameTextScale, 0.1, this.scrollerFlow, true, 1.0, 1.5, null);
         super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ITEM_DESC_TEXTS_SIZE_NAME", null), function(v: Float): Void { Main.ME.options.itemDescTextScale = v; }, Main.ME.options.itemDescTextScale, 0.1, this.scrollerFlow, true, 1.0, 2.0, null);
@@ -2037,13 +2196,6 @@ class Options extends OptionsBase {
         }
     }
 
-    public static function __anon_37138(): Void {
-        std.Options.reset();
-        Pkg_libs_Process.resizeAll();
-    }
-
-    public static function __anon_37139(): Void {
-    }
 
 
 
@@ -2065,217 +2217,35 @@ class Options extends OptionsBase {
 
 
 
-    public static function __anon_37183(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsVsync: Bool = Main.ME.options.vsync;
-        options2.vsync = !optionsVsync;
-        return !optionsVsync;
-    }
-
-    public static function __anon_37184(v: Int): Void {
-        Main.ME.options.titleScreen = v;
-        if (TitleScreen.ME != null && TitleScreen.ME.titleScreenBg != null) {
-            TitleScreen.ME.resetTitleScreen();
-        }
-    }
-
-    public static function __anon_37185(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsSynergyFeedback: Bool = Main.ME.options.synergyFeedback;
-        options2.synergyFeedback = !optionsSynergyFeedback;
-        return Main.ME.options.synergyFeedback;
-    }
 
 
-    public static function __anon_37187(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsHideCursePopup: Bool = Main.ME.options.hideCursePopup;
-        options2.hideCursePopup = !optionsHideCursePopup;
-        return !optionsHideCursePopup;
-    }
 
-    public static function __anon_37191(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsHideControls: Bool = Main.ME.options.hideControls;
-        options2.hideControls = !optionsHideControls;
-        return !optionsHideControls;
-    }
 
-    public static function __anon_37192(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsCritFeedback: Bool = Main.ME.options.critFeedback;
-        options2.critFeedback = !optionsCritFeedback;
-        if (pr.Game.ME != null && pr.Game.ME.hero != null && !Main.ME.options.critFeedback) {
-            for (weapon in pr.Game.ME.hero.weaponsManager.mainWeapons) {
-                if (weapon != null) {
-                    weapon.stopCritFeedback();
-                }
-            }
-        }
-        return Main.ME.options.critFeedback;
-    }
 
-    public static function __anon_37193(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsShowLifeAsPct: Bool = Main.ME.options.showLifeAsPct;
-        options2.showLifeAsPct = !optionsShowLifeAsPct;
-        return !optionsShowLifeAsPct;
-    }
 
-    public static function __anon_37194(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsShowKillCount: Bool = Main.ME.options.showKillCount;
-        options2.showKillCount = !optionsShowKillCount;
-        return !optionsShowKillCount;
-    }
 
-    public static function __anon_37195(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsDisplayMilliseconds: Bool = Main.ME.options.displayMilliseconds;
-        options2.displayMilliseconds = !optionsDisplayMilliseconds;
-        return !optionsDisplayMilliseconds;
-    }
 
-    public static function __anon_37196(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsDisplaySeed: Bool = Main.ME.options.displaySeed;
-        options2.displaySeed = !optionsDisplaySeed;
-        return !optionsDisplaySeed;
-    }
 
-    public static function __anon_37197(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsLightFlashes: Bool = Main.ME.options.lightFlashes;
-        options2.lightFlashes = !optionsLightFlashes;
-        return !optionsLightFlashes;
-    }
 
-    public static function __anon_37198(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsNoBlood: Bool = Main.ME.options.noBlood;
-        options2.noBlood = !optionsNoBlood;
-        return !optionsNoBlood;
-    }
 
-    public static function __anon_37199(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsAltFakeBlackWalls: Bool = Main.ME.options.altFakeBlackWalls;
-        options2.altFakeBlackWalls = !optionsAltFakeBlackWalls;
-        return !optionsAltFakeBlackWalls;
-    }
 
-    public static function __anon_37200(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var v: Bool = !Main.ME.options.backgroundDarkenerShow;
-        options2.backgroundDarkenerShow = v;
-        return v;
-    }
 
-    public static function __anon_37203(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var v: Bool = !Main.ME.options.textBackground;
-        options2.textBackground = v;
-        return v;
-    }
 
-    public static function __anon_37206(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsInvertPlayerMovements: Bool = Main.ME.options.invertPlayerMovements;
-        options2.invertPlayerMovements = !optionsInvertPlayerMovements;
-        return !optionsInvertPlayerMovements;
-    }
 
-    public static function __anon_37207(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsInvertCameraMovements: Bool = Main.ME.options.invertCameraMovements;
-        options2.invertCameraMovements = !optionsInvertCameraMovements;
-        return !optionsInvertCameraMovements;
-    }
 
-    public static function __anon_37208(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsScreenShakes: Bool = Main.ME.options.screenShakes;
-        options2.screenShakes = !optionsScreenShakes;
-        return !optionsScreenShakes;
-    }
 
-    public static function __anon_37213(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsOutlineHero: Bool = Main.ME.options.outlineHero;
-        options2.outlineHero = !optionsOutlineHero;
-        if (pr.Game.ME != null && pr.Game.ME.hero != null) {
-            if (Main.ME.options.outlineHero) {
-                pr.Game.ME.hero.enableOutline();
-            } else {
-                pr.Game.ME.hero.disableOutline();
-            }
-        }
-        return Main.ME.options.outlineHero;
-    }
 
-    public static function __anon_37214(v: Int): Void {
-        Main.ME.options.outlineHeroColor = v;
-        if (pr.Game.ME != null && pr.Game.ME.hero != null) {
-            pr.Game.ME.hero.setOutlineColor(-16777216 | v);
-            pr.Game.ME.hero.enableOutline();
-        }
-    }
 
-    public static function __anon_37221(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsOutlineProjectiles: Bool = Main.ME.options.outlineProjectiles;
-        options2.outlineProjectiles = !optionsOutlineProjectiles;
-        return !optionsOutlineProjectiles;
-    }
 
-    public static function __anon_37227(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var optionsTierIcons: Bool = Main.ME.options.tierIcons;
-        options2.tierIcons = !optionsTierIcons;
-        if (HUD != null && HUD.ME != null && pr.Game.ME.hero != null) {
-            HUD.ME.refreshItems();
-        }
-        return Main.ME.options.tierIcons;
-    }
 
-    public static function __anon_37228(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var v: Bool = !Main.ME.options.doOverrideBrutalityColor;
-        options2.doOverrideBrutalityColor = v;
-        Text.applyTierColors();
-        return v;
-    }
 
-    public static function __anon_37229(v: Int): Void {
-        Main.ME.options.overrideBrutalityColor = v;
-        Text.applyTierColors();
-    }
 
-    public static function __anon_37230(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var v: Bool = !Main.ME.options.doOverrideTacticColor;
-        options2.doOverrideTacticColor = v;
-        Text.applyTierColors();
-        return v;
-    }
 
-    public static function __anon_37231(v: Int): Void {
-        Main.ME.options.overrideTacticColor = v;
-        Text.applyTierColors();
-    }
 
-    public static function __anon_37232(): Bool {
-        var options2: std.Options = Main.ME.options;
-        var v: Bool = !Main.ME.options.doOverrideSurvivalColor;
-        options2.doOverrideSurvivalColor = v;
-        Text.applyTierColors();
-        return v;
-    }
 
-    public static function __anon_37233(v: Int): Void {
-        Main.ME.options.overrideSurvivalColor = v;
-        Text.applyTierColors();
-    }
+
+
+
 
 
 

@@ -1,8 +1,6 @@
 // This file has been completely decompiled.
 class CollisionLayersData {
-    public static var collisionLayers: haxe.ds.IntMap<Int> = cast (__anon_37940)();
-
-    public static function __anon_37940(): haxe.ds.IntMap<Int> {
+    public static var collisionLayers: haxe.ds.IntMap<Int> = cast (function(): haxe.ds.IntMap<Int> {
         var intMap: haxe.ds.IntMap<Int> = new haxe.ds.IntMap<Int>();
         intMap.set(0, 0);
         intMap.set(1073741824, 79 | 1073741824);
@@ -14,5 +12,6 @@ class CollisionLayersData {
         intMap.set(32, 2);
         intMap.set(64, 79 | 1073741824);
         return intMap;
-    }
+    })();
+
 }

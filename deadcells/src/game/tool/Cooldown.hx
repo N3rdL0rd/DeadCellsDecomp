@@ -2707,7 +2707,12 @@ class Weapon {
         var owner2: en.Hero = this.owner;
         var th: tool.TargetHelper = owner2._team.get_targetHelper().init(owner2);
         th.filterOnlyInFront();
-        th.removeIf(__anon_35919);
+        th.removeIf(function(e: Entity): Bool {
+            if (!Std.is(e, en.inter.Door)) {
+                return Std.is(e, en.inter.HiddenBlock);
+            }
+            return true;
+        });
         th.filterAng((this.owner.dir == 1 ? 0.0 : 3.14), cast(maxAngDist, Float), cast(maxAngDist, Float) * 1.5, null);
         th.filterByDistance(rcase * 2.0, cast 0, null);
         th.scoreDistance(rcase, cast 1);
@@ -5897,7 +5902,8 @@ class Weapon {
                 bSpr2.setEmptyTexture();
             }
             b.tail = en.BulletTail.Line(33023, 0.7, null);
-            b.onBlock = __anon_35921;
+            b.onBlock = function(byEnt: Bool): Void {
+            };
             var owner3: en.Hero = this.owner;
             var var1003: Bool;
             var rtFlag1:Bool = false;
@@ -7606,15 +7612,7 @@ class Weapon {
     public function onOwnerCooldownEnd(k: String, idx: Int): Void {
     }
 
-    public static function __anon_35919(e: Entity): Bool {
-        if (!Std.is(e, en.inter.Door)) {
-            return Std.is(e, en.inter.HiddenBlock);
-        }
-        return true;
-    }
 
-    public static function __anon_35921(byEnt: Bool): Void {
-    }
 }
 
 enum __ClosureCtx_5920 {

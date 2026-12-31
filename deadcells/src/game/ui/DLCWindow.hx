@@ -28,8 +28,10 @@ class DLCWindow extends h2d.Layers {
         var var8: Int = 281018368 | (Type.enumIndex(dlcId) & 4194303);
         var rtCd = 1.0;
         var var16: (Void -> Void) = function() {
-        inter.onMove = __anon_37689;
-        inter.onClick = __anon_37690;
+        inter.onMove = function(e: hxd.Event): Void {
+        };
+        inter.onClick = function(e: hxd.Event): Void {
+        };
     };
         var var11: Float = Math.ffloor(rtCd * 1000.0);
         var11 /= 1000.0;
@@ -52,8 +54,10 @@ class DLCWindow extends h2d.Layers {
             }
             if (var16 != null) {
                 if (var11 <= 0.0) {
-                    inter.onMove = __anon_37691;
-                    inter.onClick = __anon_37692;
+                    inter.onMove = function(var0: hxd.Event): Void {
+                    };
+                    inter.onClick = function(var0: hxd.Event): Void {
+                    };
                 } else {
                     var var88: CdInst;
                     var88 = screenCd._getCdObject(var8);
@@ -202,15 +206,7 @@ class DLCWindow extends h2d.Layers {
         tDesc.y = var251;
     }
 
-    public static function __anon_37689(e: hxd.Event): Void {
-    }
 
-    public static function __anon_37690(e: hxd.Event): Void {
-    }
 
-    public static function __anon_37691(var0: hxd.Event): Void {
-    }
 
-    public static function __anon_37692(var0: hxd.Event): Void {
-    }
 }

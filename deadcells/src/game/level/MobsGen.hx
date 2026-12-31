@@ -1313,7 +1313,15 @@ class MobsGen {
                 dh.score(function(element5) return element5.wid < 7 ? -15.0 : 0.0);
             }
         } else {
-            dh.remove(function(element6) return __anon_32570(element6));
+            dh.remove(function(element6) return (function(pf: Pkg_level_MobsGen_MobPlatform): Bool {
+                var var10: Int = pf.left + pf.wid - 1;
+                for (cx in pf.left...var10) {
+                    if (pf.room.hasMarkerAt("Water", cx, pf.walkY)) {
+                        return true;
+                    }
+                }
+                return false;
+            })(element6));
         }
         dh.score(function(element7) {
             element7;
@@ -1463,13 +1471,4 @@ class MobsGen {
     }
 
 
-    public static function __anon_32570(pf: Pkg_level_MobsGen_MobPlatform): Bool {
-        var var10: Int = pf.left + pf.wid - 1;
-        for (cx in pf.left...var10) {
-            if (pf.room.hasMarkerAt("Water", cx, pf.walkY)) {
-                return true;
-            }
-        }
-        return false;
-    }
 }

@@ -57,7 +57,8 @@ class Javelin extends en.Bullet {
     }
 
     public override function onTouchGround(): Void {
-        this.onBlock = __anon_21944;
+        this.onBlock = function(byEnt: Bool): Void {
+        };
         super.onTouchGround();
         if (!this.ammoDropped) {
             var javelinAmmo: en.bu.JavelinAmmo = this.createJavelinAmmo();
@@ -233,6 +234,4 @@ class Javelin extends en.Bullet {
         return en.bu.Javelin.__eclids;
     }
 
-    @:generated public static function __anon_21944(byEnt: Bool): Void {
-    }
 }

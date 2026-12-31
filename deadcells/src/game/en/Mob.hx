@@ -228,11 +228,23 @@ class Mob extends Entity {
             case "AggressiveZombie":
                 createFunc = en.mob.AggressiveZombie.create;
             case "AmazonBrutal":
-                createFunc = __anon_19349;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var amazonBrutal: en.mob.AmazonBrutal = new en.mob.AmazonBrutal(lvl, x, y, dmg, life, false);
+                    amazonBrutal.init();
+                    return amazonBrutal;
+                };
             case "AmazonSurvival":
-                createFunc = __anon_19350;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var amazonSurvival: en.mob.AmazonSurvival = new en.mob.AmazonSurvival(lvl, x, y, dmg, life, false);
+                    amazonSurvival.init();
+                    return amazonSurvival;
+                };
             case "AmazonTactic":
-                createFunc = __anon_19351;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var amazonTactic: en.mob.AmazonTactic = new en.mob.AmazonTactic(lvl, x, y, dmg, life, false);
+                    amazonTactic.init();
+                    return amazonTactic;
+                };
             case "AnchorGuy":
                 createFunc = en.mob.AnchorGuy.create;
             case "Arbiter":
@@ -258,13 +270,21 @@ class Mob extends Entity {
             case "BeholderTtcl":
                 createFunc = en.mob.boss.BeholderTtcl.create;
             case "BlackBoilerRoom":
-                createFunc = __anon_19638;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var boilerRoom: en.mob.BoilerRoom = new en.mob.BoilerRoom(lvl, x, y, dmg, life, true);
+                    boilerRoom.init();
+                    return boilerRoom;
+                };
             case "Blobby":
                 createFunc = en.mob.Blobby.create;
             case "Blowgunner":
                 createFunc = en.mob.Blowgunner.create;
             case "BoilerRoom":
-                createFunc = __anon_19678;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var boilerRoom: en.mob.BoilerRoom = new en.mob.BoilerRoom(lvl, x, y, dmg, life, false);
+                    boilerRoom.init();
+                    return boilerRoom;
+                };
             case "Bomber":
                 createFunc = en.mob.Bomber.create;
             case "BonePillar":
@@ -272,15 +292,31 @@ class Mob extends Entity {
             case "BoneThrower":
                 createFunc = en.mob.BoneThrower.create;
             case "BootlegBowman":
-                createFunc = __anon_19708;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var bootlegBowman: en.mob.BootlegBowman = new en.mob.BootlegBowman(lvl, x, y, dmg, life, false);
+                    bootlegBowman.init();
+                    return bootlegBowman;
+                };
             case "BootlegHomunculus":
-                createFunc = __anon_19774;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var bootlegHomunculus: en.mob.BootlegHomunculus = new en.mob.BootlegHomunculus(lvl, x, y, dmg, life, true);
+                    bootlegHomunculus.init();
+                    return bootlegHomunculus;
+                };
             case "BootlegRandom":
                 createFunc = (lvl, x, y, dmg, life) -> en.mob.BootlegRandom.create(lvl, x, y, dmg, life, false);
             case "BootlegShovelman":
-                createFunc = __anon_19814;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var bootlegShovelman: en.mob.BootlegShovelman = new en.mob.BootlegShovelman(lvl, x, y, dmg, life, false);
+                    bootlegShovelman.init();
+                    return bootlegShovelman;
+                };
             case "BootlegSwordsman":
-                createFunc = __anon_19822;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var bootlegSwordsman: en.mob.BootlegSwordsman = new en.mob.BootlegSwordsman(lvl, x, y, dmg, life, false);
+                    bootlegSwordsman.init();
+                    return bootlegSwordsman;
+                };
             case "Buer":
                 createFunc = en.mob.Buer.create;
             case "Bull":
@@ -290,7 +326,11 @@ class Mob extends Entity {
             case "ClusterGrenader":
                 createFunc = en.mob.ClusterGrenader.create;
             case "Collector":
-                createFunc = __anon_19881;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var collector: en.mob.boss.Collector = new en.mob.boss.Collector(lvl, x, y, dmg, life, false);
+                    collector.init();
+                    return collector;
+                };
             case "Comboter":
                 createFunc = en.mob.Comboter.create;
             case "CrossbowMan":
@@ -332,7 +372,11 @@ class Mob extends Entity {
             case "Fugitive":
                 createFunc = en.mob.Fugitive.create;
             case "GardenerBoss":
-                createFunc = __anon_20150;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var gardenerBoss: en.mob.boss.GardenerBoss = new en.mob.boss.GardenerBoss(lvl, x, y, dmg, life);
+                    gardenerBoss.init();
+                    return gardenerBoss;
+                };
             case "Giant":
                 createFunc = en.mob.boss.Giant.create;
             case "GoldenBatKamikaze":
@@ -346,7 +390,11 @@ class Mob extends Entity {
             case "Harpy":
                 createFunc = en.mob.Harpy.create;
             case "HauntedArmor":
-                createFunc = __anon_20227;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var hauntedArmor: en.mob.HauntedArmor = new en.mob.HauntedArmor(lvl, x, y, dmg, life, true);
+                    hauntedArmor.init();
+                    return hauntedArmor;
+                };
             case "Hooker":
                 createFunc = en.mob.Hooker.create;
             case "Hurler":
@@ -382,7 +430,11 @@ class Mob extends Entity {
             case "Mimic":
                 createFunc = en.mob.Mimic.create;
             case "MiniWerewolf":
-                createFunc = __anon_20590;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var werewolf: en.mob.Werewolf = new en.mob.Werewolf(lvl, x, y, dmg, life, true);
+                    werewolf.init();
+                    return werewolf;
+                };
             case "Minimoth":
                 createFunc = en.mob.Minimoth.create;
             case "Morpher":
@@ -422,7 +474,11 @@ class Mob extends Entity {
             case "S_WallEggWorm":
                 createFunc = en.mob.S_WallEggWorm.create;
             case "S_Worm":
-                createFunc = __anon_20840;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var s_Worm: en.mob.S_Worm = new en.mob.S_Worm(lvl, x, y, "S_Worm", dmg, life);
+                    s_Worm.init();
+                    return s_Worm;
+                };
             case "S_ZombieFly":
                 createFunc = en.mob.S_ZombieFly.create;
             case "Samurai":
@@ -442,7 +498,11 @@ class Mob extends Entity {
             case "Shocker":
                 createFunc = en.mob.Shocker.create;
             case "ShopMimic":
-                createFunc = __anon_20938;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var shopMimic: en.mob.ShopMimic = new en.mob.ShopMimic(lvl, x, y, dmg, life, MerchantType.Talismans, en.mob.BonusAttackType.All, null);
+                    shopMimic.init();
+                    return shopMimic;
+                };
             case "Skull":
                 createFunc = en.mob.Skull.create;
             case "SoreLooser":
@@ -474,7 +534,11 @@ class Mob extends Entity {
             case "U28_VacuumCleaner":
                 createFunc = en.mob.U28_VacuumCleaner.create;
             case "Werewolf":
-                createFunc = __anon_21124;
+                createFunc = function(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
+                    var werewolf: en.mob.Werewolf = new en.mob.Werewolf(lvl, x, y, dmg, life, false);
+                    werewolf.init();
+                    return werewolf;
+                };
             case "Worm":
                 createFunc = en.mob.Worm.create;
             case "WormZombie":
@@ -5691,7 +5755,10 @@ class Mob extends Entity {
             if (this.affects[90].length > 0) {
                 var maxDotValue: Float = 0.0;
                 var passedDoT=this.affects[90];
-                passedDoT.sort(__anon_21335);
+                passedDoT.sort(function(p1: { var a: Int; var t: Float; var uniqId: Int; var val: Float; }, p2: { var a: Int; var t: Float; var uniqId: Int; var val: Float; }): Int {
+                    var var9: Float = p2.t * p2.val - p1.t * p1.val;
+                    return Std.int((var9 > 0.0 ? var9 + 0.5 : (var9 < 0.0 ? var9 - 0.5 : 0.0)));
+                });
                 for (e32 in this._level.teamMob.members) {
                     var var1753: Bool;
                     if (e32.life > 0 && !e32.destroyed) {
@@ -11126,101 +11193,6 @@ class Mob extends Entity {
         return en.Mob.__eclids;
     }
 
-    @:generated public static function __anon_19349(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var amazonBrutal: en.mob.AmazonBrutal = new en.mob.AmazonBrutal(lvl, x, y, dmg, life, false);
-        amazonBrutal.init();
-        return amazonBrutal;
-    }
-
-    @:generated public static function __anon_19350(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var amazonSurvival: en.mob.AmazonSurvival = new en.mob.AmazonSurvival(lvl, x, y, dmg, life, false);
-        amazonSurvival.init();
-        return amazonSurvival;
-    }
-
-    @:generated public static function __anon_19351(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var amazonTactic: en.mob.AmazonTactic = new en.mob.AmazonTactic(lvl, x, y, dmg, life, false);
-        amazonTactic.init();
-        return amazonTactic;
-    }
-
-    @:generated public static function __anon_19638(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var boilerRoom: en.mob.BoilerRoom = new en.mob.BoilerRoom(lvl, x, y, dmg, life, true);
-        boilerRoom.init();
-        return boilerRoom;
-    }
-
-    @:generated public static function __anon_19678(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var boilerRoom: en.mob.BoilerRoom = new en.mob.BoilerRoom(lvl, x, y, dmg, life, false);
-        boilerRoom.init();
-        return boilerRoom;
-    }
-
-    @:generated public static function __anon_19708(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var bootlegBowman: en.mob.BootlegBowman = new en.mob.BootlegBowman(lvl, x, y, dmg, life, false);
-        bootlegBowman.init();
-        return bootlegBowman;
-    }
-
-    @:generated public static function __anon_19774(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var bootlegHomunculus: en.mob.BootlegHomunculus = new en.mob.BootlegHomunculus(lvl, x, y, dmg, life, true);
-        bootlegHomunculus.init();
-        return bootlegHomunculus;
-    }
-
-    @:generated public static function __anon_19814(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var bootlegShovelman: en.mob.BootlegShovelman = new en.mob.BootlegShovelman(lvl, x, y, dmg, life, false);
-        bootlegShovelman.init();
-        return bootlegShovelman;
-    }
-
-    @:generated public static function __anon_19822(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var bootlegSwordsman: en.mob.BootlegSwordsman = new en.mob.BootlegSwordsman(lvl, x, y, dmg, life, false);
-        bootlegSwordsman.init();
-        return bootlegSwordsman;
-    }
-
-    @:generated public static function __anon_19881(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var collector: en.mob.boss.Collector = new en.mob.boss.Collector(lvl, x, y, dmg, life, false);
-        collector.init();
-        return collector;
-    }
-
-    @:generated public static function __anon_20150(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var gardenerBoss: en.mob.boss.GardenerBoss = new en.mob.boss.GardenerBoss(lvl, x, y, dmg, life);
-        gardenerBoss.init();
-        return gardenerBoss;
-    }
-
-    @:generated public static function __anon_20227(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var hauntedArmor: en.mob.HauntedArmor = new en.mob.HauntedArmor(lvl, x, y, dmg, life, true);
-        hauntedArmor.init();
-        return hauntedArmor;
-    }
-
-    @:generated public static function __anon_20590(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var werewolf: en.mob.Werewolf = new en.mob.Werewolf(lvl, x, y, dmg, life, true);
-        werewolf.init();
-        return werewolf;
-    }
-
-    @:generated public static function __anon_20840(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var s_Worm: en.mob.S_Worm = new en.mob.S_Worm(lvl, x, y, "S_Worm", dmg, life);
-        s_Worm.init();
-        return s_Worm;
-    }
-
-    @:generated public static function __anon_20938(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var shopMimic: en.mob.ShopMimic = new en.mob.ShopMimic(lvl, x, y, dmg, life, MerchantType.Talismans, en.mob.BonusAttackType.All, null);
-        shopMimic.init();
-        return shopMimic;
-    }
-
-    @:generated public static function __anon_21124(lvl: pr.Level, x: Int, y: Int, dmg: Int, life: Int): en.Mob {
-        var werewolf: en.mob.Werewolf = new en.mob.Werewolf(lvl, x, y, dmg, life, false);
-        werewolf.init();
-        return werewolf;
-    }
 
 
 
@@ -11231,10 +11203,21 @@ class Mob extends Entity {
 
 
 
-    @:generated public static function __anon_21335(p1: { var a: Int; var t: Float; var uniqId: Int; var val: Float; }, p2: { var a: Int; var t: Float; var uniqId: Int; var val: Float; }): Int {
-        var var9: Float = p2.t * p2.val - p1.t * p1.val;
-        return Std.int((var9 > 0.0 ? var9 + 0.5 : (var9 < 0.0 ? var9 - 0.5 : 0.0)));
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 }

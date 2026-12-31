@@ -95,7 +95,9 @@ class CarnivorousPlant extends en.LevelTrap {
             this.nrmShader = new NormalMap(nrmTex);
             (cast spr.addShader(this.nrmShader) : NormalMap);
             if (spr.lib.pages.length > 1) {
-                spr.onFrameChange = () -> __anon_26690(__ClosureCtx_11708.Ctx(this.syncNormalTextureFor, spr, this.nrmShader));
+                spr.onFrameChange = () -> (function(f: __ClosureCtx_11708): Void {
+                    (switch (f) { case __ClosureCtx_11708.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_11708.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_11708.Ctx(_, _, __param): __param; }));
+                })(__ClosureCtx_11708.Ctx(this.syncNormalTextureFor, spr, this.nrmShader));
                 spr.onFrameChange();
             }
         }
@@ -1525,7 +1527,4 @@ class CarnivorousPlant extends en.LevelTrap {
         return en.ltrap.CarnivorousPlant.__eclids;
     }
 
-    @:generated public static function __anon_26690(f: __ClosureCtx_11708): Void {
-        (switch (f) { case __ClosureCtx_11708.Ctx(__param, _, _): __param; })((switch (f) { case __ClosureCtx_11708.Ctx(_, __param, _): __param; }), (switch (f) { case __ClosureCtx_11708.Ctx(_, _, __param): __param; }));
-    }
 }

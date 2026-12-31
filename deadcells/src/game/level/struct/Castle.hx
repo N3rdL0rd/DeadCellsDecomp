@@ -185,7 +185,14 @@ class Castle extends level.LevelStruct {
 
     public override function addTeleports(): Void {
         super.addTeleports();
-        var filterFunc: ((RoomNode) -> Bool) = __anon_33525;
+        var filterFunc: ((RoomNode) -> Bool) = function(r: RoomNode): Bool {
+            var hasNoChildren: Bool = r.children.length == 0;
+            var isFarFromTp: Bool = r.calcTypeDistance("Teleport", true) > 1;
+            var isMainLevel: Bool = !r.isInZBranch();
+            var isSpecialType: Bool = r.rType == "Special";
+            var isCastleExitToDooku: Bool = r.forcedTemplate != null && r.forcedTemplate.id == "CastleExitToDooku";
+            return (hasNoChildren && isFarFromTp && isMainLevel && !isSpecialType ? !isCastleExitToDooku : false);
+        };
         var var3: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
             if (filterFunc(var10)) {
@@ -200,7 +207,15 @@ class Castle extends level.LevelStruct {
 
     public override function finalize(): Void {
         super.finalize();
-        var filterFunc: ((RoomNode) -> Bool) = __anon_33526;
+        var filterFunc: ((RoomNode) -> Bool) = function(r: RoomNode): Bool {
+            var hasNoChildren: Bool = r.children.length == 0;
+            var hasParent: Bool = r.parent != null;
+            var isMainLevel: Bool = !r.isInZBranch();
+            var spawnDistance: Bool = r.spawnDistance >= 4;
+            var isSpecialType: Bool = r.rType == "Special";
+            var isCastleExitToDooku: Bool = r.forcedTemplate != null && r.forcedTemplate.id == "CastleExitToDooku";
+            return (hasNoChildren && hasParent && isMainLevel && spawnDistance && !isSpecialType ? !isCastleExitToDooku : false);
+        };
         var targets: Array<RoomNode> = ([] : Array<RoomNode>);
         for (var10 in this.all) {
             if (filterFunc(var10)) {
@@ -210,22 +225,5 @@ class Castle extends level.LevelStruct {
         super.createNode(null, "RoseKeyReward", null, null).addBefore(this.rng.arrayPick((cast targets : Array<Dynamic>)), null);
     }
 
-    public static function __anon_33525(r: RoomNode): Bool {
-        var hasNoChildren: Bool = r.children.length == 0;
-        var isFarFromTp: Bool = r.calcTypeDistance("Teleport", true) > 1;
-        var isMainLevel: Bool = !r.isInZBranch();
-        var isSpecialType: Bool = r.rType == "Special";
-        var isCastleExitToDooku: Bool = r.forcedTemplate != null && r.forcedTemplate.id == "CastleExitToDooku";
-        return (hasNoChildren && isFarFromTp && isMainLevel && !isSpecialType ? !isCastleExitToDooku : false);
-    }
 
-    public static function __anon_33526(r: RoomNode): Bool {
-        var hasNoChildren: Bool = r.children.length == 0;
-        var hasParent: Bool = r.parent != null;
-        var isMainLevel: Bool = !r.isInZBranch();
-        var spawnDistance: Bool = r.spawnDistance >= 4;
-        var isSpecialType: Bool = r.rType == "Special";
-        var isCastleExitToDooku: Bool = r.forcedTemplate != null && r.forcedTemplate.id == "CastleExitToDooku";
-        return (hasNoChildren && hasParent && isMainLevel && spawnDistance && !isSpecialType ? !isCastleExitToDooku : false);
-    }
 }

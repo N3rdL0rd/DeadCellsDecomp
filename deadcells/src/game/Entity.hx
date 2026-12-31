@@ -44,7 +44,9 @@ import ui.popd.PopDamageSts;
 typedef Affect = { var a: Int; var t: Float; var uniqId: Int; var val: Float; };
 
 class Entity implements hxbit.Serializable implements tool.EntityHelper {
-    public static var maxAffects: Int = (__anon_37941)();
+    public static var maxAffects: Int = (function(): Int {
+        return 138;
+    })();
     public static var str_fatalFallDmg: String = "fatalFallDmg";
     public static var __eclids: Array<Int> = [38538];
     public var spr: HSprite;
@@ -5812,7 +5814,4 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
 
 
 
-    @:generated public static function __anon_37941(): Int {
-        return 138;
-    }
 }

@@ -73,12 +73,42 @@ class AssistMode extends OptionsBase {
         }
         var rpPad = var13 * 0.03;
         scrollerFlow2.set_paddingLeft(Std.int(rpPad));
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_REVEAL_MAP", null), GetText.inlineL113(Lang.t, "U29_REVEAL_MAP_DESC", null), __anon_36486, Main.ME.options.assistMode.revealMap, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_AUTO_HIT_OPTION", null), GetText.inlineL113(Lang.t, "U29_AUTO_HIT_OPTION_DESC", null), __anon_36487, Main.ME.options.assistMode.modeAuto, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_AUTO_BREAK_DOORS_OPTION", null), GetText.inlineL113(Lang.t, "U29_AUTO_BREAK_DOORS_OPTION_DESC", null), __anon_36488, Main.ME.options.assistMode.autoBreakDoors, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_PARRY", null), GetText.inlineL113(Lang.t, "U29_PARRY_DESC", null), __anon_36489, Main.ME.options.assistMode.easyParry, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_TRAP", null), GetText.inlineL113(Lang.t, "U29_TRAP_DESC", null), __anon_36490, Main.ME.options.assistMode.easyTrap, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U35_SLOWER_MOBS", null), GetText.inlineL113(Lang.t, "U35_SLOWER_MOBS_DESC", null), __anon_36491, Main.ME.options.assistMode.slowerMobs, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_REVEAL_MAP", null), GetText.inlineL113(Lang.t, "U29_REVEAL_MAP_DESC", null), function(): Bool {
+            var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
+            var var9: Bool = !Main.ME.options.assistMode.revealMap;
+            optionsAssistMode.revealMap = var9;
+            return var9;
+        }, Main.ME.options.assistMode.revealMap, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_AUTO_HIT_OPTION", null), GetText.inlineL113(Lang.t, "U29_AUTO_HIT_OPTION_DESC", null), function(): Bool {
+            var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
+            var var9: Bool = !Main.ME.options.assistMode.modeAuto;
+            optionsAssistMode.modeAuto = var9;
+            return var9;
+        }, Main.ME.options.assistMode.modeAuto, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_AUTO_BREAK_DOORS_OPTION", null), GetText.inlineL113(Lang.t, "U29_AUTO_BREAK_DOORS_OPTION_DESC", null), function(): Bool {
+            var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
+            var var9: Bool = !Main.ME.options.assistMode.autoBreakDoors;
+            optionsAssistMode.autoBreakDoors = var9;
+            return var9;
+        }, Main.ME.options.assistMode.autoBreakDoors, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_PARRY", null), GetText.inlineL113(Lang.t, "U29_PARRY_DESC", null), function(): Bool {
+            var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
+            var var9: Bool = !Main.ME.options.assistMode.easyParry;
+            optionsAssistMode.easyParry = var9;
+            return var9;
+        }, Main.ME.options.assistMode.easyParry, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_TRAP", null), GetText.inlineL113(Lang.t, "U29_TRAP_DESC", null), function(): Bool {
+            var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
+            var var9: Bool = !Main.ME.options.assistMode.easyTrap;
+            optionsAssistMode.easyTrap = var9;
+            return var9;
+        }, Main.ME.options.assistMode.easyTrap, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U35_SLOWER_MOBS", null), GetText.inlineL113(Lang.t, "U35_SLOWER_MOBS_DESC", null), function(): Bool {
+            var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
+            var var9: Bool = !Main.ME.options.assistMode.slowerMobs;
+            optionsAssistMode.slowerMobs = var9;
+            return var9;
+        }, Main.ME.options.assistMode.slowerMobs, this.scrollerFlow);
         var isLocked: Bool = false;
         if (pr.Game.ME != null) {
             isLocked = pr.Game.ME.lockAssistModeValues;
@@ -88,8 +118,18 @@ class AssistMode extends OptionsBase {
             super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ENEMY_HEALTH", null), function(v: Float): Void { Main.ME.options.assistMode.enemyHealth = v; }, Main.ME.options.assistMode.enemyHealth, this.scrollerFlow, true, 0.2, cast 1, null);
             super.addSliderWidget(GetText.inlineL113(Lang.t, "U29_ENEMY_DAMAGE", null), function(v: Float): Void { Main.ME.options.assistMode.enemyDamage = v; }, Main.ME.options.assistMode.enemyDamage, this.scrollerFlow, true, 0.2, cast 1, null);
         }
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U34_MIMIC_SPAWN", null), GetText.inlineL113(Lang.t, "U34_MIMIC_SPAWN_DESC", null), __anon_36495, Main.ME.options.assistMode.lockMimicSpawn, this.scrollerFlow);
-        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_CONTINUE_ENABLED", null), GetText.inlineL113(Lang.t, "U29_CONTINUE_ENABLED_DESC", null), __anon_36496, Main.ME.options.assistMode.continueEnabled, this.scrollerFlow).needResize = true;
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U34_MIMIC_SPAWN", null), GetText.inlineL113(Lang.t, "U34_MIMIC_SPAWN_DESC", null), function(): Bool {
+            var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
+            var var9: Bool = !Main.ME.options.assistMode.lockMimicSpawn;
+            optionsAssistMode.lockMimicSpawn = var9;
+            return var9;
+        }, Main.ME.options.assistMode.lockMimicSpawn, this.scrollerFlow);
+        super.addToggleWidget(GetText.inlineL113(Lang.t, "U29_CONTINUE_ENABLED", null), GetText.inlineL113(Lang.t, "U29_CONTINUE_ENABLED_DESC", null), function(): Bool {
+            var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
+            var var9: Bool = !Main.ME.options.assistMode.continueEnabled;
+            optionsAssistMode.continueEnabled = var9;
+            return var9;
+        }, Main.ME.options.assistMode.continueEnabled, this.scrollerFlow).needResize = true;
         if (Main.ME.options.assistMode.continueEnabled) {
             var var268: String = GetText.inlineL113(Lang.t, "U29_CONTINUE_COUNT", null);
             super.addListWidget(var268, null, function(v: Int): Void { Main.ME.options.assistMode.gameContinue = v; }, Main.ME.options.assistMode.gameContinue, 5, [
@@ -317,59 +357,11 @@ class AssistMode extends OptionsBase {
         super.onResize();
     }
 
-    public static function __anon_36486(): Bool {
-        var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
-        var var9: Bool = !Main.ME.options.assistMode.revealMap;
-        optionsAssistMode.revealMap = var9;
-        return var9;
-    }
 
-    public static function __anon_36487(): Bool {
-        var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
-        var var9: Bool = !Main.ME.options.assistMode.modeAuto;
-        optionsAssistMode.modeAuto = var9;
-        return var9;
-    }
 
-    public static function __anon_36488(): Bool {
-        var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
-        var var9: Bool = !Main.ME.options.assistMode.autoBreakDoors;
-        optionsAssistMode.autoBreakDoors = var9;
-        return var9;
-    }
 
-    public static function __anon_36489(): Bool {
-        var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
-        var var9: Bool = !Main.ME.options.assistMode.easyParry;
-        optionsAssistMode.easyParry = var9;
-        return var9;
-    }
 
-    public static function __anon_36490(): Bool {
-        var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
-        var var9: Bool = !Main.ME.options.assistMode.easyTrap;
-        optionsAssistMode.easyTrap = var9;
-        return var9;
-    }
 
-    public static function __anon_36491(): Bool {
-        var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
-        var var9: Bool = !Main.ME.options.assistMode.slowerMobs;
-        optionsAssistMode.slowerMobs = var9;
-        return var9;
-    }
 
-    public static function __anon_36495(): Bool {
-        var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
-        var var9: Bool = !Main.ME.options.assistMode.lockMimicSpawn;
-        optionsAssistMode.lockMimicSpawn = var9;
-        return var9;
-    }
 
-    public static function __anon_36496(): Bool {
-        var optionsAssistMode: AssistModeData = Main.ME.options.assistMode;
-        var var9: Bool = !Main.ME.options.assistMode.continueEnabled;
-        optionsAssistMode.continueEnabled = var9;
-        return var9;
-    }
 }

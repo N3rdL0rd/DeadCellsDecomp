@@ -84,7 +84,8 @@ class AlucardShield extends tool.weap.BaseShield {
                 playedAnim = true;
             }
         };
-        s.dynOnAttackAnim = __anon_36154;
+        s.dynOnAttackAnim = function(): Void {
+        };
         s.dynOnInterrupt = function(r: Float) {
         if (pr.Game.ME == null) {
             return;
@@ -337,6 +338,4 @@ class AlucardShield extends tool.weap.BaseShield {
     }
 
 
-    public static function __anon_36154(): Void {
-    }
 }

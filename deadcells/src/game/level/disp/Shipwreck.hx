@@ -1224,7 +1224,10 @@ class Shipwreck extends DynamicBiomeDisp {
             }
             isNewSize = true;
         }
-        var var28: ((Dynamic, Dynamic) -> Int) = (__anon_33293 == null ? null : __anon_33293);
+        var var28: ((Dynamic, Dynamic) -> Int) = function(a: { var frames: Array<Int>; var height: Int; var width: Int; }, b: { var frames: Array<Int>; var height: Int; var width: Int; }): Int {
+            var diff: Int = a.width * a.height - b.width * b.height;
+            return (diff > 0 ? 1 : -1);
+        };
         result.sort(var28);
         return result;
     }
@@ -1246,7 +1249,10 @@ class Shipwreck extends DynamicBiomeDisp {
             tileData.frames.push(i);
             result.push(tileData);
         }
-        var var22: ((Dynamic, Dynamic) -> Int) = (__anon_33295 == null ? null : __anon_33295);
+        var var22: ((Dynamic, Dynamic) -> Int) = function(a: { var frames: Array<Int>; var height: Int; var width: Int; }, b: { var frames: Array<Int>; var height: Int; var width: Int; }): Int {
+            var diff: Int = a.height - b.height;
+            return (diff > 0 ? 1 : -1);
+        };
         result.sort(var22);
         return result;
     }
@@ -2482,13 +2488,5 @@ class Shipwreck extends DynamicBiomeDisp {
 
 
 
-    public static function __anon_33293(a: { var frames: Array<Int>; var height: Int; var width: Int; }, b: { var frames: Array<Int>; var height: Int; var width: Int; }): Int {
-        var diff: Int = a.width * a.height - b.width * b.height;
-        return (diff > 0 ? 1 : -1);
-    }
 
-    public static function __anon_33295(a: { var frames: Array<Int>; var height: Int; var width: Int; }, b: { var frames: Array<Int>; var height: Int; var width: Int; }): Int {
-        var diff: Int = a.height - b.height;
-        return (diff > 0 ? 1 : -1);
-    }
 }

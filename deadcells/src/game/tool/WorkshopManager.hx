@@ -112,7 +112,12 @@ class WorkshopManager {
             }
         }
         Sys.println("By submitting this item, you agree to the workshop terms of service available at http://steamcommunity.com/sharedfiles/workshoplegalagreement.");
-        var path: String = this.read("Local path", def, __anon_35928);
+        var path: String = this.read("Local path", def, function(p: String): Bool {
+            if (p != null) {
+                return sys.FileSystem.exists(p);
+            }
+            return false;
+        });
         path = sys.FileSystem.absolutePath(path);
         var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
         while (true) {
@@ -392,12 +397,6 @@ class WorkshopManager {
     }
 
 
-    public static function __anon_35928(p: String): Bool {
-        if (p != null) {
-            return sys.FileSystem.exists(p);
-        }
-        return false;
-    }
 
 
 

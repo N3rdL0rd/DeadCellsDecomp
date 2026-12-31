@@ -12,8 +12,10 @@ class SocketFunctionMapping {
 
     public function changeSocket(newSocket: tool.twitch.CustomSocketConnection): Void {
         if (this.socket != null) {
-            this.socket.onMessage = __anon_36128;
-            this.socket.onError = __anon_36129;
+            this.socket.onMessage = function(_arg: String, var1: String): Void {
+            };
+            this.socket.onError = function(_arg: String, var1: String): Void {
+            };
         }
         this.socket = newSocket;
         this.socket.onMessage = this.onMessage;
@@ -37,9 +39,5 @@ class SocketFunctionMapping {
     public function onError(rawData: String, error: String): Void {
     }
 
-    public static function __anon_36128(_arg: String, var1: String): Void {
-    }
 
-    public static function __anon_36129(_arg: String, var1: String): Void {
-    }
 }

@@ -2721,7 +2721,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }, function(_setV: Dynamic): Void {
                 this.tw_roomTopLeftPointY = cast(_setV, Int);
             }, null, var62, var64, 300.0);
-            _tween.end(__anon_29505);
+            _tween.end(function(): Void {
+            });
             this.upLigamentFromSource = true;
             if (this.rightLigamentAttacked || this.leftLigamentAttacked) {
                 this.removeLigaments();
@@ -2745,7 +2746,8 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }, function(_setV: Dynamic): Void {
                 this.tw_roomTopRightPointY = cast(_setV, Int);
             }, null, var111, var113, 300.0);
-            _tween.end(__anon_29510);
+            _tween.end(function(): Void {
+            });
             this.upLigamentFromSource = true;
             if (this.rightLigamentAttacked || this.leftLigamentAttacked) {
                 this.removeLigaments();
@@ -4673,11 +4675,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         return en.mob.boss.GardenerBoss.__eclids;
     }
 
-    @:generated public static function __anon_29505(): Void {
-    }
 
-    @:generated public static function __anon_29510(): Void {
-    }
 
 
 

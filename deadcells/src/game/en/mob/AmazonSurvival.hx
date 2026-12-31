@@ -1844,11 +1844,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 if (Std.is(this.manager.activeAmazon[0].amazon, en.mob.AmazonSurvival)) {
                     gc.cm.__add(function(): Void { this.spr.get_anim().play("death", null, null); }, 0, null);
                     gc.cm.__add(function(): Void { this.startPotionAnim(); }, 0, null);
-                    gc.cm.__add(__anon_27143, 800, null);
+                    gc.cm.__add(function(): Void {
+                    }, 800, null);
                 }
             }
             gc.cm.__add(function(): Void { this.drinkPotion(); }, 0, null);
-            gc.cm.__add(__anon_27145, 400, null);
+            gc.cm.__add(function(): Void {
+            }, 400, null);
             if (this.inSecondBossFight) {
                 gc.cm.__add(function(): Void { this.inSecondBossFight = false; }, 0, null);
                 gc.cm.__add(function(): Void { this.secondBossFightPotionTaken = true; }, 0, null);
@@ -1877,9 +1879,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 }
             }
             if (this.inSecondBossFight) {
-                gc.cm.__add(__anon_27154, 500, null);
+                gc.cm.__add(function(): Void {
+                }, 500, null);
             }
-            gc.cm.__add(__anon_27155, 1000, null);
+            gc.cm.__add(function(): Void {
+            }, 1000, null);
             if (this.inFirstBossFight || this.inSecondBossFight) {
                 gc.cm.__add(function(): Void { this.endBossFight(0.1); }, 0, null);
                 if (this.manager.amazonTactic != null && this.manager.amazonTactic.cd != null && this.manager.amazonTactic.cd.fastCheck.exists(-1746927616)) {
@@ -1906,7 +1910,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     gc.cm.__add(function(): Void { this.firstBossFightPotionTaken = true; }, 0, null);
                 }
             }
-            gc.cm.__add(__anon_27165, 500, null);
+            gc.cm.__add(function(): Void {
+            }, 500, null);
             gc.cm.__add(function(): Void { this.cleanDOT(); }, 0, null);
             if (this.inFirstBossFight) {
                 gc.cm.__add(function(): Void { this.inFirstBossFight = false; }, 0, null);
@@ -1930,7 +1935,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 gc.cm.__add(function(): Void {
                     this.spr.get_anim().play("death", null, null).onEnd(() -> gc.cm.signal("deathAnim")).stopOnLastFrame();
                 }, 0, null);
-                gc.cm.__add(__anon_27180, 0, "deathAnim");
+                gc.cm.__add(function(): Void {
+                }, 0, "deathAnim");
                 gc.cm.__add(function(): Void {
                     gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
                 }, 0, null);
@@ -1940,7 +1946,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
             } else {
                 gc.cm.__add(function(): Void { this.checkForBossRushEnrage(); }, 0, null);
                 gc.cm.__add(function(): Void { this.spr.get_anim().play("death", null, null).stopOnLastFrame(); }, 0, null);
-                gc.cm.__add(__anon_27187, 1300, null);
+                gc.cm.__add(function(): Void {
+                }, 1300, null);
                 gc.cm.__add(function(): Void {
                     gc.cm.__addParallel(function(): Void { this._level.viewport.shakeS(0.1, 1.1, 3.0); }, 1600, null);
                 }, 0, null);
@@ -1948,7 +1955,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
                     gc.cm.__addParallel(function(): Void { this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/stomp_floorbreak.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null); }, 1600, null);
                 }, 0, null);
             }
-            gc.cm.__add(__anon_27192, 350, null);
+            gc.cm.__add(function(): Void {
+            }, 350, null);
             gc.cm.__add(function(): Void { this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_amazon_die.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null); }, 0, null);
             gc.cm.__add(function(): Void { this.kill(); }, 0, null);
             gc.cm.__add(function(): Void { this._level.viewport.track(this._level.game.hero, null); }, 0, null);
@@ -1997,35 +2005,19 @@ class AmazonSurvival extends en.mob.AmazonBase {
 
 
 
-    @:generated public static function __anon_27143(): Void {
-    }
-
-    @:generated public static function __anon_27145(): Void {
-    }
-
-    @:generated public static function __anon_27154(): Void {
-    }
-
-    @:generated public static function __anon_27155(): Void {
-    }
-
-    @:generated public static function __anon_27165(): Void {
-    }
 
 
 
-    @:generated public static function __anon_27180(): Void {
-    }
 
 
 
-    @:generated public static function __anon_27187(): Void {
-    }
 
 
 
-    @:generated public static function __anon_27192(): Void {
-    }
+
+
+
+
 }
 
 class AmazonSurvivalChain extends tool.Chain {

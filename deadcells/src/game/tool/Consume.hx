@@ -69,18 +69,38 @@ class Consume {
         }
         if (dir != tool.ConsumeDir.Left && dir != tool.ConsumeDir.Right) {
             if (dir == tool.ConsumeDir.Down) {
-                var var61: ((Dynamic, Dynamic) -> Int) = (__anon_34832 == null ? null : __anon_34832);
+                var var61: ((Dynamic, Dynamic) -> Int) = function(a: h2d.col.Point, b: h2d.col.Point): Int {
+                    if (a.y < b.y) {
+                        return -1;
+                    }
+                    return (b.y < a.y ? 1 : 0);
+                };
                 ppts.sort(var61);
             } else {
-                var var63: ((Dynamic, Dynamic) -> Int) = (__anon_34833 == null ? null : __anon_34833);
+                var var63: ((Dynamic, Dynamic) -> Int) = function(a: h2d.col.Point, b: h2d.col.Point): Int {
+                    if (b.y < a.y) {
+                        return -1;
+                    }
+                    return (a.y < b.y ? 1 : 0);
+                };
                 ppts.sort(var63);
             }
         } else {
             if (dir == tool.ConsumeDir.Right) {
-                var var32: ((Dynamic, Dynamic) -> Int) = (__anon_34830 == null ? null : __anon_34830);
+                var var32: ((Dynamic, Dynamic) -> Int) = function(a: h2d.col.Point, b: h2d.col.Point): Int {
+                    if (a.x < b.x) {
+                        return -1;
+                    }
+                    return (b.x < a.x ? 1 : 0);
+                };
                 ppts.sort(var32);
             } else {
-                var var58: ((Dynamic, Dynamic) -> Int) = (__anon_34831 == null ? null : __anon_34831);
+                var var58: ((Dynamic, Dynamic) -> Int) = function(a: h2d.col.Point, b: h2d.col.Point): Int {
+                    if (b.x < a.x) {
+                        return -1;
+                    }
+                    return (a.x < b.x ? 1 : 0);
+                };
                 ppts.sort(var58);
             }
         }
@@ -147,31 +167,7 @@ class Consume {
         }
     }
 
-    public static function __anon_34830(a: h2d.col.Point, b: h2d.col.Point): Int {
-        if (a.x < b.x) {
-            return -1;
-        }
-        return (b.x < a.x ? 1 : 0);
-    }
 
-    public static function __anon_34831(a: h2d.col.Point, b: h2d.col.Point): Int {
-        if (b.x < a.x) {
-            return -1;
-        }
-        return (a.x < b.x ? 1 : 0);
-    }
 
-    public static function __anon_34832(a: h2d.col.Point, b: h2d.col.Point): Int {
-        if (a.y < b.y) {
-            return -1;
-        }
-        return (b.y < a.y ? 1 : 0);
-    }
 
-    public static function __anon_34833(a: h2d.col.Point, b: h2d.col.Point): Int {
-        if (b.y < a.y) {
-            return -1;
-        }
-        return (a.y < b.y ? 1 : 0);
-    }
 }

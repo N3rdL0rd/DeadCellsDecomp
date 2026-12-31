@@ -313,7 +313,12 @@ class HeavyBow extends tool.weap.BaseBow {
             }
             return;
         };
-        var setPosFluid: ((Entity, Float, Float) -> Void) = __anon_36335;
+        var setPosFluid: ((Entity, Float, Float) -> Void) = function(e: Entity, x: Float, y: Float): Void {
+            e.cx = Std.int(x / 24.0);
+            e.cy = Std.int(y / 24.0);
+            e.xr = (x - e.cx * 24) / 24.0;
+            e.yr = (y - e.cy * 24) / 24.0;
+        };
         b.onFixedUpdate = () -> {
             var cd2: tool.Cooldown;
             var get2: tool.Cooldown.ToolCdInst;
@@ -401,11 +406,5 @@ class HeavyBow extends tool.weap.BaseBow {
 
 
 
-    public static function __anon_36335(e: Entity, x: Float, y: Float): Void {
-        e.cx = Std.int(x / 24.0);
-        e.cy = Std.int(y / 24.0);
-        e.xr = (x - e.cx * 24) / 24.0;
-        e.yr = (y - e.cy * 24) / 24.0;
-    }
 
 }

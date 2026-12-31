@@ -375,7 +375,12 @@ class CDBManager {
                     }
                 }
             }
-            sortedLines.sort(__anon_36005);
+            sortedLines.sort(function(a: { var index: Int; var sorter: haxe.Int64; }, b: { var index: Int; var sorter: haxe.Int64; }): Int {
+                if (a.sorter.high == b.sorter.high) {
+                    return Reflect.compare(a.sorter.low, b.sorter.low);
+                }
+                return Reflect.compare(a.sorter.high, b.sorter.high);
+            });
             for (i1 in 0...sortedLines.length) {
                 lines.push(lineObjs[sortedLines[i1].index]);
             }
@@ -452,12 +457,6 @@ class CDBManager {
 
 
 
-    public static function __anon_36005(a: { var index: Int; var sorter: haxe.Int64; }, b: { var index: Int; var sorter: haxe.Int64; }): Int {
-        if (a.sorter.high == b.sorter.high) {
-            return Reflect.compare(a.sorter.low, b.sorter.low);
-        }
-        return Reflect.compare(a.sorter.high, b.sorter.high);
-    }
 }
 
 class CDBSeparator {

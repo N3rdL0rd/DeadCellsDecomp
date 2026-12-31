@@ -1659,7 +1659,13 @@ class Lang {
 
     public static function sanitize(): Void {
         var var1: Array<{ var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }> = cast Lang.LANGS;
-        var var4: ((Dynamic, Dynamic) -> Int) = (__anon_8314 == null ? null : __anon_8314);
+        var var4: ((Dynamic, Dynamic) -> Int) = function(a: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }, b: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }): Int {
+            var toLowerCase2: String = a.id.toLowerCase();
+            if (b.id.toLowerCase() < toLowerCase2) {
+                return 1;
+            }
+            return (a.id.toLowerCase() == b.id.toLowerCase() ? 0 : -1);
+        };
         var1.sort(var4);
     }
 
@@ -1679,12 +1685,5 @@ class Lang {
         }
     }
 
-    public static function __anon_8314(a: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }, b: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; }): Int {
-        var toLowerCase2: String = a.id.toLowerCase();
-        if (b.id.toLowerCase() < toLowerCase2) {
-            return 1;
-        }
-        return (a.id.toLowerCase() == b.id.toLowerCase() ? 0 : -1);
-    }
 
 }
