@@ -2,7 +2,6 @@
 """Fast client for tools/score_server.py.
 
 Usage: uv run tools/score_fast.py --hl deadcells/bin/hlboot.dat [--diff] NAME...
-Without aliases, output lines match /tmp/score_one.py exactly.
 Start the server first: uv run tools/score_server.py
 """
 import argparse

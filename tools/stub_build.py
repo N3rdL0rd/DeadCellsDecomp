@@ -2,13 +2,13 @@
 """
 Build a SMALL HashLink bytecode containing one class's current source (from
 deadcells/src/...) compiled against stubs for its dependencies, so a single
-function can be scored (tools/diff_opcodes.py, /tmp/score_one.py) in seconds
-instead of waiting for a full build (~100s).
+function can be scored (tools/diff_opcodes.py, tools/score_fast.py) in seconds
+instead of waiting for a full build.
 
 Usage:
     uv run tools/stub_build.py CLASS_OR_FILE... [--out DIR] [--hl OUT.hl]
     uv run tools/stub_build.py tool.CPoint
-    uv run tools/stub_build.py en.Caltrop --out /tmp/stub-caltrop
+    uv run tools/stub_build.py en.Caltrop --out stub-caltrop
     uv run tools/stub_build.py deadcells/src/game/Fx.hx
 
 CLASS_OR_FILE may be a fully-qualified class name (`en.Caltrop`), a bare
@@ -34,7 +34,7 @@ How it works:
      GameSetup keeping the stubbed and target classes). The shim
      holds a static var of each target type: Haxe only types classes
      reachable from -main, so without a reference the target would not be
-     compiled at all. Compile through tools/haxe_guard.sh.
+     compiled at all.
   5. If compilation fails with "Class not found" errors (dependencies the
      heuristic missed, e.g. types only referenced from stub signatures),
      stub those types too and retry (up to --max-iterations rounds).
@@ -43,10 +43,8 @@ How it works:
 
 Prints the resulting .hl path, its size, and the compile time.
 
-Environment: haxe must be on PATH with HAXE_STD_PATH/HAXELIB_PATH set for
-the 4.0.5 toolchain, exactly as for a full build (see tools/haxe_guard.sh
-usage in docs/notes.md). If HAXELIB_PATH is unset but the repo-local
-.haxe405-libs/haxelib exists, it is used.
+Uses the compiler and libraries installed by tools/setup_haxe405_libs.sh when
+present, otherwise `haxe` from PATH.
 
 Limitations:
   * Dependency discovery is a regex heuristic: import lines, dotted paths
@@ -102,7 +100,7 @@ SRC_ROOTS = [GAME_SRC]
 SUPPORT_SRC = ROOT / "deadcells" / "src" / "support"
 BASE_HXML = ROOT / "deadcells" / "_base_no_main.hxml"
 DEFAULT_ORIGINAL = ROOT / "hlboot.dat"
-HAXE_GUARD = ROOT / "tools" / "haxe_guard.sh"
+HAXE = ROOT / ".haxe-4.0.5" / "haxe"
 
 # Packages provided by the Haxe stdlib / the libraries, and the modules of
 # deadcells/src/support. Types under these are never stubbed unless the repo
@@ -930,7 +928,7 @@ class Builder:
         local_lib = ROOT / ".haxe405-libs" / "haxelib"
         if "HAXELIB_PATH" not in env and local_lib.is_dir():
             env["HAXELIB_PATH"] = str(local_lib)
-        cmd = ["bash", str(HAXE_GUARD), "haxe", "build.hxml"]
+        cmd = [str(HAXE) if HAXE.exists() else "haxe", "build.hxml"]
         t0 = time.monotonic()
         try:
             r = subprocess.run(cmd, cwd=self.proj, env=env, capture_output=True,

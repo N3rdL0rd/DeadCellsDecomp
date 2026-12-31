@@ -342,7 +342,7 @@ PAGE = """<!doctype html>
     snapshot <strong>__COMMIT__</strong>__DIRTY__<br><time>__TIMESTAMP__</time><br>__SITE_LINK__
   </div>
 </header>
-<p class="lede">__LEDE__ Scores cover only game classes under <code>deadcells/src/game</code>; libraries and the Haxe, HashLink, and SDL standard libraries are excluded.</p>
+<p class="lede">__LEDE__ Scores cover only game classes under <code>deadcells/src/game</code>; libraries are excluded.</p>
 
 <section class="overview" aria-label="Current match overview">
   <div class="overview-top">

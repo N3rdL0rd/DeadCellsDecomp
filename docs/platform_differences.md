@@ -33,10 +33,10 @@ differ.
   the `discord.update_state` native; Linux has an empty body.
 - **Options UI**: `ui.Options.showVideo`, `showGP`, `apply` differ (the video
   menu has an extra platform-specific radio widget).
-- **Cooldown key hashes**: `level.lore.*.postUpdate`, `en.deco.HLDAltar.*`,
-  `en.$GuacameleeChicken.__constructor__` differ only by an `Int` constant
-  (e.g. `849346560` vs `843055104`). The keys are compile-time values that vary
-  per build, not platform behaviour.
+- **Cooldown keys**: `level.lore.*.postUpdate`, `en.deco.HLDAltar.*`,
+  `en.$GuacameleeChicken.__constructor__` differ only by an `Int` constant. A
+  cooldown's key is the position of its name in the `@indexes` list of
+  `tool.Cooldown`, and the Windows list is in a different order.
 
 Code that looks platform-specific but is **identical** on both platforms:
 `Main.openUrlInBrowser`, the `Boot` startup/path code, and
@@ -58,7 +58,7 @@ cd deadcells && haxe build.windows.hxml     # -D deadcells_windows, writes bin/w
 ```
 
 `-D deadcells_windows` enables the Windows-only code (Razer Chroma, Discord Rich
-Presence, and the Windows cooldown key order), with Windows-only classes under
+Presence, and the Windows cooldown name order), with Windows-only classes under
 `deadcells/src/windows`. The default build never sees these. The OpenGL build
 targets the SDL/OpenGL stack, so it corresponds to `deadcells_gl.exe`, not the
 DirectX `deadcells.exe`.

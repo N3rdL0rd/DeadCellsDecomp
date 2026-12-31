@@ -17,8 +17,8 @@ differences that aren't real mismatches.
 Usage:
     uv run tools/diff_opcodes.py                       # summary table
     uv run tools/diff_opcodes.py --game-only           # only game packages/classes
-    uv run tools/diff_opcodes.py --function Boot.main  # opcode diff + signature verdict
-    uv run tools/diff_opcodes.py --function Boot.main --explain  # canonical form diff
+    uv run tools/diff_opcodes.py --function '$Boot.main'  # opcode diff + signature verdict
+    uv run tools/diff_opcodes.py --function '$Boot.main' --explain  # canonical form diff
     uv run tools/diff_opcodes.py --json out.json       # machine-readable dump
     uv run tools/diff_opcodes.py --no-equivalence      # fast opcode-only pass
     uv run tools/diff_opcodes.py --relaxed             # ignore throwing checks in signatures

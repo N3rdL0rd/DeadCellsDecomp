@@ -30,8 +30,8 @@ Compares all functions or only game functions and prints a summary.
 
 ```bash
 uv run tools/diff_opcodes.py --game-only
-uv run tools/diff_opcodes.py --function Boot.main
-uv run tools/diff_opcodes.py --function Boot.main --explain
+uv run tools/diff_opcodes.py --function '$Boot.main'
+uv run tools/diff_opcodes.py --function '$Boot.main' --explain
 uv run tools/diff_opcodes.py --game-only --json report.json
 ```
 
@@ -41,8 +41,8 @@ Options:
 - `--no-equivalence` skips behavioural signature checks.
 - `--relaxed` ignores checks that can throw. Do not use it to establish a strict match.
 - `--jobs N` controls worker processes for signature checks. The default is 4
-  (override with `DIFF_OPCODES_JOBS`); full-project comparisons are serialised
-  across processes with a lock so concurrent reports cannot exhaust memory.
+  (override with `DIFF_OPCODES_JOBS`); only one full-project
+  comparison runs at a time.
 
 ### Repeated scoring with `tools/score_server.py`
 
@@ -63,7 +63,7 @@ uv run tools/score_fast.py --hl deadcells/bin/hlboot.dat --diff Power.onEnd
 
 `--hl` selects the recompiled image. Output has the form `name: pct VERDICT (orig vs recomp ops)`. Absent functions report `MISSING IN ORIGINAL` or `MISSING IN RECOMPILED`.
 
-A small `.hl` built by `tools/stub_build.py` omits classes outside its target set. Their functions appear as missing. Use a full build to check missing functions, field and method order, changes to shared signatures, and overall progress.
+`tools/stub_build.py en.Caltrop` compiles one class against stubs of its dependencies, which is faster than a full build. The resulting `.hl` omits classes outside its target set. Their functions appear as missing. Use a full build to check missing functions, field and method order, changes to shared signatures, and overall progress.
 
 The server caches up to four recompiled images. Use `--max-gb` to limit its address space (default 40 GB, `0` disables the limit). If a request exceeds the limit, the server returns an error.
 
@@ -87,7 +87,7 @@ The report is filterable by function name and status. Each entry shows the raw o
 
 ### `tools/build_site.py`
 
-Install [the CI scorer](gettingstarted.md#reports) for both HTML reports. To generate the [Linux](progress/index.html) or [Windows](progress/windows/index.html) progress page, run the command for the corresponding build:
+Install [the CI scorer](gettingstarted.md#reports) for both HTML reports. To generate the [Linux](https://n3rdl0rd.github.io/DeadCellsDecomp/) or [Windows](https://n3rdl0rd.github.io/DeadCellsDecomp/windows/) progress page, run the command for the corresponding build:
 
 ```bash
 uv run tools/build_site.py

@@ -22,7 +22,7 @@ If a call passes `0.0` or `True` where the original passes `Null`, check the par
 
 A name such as `libs._AsyncHttp.AsyncHttpWorker` identifies a private type inside a module. Declaring it in a separate file produces `libs.AsyncHttpWorker` instead. Put the private type in its original module. Keep secondary types accessible when other modules refer to them by a qualified name such as `Data.X`.
 
-When importing generated source, avoid duplicating `cdb`, `hscript`, or `steam` types supplied by [linked libraries](notes.md#compile-time-layout). Check nested types against their module paths and use a consistent name for each schema field across generated types.
+Nested types that [linked libraries](notes.md#compile-time-layout) supply, such as those of `cdb`, `hscript`, and `steam`, must be referred to by their module paths.
 
 ## Arrays
 
@@ -30,15 +30,15 @@ When importing generated source, avoid duplicating `cdb`, `hscript`, or `steam` 
 
 ## Closures and callbacks
 
-Compare the closure body, captured receiver, and construction sequence. Generated names such as `__anon_9820` and `<none>` alone do not tell you whether two closures behave alike.
+Compare the closure body, captured receiver, and construction sequence. Generated names such as `__anon_9820` and `<none>` in a diff do not tell you whether two closures behave alike.
 
-- If a bound helper constructs `__ClosureCtx_*` with `MakeEnum` instead of `EnumAlloc` and `SetEnumField`, reconstruct the lambda and remove the synthetic enum and helper. Preview multi-capture conversions with `tools/convert_bind.py --root <dir> --dry-run` before applying them.
+- Write closures as lambdas or `f.bind(a, b)`. The compiler creates the capture context itself.
 - If an instance closure adds `JNotNull`, `Null`, and `JAlways`, check whether an intermediate nullable closure can be replaced by a method reference or lambda.
-- If a `Void` callback returns an expression with a value, Haxe can wrap it in another `InstanceClosure`. `tools/fix_dyn_callbacks.py` replaces `obj.dynOnX = (args) -> expr;` with `obj.dynOnX = function(args): Void { expr; };`.
+- If a `Void` callback returns an expression with a value, Haxe can wrap it in another `InstanceClosure`. Use `function(args): Void { expr; }` instead of `(args) -> expr`.
 
 ## Evaluation order and null checks
 
-Moving a `NullCheck` across a call can change which effects occur before an exception. Preserve the order by storing a field access in a local variable or inlining a temporary. For example, some audio calls evaluate the receiver first, then call `hxd.Res.get_loader()`, then check both values before `loadCache(...)`.
+Moving a `NullCheck` across a call can change which effects occur before an exception. Preserve the order by storing a field access in a local variable or inlining a temporary. For example, an `hxd.Res` accessor passed to a method evaluates the receiver first, then the resource loader, then checks both before loading.
 
 Haxe 4.0.5 folds away `if (null != null)`. To preserve a guard present in the original, use a typed variable: `var x: T = null; if (x != null) ...`.
 
@@ -47,5 +47,5 @@ Haxe 4.0.5 folds away `if (null != null)`. To preserve a guard present in the or
 - **Type checks:** `Std.is(x, T)` can emit a call to `Std.is` where the original calls `hl.BaseType.check(T, x)` directly. `(cast T : hl.BaseType).check(x)` introduces an extra `NullCheck`.
 - **Unsigned conversion:** If colour-channel arithmetic emits `ToSFloat` instead of `ToUFloat`, check the `UInt` type and the shape of the expression being converted.
 - **Compound assignment:** `this.f op= expr` can emit `Field` and `SetField` on `r0` where an explicit temporary produces `GetThis` and `SetThis`.
-- **Cooldown comparisons:** `tools/fix_cooldown_polarity.py` rewrites `x >= inst.frames || !false` as `!(x < inst.frames) || !false` to produce `JNotLt`, `Bool False`, and `JTrue`.
+- **Cooldown comparisons:** `x >= inst.frames || !false` and `!(x < inst.frames) || !false` compile to different jumps. The second produces `JNotLt`, `Bool False`, and `JTrue`.
 - **hxbit readers and writers:** Readers use `input.get(inPos++)`. Haxe rejects the corresponding `@:privateAccess` increment in `out.b[out.pos++]`; keep the expanded assignment on the write side.

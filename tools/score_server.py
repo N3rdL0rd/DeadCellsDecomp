@@ -101,8 +101,8 @@ class Scorer:
         hit = self._lookup(key)
         if hit is not None:
             return hit
-        # One load at a time. A full image is ~1.7 GB resident and a load peaks above that, so a client
-        # per agent all scoring a fresh build at once would multiply it; queueing bounds the peak, and
+        # One load at a time. A full image is ~1.7 GB resident and a load peaks above that, so several
+        # clients scoring a fresh build at once would multiply it; queueing bounds the peak, and
         # the re-check lets clients asking for the same image share a single load.
         with self._load_lock:
             hit = self._lookup(key)

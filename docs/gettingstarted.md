@@ -38,14 +38,14 @@ The build does not need the game's assets. `hxd.Res` accessors such as `hxd.Res.
 ```bash
 (cd deadcells && haxe build.opengl.hxml)
 uv run tools/diff_opcodes.py --game-only
-uv run tools/diff_opcodes.py --function Boot.main
+uv run tools/diff_opcodes.py --function '$Boot.main'
 ```
 
 ### Windows OpenGL
 
 ```bash
 (cd deadcells && haxe build.windows.hxml)
-uv run tools/diff_opcodes.py --original hlboot-windows.dat --recompiled deadcells/bin/windows/hlboot.dat --function Boot.main
+uv run tools/diff_opcodes.py --original hlboot-windows.dat --recompiled deadcells/bin/windows/hlboot.dat --function '$Boot.main'
 ```
 
 ### Reports
@@ -53,7 +53,7 @@ uv run tools/diff_opcodes.py --original hlboot-windows.dat --recompiled deadcell
 These commands use the Linux images by default:
 
 - `uv run tools/diff_report.py --game-only --output function-diffs.html` writes a standalone HTML page with opcode diffs for every function that is not byte-identical.
-- `uv run tools/build_site.py` refreshes the [progress page](progress/index.html) and appends a snapshot to `docs/progress/history.json`.
+- `uv run tools/build_site.py` writes the [progress page](https://n3rdl0rd.github.io/DeadCellsDecomp/) to `docs/progress/index.html` and appends a snapshot to `docs/progress/history.json`.
 - `uv run tools/diff_opcodes.py --function Class.method --explain` shows both the opcode diff and the canonical crashlink equivalence forms.
 
 `diff_opcodes.py` uses crashlink. The HTML reports use `hlbc-score`, the Rust scorer used by CI. To install it, set `HLBC_REV` to the revision in [the build workflow](../.github/workflows/build.yml) and run:

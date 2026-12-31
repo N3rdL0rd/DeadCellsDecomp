@@ -10,7 +10,7 @@ The project is a work in progress. The source builds HashLink bytecode images fo
 - **Game code (Windows):** all but a handful of compared functions are equivalent.
 - **Libraries:** the game links the upstream libraries at the versions it was built with. A few of their functions do not match the original.
 
-Many equivalent functions are not yet byte-matching, and making them so is ongoing work. The [Linux](docs/progress/index.html) and [Windows](docs/progress/windows/index.html) progress pages show current counts and per-class scores for game code.
+Many equivalent functions are not yet byte-matching, and making them so is ongoing work. The [Linux](https://n3rdl0rd.github.io/DeadCellsDecomp/) and [Windows](https://n3rdl0rd.github.io/DeadCellsDecomp/windows/) progress pages show current counts and per-class scores for game code.
 
 ## Structure
 
@@ -19,9 +19,9 @@ Many equivalent functions are not yet byte-matching, and making them so is ongoi
 - `deadcells/build.opengl.hxml` - Linux OpenGL build.
 - `deadcells/build.windows.hxml` - Windows OpenGL build. See [platform differences](docs/platform_differences.md).
 - `deadcells/build.directx.hxml` - Experimental DirectX target.
-- `tools` - Matching, diff reporting, progress site generation, decompilation automation, and library setup scripts.
+- `tools` - Library setup, running the game, bytecode matching, diff reports, and the progress site.
 - `patches` - Patches for the upstream libraries that need them to build with Haxe 4.0.5.
-- `docs` - Contributor guides, notes, and generated progress reports.
+- `docs` - Guides, notes, and the progress history.
 
 ## Building and matching
 
@@ -45,5 +45,5 @@ This educational project decompiles copyrighted software and has no open-source 
 ## Credits
 
 - Sébastien Bénard's GameBase, which is used as a starting point for the layout of the decompilation.
-- Guillaume Anthouard (Gui-Yom)'s hlbc, an earlier tool used in this project.
+- Guillaume Anthouard (Gui-Yom)'s [hlbc](https://github.com/Gui-Yom/hlbc), whose [fork](https://github.com/N3rdL0rd/hlbc) scores the progress reports.
 - [crashlink](https://github.com/N3rdL0rd/crashlink), used for bytecode inspection, decompilation, and behavioural equivalence signatures.

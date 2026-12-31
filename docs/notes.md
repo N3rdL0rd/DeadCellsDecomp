@@ -57,7 +57,9 @@ The game code is kept in its pre-macro form: `@:s` fields for hxbit, HXSL blocks
 ## Source conventions
 
 - Where the original inlined a small function, call it: `item.getItemData()` and `item.getKindId()` rather than the expanded lookup.
-- Local variable names come from the original bytecode's debug information where it has them. The others are descriptive names chosen for this project.
+- Local variable names found in the original bytecode's debug information are the developers' own. Keep them, even where they are generic.
+- Cooldowns are written by name: `cd.setS("name", seconds, onlyIfLonger)`, `cd.has("name")`. A new name goes at the end of the `@indexes` list of the `Cooldown` class.
+- Tweens use `tw.createMs(target, from > to, type, ms)` and `createS`, and cinematics use `cm.create({ ... })`.
 
 ### Motion Twin's `libs` package
 
@@ -73,4 +75,4 @@ Dead Cells has its own copy of Motion Twin's `mt` helper library under the `libs
 
 To change one of these files, edit the upstream code in place and check the build with `tools/check.py`.
 
-The rest of `libs` has no matching public source: `AsyncHttp`, `GitVersion`, `HttpError`, `RandMap`, `StdUtils`, `VarSecure`, `data/{GetAudio,SoundType}`, `graph`, `signals`, `tilemap`, `misc` helpers not listed above, and the Heaps helpers in `heaps/` not listed above. `heaps/GamePad` and `signals` share names with classes in Motion Twin's archives, but their code differs. `tiled/` does not match the common Haxe Tiled libraries.
+The rest of `libs` has no matching public source: `AsyncHttp`, `GitVersion`, `HttpError`, `RandMap`, `StdUtils`, `VarSecure`, `data/{GetAudio,SoundType}`, `graph`, `signals`, `tilemap`, `misc` helpers not listed above, and the Heaps helpers in `heaps/` not listed above.

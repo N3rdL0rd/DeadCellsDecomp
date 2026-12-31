@@ -1,3 +1,0 @@
-# Install and patch the upstream libraries for Haxe 4.0.5.
-# Run from the repository root: bash tools/setup_haxe405_libs.sh
---cmd bash ../tools/setup_haxe405_libs.sh
