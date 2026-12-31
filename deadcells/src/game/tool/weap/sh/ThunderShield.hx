@@ -99,33 +99,33 @@ class ThunderShield extends tool.weap.BaseShield {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var tr0_var361_2: Bool;
-            if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this.owner)) {
+            if (e.life > 0 && !e.destroyed && e.canBeHitBy(this.owner)) {
                 var owner4: en.Hero = this.owner;
                 var tr0_rtLimit0:Null<Int> = null;
                 var tr0_rtOwner0:Entity = owner4;
                 var tr0_var13: Bool;
-                if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     var tr0_var9: level.LevelMap;
                     if (owner4._level == null) {
                         tr0_var9 = null;
                     } else {
                         tr0_var9 = owner4._level.map;
                     }
-                    var tr0_eCx: Int = e1.cx;
-                    var tr0_eCy: Int = e1.cy;
+                    var tr0_eCx: Int = e.cx;
+                    var tr0_eCy: Int = e.cy;
                     tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                 } else {
                     tr0_var13 = false;
                 }
                 if (tr0_var13) {
-                    tr0_var361_2 = tr0_rtOwner0.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tr0_rtOwner0.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    tr0_var361_2 = tr0_rtOwner0.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || tr0_rtOwner0.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var tr0_var95: Int = Std.int((owner4.cx + owner4.xr) * 24.0 / 24.0);
                     var tr0_var106: Int = Std.int(((owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5) / 24.0);
-                    var tr0_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                    var tr0_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                    var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (tr0_rtLimit0 != null) {
                         var tr0_var127: Int = tr0_var95;
                         var tr0_var29: Int = tr0_var106;
@@ -485,19 +485,19 @@ class ThunderShield extends tool.weap.BaseShield {
                 tr0_var361_2 = false;
             }
             var flag2: Bool;
-            if (tr0_var361_2 && Std.is(e1, en.Mob)) {
+            if (tr0_var361_2 && Std.is(e, en.Mob)) {
                 var owner5: en.Hero = this.owner;
                 var value3: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value3 = 99999.0;
                 } else {
                     var value4: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value4 = 99999.0;
                     } else {
                         var rpHalf = 0.020833333333333332;
-                        var rpDX = (owner5.cx + owner5.xr) - (e1.cx + e1.xr);
-                        var rpDY = (owner5.cy + owner5.yr - rpHalf * owner5.hei) - (e1.cy + e1.yr - rpHalf * e1.hei);
+                        var rpDX = (owner5.cx + owner5.xr) - (e.cx + e.xr);
+                        var rpDY = (owner5.cy + owner5.yr - rpHalf * owner5.hei) - (e.cy + e.yr - rpHalf * e.hei);
                         value4 = rpDX * rpDX + rpDY * rpDY;
                     }
                     value3 = Math.sqrt(value4);
@@ -509,7 +509,7 @@ class ThunderShield extends tool.weap.BaseShield {
             var flag3: Bool;
             if (flag2) {
                 if (!discharge) {
-                    flag3 = !e1.cd._hasSetF(1472200704, cast(this.itemInf.props.tick, Float) * e1.cd.baseFps, false);
+                    flag3 = !e.cd._hasSetF(1472200704, cast(this.itemInf.props.tick, Float) * e.cd.baseFps, false);
                 } else {
                     flag3 = true;
                 }
@@ -593,11 +593,11 @@ class ThunderShield extends tool.weap.BaseShield {
                 a.dmgType = propsDp;
                 var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
                 a.breachBonus = curSkillInf.breachBonus;
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e);
                 var isSuccess: Bool = a.isSuccess();
                 if (isSuccess && discharge) {
-                    e1.setAffectS(8, cast(this.itemInf.props.duration2, Float));
-                    e1.setAffectS(91, (3:Int), Const.scaleHeroValueToTier(this.itemInf.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
+                    e.setAffectS(8, cast(this.itemInf.props.duration2, Float));
+                    e.setAffectS(91, (3:Int), Const.scaleHeroValueToTier(this.itemInf.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
                 }
                 var i: Int = 0;
                 var n: Int = (discharge ? 3 : 1);
@@ -607,7 +607,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     var owner7 = this.owner;
                     var value6 = (owner7.cx + owner7.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1);
                     var owner3: en.Hero = this.owner;
-                    fx2.shieldLightningBolt(value6, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), (e1.cx + e1.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), 0.0, (discharge ? 15613457 : 7569860), (discharge ? 16760576 : 4478114), true);
+                    fx2.shieldLightningBolt(value6, (owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), (e.cx + e.xr) * 24.0 + Math.random() * 10.0 * (Std.random(2) * 2 - 1), (e.cy + e.yr) * 24.0 - e.hei * 0.5 + Math.random() * 20.0 * (Std.random(2) * 2 - 1), 0.0, (discharge ? 15613457 : 7569860), (discharge ? 16760576 : 4478114), true);
                 }
             }
         }
@@ -742,14 +742,14 @@ class ThunderShield extends tool.weap.BaseShield {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var flag: Bool;
-                if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this.owner)) {
+                if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this.owner)) {
                     var hitArea: tool.Area;
                     hitArea = this.hitArea;
-                    if (e1.life > 0 && !e1.destroyed) {
-                        if (e1.useRectHitbox) {
+                    if (e2.life > 0 && !e2.destroyed) {
+                        if (e2.useRectHitbox) {
                             if (hitArea.isCircle) {
                                 var value: Float;
                                 if (hitArea.relativeTo == null) {
@@ -770,17 +770,17 @@ class ThunderShield extends tool.weap.BaseShield {
                                     value = value2 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx: Int;
-                                e1Cx = e1.cx;
+                                e1Cx = e2.cx;
                                 var e1Cx2: Float;
-                                e1Cx2 = e1.cx;
+                                e1Cx2 = e2.cx;
                                 var e1Xr: Float;
-                                e1Xr = e1.xr;
+                                e1Xr = e2.xr;
                                 var value3: Float;
-                                value3 = (e1Cx2 + e1.xr) * 24.0;
+                                value3 = (e1Cx2 + e2.xr) * 24.0;
                                 var e1Radius: Float;
-                                e1Radius = e1.radius;
+                                e1Radius = e2.radius;
                                 var value4: Float;
-                                value4 = value3 - e1.radius;
+                                value4 = value3 - e2.radius;
                                 var widPx2: Float;
                                 widPx2 = hitArea.widPx;
                                 var flag2: Bool;
@@ -804,17 +804,17 @@ class ThunderShield extends tool.weap.BaseShield {
                                         value5 = value6 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     var e1Cx3: Int;
-                                    e1Cx3 = e1.cx;
+                                    e1Cx3 = e2.cx;
                                     var e1Cx4: Float;
-                                    e1Cx4 = e1.cx;
+                                    e1Cx4 = e2.cx;
                                     var e1Xr2: Float;
-                                    e1Xr2 = e1.xr;
+                                    e1Xr2 = e2.xr;
                                     var value7: Float;
-                                    value7 = (e1Cx4 + e1.xr) * 24.0;
+                                    value7 = (e1Cx4 + e2.xr) * 24.0;
                                     var e1Radius2: Float;
-                                    e1Radius2 = e1.radius;
+                                    e1Radius2 = e2.radius;
                                     var value8: Float;
-                                    value8 = value7 + e1.radius;
+                                    value8 = value7 + e2.radius;
                                     var widPx3: Float;
                                     widPx3 = hitArea.widPx;
                                     flag2 = value5 < value8 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -860,21 +860,21 @@ class ThunderShield extends tool.weap.BaseShield {
                                         }
                                     }
                                     var e1Cy: Int;
-                                    e1Cy = e1.cy;
+                                    e1Cy = e2.cy;
                                     var e1Cy2: Float;
-                                    e1Cy2 = e1.cy;
+                                    e1Cy2 = e2.cy;
                                     var e1Yr: Float;
-                                    e1Yr = e1.yr;
+                                    e1Yr = e2.yr;
                                     var value12: Float;
-                                    value12 = (e1Cy2 + e1.yr) * 24.0;
+                                    value12 = (e1Cy2 + e2.yr) * 24.0;
                                     var e1Hei: Float;
-                                    e1Hei = e1.hei;
+                                    e1Hei = e2.hei;
                                     var value13: Float;
-                                    value13 = value12 - e1.hei * 0.5;
+                                    value13 = value12 - e2.hei * 0.5;
                                     var e1Hei2: Float;
-                                    e1Hei2 = e1.hei;
+                                    e1Hei2 = e2.hei;
                                     var value14: Float;
-                                    value14 = value13 - e1.hei * 0.5;
+                                    value14 = value13 - e2.hei * 0.5;
                                     var widPx4: Float;
                                     widPx4 = hitArea.widPx;
                                     flag3 = value9 >= value14 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -919,21 +919,21 @@ class ThunderShield extends tool.weap.BaseShield {
                                         }
                                     }
                                     var e1Cy3: Int;
-                                    e1Cy3 = e1.cy;
+                                    e1Cy3 = e2.cy;
                                     var e1Cy4: Float;
-                                    e1Cy4 = e1.cy;
+                                    e1Cy4 = e2.cy;
                                     var e1Yr2: Float;
-                                    e1Yr2 = e1.yr;
+                                    e1Yr2 = e2.yr;
                                     var value18: Float;
-                                    value18 = (e1Cy4 + e1.yr) * 24.0;
+                                    value18 = (e1Cy4 + e2.yr) * 24.0;
                                     var e1Hei3: Float;
-                                    e1Hei3 = e1.hei;
+                                    e1Hei3 = e2.hei;
                                     var value19: Float;
-                                    value19 = value18 - e1.hei * 0.5;
+                                    value19 = value18 - e2.hei * 0.5;
                                     var e1Hei4: Float;
-                                    e1Hei4 = e1.hei;
+                                    e1Hei4 = e2.hei;
                                     var value20: Float;
-                                    value20 = value19 + e1.hei * 0.5;
+                                    value20 = value19 + e2.hei * 0.5;
                                     var widPx5: Float;
                                     widPx5 = hitArea.widPx;
                                     flag = value15 < value20 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -960,17 +960,17 @@ class ThunderShield extends tool.weap.BaseShield {
                                     value21 = value22 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx5: Int;
-                                e1Cx5 = e1.cx;
+                                e1Cx5 = e2.cx;
                                 var e1Cx6: Float;
-                                e1Cx6 = e1.cx;
+                                e1Cx6 = e2.cx;
                                 var e1Xr3: Float;
-                                e1Xr3 = e1.xr;
+                                e1Xr3 = e2.xr;
                                 var value23: Float;
-                                value23 = (e1Cx6 + e1.xr) * 24.0;
+                                value23 = (e1Cx6 + e2.xr) * 24.0;
                                 var e1Radius3: Float;
-                                e1Radius3 = e1.radius;
+                                e1Radius3 = e2.radius;
                                 var value24: Float;
-                                value24 = value23 - e1.radius;
+                                value24 = value23 - e2.radius;
                                 var widPx6: Float;
                                 widPx6 = hitArea.widPx;
                                 var flag4: Bool;
@@ -994,17 +994,17 @@ class ThunderShield extends tool.weap.BaseShield {
                                         value25 = value26 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     var e1Cx7: Int;
-                                    e1Cx7 = e1.cx;
+                                    e1Cx7 = e2.cx;
                                     var e1Cx8: Float;
-                                    e1Cx8 = e1.cx;
+                                    e1Cx8 = e2.cx;
                                     var e1Xr4: Float;
-                                    e1Xr4 = e1.xr;
+                                    e1Xr4 = e2.xr;
                                     var value27: Float;
-                                    value27 = (e1Cx8 + e1.xr) * 24.0;
+                                    value27 = (e1Cx8 + e2.xr) * 24.0;
                                     var e1Radius4: Float;
-                                    e1Radius4 = e1.radius;
+                                    e1Radius4 = e2.radius;
                                     var value28: Float;
-                                    value28 = value27 + e1.radius;
+                                    value28 = value27 + e2.radius;
                                     var widPx7: Float;
                                     widPx7 = hitArea.widPx;
                                     flag4 = value25 < value28 + hitArea.widPx * 0.5;
@@ -1050,21 +1050,21 @@ class ThunderShield extends tool.weap.BaseShield {
                                         }
                                     }
                                     var e1Cy5: Int;
-                                    e1Cy5 = e1.cy;
+                                    e1Cy5 = e2.cy;
                                     var e1Cy6: Float;
-                                    e1Cy6 = e1.cy;
+                                    e1Cy6 = e2.cy;
                                     var e1Yr3: Float;
-                                    e1Yr3 = e1.yr;
+                                    e1Yr3 = e2.yr;
                                     var value32: Float;
-                                    value32 = (e1Cy6 + e1.yr) * 24.0;
+                                    value32 = (e1Cy6 + e2.yr) * 24.0;
                                     var e1Hei5: Float;
-                                    e1Hei5 = e1.hei;
+                                    e1Hei5 = e2.hei;
                                     var value33: Float;
-                                    value33 = value32 - e1.hei * 0.5;
+                                    value33 = value32 - e2.hei * 0.5;
                                     var e1Hei6: Float;
-                                    e1Hei6 = e1.hei;
+                                    e1Hei6 = e2.hei;
                                     var value34: Float;
-                                    value34 = value33 - e1.hei * 0.5;
+                                    value34 = value33 - e2.hei * 0.5;
                                     var heiPx2: Float;
                                     heiPx2 = hitArea.heiPx;
                                     flag5 = value29 >= value34 - hitArea.heiPx * 0.5;
@@ -1109,21 +1109,21 @@ class ThunderShield extends tool.weap.BaseShield {
                                         }
                                     }
                                     var e1Cy7: Int;
-                                    e1Cy7 = e1.cy;
+                                    e1Cy7 = e2.cy;
                                     var e1Cy8: Float;
-                                    e1Cy8 = e1.cy;
+                                    e1Cy8 = e2.cy;
                                     var e1Yr4: Float;
-                                    e1Yr4 = e1.yr;
+                                    e1Yr4 = e2.yr;
                                     var value38: Float;
-                                    value38 = (e1Cy8 + e1.yr) * 24.0;
+                                    value38 = (e1Cy8 + e2.yr) * 24.0;
                                     var e1Hei7: Float;
-                                    e1Hei7 = e1.hei;
+                                    e1Hei7 = e2.hei;
                                     var value39: Float;
-                                    value39 = value38 - e1.hei * 0.5;
+                                    value39 = value38 - e2.hei * 0.5;
                                     var e1Hei8: Float;
-                                    e1Hei8 = e1.hei;
+                                    e1Hei8 = e2.hei;
                                     var value40: Float;
-                                    value40 = value39 + e1.hei * 0.5;
+                                    value40 = value39 + e2.hei * 0.5;
                                     var heiPx3: Float;
                                     heiPx3 = hitArea.heiPx;
                                     flag = value35 < value40 + hitArea.heiPx * 0.5;
@@ -1188,40 +1188,40 @@ class ThunderShield extends tool.weap.BaseShield {
                                     }
                                 }
                                 var e1Cx9: Int;
-                                e1Cx9 = e1.cx;
+                                e1Cx9 = e2.cx;
                                 var e1Cx10: Float;
-                                e1Cx10 = e1.cx;
+                                e1Cx10 = e2.cx;
                                 var e1Xr5: Float;
-                                e1Xr5 = e1.xr;
+                                e1Xr5 = e2.xr;
                                 var value46: Float;
-                                value46 = (e1Cx10 + e1.xr) * 24.0;
+                                value46 = (e1Cx10 + e2.xr) * 24.0;
                                 var e1Cy9: Int;
-                                e1Cy9 = e1.cy;
+                                e1Cy9 = e2.cy;
                                 var e1Cy10: Float;
-                                e1Cy10 = e1.cy;
+                                e1Cy10 = e2.cy;
                                 var e1Yr5: Float;
-                                e1Yr5 = e1.yr;
+                                e1Yr5 = e2.yr;
                                 var value47: Float;
-                                value47 = (e1Cy10 + e1.yr) * 24.0;
+                                value47 = (e1Cy10 + e2.yr) * 24.0;
                                 var e1Hei9: Float;
-                                e1Hei9 = e1.hei;
+                                e1Hei9 = e2.hei;
                                 var value48: Float;
-                                value48 = value47 - e1.hei * 0.5;
+                                value48 = value47 - e2.hei * 0.5;
                                 var widPx8: Float;
                                 widPx8 = hitArea.widPx;
                                 var value49: Float;
                                 value49 = hitArea.widPx / 24.0 * 24.0 * 0.5;
                                 var e1Radius5: Float;
-                                e1Radius5 = e1.radius;
+                                e1Radius5 = e2.radius;
                                 var value50: Float;
-                                value50 = value49 + e1.radius;
+                                value50 = value49 + e2.radius;
                                 var widPx9: Float;
                                 widPx9 = hitArea.widPx;
                                 var value51: Float;
                                 value51 = hitArea.widPx / 24.0;
                                 var e1Radius6: Float;
-                                e1Radius6 = e1.radius;
-                                flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e1.radius);
+                                e1Radius6 = e2.radius;
+                                flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value52: Float;
                                 if (hitArea.relativeTo == null) {
@@ -1242,21 +1242,21 @@ class ThunderShield extends tool.weap.BaseShield {
                                     value52 = value53 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx11: Int;
-                                e1Cx11 = e1.cx;
+                                e1Cx11 = e2.cx;
                                 var e1Cx12: Float;
-                                e1Cx12 = e1.cx;
+                                e1Cx12 = e2.cx;
                                 var e1Xr6: Float;
-                                e1Xr6 = e1.xr;
+                                e1Xr6 = e2.xr;
                                 var value54: Float;
-                                value54 = (e1Cx12 + e1.xr) * 24.0;
+                                value54 = (e1Cx12 + e2.xr) * 24.0;
                                 var widPx10: Float;
                                 widPx10 = hitArea.widPx;
                                 var value55: Float;
                                 value55 = value52 - hitArea.widPx * 0.5;
                                 var e1Radius7: Float;
-                                e1Radius7 = e1.radius;
+                                e1Radius7 = e2.radius;
                                 var flag6: Bool;
-                                if (value54 >= value55 - e1.radius * 0.75) {
+                                if (value54 >= value55 - e2.radius * 0.75) {
                                     var value56: Float;
                                     if (hitArea.relativeTo == null) {
                                         value56 = hitArea.x;
@@ -1276,20 +1276,20 @@ class ThunderShield extends tool.weap.BaseShield {
                                         value56 = value57 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     var e1Cx13: Int;
-                                    e1Cx13 = e1.cx;
+                                    e1Cx13 = e2.cx;
                                     var e1Cx14: Float;
-                                    e1Cx14 = e1.cx;
+                                    e1Cx14 = e2.cx;
                                     var e1Xr7: Float;
-                                    e1Xr7 = e1.xr;
+                                    e1Xr7 = e2.xr;
                                     var value58: Float;
-                                    value58 = e1Cx14 + e1.xr;
+                                    value58 = e1Cx14 + e2.xr;
                                     var widPx11: Float;
                                     widPx11 = hitArea.widPx;
                                     var value59: Float;
                                     value59 = value56 + hitArea.widPx * 0.5;
                                     var e1Radius8: Float;
-                                    e1Radius8 = e1.radius;
-                                    flag6 = value58 * 24.0 < value59 + e1.radius * 0.75;
+                                    e1Radius8 = e2.radius;
+                                    flag6 = value58 * 24.0 < value59 + e2.radius * 0.75;
                                 } else {
                                     flag6 = false;
                                 }
@@ -1332,24 +1332,24 @@ class ThunderShield extends tool.weap.BaseShield {
                                         }
                                     }
                                     var e1Cy11: Int;
-                                    e1Cy11 = e1.cy;
+                                    e1Cy11 = e2.cy;
                                     var e1Cy12: Float;
-                                    e1Cy12 = e1.cy;
+                                    e1Cy12 = e2.cy;
                                     var e1Yr6: Float;
-                                    e1Yr6 = e1.yr;
+                                    e1Yr6 = e2.yr;
                                     var value63: Float;
-                                    value63 = (e1Cy12 + e1.yr) * 24.0;
+                                    value63 = (e1Cy12 + e2.yr) * 24.0;
                                     var e1Hei10: Float;
-                                    e1Hei10 = e1.hei;
+                                    e1Hei10 = e2.hei;
                                     var value64: Float;
-                                    value64 = value63 - e1.hei * 0.5;
+                                    value64 = value63 - e2.hei * 0.5;
                                     var heiPx4: Float;
                                     heiPx4 = hitArea.heiPx;
                                     var value65: Float;
                                     value65 = value60 - hitArea.heiPx * 0.5;
                                     var e1Radius9: Float;
-                                    e1Radius9 = e1.radius;
-                                    flag7 = value64 >= value65 - e1.radius * 0.75;
+                                    e1Radius9 = e2.radius;
+                                    flag7 = value64 >= value65 - e2.radius * 0.75;
                                 } else {
                                     flag7 = false;
                                 }
@@ -1391,24 +1391,24 @@ class ThunderShield extends tool.weap.BaseShield {
                                         }
                                     }
                                     var e1Cy13: Int;
-                                    e1Cy13 = e1.cy;
+                                    e1Cy13 = e2.cy;
                                     var e1Cy14: Float;
-                                    e1Cy14 = e1.cy;
+                                    e1Cy14 = e2.cy;
                                     var e1Yr7: Float;
-                                    e1Yr7 = e1.yr;
+                                    e1Yr7 = e2.yr;
                                     var value69: Float;
-                                    value69 = (e1Cy14 + e1.yr) * 24.0;
+                                    value69 = (e1Cy14 + e2.yr) * 24.0;
                                     var e1Hei11: Float;
-                                    e1Hei11 = e1.hei;
+                                    e1Hei11 = e2.hei;
                                     var value70: Float;
-                                    value70 = value69 - e1.hei * 0.5;
+                                    value70 = value69 - e2.hei * 0.5;
                                     var heiPx5: Float;
                                     heiPx5 = hitArea.heiPx;
                                     var value71: Float;
                                     value71 = value66 + hitArea.heiPx * 0.5;
                                     var e1Radius10: Float;
-                                    e1Radius10 = e1.radius;
-                                    flag = value70 < value71 + e1.radius * 0.75;
+                                    e1Radius10 = e2.radius;
+                                    flag = value70 < value71 + e2.radius * 0.75;
                                 } else {
                                     flag = false;
                                 }
@@ -1421,20 +1421,20 @@ class ThunderShield extends tool.weap.BaseShield {
                     flag = false;
                 }
                 var flag8: Bool;
-                if (flag && !e1.cd.fastCheck.exists(1478492160)) {
+                if (flag && !e2.cd.fastCheck.exists(1478492160)) {
                     var owner5: en.Hero;
                     owner5 = this.owner;
                     var is2: Bool;
-                    is2 = Std.is(e1, en.inter.Door);
+                    is2 = Std.is(e2, en.inter.Door);
                     var flag10: Bool;
-                    if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                    if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag10 = false;
                     } else {
                         var levelMap: LevelMap = (owner5._level == null ? null : owner5._level.map);
                         var e1Cx15: Int;
-                        e1Cx15 = e1.cx;
+                        e1Cx15 = e2.cx;
                         var e1Cy15: Int;
-                        e1Cy15 = e1.cy;
+                        e1Cy15 = e2.cy;
                         if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
                             var wid2: Int;
                             wid2 = levelMap.wid;
@@ -1445,12 +1445,12 @@ class ThunderShield extends tool.weap.BaseShield {
                     }
                     if (flag10) {
                         var e1Cx16: Int;
-                        e1Cx16 = e1.cx;
+                        e1Cx16 = e2.cx;
                         var n3: Int;
-                        n3 = e1.cx - 1;
+                        n3 = e2.cx - 1;
                         var e1Cy16: Int;
-                        e1Cy16 = e1.cy;
-                        flag8 = owner5.sightCheckCase(n3, e1.cy, (null : Null<Int>)) || owner5.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                        e1Cy16 = e2.cy;
+                        flag8 = owner5.sightCheckCase(n3, e2.cy, (null : Null<Int>)) || owner5.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                     } else {
                         var cx16: Int;
                         cx16 = owner5.cx;
@@ -1473,25 +1473,25 @@ class ThunderShield extends tool.weap.BaseShield {
                         var n5: Int;
                         n5 = Std.int((value72 - owner5.hei * 0.5) / 24.0);
                         var e1Cx17: Int;
-                        e1Cx17 = e1.cx;
+                        e1Cx17 = e2.cx;
                         var e1Cx18: Float;
-                        e1Cx18 = e1.cx;
+                        e1Cx18 = e2.cx;
                         var e1Xr8: Float;
-                        e1Xr8 = e1.xr;
+                        e1Xr8 = e2.xr;
                         var n6: Int;
-                        n6 = Std.int((e1Cx18 + e1.xr) * 24.0 / 24.0);
+                        n6 = Std.int((e1Cx18 + e2.xr) * 24.0 / 24.0);
                         var e1Cy17: Int;
-                        e1Cy17 = e1.cy;
+                        e1Cy17 = e2.cy;
                         var e1Cy18: Float;
-                        e1Cy18 = e1.cy;
+                        e1Cy18 = e2.cy;
                         var e1Yr8: Float;
-                        e1Yr8 = e1.yr;
+                        e1Yr8 = e2.yr;
                         var value73: Float;
-                        value73 = (e1Cy18 + e1.yr) * 24.0;
+                        value73 = (e1Cy18 + e2.yr) * 24.0;
                         var e1Hei12: Float;
-                        e1Hei12 = e1.hei;
+                        e1Hei12 = e2.hei;
                         var n7: Int;
-                        n7 = Std.int((value73 - e1.hei * 0.5) / 24.0);
+                        n7 = Std.int((value73 - e2.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
                             var n8: Int;
                             n8 = n4;
@@ -2089,7 +2089,7 @@ class ThunderShield extends tool.weap.BaseShield {
                     flag8 = false;
                 }
                 if (flag8) {
-                    lastHit = e1;
+                    lastHit = e2;
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                     var infProps: Rows.ItemRowProps;

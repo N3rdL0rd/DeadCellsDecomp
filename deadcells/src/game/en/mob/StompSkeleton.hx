@@ -189,11 +189,11 @@ class StompSkeleton extends en.Mob {
                             keepLeft = edgeL;
                         }
                         if (edgeL) {
-                            var fnL: (Float, Float, Dynamic) -> Void = this.shockWaveHit;
-                            var xL: Float = (cxL + 0.5) * 24.0;
-                            var yL: Float = (this.stompGroundY + 1) * 24;
-                            var pL: Dynamic = this.hellStompInf.props.power2;
-                            var waveL = () -> fnL(xL, yL, pL);
+                            var f: (Float, Float, Dynamic) -> Void = this.shockWaveHit;
+                            var x: Float = (cxL + 0.5) * 24.0;
+                            var y: Float = (this.stompGroundY + 1) * 24;
+                            var power: Dynamic = this.hellStompInf.props.power2;
+                            var waveL = () -> f(x, y, power);
                             this.delayer.addS(null, waveL, d * 0.05);
                         }
                         var hitR: Bool;
@@ -211,11 +211,11 @@ class StompSkeleton extends en.Mob {
                             keepRight = edgeR;
                         }
                         if (edgeR) {
-                            var fnR: (Float, Float, Dynamic) -> Void = this.shockWaveHit;
-                            var xR: Float = (cxR + 0.5) * 24.0;
-                            var yR: Float = (this.stompGroundY + 1) * 24;
-                            var pR: Dynamic = this.hellStompInf.props.power2;
-                            var waveR = () -> fnR(xR, yR, pR);
+                            var f: (Float, Float, Dynamic) -> Void = this.shockWaveHit;
+                            var x: Float = (cxR + 0.5) * 24.0;
+                            var y: Float = (this.stompGroundY + 1) * 24;
+                            var power: Dynamic = this.hellStompInf.props.power2;
+                            var waveR = () -> f(x, y, power);
                             this.delayer.addS(null, waveR, d * 0.05);
                         }
                     }
@@ -307,16 +307,16 @@ class StompSkeleton extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var value: Float;
-            value = (e1.cx + e1.xr) * 24.0;
+            value = (e.cx + e.xr) * 24.0;
             var value2: Float;
-            value2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            value2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             var flag: Bool;
             if ((value - x) * (value - x) + (value2 - y) * (value2 - y) <= 2304.0) {
-                var e1Cd: tool.Cooldown = e1.cd;
+                var e1Cd: tool.Cooldown = e.cd;
                 var n: Int = 2084569088 | (this.__uid & 2097151);
-                var value3: Float = 0.5 * e1.cd.baseFps;
+                var value3: Float = 0.5 * e.cd.baseFps;
                 var flag2: Bool;
                 if (e1Cd.fastCheck.exists(n)) {
                     flag2 = true;
@@ -333,7 +333,7 @@ class StompSkeleton extends en.Mob {
                 a.addTag(7);
                 a.addTag(9);
                 a.addTag(14);
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e);
             }
         }
     }

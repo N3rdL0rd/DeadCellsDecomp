@@ -201,10 +201,10 @@ class Necromant extends en.Mob {
         atk.dynOnChargeComplete = function(): Void {
             this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * inf.radius * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
         };
-        atk.dynOnTouchEntity = function(this_: Entity): Void {
-            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(e: Entity): Void {
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
             if (a.isSuccess()) {
-                this_.bump(this.dir * cast(inf.props.bump, Float), -0.2, null);
+                e.bump(this.dir * cast(inf.props.bump, Float), -0.2, null);
             }
         };
         var reviveTarget: Entity = null;
@@ -251,9 +251,9 @@ class Necromant extends en.Mob {
         return;
     };
         var inf = super.getOldSkillInfos("placeBarrier");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk1.addFrontCircle(inf.radius, true, inf.props.distance);
-        atk1.canUse = function(): Bool {
+        var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+        atk2.addFrontCircle(inf.radius, true, inf.props.distance);
+        atk2.canUse = function(): Bool {
             if (this.get_pf() != null) {
                 var pf = this.get_pf();
                 var targetBarrierCx = this.getTargetBarrierCx();
@@ -264,26 +264,26 @@ class Necromant extends en.Mob {
             }
             return false;
     };
-        atk1.dynOnChargeStart = () -> {
+        atk2.dynOnChargeStart = () -> {
         var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
             loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
-        atk1.playChargeSfx(null, null);
+        atk2.playChargeSfx(null, null);
         return;
     };
-        atk1.dynOnAttackAnim = () -> {
+        atk2.dynOnAttackAnim = () -> {
         var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null);
+        atk2.playReleaseSfx(null, null);
         return;
     };
-        atk1.dynOnChargeComplete = () -> {
+        atk2.dynOnChargeComplete = () -> {
         var targetCx: Int = this.getTargetBarrierCx();
         if (targetCx == -1) {
-            atk1.interrupt();
+            atk2.interrupt();
             return;
         }
         for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {

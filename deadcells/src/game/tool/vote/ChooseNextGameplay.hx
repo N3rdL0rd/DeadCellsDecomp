@@ -21,8 +21,8 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
                 all.remove(gp);
             }
         }
-        for (gp1 in pr.Game.ME.gameplayMods) {
-            all.remove(Std.string(gp1));
+        for (gp in pr.Game.ME.gameplayMods) {
+            all.remove(Std.string(gp));
         }
         if (all.length < Std.int(cast 3)) {
             super.destroy();
@@ -34,37 +34,37 @@ class ChooseNextGameplay extends tool.Cooldown.TwitchVote {
         while (i < n) {
             i++;
             var k: String = all.shift();
-            var name: String = k;
+            var cmdId: String = k;
             var e: GameplayMod = Type.createEnum(GameplayMod, k, null);
             switch (e) {
                 case ForcedDarkness:
-                    name = "dark";
+                    cmdId = "dark";
                 case DeathBombs:
-                    name = "bombs";
+                    cmdId = "bombs";
                 case ExplodingDoors:
-                    name = "doors";
+                    cmdId = "doors";
                 case BloodThirst:
-                    name = "blood";
+                    cmdId = "blood";
                 case FullPoison:
-                    name = "poison";
+                    cmdId = "poison";
                 case ChickenLightning:
-                    name = "chicken";
+                    cmdId = "chicken";
                 case ExtraFlyingBois:
-                    name = "birds";
+                    cmdId = "birds";
                 case InvisibleMobs:
-                    name = "smoke";
+                    cmdId = "smoke";
                 case BulletHell:
-                    name = "shots";
+                    cmdId = "shots";
                 case SpikedMushrooms:
-                    name = "spikes";
+                    cmdId = "spikes";
                 case SuperJumps:
-                    name = "jump";
+                    cmdId = "jump";
                 case RandomEquipment:
                     throw "cannot happened";
                 default:
             }
-            this.mods.set(name, e);
-            super.addVoteOption(name, Lang.getGPModeDesc(e), null);
+            this.mods.set(cmdId, e);
+            super.addVoteOption(cmdId, Lang.getGPModeDesc(e), null);
         }
         super.setForcedInitS(99999.0);
     }

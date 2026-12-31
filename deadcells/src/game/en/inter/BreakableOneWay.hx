@@ -65,11 +65,11 @@ class BreakableOneWay extends en.Interactive {
             this._level.lDisp.applyLayerConf(this.spr, "MainProps");
             var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = this._level.lDisp.level.lDisp.getLayerConf("MainProps");
             if (cfg != null && cfg.lightType != 0) {
-                var shader_: NormalMap;
-                shader_ = new NormalMap(this._level.lDisp.level.norm);
-                (cast this.spr.addShader(shader_) : NormalMap);
+                var shader: NormalMap;
+                shader = new NormalMap(this._level.lDisp.level.norm);
+                (cast this.spr.addShader(shader) : NormalMap);
                 var shader_Scale__: h3d.Vector;
-                shader_Scale__ = shader_.scale;
+                shader_Scale__ = shader.scale;
                 shader_Scale__.x = (this.spr.scaleX < 0.0 ? -1.0 : 1.0);
                 shader_Scale__.y = 1.0;
                 shader_Scale__.z = 1.0;
@@ -81,11 +81,11 @@ class BreakableOneWay extends en.Interactive {
                 this._level.lDisp.applyLayerConf(this.cornerSprite, "MainProps");
                 cfg = this._level.lDisp.level.lDisp.getLayerConf("MainProps");
                 if (cfg != null && cfg.lightType != 0) {
-                    var shader_1: NormalMap;
-                    shader_1 = new NormalMap(this._level.lDisp.level.norm);
-                    (cast this.cornerSprite.addShader(shader_1) : NormalMap);
+                    var shader: NormalMap;
+                    shader = new NormalMap(this._level.lDisp.level.norm);
+                    (cast this.cornerSprite.addShader(shader) : NormalMap);
                     var shader_1Scale__: h3d.Vector;
-                    shader_1Scale__ = shader_1.scale;
+                    shader_1Scale__ = shader.scale;
                     shader_1Scale__.x = (this.cornerSprite.scaleX < 0.0 ? -1.0 : 1.0);
                     shader_1Scale__.y = 1.0;
                     shader_1Scale__.z = 1.0;
@@ -121,7 +121,7 @@ class BreakableOneWay extends en.Interactive {
             }
             var leftCorner: Bool = !flag;
         } else {
-            var leftCorner1: Bool = false;
+            var leftCorner: Bool = false;
         }
         var map6: LevelMap = this._level.map;
         var n2: Int = cx + 1;
@@ -144,11 +144,11 @@ class BreakableOneWay extends en.Interactive {
             }
             var rightCorner: Bool = !flag2;
         } else {
-            var rightCorner1: Bool = false;
+            var rightCorner: Bool = false;
         }
-        var onLadder: Bool = this._level.map.collisions[cx + (cy + 1) * this._level.map.wid] & 16 != 0;
+        var isLadder: Bool = this._level.map.collisions[cx + (cy + 1) * this._level.map.wid] & 16 != 0;
         var t: String = "breakableWoodenPlatform";
-        if (onLadder) {
+        if (isLadder) {
             t = "ladderPlatform";
         } else {
             var map7: LevelMap = this._level.map;
@@ -265,11 +265,11 @@ class BreakableOneWay extends en.Interactive {
             }
         }
         var n3: Int = this.cx + this.cwid;
-        for (cx1 in this.cx...n3) {
+        for (cx in this.cx...n3) {
             var n4: Int;
             n4 = this.cy + this.chei + 3;
             for (cy in this.cy + this.chei...n4) {
-                this._level.map.removeSpot(21, cx1, cy);
+                this._level.map.removeSpot(21, cx, cy);
             }
         }
         this._level.fx.breakWoodGround(this.cx, this.cy, this.cwid, this.chei);

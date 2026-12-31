@@ -520,8 +520,8 @@ class FireTurret extends en.active.Turret {
             audioRecv1.playEventAt((cast loader1.loadCache("sfx/active/active_turret_fire.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
-            var e1: Event = audioRecv.playEventAt((cast loader.loadCache("sfx/active/fire_spell2_loop.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
-            e1.holdWhile(this.isFiring, true, 0.2, null);
+            var e: Event = audioRecv.playEventAt((cast loader.loadCache("sfx/active/fire_spell2_loop.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
+            e.holdWhile(this.isFiring, true, 0.2, null);
         }
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(-1900019712, 0.6 * this.cd.baseFps, false);

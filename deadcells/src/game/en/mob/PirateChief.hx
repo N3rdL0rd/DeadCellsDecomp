@@ -312,7 +312,7 @@ class PirateChief extends en.Mob {
             }
             return;
         };
-            this.bashAtk.dynOnCharging = (this_) -> {
+            this.bashAtk.dynOnCharging = (r) -> {
             var ready = if (!announced) {
                 var attack = this.bashAtk;
                 (attack.chargeF > 0.0 ? attack.framesToSec(attack.chargeF) : 0.0) <= 0.32;
@@ -325,7 +325,7 @@ class PirateChief extends en.Mob {
             this.bashAtk.dynOnAttackAnim = function(): Void {
                 this.spr.get_anim().play("bash", null, null).stopOnLastFrame();
             };
-            this.bashAtk.dynOnExecute = (this_) -> {
+            this.bashAtk.dynOnExecute = (r) -> {
             this.hitCounts++;
             this.doSlash();
             if (this.hitCounts != null && cast(this.hitCounts, Int) < this.maxHitCounts) {
@@ -348,9 +348,9 @@ class PirateChief extends en.Mob {
         };
         }
         {
-            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("bomb");
-            this.bombAtk = super.createOldMobSkill(inf1);
-            var a: tool.Area = new tool.Area(cast(inf1.props.distance, Float) * 24.0, cast 240);
+            var inf2: Rows.MobSkillRow = super.getOldSkillInfos("bomb");
+            this.bombAtk = super.createOldMobSkill(inf2);
+            var a: tool.Area = new tool.Area(cast(inf2.props.distance, Float) * 24.0, cast 240);
             a.setRelativePos(this, a.widPx * 0.5 + 96.0, a.heiPx * 0.5 - 72.0);
             this.bombAtk.areas.push(a);
             this.bombAtk.dynOnChargeStart = function() {
@@ -367,9 +367,9 @@ class PirateChief extends en.Mob {
             this.bump(-this.dir * 0.2, 0.0, null);
             this._level.viewport.shakeS(0.4, 0.0, 0.25);
             this._level.fx.bombPirateShot(this.get_shootX(), this.get_shootY() - 8.0, this.dir);
-            var b: en.gr.RollingBomb = new en.gr.RollingBomb(this, cast(inf1.props.triggerDelay, Float), false, 0.25, cast 1);
+            var b: en.gr.RollingBomb = new en.gr.RollingBomb(this, cast(inf2.props.triggerDelay, Float), false, 0.25, cast 1);
             b.init();
-            b.onTrigger = () -> this.explosion(inf1, b);
+            b.onTrigger = () -> this.explosion(inf2, b);
             this.bombAtk.playReleaseSfx(null, null);
             return;
         };
@@ -1239,30 +1239,30 @@ class PirateChief extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var value: Float;
-            if (e1 == null) {
+            if (e2 == null) {
                 value = 99999.0;
             } else {
                 var value2: Float = (g.cx + g.xr) * 24.0;
                 var value3: Float = ((g.cy + g.yr) * 24.0) - g.hei * 0.5;
-                var value4: Float = (e1.cx + e1.xr) * 24.0;
-                var value5: Float = (e1.cy + e1.yr) * 24.0;
-                var value6: Float = e1.hei * 0.5;
+                var value4: Float = (e2.cx + e2.xr) * 24.0;
+                var value5: Float = (e2.cy + e2.yr) * 24.0;
+                var value6: Float = e2.hei * 0.5;
                 value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - (value5 - value6)) * (value3 - (value5 - value6)));
             }
             var flag: Bool;
             if (r >= value) {
                 var flag2: Bool;
-                if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (!Std.is(e2, en.inter.Door) && !Std.is(e2, en.active.EtheralDoorSocle)) {
                     flag2 = false;
                 } else {
                     var levelMap: LevelMap = (g._level == null ? null : g._level.map);
                     var e1Cx3: Int;
-                    e1Cx3 = e1.cx;
+                    e1Cx3 = e2.cx;
                     var e1Cy3: Int;
-                    e1Cy3 = e1.cy;
+                    e1Cy3 = e2.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei) {
                         var wid2: Int;
                         flag2 = levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0;
@@ -1271,16 +1271,16 @@ class PirateChief extends en.Mob {
                     }
                 }
                 if (flag2) {
-                    flag = g.sightCheckCase((e1.cx - 1), e1.cy, (null : Null<Int>)) || g.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    flag = g.sightCheckCase((e2.cx - 1), e2.cy, (null : Null<Int>)) || g.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                 } else {
                     var n: Int;
                     n = Std.int((g.cx + g.xr) * 24.0 / 24.0);
                     var n2: Int;
                     n2 = Std.int((((g.cy + g.yr) * 24.0) - g.hei * 0.5) / 24.0);
                     var n3: Int;
-                    n3 = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
+                    n3 = Std.int((e2.cx + e2.xr) * 24.0 / 24.0);
                     var n4: Int;
-                    n4 = Std.int((((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) / 24.0);
+                    n4 = Std.int((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n5: Int;
                         n5 = n;
@@ -1651,22 +1651,22 @@ class PirateChief extends en.Mob {
             } else {
                 flag = false;
             }
-            if (flag && e1.canBeHitBy(g)) {
+            if (flag && e2.canBeHitBy(g)) {
                 var dir: Int;
-                if (e1 == null) {
+                if (e2 == null) {
                     dir = g.dir;
                 } else {
-                    if ((g.cx + g.xr) * 24.0 > (e1.cx + e1.xr) * 24.0) {
+                    if ((g.cx + g.xr) * 24.0 > (e2.cx + e2.xr) * 24.0) {
                         dir = -1;
                     } else {
                         dir = 1;
                     }
                 }
-                e1.bump(dir * 0.3, -0.2, null);
+                e2.bump(dir * 0.3, -0.2, null);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                 a.addTag(9);
                 a.carrier = g;
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e2);
             }
         }
         var infRadius: Float = inf.radius;
@@ -1780,13 +1780,13 @@ class PirateChief extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            var e1CanBeHitBy: Bool = e1.canBeHitBy(this);
+            var e: Entity = e.next();
+            var e1CanBeHitBy: Bool = e.canBeHitBy(this);
             var flag: Bool;
             if (e1CanBeHitBy) {
                 var hitArea: tool.Area = this.hitArea;
-                if (e1.life > 0 && !e1.destroyed) {
-                    if (e1.useRectHitbox) {
+                if (e.life > 0 && !e.destroyed) {
+                    if (e.useRectHitbox) {
                         if (hitArea.isCircle) {
                             var value4: Float;
                             if (hitArea.relativeTo == null) {
@@ -1807,17 +1807,17 @@ class PirateChief extends en.Mob {
                                 value4 = value5 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var e1Cx: Int;
-                            e1Cx = e1.cx;
+                            e1Cx = e.cx;
                             var e1Cx2: Float;
-                            e1Cx2 = e1.cx;
+                            e1Cx2 = e.cx;
                             var e1Xr: Float;
-                            e1Xr = e1.xr;
+                            e1Xr = e.xr;
                             var value6: Float;
-                            value6 = (e1Cx2 + e1.xr) * 24.0;
+                            value6 = (e1Cx2 + e.xr) * 24.0;
                             var e1Radius: Float;
-                            e1Radius = e1.radius;
+                            e1Radius = e.radius;
                             var value7: Float;
-                            value7 = value6 - e1.radius;
+                            value7 = value6 - e.radius;
                             var widPx2: Float;
                             widPx2 = hitArea.widPx;
                             var flag2: Bool;
@@ -1841,17 +1841,17 @@ class PirateChief extends en.Mob {
                                     value8 = value9 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx3: Int;
-                                e1Cx3 = e1.cx;
+                                e1Cx3 = e.cx;
                                 var e1Cx4: Float;
-                                e1Cx4 = e1.cx;
+                                e1Cx4 = e.cx;
                                 var e1Xr2: Float;
-                                e1Xr2 = e1.xr;
+                                e1Xr2 = e.xr;
                                 var value10: Float;
-                                value10 = (e1Cx4 + e1.xr) * 24.0;
+                                value10 = (e1Cx4 + e.xr) * 24.0;
                                 var e1Radius2: Float;
-                                e1Radius2 = e1.radius;
+                                e1Radius2 = e.radius;
                                 var value11: Float;
-                                value11 = value10 + e1.radius;
+                                value11 = value10 + e.radius;
                                 var widPx3: Float;
                                 widPx3 = hitArea.widPx;
                                 flag2 = value8 < value11 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1897,21 +1897,21 @@ class PirateChief extends en.Mob {
                                     }
                                 }
                                 var e1Cy: Int;
-                                e1Cy = e1.cy;
+                                e1Cy = e.cy;
                                 var e1Cy2: Float;
-                                e1Cy2 = e1.cy;
+                                e1Cy2 = e.cy;
                                 var e1Yr: Float;
-                                e1Yr = e1.yr;
+                                e1Yr = e.yr;
                                 var value15: Float;
-                                value15 = (e1Cy2 + e1.yr) * 24.0;
+                                value15 = (e1Cy2 + e.yr) * 24.0;
                                 var e1Hei: Float;
-                                e1Hei = e1.hei;
+                                e1Hei = e.hei;
                                 var value16: Float;
-                                value16 = value15 - e1.hei * 0.5;
+                                value16 = value15 - e.hei * 0.5;
                                 var e1Hei2: Float;
-                                e1Hei2 = e1.hei;
+                                e1Hei2 = e.hei;
                                 var value17: Float;
-                                value17 = value16 - e1.hei * 0.5;
+                                value17 = value16 - e.hei * 0.5;
                                 var widPx4: Float;
                                 widPx4 = hitArea.widPx;
                                 flag3 = value12 >= value17 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1956,21 +1956,21 @@ class PirateChief extends en.Mob {
                                     }
                                 }
                                 var e1Cy3: Int;
-                                e1Cy3 = e1.cy;
+                                e1Cy3 = e.cy;
                                 var e1Cy4: Float;
-                                e1Cy4 = e1.cy;
+                                e1Cy4 = e.cy;
                                 var e1Yr2: Float;
-                                e1Yr2 = e1.yr;
+                                e1Yr2 = e.yr;
                                 var value21: Float;
-                                value21 = (e1Cy4 + e1.yr) * 24.0;
+                                value21 = (e1Cy4 + e.yr) * 24.0;
                                 var e1Hei3: Float;
-                                e1Hei3 = e1.hei;
+                                e1Hei3 = e.hei;
                                 var value22: Float;
-                                value22 = value21 - e1.hei * 0.5;
+                                value22 = value21 - e.hei * 0.5;
                                 var e1Hei4: Float;
-                                e1Hei4 = e1.hei;
+                                e1Hei4 = e.hei;
                                 var value23: Float;
-                                value23 = value22 + e1.hei * 0.5;
+                                value23 = value22 + e.hei * 0.5;
                                 var widPx5: Float;
                                 widPx5 = hitArea.widPx;
                                 flag = value18 < value23 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1997,17 +1997,17 @@ class PirateChief extends en.Mob {
                                 value24 = value25 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var e1Cx5: Int;
-                            e1Cx5 = e1.cx;
+                            e1Cx5 = e.cx;
                             var e1Cx6: Float;
-                            e1Cx6 = e1.cx;
+                            e1Cx6 = e.cx;
                             var e1Xr3: Float;
-                            e1Xr3 = e1.xr;
+                            e1Xr3 = e.xr;
                             var value26: Float;
-                            value26 = (e1Cx6 + e1.xr) * 24.0;
+                            value26 = (e1Cx6 + e.xr) * 24.0;
                             var e1Radius3: Float;
-                            e1Radius3 = e1.radius;
+                            e1Radius3 = e.radius;
                             var value27: Float;
-                            value27 = value26 - e1.radius;
+                            value27 = value26 - e.radius;
                             var widPx6: Float;
                             widPx6 = hitArea.widPx;
                             var flag4: Bool;
@@ -2031,17 +2031,17 @@ class PirateChief extends en.Mob {
                                     value28 = value29 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx7: Int;
-                                e1Cx7 = e1.cx;
+                                e1Cx7 = e.cx;
                                 var e1Cx8: Float;
-                                e1Cx8 = e1.cx;
+                                e1Cx8 = e.cx;
                                 var e1Xr4: Float;
-                                e1Xr4 = e1.xr;
+                                e1Xr4 = e.xr;
                                 var value30: Float;
-                                value30 = (e1Cx8 + e1.xr) * 24.0;
+                                value30 = (e1Cx8 + e.xr) * 24.0;
                                 var e1Radius4: Float;
-                                e1Radius4 = e1.radius;
+                                e1Radius4 = e.radius;
                                 var value31: Float;
-                                value31 = value30 + e1.radius;
+                                value31 = value30 + e.radius;
                                 var widPx7: Float;
                                 widPx7 = hitArea.widPx;
                                 flag4 = value28 < value31 + hitArea.widPx * 0.5;
@@ -2087,21 +2087,21 @@ class PirateChief extends en.Mob {
                                     }
                                 }
                                 var e1Cy5: Int;
-                                e1Cy5 = e1.cy;
+                                e1Cy5 = e.cy;
                                 var e1Cy6: Float;
-                                e1Cy6 = e1.cy;
+                                e1Cy6 = e.cy;
                                 var e1Yr3: Float;
-                                e1Yr3 = e1.yr;
+                                e1Yr3 = e.yr;
                                 var value35: Float;
-                                value35 = (e1Cy6 + e1.yr) * 24.0;
+                                value35 = (e1Cy6 + e.yr) * 24.0;
                                 var e1Hei5: Float;
-                                e1Hei5 = e1.hei;
+                                e1Hei5 = e.hei;
                                 var value36: Float;
-                                value36 = value35 - e1.hei * 0.5;
+                                value36 = value35 - e.hei * 0.5;
                                 var e1Hei6: Float;
-                                e1Hei6 = e1.hei;
+                                e1Hei6 = e.hei;
                                 var value37: Float;
-                                value37 = value36 - e1.hei * 0.5;
+                                value37 = value36 - e.hei * 0.5;
                                 var heiPx2: Float;
                                 heiPx2 = hitArea.heiPx;
                                 flag5 = value32 >= value37 - hitArea.heiPx * 0.5;
@@ -2146,21 +2146,21 @@ class PirateChief extends en.Mob {
                                     }
                                 }
                                 var e1Cy7: Int;
-                                e1Cy7 = e1.cy;
+                                e1Cy7 = e.cy;
                                 var e1Cy8: Float;
-                                e1Cy8 = e1.cy;
+                                e1Cy8 = e.cy;
                                 var e1Yr4: Float;
-                                e1Yr4 = e1.yr;
+                                e1Yr4 = e.yr;
                                 var value41: Float;
-                                value41 = (e1Cy8 + e1.yr) * 24.0;
+                                value41 = (e1Cy8 + e.yr) * 24.0;
                                 var e1Hei7: Float;
-                                e1Hei7 = e1.hei;
+                                e1Hei7 = e.hei;
                                 var value42: Float;
-                                value42 = value41 - e1.hei * 0.5;
+                                value42 = value41 - e.hei * 0.5;
                                 var e1Hei8: Float;
-                                e1Hei8 = e1.hei;
+                                e1Hei8 = e.hei;
                                 var value43: Float;
-                                value43 = value42 + e1.hei * 0.5;
+                                value43 = value42 + e.hei * 0.5;
                                 var heiPx3: Float;
                                 heiPx3 = hitArea.heiPx;
                                 flag = value38 < value43 + hitArea.heiPx * 0.5;
@@ -2225,40 +2225,40 @@ class PirateChief extends en.Mob {
                                 }
                             }
                             var e1Cx9: Int;
-                            e1Cx9 = e1.cx;
+                            e1Cx9 = e.cx;
                             var e1Cx10: Float;
-                            e1Cx10 = e1.cx;
+                            e1Cx10 = e.cx;
                             var e1Xr5: Float;
-                            e1Xr5 = e1.xr;
+                            e1Xr5 = e.xr;
                             var value49: Float;
-                            value49 = (e1Cx10 + e1.xr) * 24.0;
+                            value49 = (e1Cx10 + e.xr) * 24.0;
                             var e1Cy9: Int;
-                            e1Cy9 = e1.cy;
+                            e1Cy9 = e.cy;
                             var e1Cy10: Float;
-                            e1Cy10 = e1.cy;
+                            e1Cy10 = e.cy;
                             var e1Yr5: Float;
-                            e1Yr5 = e1.yr;
+                            e1Yr5 = e.yr;
                             var value50: Float;
-                            value50 = (e1Cy10 + e1.yr) * 24.0;
+                            value50 = (e1Cy10 + e.yr) * 24.0;
                             var e1Hei9: Float;
-                            e1Hei9 = e1.hei;
+                            e1Hei9 = e.hei;
                             var value51: Float;
-                            value51 = value50 - e1.hei * 0.5;
+                            value51 = value50 - e.hei * 0.5;
                             var widPx8: Float;
                             widPx8 = hitArea.widPx;
                             var value52: Float;
                             value52 = hitArea.widPx / 24.0 * 24.0 * 0.5;
                             var e1Radius5: Float;
-                            e1Radius5 = e1.radius;
+                            e1Radius5 = e.radius;
                             var value53: Float;
-                            value53 = value52 + e1.radius;
+                            value53 = value52 + e.radius;
                             var widPx9: Float;
                             widPx9 = hitArea.widPx;
                             var value54: Float;
                             value54 = hitArea.widPx / 24.0;
                             var e1Radius6: Float;
-                            e1Radius6 = e1.radius;
-                            flag = (value44 - value49) * (value44 - value49) + (value46 - value51) * (value46 - value51) <= value53 * (value54 * 24.0 * 0.5 + e1.radius);
+                            e1Radius6 = e.radius;
+                            flag = (value44 - value49) * (value44 - value49) + (value46 - value51) * (value46 - value51) <= value53 * (value54 * 24.0 * 0.5 + e.radius);
                         } else {
                             var value55: Float;
                             if (hitArea.relativeTo == null) {
@@ -2279,21 +2279,21 @@ class PirateChief extends en.Mob {
                                 value55 = value56 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var e1Cx11: Int;
-                            e1Cx11 = e1.cx;
+                            e1Cx11 = e.cx;
                             var e1Cx12: Float;
-                            e1Cx12 = e1.cx;
+                            e1Cx12 = e.cx;
                             var e1Xr6: Float;
-                            e1Xr6 = e1.xr;
+                            e1Xr6 = e.xr;
                             var value57: Float;
-                            value57 = (e1Cx12 + e1.xr) * 24.0;
+                            value57 = (e1Cx12 + e.xr) * 24.0;
                             var widPx10: Float;
                             widPx10 = hitArea.widPx;
                             var value58: Float;
                             value58 = value55 - hitArea.widPx * 0.5;
                             var e1Radius7: Float;
-                            e1Radius7 = e1.radius;
+                            e1Radius7 = e.radius;
                             var flag6: Bool;
-                            if (value57 >= value58 - e1.radius * 0.75) {
+                            if (value57 >= value58 - e.radius * 0.75) {
                                 var value59: Float;
                                 if (hitArea.relativeTo == null) {
                                     value59 = hitArea.x;
@@ -2313,20 +2313,20 @@ class PirateChief extends en.Mob {
                                     value59 = value60 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx13: Int;
-                                e1Cx13 = e1.cx;
+                                e1Cx13 = e.cx;
                                 var e1Cx14: Float;
-                                e1Cx14 = e1.cx;
+                                e1Cx14 = e.cx;
                                 var e1Xr7: Float;
-                                e1Xr7 = e1.xr;
+                                e1Xr7 = e.xr;
                                 var value61: Float;
-                                value61 = e1Cx14 + e1.xr;
+                                value61 = e1Cx14 + e.xr;
                                 var widPx11: Float;
                                 widPx11 = hitArea.widPx;
                                 var value62: Float;
                                 value62 = value59 + hitArea.widPx * 0.5;
                                 var e1Radius8: Float;
-                                e1Radius8 = e1.radius;
-                                flag6 = value61 * 24.0 < value62 + e1.radius * 0.75;
+                                e1Radius8 = e.radius;
+                                flag6 = value61 * 24.0 < value62 + e.radius * 0.75;
                             } else {
                                 flag6 = false;
                             }
@@ -2369,24 +2369,24 @@ class PirateChief extends en.Mob {
                                     }
                                 }
                                 var e1Cy11: Int;
-                                e1Cy11 = e1.cy;
+                                e1Cy11 = e.cy;
                                 var e1Cy12: Float;
-                                e1Cy12 = e1.cy;
+                                e1Cy12 = e.cy;
                                 var e1Yr6: Float;
-                                e1Yr6 = e1.yr;
+                                e1Yr6 = e.yr;
                                 var value66: Float;
-                                value66 = (e1Cy12 + e1.yr) * 24.0;
+                                value66 = (e1Cy12 + e.yr) * 24.0;
                                 var e1Hei10: Float;
-                                e1Hei10 = e1.hei;
+                                e1Hei10 = e.hei;
                                 var value67: Float;
-                                value67 = value66 - e1.hei * 0.5;
+                                value67 = value66 - e.hei * 0.5;
                                 var heiPx4: Float;
                                 heiPx4 = hitArea.heiPx;
                                 var value68: Float;
                                 value68 = value63 - hitArea.heiPx * 0.5;
                                 var e1Radius9: Float;
-                                e1Radius9 = e1.radius;
-                                flag8 = value67 >= value68 - e1.radius * 0.75;
+                                e1Radius9 = e.radius;
+                                flag8 = value67 >= value68 - e.radius * 0.75;
                             } else {
                                 flag8 = false;
                             }
@@ -2428,24 +2428,24 @@ class PirateChief extends en.Mob {
                                     }
                                 }
                                 var e1Cy13: Int;
-                                e1Cy13 = e1.cy;
+                                e1Cy13 = e.cy;
                                 var e1Cy14: Float;
-                                e1Cy14 = e1.cy;
+                                e1Cy14 = e.cy;
                                 var e1Yr7: Float;
-                                e1Yr7 = e1.yr;
+                                e1Yr7 = e.yr;
                                 var value72: Float;
-                                value72 = (e1Cy14 + e1.yr) * 24.0;
+                                value72 = (e1Cy14 + e.yr) * 24.0;
                                 var e1Hei11: Float;
-                                e1Hei11 = e1.hei;
+                                e1Hei11 = e.hei;
                                 var value73: Float;
-                                value73 = value72 - e1.hei * 0.5;
+                                value73 = value72 - e.hei * 0.5;
                                 var heiPx5: Float;
                                 heiPx5 = hitArea.heiPx;
                                 var value74: Float;
                                 value74 = value69 + hitArea.heiPx * 0.5;
                                 var e1Radius10: Float;
-                                e1Radius10 = e1.radius;
-                                flag = value73 < value74 + e1.radius * 0.75;
+                                e1Radius10 = e.radius;
+                                flag = value73 < value74 + e.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -2459,16 +2459,16 @@ class PirateChief extends en.Mob {
             }
             var flag12: Bool;
             if (flag) {
-                var is2: Bool = Std.is(e1, en.inter.Door);
+                var is2: Bool = Std.is(e, en.inter.Door);
                 var flag13: Bool;
-                if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag13 = false;
                 } else {
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                     var e1Cx15: Int;
-                    e1Cx15 = e1.cx;
+                    e1Cx15 = e.cx;
                     var e1Cy15: Int;
-                    e1Cy15 = e1.cy;
+                    e1Cy15 = e.cy;
                     if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
                         var wid2: Int;
                         wid2 = levelMap.wid;
@@ -2479,12 +2479,12 @@ class PirateChief extends en.Mob {
                 }
                 if (flag13) {
                     var e1Cx16: Int;
-                    e1Cx16 = e1.cx;
+                    e1Cx16 = e.cx;
                     var n6: Int;
-                    n6 = e1.cx - 1;
+                    n6 = e.cx - 1;
                     var e1Cy16: Int;
-                    e1Cy16 = e1.cy;
-                    flag12 = super.sightCheckCase(n6, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    e1Cy16 = e.cy;
+                    flag12 = super.sightCheckCase(n6, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx16: Int;
                     cx16 = this.cx;
@@ -2507,25 +2507,25 @@ class PirateChief extends en.Mob {
                     var n8: Int;
                     n8 = Std.int((value75 - this.hei * 0.5) / 24.0);
                     var e1Cx17: Int;
-                    e1Cx17 = e1.cx;
+                    e1Cx17 = e.cx;
                     var e1Cx18: Float;
-                    e1Cx18 = e1.cx;
+                    e1Cx18 = e.cx;
                     var e1Xr8: Float;
-                    e1Xr8 = e1.xr;
+                    e1Xr8 = e.xr;
                     var n9: Int;
-                    n9 = Std.int((e1Cx18 + e1.xr) * 24.0 / 24.0);
+                    n9 = Std.int((e1Cx18 + e.xr) * 24.0 / 24.0);
                     var e1Cy17: Int;
-                    e1Cy17 = e1.cy;
+                    e1Cy17 = e.cy;
                     var e1Cy18: Float;
-                    e1Cy18 = e1.cy;
+                    e1Cy18 = e.cy;
                     var e1Yr8: Float;
-                    e1Yr8 = e1.yr;
+                    e1Yr8 = e.yr;
                     var value76: Float;
-                    value76 = (e1Cy18 + e1.yr) * 24.0;
+                    value76 = (e1Cy18 + e.yr) * 24.0;
                     var e1Hei12: Float;
-                    e1Hei12 = e1.hei;
+                    e1Hei12 = e.hei;
                     var n10: Int;
-                    n10 = Std.int((value76 - e1.hei * 0.5) / 24.0);
+                    n10 = Std.int((value76 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n11: Int;
                         n11 = n7;
@@ -3123,14 +3123,14 @@ class PirateChief extends en.Mob {
                 flag12 = false;
             }
             if (flag12) {
-                tool.atk.AttackUtils.hit(atk, e1);
+                tool.atk.AttackUtils.hit(atk, e);
                 if (atk.isSuccess()) {
                     var infProps: Rows.MobSkillRowProps;
                     infProps = inf.props;
-                    e1.setAffectS(8, cast(inf.props.stunTime, Float));
+                    e.setAffectS(8, cast(inf.props.stunTime, Float));
                     var dir4: Int;
                     dir4 = this.dir;
-                    e1.bump(this.dir * 0.03, 0.0, null);
+                    e.bump(this.dir * 0.03, 0.0, null);
                 } else {
                     if (atk.hitResult == HitResult.Block) {
                         this.hitCounts = null;

@@ -59,8 +59,8 @@ class LevelLogos {
         var finalPixels: hxd.Pixels = hxd.Pixels.alloc(LevelCard.CARD_MAX_WIDTH * columnCount, LevelCard.CARD_MAX_HEIGHT * rowCount, hxd.PixelFormat.RGBA);
         this.levelLogoTexture = new h3d.mat.Texture(LevelCard.CARD_MAX_WIDTH * columnCount, LevelCard.CARD_MAX_HEIGHT * rowCount, null, null, null);
         this.levelLogoTexture.setName("levelLogosTexture");
-        for (level_ in validLevels) {
-            var levelId = level_.id;
+        for (level in validLevels) {
+            var levelId = level.id;
             levelPixels = this.getLevelBannerPixels(levelId);
             if (levelPixels != null) {
                 if (i != 0 && i % (LevelLogos.TEXTURE_COLUMN_COUNT : Int) == 0) {

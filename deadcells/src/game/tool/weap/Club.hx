@@ -33,8 +33,8 @@ class Club extends tool.Cooldown.Weapon {
             while (idx2 < affixes.length) {
                 var k2 = idx2;
                 idx2++;
-                var affix2: { var affix: String; } = affixes[k2];
-                i.addAffix(affix2.affix);
+                var affix: { var affix: String; } = affixes[k2];
+                i.addAffix(affix.affix);
             }
         }
     }
@@ -77,7 +77,7 @@ class Club extends tool.Cooldown.Weapon {
         this.requireRelease = true;
         return;
     };
-            skill.dynOnCharging = function(value: Float): Void {
+            skill.dynOnCharging = function(r: Float): Void {
         this.trueChargeF += skill.tmod * skill.getCastSpeed();
         if (this.getFullChargeRatio() < 1.0) {
             this.owner._level.fx.chargeCircle(this.owner.get_headX(), this.owner.get_headY(), 20.0 * (1.0 - this.getFullChargeRatio()), this.getFullChargeRatio(), null);
@@ -114,9 +114,9 @@ class Club extends tool.Cooldown.Weapon {
         }
         this.setCycleLossCD();
     };
-            skill.dynOnInterrupt = (this_) -> {
+            skill.dynOnInterrupt = (ratio) -> {
         var nextAttackSpeed: Null<Float>;
-        if (this_ < 1.0) {
+        if (ratio < 1.0) {
             return;
         }
         this.stopCritFeedback();
@@ -205,11 +205,11 @@ class Club extends tool.Cooldown.Weapon {
                 owner7.breakBreakableGround(ownerCx + Std.int(rpDelta), this.owner.cy);
             }
         } else {
-            var n2: Int = this.owner.cx + this.owner.dir * 0;
+            var cx: Int = this.owner.cx + this.owner.dir * 0;
             var cy: Int = this.owner.cy;
             var map2: LevelMap = this.owner._level.map;
                 var spotK: Int = 11;
-            var n3: Int = n2 + cy * map2.wid;
+            var n3: Int = cx + cy * map2.wid;
             var flag3: Bool;
             if (n3 >= map2.fastSpots.length) {
                 flag3 = false;
@@ -219,14 +219,14 @@ class Club extends tool.Cooldown.Weapon {
             }
             if (flag3) {
                 this.owner._level.delayer.addS(null, function(): Void {
-                    self.owner._level.fx.landSmoke(n2, cy, 20);
+                    self.owner._level.fx.landSmoke(cx, cy, 20);
                 }, 0.0);
             }
-            var n4: Int = this.owner.cx + this.owner.dir;
+            var cx2: Int = this.owner.cx + this.owner.dir;
             var cy = this.owner.cy;
             var map3: LevelMap = this.owner._level.map;
                 var spotK2: Int = 11;
-            var n5: Int = n4 + cy * map3.wid;
+            var n5: Int = cx2 + cy * map3.wid;
             var flag4: Bool;
             if (n5 >= map3.fastSpots.length) {
                 flag4 = false;
@@ -236,14 +236,14 @@ class Club extends tool.Cooldown.Weapon {
             }
             if (flag4) {
                 this.owner._level.delayer.addS(null, function(): Void {
-                    self.owner._level.fx.landSmoke(n4, cy, 20);
+                    self.owner._level.fx.landSmoke(cx2, cy, 20);
                 }, 0.05);
             }
-            var n6: Int = this.owner.cx + this.owner.dir * 2;
+            var cx3: Int = this.owner.cx + this.owner.dir * 2;
             var cy = this.owner.cy;
             var map4: LevelMap = this.owner._level.map;
                 var spotK3: Int = 11;
-            var n7: Int = n6 + cy * map4.wid;
+            var n7: Int = cx3 + cy * map4.wid;
             var flag5: Bool;
             if (n7 >= map4.fastSpots.length) {
                 flag5 = false;
@@ -252,7 +252,7 @@ class Club extends tool.Cooldown.Weapon {
                 if (fastSpot3 != null && (spotK3 > 31 ? fastSpot3.high : fastSpot3.low) & 1 << spotK3 != 0) { flag5 = true; } else { flag5 = false; }
             }
             if (flag5) {
-                this.owner._level.delayer.addS(null, () -> self.owner._level.fx.landSmoke(n6, cy, 20), 0.1);
+                this.owner._level.delayer.addS(null, () -> self.owner._level.fx.landSmoke(cx3, cy, 20), 0.1);
             }
         }
         var anyHit: Bool = false;
@@ -265,10 +265,10 @@ class Club extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
-                anyHit = !Std.is(e1, en.inter.BreakableProp);
+            var e: Entity = e.next();
+            if (super.canHit(e, null)) {
+                this.hitFromWeapon(e);
+                anyHit = !Std.is(e, en.inter.BreakableProp);
             }
         }
         if (anyHit && isHeavyHit) {
@@ -276,26 +276,26 @@ class Club extends tool.Cooldown.Weapon {
             super.playHitSfx(null, null);
             this.owner._level.lAudio.playEvent(this.brokenSfx, 1.0, 1.0, null);
             this.owner.transformInventoryItem(this.item, null);
-            var n8: Int = this.owner.spr.group.frames.length - this.owner.spr.frame;
+            var remainingFrames: Int = this.owner.spr.group.frames.length - this.owner.spr.frame;
             var play: AnimManager = this.owner.spr.get_anim().play(super.get_curSkillInf().props.altAnim, null, null);
             var animSpd: Float = cast(super.get_curSkillInf().animSpd, Float);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = animSpd;
             }
-            var spentFrames: Int = this.owner.spr.group.frames.length - n8;
+            var spentFrames: Int = this.owner.spr.group.frames.length - remainingFrames;
             var framesLength: Int = this.owner.spr.group.frames.length;
             spentFrames = spentFrames < 0 ? 0 : (framesLength < spentFrames ? framesLength : spentFrames);
             var ratio: Float = spentFrames / this.owner.spr.group.frames.length;
             this.owner.spr.get_anim().setPlayRatio(ratio);
             this.owner.spr.setFrame(spentFrames);
             var owner9: en.Hero = this.owner;
-            var value6: Float = (owner9.cx + owner9.xr) * 24.0 + this.owner.dir * 3 * 24;
+            var impactX: Float = (owner9.cx + owner9.xr) * 24.0 + this.owner.dir * 3 * 24;
             var owner10: en.Hero = this.owner;
             var impactY: Float = (owner10.cy + owner10.yr) * 24.0 - owner10.hei * 0.5;
             Boot.ME.slowMo(0.5, 0.2, false, null);
             this.owner.spr.get_anim().suspendForF(60.0 * cast(super.get_curSkillInf().props.duration2, Float));
-            this.owner._level.fx.doorExplosion(value6, impactY, this.owner.dir, 14063996);
-            this.owner._level.fx.wood(value6, impactY, 100, this.owner.dir);
+            this.owner._level.fx.doorExplosion(impactX, impactY, this.owner.dir, 14063996);
+            this.owner._level.fx.wood(impactX, impactY, 100, this.owner.dir);
         } else {
             if (anyHit) {
                 Boot.ME.slowMo(cast(super.get_curSkillInf().props.duration2, Float), 0.2, false, null);

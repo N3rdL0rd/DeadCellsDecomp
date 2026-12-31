@@ -215,7 +215,7 @@ class TimeKeeperBot extends en.Mob {
                     this.dash.playChargeSfx(null, null);
                     return;
     };
-        this.dash.dynOnCharging = (this_) -> {
+        this.dash.dynOnCharging = (r) -> {
         var lMap2: LevelMap;
         var n6: Int;
         var walkY2: Int;
@@ -238,7 +238,7 @@ class TimeKeeperBot extends en.Mob {
         } else {
             hasColl2 = false;
         }
-        fx2.timeKeeperDash(value, value2, (distance3 + (hasColl2 ? 3 : 0)) * 24.0, this.dir, this_, 15637265);
+        fx2.timeKeeperDash(value, value2, (distance3 + (hasColl2 ? 3 : 0)) * 24.0, this.dir, r, 15637265);
         return;
     };
         this.dash.dynOnChargeComplete = function(): Void { this.dash.playReleaseSfx(null, null); };
@@ -353,15 +353,15 @@ class TimeKeeperBot extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (e1.isDodgingWithoutParry()) {
+            var e2: Entity;
+            e2 = e.next();
+            if (e2.isDodgingWithoutParry()) {
                 continue;
             }
             var dashArea: tool.Area = this.dashArea;
             var flag: Bool;
-            if (e1.life > 0 && !e1.destroyed) {
-                if (e1.useRectHitbox) {
+            if (e2.life > 0 && !e2.destroyed) {
+                if (e2.useRectHitbox) {
                     if (dashArea.isCircle) {
                         var value: Float;
                         if (dashArea.relativeTo == null) {
@@ -372,7 +372,7 @@ class TimeKeeperBot extends en.Mob {
                             value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + dashArea.x * dashArea.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value >= (e1.cx + e1.xr) * 24.0 - e1.radius - dashArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value >= (e2.cx + e2.xr) * 24.0 - e2.radius - dashArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value2: Float;
                             if (dashArea.relativeTo == null) {
                                 value2 = dashArea.x;
@@ -381,7 +381,7 @@ class TimeKeeperBot extends en.Mob {
                                 relativeTo3 = dashArea.relativeTo;
                                 value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + dashArea.x * dashArea.relativeTo.dir;
                             }
-                            flag2 = value2 < (e1.cx + e1.xr) * 24.0 + e1.radius + dashArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value2 < (e2.cx + e2.xr) * 24.0 + e2.radius + dashArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -401,7 +401,7 @@ class TimeKeeperBot extends en.Mob {
                                     value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + dashArea.y;
                                 }
                             }
-                            flag3 = value3 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - dashArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value3 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - dashArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -420,7 +420,7 @@ class TimeKeeperBot extends en.Mob {
                                     value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + dashArea.y;
                                 }
                             }
-                            flag = value4 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + dashArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value4 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + dashArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
                         }
@@ -434,7 +434,7 @@ class TimeKeeperBot extends en.Mob {
                             value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + dashArea.x * dashArea.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value5 >= (e1.cx + e1.xr) * 24.0 - e1.radius - dashArea.widPx * 0.5) {
+                        if (value5 >= (e2.cx + e2.xr) * 24.0 - e2.radius - dashArea.widPx * 0.5) {
                             var value6: Float;
                             if (dashArea.relativeTo == null) {
                                 value6 = dashArea.x;
@@ -443,7 +443,7 @@ class TimeKeeperBot extends en.Mob {
                                 relativeTo9 = dashArea.relativeTo;
                                 value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + dashArea.x * dashArea.relativeTo.dir;
                             }
-                            flag4 = value6 < (e1.cx + e1.xr) * 24.0 + e1.radius + dashArea.widPx * 0.5;
+                            flag4 = value6 < (e2.cx + e2.xr) * 24.0 + e2.radius + dashArea.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -463,7 +463,7 @@ class TimeKeeperBot extends en.Mob {
                                     value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + dashArea.y;
                                 }
                             }
-                            flag5 = value7 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - dashArea.heiPx * 0.5;
+                            flag5 = value7 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - dashArea.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -482,7 +482,7 @@ class TimeKeeperBot extends en.Mob {
                                     value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + dashArea.y;
                                 }
                             }
-                            flag = value8 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + dashArea.heiPx * 0.5;
+                            flag = value8 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + dashArea.heiPx * 0.5;
                         } else {
                             flag = false;
                         }
@@ -512,10 +512,10 @@ class TimeKeeperBot extends en.Mob {
                             }
                         }
                         var value11: Float;
-                        value11 = (e1.cx + e1.xr) * 24.0;
+                        value11 = (e2.cx + e2.xr) * 24.0;
                         var value12: Float;
-                        value12 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (dashArea.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (dashArea.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                        value12 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (dashArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (dashArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                     } else {
                         var value13: Float;
                         if (dashArea.relativeTo == null) {
@@ -526,7 +526,7 @@ class TimeKeeperBot extends en.Mob {
                             value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + dashArea.x * dashArea.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if ((e1.cx + e1.xr) * 24.0 >= value13 - dashArea.widPx * 0.5 - e1.radius * 0.75) {
+                        if ((e2.cx + e2.xr) * 24.0 >= value13 - dashArea.widPx * 0.5 - e2.radius * 0.75) {
                             var value14: Float;
                             if (dashArea.relativeTo == null) {
                                 value14 = dashArea.x;
@@ -535,7 +535,7 @@ class TimeKeeperBot extends en.Mob {
                                 relativeTo18 = dashArea.relativeTo;
                                 value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + dashArea.x * dashArea.relativeTo.dir;
                             }
-                            flag6 = (e1.cx + e1.xr) * 24.0 < value14 + dashArea.widPx * 0.5 + e1.radius * 0.75;
+                            flag6 = (e2.cx + e2.xr) * 24.0 < value14 + dashArea.widPx * 0.5 + e2.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -555,7 +555,7 @@ class TimeKeeperBot extends en.Mob {
                                     value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + dashArea.y;
                                 }
                             }
-                            flag7 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= value15 - dashArea.heiPx * 0.5 - e1.radius * 0.75;
+                            flag7 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= value15 - dashArea.heiPx * 0.5 - e2.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -574,7 +574,7 @@ class TimeKeeperBot extends en.Mob {
                                     value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + dashArea.y;
                                 }
                             }
-                            flag = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < value16 + dashArea.heiPx * 0.5 + e1.radius * 0.75;
+                            flag = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 < value16 + dashArea.heiPx * 0.5 + e2.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -583,33 +583,33 @@ class TimeKeeperBot extends en.Mob {
             } else {
                 flag = false;
             }
-            if (flag && !e1.cd.fastCheck.exists(1772093440 | (this.__uid & 2097151))) {
+            if (flag && !e2.cd.fastCheck.exists(1772093440 | (this.__uid & 2097151))) {
                 var flag8: Bool;
                 if (this.dir == 1) {
-                    var value17: Float = (e1.spr != null ? e1.spr.x : (e1.cx + e1.xr) * 24.0);
+                    var value17: Float = (e2.spr != null ? e2.spr.x : (e2.cx + e2.xr) * 24.0);
                     var value18: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                     flag8 = value17 > value18 + this.dir * 5;
                 } else {
-                    var value19: Float = (e1.spr != null ? e1.spr.x : (e1.cx + e1.xr) * 24.0);
+                    var value19: Float = (e2.spr != null ? e2.spr.x : (e2.cx + e2.xr) * 24.0);
                     var value20: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
                     flag8 = value19 < value20 + this.dir * 5;
                 }
                 if (flag8) {
                     var e1Cd: tool.Cooldown;
-                    e1Cd = e1.cd;
+                    e1Cd = e2.cd;
                     var n: Int;
                     n = 1772093440 | (this.__uid & 2097151);
-                    e1Cd._setF(n, 0.5 * e1.cd.baseFps, false);
-                    e1.cancelVelocities();
+                    e1Cd._setF(n, 0.5 * e2.cd.baseFps, false);
+                    e2.cancelVelocities();
                     var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("dash").power, this.brutalityTier);
-                    tool.atk.AttackUtils.hit(atk, e1);
+                    tool.atk.AttackUtils.hit(atk, e2);
                     if (atk.hitResult == HitResult.Block) {
                         super.get_mvWalk().cancelJump();
                         this.bdx = this.dx = 0.0;
                         this.endDash(true);
                         super.bump(-this.dir * 0.1, -0.2, null);
-                        super.setPosCase(e1.cx + e1.dir * 2, e1.cy, null, null);
+                        super.setPosCase(e2.cx + e2.dir * 2, e2.cy, null, null);
                     }
                 }
             }

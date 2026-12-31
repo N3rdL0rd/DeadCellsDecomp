@@ -37,7 +37,7 @@ class LongBow extends tool.weap.BaseBow {
         b.removeAllLights(true);
         var value3: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * value3, 0.35);
-        b.beforeHit = (this_, e) -> e.setTag(2, b.getElapsedDistCase() >= cast(this.get_curSkillInf().props.range, Float));
+        b.beforeHit = (e2, a) -> a.setTag(2, b.getElapsedDistCase() >= cast(this.get_curSkillInf().props.range, Float));
         if (bulletsOut != null) {
             bulletsOut.push(b);
         }

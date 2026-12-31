@@ -335,9 +335,9 @@ class EnterThroneRoom extends GameCinematic {
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 400, null);
-        for (e1 in forceFields) {
+        for (e in forceFields) {
             this.cm.__add(function(): Void {
-        e1.close(null);
+        e.close(null);
     }, 0, null);
         }
         this.cm.__add(function(): Void {

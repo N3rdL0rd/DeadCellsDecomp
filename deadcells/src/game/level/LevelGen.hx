@@ -283,8 +283,8 @@ class SeedErrorException {
         var ret: String = this.text + "\n\nRoom errors:\n";
         var room: { function hasNext(): Bool; function next(): String; } = this.roomErrors.keys();
         while (room.hasNext()) {
-            var room11: String = room.next();
-            ret += room11 + " => " + this.roomErrors.get(room11) + "\n";
+            var room: String = room.next();
+            ret += room + " => " + this.roomErrors.get(room) + "\n";
         }
         ret += "\nStructure:\n";
         var zStack: Array<RoomNode> = [this.root];
@@ -292,24 +292,24 @@ class SeedErrorException {
             var stack: Array<RoomNode> = [zStack.shift()];
             ret += "digraph " + stack[0].uid + "Root {\n";
             while (stack.length > 0) {
-                var room1: RoomNode = stack.shift();
-                var roomDesc: String = Std.string(room1) + "";
-                if (room1.parentLinkConstraint != LinkConstraint.All) {
-                    roomDesc += "\n" + Std.string(room1.parentLinkConstraint);
+                var room: RoomNode = stack.shift();
+                var roomDesc: String = Std.string(room) + "";
+                if (room.parentLinkConstraint != LinkConstraint.All) {
+                    roomDesc += "\n" + Std.string(room.parentLinkConstraint);
                 }
-                if (cast(this.roomErrors.get(room1.uid), Int) > 0) {
-                    roomDesc += "\nErrors: " + this.roomErrors.get(room1.uid);
+                if (cast(this.roomErrors.get(room.uid), Int) > 0) {
+                    roomDesc += "\nErrors: " + this.roomErrors.get(room.uid);
                 }
-                ret += "\t" + room1.uid + "[label=\"" + roomDesc + "\"";
-                if (cast(this.roomErrors.get(room1.uid), Int) > 0) {
+                ret += "\t" + room.uid + "[label=\"" + roomDesc + "\"";
+                if (cast(this.roomErrors.get(room.uid), Int) > 0) {
                     ret += ", color=red";
                 }
                 ret += "];\n";
-                for (child in room1.children) {
+                for (child in room.children) {
                     stack.push(child);
-                    ret += "\t" + room1.uid + " -> " + child.uid + ";\n";
+                    ret += "\t" + room.uid + " -> " + child.uid + ";\n";
                 }
-                for (child in room1.zChildren) {
+                for (child in room.zChildren) {
                     zStack.push(child);
                 }
             }

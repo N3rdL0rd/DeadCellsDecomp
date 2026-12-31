@@ -69,8 +69,8 @@ class LogUtils {
         var logEntry: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; } = { text: text, severity: severity, date: Date.now(), pos: pos };
         var output: { function hasNext(): Bool; function next(): { function receiveLog(a0: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; }): Void; }; } = tool.log.LogUtils.outputs.iterator();
         while (output.hasNext()) {
-            var output1: { function receiveLog(a0: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; }): Void; } = output.next();
-            output1.receiveLog(logEntry);
+            var output: { function receiveLog(a0: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; }): Void; } = output.next();
+            output.receiveLog(logEntry);
         }
     }
 

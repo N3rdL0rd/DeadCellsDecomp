@@ -224,8 +224,8 @@ class CeilTurret extends en.active.Turret {
     public override function dispose(): Void {
         super.dispose();
         var e: HSprite = null;
-        for (e_it in this.links) {
-            e = e_it;
+        for (e2 in this.links) {
+            e = e2;
             if (e != null && e.parent != null) {
                 e.parent.removeChild(e);
             }
@@ -585,8 +585,8 @@ class CeilTurret extends en.active.Turret {
         }
         var i: Int = 0;
         var e: HSprite = null;
-        for (e_it in this.links) {
-            e = e_it;
+        for (e2 in this.links) {
+            e = e2;
             var me: pr.Game;
             me = pr.Game.ME;
             var ftime: Float;
@@ -833,8 +833,8 @@ class CeilTurret extends en.active.Turret {
         var loader: hxd.res.Loader = hxd.Res.get_loader();
         audioRecv.playEventAt((cast loader.loadCache("sfx/active/active_ceillingturret_deploy.wav", hxd.res.Sound) : hxd.res.Sound), super.get_headX(), super.get_headY(), null, null, null);
         var e: HSprite;
-        for (e_it in this.balloons) {
-            e = e_it;
+        for (e2 in this.balloons) {
+            e = e2;
             if (e != null && e.parent != null) {
                 e.parent.removeChild(e);
             }
@@ -842,21 +842,21 @@ class CeilTurret extends en.active.Turret {
         this.balloons = ([] : Array<HSprite>);
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var marks: haxe.ds.IntMap<Dynamic> = new haxe.ds.IntMap<Dynamic>();
-        Bresenham.iterateDisc(this.cx, this.cy, 4, function(n: Int, __lam1: Int): Void {
+        Bresenham.iterateDisc(this.cx, this.cy, 4, function(x: Int, y: Int): Void {
             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
             var flag: Bool;
-            if (levelMap.hasColl(n, __lam1)) {
+            if (levelMap.hasColl(x, y)) {
                 var map2: LevelMap = this._level == null ? null : this._level.map;
-                var coordId2: Int = Const.coordId(n, __lam1);
+                var coordId2: Int = Const.coordId(x, y);
                 flag = !marks.exists(coordId2);
             } else {
                 flag = false;
             }
             if (flag) {
                 var map3: LevelMap = this._level == null ? null : this._level.map;
-                var coordId3: Int = Const.coordId(n, __lam1);
+                var coordId3: Int = Const.coordId(x, y);
                 marks.set(coordId3, true);
-                pts.push(new tool.CPoint(n, __lam1));
+                pts.push(new tool.CPoint(x, y));
             }
         });
         var dh: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast pts : Array<tool.CPoint>));

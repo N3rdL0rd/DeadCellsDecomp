@@ -21,8 +21,8 @@ class HeroDeath extends HeroDeathBase {
     public function new(e: en.Hero, lostBody: Bool) {
         super(e, lostBody);
         super.sendDeathStats();
-        for (e1 in this.hero._level.entities) {
-            e1.hideUI();
+        for (e in this.hero._level.entities) {
+            e.hideUI();
         }
         super.createHomunculus();
         var assetsFx: SpriteLib = Assets.fx;
@@ -235,53 +235,53 @@ class HeroDeath extends HeroDeathBase {
             p.onBounce = this._fxHomunculusExit.bind(p);
         }
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
-        var p1: HParticle = this.pool.alloc(this.fxSb, assetsFxTile2._fxSmokeWhite[Std.random(assetsFxTile2._fxSmokeWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
+        var p: HParticle = this.pool.alloc(this.fxSb, assetsFxTile2._fxSmokeWhite[Std.random(assetsFxTile2._fxSmokeWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
         var rtChannelWeight64: Float = 1.0;
         var value25: Float = (((16777215 : UInt) >>> 16) : UInt);
         var value26: Float = value25 + (((c >>> 16) : UInt) - value25) * rtChannelWeight64;
-        p1.r = Std.int((value26 > 0.0 ? value26 + 0.5 : (value26 < 0.0 ? value26 - 0.5 : 0.0))) / 255.0;
+        p.r = Std.int((value26 > 0.0 ? value26 + 0.5 : (value26 < 0.0 ? value26 - 0.5 : 0.0))) / 255.0;
         var value27: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
         var value28: Float = value27 + (((c >>> 8 & 255) : UInt) - value27) * rtChannelWeight64;
-        p1.g = Std.int((value28 > 0.0 ? value28 + 0.5 : (value28 < 0.0 ? value28 - 0.5 : 0.0))) / 255.0;
+        p.g = Std.int((value28 > 0.0 ? value28 + 0.5 : (value28 < 0.0 ? value28 - 0.5 : 0.0))) / 255.0;
         var value29: Float = (((16777215 : UInt) & 255) : UInt);
         var value30: Float = value29 + (((c & 255) : UInt) - value29) * rtChannelWeight64;
-        p1.b = Std.int((value30 > 0.0 ? value30 + 0.5 : (value30 < 0.0 ? value30 - 0.5 : 0.0))) / 255.0;
-        p1.scaleX = p1.scaleY = 0.1 + Math.random() * 0.15;
-        p1.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);
-        p1.ds = 0.1;
-        p1.dsFrict = 0.6;
-        p1.scaleMul = 0.95;
+        p.b = Std.int((value30 > 0.0 ? value30 + 0.5 : (value30 < 0.0 ? value30 - 0.5 : 0.0))) / 255.0;
+        p.scaleX = p.scaleY = 0.1 + Math.random() * 0.15;
+        p.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);
+        p.ds = 0.1;
+        p.dsFrict = 0.6;
+        p.scaleMul = 0.95;
         var random3: Float = Math.random();
-        p1.dx = dir * random3;
-        p1.gy = -(0.01 + Math.random() * 0.04);
-        p1.frictX = p1.frictY = 0.92;
-        p1.rotation = Math.random() * 6.28;
-        p1.dr = 0.03 + Math.random() * 0.03;
-        p1.set_lifeS(0.3 + Math.random() * 0.2);
+        p.dx = dir * random3;
+        p.gy = -(0.01 + Math.random() * 0.04);
+        p.frictX = p.frictY = 0.92;
+        p.rotation = Math.random() * 6.28;
+        p.dr = 0.03 + Math.random() * 0.03;
+        p.set_lifeS(0.3 + Math.random() * 0.2);
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
-        p1 = this.pool.alloc(this.fxSb, assetsFxTile3._fxSmokeWhite[Std.random(assetsFxTile3._fxSmokeWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
+        p = this.pool.alloc(this.fxSb, assetsFxTile3._fxSmokeWhite[Std.random(assetsFxTile3._fxSmokeWhite.length)], x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), null);
         var rtChannelWeight88: Float = 1.0;
         var value31: Float = (((16777215 : UInt) >>> 16) : UInt);
         var value32: Float = value31 + (((c >>> 16) : UInt) - value31) * rtChannelWeight88;
-        p1.r = Std.int((value32 > 0.0 ? value32 + 0.5 : (value32 < 0.0 ? value32 - 0.5 : 0.0))) / 255.0;
+        p.r = Std.int((value32 > 0.0 ? value32 + 0.5 : (value32 < 0.0 ? value32 - 0.5 : 0.0))) / 255.0;
         var value33: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
         var value34: Float = value33 + (((c >>> 8 & 255) : UInt) - value33) * rtChannelWeight88;
-        p1.g = Std.int((value34 > 0.0 ? value34 + 0.5 : (value34 < 0.0 ? value34 - 0.5 : 0.0))) / 255.0;
+        p.g = Std.int((value34 > 0.0 ? value34 + 0.5 : (value34 < 0.0 ? value34 - 0.5 : 0.0))) / 255.0;
         var value35: Float = (((16777215 : UInt) & 255) : UInt);
         var value36: Float = value35 + (((c & 255) : UInt) - value35) * rtChannelWeight88;
-        p1.b = Std.int((value36 > 0.0 ? value36 + 0.5 : (value36 < 0.0 ? value36 - 0.5 : 0.0))) / 255.0;
-        p1.scaleX = p1.scaleY = 0.1 + Math.random() * 0.15;
-        p1.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);
-        p1.ds = 0.1;
-        p1.dsFrict = 0.6;
-        p1.scaleMul = 0.95;
+        p.b = Std.int((value36 > 0.0 ? value36 + 0.5 : (value36 < 0.0 ? value36 - 0.5 : 0.0))) / 255.0;
+        p.scaleX = p.scaleY = 0.1 + Math.random() * 0.15;
+        p.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);
+        p.ds = 0.1;
+        p.dsFrict = 0.6;
+        p.scaleMul = 0.95;
         var random4: Float = Math.random();
-        p1.dx = dir * random4;
-        p1.gy = -(0.01 + Math.random() * 0.04);
-        p1.frictX = p1.frictY = 0.92;
-        p1.rotation = Math.random() * 6.28;
-        p1.dr = 0.03 + Math.random() * 0.03;
-        p1.set_lifeS(0.3 + Math.random() * 0.2);
+        p.dx = dir * random4;
+        p.gy = -(0.01 + Math.random() * 0.04);
+        p.frictX = p.frictY = 0.92;
+        p.rotation = Math.random() * 6.28;
+        p.dr = 0.03 + Math.random() * 0.03;
+        p.set_lifeS(0.3 + Math.random() * 0.2);
     }
 
     public override function onDispose(): Void {

@@ -205,13 +205,13 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 this.parent._level.fx.shockwave((shopCategory.cx + shopCategory.xr) * 24.0, (shopCategory.cy + shopCategory.yr) * 24.0 - shopCategory.hei * 0.5, 24.0);
             }
         }
-        for (shopCategory1 in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 56343) : Array<en.inter.OldShopCategory>)) {
+        for (shopCategory in (cast pr.Level.inlineL41(this.parent._level.entitiesByClass, 56343) : Array<en.inter.OldShopCategory>)) {
             var roomAt7: Room;
-            if (shopCategory1._level == null) {
+            if (shopCategory._level == null) {
                 roomAt7 = null;
             } else {
-                var levelMap7: LevelMap = (shopCategory1._level == null ? null : shopCategory1._level.map);
-                roomAt7 = levelMap7.getRoomAt(shopCategory1.cx, shopCategory1.cy);
+                var levelMap7: LevelMap = (shopCategory._level == null ? null : shopCategory._level.map);
+                roomAt7 = levelMap7.getRoomAt(shopCategory.cx, shopCategory.cy);
             }
             var curMerchant5: en.inter.Merchant;
             curMerchant5 = this.curMerchant;
@@ -223,8 +223,8 @@ class DookuInteractionKillMerchant extends en.dookuInteractions.DookuInteraction
                 roomAt8 = levelMap8.getRoomAt(curMerchant5.cx, curMerchant5.cy);
             }
             if (roomAt7 == roomAt8) {
-                shopCategory1.kill();
-                this.parent._level.fx.shockwave((shopCategory1.cx + shopCategory1.xr) * 24.0, (shopCategory1.cy + shopCategory1.yr) * 24.0 - shopCategory1.hei * 0.5, 24.0);
+                shopCategory.kill();
+                this.parent._level.fx.shockwave((shopCategory.cx + shopCategory.xr) * 24.0, (shopCategory.cy + shopCategory.yr) * 24.0 - shopCategory.hei * 0.5, 24.0);
             }
         }
         this.curMerchant.kill();

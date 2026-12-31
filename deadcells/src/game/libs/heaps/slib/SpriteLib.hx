@@ -474,21 +474,21 @@ class SpriteLib {
 		return e;
 	}
 
-	public function getTile(g:String, frame=0, px:Float=0.0, py:Float=0.0, ?flipMode:TileFlipMode) : h2d.Tile {
+	public function getTile(g:String, frame=0, pivotX:Float=0.0, pivotY:Float=0.0, ?flipMode:TileFlipMode) : h2d.Tile {
 		if( flipMode==null )
 			flipMode = None;
 		var fd = getFrameData(g, frame);
 		if ( fd == null)
 			throw 'Unknown group $g#$frame!';
 		var t  = pages[fd.page].clone();
-		return updTile(t, g,frame,px,py,flipMode);
+		return updTile(t, g,frame,pivotX,pivotY,flipMode);
 	}
 
 	public inline function getBitmap(g:String, ?frame=0, ?px:Float=0.0, ?py:Float=0.0, ?p:h2d.Object) : h2d.Bitmap {
 		return new h2d.Bitmap( getTile(g,frame,px,py), p );
 	}
 
-	public function updTile(t:h2d.Tile, g:String, frame=0, px:Float=0.0, py:Float=0.0, flipMode:TileFlipMode) : h2d.Tile {
+	public function updTile(t:h2d.Tile, g:String, frame=0, pivotX:Float=0.0, pivotY:Float=0.0, flipMode:TileFlipMode) : h2d.Tile {
 		if( flipMode==null )
 			flipMode = None;
 		var fd = getFrameData(g, frame);
@@ -498,26 +498,26 @@ class SpriteLib {
 		t.setPosition(fd.x, fd.y);
 		t.setSize(fd.wid, fd.hei);
 
-		t.dx = -Std.int( fd.realWid * px + fd.realX );
-		t.dy = -Std.int( fd.realHei * py + fd.realY );
+		t.dx = -Std.int( fd.realWid * pivotX + fd.realX );
+		t.dy = -Std.int( fd.realHei * pivotY + fd.realY );
 
 		switch( flipMode ) {
 			case None :
 			case FlipX :
 				t.flipX();
 				var newRealX = -Std.int( fd.realWid - fd.wid - Math.abs(fd.realX) );
-				t.dx = -Std.int( px * fd.realWid + newRealX );
+				t.dx = -Std.int( pivotX * fd.realWid + newRealX );
 			case FlipY :
 				t.flipY();
 				var newRealY = -Std.int( fd.realHei - fd.hei - Math.abs(fd.realY) );
-				t.dy = -Std.int( py * fd.realHei + newRealY );
+				t.dy = -Std.int( pivotY * fd.realHei + newRealY );
 			case FlipXY :
 				t.flipX();
 				t.flipY();
 				var newRealX = -Std.int( fd.realWid - fd.wid - Math.abs(fd.realX) );
 				var newRealY = -Std.int( fd.realHei - fd.hei - Math.abs(fd.realY) );
-				t.dx = -Std.int( px * fd.realWid + newRealX );
-				t.dy = -Std.int( py * fd.realHei + newRealY );
+				t.dx = -Std.int( pivotX * fd.realWid + newRealX );
+				t.dy = -Std.int( pivotY * fd.realHei + newRealY );
 		}
 
 		return t;

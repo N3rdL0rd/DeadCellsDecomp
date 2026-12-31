@@ -5,8 +5,8 @@ import level.struct.Scoring;
 import libs.Rand;
 
 class S_Ossuary extends Scoring {
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildSecondaryRooms(): Void {

@@ -642,10 +642,10 @@ class Options {
         }
         }
         var o: Options = new Options();
-        var readFile: ((String) -> Void) = function(rtLiftedArg: String): Void {
+        var readFile: ((String) -> Void) = function(fileToRead: String): Void {
             var d: Dynamic;
             try {
-                d = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(tool.File.getBytes(rtLiftedArg).toString())).doParse());
+                d = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(tool.File.getBytes(fileToRead).toString())).doParse());
             } catch (var3:Dynamic) {
                 d = null;
             }

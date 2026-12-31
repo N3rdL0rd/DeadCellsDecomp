@@ -52,11 +52,11 @@ class BreakableGround extends en.Interactive {
             }
         }
         var n3: Int = x + w;
-        for (cx1 in x...n3) {
+        for (cx in x...n3) {
             var n4: Int;
             n4 = y + h + 3;
             for (cy in y + h...n4) {
-                lvl.map.addSpot(21, cx1, cy);
+                lvl.map.addSpot(21, cx, cy);
             }
         }
     }
@@ -165,20 +165,20 @@ class BreakableGround extends en.Interactive {
                     if (centerFactorX3 == null) {
                         centerFactorX3 = 0.0;
                     }
-                    var e1: HSprite = new HSprite(this._level.slib, "ceiling", 0, null);
+                    var e: HSprite = new HSprite(this._level.slib, "ceiling", 0, null);
                     if (b != null) {
-                        b.addChild(e1);
+                        b.addChild(e);
                     }
-                    var e1Pivot: SpritePivot = e1.pivot;
+                    var e1Pivot: SpritePivot = e.pivot;
                     e1Pivot.centerFactorX = cast(centerFactorX3, Float);
                     e1Pivot.centerFactorY = cast(centerFactorY3, Float);
                     e1Pivot.usingFactor = true;
                     e1Pivot.isUndefined = false;
                     if (smoothE1 != null) {
-                        e1.smooth = smoothE1;
+                        e.smooth = smoothE1;
                     }
-                    e1.blendMode = h2d.BlendMode.None;
-                    this._level.lDisp.applyLayerConf(e1, "MainFrontWalls");
+                    e.blendMode = h2d.BlendMode.None;
+                    this._level.lDisp.applyLayerConf(e, "MainFrontWalls");
                 }
             }
         }
@@ -347,11 +347,11 @@ class BreakableGround extends en.Interactive {
             }
         }
         var n3: Int = this.cx + this.cwid;
-        for (cx1 in this.cx...n3) {
+        for (cx in this.cx...n3) {
             var n4: Int;
             n4 = this.cy + this.chei + 3;
             for (cy in this.cy + this.chei...n4) {
-                this._level.map.removeSpot(21, cx1, cy);
+                this._level.map.removeSpot(21, cx, cy);
             }
         }
         this._level.fx.breakGround(this.cx, this.cy, this.cwid, this.chei);
@@ -400,8 +400,8 @@ class BreakableGround extends en.Interactive {
         }
         var hasRune: Bool = user.itemMeta.hasPermanentItem("BreakableGroundKey");
         var e: en.Hero;
-        for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-            e = e_it;
+        for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+            e = e2;
             var flag: Bool;
             if (e._level != null) {
                 var levelMap: LevelMap;

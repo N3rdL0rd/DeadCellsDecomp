@@ -169,11 +169,11 @@ class CastleAlchemy extends Castle {
         if (assetsFx2.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
-        var hSpriteBatch: HSpriteBatch = new HSpriteBatch(assetsFx2.pages[0], bgAddMask);
-        hSpriteBatch.hasRotationScale = true;
-        hSpriteBatch.blendMode = h2d.BlendMode.Add;
-        hSpriteBatch.x = (-room.x * 24);
-        hSpriteBatch.y = (-room.y) * 24;
+        var bgAddBatch: HSpriteBatch = new HSpriteBatch(assetsFx2.pages[0], bgAddMask);
+        bgAddBatch.hasRotationScale = true;
+        bgAddBatch.blendMode = h2d.BlendMode.Add;
+        bgAddBatch.x = (-room.x * 24);
+        bgAddBatch.y = (-room.y) * 24;
         this.level.scroller.addChildAt(bgAddMask, Const.DP_BACKGROUND);
         var addColor: Int = -15033612;
         var assetsFx: SpriteLib = Assets.fx;
@@ -185,10 +185,10 @@ class CastleAlchemy extends Castle {
         if (centerFactorX == null) {
             centerFactorX = 0.0;
         }
-        if (hSpriteBatch.tile.isDisposed() && assetsFx.pages.length == 1) {
-            hSpriteBatch.tile.setTexture(assetsFx.pages[0].innerTex);
+        if (bgAddBatch.tile.isDisposed() && assetsFx.pages.length == 1) {
+            bgAddBatch.tile.setTexture(assetsFx.pages[0].innerTex);
         }
-        var be: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsFx, "fxRadial", 0);
+        var be: HSpriteBE = new HSpriteBE(bgAddBatch, assetsFx, "fxRadial", 0);
         var bePivot: SpritePivot = be.pivot;
         bePivot.centerFactorX = cast(centerFactorX, Float);
         bePivot.centerFactorY = cast(centerFactorY, Float);
@@ -209,9 +209,9 @@ class CastleAlchemy extends Castle {
         var value5: Float = (((16777215 : UInt) & 255) : UInt);
         var value6: Float = value5 + (((addColor & 255) : UInt) - value5) * rtChannelWeight170;
         be.b = Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))) / 255.0;
-        var value7 = (xmax - xmin) * 4;
+        var nrays = (xmax - xmin) * 4;
         var rays: Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }> = ([] : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>);
-            for (i in 0...value7) {
+            for (i in 0...nrays) {
             var assetsFx3: SpriteLib = Assets.fx;
             var centerFactorX2: Null<Float> = 0.5;
             var centerFactorY2: Null<Float> = 0.0;
@@ -221,16 +221,16 @@ class CastleAlchemy extends Castle {
             if (centerFactorX2 == null) {
                 centerFactorX2 = 0.0;
             }
-            if (hSpriteBatch.tile.isDisposed() && assetsFx3.pages.length == 1) {
-                hSpriteBatch.tile.setTexture(assetsFx3.pages[0].innerTex);
+            if (bgAddBatch.tile.isDisposed() && assetsFx3.pages.length == 1) {
+                bgAddBatch.tile.setTexture(assetsFx3.pages[0].innerTex);
             }
-            var be1: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsFx3, "fxGodray", 0);
-            var be1Pivot: SpritePivot = be1.pivot;
+            var be: HSpriteBE = new HSpriteBE(bgAddBatch, assetsFx3, "fxGodray", 0);
+            var be1Pivot: SpritePivot = be.pivot;
             be1Pivot.centerFactorX = cast(centerFactorX2, Float);
             be1Pivot.centerFactorY = cast(centerFactorY2, Float);
             be1Pivot.usingFactor = true;
             be1Pivot.isUndefined = false;
-            be1.updateTile();
+            be.updateTile();
             var rng2: Rand = this.rng;
             var seed2: Float = rng2.seed;
             var seed: Float = (seed2 * 16807.0) % 2147483647.0;
@@ -242,32 +242,32 @@ class CastleAlchemy extends Castle {
             rng3.seed = seed8;
             var z: Float = 0.65 + ((Std.int(seed8) & 1073741823) : Int) % 10007 / 10007.0 * 0.25;
             var cy: Float = ymin - (ymax - ymin) * (1.0 - z);
-            be1.x = cx * 24.0;
-            be1.y = cy * 24.0;
+            be.x = cx * 24.0;
+            be.y = cy * 24.0;
             var rng4: Rand = this.rng;
             var seed4: Float = rng4.seed;
             var seed9: Float = (seed4 * 16807.0) % 2147483647.0;
             rng4.seed = seed9;
-            be1.scaleX = (z + 0.1) * (0.5 + ((Std.int(seed9) & 1073741823) : Int) % 10007 / 10007.0 * 0.5);
+            be.scaleX = (z + 0.1) * (0.5 + ((Std.int(seed9) & 1073741823) : Int) % 10007 / 10007.0 * 0.5);
             var rng5: Rand = this.rng;
             var seed5: Float = rng5.seed;
             var seed10: Float = (seed5 * 16807.0) % 2147483647.0;
             rng5.seed = seed10;
             var value8: Float = (ymax - cy) * 24.0;
-            var be1T: h2d.Tile = be1.t;
-            be1.scaleY = value8 / be1T.height * (0.5 + ((Std.int(seed10) & 1073741823) : Int) % 10007 / 10007.0 * 0.25);
+            var be1T: h2d.Tile = be.t;
+            be.scaleY = value8 / be1T.height * (0.5 + ((Std.int(seed10) & 1073741823) : Int) % 10007 / 10007.0 * 0.25);
             var rtChannelWeight233: Float = 1.0;
             var value9: Float = (((16777215 : UInt) >>> 16) : UInt);
             var value10: Float = (((addColor >>> 16) : UInt) - value9) * rtChannelWeight233;
             var value11: Float = value9 + value10;
-            be1.r = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / 255.0;
+            be.r = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / 255.0;
             var value12: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
             var value13: Float = value12 + (((addColor >>> 8 & 255) : UInt) - value12) * rtChannelWeight233;
-            be1.g = Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) / 255.0;
+            be.g = Std.int((value13 > 0.0 ? value13 + 0.5 : (value13 < 0.0 ? value13 - 0.5 : 0.0))) / 255.0;
             var value14: Float = (((16777215 : UInt) & 255) : UInt);
             var value15: Float = (((addColor & 255) : UInt) - value14) * rtChannelWeight233;
             var value16: Float = value14 + value15;
-            be1.b = Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0))) / 255.0;
+            be.b = Std.int((value16 > 0.0 ? value16 + 0.5 : (value16 < 0.0 ? value16 - 0.5 : 0.0))) / 255.0;
             var rng6: Rand = this.rng;
             var seed6: Float = rng6.seed;
             var seed11: Float = (seed6 * 16807.0) % 2147483647.0;
@@ -277,7 +277,7 @@ class CastleAlchemy extends Castle {
             var seed7: Float = rng7.seed;
             var seed12: Float = (seed7 * 16807.0) % 2147483647.0;
             rng7.seed = seed12;
-            rays.push({ be: be1, t: value17, x: be1.x, y: be1.y, z: z, speed: 1.0 + ((Std.int(seed12) & 1073741823) : Int) % 10007 / 10007.0 });
+            rays.push({ be: be, t: value17, x: be.x, y: be.y, z: z, speed: 1.0 + ((Std.int(seed12) & 1073741823) : Int) % 10007 / 10007.0 });
         }
         this.godRays.push(cast { room: room, mask: bgAddMask, rays: rays });
     }
@@ -314,39 +314,39 @@ class CastleAlchemy extends Castle {
         var delta: Float;
         var roomX: Int;
         var roomWidth: Int;
-        for (e1 in this.shelvesScroll) {
+        for (e in this.shelvesScroll) {
             var maxDelta: Float;
-            if (e1.maxDelta != 0.0) {
+            if (e.maxDelta != 0.0) {
                 var viewportHalfWidth: Float;
                 viewportHalfWidth = vp.wid * 0.5;
                 var viewportCenterX: Float;
                 viewportCenterX = vp.x;
                 var roomHalfWidth: Float;
-                roomHalfWidth = e1.roomWidth * 0.5;
+                roomHalfWidth = e.roomWidth * 0.5;
                 var roomCenterX: Float;
-                roomCenterX = e1.roomX + roomHalfWidth;
+                roomCenterX = e.roomX + roomHalfWidth;
                 maxDelta = roomHalfWidth + viewportHalfWidth;
                 delta = viewportCenterX - roomCenterX;
                 var lastPos: Float;
-                lastPos = e1.sprite.x;
+                lastPos = e.sprite.x;
                 var e1Sprite: HSprite;
-                e1Sprite = e1.sprite;
-                e1Sprite.x = e1.xmin + delta / maxDelta * e1.maxDelta * 0.5;
-                e1Sprite.y = e1.ymin;
-                e1.delta = lastPos - e1.sprite.x;
+                e1Sprite = e.sprite;
+                e1Sprite.x = e.xmin + delta / maxDelta * e.maxDelta * 0.5;
+                e1Sprite.y = e.ymin;
+                e.delta = lastPos - e.sprite.x;
             }
         }
         for (smoke in this.smokes) {
-            var value: Float;
-            value = smoke.speed * this.tmod / 60.0 + smoke.shelf.delta;
+            var delta: Float;
+            delta = smoke.speed * this.tmod / 60.0 + smoke.shelf.delta;
             var width: Int;
             width = smoke.width;
             roomX = smoke.roomX;
             roomWidth = smoke.roomWidth;
             var sprite: HSprite = null;
-            for (sprite_it in (cast smoke.sprites : Array<HSprite>)) {
-                sprite = sprite_it;
-                sprite.x = value + sprite.x;
+            for (sprite2 in (cast smoke.sprites : Array<HSprite>)) {
+                sprite = sprite2;
+                sprite.x = delta + sprite.x;
                 sprite.y = sprite.y;
             }
             for (sprite in (cast smoke.sprites : Array<HSprite>)) {
@@ -389,22 +389,22 @@ class CastleAlchemy extends Castle {
             if (gr.mask.visible) {
                 var grRoom: Room;
                 grRoom = gr.room;
-                var value4: Float;
-                value4 = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
+                var xmid: Float;
+                xmid = (gr.room.x + grRoom.x + grRoom.wid) * 24 * 0.5;
                 var grRoom2: Room;
                 grRoom2 = gr.room;
-                var value5: Float;
-                value5 = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
+                var ymid: Float;
+                ymid = (gr.room.y + grRoom2.y + grRoom2.hei) * 24 * 0.5;
                 for (e in (cast gr.rays : Array<{ var be: HSpriteBE; var speed: Float; var t: Float; var x: Float; var y: Float; var z: Float; }>)) {
                     var value6: Float;
                     value6 = Math.cos(e.t + this.ftime / 60.0 * e.speed);
                     e.be.a = (value6 + 1.0) * 0.5 * 0.1;
-                    var value7: Float;
-                    value7 = (vp.x - value4) * (1.0 - e.z);
-                    var value8: Float;
-                    value8 = (vp.y - value5) * (1.0 - e.z);
-                    e.be.x = e.x + value7;
-                    e.be.y = e.y + value8;
+                    var dx: Float;
+                    dx = (vp.x - xmid) * (1.0 - e.z);
+                    var dy: Float;
+                    dy = (vp.y - ymid) * (1.0 - e.z);
+                    e.be.x = e.x + dx;
+                    e.be.y = e.y + dy;
                 }
             }
         }
@@ -442,13 +442,13 @@ class CastleAlchemy extends Castle {
             var currentGroup: LibGroup = (str == null ? levelSlib.currentGroup : levelSlib.groups.get(str));
             var frame: Int = (rngRandom == null ? Std.random : rngRandom)(currentGroup.frames.length);
             var px: Int = posX * 24;
-            var frameTile: h2d.Tile = this.level.slib.getTile('${tileName.toLowerCase()}$_postFix', frame, 0.0, 1.0, null);
+            var tile: h2d.Tile = this.level.slib.getTile('${tileName.toLowerCase()}$_postFix', frame, 0.0, 1.0, null);
             if (this.lmap.hasZoneDecoFlag(DecoFlag.WallUsed, posX, zone.ymin, tWidth, tHeight) || this.lmap.hasZoneDecoFlag(DecoFlag.OnOneWay, posX, zone.ymin, tWidth, tHeight)) {
                 posX += tWidth;
                 continue;
             }
                 var groupBackWallProps: StaticGeometryGroup = this.groupBackWallProps;
-                groupBackWallProps.add(posX * 24, floorY, frameTile);
+                groupBackWallProps.add(posX * 24, floorY, tile);
                 {
                 var lmap: LevelMap = this.lmap;
                 var wallUsed: DecoFlag = DecoFlag.WallUsed;
@@ -521,7 +521,7 @@ class CastleAlchemy extends Castle {
                         stack = cast animManager.stack;
                         stack[animManager.stack.length - 1].speed = 0.25;
                     }
-                    super.addDecoLight(px + frameTile.width * 0.5, floorY - 24, "CastleAlcoveLight");
+                    super.addDecoLight(px + tile.width * 0.5, floorY - 24, "CastleAlcoveLight");
                 }
                 if (tileName == "Alcove") {
                     var frame2: Null<Int>;

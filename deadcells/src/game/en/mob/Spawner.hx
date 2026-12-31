@@ -420,11 +420,11 @@ class Spawner extends en.Mob {
                 var x: { function hasNext(): Bool; function next(): Int; };
                 x = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
                 while (x.hasNext()) {
-                    var x1: Int = x.next();
+                    var x: Int = x.next();
                     var walkY2: Float = super.get_pf().walkY;
                     var value: Float = this.cx + this.xr;
                     var value2: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                    var value3: Float = x1 + 0.5;
+                    var value3: Float = x + 0.5;
                     var flag2: Bool;
                     var ty2: Float = walkY2 + 0.5;
                     if (Math.sqrt((value - value3) * (value - value3) + (value2 - ty2) * (value2 - ty2)) >= 2.0) {
@@ -432,14 +432,14 @@ class Spawner extends en.Mob {
                         var ty3: Float;
                         var value4: Float = this.cx + this.xr;
                         var value5: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
-                        var value6: Float = x1 + 0.5;
+                        var value6: Float = x + 0.5;
                         ty3 = walkY3 + 0.5;
                         flag2 = Math.sqrt((value4 - value6) * (value4 - value6) + (value5 - ty3) * (value5 - ty3)) <= this.range;
                     } else {
                         flag2 = false;
                     }
                     if (flag2) {
-                        all.push(new tool.CPoint(x1, super.get_pf().walkY));
+                        all.push(new tool.CPoint(x, super.get_pf().walkY));
                     }
                 }
                 this.dh = new tool.DecisionHelper((cast all : Array<Dynamic>));
@@ -453,18 +453,18 @@ class Spawner extends en.Mob {
                     }
                 }
                 var closest: en.Hero = null;
-                for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+                for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
                     var value7: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value7 = 99999.0;
                     } else {
                         var value8: Float;
-                        if (e1 == null) {
+                        if (e == null) {
                             value8 = 99999.0;
                         } else {
                             var k0: Float = 0.020833333333333332;
-                            var value9: Float = this.cx + this.xr - (e1.cx + e1.xr);
-                            var value10: Float = this.cy + this.yr - k0 * this.hei - (e1.cy + e1.yr - k0 * e1.hei);
+                            var value9: Float = this.cx + this.xr - (e.cx + e.xr);
+                            var value10: Float = this.cy + this.yr - k0 * this.hei - (e.cy + e.yr - k0 * e.hei);
                             value8 = value9 * value9 + value10 * value10;
                         }
                         value7 = Math.sqrt(value8);
@@ -482,12 +482,12 @@ class Spawner extends en.Mob {
                                 value11 = value12 * value12 + value13 * value13;
                             }
                             var value14: Float;
-                            if (e1 == null) {
+                            if (e == null) {
                                 value14 = 99999.0;
                             } else {
                                 var k2: Float = 0.020833333333333332;
-                                var value15: Float = this.cx + this.xr - (e1.cx + e1.xr);
-                                var value16: Float = this.cy + this.yr - k2 * this.hei - (e1.cy + e1.yr - k2 * e1.hei);
+                                var value15: Float = this.cx + this.xr - (e.cx + e.xr);
+                                var value16: Float = this.cy + this.yr - k2 * this.hei - (e.cy + e.yr - k2 * e.hei);
                                 value14 = value15 * value15 + value16 * value16;
                             }
                             flag3 = value11 > value14;
@@ -495,15 +495,15 @@ class Spawner extends en.Mob {
                             flag3 = true;
                         }
                         if (flag3) {
-                            closest = e1;
+                            closest = e;
                         }
                         this.cd._setF(-2082471936, 5.0 * this.cd.baseFps, false);
                         (cast this.dh : tool.DecisionHelper<tool.CPoint>).remove(function(element) {
-                            var value17: Float = element.cx - e1.cx;
+                            var value17: Float = element.cx - e.cx;
                             return (value17 < 0.0 ? -value17 : value17) <= 2.0;
                         });
                         (cast this.dh : tool.DecisionHelper<tool.CPoint>).score(function(element) {
-                            var value18: Float = element.cx - e1.cx;
+                            var value18: Float = element.cx - e.cx;
                             return -(value18 < 0.0 ? -value18 : value18) + Std.random(3);
                         });
                         (cast this.dh : tool.DecisionHelper<tool.CPoint>).score(function(element) return this.cd.fastCheck.exists(436207616 | (element.cx & 2097151)) ? -6.0 : 0.0);

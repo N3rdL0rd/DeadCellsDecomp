@@ -29,12 +29,12 @@ class SaveWindow extends h2d.Layers {
             var n: Int = 281018368 | (si.index & 4194303);
             var duration = 1.0;
             var cb: Void -> Void = function():Void {
-                inter.onMove = (this_) -> {
+                inter.onMove = (e) -> {
                     var indexOf: Int = save.saves.indexOf(this, null);
                     save.select(indexOf);
                     return;
                 };
-                inter.onClick = (this_) -> {
+                inter.onClick = (e) -> {
                     var indexOf: Int = save.saves.indexOf(this, null);
                     save.select(indexOf);
                     save.onValidate();
@@ -61,12 +61,12 @@ class SaveWindow extends h2d.Layers {
                 }
                 if (cb != null) {
                     if (duration <= 0.0) {
-                        inter.onMove = (this_) -> {
+                        inter.onMove = (e) -> {
                             var indexOf: Int = save.saves.indexOf(this, null);
                             save.select(indexOf);
                             return;
                         };
-                        inter.onClick = (this_) -> {
+                        inter.onClick = (e) -> {
                             var indexOf: Int = save.saves.indexOf(this, null);
                             save.select(indexOf);
                             save.onValidate();
@@ -345,10 +345,10 @@ class SaveWindow extends h2d.Layers {
         fBossCell.set_horizontalSpacing(pixel(5.0));
         fBossCell.set_minHeight(pixel(24.0));
         {
-            var i1: Int = 0;
+            var i: Int = 0;
             var br_numGot: Int = si.user.br_numGot();
-            while (i1 < br_numGot) {
-                i1++;
+            while (i < br_numGot) {
+                i++;
                 var dataTruelle: cdb.Types.IndexId<Dynamic, Dynamic> = Data.truelle;
                 var get2: Dynamic = dataTruelle.byId.get("BossCell");
                 var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = get2;
@@ -429,9 +429,9 @@ class SaveWindow extends h2d.Layers {
         fMetaKey.set_horizontalSpacing(pixel(5.0));
         fMetaKey.set_minHeight(pixel(24.0));
         for (i in si.user.itemMeta.getAllMetaKeys()) {
-            var bmp1: Icon = Icon.createItemIcon(i, fMetaKey);
-            bmp1.scaleX = pixelScale;
-            bmp1.scaleY = pixelScale;
+            var bmp: Icon = Icon.createItemIcon(i, fMetaKey);
+            bmp.scaleX = pixelScale;
+            bmp.scaleY = pixelScale;
         }
         fMetaKey.reflow();
         var x3: Float = wid - fMetaKey.get_outerWidth() >> 1;

@@ -348,8 +348,8 @@ class Homunculus extends Entity {
         eye.y = this.spr.y;
         var parts: Array<HSprite> = cast this.parts;
         var p: HSprite = null;
-        for (p_it in parts) {
-            p = p_it;
+        for (p2 in parts) {
+            p = p2;
             p.x = this.spr.x;
             p.y = this.spr.y;
         }
@@ -379,8 +379,8 @@ class Homunculus extends Entity {
     public override function setDepth(layer: Int): Void {
         super.setDepth(layer);
         var p: HSprite = null;
-        for (p_it in this.backParts) {
-            p = p_it;
+        for (p2 in this.backParts) {
+            p = p2;
             this._level.scroller.addChildAt(p, layer);
         }
         for (p in this.parts) {
@@ -393,8 +393,8 @@ class Homunculus extends Entity {
     public override function setSpriteParent(parent: h2d.Object): Void {
         super.setSpriteParent(parent);
         var p: HSprite = null;
-        for (p_it in this.backParts) {
-            p = p_it;
+        for (p2 in this.backParts) {
+            p = p2;
             parent.addChild(p);
         }
         for (p in this.parts) {
@@ -416,17 +416,17 @@ class Homunculus extends Entity {
             eye.parent.removeChild(eye);
         }
         this.controller.dispose(true);
-        var e1: HSprite = null;
-        for (e1_it in this.parts) {
-            e1 = e1_it;
-            if (e1 != null && e1.parent != null) {
-                e1.parent.removeChild(e1);
+        var e: HSprite = null;
+        for (e2 in this.parts) {
+            e = e2;
+            if (e != null && e.parent != null) {
+                e.parent.removeChild(e);
             }
         }
         this.parts = null;
-        for (e1 in this.backParts) {
-            if (e1 != null && e1.parent != null) {
-                e1.parent.removeChild(e1);
+        for (e in this.backParts) {
+            if (e != null && e.parent != null) {
+                e.parent.removeChild(e);
             }
         }
         this.backParts = null;
@@ -1350,8 +1350,8 @@ class Homunculus extends Entity {
         var all: Array<en.Interactive> = ([] : Array<en.Interactive>);
         var e: en.Interactive;
         var e: en.Interactive;
-        for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47977) : Array<en.Interactive>)) {
-            e = e_it;
+        for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 47977) : Array<en.Interactive>)) {
+            e = e2;
             var flag: Bool;
             if (e.visible && e.canBeActivatedByHomunculus(this)) {
                 var value: Float = (this.cx + this.xr) * 24.0;
@@ -1397,14 +1397,14 @@ class Homunculus extends Entity {
             e.dispose();
         }
         this.ligaments = ([] : Array<tool.HomunculusLigament>);
-        var e1: en.UsableBody = en.UsableBody.createFromExistingHero(this._level.game.hero);
-        var reverse: AnimManager = e1.spr.get_anim().play("rebirth", null, null).reverse();
+        var e: en.UsableBody = en.UsableBody.createFromExistingHero(this._level.game.hero);
+        var reverse: AnimManager = e.spr.get_anim().play("rebirth", null, null).reverse();
         if (!reverse.destroyed && reverse.stack.length > 0) {
             reverse.stack[reverse.stack.length - 1].speed = 2.0;
         }
         reverse.stopOnLastFrame();
         this._level.game.hero.visible = false;
-        return e1;
+        return e;
     }
 
     public override function postUpdate(): Void {
@@ -1670,8 +1670,8 @@ class Homunculus extends Entity {
             this.cd._setF(1908408320, 99999.0*this.cd.baseFps, false);
             var audioRecv = this._level.lAudio;
             var loader: hxd.res.Loader = hxd.Res.get_loader();
-            var e11: Event = audioRecv.playEvent((cast loader.loadCache("sfx/enm/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
-            e11.holdWhile(function(): Bool {
+            var e: Event = audioRecv.playEvent((cast loader.loadCache("sfx/enm/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
+            e.holdWhile(function(): Bool {
                 var headY: LevelMap;
                 var flag2: Int;
                 var value2: LevelMap;
@@ -1706,8 +1706,8 @@ class Homunculus extends Entity {
         }
         var pcx=0;var pcy=0;    for (i in 0...this.parts.length) {
             var a=this.rotation+6.28*i/this.parts.length;var flag12:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));flag12=!ground;}else flag12=false;var fallStretch=flag12&&this.bodyScale>=0.9;
-            var e1: HSprite = this.parts[i];
-            e1.set_visible(this.visible);
+            var e: HSprite = this.parts[i];
+            e.set_visible(this.visible);
             var spr4: HSprite = this.spr;
             var sprX: Float = spr4.x;
             var value28: Float = Math.cos(a);
@@ -1743,24 +1743,24 @@ class Homunculus extends Entity {
                     pass=!down;
                 }else pass=false;
                 if(pass)ty=Std.int(ty/24.)*24;}
-            e1.posChanged = true;
-            var e1X: Float = e1.x;
-            var e1X2: Float = e1.x;
+            e.posChanged = true;
+            var e1X: Float = e.x;
+            var e1X2: Float = e.x;
             var value32: Float = tx - e1X;
-            @:bypassAccessor e1.x = e1X + value32 * 0.75;
-            e1.posChanged = true;
-            var e1Y: Float = e1.y;
-            var e1Y2: Float = e1.y;
+            @:bypassAccessor e.x = e1X + value32 * 0.75;
+            e.posChanged = true;
+            var e1Y: Float = e.y;
+            var e1Y2: Float = e.y;
             var value33: Float = ty - e1Y;
-            @:bypassAccessor e1.y = e1Y + value33 * 0.75;
+            @:bypassAccessor e.y = e1Y + value33 * 0.75;
             var bodyScale4: Float = this.bodyScale;
             var scaleFactor=bodyScale4 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 0.9));
-            e1.posChanged = true;
-            @:bypassAccessor e1.scaleX=scaleFactor;
+            e.posChanged = true;
+            @:bypassAccessor e.scaleX=scaleFactor;
             var bodyScale5: Float = this.bodyScale;
             var sc=1.0+0.3*Math.sin(pr.Game.ME.ftime * 0.042 + i * 1.2);
-            e1.posChanged = true;
-            @:bypassAccessor e1.scaleY=bodyScale5*(sc+(!fallStretch?0.:0.2));
+            e.posChanged = true;
+            @:bypassAccessor e.scaleY=bodyScale5*(sc+(!fallStretch?0.:0.2));
             var e2: HSprite = this.backParts[i];
             e2.set_visible(this.visible);
             var spr3: HSprite = this.spr;
@@ -1770,15 +1770,15 @@ class Homunculus extends Entity {
             var value35: Float = Math.cos(a);
             var value36: Float = value35 * (!fallStretch ? 6 : 4);
             var bodyScale6: Float = this.bodyScale;
-            var tx1: Float = value34 + value36 * bodyScale6;
+            var tx2: Float = value34 + value36 * bodyScale6;
             var spr6: HSprite = this.spr;
             var sprY2: Float = spr6.y;
             var value37: Float = Math.sin(a);
             var value38: Float = value37 * (!fallStretch ? 9 : 13);
             var bodyScale7: Float = this.bodyScale;
-            var ty1: Float = sprY2 + value38 * bodyScale7;
-            pcx = Std.int(tx1 / 24.0);
-            pcy = Std.int(ty1 / 24.0);
+            var ty2: Float = sprY2 + value38 * bodyScale7;
+            pcx = Std.int(tx2 / 24.0);
+            pcy = Std.int(ty2 / 24.0);
             {
                 var map=this._level==null?null:this._level.map;
                 var check:Bool;
@@ -1799,16 +1799,16 @@ class Homunculus extends Entity {
                     }else false;
                     pass=!down;
                 }else pass=false;
-                if(pass)ty1=Std.int(ty1/24.)*24;}
+                if(pass)ty2=Std.int(ty2/24.)*24;}
             e2.posChanged = true;
             var e2X: Float = e2.x;
             var e2X2: Float = e2.x;
-            var value39: Float = tx1 - e2X;
+            var value39: Float = tx2 - e2X;
             @:bypassAccessor e2.x = e2X + value39 * 0.75;
             e2.posChanged = true;
             var e2Y: Float = e2.y;
             var e2Y2: Float = e2.y;
-            var value40: Float = ty1 - e2Y;
+            var value40: Float = ty2 - e2Y;
             @:bypassAccessor e2.y = e2Y + value40 * 0.75;
             var bodyScale8: Float = this.bodyScale;
             var scaleFactor=bodyScale8 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 1.7));
@@ -1865,7 +1865,7 @@ class Homunculus extends Entity {
             return;
         }
         if (this.attachedToHero) {
-            var i1: Int = 0;
+            var i: Int = 0;
             for (e in this.ligaments) {
                 var value53=this.spr!=null?this.spr.x:(this.cx+this.xr)*24.;var value54=this.spr!=null?this.spr.y:(this.cy+this.yr)*24.;
                 var hei: Float = this.hei;
@@ -1907,7 +1907,7 @@ class Homunculus extends Entity {
                 for (part in (cast e.parts : Array<HSpriteBE>)) {
                     part.visible = visible;
                 }
-                i1++;
+                i++;
             }
         }
     }
@@ -2394,10 +2394,10 @@ class Homunculus extends Entity {
         }
         if (this.cd.fastCheck.exists(1166016512)) {
             var gameHero: Entity = this._level.game.hero;
-            var a1:Float=(gameHero==null?0.:Math.atan2(gameHero.get_headY()-4.-((this.cy+this.yr)*24.-this.hei*0.5),gameHero.get_headX()-(this.cx+this.xr)*24.));
-            this.dx += Math.cos(a1) * 0.45;
-            this.dy += Math.sin(a1) * 0.45;
-            var target=a1;        var value: Float = Math.atan2(this.dy, this.dx);
+            var a:Float=(gameHero==null?0.:Math.atan2(gameHero.get_headY()-4.-((this.cy+this.yr)*24.-this.hei*0.5),gameHero.get_headX()-(this.cx+this.xr)*24.));
+            this.dx += Math.cos(a) * 0.45;
+            this.dy += Math.sin(a) * 0.45;
+            var target=a;        var value: Float = Math.atan2(this.dy, this.dx);
             var target2=target;
             while (target2 < -3.141592653589793) {
                 target2 += 6.283185307179586;
@@ -2806,7 +2806,7 @@ class Homunculus extends Entity {
             }
             if (flag23) {
                 var gameHero4: en.Hero = this._level.game.hero;
-                var a1=gameHero4==null?0.:Math.atan2((gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (gameHero4.cx + gameHero4.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                var a=gameHero4==null?0.:Math.atan2((gameHero4.cy + gameHero4.yr) * 24.0 - gameHero4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (gameHero4.cx + gameHero4.xr) * 24.0 - (this.cx + this.xr) * 24.0);
                 var gameHero5: en.Hero = this._level.game.hero;
                 var value13: Float;
                 if (gameHero5 == null) {
@@ -2825,9 +2825,9 @@ class Homunculus extends Entity {
                 }
                 var t: Float = (value13 - (cast 18) * 0.8) / ((cast 22) - (cast 18) * 0.8);
                 if (!this.wallClimbing) {
-                    this.dx += Math.cos(a1) * (this.forCinematic ? 0.2 : 0.25) * 0.9 * t;
+                    this.dx += Math.cos(a) * (this.forCinematic ? 0.2 : 0.25) * 0.9 * t;
                 } else {
-                    this.dy += Math.sin(a1) * (this.forCinematic ? 0.2 : 0.25) * 0.9 * t;
+                    this.dy += Math.sin(a) * (this.forCinematic ? 0.2 : 0.25) * 0.9 * t;
                 }
             }
         }
@@ -2854,8 +2854,8 @@ class Homunculus extends Entity {
                     break;
                 }
             }
-            for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60887) : Array<en.loot.Blueprint>)) {
-                if (this.tryToGrabItem(e1)) {
+            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60887) : Array<en.loot.Blueprint>)) {
+                if (this.tryToGrabItem(e)) {
                     break;
                 }
             }
@@ -3190,13 +3190,13 @@ class Homunculus extends Entity {
                     all3.score = score + -value30 * 0.5;
                 }
             }
-            var e4: en.Mob = dh.getBest();
-            if (e4 != null) {
+            var e: en.Mob = dh.getBest();
+            if (e != null) {
                 var cd8: tool.Cooldown = this.cd;
                 cd8._setF(1916796928, (cast 8) * this.cd.baseFps, false);
                 this.releaseItem(false);
                 this.controlsToHero();
-                this.victim = e4;
+                this.victim = e;
                 this.stopClimbing();
                 this.collisionMode = CollisionMode.None;
                 var cd9: tool.Cooldown = this.cd;
@@ -3468,16 +3468,16 @@ class Homunculus extends Entity {
             return true;
         };
         if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd._hasSetF(-1488977920, 0.03 * this.cd.baseFps, false) && !this.cd.fastCheck.exists(1166016512)) {
-            for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 41031) : Array<en.active.Turret>)) {
-                if(!e2.canBeGrabbedByHomunculus()||super.isOpponent(e2))continue;if(tryGrabStuff(e2)){
+            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 41031) : Array<en.active.Turret>)) {
+                if(!e.canBeGrabbedByHomunculus()||super.isOpponent(e))continue;if(tryGrabStuff(e)){
                     break;
                 }
             }
             if (this.grabbed == null) {
-                for (e3 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 51275) : Array<en.inter.ExplosiveBarrel>)) {
-                    if(!e3.canBeGrabbedByHomunculus())continue;if(tryGrabStuff(e3)){
-                        e3.setActivatedByHero(true);
-                        e3.activate();
+                for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 51275) : Array<en.inter.ExplosiveBarrel>)) {
+                    if(!e.canBeGrabbedByHomunculus())continue;if(tryGrabStuff(e)){
+                        e.setActivatedByHero(true);
+                        e.activate();
                         break;}
                 }
             }

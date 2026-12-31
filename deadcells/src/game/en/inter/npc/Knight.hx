@@ -62,11 +62,11 @@ class Knight extends en.inter.Npc {
             e.addActivate(Lang.t.get("Examiner",null), null, null);
             var user: User = (this._level == null ? null : this._level.game.user);
             if (!user.itemMeta.hasPermanentItem("TrainingUnlock") && this.progress >= 4 && !this.hasDroppedKey) {
-                var e1: en.inter.ItemDrop;
-                e1 = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("TrainingUnlock", null), true, false);
-                e1.init();
-                e1.dx = this.dir * 0.15;
-                e1.dy = -0.2;
+                var e: en.inter.ItemDrop;
+                e = new en.inter.ItemDrop(this._level, this.cx, this.cy, tool.InventItem.fromItem("TrainingUnlock", null), true, false);
+                e.init();
+                e.dx = this.dir * 0.15;
+                e.dy = -0.2;
                 this.hasDroppedKey = true;
             }
         } else {
@@ -446,10 +446,10 @@ class Knight extends en.inter.Npc {
             e.dx = -this.dir * 0.25;
             e.dy = -0.3;
         }
-        var e1: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx - this.dir * 2, this.cy, tool.InventItem.fromItem("HugeGem", this._level.map.lootLevel), true, false);
-        e1.init();
-        e1.dx = -this.dir * 0.4;
-        e1.dy = -0.2;
+        var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx - this.dir * 2, this.cy, tool.InventItem.fromItem("HugeGem", this._level.map.lootLevel), true, false);
+        e.init();
+        e.dx = -this.dir * 0.4;
+        e.dy = -0.2;
     }
 
     public function shake(): Void {

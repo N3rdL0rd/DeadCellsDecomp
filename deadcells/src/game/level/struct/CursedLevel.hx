@@ -5,8 +5,8 @@ import level.RoomNode;
 import libs.Rand;
 
 class CursedLevel extends level.LevelStruct {
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -43,8 +43,8 @@ class CursedLevel extends level.LevelStruct {
         var zExit: String = this.getZExitLevelKind();
         var createRunicZDoor: RoomNode = super.createRunicZDoor(null, super.createExit(zExit, null, null, null), 1, null, 0, null, null);
         createRunicZDoor.set_parent(node);
-        var exit1: RoomNode = super.createExit(exit, null, null, "exit");
-        exit1.set_parent(createRunicZDoor);
+        var exit2: RoomNode = super.createExit(exit, null, null, "exit");
+        exit2.set_parent(createRunicZDoor);
         this.finalizeCursedLevel();
         return this.nodes.get("entrance");
     }

@@ -836,9 +836,9 @@ class HUD extends Process {
         var life: Int = (this.currentBoss != null ? e.life : 0);
         this.additionnalBoss = _additionnalBoss;
         if (this.additionnalBoss != null) {
-            for (e2 in this.additionnalBoss) {
-                if (e2 != null) {
-                    life += e2.life;
+            for (e in this.additionnalBoss) {
+                if (e != null) {
+                    life += e.life;
                 }
             }
         }
@@ -878,8 +878,8 @@ class HUD extends Process {
 
     public function setSkillFade(i: tool.InventItem, fade: Bool): Void {
         var skill: Skill = null;
-        for (skill_it in this.skillWeapons) {
-            skill = skill_it;
+        for (skill2 in this.skillWeapons) {
+            skill = skill2;
             if (skill.ii == i) {
                 skill.setFade(fade);
             }
@@ -907,8 +907,8 @@ class HUD extends Process {
 
     public function updateAmmo(i: tool.InventItem): Void {
         var skill: Skill = null;
-        for (skill_it in this.skillWeapons) {
-            skill = skill_it;
+        for (skill2 in this.skillWeapons) {
+            skill = skill2;
             if (skill.ii == i) {
                 skill.updateAmmo();
             }
@@ -925,8 +925,8 @@ class HUD extends Process {
 
     public function updateIcon(i: tool.InventItem, t: h2d.Tile): Void {
         var skill: Skill = null;
-        for (skill_it in this.skillWeapons) {
-            skill = skill_it;
+        for (skill2 in this.skillWeapons) {
+            skill = skill2;
             if (skill.ii == i) {
                 skill.setIcon(t);
             }
@@ -940,8 +940,8 @@ class HUD extends Process {
 
     public function highlightItem(i: tool.InventItem): Void {
         var skill: Skill = null;
-        for (skill_it in this.skillWeapons) {
-            skill = skill_it;
+        for (skill2 in this.skillWeapons) {
+            skill = skill2;
             if (skill.ii == i) {
                 skill.highlight();
             }
@@ -997,8 +997,8 @@ class HUD extends Process {
             iKind = i.kind;
             var k: String;
             switch (iKind) {
-                case Weapon(enumParam42):
-                    k = enumParam42;
+                case Weapon(k2):
+                    k = k2;
                     if (i.posID >= 0 && i.posID < this.skillWeapons.length) {
                         this.skillWeapons[i.posID].useItem(i);
                     } else {
@@ -1007,8 +1007,8 @@ class HUD extends Process {
                         }
                         this.skillBackpack.useItem(i);
                     }
-                case Active(enumParam43):
-                    k = enumParam43;
+                case Active(k2):
+                    k = k2;
                     if (i.posID < 0 || i.posID >= this.skillPowers.length) {
                         continue;
                     }
@@ -1096,8 +1096,8 @@ class HUD extends Process {
         var kind7: tool.InventItemKind;
         var kind8: tool.InventItemKind;
         var s: Skill = null;
-        for (s_it in this.skills) {
-            s = s_it;
+        for (s2 in this.skills) {
+            s = s2;
             s.cancelCooldown();
         }
         for (s in this.skills) {
@@ -1108,8 +1108,8 @@ class HUD extends Process {
             iKind = i.kind;
             var k: String;
             switch (iKind) {
-                case Weapon(enumParam358):
-                    k = enumParam358;
+                case Weapon(k2):
+                    k = k2;
                     if (i.posID >= 0 && i.posID < this.skillWeapons.length) {
                         this.skillWeapons[i.posID].useItem(i);
                     } else {
@@ -1118,8 +1118,8 @@ class HUD extends Process {
                         }
                         this.skillBackpack.useItem(i);
                     }
-                case Active(enumParam359):
-                    k = enumParam359;
+                case Active(k2):
+                    k = k2;
                     if (i.posID < 0 || i.posID >= this.skillPowers.length) {
                         continue;
                     }
@@ -1468,11 +1468,11 @@ class HUD extends Process {
         this.heroLifeBar.setInfection(v, max, tierCount, !this.game.isScoring() && this.game.user.br_hasInfection());
     }
 
-    public function initMap(level_: pr.Level, fow: haxe.io.Bytes): MiniMap {
+    public function initMap(level: pr.Level, fow: haxe.io.Bytes): MiniMap {
         if (this.minimap != null) {
             this.minimap.destroyed = true;
         }
-        this.minimap = new MiniMap(Main.ME, level_, fow);
+        this.minimap = new MiniMap(Main.ME, level, fow);
         this.minimap.get_pixelScale = this.get_pixelScale;
         this.minimapCont.addChildAt(this.minimap.root, 0);
         this.onResize();
@@ -1543,8 +1543,8 @@ class HUD extends Process {
         var target: h2d.Object = null;
         var itemKind2: tool.InventItemKind = item.kind;
         switch (itemKind2) {
-            case Weapon(enumParam333):
-                k = enumParam333;
+            case Weapon(k2):
+                k = k2;
                 if (item.posID >= 0 && item.posID < this.skillWeapons.length) {
                     target = this.skillWeapons[item.posID];
                 } else {
@@ -1554,8 +1554,8 @@ class HUD extends Process {
                         throw "unexpected posId";
                     }
                 }
-            case Active(enumParam334):
-                k = enumParam334;
+            case Active(k2):
+                k = k2;
                 if (item.posID >= 0 && item.posID < this.skillWeapons.length) {
                     target = this.skillPowers[item.posID];
                 } else {
@@ -1563,9 +1563,9 @@ class HUD extends Process {
                 }
             case Talisman(_):
                 target = null;
-            case BagItem(enumParam335):
-                k = enumParam335;
-                switch (enumParam335) {
+            case BagItem(k2):
+                k = k2;
+                switch (k2) {
                     case "BrutalityUp":
                         target = this.tierBar.brutalityTier;
                     case "QuarterUp":
@@ -1587,8 +1587,8 @@ class HUD extends Process {
                 throw "Should never happen for " + Std.string(item);
             case Consumable(_):
                 throw "Should never happen for " + Std.string(item);
-            case PreciousLoot(enumParam336):
-                k = enumParam336;
+            case PreciousLoot(k2):
+                k = k2;
                 target = this.moneyCount.icon;
             case Meta(_):
                 throw "Should never happen for " + Std.string(item);
@@ -2254,8 +2254,8 @@ class HUD extends Process {
         this.leftFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 8.0));
         this.skillPotion.onResize();
         var skill: Skill;
-        for (skill_it in this.skills) {
-            skill = skill_it;
+        for (skill2 in this.skills) {
+            skill = skill2;
             skill.onResize();
         }
         this.leftFlowT.set_horizontalSpacing(Std.int(this.get_pixelScale() * 2.0));

@@ -260,41 +260,41 @@ class AmazonBrutal extends en.mob.AmazonBase {
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, n);
             tool.atk.AttackUtils.hit(a, arg);
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("atkB");
-        var a1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        var w = inf1.radius * 24.0;
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("atkB");
+        var a4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
+        var w = inf4.radius * 24.0;
         var h = 48.0;
-        var area1: tool.Area = new tool.Area(w, h);
-        area1.setRelativePos(this, w * 0.5, this.hei / 2.0 - h / 2.0);
-        a1.areas.push(area1);
-        a1.canUse = () -> !this._level.game.hasCinematic();
-        a1.dynOnChargeStart = () -> {
+        var area2: tool.Area = new tool.Area(w, h);
+        area2.setRelativePos(this, w * 0.5, this.hei / 2.0 - h / 2.0);
+        a4.areas.push(area2);
+        a4.canUse = () -> !this._level.game.hasCinematic();
+        a4.dynOnChargeStart = () -> {
         this.cancelVelocities();
         this.lookAt(this.aTarget);
         this.spr.get_anim().play("atkB", null, null);
-        a1.playChargeSfx(null, null);
+        a4.playChargeSfx(null, null);
         return;
     };
-        a1.dynOnAttackAnim = () -> {
-        playCcAtkBump(inf1);
-        a1.playReleaseSfx(null, null);
+        a4.dynOnAttackAnim = () -> {
+        playCcAtkBump(inf4);
+        a4.playReleaseSfx(null, null);
         return;
     };
-        a1.fxStartFrame = 12;
-        a1.dynOnFxFrame = () -> {
-            var p = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteCAtkB", (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), this.dir, 1.0, a1.getCastSpeed());
+        a4.fxStartFrame = 12;
+        a4.dynOnFxFrame = () -> {
+            var p = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, "fxServanteCAtkB", (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), this.dir, 1.0, a4.getCastSpeed());
         this._level.fx.attachToEntity(p, this, null, null);
         return;
     };
-        a1.dynOnChargeComplete = function() {
+        a4.dynOnChargeComplete = function() {
         var oldSkill: OldSkill = this.getOldSkill("atkC");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "atkC";
         }
         this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
     };
-        a1.dynOnTouchEntity = (inf) -> {
-        var power: Dynamic = inf1.power;
+        a4.dynOnTouchEntity = (inf) -> {
+        var power: Dynamic = inf4.power;
         var n: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, n);
         tool.atk.AttackUtils.hit(a, inf);
@@ -304,9 +304,9 @@ class AmazonBrutal extends en.mob.AmazonBase {
         var a2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         var w = inf2.radius * 24.0;
         var h = 48.0;
-        var area11: tool.Area = new tool.Area(w, h);
-        area11.setRelativePos(this, w * 0.5, this.hei / 2.0 - h / 2.0);
-        a2.areas.push(area11);
+        var area3: tool.Area = new tool.Area(w, h);
+        area3.setRelativePos(this, w * 0.5, this.hei / 2.0 - h / 2.0);
+        a2.areas.push(area3);
         a2.canUse = () -> !this._level.game.hasCinematic();
         a2.dynOnChargeStart = () -> {
         this.cancelVelocities();
@@ -1421,8 +1421,8 @@ class AmazonBrutal extends en.mob.AmazonBase {
                     }
                 }
             }
-            var x1: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
-            if (x1 != null) {
+            var x2: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
+            if (x2 != null) {
                 this.walking = false;
                 if (this.teleportTo == null) {
                     this.teleportTo = new tool.CPoint(0, 0);
@@ -1431,7 +1431,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                 teleportTo = this.teleportTo;
                 var walkY2: Int;
                 walkY2 = this.aTarget.get_pf().walkY;
-                teleportTo.cx = cast(x1, Int);
+                teleportTo.cx = cast(x2, Int);
                 teleportTo.cy = walkY2;
                 super.getOldSkill("teleport").prepare(null);
                 return true;

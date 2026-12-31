@@ -52,7 +52,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
         firstImpactDone = false;
                 return this.enemiesKilledInOneSwing = 0;
             } : Void -> Int);
-                s.dynOnCharging = function(value: Float): Void {
+                s.dynOnCharging = function(r: Float): Void {
                     var firstImpactDone2: Bool = firstImpactDone;
                     var flag: Bool;
                     if (!firstImpactDone2) {
@@ -73,9 +73,9 @@ class WreckingBall extends tool.Cooldown.Weapon {
                             e = team.opponentsIterator.reset(team);
                         }
                         while (e.hasNext()) {
-                            var e1: Entity = e.next();
-                            if (this.canHit(e1, impactBehindArea)) {
-                                this.hitFromWeapon(e1);
+                            var e: Entity = e.next();
+                            if (this.canHit(e, impactBehindArea)) {
+                                this.hitFromWeapon(e);
                             }
                         }
                         firstImpactDone = true;
@@ -135,7 +135,7 @@ class WreckingBall extends tool.Cooldown.Weapon {
         @:bypassAccessor owner5.dir = dir3;
         return dir3;
             } : Void -> Int);
-                s.dynOnCharging = function(value: Float): Void {
+                s.dynOnCharging = function(r: Float): Void {
                     var owner2: en.Hero = this.owner;
                     var owner3: en.Hero = this.owner;
                     var bullet2: en.bu.WreckingBallHero = bullet[0];
@@ -154,8 +154,8 @@ class WreckingBall extends tool.Cooldown.Weapon {
                     var y: Float = (bullet[0].cy + bullet[0].yr) * 24.0 - bullet[0].hei * 0.5;
                     lastCoords[0].x = (bullet[0].cx + bullet[0].xr) * 24.0;
                     lastCoords[0].y = y;
-                    if (value > 0.5) {
-                var ratio = (value - 0.5) * 2.0; ratio *= ratio;
+                    if (r > 0.5) {
+                var ratio = (r - 0.5) * 2.0; ratio *= ratio;
                         var x2: Float = startCoords[0].x;
                         var owner4: en.Hero = this.owner;
                         var newX: Float = x2 + ((owner4.cx + owner4.xr) * 24.0 - x2) * ratio;
@@ -166,29 +166,29 @@ class WreckingBall extends tool.Cooldown.Weapon {
                     }
                 };
                 s.dynOnChargeComplete = () -> {
-        var fPoint: tool.FPoint = new tool.FPoint((bullet[0].cx + bullet[0].xr) * 24.0 - startCoords[0].x, (bullet[0].cy + bullet[0].yr) * 24.0 - bullet[0].hei * 0.5 - startCoords[0].y);
-        fPoint.normalize();
-        var ang: Float = Math.atan2(fPoint.y, fPoint.x);
+        var velocity: tool.FPoint = new tool.FPoint((bullet[0].cx + bullet[0].xr) * 24.0 - startCoords[0].x, (bullet[0].cy + bullet[0].yr) * 24.0 - bullet[0].hei * 0.5 - startCoords[0].y);
+        velocity.normalize();
+        var ang: Float = Math.atan2(velocity.y, velocity.x);
         bullet[0].shootAtAngle((bullet[0].cx + bullet[0].xr) * 24.0, (bullet[0].cy + bullet[0].yr) * 24.0 - bullet[0].hei * 0.5, ang, cast(chainInf.props.speed, Float));
         return;
     };
-                s.dynOnInterrupt = (this_) -> {
-        var fPoint: tool.FPoint = new tool.FPoint((bullet[0].cx + bullet[0].xr) * 24.0 - startCoords[0].x, (bullet[0].cy + bullet[0].yr) * 24.0 - bullet[0].hei * 0.5 - startCoords[0].y);
-        fPoint.normalize();
-        if (this_ < 0.1) {
+                s.dynOnInterrupt = (r) -> {
+        var velocity: tool.FPoint = new tool.FPoint((bullet[0].cx + bullet[0].xr) * 24.0 - startCoords[0].x, (bullet[0].cy + bullet[0].yr) * 24.0 - bullet[0].hei * 0.5 - startCoords[0].y);
+        velocity.normalize();
+        if (r < 0.1) {
             this.chainedEntity.kill();
         }
         this.chainedEntity = null;
         this.set_cycle(0);
-        if (fPoint.magnitude() > 0.0) {
-            var ang: Float = Math.atan2(fPoint.y, fPoint.x);
+        if (velocity.magnitude() > 0.0) {
+            var ang: Float = Math.atan2(velocity.y, velocity.x);
             bullet[0].shootAtAngle((bullet[0].cx + bullet[0].xr) * 24.0, (bullet[0].cy + bullet[0].yr) * 24.0 - bullet[0].hei * 0.5, ang, cast(chainInf.props.speed, Float) * 0.5);
         } else {
             bullet[0].setGoingBackToHero(false);
             bullet[0].initOrigin((bullet[0].cx + bullet[0].xr) * 24.0, (bullet[0].cy + bullet[0].yr) * 24.0 - bullet[0].hei * 0.5);
             bullet[0].enableDefaultGravity(null);
-            bullet[0].dx = -bullet[0].dir * cast(chainInf.props.speed, Float) * this_;
-            bullet[0].dy = -cast(chainInf.props.speed, Float) * this_ * 0.5;
+            bullet[0].dx = -bullet[0].dir * cast(chainInf.props.speed, Float) * r;
+            bullet[0].dy = -cast(chainInf.props.speed, Float) * r * 0.5;
         }
         return;
     };
@@ -272,16 +272,16 @@ class WreckingBall extends tool.Cooldown.Weapon {
             bu.tail = en.BulletTail.Line(16755200, 1.0, 2.0);
             bu.shootFromWeapon(this, true);
             bu.shootAtAngle(x, y, angle, cast(super.get_curSkillInf().props.speed, Float));
-            bu.canHit = (this_) -> {
+            bu.canHit = (e) -> {
                 var flag: Bool;
-                if (!bu.destroyed && this_.canBeHitBy(bu)) {
+                if (!bu.destroyed && e.canBeHitBy(bu)) {
                     var owner2: en.Hero = this.owner;
                     flag = owner2.life > 0 && !owner2.destroyed;
                 } else {
                     flag = false;
                 }
                 if (flag) {
-                    return !this_.cd.fastCheck.exists(1392508928);
+                    return !e.cd.fastCheck.exists(1392508928);
                 }
                 return false;
             };
@@ -303,9 +303,9 @@ class WreckingBall extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e: Entity = e.next();
+            if (super.canHit(e, null)) {
+                this.hitFromWeapon(e);
                 anyHit = true;
             }
         }
@@ -370,12 +370,12 @@ class WreckingBall extends tool.Cooldown.Weapon {
 
     public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         super.dynOnAttackAnim(s, cinf);
-        this.owner.spr.get_anim().onEnterFrame = (this_) -> {
+        this.owner.spr.get_anim().onEnterFrame = (indexFrame) -> {
         var props: Rows.StrikeRowProps = cinf.props;
         if (props.threshold != null) {
             var frameShake: Int = Std.int(cast(cinf.props.threshold, Float));
             var sprGroupName: String = this.owner.spr.groupName;
-            if (sprGroupName == cinf.animId && this_ == frameShake) {
+            if (sprGroupName == cinf.animId && indexFrame == frameShake) {
                 this.doGroundShake(cinf);
             }
         }

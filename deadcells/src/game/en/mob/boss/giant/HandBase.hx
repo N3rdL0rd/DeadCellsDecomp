@@ -405,16 +405,16 @@ class HandBase extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var value: Float;
-            value = (e1.cx + e1.xr) * 24.0;
+            value = (e.cx + e.xr) * 24.0;
             var value2: Float;
-            value2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            value2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             var flag: Bool;
             if ((value - x) * (value - x) + (value2 - y) * (value2 - y) <= 2304.0) {
-                var e1Cd: tool.Cooldown = e1.cd;
+                var e1Cd: tool.Cooldown = e.cd;
                 var n: Int = 2084569088 | (this.__uid & 2097151);
-                var value3: Float = 0.5 * e1.cd.baseFps;
+                var value3: Float = 0.5 * e.cd.baseFps;
                 var flag2: Bool;
                 if (e1Cd.fastCheck.exists(n)) {
                     flag2 = true;
@@ -431,7 +431,7 @@ class HandBase extends en.Mob {
                 a.addTag(7);
                 a.addTag(9);
                 a.addTag(14);
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e);
             }
         }
     }
@@ -456,11 +456,11 @@ class HandBase extends en.Mob {
         }
         {
             var inf = super.getOldSkillInfos("doubleStomp");
-            var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-            atk1.dynOnChargeStart = () -> {
+            var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+            atk2.dynOnChargeStart = () -> {
             this.moveTo((this.cx + this.xr) * 24.0, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.25, null);
             if (this.right) {
-                atk1.playChargeSfx(null, null);
+                atk2.playChargeSfx(null, null);
             }
             var cd2: tool.Cooldown = this.cd;
             var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(1084227584);
@@ -471,15 +471,15 @@ class HandBase extends en.Mob {
             }
             return;
         };
-            atk1.dynOnExecute = (atk) -> {
+            atk2.dynOnExecute = (atk) -> {
             this.stopMove();
             this.cd._setF(1080033280, 99999.0 * this.cd.baseFps, false);
             if (this.right) {
-                atk1.playReleaseSfx(null, null);
+                atk2.playReleaseSfx(null, null);
             }
             return;
         };
-            atk1.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
+            atk2.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
         }
         {
             var inf = super.getOldSkillInfos("swipe");
@@ -505,9 +505,9 @@ class HandBase extends en.Mob {
             var dir: Int = (this.right ? -1 : 1);
             var shootAng: Float = (this.right ? Math.PI : 0.0);
             var inf = super.getOldSkillInfos("shootGrid");
-            var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-            atk3.dynOnChargeStart = function(): Void { atk3.playChargeSfx(null, null); };
-            atk3.dynOnExecute = function(r: Float): Void {
+            var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+            atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
+            atk.dynOnExecute = function(r: Float): Void {
                 this.cd._setF(1082130432, Math.POSITIVE_INFINITY * this.cd.baseFps, false);
                 var speed = inf.props.speed;
                 var delayQ = 1.0 / cast(speed, Float);
@@ -524,7 +524,7 @@ class HandBase extends en.Mob {
                     var delay = (this.shootGrid.wid - 1 - sx) * delayQ;
                     if (maxDelay < delay) maxDelay = delay;
                     this.delayer.addS("shootBall", function() {
-                        atk3.playReleaseSfx(null, null);
+                        atk.playReleaseSfx(null, null);
                         for (sy in 0...this.shootGrid.hei) {
                             if (this.shootGrid.get(sx, sy)) {
                                 var a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
@@ -550,7 +550,7 @@ class HandBase extends en.Mob {
                     this.delayer.addS("resetAction", this.resetAction, inf.lockAiAfter);
                 }, maxDelay);
             };
-            atk3.dynOnInterrupt = function(_arg: Float) {
+            atk.dynOnInterrupt = function(_arg: Float) {
             this.delayer.cancelById("shootBall");
             var arg0Cd: tool.Cooldown = this.cd;
             arg0Cd._unsetK(1082130432);
@@ -558,29 +558,29 @@ class HandBase extends en.Mob {
         };
         }
         {
-            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("chargeSuper");
-            var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-            atk4.dynOnChargeStart = function(): Void { atk4.playChargeSfx(null, atk4.isCharging, true, 0.2, null); };
-            atk4.dynOnExecute = function(this_): Void { this.doSuperCharge(inf1, atk4); };
-            atk4.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("chargeSuper");
+            var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+            atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, atk.isCharging, true, 0.2, null); };
+            atk.dynOnExecute = function(this_): Void { this.doSuperCharge(inf, atk); };
+            atk.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
         }
         {
-            var inf2: Rows.MobSkillRow = super.getOldSkillInfos("bulletHell");
-            var atk5: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
-            atk5.dynOnChargeStart = function(): Void { atk5.playChargeSfx(null, null); };
-            atk5.dynOnExecute = function(this_): Void { this.doBulletHell(inf2, atk5); };
-            atk5.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("bulletHell");
+            var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+            atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
+            atk.dynOnExecute = function(this_): Void { this.doBulletHell(inf, atk); };
+            atk.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
         }
         {
-            var inf3: Rows.MobSkillRow = super.getOldSkillInfos("stompHell");
-            var atk6: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
-            atk6.dynOnChargeStart = () -> {
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("stompHell");
+            var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+            atk.dynOnChargeStart = () -> {
             this.moveTo((this.cx + this.xr) * 24.0, (this.giant.combatZoneCYMax - 1 - 8) * 24, 0.15, null);
-            atk6.playChargeSfx(null, null);
+            atk.playChargeSfx(null, null);
             return;
         };
-            atk6.dynOnExecute = function(this_): Void { this.doStompHell(inf3, atk6); };
-            atk6.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
+            atk.dynOnExecute = function(this_): Void { this.doStompHell(inf, atk); };
+            atk.dynOnInterrupt = function(_arg): Void { this.resetAction(); };
         }
     }
 
@@ -761,11 +761,11 @@ class HandBase extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var flag: Bool;
-            if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
+            if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
                 var value: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
@@ -773,20 +773,20 @@ class HandBase extends en.Mob {
                     var value3: Float;
                     value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     var value4: Float;
-                    value4 = (e1.cx + e1.xr) * 24.0;
+                    value4 = (e.cx + e.xr) * 24.0;
                     var value5: Float;
-                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value5 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
                 }
-                flag = value <= this.radius + e1.radius;
+                flag = value <= this.radius + e.radius;
             } else {
                 flag = false;
             }
             var flag2: Bool;
             if (flag) {
-                var e1Cd: tool.Cooldown = e1.cd;
+                var e1Cd: tool.Cooldown = e.cd;
                 var n: Int = -1614807040 | (this.__uid & 2097151);
-                var cdBaseFps: Float = e1.cd.baseFps;
+                var cdBaseFps: Float = e.cd.baseFps;
                 var flag3: Bool;
                 if (e1Cd.fastCheck.exists(n)) {
                     flag3 = true;
@@ -801,20 +801,20 @@ class HandBase extends en.Mob {
             if (flag2) {
                 var inf: Rows.MobSkillRow = super.getOldSkillInfos("swipe");
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
-                    e1.setAffectS(8, cast(inf.props.duration, Float));
-                    e1.bump(this.dir * 1.2, 0.0, null);
+                    e.setAffectS(8, cast(inf.props.duration, Float));
+                    e.bump(this.dir * 1.2, 0.0, null);
                 } else {
                     if (a.hitResult == HitResult.Block) {
                         super.cancelVelocities();
-                        e1.bump(this.dir * 0.6, 0.3, null);
+                        e.bump(this.dir * 0.6, 0.3, null);
                         this.bump(-this.dir * 0.3, 0.0, null);
                         if (this.curAction == en.mob.boss.giant.GHAction.GH_Swipe) {
                             this.resetAction();
                         }
                     } else {
-                        e1.bump(this.dir * 0.4, 0.0, null);
+                        e.bump(this.dir * 0.4, 0.0, null);
                     }
                 }
             }
@@ -830,11 +830,11 @@ class HandBase extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var flag: Bool;
-            if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
+            if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
                 var value: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
@@ -842,20 +842,20 @@ class HandBase extends en.Mob {
                     var value3: Float;
                     value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     var value4: Float;
-                    value4 = (e1.cx + e1.xr) * 24.0;
+                    value4 = (e.cx + e.xr) * 24.0;
                     var value5: Float;
-                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value5 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
                 }
-                flag = value <= this.radius + e1.radius;
+                flag = value <= this.radius + e.radius;
             } else {
                 flag = false;
             }
             var flag2: Bool;
             if (flag) {
-                var e1Cd: tool.Cooldown = e1.cd;
+                var e1Cd: tool.Cooldown = e.cd;
                 var n: Int = -1612709888 | (this.__uid & 2097151);
-                var cdBaseFps: Float = e1.cd.baseFps;
+                var cdBaseFps: Float = e.cd.baseFps;
                 var flag3: Bool;
                 if (e1Cd.fastCheck.exists(n)) {
                     flag3 = true;
@@ -870,7 +870,7 @@ class HandBase extends en.Mob {
             if (flag2) {
                 var inf: Rows.MobSkillRow = super.getOldSkillInfos(skillInfo);
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e);
             }
         }
     }
@@ -953,11 +953,11 @@ class HandBase extends en.Mob {
                 rotationTarget = 0.0;
                 if (this.glowFx.alpha > 0.0) {
                     var v: Float = this.glowFx.alpha;
-                    var v1: Float = v - super.get_tmod() * 0.045;
-                    if (v1 < 0.0) {
-                        v1 = 0.0;
+                    var v2: Float = v - super.get_tmod() * 0.045;
+                    if (v2 < 0.0) {
+                        v2 = 0.0;
                     }
-                    this.setGlowAlpha(v1, null);
+                    this.setGlowAlpha(v2, null);
                 }
             }
         } else {
@@ -988,14 +988,14 @@ class HandBase extends en.Mob {
     if (this.curAction == en.mob.boss.giant.GHAction.GH_ShootGrid) {
         if (super.isChargingSkill("shootGrid")) {
             var chargingOldSkill2: OldSkill = super.getChargingOldSkill();
-            var r2: Float;
+            var r: Float;
             if (chargingOldSkill2.chargeF <= 0.01) {
-                r2 = 1.0;
+                r = 1.0;
             } else {
                 var value4: Float = 1.0 - chargingOldSkill2.chargeF / (chargingOldSkill2.chargeMaxF * chargingOldSkill2.chargeMul);
-                r2 = value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4);
+                r = value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4);
             }
-            this.giant.fxChargeBulletGrid(this.__uid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 128.0, r2, 16737860);
+            this.giant.fxChargeBulletGrid(this.__uid, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 128.0, r, 16737860);
         }
         if (super.isChargingSkill("shootGrid") || this.cd.fastCheck.exists(1082130432)) {
             if (!this.cd._hasSetS(-1602224128, 0.03, false)) {
@@ -1053,7 +1053,7 @@ class HandBase extends en.Mob {
     public function startAction(action: en.mob.boss.giant.GHAction): Void {
         this.move.stop();
         var targetX: Int;
-        var n: Int;
+        var target: Int;
         switch (action) {
             case GH_Idle, GH_Stomp:
             case GH_Grounded:
@@ -1073,11 +1073,11 @@ class HandBase extends en.Mob {
                 cd2._setF(1084227584, 99999.0 * this.cd.baseFps, false);
             case GH_Swipe:
                 if (this.right) {
-                    n = (this.giant.combatZoneCXMax - 1) * 24;
+                    target = (this.giant.combatZoneCXMax - 1) * 24;
                 } else {
-                    n = (this.giant.combatZoneCXMin + 1) * 24;
+                    target = (this.giant.combatZoneCXMin + 1) * 24;
                 }
-                this.moveTo(n, (this.giant.combatZoneCYMax - 1 + 1) * 24, 0.25, "swipe");
+                this.moveTo(target, (this.giant.combatZoneCYMax - 1 + 1) * 24, 0.25, "swipe");
             case GH_ShootGrid:
                 if (this.laserViseOnlyOnNextShoot) {
                     if (!this.giant.bossRushModifiers.enabled) {
@@ -1087,12 +1087,12 @@ class HandBase extends en.Mob {
                     this.laserViseOnlyOnNextShoot = false;
                     this.resetAction();
                 } else {
-                    var n2: Int = (this.right ? (this.giant.combatZoneCXMax - 1) * 24 : (this.giant.combatZoneCXMin + 1) * 24);
+                    var target: Int = (this.right ? (this.giant.combatZoneCXMax - 1) * 24 : (this.giant.combatZoneCXMin + 1) * 24);
                     this.shootGrid = this.shootGridPatterns.pop();
                     if (this.giant.hasLaserVise()) {
                         this.giant.laserVise();
                     }
-                    this.moveTo(n2, this.getShootY(), 0.25, "shootGrid");
+                    this.moveTo(target, this.getShootY(), 0.25, "shootGrid");
                 }
             case GH_ChargeSuper:
                 this.moveTo(this.get_idleX(), this.get_idleY(), 0.25, "chargeSuper");
@@ -1146,21 +1146,21 @@ class HandBase extends en.Mob {
                     var cxL = this.cx + d * -1;
                     var cxR = this.cx + d;
                     if (keepLeft && (this._level == null ? null : this._level.map).hasColl(cxL, this.giant.combatZoneCYMax - 1 + 1) && !(this._level == null ? null : this._level.map).hasColl(cxL, this.giant.combatZoneCYMax - 1)) {
-                        var cb = this.shockWaveHit;
+                        var f2 = this.shockWaveHit;
                         var x = (cxL + 0.5) * 24.0;
                         var y: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;
-                        var p = inf.props.power2;
-                        var f: Void->Void = () -> cb(x, y, p);
+                        var power = inf.props.power2;
+                        var f: Void->Void = () -> f2(x, y, power);
                         this.delayer.addS(null, f, d * 0.05);
                     } else {
                         keepLeft = false;
                     }
                     if (keepRight && (this._level == null ? null : this._level.map).hasColl(cxR, this.giant.combatZoneCYMax - 1 + 1) && !(this._level == null ? null : this._level.map).hasColl(cxR, this.giant.combatZoneCYMax - 1)) {
-                        var cb2 = this.shockWaveHit;
-                        var x2 = (cxR + 0.5) * 24.0;
-                        var y2: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;
-                        var p2 = inf.props.power2;
-                        var f2: Void->Void = () -> cb2(x2, y2, p2);
+                        var f = this.shockWaveHit;
+                        var x = (cxR + 0.5) * 24.0;
+                        var y: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;
+                        var power = inf.props.power2;
+                        var f2: Void->Void = () -> f(x, y, power);
                         this.delayer.addS(null, f2, d * 0.05);
                     } else {
                         keepRight = true;

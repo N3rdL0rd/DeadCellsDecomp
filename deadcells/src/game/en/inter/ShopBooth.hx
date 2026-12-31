@@ -529,8 +529,8 @@ class ShopBooth extends en.Interactive {
                     this.mimicManager.triggerMimic();
                     this.buy(by, false);
                 } else {
-                    by.pickItem(this, this.item, (this_) -> {
-        if (this_) {
+                    by.pickItem(this, this.item, (ok) -> {
+        if (ok) {
             this.buy(by);
         }
         return;

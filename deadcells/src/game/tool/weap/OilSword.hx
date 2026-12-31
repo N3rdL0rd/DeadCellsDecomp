@@ -10,7 +10,7 @@ class OilSword extends tool.Cooldown.Weapon {
         super(o, i);
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         if (!this.disableSounds && !this.customSoundManagement) {
             super.playReleaseSfx(null, null);
         }
@@ -61,10 +61,10 @@ class OilSword extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }

@@ -48,12 +48,12 @@ class BaseBow extends tool.Cooldown.Weapon {
         }
         this.onBowChargeStart();
     };
-            s.dynOnCharging = (this_) -> {
+            s.dynOnCharging = (sr) -> {
         var enumParam: String;
         var flag: Bool;
         var flag2: Bool;
         var dynamicCharge: Int = this.get_curSkillInf().dynamicCharge;
-        var this2: Float = (dynamicCharge == 3 ? this.getBowElapsedChargeS() / cast(this.get_curSkillInf().props.fullCharge, Float) : this_);
+        var this2: Float = (dynamicCharge == 3 ? this.getBowElapsedChargeS() / cast(this.get_curSkillInf().props.fullCharge, Float) : sr);
         this.onBowCharging(this2);
         if (this.item.hasTag("IsCrossbow")) {
             if (this.owner.spr.groupName != this.getAnimId()) {
@@ -76,7 +76,7 @@ class BaseBow extends tool.Cooldown.Weapon {
             }
         }
         if (inf.dynamicCharge == 1 || inf.dynamicCharge == 2) {
-            if (this_ >= 1.0 && !this.owner.cd._hasSetF(1277165568, this.autoFireTickS * this.owner.cd.baseFps, false)) {
+            if (sr >= 1.0 && !this.owner.cd._hasSetF(1277165568, this.autoFireTickS * this.owner.cd.baseFps, false)) {
                     var item: tool.InventItem = this.item;
                     var flag3: Bool = !(pr.Game.ME != null && pr.Game.ME.data.cgData != null && pr.Game.ME.data.cgData.unlimitedAmmo) && ({
                     var kind: tool.InventItemKind = item.kind;
@@ -182,7 +182,7 @@ class BaseBow extends tool.Cooldown.Weapon {
         }
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
     }
 
     public override function isPlayingAttackAnim(): Bool {

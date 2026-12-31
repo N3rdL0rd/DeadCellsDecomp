@@ -21,11 +21,11 @@ class TmxGroupLayer extends tiled.TmxBaseLayer {
     public function findTileLayer(name: String): tiled.TmxTileLayer {
         var layer: tiled.TmxLayerIterator = this.iterator();
         while (layer.hasNext()) {
-            var layer1: tiled.TmxBaseLayer;
-            layer1 = layer.next();
-            if (layer1.name == name) {
-                if (Std.downcast(layer1, tiled.TmxTileLayer) != null) {
-                    return (cast layer1 : tiled.TmxTileLayer);
+            var layer2: tiled.TmxBaseLayer;
+            layer2 = layer.next();
+            if (layer2.name == name) {
+                if (Std.downcast(layer2, tiled.TmxTileLayer) != null) {
+                    return (cast layer2 : tiled.TmxTileLayer);
                 }
             }
         }
@@ -35,11 +35,11 @@ class TmxGroupLayer extends tiled.TmxBaseLayer {
     public function findObjectLayer(name: String): tiled.TmxObjectLayer {
         var layer: tiled.TmxLayerIterator = this.iterator();
         while (layer.hasNext()) {
-            var layer1: tiled.TmxBaseLayer;
-            layer1 = layer.next();
-            if (layer1.name == name) {
-                if (Std.downcast(layer1, tiled.TmxObjectLayer) != null) {
-                    return (cast layer1 : tiled.TmxObjectLayer);
+            var layer2: tiled.TmxBaseLayer;
+            layer2 = layer.next();
+            if (layer2.name == name) {
+                if (Std.downcast(layer2, tiled.TmxObjectLayer) != null) {
+                    return (cast layer2 : tiled.TmxObjectLayer);
                 }
             }
         }

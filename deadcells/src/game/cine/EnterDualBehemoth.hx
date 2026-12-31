@@ -78,9 +78,9 @@ class EnterDualBehemoth extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 500, null);
             if (skipCine) {
-                for (e1 in forceFields) {
+                for (e in forceFields) {
                     this.cm.__add(function(): Void {
-        e1.close(null);
+        e.close(null);
     }, 0, null);
                 }
                 this.cm.__add(() -> {
@@ -260,11 +260,11 @@ class EnterDualBehemoth extends GameCinematic {
                 var n2: Int;
                 n2 = 0;
                 while (n2 < forceFields.length) {
-                    var forceField: en.inter.ForceField;
-                    forceField = forceFields[n2];
+                    var e: en.inter.ForceField;
+                    e = forceFields[n2];
                     n2++;
                     this.cm.__add(function(): Void {
-        forceField.close(null);
+        e.close(null);
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {

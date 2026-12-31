@@ -606,7 +606,7 @@ class TopClockTower extends BiomeDisp {
         cloudBmp.set_tileWrap(true);
         this.level.scroller.addChildAt(cloudBmp, Const.DP_BACKGROUND);
         var cloudX: Float = 0.0;
-        super.createChildProcess((function(process: Process): Void {
+        super.createChildProcess((function(cp: Process): Void {
             var bob: Float = Math.cos(this.ftime / 100.0) * 10.0;
             cloudBmp.posChanged = true;
             @:bypassAccessor cloudBmp.y = bob;

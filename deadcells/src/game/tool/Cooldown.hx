@@ -718,16 +718,16 @@ class TwitchVote implements hxbit.Serializable {
             vws.push(vw);
             vw.set_isVertical(true);
             var c: Int = (this.showPct && v.count >= best && v.count != 0 ? 16777073 : 16777215);
-            var tf1: Text;
+            var tf2: Text;
             if (v.label != null) {
                 if (this.longVoteLabels) {
                     vw.set_isVertical(false);
                     vw.set_horizontalSpacing(Std.int(this.get_pixelScale() * 4.0));
-                    tf1 = new Text(vw, null, null, (null : Null<Float>), null, null);
-                    this.voteTexts.push(tf1);
-                    tf1.set_textColor(16777215);
-                    tf1.set_text(v.cmdId);
-                    vw.getProperties(tf1).minWidth = longestWidth;
+                    tf2 = new Text(vw, null, null, (null : Null<Float>), null, null);
+                    this.voteTexts.push(tf2);
+                    tf2.set_textColor(16777215);
+                    tf2.set_text(v.cmdId);
+                    vw.getProperties(tf2).minWidth = longestWidth;
                     tf = new Text(vw, null, null, (null : Null<Float>), null, null);
                     this.voteTexts.push(tf);
                     tf.set_text("{=>@MI}");
@@ -744,9 +744,9 @@ class TwitchVote implements hxbit.Serializable {
                     }
                     tf.set_text(vLabel + pctStr);
                 } else {
-                    tf1 = new Text(vw, null, null, (null : Null<Float>), null, null);
-                    this.voteTexts.push(tf1);
-                    tf1.set_textColor((this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int)));
+                    tf2 = new Text(vw, null, null, (null : Null<Float>), null, null);
+                    this.voteTexts.push(tf2);
+                    tf2.set_textColor((this.showPct && v.count >= best && v.count != 0 ? 16777073 : cast(Text.COLORS.get("MI"), Int)));
                     var vLabel2: String = v.label;
                     var pctStr2: String;
                     if (this.showPct) {
@@ -755,15 +755,15 @@ class TwitchVote implements hxbit.Serializable {
                     } else {
                         pctStr2 = "";
                     }
-                    tf1.set_text(vLabel2 + pctStr2);
+                    tf2.set_text(vLabel2 + pctStr2);
                     tf = new Text(vw, null, null, (null : Null<Float>), null, null);
                     this.voteTexts.push(tf);
                     tf.set_text(v.cmdId);
                     tf.set_textColor(16777215);
                 }
             } else {
-                tf1 = new Text(vw, null, null, (null : Null<Float>), null, null);
-                this.voteTexts.push(tf1);
+                tf2 = new Text(vw, null, null, (null : Null<Float>), null, null);
+                this.voteTexts.push(tf2);
                 var vCmdId: String = v.cmdId;
                 var pctStr3: String;
                 if (this.showPct) {
@@ -772,8 +772,8 @@ class TwitchVote implements hxbit.Serializable {
                 } else {
                     pctStr3 = "";
                 }
-                tf1.set_text(vCmdId + pctStr3);
-                tf1.set_textColor(c);
+                tf2.set_text(vCmdId + pctStr3);
+                tf2.set_textColor(c);
             }
         }
         this.voteFlow.onBeforeReflow = () -> {
@@ -782,9 +782,9 @@ class TwitchVote implements hxbit.Serializable {
             }
             var n: Int = 0;
             while (n < vws.length) {
-                var vw2: h2d.Flow = vws[n];
+                var vw: h2d.Flow = vws[n];
                 n++;
-                vw2.reflow();
+                vw.reflow();
             }
         };
     }
@@ -1271,20 +1271,20 @@ class Weapon {
         this.set_cycle(0);
         this.areas = ([] : Array<tool.Area>);
         var a: tool.Area;
-        for (i1 in 0...this.skills.length) {
+        for (i in 0...this.skills.length) {
             var wInfosStrikeChain = this.wInfos.strikeChain;
-            var wInfosStrikeChain2: Rows.StrikeRow = wInfosStrikeChain[i1];
-            if (wInfosStrikeChain2.area.width <= 0.0) {
+            var cInfos: Rows.StrikeRow = wInfosStrikeChain[i];
+            if (cInfos.area.width <= 0.0) {
                 continue;
             }
-            switch ((wInfosStrikeChain2.area.shape : SwitchCases.ScarfBlendModeCase)) {
+            switch ((cInfos.area.shape : SwitchCases.ScarfBlendModeCase)) {
                 case Case0:
-                    a = new tool.Area(0.5 * wInfosStrikeChain2.area.width * 24.0, null);
+                    a = new tool.Area(0.5 * cInfos.area.width * 24.0, null);
                 case Case1:
-                    a = new tool.Area(wInfosStrikeChain2.area.width * 24.0, wInfosStrikeChain2.area.height * 24.0);
+                    a = new tool.Area(cInfos.area.width * 24.0, cInfos.area.height * 24.0);
             }
-            a.setRelativePos(owner, a.widPx * 0.5 + wInfosStrikeChain2.area.offsetCaseX * 24.0, wInfosStrikeChain2.area.offsetCaseY * 24.0);
-            this.areas[i1] = a;
+            a.setRelativePos(owner, a.widPx * 0.5 + cInfos.area.offsetCaseX * 24.0, cInfos.area.offsetCaseY * 24.0);
+            this.areas[i] = a;
         }
         this.destroyed = false;
     }
@@ -2501,29 +2501,29 @@ class Weapon {
             var team: tool.Team = owner2._team;
             e = team.opponentsIterator.reset(team);
         }
-        var e1: Entity;
+        var e2: Entity;
         while (e.hasNext()) {
-            e1 = e.next();
+            e2 = e.next();
             var flag: Bool;
-            if (!this.canHit(e1, null)) {
+            if (!this.canHit(e2, null)) {
                 var owner3: en.Hero = this.owner;
                 var dir: Int = owner3.dir;
-                var dir3: Int = (e1 == null ? owner3.dir : ((e1.cx + e1.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
+                var dir3: Int = (e2 == null ? owner3.dir : ((e2.cx + e2.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
                 if (dir == dir3) {
                     var owner4: en.Hero;
                     owner4 = this.owner;
                     var value: Float;
-                    if (e1 == null) {
+                    if (e2 == null) {
                         value = 99999.0;
                     } else {
                         var value2: Float;
-                        if (e1 == null) {
+                        if (e2 == null) {
                             value2 = 99999.0;
                         } else {
                             var value3: Float;
-                            value3 = owner4.cx + owner4.xr - (e1.cx + e1.xr);
+                            value3 = owner4.cx + owner4.xr - (e2.cx + e2.xr);
                             var value4: Float;
-                            value4 = owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                            value4 = owner4.cy + owner4.yr - 0.020833333333333332 * owner4.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
                             value2 = value3 * value3 + value4 * value4;
                         }
                         value = Math.sqrt(value2);
@@ -2536,7 +2536,7 @@ class Weapon {
                 flag = true;
             }
             if (flag) {
-                if (e1.affects[25].length <= 0) {
+                if (e2.affects[25].length <= 0) {
                     return true;
                 }
             }
@@ -2555,9 +2555,9 @@ class Weapon {
             e = team2.opponentsIterator.reset(team2);
         }
         while (e.hasNext()) {
-            e1 = e.next();
-            if (this.canHit(e1, null)) {
-                if (e1.affects[25].length <= 0) {
+            e2 = e.next();
+            if (this.canHit(e2, null)) {
+                if (e2.affects[25].length <= 0) {
                     return true;
                 }
             }
@@ -2581,28 +2581,28 @@ class Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1 = e.next();
+            var e = e.next();
             if (cast(doorsOnly, Bool)) {
-                var isBreakableDoor: Bool = Std.is(e1, en.inter.Door) && (cast e1 : en.inter.Door)._breakable;
-                var isExcludedDoor: Bool = Std.is(e1, en.inter.door.MoneyDoor) || Std.is(e1, en.inter.door.BankMoneyCheckDoor);
+                var isBreakableDoor: Bool = Std.is(e, en.inter.Door) && (cast e : en.inter.Door)._breakable;
+                var isExcludedDoor: Bool = Std.is(e, en.inter.door.MoneyDoor) || Std.is(e, en.inter.door.BankMoneyCheckDoor);
                 var canHitDoor: Bool;
-                if (!this.canHit(e1, null)) {
+                if (!this.canHit(e, null)) {
                     var owner3: en.Hero = this.owner;
                     var dir2: Int = owner3.dir;
-                    var dir = (e1 == null ? owner3.dir : ((e1.cx + e1.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
+                    var dir = (e == null ? owner3.dir : ((e.cx + e.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
                     if (dir2 == dir) {
                         var owner4: en.Hero = this.owner;
                         var value: Float;
-                        if (e1 == null) {
+                        if (e == null) {
                             value = 99999.0;
                         } else {
                             var value2: Float;
-                            if (e1 == null) {
+                            if (e == null) {
                                 value2 = 99999.0;
                             } else {
                                 var rpMid = 0.020833333333333332;
-                                var rpDX = owner4.cx + owner4.xr - (e1.cx + e1.xr);
-                                var rpDY = owner4.cy + owner4.yr - rpMid * owner4.hei - (e1.cy + e1.yr - rpMid * e1.hei);
+                                var rpDX = owner4.cx + owner4.xr - (e.cx + e.xr);
+                                var rpDY = owner4.cy + owner4.yr - rpMid * owner4.hei - (e.cy + e.yr - rpMid * e.hei);
                                 value2 = rpDX * rpDX + rpDY * rpDY;
                             }
                             value = Math.sqrt(value2);
@@ -2619,23 +2619,23 @@ class Weapon {
                     canHitDoor = true;
                 }
                 if (isBreakableDoor && !isExcludedDoor && canHitDoor) {
-                    this.hitFromWeapon(e1, 0);
+                    this.hitFromWeapon(e, 0);
                     return -1;
                 }
             } else {
                 var flag: Bool;
-                if (!this.canHit(e1, null)) {
+                if (!this.canHit(e, null)) {
                     var owner5: en.Hero = this.owner;
                     var dir3: Int = owner5.dir;
-                    var dir5 = (e1 == null ? owner5.dir : ((e1.cx + e1.xr) * 24.0 < (owner5.cx + owner5.xr) * 24.0 ? -1 : 1));
+                    var dir5 = (e == null ? owner5.dir : ((e.cx + e.xr) * 24.0 < (owner5.cx + owner5.xr) * 24.0 ? -1 : 1));
                     if (dir3 == dir5) {
                         var area: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
                         if (area != null) {
                             var area2: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
-                            if (e1.life <= 0 || e1.destroyed) {
+                            if (e.life <= 0 || e.destroyed) {
                                 flag = false;
                             } else {
-                                if (e1.useRectHitbox) {
+                                if (e.useRectHitbox) {
                                     if (area2.isCircle) {
                                         var rpHit0Var17: Float;
                                         if (area2.relativeTo == null) {
@@ -2646,7 +2646,7 @@ class Weapon {
                                             rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                         }
                                         var rpHit0Var22: Bool;
-                                        if (rpHit0Var17 >= (e1.cx + e1.xr) * 24.0 - e1.radius - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                        if (rpHit0Var17 >= (e.cx + e.xr) * 24.0 - e.radius - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                             var rpHit0Var64: Float;
                                             if (area2.relativeTo == null) {
                                                 rpHit0Var64 = area2.x;
@@ -2655,7 +2655,7 @@ class Weapon {
                                                 rpHit0Relativeto3 = area2.relativeTo;
                                                 rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                             }
-                                            rpHit0Var22 = rpHit0Var64 < (e1.cx + e1.xr) * 24.0 + e1.radius + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                            rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                         } else {
                                             rpHit0Var22 = false;
                                         }
@@ -2675,7 +2675,7 @@ class Weapon {
                                                     rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + area2.y;
                                                 }
                                             }
-                                            rpHit0Var26 = rpHit0Var95 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                            rpHit0Var26 = rpHit0Var95 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                         } else {
                                             rpHit0Var26 = false;
                                         }
@@ -2694,7 +2694,7 @@ class Weapon {
                                                     rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + area2.y;
                                                 }
                                             }
-                                            flag = rpHit0Var153 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                            flag = rpHit0Var153 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                         } else {
                                             flag = false;
                                         }
@@ -2708,7 +2708,7 @@ class Weapon {
                                             rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                         }
                                         var rpHit0Var266: Bool;
-                                        if (rpHit0Var215 >= (e1.cx + e1.xr) * 24.0 - e1.radius - area2.widPx * 0.5) {
+                                        if (rpHit0Var215 >= (e.cx + e.xr) * 24.0 - e.radius - area2.widPx * 0.5) {
                                             var rpHit0Var241: Float;
                                             if (area2.relativeTo == null) {
                                                 rpHit0Var241 = area2.x;
@@ -2717,7 +2717,7 @@ class Weapon {
                                                 rpHit0Relativeto9 = area2.relativeTo;
                                                 rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                             }
-                                            rpHit0Var266 = rpHit0Var241 < (e1.cx + e1.xr) * 24.0 + e1.radius + area2.widPx * 0.5;
+                                            rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + area2.widPx * 0.5;
                                         } else {
                                             rpHit0Var266 = false;
                                         }
@@ -2737,7 +2737,7 @@ class Weapon {
                                                     rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + area2.y;
                                                 }
                                             }
-                                            rpHit0Var321 = rpHit0Var268 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - area2.heiPx * 0.5;
+                                            rpHit0Var321 = rpHit0Var268 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area2.heiPx * 0.5;
                                         } else {
                                             rpHit0Var321 = false;
                                         }
@@ -2756,7 +2756,7 @@ class Weapon {
                                                     rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + area2.y;
                                                 }
                                             }
-                                            flag = rpHit0Var323 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + area2.heiPx * 0.5;
+                                            flag = rpHit0Var323 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area2.heiPx * 0.5;
                                         } else {
                                             flag = false;
                                         }
@@ -2786,10 +2786,10 @@ class Weapon {
                                             }
                                         }
                                         var rpHit0Var438: Float;
-                                        rpHit0Var438 = (e1.cx + e1.xr) * 24.0;
+                                        rpHit0Var438 = (e.cx + e.xr) * 24.0;
                                         var rpHit0Var448: Float;
-                                        rpHit0Var448 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                                        flag = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (area2.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (area2.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                                        rpHit0Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                                        flag = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (area2.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area2.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                                     } else {
                                         var rpHit0Var476: Float;
                                         if (area2.relativeTo == null) {
@@ -2800,7 +2800,7 @@ class Weapon {
                                             rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                         }
                                         var rpHit0Var534: Bool;
-                                        if ((e1.cx + e1.xr) * 24.0 >= rpHit0Var476 - area2.widPx * 0.5 - e1.radius * 0.75) {
+                                        if ((e.cx + e.xr) * 24.0 >= rpHit0Var476 - area2.widPx * 0.5 - e.radius * 0.75) {
                                             var rpHit0Var506: Float;
                                             if (area2.relativeTo == null) {
                                                 rpHit0Var506 = area2.x;
@@ -2809,7 +2809,7 @@ class Weapon {
                                                 rpHit0Relativeto18 = area2.relativeTo;
                                                 rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                             }
-                                            rpHit0Var534 = (e1.cx + e1.xr) * 24.0 < rpHit0Var506 + area2.widPx * 0.5 + e1.radius * 0.75;
+                                            rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + area2.widPx * 0.5 + e.radius * 0.75;
                                         } else {
                                             rpHit0Var534 = false;
                                         }
@@ -2829,7 +2829,7 @@ class Weapon {
                                                     rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + area2.y;
                                                 }
                                             }
-                                            rpHit0Var592 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= rpHit0Var537 - area2.heiPx * 0.5 - e1.radius * 0.75;
+                                            rpHit0Var592 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= rpHit0Var537 - area2.heiPx * 0.5 - e.radius * 0.75;
                                         } else {
                                             rpHit0Var592 = false;
                                         }
@@ -2848,7 +2848,7 @@ class Weapon {
                                                     rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + area2.y;
                                                 }
                                             }
-                                            flag = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < rpHit0Var595 + area2.heiPx * 0.5 + e1.radius * 0.75;
+                                            flag = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < rpHit0Var595 + area2.heiPx * 0.5 + e.radius * 0.75;
                                         } else {
                                             flag = false;
                                         }
@@ -2858,16 +2858,16 @@ class Weapon {
                         } else {
                             var owner6: en.Hero = this.owner;
                             var value3: Float;
-                            if (e1 == null) {
+                            if (e == null) {
                                 value3 = 99999.0;
                             } else {
                                 var value4: Float;
-                                if (e1 == null) {
+                                if (e == null) {
                                     value4 = 99999.0;
                                 } else {
                                     var rpMid = 0.020833333333333332;
-                                    var rpDX = owner6.cx + owner6.xr - (e1.cx + e1.xr);
-                                    var rpDY = owner6.cy + owner6.yr - rpMid * owner6.hei - (e1.cy + e1.yr - rpMid * e1.hei);
+                                    var rpDX = owner6.cx + owner6.xr - (e.cx + e.xr);
+                                    var rpDY = owner6.cy + owner6.yr - rpMid * owner6.hei - (e.cy + e.yr - rpMid * e.hei);
                                     value4 = rpDX * rpDX + rpDY * rpDY;
                                 }
                                 value3 = Math.sqrt(value4);
@@ -2882,11 +2882,11 @@ class Weapon {
                 }
                 var flag2: Bool;
                 if (flag) {
-                    if (e1.affects[28].length <= 0) {
+                    if (e.affects[28].length <= 0) {
                         var owner7: en.Hero = this.owner;
-                        var e1Dir: Int = e1.dir;
-                        var dir6 = (owner7 == null ? e1.dir : ((owner7.cx + owner7.xr) * 24.0 < (e1.cx + e1.xr) * 24.0 ? -1 : 1));
-                        flag2 = (e1Dir == dir6 ? e1.affects[96].length > 0 || e1.affects[100].length > 0 : false);
+                        var e1Dir: Int = e.dir;
+                        var dir6 = (owner7 == null ? e.dir : ((owner7.cx + owner7.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
+                        flag2 = (e1Dir == dir6 ? e.affects[96].length > 0 || e.affects[100].length > 0 : false);
                         flag2 = !flag2;
                     } else {
                         flag2 = false;
@@ -2897,13 +2897,13 @@ class Weapon {
                 var canHitTarget: Bool;
                 if (flag2) {
                     var owner8: en.Hero = this.owner;
-                    var e1Dir2: Int = e1.dir;
-                    var dir7 = (owner8 == null ? e1.dir : ((owner8.cx + owner8.xr) * 24.0 < (e1.cx + e1.xr) * 24.0 ? -1 : 1));
-                    canHitTarget = !(e1Dir2 != dir7 && e1.affects[97].length > 0);
+                    var e1Dir2: Int = e.dir;
+                    var dir7 = (owner8 == null ? e.dir : ((owner8.cx + owner8.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
+                    canHitTarget = !(e1Dir2 != dir7 && e.affects[97].length > 0);
                 } else {
                     canHitTarget = false;
                 }
-                if ((Std.is(e1, en.Mob) || Std.is(e1, en.inter.GoldNugget) || Std.is(e1, en.inter.ShieldPylon) || Std.is(e1, en.inter.KingsHandBomb)) && canHitTarget) {
+                if ((Std.is(e, en.Mob) || Std.is(e, en.inter.GoldNugget) || Std.is(e, en.inter.ShieldPylon) || Std.is(e, en.inter.KingsHandBomb)) && canHitTarget) {
                 return 1;
                 }
             }
@@ -2923,8 +2923,8 @@ class Weapon {
                 e = team2.opponentsIterator.reset(team2);
             }
             while (e.hasNext()) {
-                var e1 = e.next();
-                if ((Std.is(e1, en.Mob) || Std.is(e1, en.inter.GoldNugget) || Std.is(e1, en.inter.ShieldPylon) || Std.is(e1, en.inter.KingsHandBomb)) && this.canHit(e1, null)) {
+                var e = e.next();
+                if ((Std.is(e, en.Mob) || Std.is(e, en.inter.GoldNugget) || Std.is(e, en.inter.ShieldPylon) || Std.is(e, en.inter.KingsHandBomb)) && this.canHit(e, null)) {
                 return 2;
                 }
             }
@@ -3754,14 +3754,14 @@ class Weapon {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var area: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
                 var flag: Bool;
                 if (area != null) {
                     var area2: tool.Area = (this.areas != null ? this.areas[this.get_cycle()] : null);
-                    if (e1.life > 0 && !e1.destroyed) {
-                        if (e1.useRectHitbox) {
+                    if (e2.life > 0 && !e2.destroyed) {
+                        if (e2.useRectHitbox) {
                             if (area2.isCircle) {
                                 var value: Float;
                                 if (area2.relativeTo == null) {
@@ -3772,7 +3772,7 @@ class Weapon {
                                     value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                 }
                                 var flag2: Bool;
-                                if (value >= (e1.cx + e1.xr) * 24.0 - e1.radius - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value >= (e2.cx + e2.xr) * 24.0 - e2.radius - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value2: Float;
                                     if (area2.relativeTo == null) {
                                         value2 = area2.x;
@@ -3781,7 +3781,7 @@ class Weapon {
                                         relativeTo3 = area2.relativeTo;
                                         value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                     }
-                                    flag2 = value2 < (e1.cx + e1.xr) * 24.0 + e1.radius + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag2 = value2 < (e2.cx + e2.xr) * 24.0 + e2.radius + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag2 = false;
                                 }
@@ -3801,7 +3801,7 @@ class Weapon {
                                             value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area2.y;
                                         }
                                     }
-                                    flag3 = value3 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag3 = value3 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag3 = false;
                                 }
@@ -3820,7 +3820,7 @@ class Weapon {
                                             value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area2.y;
                                         }
                                     }
-                                    flag = value4 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag = value4 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag = false;
                                 }
@@ -3834,7 +3834,7 @@ class Weapon {
                                     value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                 }
                                 var flag4: Bool;
-                                if (value5 >= (e1.cx + e1.xr) * 24.0 - e1.radius - area2.widPx * 0.5) {
+                                if (value5 >= (e2.cx + e2.xr) * 24.0 - e2.radius - area2.widPx * 0.5) {
                                     var value6: Float;
                                     if (area2.relativeTo == null) {
                                         value6 = area2.x;
@@ -3843,7 +3843,7 @@ class Weapon {
                                         relativeTo9 = area2.relativeTo;
                                         value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                     }
-                                    flag4 = value6 < (e1.cx + e1.xr) * 24.0 + e1.radius + area2.widPx * 0.5;
+                                    flag4 = value6 < (e2.cx + e2.xr) * 24.0 + e2.radius + area2.widPx * 0.5;
                                 } else {
                                     flag4 = false;
                                 }
@@ -3863,7 +3863,7 @@ class Weapon {
                                             value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area2.y;
                                         }
                                     }
-                                    flag5 = value7 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - area2.heiPx * 0.5;
+                                    flag5 = value7 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - area2.heiPx * 0.5;
                                 } else {
                                     flag5 = false;
                                 }
@@ -3882,7 +3882,7 @@ class Weapon {
                                             value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area2.y;
                                         }
                                     }
-                                    flag = value8 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + area2.heiPx * 0.5;
+                                    flag = value8 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + area2.heiPx * 0.5;
                                 } else {
                                     flag = false;
                                 }
@@ -3912,10 +3912,10 @@ class Weapon {
                                     }
                                 }
                                 var value11: Float;
-                                value11 = (e1.cx + e1.xr) * 24.0;
+                                value11 = (e2.cx + e2.xr) * 24.0;
                                 var value12: Float;
-                                value12 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                                flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area2.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (area2.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                                value12 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                                flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area2.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (area2.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value13: Float;
                                 if (area2.relativeTo == null) {
@@ -3926,7 +3926,7 @@ class Weapon {
                                     value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                 }
                                 var flag6: Bool;
-                                if ((e1.cx + e1.xr) * 24.0 >= value13 - area2.widPx * 0.5 - e1.radius * 0.75) {
+                                if ((e2.cx + e2.xr) * 24.0 >= value13 - area2.widPx * 0.5 - e2.radius * 0.75) {
                                     var value14: Float;
                                     if (area2.relativeTo == null) {
                                         value14 = area2.x;
@@ -3935,7 +3935,7 @@ class Weapon {
                                         relativeTo18 = area2.relativeTo;
                                         value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area2.x * area2.relativeTo.dir;
                                     }
-                                    flag6 = (e1.cx + e1.xr) * 24.0 < value14 + area2.widPx * 0.5 + e1.radius * 0.75;
+                                    flag6 = (e2.cx + e2.xr) * 24.0 < value14 + area2.widPx * 0.5 + e2.radius * 0.75;
                                 } else {
                                     flag6 = false;
                                 }
@@ -3955,7 +3955,7 @@ class Weapon {
                                             value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area2.y;
                                         }
                                     }
-                                    flag7 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= value15 - area2.heiPx * 0.5 - e1.radius * 0.75;
+                                    flag7 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= value15 - area2.heiPx * 0.5 - e2.radius * 0.75;
                                 } else {
                                     flag7 = false;
                                 }
@@ -3974,7 +3974,7 @@ class Weapon {
                                             value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area2.y;
                                         }
                                     }
-                                    flag = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < value16 + area2.heiPx * 0.5 + e1.radius * 0.75;
+                                    flag = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 < value16 + area2.heiPx * 0.5 + e2.radius * 0.75;
                                 } else {
                                     flag = false;
                                 }
@@ -3990,13 +3990,13 @@ class Weapon {
                 if (!flag) {
                     var owner3: en.Hero;
                     owner3 = this.owner;
-                    var dir: Int = (e1 == null ? owner3.dir : ((e1.cx + e1.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (e2 == null ? owner3.dir : ((e2.cx + e2.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
                     var flag9: Bool;
                     if (dir == this.owner.dir) {
                         var owner4: en.Hero;
                         owner4 = this.owner;
                         var value17: Float;
-                        value17 = (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5 - ((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5);
+                        value17 = (owner4.cy + owner4.yr) * 24.0 - owner4.hei * 0.5 - ((e2.cy + e2.yr) * 24.0 - e2.hei * 0.5);
                         flag9 = (value17 < 0.0 ? -value17 : value17) <= 36.0;
                     } else {
                         flag9 = false;
@@ -4005,7 +4005,7 @@ class Weapon {
                         var owner5: en.Hero;
                         owner5 = this.owner;
                         var value18: Float;
-                        value18 = (owner5.cx + owner5.xr) * 24.0 - (e1.cx + e1.xr) * 24.0;
+                        value18 = (owner5.cx + owner5.xr) * 24.0 - (e2.cx + e2.xr) * 24.0;
                         flag8 = (value18 < 0.0 ? -value18 : value18) <= 84.0;
                     } else {
                         flag8 = false;
@@ -6759,12 +6759,12 @@ class ScarfSegment {
         this.parent = null;
     }
 
-    public function push(pow_: Float): Void {
+    public function push(pow: Float): Void {
         var ownerCd: tool.Cooldown = this.owner.cd;
         ownerCd._setF(807403520, 0.4 * this.owner.cd.baseFps, false);
         var owner: Entity = this.owner;
         var cond: Null<Bool> = null;
-        this.dx = this.dx + (cast(cond, Bool) ? (8.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1) : 8.0 + Math.random() * 2.0) * pow_ * (0.3 + 0.7 * (1.0 - this.depth));
+        this.dx = this.dx + (cast(cond, Bool) ? (8.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1) : 8.0 + Math.random() * 2.0) * pow * (0.3 + 0.7 * (1.0 - this.depth));
     }
 
     public function gotoFrontLayer(): Void {
@@ -7004,8 +7004,8 @@ class ScarfSegment {
                             value11 = sprScaleX * sprT.width;
                             var segExtraSprLength: Int;
                             segExtraSprLength = seg.extraSprLength;
-                            var len1: Float;
-                            len1 = value11 - seg.extraSprLength;
+                            var len: Float;
+                            len = value11 - seg.extraSprLength;
                             var endX9: Float;
                             if (seg.parent == null) {
                                 if (seg.scarf.customAttach != null && seg.scarf.customAttach.length != 0 && Std.is(seg.owner, en.Hero)) {
@@ -7046,7 +7046,7 @@ class ScarfSegment {
                             }
                             var segSpr4: HSpriteBE;
                             segSpr4 = seg.spr;
-                            seg.endX = endX9 + Math.cos(seg.spr.rotation) * len1;
+                            seg.endX = endX9 + Math.cos(seg.spr.rotation) * len;
                             var endY11: Float;
                             if (seg.parent == null) {
                                 if (seg.scarf.customAttach != null && seg.scarf.customAttach.length != 0 && Std.is(seg.owner, en.Hero)) {
@@ -7075,7 +7075,7 @@ class ScarfSegment {
                             }
                             var segSpr5: HSpriteBE;
                             segSpr5 = seg.spr;
-                            seg.endY = endY11 + Math.sin(seg.spr.rotation) * len1;
+                            seg.endY = endY11 + Math.sin(seg.spr.rotation) * len;
                         }
                     }
                     var endX10: Float;
@@ -7106,13 +7106,13 @@ class ScarfSegment {
         this.spr.scaleX = (len + this.extraSprLength) / this.spr.t.width;
         var sprRotation: Float = this.spr.rotation;
         var value14: Float = (sprRotation < 0.0 ? -sprRotation : sprRotation) - Math.PI / 2.0;
-        var value15: Float = (value14 < 0.0 ? -value14 : value14) / (Math.PI / 2.0);
+        var rotRatio: Float = (value14 < 0.0 ? -value14 : value14) / (Math.PI / 2.0);
         var depthScaleFactor: Float = (this.infDepthScaleFactor != 0.0 ? this.infDepthScaleFactor : this.defaultScaleFactor);
         if (this.scarf.isCape) {
             this.spr.scaleY = 0.1 + 0.6 * (0.2 + depthScaleFactor * this.depth);
             if (this.infRotScale > 0.0) {
                 var scaleYFactor: Float;
-                scaleYFactor = 1.0 - value15 * this.infRotScale;
+                scaleYFactor = 1.0 - rotRatio * this.infRotScale;
                 var spr3: HSpriteBE;
                 spr3 = this.spr;
                 spr3.scaleY *= scaleYFactor;
@@ -7156,7 +7156,7 @@ class ScarfSegment {
                 } else {
                     endY13 = this.parent.endY;
                 }
-                var color2: Int = (endY5 < endY13 && value15 < 0.33 ? cast(this.infos.color, Int) : cast(this.infBackColor, Int));
+                var color2: Int = (endY5 < endY13 && rotRatio < 0.33 ? cast(this.infos.color, Int) : cast(this.infBackColor, Int));
                 var value23: Float;
                 var rtChannelWeight369: Float = 1.0;
                 value23 = (((16777215 : UInt) >>> 16) : UInt);
@@ -7188,7 +7188,7 @@ class ScarfSegment {
                 } else {
                     endY14 = this.parent.endY;
                 }
-                var infBackColor: Int = (endY6 < endY14 && value15 < 0.33 ? cast(this.infBackColor, Int) : cast(this.infos.color, Int));
+                var infBackColor: Int = (endY6 < endY14 && rotRatio < 0.33 ? cast(this.infBackColor, Int) : cast(this.infos.color, Int));
                 var value29: Float;
                 var rtChannelWeight400: Float = 1.0;
                 value29 = (((16777215 : UInt) >>> 16) : UInt);

@@ -34,7 +34,7 @@ class UnstableGround extends en.LevelTrap {
         var leftEdge: Bool;
         var rightEdge: Bool;
         var tname: String;
-        var centerFactorX: Null<Float>;
+        var tname2: Null<Float>;
         var centerFactorY: Null<Float>;
         var spr2: h2d.Object;
         var spr: HSprite;
@@ -57,21 +57,21 @@ class UnstableGround extends en.LevelTrap {
                     }
                 }
             }
-            centerFactorX = 0.5;
+            tname2 = 0.5;
             centerFactorY = 0.0;
             spr2 = this.spr;
             if (centerFactorY == null) {
                 centerFactorY = 0.0;
             }
-            if (centerFactorX == null) {
-                centerFactorX = 0.0;
+            if (tname2 == null) {
+                tname2 = 0.0;
             }
             spr = new HSprite(Assets.gameElements, tname, 0, null);
             if (spr2 != null) {
                 spr2.addChild(spr);
             }
             sprPivot = spr.pivot;
-            sprPivot.centerFactorX = cast(centerFactorX, Float);
+            sprPivot.centerFactorX = cast(tname2, Float);
             sprPivot.centerFactorY = cast(centerFactorY, Float);
             sprPivot.usingFactor = true;
             sprPivot.isUndefined = false;

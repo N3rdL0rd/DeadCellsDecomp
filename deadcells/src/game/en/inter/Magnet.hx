@@ -111,7 +111,7 @@ class Magnet extends en.Interactive {
         }
     }
 
-    public function magnetAll(all: Array<Entity>, pow_: Float): Void {
+    public function magnetAll(all: Array<Entity>, pow: Float): Void {
         for (e in all) {
             if (Std.is(e, en.Mob) && e._team != this._level.teamMob) {
                 continue;
@@ -134,7 +134,7 @@ class Magnet extends en.Interactive {
             }
             if (flag) {
                 var p: Float;
-                p = pow_ * (0.7 / e.frict);
+                p = pow * (0.7 / e.frict);
                 var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((e.cy + e.yr) * 24.0 - e.hei * 0.5), (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0);
                 var is2: Bool;
                 is2 = e._level != null && (e._level == null ? null : e._level.map) != null && ((e._level == null ? null : e._level.map).hasColl(e.cx, e.cy + 1) && e.yr >= (e._level == null ? null : e._level.map).getGroundYr(e.cx, e.cy, e.xr, e.yr) && e.dy == 0.0 || !e.ignoreSlopes && Math.abs(e.dy) < 0.1 && ({ var slopeMap: LevelMap = (e._level == null ? null : e._level.map); var slopeX: Int = e.cx; var slopeY: Int = e.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));

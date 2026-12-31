@@ -87,14 +87,14 @@ class CannonBullet extends en.Bullet {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var distCase: Float;
-            if (e1 == null) {
+            if (e2 == null) {
                 distCase = 99999.0;
             } else {
                 var value: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value = 99999.0;
                 } else {
                     var bombCx2: Float;
@@ -102,9 +102,9 @@ class CannonBullet extends en.Bullet {
                     var value2: Float;
                     value2 = bombCx2 + bomb.xr;
                     var e1Cx2: Float;
-                    e1Cx2 = e1.cx;
+                    e1Cx2 = e2.cx;
                     var value3: Float;
-                    value3 = value2 - (e1Cx2 + e1.xr);
+                    value3 = value2 - (e1Cx2 + e2.xr);
                     var bombCy2: Float;
                     bombCy2 = bomb.cy;
                     var value4: Float;
@@ -112,36 +112,36 @@ class CannonBullet extends en.Bullet {
                     var value5: Float;
                     value5 = value4 - 0.020833333333333332 * bomb.hei;
                     var e1Cy2: Float;
-                    e1Cy2 = e1.cy;
+                    e1Cy2 = e2.cy;
                     var value6: Float;
-                    value6 = e1Cy2 + e1.yr;
+                    value6 = e1Cy2 + e2.yr;
                     var value7: Float;
-                    value7 = value6 - 0.020833333333333332 * e1.hei;
+                    value7 = value6 - 0.020833333333333332 * e2.hei;
                     value = value3 * value3 + (value5 - value7) * (value5 - value7);
                 }
                 distCase = Math.sqrt(value);
             }
             var canBeHitByThis: Bool;
-            canBeHitByThis = e1.canBeHitBy(bomb.parent);
+            canBeHitByThis = e2.canBeHitBy(bomb.parent);
             var flag: Bool;
-            if (e1.life > 0 && !e1.destroyed && canBeHitByThis && cast(this.weaponProps.distance, Float) >= distCase) {
+            if (e2.life > 0 && !e2.destroyed && canBeHitByThis && cast(this.weaponProps.distance, Float) >= distCase) {
                 pickFlag = false;
                 pickLimit = null;
                 var hasColl: Bool;
-                if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (Std.is(e2, en.inter.Door) || Std.is(e2, en.active.EtheralDoorSocle)) {
                     var levelMap: LevelMap = (bomb._level == null ? null : bomb._level.map);
                     var e1Cx3: Int;
-                    e1Cx3 = e1.cx;
+                    e1Cx3 = e2.cx;
                     var e1Cy3: Int;
-                    e1Cy3 = e1.cy;
+                    e1Cy3 = e2.cy;
                     hasColl = levelMap.hasColl(e1Cx3, e1Cy3);
                 } else {
                     hasColl = false;
                 }
                 if (hasColl) {
                     var n: Int;
-                    n = e1.cx - 1;
-                    flag = bomb.sightCheckCase(n, e1.cy, (null : Null<Int>)) || bomb.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    n = e2.cx - 1;
+                    flag = bomb.sightCheckCase(n, e2.cy, (null : Null<Int>)) || bomb.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                 } else {
                     var bombCx4: Float;
                     bombCx4 = bomb.cx;
@@ -154,15 +154,15 @@ class CannonBullet extends en.Bullet {
                     var n3: Int;
                     n3 = Std.int((value8 - bomb.hei * 0.5) / 24.0);
                     var e1Cx6: Float;
-                    e1Cx6 = e1.cx;
+                    e1Cx6 = e2.cx;
                     var n4: Int;
-                    n4 = Std.int((e1Cx6 + e1.xr) * 24.0 / 24.0);
+                    n4 = Std.int((e1Cx6 + e2.xr) * 24.0 / 24.0);
                     var e1Cy6: Float;
-                    e1Cy6 = e1.cy;
+                    e1Cy6 = e2.cy;
                     var value9: Float;
-                    value9 = (e1Cy6 + e1.yr) * 24.0;
+                    value9 = (e1Cy6 + e2.yr) * 24.0;
                     var n5: Int;
-                    n5 = Std.int((value9 - e1.hei * 0.5) / 24.0);
+                    n5 = Std.int((value9 - e2.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n6: Int;
                         n6 = n2;
@@ -546,10 +546,10 @@ class CannonBullet extends en.Bullet {
             if (flag) {
                 a.carrier = bomb;
                 a.overrideBaseDamage(this.weaponProps.dps2);
-                tool.atk.AttackUtils.hit(a, e1);
-                e1.bump((e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) * (0.4 + Math.random() * 0.19999999999999996) * cast(this.weaponProps.bump, Float), -(0.1 + Math.random() * 0.1) * cast(this.weaponProps.bump, Float), null);
+                tool.atk.AttackUtils.hit(a, e2);
+                e2.bump((e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) * (0.4 + Math.random() * 0.19999999999999996) * cast(this.weaponProps.bump, Float), -(0.1 + Math.random() * 0.1) * cast(this.weaponProps.bump, Float), null);
                 if (a.isSuccess()) {
-                    e1.setAffectS(8, cast(this.weaponProps.duration, Float) * e1.getDiminishingFactor(14, 1, 3, null));
+                    e2.setAffectS(8, cast(this.weaponProps.duration, Float) * e2.getDiminishingFactor(14, 1, 3, null));
                 }
             }
         }

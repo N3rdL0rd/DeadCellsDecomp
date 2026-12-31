@@ -385,14 +385,14 @@ class Medusa extends en.mob.Boss {
         this.sightCone.alpha = 0.0;
         return;
     };
-        atk.dynOnCharging = (this_) -> {
-        var value: Float = this_ * 0.4;
+        atk.dynOnCharging = (r) -> {
+        var value: Float = r * 0.4;
         this.lookDarkness.alpha = (value < 0.05 ? 0.05 : (value > 0.3 ? 0.3 : value));
-        var value2: Float = this_ * 0.9;
+        var value2: Float = r * 0.9;
         this.sightCone.alpha = (value2 < 0.0 ? 0.0 : (value2 > 0.6 ? 0.6 : value2));
-        var currentGroup: Float = 1.0 - this_ * 0.4;
+        var currentGroup: Float = 1.0 - r * 0.4;
         this._level.lDisp.tgSmoke.alpha = (currentGroup < 0.7 ? 0.7 : (currentGroup > 1.0 ? 1.0 : currentGroup));
-        var value3: Float = cast(inf.props.height, Float) * this_ * 1.2;
+        var value3: Float = cast(inf.props.height, Float) * r * 1.2;
         var propsHeight: Float = cast(inf.props.height, Float);
         var this2: en.mob.Medusa = this;
         this2.sightConeHeight = value3 < 0.0 ? 0.0 : (propsHeight < value3 ? propsHeight : value3);
@@ -417,7 +417,7 @@ class Medusa extends en.mob.Boss {
                 this.lookAtkFx = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
                 this._level.fx.medusaGorgonLook(this.get_headX(), this.get_headY(), 240.0, 0.5, 12231073);
         };
-        atk.dynOnExecute = (this_) -> {
+        atk.dynOnExecute = (r) -> {
         this._level.lDisp.tgSmoke.alpha = 1.0;
         FlashLight.create(this._level, this.get_headX(), this.get_headY(), 16714250, 240.0, 5.0, 0.5, null);
         var cd2: tool.Cooldown = this.cd;
@@ -443,19 +443,19 @@ class Medusa extends en.mob.Boss {
         }
     };
         this.gorgonLookAtk = atk;
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("frenzy");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addFrontRect(cast(inf1.props.width, Float), cast(inf1.props.height, Float), inf1.props.x, inf1.props.y, null);
-        atk1.dynOnChargeStart = () -> {
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("frenzy");
+        var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
+        atk4.addFrontRect(cast(inf4.props.width, Float), cast(inf4.props.height, Float), inf4.props.x, inf4.props.y, null);
+        atk4.dynOnChargeStart = () -> {
         var this2: Int;
         this.frenzyFollowUpAnimId = 0;
         this.frenzyMissed = 0;
         var gameHero: en.Hero = this._level.game.hero;
         var this3: en.mob.Medusa = this;
         this3.frenzyDirToHero = gameHero == null ? this.dir : ((this.cx + this.xr) * 24.0 > (gameHero.cx + gameHero.xr) * 24.0 ? -1 : 1);
-        atk1.playChargeSfx(null, null);
-        var play: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null);
-        var value4: Float = inf1.charge - inf1.hitFrame / 60.0;
+        atk4.playChargeSfx(null, null);
+        var play: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null);
+        var value4: Float = inf4.charge - inf4.hitFrame / 60.0;
         if (!play.destroyed && play.stack.length > 0) {
             var sprLib: SpriteLib = play.spr.lib;
             var group: String = play.stack[0].group;
@@ -470,23 +470,23 @@ class Medusa extends en.mob.Boss {
         }
         return;
     };
-        atk1.dynOnAttackAnim = () -> {
-        atk1.playReleaseSfx(null, null);
-        var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+        atk4.dynOnAttackAnim = () -> {
+        atk4.playReleaseSfx(null, null);
+        var play: AnimManager = this.spr.get_anim().play(inf4.execAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+            play.stack[play.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
         }
         play.stopOnLastFrame();
-        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf1.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk1.getCastSpeed());
+        this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxMedusa, inf4.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk4.getCastSpeed());
         return;
     };
-        atk1.dynOnExecute = (inf) -> {
+        atk4.dynOnExecute = (inf) -> {
         var this2: Float;
         var value5: Float;
         var left: Int;
         var pf: Platform;
         var value6: Float;
-        var value7: Float = this.dir * cast(inf1.props.bump, Float);
+        var value7: Float = this.dir * cast(inf4.props.bump, Float);
         var life: Int = this.life;
         if (life > 0 && !this.destroyed) {
             var currentGroup: Int = (value7 > 0.0 ? 1 : -1);
@@ -508,23 +508,23 @@ class Medusa extends en.mob.Boss {
                 this.bump(value7, 0.0, true);
             }
         }
-        this.delayer.addS("stopFrenzyAtkAnim", this.tryStopFrenzyAttack, inf1.lockAiAfter);
+        this.delayer.addS("stopFrenzyAtkAnim", this.tryStopFrenzyAttack, inf4.lockAiAfter);
         return;
     };
-        atk1.dynOnTouchEntity = (inf) -> {
-        var atkData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
-        atkData.onHit = function(inf: Entity, rtLiftedArg1: Entity): Void {
+        atk4.dynOnTouchEntity = (inf) -> {
+        var atkData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf4.power, null);
+        atkData.onHit = function(inf: Entity, e: Entity): Void {
             if (!atkData.isSuccess()) {
                 return;
             }
-            rtLiftedArg1.bump(this.dir * cast(inf1.props.bump, Float) / 2.0, 0.0, null);
+            e.bump(this.dir * cast(inf4.props.bump, Float) / 2.0, 0.0, null);
             this.queueAttack(this.frenzyFollowUpAtk, false, null);
             this.delayer.cancelById("stopFrenzyAtkAnim");
         };
         tool.atk.AttackUtils.hit(atkData, inf);
         return;
     };
-        this.frenzyAtk = atk1;
+        this.frenzyAtk = atk4;
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("frenzyFollowUp");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(cast(inf2.props.width, Float), cast(inf2.props.height, Float), inf2.props.x, inf2.props.y, null);
@@ -602,11 +602,11 @@ class Medusa extends en.mob.Boss {
     };
         atk2.dynOnTouchEntity = (inf) -> {
         var atkData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
-        atkData.onHit = function(inf: Entity, rtLiftedArg1: Entity): Void {
+        atkData.onHit = function(inf: Entity, e: Entity): Void {
             if (!atkData.isSuccess()) {
                 return;
             }
-            rtLiftedArg1.bump(this.dir * cast(inf2.props.bump, Float) / 2.0, 0.0, null);
+            e.bump(this.dir * cast(inf2.props.bump, Float) / 2.0, 0.0, null);
             this.queueAttack(this.frenzyFollowUpAtk, false, null);
             this.delayer.cancelById("stopFrenzyAtkAnim");
         };
@@ -770,13 +770,13 @@ class Medusa extends en.mob.Boss {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            var dir2: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+            var e2: Entity;
+            e2 = e.next();
+            var dir2: Int = (e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
             if (dir2 == this.dir) {
-                if (e1.dir == ((this.cx + this.xr) * 24.0 < (e1.cx + e1.xr) * 24.0 ? -1 : 1)) {
-                    e1.setAffectS(46, cast(inf.props.duration, Float));
-                    if (Std.is(e1, en.Hero)) {
+                if (e2.dir == ((this.cx + this.xr) * 24.0 < (e2.cx + e2.xr) * 24.0 ? -1 : 1)) {
+                    e2.setAffectS(46, cast(inf.props.duration, Float));
+                    if (Std.is(e2, en.Hero)) {
                         this._level.viewport.shakeS(0.0, 0.3, 0.2);
                         var get5: tool.Cooldown.ToolCdInst;
                         get5 = this.cd.fastCheck.get(1694498816);

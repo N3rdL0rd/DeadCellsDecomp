@@ -52,12 +52,12 @@ class SkillArea extends tool.skill.SkillEvent {
             opponent = team.opponentsIterator.reset(team);
         }
         while (opponent.hasNext()) {
-            var opponent1: Entity;
-            opponent1 = opponent.next();
+            var opponent2: Entity;
+            opponent2 = opponent.next();
             var area: tool.Area = this.area;
             var flag: Bool;
-            if (opponent1.life > 0 && !opponent1.destroyed) {
-                if (opponent1.useRectHitbox) {
+            if (opponent2.life > 0 && !opponent2.destroyed) {
+                if (opponent2.useRectHitbox) {
                     if (area.isCircle) {
                         var value: Float;
                         if (area.relativeTo == null) {
@@ -68,7 +68,7 @@ class SkillArea extends tool.skill.SkillEvent {
                             value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value >= (opponent1.cx + opponent1.xr) * 24.0 - opponent1.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value >= (opponent2.cx + opponent2.xr) * 24.0 - opponent2.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value2: Float;
                             if (area.relativeTo == null) {
                                 value2 = area.x;
@@ -77,7 +77,7 @@ class SkillArea extends tool.skill.SkillEvent {
                                 relativeTo3 = area.relativeTo;
                                 value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
-                            flag2 = value2 < (opponent1.cx + opponent1.xr) * 24.0 + opponent1.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value2 < (opponent2.cx + opponent2.xr) * 24.0 + opponent2.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -97,7 +97,7 @@ class SkillArea extends tool.skill.SkillEvent {
                                     value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + area.y;
                                 }
                             }
-                            flag3 = value3 >= (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 - opponent1.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value3 >= (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 - opponent2.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -116,7 +116,7 @@ class SkillArea extends tool.skill.SkillEvent {
                                     value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + area.y;
                                 }
                             }
-                            flag = value4 < (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 + opponent1.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value4 < (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 + opponent2.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
                         }
@@ -130,7 +130,7 @@ class SkillArea extends tool.skill.SkillEvent {
                             value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value5 >= (opponent1.cx + opponent1.xr) * 24.0 - opponent1.radius - area.widPx * 0.5) {
+                        if (value5 >= (opponent2.cx + opponent2.xr) * 24.0 - opponent2.radius - area.widPx * 0.5) {
                             var value6: Float;
                             if (area.relativeTo == null) {
                                 value6 = area.x;
@@ -139,7 +139,7 @@ class SkillArea extends tool.skill.SkillEvent {
                                 relativeTo9 = area.relativeTo;
                                 value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
-                            flag4 = value6 < (opponent1.cx + opponent1.xr) * 24.0 + opponent1.radius + area.widPx * 0.5;
+                            flag4 = value6 < (opponent2.cx + opponent2.xr) * 24.0 + opponent2.radius + area.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -159,7 +159,7 @@ class SkillArea extends tool.skill.SkillEvent {
                                     value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + area.y;
                                 }
                             }
-                            flag5 = value7 >= (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 - opponent1.hei * 0.5 - area.heiPx * 0.5;
+                            flag5 = value7 >= (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 - opponent2.hei * 0.5 - area.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -178,7 +178,7 @@ class SkillArea extends tool.skill.SkillEvent {
                                     value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + area.y;
                                 }
                             }
-                            flag = value8 < (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 + opponent1.hei * 0.5 + area.heiPx * 0.5;
+                            flag = value8 < (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 + opponent2.hei * 0.5 + area.heiPx * 0.5;
                         } else {
                             flag = false;
                         }
@@ -208,10 +208,10 @@ class SkillArea extends tool.skill.SkillEvent {
                             }
                         }
                         var value11: Float;
-                        value11 = (opponent1.cx + opponent1.xr) * 24.0;
+                        value11 = (opponent2.cx + opponent2.xr) * 24.0;
                         var value12: Float;
-                        value12 = (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5;
-                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + opponent1.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + opponent1.radius);
+                        value12 = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5;
+                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (area.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius);
                     } else {
                         var value13: Float;
                         if (area.relativeTo == null) {
@@ -222,7 +222,7 @@ class SkillArea extends tool.skill.SkillEvent {
                             value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if ((opponent1.cx + opponent1.xr) * 24.0 >= value13 - area.widPx * 0.5 - opponent1.radius * 0.75) {
+                        if ((opponent2.cx + opponent2.xr) * 24.0 >= value13 - area.widPx * 0.5 - opponent2.radius * 0.75) {
                             var value14: Float;
                             if (area.relativeTo == null) {
                                 value14 = area.x;
@@ -231,7 +231,7 @@ class SkillArea extends tool.skill.SkillEvent {
                                 relativeTo18 = area.relativeTo;
                                 value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + area.x * area.relativeTo.dir;
                             }
-                            flag6 = (opponent1.cx + opponent1.xr) * 24.0 < value14 + area.widPx * 0.5 + opponent1.radius * 0.75;
+                            flag6 = (opponent2.cx + opponent2.xr) * 24.0 < value14 + area.widPx * 0.5 + opponent2.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -251,7 +251,7 @@ class SkillArea extends tool.skill.SkillEvent {
                                     value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + area.y;
                                 }
                             }
-                            flag7 = (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 >= value15 - area.heiPx * 0.5 - opponent1.radius * 0.75;
+                            flag7 = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 >= value15 - area.heiPx * 0.5 - opponent2.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -270,7 +270,7 @@ class SkillArea extends tool.skill.SkillEvent {
                                     value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + area.y;
                                 }
                             }
-                            flag = (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 < value16 + area.heiPx * 0.5 + opponent1.radius * 0.75;
+                            flag = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 < value16 + area.heiPx * 0.5 + opponent2.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -280,7 +280,7 @@ class SkillArea extends tool.skill.SkillEvent {
                 flag = false;
             }
             if (flag) {
-                opponents.push(opponent1);
+                opponents.push(opponent2);
             }
         }
         return opponents;

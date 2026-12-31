@@ -27,9 +27,9 @@ class IceShield extends tool.weap.BaseShield {
             e.addAllAffixesFrom(this.item);
             if (Std.is(e, en.gr.RepeledGrenade)) {
                 this.addIceClonesOn(e);
-                (cast e : en.gr.RepeledGrenade).onAfterHit = (this_, target) -> {
-        if (target.isSuccess()) {
-            this_.setAffectS(23, cast(this.itemInf.props.duration, Float) * e.getDiminishingFactor(46, 3, 30, null));
+                (cast e : en.gr.RepeledGrenade).onAfterHit = (target2, atk) -> {
+        if (atk.isSuccess()) {
+            target2.setAffectS(23, cast(this.itemInf.props.duration, Float) * e.getDiminishingFactor(46, 3, 30, null));
         }
         return;
     };

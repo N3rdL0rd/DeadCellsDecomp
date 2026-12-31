@@ -11,9 +11,9 @@ class RichterWeaponsManager extends tool.hero.weap.BeheadedWeaponsManager {
 
     public override function init(): Void {
         super.init();
-        var weaponItem: tool.InventItem = tool.InventItem.fromItem("RichterVampireKiller", null);
-        weaponItem.addAffix("Colorless");
-        this.hero.inventory.add(weaponItem);
+        var weaponItem0: tool.InventItem = tool.InventItem.fromItem("RichterVampireKiller", null);
+        weaponItem0.addAffix("Colorless");
+        this.hero.inventory.add(weaponItem0);
     }
 
     public override function initWeapons(): Void {

@@ -82,15 +82,15 @@ class EnterRoomGardenerBoss extends GameCinematic {
     }, null, 1.3, null, 300.0).update(viewport.updateSizes);
     }, 0, null);
             if (skipCine) {
-                for (e2 in bossDoors) {
+                for (e in bossDoors) {
                     this.cm.__add(function(): Void {
-        e2.closeAndLock(function(): Void {
+        e.closeAndLock(function(): Void {
         });
     }, 0, null);
                 }
-                for (e1 in forceFields) {
+                for (e in forceFields) {
                     this.cm.__add(function(): Void {
-        e1.close(null);
+        e.close(null);
     }, 0, null);
                 }
             } else {

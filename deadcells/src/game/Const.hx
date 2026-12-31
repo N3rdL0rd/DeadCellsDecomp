@@ -525,16 +525,16 @@ class Const {
         var scaledHealthBonus: Float = 0.0;
         if (inventory != null && inventory.hasItem("P_ScaledHealth")) {
             var inf: Rows.ItemRow2 = Data.item.byId.get("P_ScaledHealth");
-            var brutalityTier2: Int;
+            var t: Int;
             switch ((inf.tier1 : SwitchCases.TierCase)) {
                 case Brutality:
-                    brutalityTier2 = brutalityTier;
+                    t = brutalityTier;
                 case Survival:
-                    brutalityTier2 = survivalTier;
+                    t = survivalTier;
                 case Tactic:
-                    brutalityTier2 = tacticTier;
+                    t = tacticTier;
             }
-            var scaleValueToTier: Float = Const.scaleValueToTier(inf.props.prct, brutalityTier2, cast(inf.commonProps.customScaling, Float));
+            var scaleValueToTier: Float = Const.scaleValueToTier(inf.props.prct, t, cast(inf.commonProps.customScaling, Float));
             var commonPropsScaledValueCap: Float = cast(inf.commonProps.scaledValueCap, Float);
             scaleValueToTier3 = (scaleValueToTier < commonPropsScaledValueCap ? scaleValueToTier : commonPropsScaledValueCap);
             scaledHealthBonus = scaleValueToTier3;

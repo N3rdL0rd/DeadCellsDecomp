@@ -84,8 +84,8 @@ class MapFow extends h2d.Drawable {
     public override function drawRec(ctx: h2d.RenderContext): Void {
         var tile: h2d.Tile = this.getTile();
         var c: h2d.Object = null;
-        for (c_it in this.children) {
-            c = c_it;
+        for (c2 in this.children) {
+            c = c2;
             this.syncPosRec(c);
         }
         var tgt: h3d.mat.Texture = ctx.textures.allocTarget(MapFow.TARGET_NAME, this.width, this.height, false, null, null);

@@ -980,7 +980,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     announced = true;
                 }
             }
-        };    atk.dynOnExecute = (this_) -> {
+        };    atk.dynOnExecute = (r) -> {
             var sprite2: en.mob.boss.DookuBeastSpr = this.sprite;
             var baseFps: Float;
             if (sprite2.dooku.cd == null || !sprite2.dooku.cd.fastCheck.exists(1629487104)) {
@@ -1053,7 +1053,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.head.visible = false;
             announced1 = false;
             return;
-        };    atk1.dynOnCharging = (this_) -> {
+        };    atk1.dynOnCharging = (r) -> {
             var announced5: Bool = announced1;
             if (!announced5) {
                 var chargeF2: Float = atk1.chargeF;
@@ -1172,7 +1172,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 cd2._setF(1614807040, inf.charge * this.cd.baseFps, false);
                 announced2 = false;
             }
-        };    atk2.dynOnCharging = (this_) -> {
+        };    atk2.dynOnCharging = (r) -> {
             var announced5: Bool = announced2;
             if (!announced5) {
                 var chargeF2: Float = atk2.chargeF;
@@ -1408,11 +1408,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e1: Entity = e.next();
+                    var e: Entity = e.next();
                     var flag2: Bool;
-                    if (e1 != this && e1.life > 0) {
-                        if (e1.life > 0 && !e1.destroyed) {
-                            if (e1.useRectHitbox) {
+                    if (e != this && e.life > 0) {
+                        if (e.life > 0 && !e.destroyed) {
+                            if (e.useRectHitbox) {
                                 if (a.isCircle) {
                                     var rpHit0Var17: Float;
                                     if (a.relativeTo == null) {
@@ -1423,7 +1423,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + a.x * a.relativeTo.dir;
                                     }
                                     var rpHit0Var22: Bool;
-                                    if (rpHit0Var17 >= (e1.cx + e1.xr) * 24.0 - e1.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    if (rpHit0Var17 >= (e.cx + e.xr) * 24.0 - e.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                         var rpHit0Var64: Float;
                                         if (a.relativeTo == null) {
                                             rpHit0Var64 = a.x;
@@ -1432,7 +1432,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             rpHit0Relativeto3 = a.relativeTo;
                                             rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + a.x * a.relativeTo.dir;
                                         }
-                                        rpHit0Var22 = rpHit0Var64 < (e1.cx + e1.xr) * 24.0 + e1.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
                                         rpHit0Var22 = false;
                                     }
@@ -1452,7 +1452,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + a.y;
                                             }
                                         }
-                                        rpHit0Var26 = rpHit0Var95 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        rpHit0Var26 = rpHit0Var95 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
                                         rpHit0Var26 = false;
                                     }
@@ -1471,7 +1471,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + a.y;
                                             }
                                         }
-                                        flag2 = rpHit0Var153 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        flag2 = rpHit0Var153 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
                                         flag2 = false;
                                     }
@@ -1485,7 +1485,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + a.x * a.relativeTo.dir;
                                     }
                                     var rpHit0Var266: Bool;
-                                    if (rpHit0Var215 >= (e1.cx + e1.xr) * 24.0 - e1.radius - a.widPx * 0.5) {
+                                    if (rpHit0Var215 >= (e.cx + e.xr) * 24.0 - e.radius - a.widPx * 0.5) {
                                         var rpHit0Var241: Float;
                                         if (a.relativeTo == null) {
                                             rpHit0Var241 = a.x;
@@ -1494,7 +1494,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             rpHit0Relativeto9 = a.relativeTo;
                                             rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + a.x * a.relativeTo.dir;
                                         }
-                                        rpHit0Var266 = rpHit0Var241 < (e1.cx + e1.xr) * 24.0 + e1.radius + a.widPx * 0.5;
+                                        rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx * 0.5;
                                     } else {
                                         rpHit0Var266 = false;
                                     }
@@ -1514,7 +1514,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + a.y;
                                             }
                                         }
-                                        rpHit0Var321 = rpHit0Var268 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - a.heiPx * 0.5;
+                                        rpHit0Var321 = rpHit0Var268 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - a.heiPx * 0.5;
                                     } else {
                                         rpHit0Var321 = false;
                                     }
@@ -1533,7 +1533,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + a.y;
                                             }
                                         }
-                                        flag2 = rpHit0Var323 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.heiPx * 0.5;
+                                        flag2 = rpHit0Var323 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + a.heiPx * 0.5;
                                     } else {
                                         flag2 = false;
                                     }
@@ -1563,10 +1563,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         }
                                     }
                                     var rpHit0Var438: Float;
-                                    rpHit0Var438 = (e1.cx + e1.xr) * 24.0;
+                                    rpHit0Var438 = (e.cx + e.xr) * 24.0;
                                     var rpHit0Var448: Float;
-                                    rpHit0Var448 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                                    flag2 = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                                    rpHit0Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                                    flag2 = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (a.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                                 } else {
                                     var rpHit0Var476: Float;
                                     if (a.relativeTo == null) {
@@ -1577,7 +1577,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + a.x * a.relativeTo.dir;
                                     }
                                     var rpHit0Var534: Bool;
-                                    if ((e1.cx + e1.xr) * 24.0 >= rpHit0Var476 - a.widPx * 0.5 - e1.radius * 0.75) {
+                                    if ((e.cx + e.xr) * 24.0 >= rpHit0Var476 - a.widPx * 0.5 - e.radius * 0.75) {
                                         var rpHit0Var506: Float;
                                         if (a.relativeTo == null) {
                                             rpHit0Var506 = a.x;
@@ -1586,7 +1586,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             rpHit0Relativeto18 = a.relativeTo;
                                             rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + a.x * a.relativeTo.dir;
                                         }
-                                        rpHit0Var534 = (e1.cx + e1.xr) * 24.0 < rpHit0Var506 + a.widPx * 0.5 + e1.radius * 0.75;
+                                        rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + a.widPx * 0.5 + e.radius * 0.75;
                                     } else {
                                         rpHit0Var534 = false;
                                     }
@@ -1606,7 +1606,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + a.y;
                                             }
                                         }
-                                        rpHit0Var592 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= rpHit0Var537 - a.heiPx * 0.5 - e1.radius * 0.75;
+                                        rpHit0Var592 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= rpHit0Var537 - a.heiPx * 0.5 - e.radius * 0.75;
                                     } else {
                                         rpHit0Var592 = false;
                                     }
@@ -1625,7 +1625,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + a.y;
                                             }
                                         }
-                                        flag2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < rpHit0Var595 + a.heiPx * 0.5 + e1.radius * 0.75;
+                                        flag2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < rpHit0Var595 + a.heiPx * 0.5 + e.radius * 0.75;
                                     } else {
                                         flag2 = false;
                                     }
@@ -1638,7 +1638,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         flag2 = false;
                     }
                     if (flag2) {
-                        tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e1);
+                        tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e);
                     }
                 }
                 this.cameraTrackingDisabled = false;
@@ -1736,11 +1736,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     e = team2.opponentsIterator.reset(team2);
                 }
                 while (e.hasNext()) {
-                    var e1: Entity = e.next();
+                    var e: Entity = e.next();
                     var flag3: Bool;
-                    if (e1 != this && e1.life > 0) {
-                        if (e1.life > 0 && !e1.destroyed) {
-                            if (e1.useRectHitbox) {
+                    if (e != this && e.life > 0) {
+                        if (e.life > 0 && !e.destroyed) {
+                            if (e.useRectHitbox) {
                                 if (a.isCircle) {
                                     var rpHit1Var17: Float;
                                     if (a.relativeTo == null) {
@@ -1751,7 +1751,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         rpHit1Var17 = (rpHit1Relativeto2.cx + rpHit1Relativeto2.xr) * 24.0 + a.x * a.relativeTo.dir;
                                     }
                                     var rpHit1Var22: Bool;
-                                    if (rpHit1Var17 >= (e1.cx + e1.xr) * 24.0 - e1.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                    if (rpHit1Var17 >= (e.cx + e.xr) * 24.0 - e.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                         var rpHit1Var64: Float;
                                         if (a.relativeTo == null) {
                                             rpHit1Var64 = a.x;
@@ -1760,7 +1760,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             rpHit1Relativeto3 = a.relativeTo;
                                             rpHit1Var64 = (rpHit1Relativeto3.cx + rpHit1Relativeto3.xr) * 24.0 + a.x * a.relativeTo.dir;
                                         }
-                                        rpHit1Var22 = rpHit1Var64 < (e1.cx + e1.xr) * 24.0 + e1.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        rpHit1Var22 = rpHit1Var64 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
                                         rpHit1Var22 = false;
                                     }
@@ -1780,7 +1780,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit1Var95 = (rpHit1Relativeto5.cy + rpHit1Relativeto5.yr) * 24.0 - rpHit1Relativeto5.hei * 0.5 + a.y;
                                             }
                                         }
-                                        rpHit1Var26 = rpHit1Var95 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        rpHit1Var26 = rpHit1Var95 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
                                         rpHit1Var26 = false;
                                     }
@@ -1799,7 +1799,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit1Var153 = (rpHit1Relativeto7.cy + rpHit1Relativeto7.yr) * 24.0 - rpHit1Relativeto7.hei * 0.5 + a.y;
                                             }
                                         }
-                                        flag3 = rpHit1Var153 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                        flag3 = rpHit1Var153 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                     } else {
                                         flag3 = false;
                                     }
@@ -1813,7 +1813,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         rpHit1Var215 = (rpHit1Relativeto8.cx + rpHit1Relativeto8.xr) * 24.0 + a.x * a.relativeTo.dir;
                                     }
                                     var rpHit1Var266: Bool;
-                                    if (rpHit1Var215 >= (e1.cx + e1.xr) * 24.0 - e1.radius - a.widPx * 0.5) {
+                                    if (rpHit1Var215 >= (e.cx + e.xr) * 24.0 - e.radius - a.widPx * 0.5) {
                                         var rpHit1Var241: Float;
                                         if (a.relativeTo == null) {
                                             rpHit1Var241 = a.x;
@@ -1822,7 +1822,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             rpHit1Relativeto9 = a.relativeTo;
                                             rpHit1Var241 = (rpHit1Relativeto9.cx + rpHit1Relativeto9.xr) * 24.0 + a.x * a.relativeTo.dir;
                                         }
-                                        rpHit1Var266 = rpHit1Var241 < (e1.cx + e1.xr) * 24.0 + e1.radius + a.widPx * 0.5;
+                                        rpHit1Var266 = rpHit1Var241 < (e.cx + e.xr) * 24.0 + e.radius + a.widPx * 0.5;
                                     } else {
                                         rpHit1Var266 = false;
                                     }
@@ -1842,7 +1842,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit1Var268 = (rpHit1Relativeto11.cy + rpHit1Relativeto11.yr) * 24.0 - rpHit1Relativeto11.hei * 0.5 + a.y;
                                             }
                                         }
-                                        rpHit1Var321 = rpHit1Var268 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - a.heiPx * 0.5;
+                                        rpHit1Var321 = rpHit1Var268 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - a.heiPx * 0.5;
                                     } else {
                                         rpHit1Var321 = false;
                                     }
@@ -1861,7 +1861,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit1Var323 = (rpHit1Relativeto13.cy + rpHit1Relativeto13.yr) * 24.0 - rpHit1Relativeto13.hei * 0.5 + a.y;
                                             }
                                         }
-                                        flag3 = rpHit1Var323 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.heiPx * 0.5;
+                                        flag3 = rpHit1Var323 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + a.heiPx * 0.5;
                                     } else {
                                         flag3 = false;
                                     }
@@ -1891,10 +1891,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         }
                                     }
                                     var rpHit1Var438: Float;
-                                    rpHit1Var438 = (e1.cx + e1.xr) * 24.0;
+                                    rpHit1Var438 = (e.cx + e.xr) * 24.0;
                                     var rpHit1Var448: Float;
-                                    rpHit1Var448 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                                    flag3 = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                                    rpHit1Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                                    flag3 = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (a.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                                 } else {
                                     var rpHit1Var476: Float;
                                     if (a.relativeTo == null) {
@@ -1905,7 +1905,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         rpHit1Var476 = (rpHit1Relativeto17.cx + rpHit1Relativeto17.xr) * 24.0 + a.x * a.relativeTo.dir;
                                     }
                                     var rpHit1Var534: Bool;
-                                    if ((e1.cx + e1.xr) * 24.0 >= rpHit1Var476 - a.widPx * 0.5 - e1.radius * 0.75) {
+                                    if ((e.cx + e.xr) * 24.0 >= rpHit1Var476 - a.widPx * 0.5 - e.radius * 0.75) {
                                         var rpHit1Var506: Float;
                                         if (a.relativeTo == null) {
                                             rpHit1Var506 = a.x;
@@ -1914,7 +1914,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                             rpHit1Relativeto18 = a.relativeTo;
                                             rpHit1Var506 = (rpHit1Relativeto18.cx + rpHit1Relativeto18.xr) * 24.0 + a.x * a.relativeTo.dir;
                                         }
-                                        rpHit1Var534 = (e1.cx + e1.xr) * 24.0 < rpHit1Var506 + a.widPx * 0.5 + e1.radius * 0.75;
+                                        rpHit1Var534 = (e.cx + e.xr) * 24.0 < rpHit1Var506 + a.widPx * 0.5 + e.radius * 0.75;
                                     } else {
                                         rpHit1Var534 = false;
                                     }
@@ -1934,7 +1934,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit1Var537 = (rpHit1Relativeto20.cy + rpHit1Relativeto20.yr) * 24.0 - rpHit1Relativeto20.hei * 0.5 + a.y;
                                             }
                                         }
-                                        rpHit1Var592 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= rpHit1Var537 - a.heiPx * 0.5 - e1.radius * 0.75;
+                                        rpHit1Var592 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= rpHit1Var537 - a.heiPx * 0.5 - e.radius * 0.75;
                                     } else {
                                         rpHit1Var592 = false;
                                     }
@@ -1953,7 +1953,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                                 rpHit1Var595 = (rpHit1Relativeto22.cy + rpHit1Relativeto22.yr) * 24.0 - rpHit1Relativeto22.hei * 0.5 + a.y;
                                             }
                                         }
-                                        flag3 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < rpHit1Var595 + a.heiPx * 0.5 + e1.radius * 0.75;
+                                        flag3 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < rpHit1Var595 + a.heiPx * 0.5 + e.radius * 0.75;
                                     } else {
                                         flag3 = false;
                                     }
@@ -1966,7 +1966,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         flag3 = false;
                     }
                     if (flag3) {
-                        tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, e1);
+                        tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, e);
                     }
                 }
                 this.onLastAnimEnd = function() {
@@ -2076,7 +2076,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var spawnInterval: Float = cast(inf4.props.duration, Float) / rockCount;
             atk6.playReleaseSfx(null, null);
             for (i in 0...rockCount) {
-                var launch1:(Float,Float,Float,Int,?Bool)->Void;var launch2:(Float,Float,Float,Int,?Bool)->Void;            var leftHandX: Float = this.getLeftHandX(true);
+                var f:(Float,Float,Float,Int,?Bool)->Void;var f2:(Float,Float,Float,Int,?Bool)->Void;            var leftHandX: Float = this.getLeftHandX(true);
                 var rseed2: Rand = this.rseed;
                 var seed2: Float = (rseed2.seed * 16807.0) % 2147483647.0;
                 rseed2.seed = seed2;
@@ -2099,7 +2099,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var dmg: Dynamic = inf4.power;
                 var delayer2: Delayer = this.delayer;
                 var fn: (Void -> Void);
-                launch1=this.createRock;var rockDmg=cast(dmg,Int);fn=function():Void{launch1(x,y,vel,rockDmg);};
+                f=this.createRock;var dmg2=cast(dmg,Int);fn=function():Void{f(x,y,vel,dmg2);};
                 var rseed5: Rand = this.rseed;
                 var seed5: Float = (rseed5.seed * 16807.0) % 2147483647.0;
                 rseed5.seed = seed5;
@@ -2109,7 +2109,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (bossRushModifiers.enabled && i == rockCount - 1) {
                     var delayer3: Delayer = this.delayer;
                     var fn2: (Void -> Void);
-                    launch2=this.createRock;var rockDmg=cast(dmg,Int);fn2=function():Void{launch2(x,y,vel,rockDmg,true);};
+                    f2=this.createRock;var dmg2=cast(dmg,Int);fn2=function():Void{f2(x,y,vel,dmg2,true);};
                     var propsDuration: Null<Float> = inf4.props.duration;
                     var rseed6: Rand = this.rseed;
                     var seed6: Float = (rseed6.seed * 16807.0) % 2147483647.0;
@@ -2175,13 +2175,13 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.pickNextAction();
         };
         this.mobSpawnInf = super.getOldSkillInfos("spawnMobs");
-        var s1: OldSkill = super.createOldSkill(this.mobSpawnInf.id, null);
-        s1.ignoreInterrupt = true;
-        s1.setTimers(this.mobSpawnInf.charge, this.mobSpawnInf.coolDown, this.mobSpawnInf.lockAiAfter);
-        s1.chargeMul = this.get_diffReduc();    s1.dynOnChargeStart = function() {
+        var s3: OldSkill = super.createOldSkill(this.mobSpawnInf.id, null);
+        s3.ignoreInterrupt = true;
+        s3.setTimers(this.mobSpawnInf.charge, this.mobSpawnInf.coolDown, this.mobSpawnInf.lockAiAfter);
+        s3.chargeMul = this.get_diffReduc();    s3.dynOnChargeStart = function() {
             Audio.ME.playUIEvent(hxd.Res.load(this.mobSpawnInf.sfxCharge).toSound(), null);
             this.onScream();
-        };    s1.dynOnCharging = function(r): Void { this._level.viewport.shakeS(0.3, 0.3, 0.4); };    s1.dynOnExecute = function(fromMob: Float): Void {
+        };    s3.dynOnCharging = function(r): Void { this._level.viewport.shakeS(0.3, 0.3, 0.4); };    s3.dynOnExecute = function(fromMob: Float): Void {
             this.head.visible = false;
             var sprite4: en.mob.boss.DookuBeastSpr = this.sprite;
             var queue18: spine.AnimationState.EventQueue;
@@ -2196,7 +2196,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.onLastAnimEnd = function() {
                 var n19: Int;
-                s1.playReleaseSfx(null, null);
+                s3.playReleaseSfx(null, null);
                 var sprite3: en.mob.boss.DookuBeastSpr = this.sprite;
                 var n20: Int;
                 var n21: Int;
@@ -2377,32 +2377,32 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (centerFactorX2 == null) {
                 centerFactorX2 = 0.0;
             }
-            var alertGradient1: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor",0);
+            var alertGradient2: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor",0);
             if (parent != null) {
-                parent.addChild(alertGradient1);
+                parent.addChild(alertGradient2);
             }
-            var alertGradient1Pivot: SpritePivot = alertGradient1.pivot;
+            var alertGradient1Pivot: SpritePivot = alertGradient2.pivot;
             alertGradient1Pivot.centerFactorX = cast(centerFactorX2, Float);
             alertGradient1Pivot.centerFactorY = cast(centerFactorY, Float);
             alertGradient1Pivot.usingFactor = true;
             alertGradient1Pivot.isUndefined = false;
             if (smooth != null) {
-                alertGradient1.smooth = smooth;
+                alertGradient2.smooth = smooth;
             }
             var emitterSpotX2: Float = this.lvlDisp.emitterSpot.x;
             var emitterSpotY2: Float = this.lvlDisp.emitterSpot.y;
-            alertGradient1.posChanged = true;
-            @:bypassAccessor alertGradient1.x = emitterSpotX2;
-            alertGradient1.posChanged = true;
-            @:bypassAccessor alertGradient1.y = emitterSpotY2;
-            alertGradient1.posChanged = true;
-            @:bypassAccessor alertGradient1.scaleX = 2000.0;
-            alertGradient1.posChanged = true;
-            @:bypassAccessor alertGradient1.scaleY = 1.0;
-            alertGradient1.blendMode = h2d.BlendMode.Add;
-            alertGradient1.alpha = 0.0;
-            this._level.scroller.addChildAt(alertGradient1, Const.DP_FOREGROUND_FX);
-            this.alertGradients.push(alertGradient1);
+            alertGradient2.posChanged = true;
+            @:bypassAccessor alertGradient2.x = emitterSpotX2;
+            alertGradient2.posChanged = true;
+            @:bypassAccessor alertGradient2.y = emitterSpotY2;
+            alertGradient2.posChanged = true;
+            @:bypassAccessor alertGradient2.scaleX = 2000.0;
+            alertGradient2.posChanged = true;
+            @:bypassAccessor alertGradient2.scaleY = 1.0;
+            alertGradient2.blendMode = h2d.BlendMode.Add;
+            alertGradient2.alpha = 0.0;
+            this._level.scroller.addChildAt(alertGradient2, Const.DP_FOREGROUND_FX);
+            this.alertGradients.push(alertGradient2);
             var centerFactorX3: Null<Float> = 0.5;
             var centerFactorY2: Null<Float> = 0.5;
             var parent:Null<h2d.Object>=null;var smooth:Null<Bool>=null;    if (centerFactorY2 == null) {
@@ -2411,33 +2411,33 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (centerFactorX3 == null) {
                 centerFactorX3 = 0.0;
             }
-            var alertGradient11: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor",0);
+            var alertGradient3: HSprite = new HSprite(this._level.slib, "rampRedDookuMeteor",0);
             if (parent != null) {
-                parent.addChild(alertGradient11);
+                parent.addChild(alertGradient3);
             }
-            var alertGradient11Pivot: SpritePivot = alertGradient11.pivot;
+            var alertGradient11Pivot: SpritePivot = alertGradient3.pivot;
             alertGradient11Pivot.centerFactorX = cast(centerFactorX3, Float);
             alertGradient11Pivot.centerFactorY = cast(centerFactorY2, Float);
             alertGradient11Pivot.usingFactor = true;
             alertGradient11Pivot.isUndefined = false;
             if (smooth != null) {
-                alertGradient11.smooth = smooth;
+                alertGradient3.smooth = smooth;
             }
             var emitterSpotX3: Float = this.lvlDisp.emitterSpot.x;
             var emitterSpotY3: Float = this.lvlDisp.emitterSpot.y;
-            alertGradient11.posChanged = true;
-            @:bypassAccessor alertGradient11.x = emitterSpotX3;
-            alertGradient11.posChanged = true;
-            @:bypassAccessor alertGradient11.y = emitterSpotY3;
-            alertGradient11.posChanged = true;
-            @:bypassAccessor alertGradient11.scaleX = 2000.0;
-            alertGradient11.posChanged = true;
-            @:bypassAccessor alertGradient11.scaleY = 1.0;
-            alertGradient11.blendMode = h2d.BlendMode.Add;
-            alertGradient11.alpha = 0.0;
-            this._level.scroller.addChildAt(alertGradient11, Const.DP_FOREGROUND_FX);
-            this.alertGradients.push(alertGradient11);
-            var createSmoke: ((Int, Int) -> Void) = function(fromMob: Int, __lam1: Int): Void {
+            alertGradient3.posChanged = true;
+            @:bypassAccessor alertGradient3.x = emitterSpotX3;
+            alertGradient3.posChanged = true;
+            @:bypassAccessor alertGradient3.y = emitterSpotY3;
+            alertGradient3.posChanged = true;
+            @:bypassAccessor alertGradient3.scaleX = 2000.0;
+            alertGradient3.posChanged = true;
+            @:bypassAccessor alertGradient3.scaleY = 1.0;
+            alertGradient3.blendMode = h2d.BlendMode.Add;
+            alertGradient3.alpha = 0.0;
+            this._level.scroller.addChildAt(alertGradient3, Const.DP_FOREGROUND_FX);
+            this.alertGradients.push(alertGradient3);
+            var createSmoke: ((Int, Int) -> Void) = function(fromMob: Int, offsetY: Int): Void {
                 var fxDooku: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.FxDooku);
                 var __dcNp: Null<h2d.Object> = null;
                 var __dcNs: Null<Bool> = null;
@@ -2465,7 +2465,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     anim.stack[anim.stack.length - 1].speed = speed2;
                 }
                 var x2: Float = this.lvlDisp.emitterSpot.x + 4 * fromMob * 24;
-                var y2: Float = this.lvlDisp.emitterSpot.y + __lam1;
+                var y2: Float = this.lvlDisp.emitterSpot.y + offsetY;
                 alertSmoke.posChanged = true;
                 @:bypassAccessor alertSmoke.x = x2;
                 alertSmoke.posChanged = true;
@@ -2483,7 +2483,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var _tween: Tween = tw2.create_(function(): Dynamic { return alertSmoke.y; },function(offsetY: Dynamic) {
                         alertSmoke.posChanged = true;
                         @:bypassAccessor alertSmoke.y = cast(offsetY, Float);
-                    },this.lvlDisp.emitterSpot.y,this.lvlDisp.emitterSpot.y - (10 + __lam1) * 24, null,cast 5000);
+                    },this.lvlDisp.emitterSpot.y,this.lvlDisp.emitterSpot.y - (10 + offsetY) * 24, null,cast 5000);
                     return _tween;
                 };
                 (cast alertSmoke.addShader(fogShader) : Foggy);
@@ -2694,9 +2694,9 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var bossRushModifiers: { var batVolleyCountMul: Float; var batVolleyDelayMul: Float; var batVolleyHeightMul: Float; var batVolleyWaveDelay: Float; var bigLaserPlatformDestroyDelay: Float; var bigLaserPlatformMoveMul: Float; var enabled: Bool; var fireballDelayMul: Float; var firepillarCountMul: Float; var grabHeal: Bool; var highBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var laserDurationMul: Float; var laserSpeedMul: Float; var lowBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var phaseAttackFireballMul: Float; var spawnMobMul: Float; var vertBatVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>; var wallRocksCountMul: Float; } = this.bossRushModifiers;
                 if (!bossRushModifiers.enabled) {
                     var batPickedDir: Int = this.batPickedDir;
-                    var cx1: Int = (batPickedDir == 1 ? this.aerialSpawnPos[0].cx : this.aerialSpawnPos[1].cx);
+                    var cx: Int = (batPickedDir == 1 ? this.aerialSpawnPos[0].cx : this.aerialSpawnPos[1].cx);
                     var cy = Std.int(this.aerialSpawnPos[0].cy + cast(volleyInf.props.distance, Float));
-                    this.spawnBatVolley(cx1, cy, this.batPickedDir, 0, count, delayQ, this.batVolleySpawnOrder, height, cast(speed, Float), power, cast(sineAmp, Float), cast(sineFreq, Float), () -> atk8.playReleaseSfx(null, null));
+                    this.spawnBatVolley(cx, cy, this.batPickedDir, 0, count, delayQ, this.batVolleySpawnOrder, height, cast(speed, Float), power, cast(sineAmp, Float), cast(sineFreq, Float), () -> atk8.playReleaseSfx(null, null));
                 } else {
                     var batVolleys: Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }> = ([] : Array<{ var cx: Int; var cy: Int; var dirX: Int; var dirY: Int; }>);
                     var shuffled:Array<{ var cx:Int; var cy:Int; var dirX:Int; var dirY:Int; }>=cast ArrayStd.shuffle((cast this.bossRushModifiers.vertBatVolleys:Array<Dynamic>),null);
@@ -3485,13 +3485,13 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         while (e.hasNext()) {
             var flag: Bool;
-            var e1: Entity;
-            e1 = e.next();
-            if (e1 != this && e1.life > 0) {
-                if (!(e1.life > 0 && !e1.destroyed)) {
+            var e2: Entity;
+            e2 = e.next();
+            if (e2 != this && e2.life > 0) {
+                if (!(e2.life > 0 && !e2.destroyed)) {
                     flag = false;
                 } else {
-                    if (e1.useRectHitbox) {
+                    if (e2.useRectHitbox) {
                         var flag2: Bool;
                         if (a.isCircle) {
                             var value: Float;
@@ -3502,7 +3502,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 aRelativeTo = a.relativeTo;
                                 value = (aRelativeTo.cx + aRelativeTo.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
-                            if (value >= (e1.cx + e1.xr) * 24.0 - e1.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= (e2.cx + e2.xr) * 24.0 - e2.radius - a.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (a.relativeTo == null) {
                                     value2 = a.x;
@@ -3511,7 +3511,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     aRelativeTo2 = a.relativeTo;
                                     value2 = (aRelativeTo2.cx + aRelativeTo2.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
-                                flag2 = value2 < (e1.cx + e1.xr) * 24.0 + e1.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value2 < (e2.cx + e2.xr) * 24.0 + e2.radius + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -3531,7 +3531,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         value3 = (aRelativeTo4.cy + aRelativeTo4.yr) * 24.0 - aRelativeTo4.hei * 0.5 + a.y;
                                     }
                                 }
-                                flag3 = value3 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value3 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
                             }
@@ -3550,7 +3550,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         value4 = (aRelativeTo6.cy + aRelativeTo6.yr) * 24.0 - aRelativeTo6.hei * 0.5 + a.y;
                                     }
                                 }
-                                flag = value4 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value4 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + a.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -3563,7 +3563,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 aRelativeTo7 = a.relativeTo;
                                 value5 = (aRelativeTo7.cx + aRelativeTo7.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
-                            if (value5 >= (e1.cx + e1.xr) * 24.0 - e1.radius - a.widPx * 0.5) {
+                            if (value5 >= (e2.cx + e2.xr) * 24.0 - e2.radius - a.widPx * 0.5) {
                                 var value6: Float;
                                 if (a.relativeTo == null) {
                                     value6 = a.x;
@@ -3572,7 +3572,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     aRelativeTo8 = a.relativeTo;
                                     value6 = (aRelativeTo8.cx + aRelativeTo8.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
-                                flag2 = value6 < (e1.cx + e1.xr) * 24.0 + e1.radius + a.widPx * 0.5;
+                                flag2 = value6 < (e2.cx + e2.xr) * 24.0 + e2.radius + a.widPx * 0.5;
                             } else {
                                 flag2 = false;
                             }
@@ -3592,7 +3592,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         value7 = (aRelativeTo10.cy + aRelativeTo10.yr) * 24.0 - aRelativeTo10.hei * 0.5 + a.y;
                                     }
                                 }
-                                flag4 = value7 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - a.heiPx * 0.5;
+                                flag4 = value7 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - a.heiPx * 0.5;
                             } else {
                                 flag4 = false;
                             }
@@ -3611,7 +3611,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         value8 = (aRelativeTo12.cy + aRelativeTo12.yr) * 24.0 - aRelativeTo12.hei * 0.5 + a.y;
                                     }
                                 }
-                                flag = value8 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a.heiPx * 0.5;
+                                flag = value8 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + a.heiPx * 0.5;
                             } else {
                                 flag = false;
                             }
@@ -3642,10 +3642,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 }
                             }
                             var value11: Float;
-                            value11 = (e1.cx + e1.xr) * 24.0;
+                            value11 = (e2.cx + e2.xr) * 24.0;
                             var value12: Float;
-                            value12 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                            flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                            value12 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (a.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (a.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                         } else {
                             var value13: Float;
                             if (a.relativeTo == null) {
@@ -3655,7 +3655,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 aRelativeTo16 = a.relativeTo;
                                 value13 = (aRelativeTo16.cx + aRelativeTo16.xr) * 24.0 + a.x * a.relativeTo.dir;
                             }
-                            if ((e1.cx + e1.xr) * 24.0 >= value13 - a.widPx * 0.5 - e1.radius * 0.75) {
+                            if ((e2.cx + e2.xr) * 24.0 >= value13 - a.widPx * 0.5 - e2.radius * 0.75) {
                                 var value14: Float;
                                 if (a.relativeTo == null) {
                                     value14 = a.x;
@@ -3664,7 +3664,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     aRelativeTo17 = a.relativeTo;
                                     value14 = (aRelativeTo17.cx + aRelativeTo17.xr) * 24.0 + a.x * a.relativeTo.dir;
                                 }
-                                flag2 = (e1.cx + e1.xr) * 24.0 < value14 + a.widPx * 0.5 + e1.radius * 0.75;
+                                flag2 = (e2.cx + e2.xr) * 24.0 < value14 + a.widPx * 0.5 + e2.radius * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -3684,7 +3684,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         value15 = (aRelativeTo19.cy + aRelativeTo19.yr) * 24.0 - aRelativeTo19.hei * 0.5 + a.y;
                                     }
                                 }
-                                flag5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= value15 - a.heiPx * 0.5 - e1.radius * 0.75;
+                                flag5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= value15 - a.heiPx * 0.5 - e2.radius * 0.75;
                             } else {
                                 flag5 = false;
                             }
@@ -3703,7 +3703,7 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                         value16 = (aRelativeTo21.cy + aRelativeTo21.yr) * 24.0 - aRelativeTo21.hei * 0.5 + a.y;
                                     }
                                 }
-                                flag = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < value16 + a.heiPx * 0.5 + e1.radius * 0.75;
+                                flag = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 < value16 + a.heiPx * 0.5 + e2.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -3713,12 +3713,12 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 flag = false;
             }
-            if (flag && super.isOpponent(e1)) {
+            if (flag && super.isOpponent(e2)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, this.phaseAttackEndInf.power, null);
                 atk.addTag(9);
                 atk.addTag(7);
                 atk.addTag(5);
-                tool.atk.AttackUtils.hit(atk, e1);
+                tool.atk.AttackUtils.hit(atk, e2);
             }
         }
         this.floatingPlatforms[0].killPf(cast 7, 0, true);
@@ -3840,8 +3840,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
             bu.init();
             this._level.lAudio.playEventAt(hxd.Res.load(this.fireBallInf.sfxRelease).toSound(), this.get_headX(), this.get_headY(), null, null, null);
             bu.initOrigin(this.getJawX(), this.getJawY());
-            bu.onBulletHit = (this_, e) -> {
-        if (this_ == this.aTarget) {
+            bu.onBulletHit = (e2, a) -> {
+        if (e2 == this.aTarget) {
             this._level.lAudio.playEvent(hxd.Res.load(this.fireBallInf.sfxHit).toSound(), null, null, null);
         } else {
             this._level.lAudio.playEventAt(hxd.Res.load(this.fireBallInf.sfxHit).toSound(), (bu.cx + bu.xr) * 24.0, (bu.cy + bu.yr) * 24.0 - bu.hei * 0.5, null, null, null);
@@ -4076,13 +4076,13 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
 
     public function resetAndWait(waitTime: Float = 2.0): Void {
-        var waitTime1: Float = this.adaptWaitTime(waitTime);
+        var waitTime2: Float = this.adaptWaitTime(waitTime);
         this.reset();
         super.cancelVelocities();
-        if (waitTime1 > 0.0) {
+        if (waitTime2 > 0.0) {
             var cd2: tool.Cooldown = this.cd;
-            waitTime1 *= this.cd.baseFps;
-            cd2._setF(180355072, waitTime1, false);
+            waitTime2 *= this.cd.baseFps;
+            cd2._setF(180355072, waitTime2, false);
         }
     }
 
@@ -4378,8 +4378,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public override function colorBlink(c: Int, pow_: Null<Float> = 1.0, t: Null<Float> = 0.1): Void {
-        var value: Null<Float> = cast(pow_, Float) / 1.5;
+    public override function colorBlink(c: Int, pow: Null<Float> = 1.0, t: Null<Float> = 0.1): Void {
+        var value: Null<Float> = cast(pow, Float) / 1.5;
         var spr: HSprite = (this.damageSprOverride != null ? this.damageSprOverride : this.spr);
         if (this.destroyed || spr == null) {
             return;
@@ -4416,8 +4416,8 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function getPfOnXPos(xPos: Int, returnCloserIfNull: Bool = true, forceEnabled: Bool = true, safeOffset: Float = 1.0): en.inter.DookuBreakableFloor {
         var pf: en.inter.DookuBreakableFloor = null;
-        for (pf_it in this.floatingPlatforms) {
-            pf = pf_it;
+        for (pf2 in this.floatingPlatforms) {
+            pf = pf2;
             if (!pf.enabled && forceEnabled || !(xPos >= pf.get_leftX() - safeOffset)) {
                 continue;
             }
@@ -4509,12 +4509,12 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         super.postUpdate();
         this.sprite.update();
-        var x2: Float = this.get_headX();
-        var y2: Float = this.get_headY();
-        this.head.cx = Std.int(x2 / 24.0);
-        this.head.cy = Std.int(y2 / 24.0);
-        this.head.xr = (x2 - this.head.cx * 24) / 24.0;
-        this.head.yr = (y2 - this.head.cy * 24) / 24.0;
+        var x: Float = this.get_headX();
+        var y: Float = this.get_headY();
+        this.head.cx = Std.int(x / 24.0);
+        this.head.cy = Std.int(y / 24.0);
+        this.head.xr = (x - this.head.cx * 24) / 24.0;
+        this.head.yr = (y - this.head.cy * 24) / 24.0;
         this.head.dx = this.dx;
         this.head.dy = this.dy;
         if (this.cd.fastCheck.exists(192937984) || this.cd.fastCheck.exists(197132288)) {
@@ -4552,10 +4552,10 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (this.isOnBg && this.anchorPoint != null) {
             var anchorPointBounds: h2d.col.Bounds = this.anchorPoint.bounds;
-            var value4: Float = this.anchorPoint.x / (anchorPointBounds.xMax - anchorPointBounds.xMin) * this.anchorPoint.vwid + this.anchorPoint.view.x - this.anchorPoint.vwid * 0.5;
+            var newX: Float = this.anchorPoint.x / (anchorPointBounds.xMax - anchorPointBounds.xMin) * this.anchorPoint.vwid + this.anchorPoint.view.x - this.anchorPoint.vwid * 0.5;
             var anchorPointBounds2: h2d.col.Bounds = this.anchorPoint.bounds;
             var newY: Float = this.anchorPoint.y / (anchorPointBounds2.yMax - anchorPointBounds2.yMin) * this.anchorPoint.vhei + this.anchorPoint.view.y - this.anchorPoint.vhei * 0.5;
-            super.setPosPixel(value4, newY);
+            super.setPosPixel(newX, newY);
         }
         if (this.bossRushModifiers.enabled && this.sprite.isPlaying("atkGrabCaught")) {
             var current: spine.AnimationState.TrackEntry = this.sprite.anim.state.getCurrent(0);
@@ -4601,12 +4601,12 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var value: Float;
-                value = (e1.cx + e1.xr) * 24.0;
+                value = (e2.cx + e2.xr) * 24.0;
                 var value2: Float;
-                value2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                value2 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                 var value3: Float;
                 value3 = (fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY);
                 var value4: Float;
@@ -4624,11 +4624,11 @@ class DookuBeast extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var d: Float;
                 d = Math.sqrt(value4);
                 if (d < (this.cd.fastCheck.exists(197132288) ? 1.0 : 0.5) * 24.0) {
-                    if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && !e1.cd._hasSetF(1654652928, e1.cd.baseFps, false)) {
+                    if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this) && !e2.cd._hasSetF(1654652928, e2.cd.baseFps, false)) {
                         var power: Dynamic = (this.cd.fastCheck.exists(197132288) ? this.onHeroLaserInf.power : this.laserInf.power);
                         var a: tool.atk.AttackData;
                         a = tool.atk.AttackUtils.createFromMob(this, power, null);
-                        tool.atk.AttackUtils.hit(a, e1);
+                        tool.atk.AttackUtils.hit(a, e2);
                     }
                 }
             }

@@ -348,7 +348,7 @@ class NewItemDesc extends h2d.Layers {
         var langT2: GetText;
         var onlyName: String;
         var onlyName85: String;
-        var synergyIcon: String;
+        var mutationName2: String;
         var mainTier3: String;
         var onlyName2: String;
         var onlyName3: String;
@@ -548,7 +548,7 @@ class NewItemDesc extends h2d.Layers {
         var ii16: tool.InventItem;
         var value8: Int;
         var affixes4: Array<String>;
-        var bmp1: Icon;
+        var bmp3: Icon;
         var langT14: GetText;
         var ii7: tool.InventItem;
         var value9: Int;
@@ -617,7 +617,7 @@ class NewItemDesc extends h2d.Layers {
         var t: String;
         var dataItem14: cdb.Types.IndexId<Dynamic, Dynamic>;
         var iiKind: tool.InventItemKind;
-        var t1: String;
+        var t2: String;
         var dataItem15: cdb.Types.IndexId<Dynamic, Dynamic>;
         var kind27: tool.InventItemKind;
         var flag7: Bool;
@@ -656,7 +656,7 @@ class NewItemDesc extends h2d.Layers {
         var str128: String;
         var str129: String;
         var fn: ((Dynamic, Dynamic) -> Int);
-        var isLegendaryAffix1: Bool;
+        var isLegendaryAffix: Bool;
         var scrollableContent5: h2d.Layers;
         var flag8: Null<Bool>;
         var main: Main;
@@ -1166,108 +1166,108 @@ class NewItemDesc extends h2d.Layers {
                         } else {
                             mainTier3 = "";
                         }
-                        mainTier3 = synergyIcon = (onlyName : LocaleString).add(mainTier3);
+                        mainTier3 = mutationName2 = (onlyName : LocaleString).add(mainTier3);
                     case Active(_):
                         var onlyName2: String = ii12.getOnlyName(useNeutralName);
                         var suffixText: String;
                         if (ii12.hasLevels()) {
-                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                         } else {
-                            synergyIcon = "";
+                            mutationName2 = "";
                         }
-                        mainTier3 = (onlyName2 : LocaleString).add(synergyIcon);
+                        mainTier3 = (onlyName2 : LocaleString).add(mutationName2);
                     case Talisman(_):
                         var onlyName3: String = ii12.getOnlyName(useNeutralName);
                         var suffixText: String;
                         if (ii12.hasLevels()) {
-                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                         } else {
-                            synergyIcon = "";
+                            mutationName2 = "";
                         }
-                        mainTier3 = (onlyName3 : LocaleString).add(synergyIcon);
+                        mainTier3 = (onlyName3 : LocaleString).add(mutationName2);
                     case BagItem(_):
                         var onlyName4: String = ii12.getOnlyName(useNeutralName);
                         var suffixText: String;
                         if (ii12.hasLevels()) {
-                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                         } else {
-                            synergyIcon = "";
+                            mutationName2 = "";
                         }
-                        mainTier3 = (onlyName4 : LocaleString).add(synergyIcon);
+                        mainTier3 = (onlyName4 : LocaleString).add(mutationName2);
                     case __D_Passive:
                         mainTier3 = "";
                     case Consumable(_):
                         var onlyName5: String = ii12.getOnlyName(useNeutralName);
                         var suffixText: String;
                         if (ii12.hasLevels()) {
-                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                         } else {
-                            synergyIcon = "";
+                            mutationName2 = "";
                         }
-                        mainTier3 = (onlyName5 : LocaleString).add(synergyIcon);
+                        mainTier3 = (onlyName5 : LocaleString).add(mutationName2);
                     case PreciousLoot(_):
                         var onlyName6: String = ii12.getOnlyName(useNeutralName);
                         var suffixText: String;
                         if (ii12.hasLevels()) {
-                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                         } else {
-                            synergyIcon = "";
+                            mutationName2 = "";
                         }
-                        mainTier3 = (onlyName6 : LocaleString).add(synergyIcon);
+                        mainTier3 = (onlyName6 : LocaleString).add(mutationName2);
                     case Meta(_):
                         var onlyName7: String = ii12.getOnlyName(useNeutralName);
                         var suffixText: String;
                         if (ii12.hasLevels()) {
-                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                         } else {
-                            synergyIcon = "";
+                            mutationName2 = "";
                         }
-                        mainTier3 = (onlyName7 : LocaleString).add(synergyIcon);
+                        mainTier3 = (onlyName7 : LocaleString).add(mutationName2);
                     case Perk(_):
                         var onlyName8: String = ii12.getOnlyName(useNeutralName);
                         var suffixText: String;
                         if (ii12.hasLevels()) {
-                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                         } else {
-                            synergyIcon = "";
+                            mutationName2 = "";
                         }
-                        mainTier3 = (onlyName8 : LocaleString).add(synergyIcon);
+                        mainTier3 = (onlyName8 : LocaleString).add(mutationName2);
                     case Skin(_):
                         var onlyName9: String = ii12.getOnlyName(useNeutralName);
                         var suffixText: String;
                         if (ii12.hasLevels()) {
-                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                         } else {
-                            synergyIcon = "";
+                            mutationName2 = "";
                         }
-                        mainTier3 = (onlyName9 : LocaleString).add(synergyIcon);
+                        mainTier3 = (onlyName9 : LocaleString).add(mutationName2);
                     case Head(_):
                         var onlyName10: String = ii12.getOnlyName(useNeutralName);
                         var suffixText: String;
                         if (ii12.hasLevels()) {
-                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                         } else {
-                            synergyIcon = "";
+                            mutationName2 = "";
                         }
-                        mainTier3 = (onlyName10 : LocaleString).add(synergyIcon);
+                        mainTier3 = (onlyName10 : LocaleString).add(mutationName2);
                     case Aspect(_):
                         var onlyName11: String = ii12.getOnlyName(useNeutralName);
                         var suffixText: String;
                         if (ii12.hasLevels()) {
-                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                         } else {
-                            synergyIcon = "";
+                            mutationName2 = "";
                         }
-                        mainTier3 = (onlyName11 : LocaleString).add(synergyIcon);
+                        mainTier3 = (onlyName11 : LocaleString).add(mutationName2);
                     case BossRushStatueUnlock(_):
                         var onlyName12: String = ii12.getOnlyName(useNeutralName);
                         var suffixText: String;
                         if (ii12.hasLevels()) {
-                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                         } else {
-                            synergyIcon = "";
+                            mutationName2 = "";
                         }
-                        mainTier3 = (onlyName12 : LocaleString).add(synergyIcon);
+                        mainTier3 = (onlyName12 : LocaleString).add(mutationName2);
                 }
                 untranslated="{"; onlyName85="@LE}"; untranslated=langT.untranslated(untranslated + mainTier3 + onlyName85);
             } else {
@@ -1278,11 +1278,11 @@ class NewItemDesc extends h2d.Layers {
                         case Weapon(_):
                             var onlyName13: String = ii12.getOnlyName(useNeutralName);
                             if (ii12.hasLevels()) {
-                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                             } else {
-                                synergyIcon = "";
+                                mutationName2 = "";
                             }
-                            onlyName85 = (onlyName13 : LocaleString).add(synergyIcon);
+                            onlyName85 = (onlyName13 : LocaleString).add(mutationName2);
                         case Active(_):
                             var onlyName14: String = ii12.getOnlyName(useNeutralName);
                             var suffixText: String;
@@ -1291,7 +1291,7 @@ class NewItemDesc extends h2d.Layers {
                             } else {
                                 suffixText = "";
                             }
-                            onlyName85 = synergyIcon = (onlyName14 : LocaleString).add(suffixText);
+                            onlyName85 = mutationName2 = (onlyName14 : LocaleString).add(suffixText);
                         case Talisman(_):
                             var onlyName15: String = ii12.getOnlyName(useNeutralName);
                             var suffixText: String;
@@ -1300,7 +1300,7 @@ class NewItemDesc extends h2d.Layers {
                             } else {
                                 suffixText = "";
                             }
-                            onlyName85 = synergyIcon = (onlyName15 : LocaleString).add(suffixText);
+                            onlyName85 = mutationName2 = (onlyName15 : LocaleString).add(suffixText);
                         case BagItem(_):
                             var onlyName16: String = ii12.getOnlyName(useNeutralName);
                             var suffixText: String;
@@ -1309,7 +1309,7 @@ class NewItemDesc extends h2d.Layers {
                             } else {
                                 suffixText = "";
                             }
-                            onlyName85 = synergyIcon = (onlyName16 : LocaleString).add(suffixText);
+                            onlyName85 = mutationName2 = (onlyName16 : LocaleString).add(suffixText);
                         case __D_Passive:
                             onlyName85 = "";
                         case Consumable(_):
@@ -1320,7 +1320,7 @@ class NewItemDesc extends h2d.Layers {
                             } else {
                                 suffixText = "";
                             }
-                            onlyName85 = synergyIcon = (onlyName17 : LocaleString).add(suffixText);
+                            onlyName85 = mutationName2 = (onlyName17 : LocaleString).add(suffixText);
                         case PreciousLoot(_):
                             var onlyName18: String = ii12.getOnlyName(useNeutralName);
                             var suffixText: String;
@@ -1329,7 +1329,7 @@ class NewItemDesc extends h2d.Layers {
                             } else {
                                 suffixText = "";
                             }
-                            onlyName85 = synergyIcon = (onlyName18 : LocaleString).add(suffixText);
+                            onlyName85 = mutationName2 = (onlyName18 : LocaleString).add(suffixText);
                         case Meta(_):
                             var onlyName19: String = ii12.getOnlyName(useNeutralName);
                             var suffixText: String;
@@ -1338,7 +1338,7 @@ class NewItemDesc extends h2d.Layers {
                             } else {
                                 suffixText = "";
                             }
-                            onlyName85 = synergyIcon = (onlyName19 : LocaleString).add(suffixText);
+                            onlyName85 = mutationName2 = (onlyName19 : LocaleString).add(suffixText);
                         case Perk(_):
                             var onlyName20: String = ii12.getOnlyName(useNeutralName);
                             var suffixText: String;
@@ -1347,7 +1347,7 @@ class NewItemDesc extends h2d.Layers {
                             } else {
                                 suffixText = "";
                             }
-                            onlyName85 = synergyIcon = (onlyName20 : LocaleString).add(suffixText);
+                            onlyName85 = mutationName2 = (onlyName20 : LocaleString).add(suffixText);
                         case Skin(_):
                             var onlyName21: String = ii12.getOnlyName(useNeutralName);
                             var suffixText: String;
@@ -1356,7 +1356,7 @@ class NewItemDesc extends h2d.Layers {
                             } else {
                                 suffixText = "";
                             }
-                            onlyName85 = synergyIcon = (onlyName21 : LocaleString).add(suffixText);
+                            onlyName85 = mutationName2 = (onlyName21 : LocaleString).add(suffixText);
                         case Head(_):
                             var onlyName22: String = ii12.getOnlyName(useNeutralName);
                             var suffixText: String;
@@ -1365,7 +1365,7 @@ class NewItemDesc extends h2d.Layers {
                             } else {
                                 suffixText = "";
                             }
-                            onlyName85 = synergyIcon = (onlyName22 : LocaleString).add(suffixText);
+                            onlyName85 = mutationName2 = (onlyName22 : LocaleString).add(suffixText);
                         case Aspect(_):
                             var onlyName23: String = ii12.getOnlyName(useNeutralName);
                             var suffixText: String;
@@ -1374,7 +1374,7 @@ class NewItemDesc extends h2d.Layers {
                             } else {
                                 suffixText = "";
                             }
-                            onlyName85 = synergyIcon = (onlyName23 : LocaleString).add(suffixText);
+                            onlyName85 = mutationName2 = (onlyName23 : LocaleString).add(suffixText);
                         case BossRushStatueUnlock(_):
                             var onlyName24: String = ii12.getOnlyName(useNeutralName);
                             var suffixText: String;
@@ -1383,7 +1383,7 @@ class NewItemDesc extends h2d.Layers {
                             } else {
                                 suffixText = "";
                             }
-                            onlyName85 = synergyIcon = (onlyName24 : LocaleString).add(suffixText);
+                            onlyName85 = mutationName2 = (onlyName24 : LocaleString).add(suffixText);
                     }
                     untranslated = langT2.untranslated("{" + onlyName85 + "@CL}");
                 } else {
@@ -1493,11 +1493,11 @@ class NewItemDesc extends h2d.Layers {
                                 case Weapon(_):
                                     var onlyName25: String = ii12.getOnlyName(deepShort);
                                     if (ii12.hasLevels()) {
-                                        synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                        mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                     } else {
-                                        synergyIcon = "";
+                                        mutationName2 = "";
                                     }
-                                    synergyIcon = (onlyName25 : LocaleString).add(synergyIcon);
+                                    mutationName2 = (onlyName25 : LocaleString).add(mutationName2);
                                 case Active(_):
                                     var onlyName26: String = ii12.getOnlyName(deepShort);
                                     var suffixText: String;
@@ -1506,7 +1506,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    synergyIcon = (onlyName26 : LocaleString).add(suffixText);
+                                    mutationName2 = (onlyName26 : LocaleString).add(suffixText);
                                 case Talisman(_):
                                     var onlyName27: String = ii12.getOnlyName(deepShort);
                                     var suffixText: String;
@@ -1515,7 +1515,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    synergyIcon = (onlyName27 : LocaleString).add(suffixText);
+                                    mutationName2 = (onlyName27 : LocaleString).add(suffixText);
                                 case BagItem(_):
                                     var onlyName28: String = ii12.getOnlyName(deepShort);
                                     var suffixText: String;
@@ -1524,9 +1524,9 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    synergyIcon = (onlyName28 : LocaleString).add(suffixText);
+                                    mutationName2 = (onlyName28 : LocaleString).add(suffixText);
                                 case __D_Passive:
-                                    synergyIcon = "";
+                                    mutationName2 = "";
                                 case Consumable(_):
                                     var onlyName29: String = ii12.getOnlyName(deepShort);
                                     var suffixText: String;
@@ -1535,7 +1535,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    synergyIcon = (onlyName29 : LocaleString).add(suffixText);
+                                    mutationName2 = (onlyName29 : LocaleString).add(suffixText);
                                 case PreciousLoot(_):
                                     var onlyName30: String = ii12.getOnlyName(deepShort);
                                     var suffixText: String;
@@ -1544,7 +1544,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    synergyIcon = (onlyName30 : LocaleString).add(suffixText);
+                                    mutationName2 = (onlyName30 : LocaleString).add(suffixText);
                                 case Meta(_):
                                     var onlyName31: String = ii12.getOnlyName(deepShort);
                                     var suffixText: String;
@@ -1553,7 +1553,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    synergyIcon = (onlyName31 : LocaleString).add(suffixText);
+                                    mutationName2 = (onlyName31 : LocaleString).add(suffixText);
                                 case Perk(_):
                                     var onlyName32: String = ii12.getOnlyName(deepShort);
                                     var suffixText: String;
@@ -1562,7 +1562,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    synergyIcon = (onlyName32 : LocaleString).add(suffixText);
+                                    mutationName2 = (onlyName32 : LocaleString).add(suffixText);
                                 case Skin(_):
                                     var onlyName33: String = ii12.getOnlyName(deepShort);
                                     var suffixText: String;
@@ -1571,7 +1571,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    synergyIcon = (onlyName33 : LocaleString).add(suffixText);
+                                    mutationName2 = (onlyName33 : LocaleString).add(suffixText);
                                 case Head(_):
                                     var onlyName34: String = ii12.getOnlyName(deepShort);
                                     var suffixText: String;
@@ -1580,7 +1580,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    synergyIcon = (onlyName34 : LocaleString).add(suffixText);
+                                    mutationName2 = (onlyName34 : LocaleString).add(suffixText);
                                 case Aspect(_):
                                     var onlyName35: String = ii12.getOnlyName(deepShort);
                                     var suffixText: String;
@@ -1589,7 +1589,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    synergyIcon = (onlyName35 : LocaleString).add(suffixText);
+                                    mutationName2 = (onlyName35 : LocaleString).add(suffixText);
                                 case BossRushStatueUnlock(_):
                                     var onlyName36: String = ii12.getOnlyName(deepShort);
                                     var suffixText: String;
@@ -1598,9 +1598,9 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    synergyIcon = (onlyName36 : LocaleString).add(suffixText);
+                                    mutationName2 = (onlyName36 : LocaleString).add(suffixText);
                             }
-                            untranslated = langT3.untranslated("{" + synergyIcon + (onlyName85="@LE}"));
+                            untranslated = langT3.untranslated("{" + mutationName2 + (onlyName85="@LE}"));
                         } else {
                             if (ii12.hasAffix("Colorless")) {
                                 var langT4: GetText = Lang.t;
@@ -1609,11 +1609,11 @@ class NewItemDesc extends h2d.Layers {
                                     case Weapon(_):
                                         var onlyName37: String = ii12.getOnlyName(deepShort);
                                         if (ii12.hasLevels()) {
-                                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                         } else {
-                                            synergyIcon = "";
+                                            mutationName2 = "";
                                         }
-                                        synergyIcon = (onlyName37 : LocaleString).add(synergyIcon);
+                                        mutationName2 = (onlyName37 : LocaleString).add(mutationName2);
                                     case Active(_):
                                         var onlyName38: String = ii12.getOnlyName(deepShort);
                                         var suffixText: String;
@@ -1622,7 +1622,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        synergyIcon = (onlyName38 : LocaleString).add(suffixText);
+                                        mutationName2 = (onlyName38 : LocaleString).add(suffixText);
                                     case Talisman(_):
                                         var onlyName39: String = ii12.getOnlyName(deepShort);
                                         var suffixText: String;
@@ -1631,7 +1631,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        synergyIcon = (onlyName39 : LocaleString).add(suffixText);
+                                        mutationName2 = (onlyName39 : LocaleString).add(suffixText);
                                     case BagItem(_):
                                         var onlyName40: String = ii12.getOnlyName(deepShort);
                                         var suffixText: String;
@@ -1640,9 +1640,9 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        synergyIcon = (onlyName40 : LocaleString).add(suffixText);
+                                        mutationName2 = (onlyName40 : LocaleString).add(suffixText);
                                     case __D_Passive:
-                                        synergyIcon = "";
+                                        mutationName2 = "";
                                     case Consumable(_):
                                         var onlyName41: String = ii12.getOnlyName(deepShort);
                                         var suffixText: String;
@@ -1651,7 +1651,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        synergyIcon = (onlyName41 : LocaleString).add(suffixText);
+                                        mutationName2 = (onlyName41 : LocaleString).add(suffixText);
                                     case PreciousLoot(_):
                                         var onlyName42: String = ii12.getOnlyName(deepShort);
                                         var suffixText: String;
@@ -1660,7 +1660,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        synergyIcon = (onlyName42 : LocaleString).add(suffixText);
+                                        mutationName2 = (onlyName42 : LocaleString).add(suffixText);
                                     case Meta(_):
                                         var onlyName43: String = ii12.getOnlyName(deepShort);
                                         var suffixText: String;
@@ -1669,7 +1669,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        synergyIcon = (onlyName43 : LocaleString).add(suffixText);
+                                        mutationName2 = (onlyName43 : LocaleString).add(suffixText);
                                     case Perk(_):
                                         var onlyName44: String = ii12.getOnlyName(deepShort);
                                         var suffixText: String;
@@ -1678,7 +1678,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        synergyIcon = (onlyName44 : LocaleString).add(suffixText);
+                                        mutationName2 = (onlyName44 : LocaleString).add(suffixText);
                                     case Skin(_):
                                         var onlyName45: String = ii12.getOnlyName(deepShort);
                                         var suffixText: String;
@@ -1687,7 +1687,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        synergyIcon = (onlyName45 : LocaleString).add(suffixText);
+                                        mutationName2 = (onlyName45 : LocaleString).add(suffixText);
                                     case Head(_):
                                         var onlyName46: String = ii12.getOnlyName(deepShort);
                                         var suffixText: String;
@@ -1696,7 +1696,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        synergyIcon = (onlyName46 : LocaleString).add(suffixText);
+                                        mutationName2 = (onlyName46 : LocaleString).add(suffixText);
                                     case Aspect(_):
                                         var onlyName47: String = ii12.getOnlyName(deepShort);
                                         var suffixText: String;
@@ -1705,7 +1705,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        synergyIcon = (onlyName47 : LocaleString).add(suffixText);
+                                        mutationName2 = (onlyName47 : LocaleString).add(suffixText);
                                     case BossRushStatueUnlock(_):
                                         var onlyName48: String = ii12.getOnlyName(deepShort);
                                         var suffixText: String;
@@ -1714,9 +1714,9 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        synergyIcon = (onlyName48 : LocaleString).add(suffixText);
+                                        mutationName2 = (onlyName48 : LocaleString).add(suffixText);
                                 }
-                                untranslated = langT4.untranslated("{" + synergyIcon + (onlyName85="@CL}"));
+                                untranslated = langT4.untranslated("{" + mutationName2 + (onlyName85="@CL}"));
                             } else {
                                 var flag12: Bool;
                                 if (tier12 == null) {
@@ -1725,42 +1725,42 @@ class NewItemDesc extends h2d.Layers {
                                         var kind8: tool.InventItemKind = ii12.kind;
                                         switch (kind8) {
                                             case Weapon(var913):
-                                                synergyIcon = var913;
+                                                mutationName2 = var913;
                                                 onlyName85 = var913;
                                             case Active(var914):
-                                                synergyIcon = var914;
+                                                mutationName2 = var914;
                                                 onlyName85 = var914;
                                             case Talisman(var915):
-                                                synergyIcon = var915;
+                                                mutationName2 = var915;
                                                 onlyName85 = var915;
                                             case BagItem(var916):
-                                                synergyIcon = var916;
+                                                mutationName2 = var916;
                                                 onlyName85 = var916;
                                             case __D_Passive:
                                                 onlyName85 = null;
                                             case Consumable(var918):
-                                                synergyIcon = var918;
+                                                mutationName2 = var918;
                                                 onlyName85 = var918;
                                             case PreciousLoot(var919):
-                                                synergyIcon = var919;
+                                                mutationName2 = var919;
                                                 onlyName85 = var919;
                                             case Meta(var920):
-                                                synergyIcon = var920;
+                                                mutationName2 = var920;
                                                 onlyName85 = var920;
                                             case Perk(var921):
-                                                synergyIcon = var921;
+                                                mutationName2 = var921;
                                                 onlyName85 = var921;
                                             case Skin(var922):
-                                                synergyIcon = var922;
+                                                mutationName2 = var922;
                                                 onlyName85 = var922;
                                             case Head(str):
-                                                synergyIcon = str;
+                                                mutationName2 = str;
                                                 onlyName85 = str;
                                             case Aspect(var924):
-                                                synergyIcon = var924;
+                                                mutationName2 = var924;
                                                 onlyName85 = var924;
                                             case BossRushStatueUnlock(var925):
-                                                synergyIcon = var925;
+                                                mutationName2 = var925;
                                                 onlyName85 = var925;
                                         }
                                         ii12._itemData = dataItem3.byId.get(onlyName85);
@@ -1775,31 +1775,31 @@ class NewItemDesc extends h2d.Layers {
                                         var kind9: tool.InventItemKind = ii12.kind;
                                         switch (kind9) {
                                             case Weapon(enumParam3503):
-                                                onlyName85 = synergyIcon = enumParam3503;
+                                                onlyName85 = mutationName2 = enumParam3503;
                                             case Active(enumParam3504):
-                                                onlyName85 = synergyIcon = enumParam3504;
+                                                onlyName85 = mutationName2 = enumParam3504;
                                             case Talisman(enumParam3505):
-                                                onlyName85 = synergyIcon = enumParam3505;
+                                                onlyName85 = mutationName2 = enumParam3505;
                                             case BagItem(enumParam3506):
-                                                onlyName85 = synergyIcon = enumParam3506;
+                                                onlyName85 = mutationName2 = enumParam3506;
                                             case __D_Passive:
                                                 onlyName85 = null;
                                             case Consumable(enumParam3507):
-                                                onlyName85 = synergyIcon = enumParam3507;
+                                                onlyName85 = mutationName2 = enumParam3507;
                                             case PreciousLoot(enumParam3508):
-                                                onlyName85 = synergyIcon = enumParam3508;
+                                                onlyName85 = mutationName2 = enumParam3508;
                                             case Meta(enumParam3509):
-                                                onlyName85 = synergyIcon = enumParam3509;
+                                                onlyName85 = mutationName2 = enumParam3509;
                                             case Perk(enumParam3510):
-                                                onlyName85 = synergyIcon = enumParam3510;
+                                                onlyName85 = mutationName2 = enumParam3510;
                                             case Skin(enumParam3511):
-                                                onlyName85 = synergyIcon = enumParam3511;
+                                                onlyName85 = mutationName2 = enumParam3511;
                                             case Head(enumParam3512):
-                                                onlyName85 = synergyIcon = enumParam3512;
+                                                onlyName85 = mutationName2 = enumParam3512;
                                             case Aspect(enumParam3513):
-                                                onlyName85 = synergyIcon = enumParam3513;
+                                                onlyName85 = mutationName2 = enumParam3513;
                                             case BossRushStatueUnlock(enumParam3514):
-                                                onlyName85 = synergyIcon = enumParam3514;
+                                                onlyName85 = mutationName2 = enumParam3514;
                                         }
                                         ii12._itemData = dataItem4.byId.get(onlyName85);
                                     }
@@ -1812,11 +1812,11 @@ class NewItemDesc extends h2d.Layers {
                                             case Weapon(_):
                                                 var onlyName49: String = ii12.getOnlyName(deepShort);
                                                 if (ii12.hasLevels()) {
-                                                    synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                    mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                                 } else {
-                                                    synergyIcon = "";
+                                                    mutationName2 = "";
                                                 }
-                                                synergyIcon = (onlyName49 : LocaleString).add(synergyIcon);
+                                                mutationName2 = (onlyName49 : LocaleString).add(mutationName2);
                                             case Active(_):
                                                 var onlyName50: String = ii12.getOnlyName(deepShort);
                                                 var suffixText: String;
@@ -1825,7 +1825,7 @@ class NewItemDesc extends h2d.Layers {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                synergyIcon = (onlyName50 : LocaleString).add(suffixText);
+                                                mutationName2 = (onlyName50 : LocaleString).add(suffixText);
                                             case Talisman(_):
                                                 var onlyName51: String = ii12.getOnlyName(deepShort);
                                                 var suffixText: String;
@@ -1834,7 +1834,7 @@ class NewItemDesc extends h2d.Layers {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                synergyIcon = (onlyName51 : LocaleString).add(suffixText);
+                                                mutationName2 = (onlyName51 : LocaleString).add(suffixText);
                                             case BagItem(_):
                                                 var onlyName52: String = ii12.getOnlyName(deepShort);
                                                 var suffixText: String;
@@ -1843,9 +1843,9 @@ class NewItemDesc extends h2d.Layers {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                synergyIcon = (onlyName52 : LocaleString).add(suffixText);
+                                                mutationName2 = (onlyName52 : LocaleString).add(suffixText);
                                             case __D_Passive:
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             case Consumable(_):
                                                 var onlyName53: String = ii12.getOnlyName(deepShort);
                                                 var suffixText: String;
@@ -1854,7 +1854,7 @@ class NewItemDesc extends h2d.Layers {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                synergyIcon = (onlyName53 : LocaleString).add(suffixText);
+                                                mutationName2 = (onlyName53 : LocaleString).add(suffixText);
                                             case PreciousLoot(_):
                                                 var onlyName54: String = ii12.getOnlyName(deepShort);
                                                 var suffixText: String;
@@ -1863,7 +1863,7 @@ class NewItemDesc extends h2d.Layers {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                synergyIcon = (onlyName54 : LocaleString).add(suffixText);
+                                                mutationName2 = (onlyName54 : LocaleString).add(suffixText);
                                             case Meta(_):
                                                 var onlyName55: String = ii12.getOnlyName(deepShort);
                                                 var suffixText: String;
@@ -1872,7 +1872,7 @@ class NewItemDesc extends h2d.Layers {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                synergyIcon = (onlyName55 : LocaleString).add(suffixText);
+                                                mutationName2 = (onlyName55 : LocaleString).add(suffixText);
                                             case Perk(_):
                                                 var onlyName56: String = ii12.getOnlyName(deepShort);
                                                 var suffixText: String;
@@ -1881,7 +1881,7 @@ class NewItemDesc extends h2d.Layers {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                synergyIcon = (onlyName56 : LocaleString).add(suffixText);
+                                                mutationName2 = (onlyName56 : LocaleString).add(suffixText);
                                             case Skin(_):
                                                 var onlyName57: String = ii12.getOnlyName(deepShort);
                                                 var suffixText: String;
@@ -1890,7 +1890,7 @@ class NewItemDesc extends h2d.Layers {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                synergyIcon = (onlyName57 : LocaleString).add(suffixText);
+                                                mutationName2 = (onlyName57 : LocaleString).add(suffixText);
                                             case Head(_):
                                                 var onlyName58: String = ii12.getOnlyName(deepShort);
                                                 var suffixText: String;
@@ -1899,7 +1899,7 @@ class NewItemDesc extends h2d.Layers {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                synergyIcon = (onlyName58 : LocaleString).add(suffixText);
+                                                mutationName2 = (onlyName58 : LocaleString).add(suffixText);
                                             case Aspect(_):
                                                 var onlyName59: String = ii12.getOnlyName(deepShort);
                                                 var suffixText: String;
@@ -1908,7 +1908,7 @@ class NewItemDesc extends h2d.Layers {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                synergyIcon = (onlyName59 : LocaleString).add(suffixText);
+                                                mutationName2 = (onlyName59 : LocaleString).add(suffixText);
                                             case BossRushStatueUnlock(_):
                                                 var onlyName60: String = ii12.getOnlyName(deepShort);
                                                 var suffixText: String;
@@ -1917,9 +1917,9 @@ class NewItemDesc extends h2d.Layers {
                                                 } else {
                                                     suffixText = "";
                                                 }
-                                                synergyIcon = (onlyName60 : LocaleString).add(suffixText);
+                                                mutationName2 = (onlyName60 : LocaleString).add(suffixText);
                                         }
-                                        untranslated = langT5.untranslated("{" + synergyIcon + (onlyName85="@BR}"));
+                                        untranslated = langT5.untranslated("{" + mutationName2 + (onlyName85="@BR}"));
                                     } else {
                                         if (tier12 == "Tactic") {
                                             var langT6: GetText = Lang.t;
@@ -1928,11 +1928,11 @@ class NewItemDesc extends h2d.Layers {
                                                 case Weapon(_):
                                                     var onlyName61: String = ii12.getOnlyName(deepShort);
                                                     if (ii12.hasLevels()) {
-                                                        synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                        mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                                     } else {
-                                                        synergyIcon = "";
+                                                        mutationName2 = "";
                                                     }
-                                                    synergyIcon = (onlyName61 : LocaleString).add(synergyIcon);
+                                                    mutationName2 = (onlyName61 : LocaleString).add(mutationName2);
                                                 case Active(_):
                                                     var onlyName62: String = ii12.getOnlyName(deepShort);
                                                     var suffixText: String;
@@ -1941,7 +1941,7 @@ class NewItemDesc extends h2d.Layers {
                                                     } else {
                                                         suffixText = "";
                                                     }
-                                                    synergyIcon = (onlyName62 : LocaleString).add(suffixText);
+                                                    mutationName2 = (onlyName62 : LocaleString).add(suffixText);
                                                 case Talisman(_):
                                                     var onlyName63: String = ii12.getOnlyName(deepShort);
                                                     var suffixText: String;
@@ -1950,7 +1950,7 @@ class NewItemDesc extends h2d.Layers {
                                                     } else {
                                                         suffixText = "";
                                                     }
-                                                    synergyIcon = (onlyName63 : LocaleString).add(suffixText);
+                                                    mutationName2 = (onlyName63 : LocaleString).add(suffixText);
                                                 case BagItem(_):
                                                     var onlyName64: String = ii12.getOnlyName(deepShort);
                                                     var suffixText: String;
@@ -1959,9 +1959,9 @@ class NewItemDesc extends h2d.Layers {
                                                     } else {
                                                         suffixText = "";
                                                     }
-                                                    synergyIcon = (onlyName64 : LocaleString).add(suffixText);
+                                                    mutationName2 = (onlyName64 : LocaleString).add(suffixText);
                                                 case __D_Passive:
-                                                    synergyIcon = "";
+                                                    mutationName2 = "";
                                                 case Consumable(_):
                                                     var onlyName65: String = ii12.getOnlyName(deepShort);
                                                     var suffixText: String;
@@ -1970,7 +1970,7 @@ class NewItemDesc extends h2d.Layers {
                                                     } else {
                                                         suffixText = "";
                                                     }
-                                                    synergyIcon = (onlyName65 : LocaleString).add(suffixText);
+                                                    mutationName2 = (onlyName65 : LocaleString).add(suffixText);
                                                 case PreciousLoot(_):
                                                     var onlyName66: String = ii12.getOnlyName(deepShort);
                                                     var suffixText: String;
@@ -1979,7 +1979,7 @@ class NewItemDesc extends h2d.Layers {
                                                     } else {
                                                         suffixText = "";
                                                     }
-                                                    synergyIcon = (onlyName66 : LocaleString).add(suffixText);
+                                                    mutationName2 = (onlyName66 : LocaleString).add(suffixText);
                                                 case Meta(_):
                                                     var onlyName67: String = ii12.getOnlyName(deepShort);
                                                     var suffixText: String;
@@ -1988,7 +1988,7 @@ class NewItemDesc extends h2d.Layers {
                                                     } else {
                                                         suffixText = "";
                                                     }
-                                                    synergyIcon = (onlyName67 : LocaleString).add(suffixText);
+                                                    mutationName2 = (onlyName67 : LocaleString).add(suffixText);
                                                 case Perk(_):
                                                     var onlyName68: String = ii12.getOnlyName(deepShort);
                                                     var suffixText: String;
@@ -1997,7 +1997,7 @@ class NewItemDesc extends h2d.Layers {
                                                     } else {
                                                         suffixText = "";
                                                     }
-                                                    synergyIcon = (onlyName68 : LocaleString).add(suffixText);
+                                                    mutationName2 = (onlyName68 : LocaleString).add(suffixText);
                                                 case Skin(_):
                                                     var onlyName69: String = ii12.getOnlyName(deepShort);
                                                     var suffixText: String;
@@ -2006,7 +2006,7 @@ class NewItemDesc extends h2d.Layers {
                                                     } else {
                                                         suffixText = "";
                                                     }
-                                                    synergyIcon = (onlyName69 : LocaleString).add(suffixText);
+                                                    mutationName2 = (onlyName69 : LocaleString).add(suffixText);
                                                 case Head(_):
                                                     var onlyName70: String = ii12.getOnlyName(deepShort);
                                                     var suffixText: String;
@@ -2015,7 +2015,7 @@ class NewItemDesc extends h2d.Layers {
                                                     } else {
                                                         suffixText = "";
                                                     }
-                                                    synergyIcon = (onlyName70 : LocaleString).add(suffixText);
+                                                    mutationName2 = (onlyName70 : LocaleString).add(suffixText);
                                                 case Aspect(_):
                                                     var onlyName71: String = ii12.getOnlyName(deepShort);
                                                     var suffixText: String;
@@ -2024,7 +2024,7 @@ class NewItemDesc extends h2d.Layers {
                                                     } else {
                                                         suffixText = "";
                                                     }
-                                                    synergyIcon = (onlyName71 : LocaleString).add(suffixText);
+                                                    mutationName2 = (onlyName71 : LocaleString).add(suffixText);
                                                 case BossRushStatueUnlock(_):
                                                     var onlyName72: String = ii12.getOnlyName(deepShort);
                                                     var suffixText: String;
@@ -2033,9 +2033,9 @@ class NewItemDesc extends h2d.Layers {
                                                     } else {
                                                         suffixText = "";
                                                     }
-                                                    synergyIcon = (onlyName72 : LocaleString).add(suffixText);
+                                                    mutationName2 = (onlyName72 : LocaleString).add(suffixText);
                                             }
-                                            untranslated = langT6.untranslated("{" + synergyIcon + (onlyName85="@TA}"));
+                                            untranslated = langT6.untranslated("{" + mutationName2 + (onlyName85="@TA}"));
                                         } else {
                                             if (tier12 == (onlyName85="Survival")) {
                                                 var langT7: GetText = Lang.t;
@@ -2044,11 +2044,11 @@ class NewItemDesc extends h2d.Layers {
                                                     case Weapon(_):
                                                         var onlyName73: String = ii12.getOnlyName(deepShort);
                                                         if (ii12.hasLevels()) {
-                                                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                                         } else {
-                                                            synergyIcon = "";
+                                                            mutationName2 = "";
                                                         }
-                                                        synergyIcon = (onlyName73 : LocaleString).add(synergyIcon);
+                                                        mutationName2 = (onlyName73 : LocaleString).add(mutationName2);
                                                     case Active(_):
                                                         var onlyName74: String = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2057,7 +2057,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        synergyIcon = (onlyName74 : LocaleString).add(suffixText);
+                                                        mutationName2 = (onlyName74 : LocaleString).add(suffixText);
                                                     case Talisman(_):
                                                         var onlyName75: String = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2066,7 +2066,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        synergyIcon = (onlyName75 : LocaleString).add(suffixText);
+                                                        mutationName2 = (onlyName75 : LocaleString).add(suffixText);
                                                     case BagItem(_):
                                                         var onlyName76: String = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2075,9 +2075,9 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        synergyIcon = (onlyName76 : LocaleString).add(suffixText);
+                                                        mutationName2 = (onlyName76 : LocaleString).add(suffixText);
                                                     case __D_Passive:
-                                                        synergyIcon = "";
+                                                        mutationName2 = "";
                                                     case Consumable(_):
                                                         var onlyName77: String = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2086,7 +2086,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        synergyIcon = (onlyName77 : LocaleString).add(suffixText);
+                                                        mutationName2 = (onlyName77 : LocaleString).add(suffixText);
                                                     case PreciousLoot(_):
                                                         var onlyName78: String = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2095,7 +2095,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        synergyIcon = (onlyName78 : LocaleString).add(suffixText);
+                                                        mutationName2 = (onlyName78 : LocaleString).add(suffixText);
                                                     case Meta(_):
                                                         var onlyName79: String = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2104,7 +2104,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        synergyIcon = (onlyName79 : LocaleString).add(suffixText);
+                                                        mutationName2 = (onlyName79 : LocaleString).add(suffixText);
                                                     case Perk(_):
                                                         var onlyName80: String = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2113,7 +2113,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        synergyIcon = (onlyName80 : LocaleString).add(suffixText);
+                                                        mutationName2 = (onlyName80 : LocaleString).add(suffixText);
                                                     case Skin(_):
                                                         var onlyName81: String = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2122,7 +2122,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        synergyIcon = (onlyName81 : LocaleString).add(suffixText);
+                                                        mutationName2 = (onlyName81 : LocaleString).add(suffixText);
                                                     case Head(_):
                                                         var onlyName82: String = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2131,7 +2131,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        synergyIcon = (onlyName82 : LocaleString).add(suffixText);
+                                                        mutationName2 = (onlyName82 : LocaleString).add(suffixText);
                                                     case Aspect(_):
                                                         var onlyName83: String = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2140,7 +2140,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        synergyIcon = (onlyName83 : LocaleString).add(suffixText);
+                                                        mutationName2 = (onlyName83 : LocaleString).add(suffixText);
                                                     case BossRushStatueUnlock(_):
                                                         var onlyName84: String = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2149,9 +2149,9 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        synergyIcon = (onlyName84 : LocaleString).add(suffixText);
+                                                        mutationName2 = (onlyName84 : LocaleString).add(suffixText);
                                                 }
-                                                untranslated = langT7.untranslated("{" + synergyIcon + (onlyName85="@SU}"));
+                                                untranslated = langT7.untranslated("{" + mutationName2 + (onlyName85="@SU}"));
                                             } else {
                                                 var kind13: tool.InventItemKind = ii12.kind;
                                                 switch (kind13) {
@@ -2163,7 +2163,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        untranslated = synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                                                        untranslated = mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                                                     case Active(_):
                                                         onlyName85 = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2172,7 +2172,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        untranslated = synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                                                        untranslated = mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                                                     case Talisman(_):
                                                         onlyName85 = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2181,7 +2181,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        untranslated = synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                                                        untranslated = mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                                                     case BagItem(_):
                                                         onlyName85 = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2190,7 +2190,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        untranslated = synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                                                        untranslated = mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                                                     case __D_Passive:
                                                         untranslated = onlyName85 = "";
                                                     case Consumable(_):
@@ -2201,7 +2201,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        untranslated = synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                                                        untranslated = mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                                                     case PreciousLoot(_):
                                                         onlyName85 = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2210,7 +2210,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        untranslated = synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                                                        untranslated = mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                                                     case Meta(_):
                                                         onlyName85 = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2219,7 +2219,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        untranslated = synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                                                        untranslated = mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                                                     case Perk(_):
                                                         onlyName85 = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2228,7 +2228,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        untranslated = synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                                                        untranslated = mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                                                     case Skin(_):
                                                         onlyName85 = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2237,7 +2237,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        untranslated = synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                                                        untranslated = mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                                                     case Head(_):
                                                         onlyName85 = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2246,7 +2246,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        untranslated = synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                                                        untranslated = mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                                                     case Aspect(_):
                                                         onlyName85 = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2255,7 +2255,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        untranslated = synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                                                        untranslated = mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                                                     case BossRushStatueUnlock(_):
                                                         onlyName85 = ii12.getOnlyName(deepShort);
                                                         var suffixText: String;
@@ -2264,7 +2264,7 @@ class NewItemDesc extends h2d.Layers {
                                                         } else {
                                                             suffixText = "";
                                                         }
-                                                        untranslated = synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                                                        untranslated = mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                                                 }
                                             }
                                         }
@@ -2280,11 +2280,11 @@ class NewItemDesc extends h2d.Layers {
                                 case Weapon(_):
                                     var onlyName97: String = ii12.getOnlyName(useNeutralName);
                                     if (ii12.hasLevels()) {
-                                        synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                        mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                     } else {
-                                        synergyIcon = "";
+                                        mutationName2 = "";
                                     }
-                                    onlyName85 = (onlyName97 : LocaleString).add(synergyIcon);
+                                    onlyName85 = (onlyName97 : LocaleString).add(mutationName2);
                                 case Active(_):
                                     var onlyName98: String = ii12.getOnlyName(useNeutralName);
                                     var suffixText: String;
@@ -2293,7 +2293,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    onlyName85 = synergyIcon = (onlyName98 : LocaleString).add(suffixText);
+                                    onlyName85 = mutationName2 = (onlyName98 : LocaleString).add(suffixText);
                                 case Talisman(_):
                                     var onlyName99: String = ii12.getOnlyName(useNeutralName);
                                     var suffixText: String;
@@ -2302,7 +2302,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    onlyName85 = synergyIcon = (onlyName99 : LocaleString).add(suffixText);
+                                    onlyName85 = mutationName2 = (onlyName99 : LocaleString).add(suffixText);
                                 case BagItem(_):
                                     var onlyName100: String = ii12.getOnlyName(useNeutralName);
                                     var suffixText: String;
@@ -2311,7 +2311,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    onlyName85 = synergyIcon = (onlyName100 : LocaleString).add(suffixText);
+                                    onlyName85 = mutationName2 = (onlyName100 : LocaleString).add(suffixText);
                                 case __D_Passive:
                                     onlyName85 = "";
                                 case Consumable(_):
@@ -2322,7 +2322,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    onlyName85 = synergyIcon = (onlyName101 : LocaleString).add(suffixText);
+                                    onlyName85 = mutationName2 = (onlyName101 : LocaleString).add(suffixText);
                                 case PreciousLoot(_):
                                     var onlyName102: String = ii12.getOnlyName(useNeutralName);
                                     var suffixText: String;
@@ -2331,7 +2331,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    onlyName85 = synergyIcon = (onlyName102 : LocaleString).add(suffixText);
+                                    onlyName85 = mutationName2 = (onlyName102 : LocaleString).add(suffixText);
                                 case Meta(_):
                                     var onlyName103: String = ii12.getOnlyName(useNeutralName);
                                     var suffixText: String;
@@ -2340,7 +2340,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    onlyName85 = synergyIcon = (onlyName103 : LocaleString).add(suffixText);
+                                    onlyName85 = mutationName2 = (onlyName103 : LocaleString).add(suffixText);
                                 case Perk(_):
                                     var onlyName104: String = ii12.getOnlyName(useNeutralName);
                                     var suffixText: String;
@@ -2349,7 +2349,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    onlyName85 = synergyIcon = (onlyName104 : LocaleString).add(suffixText);
+                                    onlyName85 = mutationName2 = (onlyName104 : LocaleString).add(suffixText);
                                 case Skin(_):
                                     var onlyName105: String = ii12.getOnlyName(useNeutralName);
                                     var suffixText: String;
@@ -2358,7 +2358,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    onlyName85 = synergyIcon = (onlyName105 : LocaleString).add(suffixText);
+                                    onlyName85 = mutationName2 = (onlyName105 : LocaleString).add(suffixText);
                                 case Head(_):
                                     var onlyName106: String = ii12.getOnlyName(useNeutralName);
                                     var suffixText: String;
@@ -2367,7 +2367,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    onlyName85 = synergyIcon = (onlyName106 : LocaleString).add(suffixText);
+                                    onlyName85 = mutationName2 = (onlyName106 : LocaleString).add(suffixText);
                                 case Aspect(_):
                                     var onlyName107: String = ii12.getOnlyName(useNeutralName);
                                     var suffixText: String;
@@ -2376,7 +2376,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    onlyName85 = synergyIcon = (onlyName107 : LocaleString).add(suffixText);
+                                    onlyName85 = mutationName2 = (onlyName107 : LocaleString).add(suffixText);
                                 case BossRushStatueUnlock(_):
                                     var onlyName108: String = ii12.getOnlyName(useNeutralName);
                                     var suffixText: String;
@@ -2385,7 +2385,7 @@ class NewItemDesc extends h2d.Layers {
                                     } else {
                                         suffixText = "";
                                     }
-                                    onlyName85 = synergyIcon = (onlyName108 : LocaleString).add(suffixText);
+                                    onlyName85 = mutationName2 = (onlyName108 : LocaleString).add(suffixText);
                             }
                             untranslated = langT8.untranslated("{" + onlyName85 + "@BR}");
                         } else {
@@ -2396,11 +2396,11 @@ class NewItemDesc extends h2d.Layers {
                                     case Weapon(_):
                                         var onlyName109: String = ii12.getOnlyName(useNeutralName);
                                         if (ii12.hasLevels()) {
-                                            synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                            mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                         } else {
-                                            synergyIcon = "";
+                                            mutationName2 = "";
                                         }
-                                        onlyName85 = (onlyName109 : LocaleString).add(synergyIcon);
+                                        onlyName85 = (onlyName109 : LocaleString).add(mutationName2);
                                     case Active(_):
                                         var onlyName110: String = ii12.getOnlyName(useNeutralName);
                                         var suffixText: String;
@@ -2409,7 +2409,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        onlyName85 = synergyIcon = (onlyName110 : LocaleString).add(suffixText);
+                                        onlyName85 = mutationName2 = (onlyName110 : LocaleString).add(suffixText);
                                     case Talisman(_):
                                         var onlyName111: String = ii12.getOnlyName(useNeutralName);
                                         var suffixText: String;
@@ -2418,7 +2418,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        onlyName85 = synergyIcon = (onlyName111 : LocaleString).add(suffixText);
+                                        onlyName85 = mutationName2 = (onlyName111 : LocaleString).add(suffixText);
                                     case BagItem(_):
                                         var onlyName112: String = ii12.getOnlyName(useNeutralName);
                                         var suffixText: String;
@@ -2427,7 +2427,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        onlyName85 = synergyIcon = (onlyName112 : LocaleString).add(suffixText);
+                                        onlyName85 = mutationName2 = (onlyName112 : LocaleString).add(suffixText);
                                     case __D_Passive:
                                         onlyName85 = "";
                                     case Consumable(_):
@@ -2438,7 +2438,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        onlyName85 = synergyIcon = (onlyName113 : LocaleString).add(suffixText);
+                                        onlyName85 = mutationName2 = (onlyName113 : LocaleString).add(suffixText);
                                     case PreciousLoot(_):
                                         var onlyName114: String = ii12.getOnlyName(useNeutralName);
                                         var suffixText: String;
@@ -2447,7 +2447,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        onlyName85 = synergyIcon = (onlyName114 : LocaleString).add(suffixText);
+                                        onlyName85 = mutationName2 = (onlyName114 : LocaleString).add(suffixText);
                                     case Meta(_):
                                         var onlyName115: String = ii12.getOnlyName(useNeutralName);
                                         var suffixText: String;
@@ -2456,7 +2456,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        onlyName85 = synergyIcon = (onlyName115 : LocaleString).add(suffixText);
+                                        onlyName85 = mutationName2 = (onlyName115 : LocaleString).add(suffixText);
                                     case Perk(_):
                                         var onlyName116: String = ii12.getOnlyName(useNeutralName);
                                         var suffixText: String;
@@ -2465,7 +2465,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        onlyName85 = synergyIcon = (onlyName116 : LocaleString).add(suffixText);
+                                        onlyName85 = mutationName2 = (onlyName116 : LocaleString).add(suffixText);
                                     case Skin(_):
                                         var onlyName117: String = ii12.getOnlyName(useNeutralName);
                                         var suffixText: String;
@@ -2474,7 +2474,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        onlyName85 = synergyIcon = (onlyName117 : LocaleString).add(suffixText);
+                                        onlyName85 = mutationName2 = (onlyName117 : LocaleString).add(suffixText);
                                     case Head(_):
                                         var onlyName118: String = ii12.getOnlyName(useNeutralName);
                                         var suffixText: String;
@@ -2483,7 +2483,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        onlyName85 = synergyIcon = (onlyName118 : LocaleString).add(suffixText);
+                                        onlyName85 = mutationName2 = (onlyName118 : LocaleString).add(suffixText);
                                     case Aspect(_):
                                         var onlyName119: String = ii12.getOnlyName(useNeutralName);
                                         var suffixText: String;
@@ -2492,7 +2492,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        onlyName85 = synergyIcon = (onlyName119 : LocaleString).add(suffixText);
+                                        onlyName85 = mutationName2 = (onlyName119 : LocaleString).add(suffixText);
                                     case BossRushStatueUnlock(_):
                                         var onlyName120: String = ii12.getOnlyName(useNeutralName);
                                         var suffixText: String;
@@ -2501,7 +2501,7 @@ class NewItemDesc extends h2d.Layers {
                                         } else {
                                             suffixText = "";
                                         }
-                                        onlyName85 = synergyIcon = (onlyName120 : LocaleString).add(suffixText);
+                                        onlyName85 = mutationName2 = (onlyName120 : LocaleString).add(suffixText);
                                 }
                                 untranslated = langT9.untranslated("{" + onlyName85 + "@TA}");
                             } else {
@@ -2512,11 +2512,11 @@ class NewItemDesc extends h2d.Layers {
                                         case Weapon(_):
                                             var onlyName121: String = ii12.getOnlyName(useNeutralName);
                                             if (ii12.hasLevels()) {
-                                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                             } else {
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             }
-                                            onlyName85 = (onlyName121 : LocaleString).add(synergyIcon);
+                                            onlyName85 = (onlyName121 : LocaleString).add(mutationName2);
                                         case Active(_):
                                             var onlyName122: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
@@ -2525,7 +2525,7 @@ class NewItemDesc extends h2d.Layers {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            onlyName85 = synergyIcon = (onlyName122 : LocaleString).add(suffixText);
+                                            onlyName85 = mutationName2 = (onlyName122 : LocaleString).add(suffixText);
                                         case Talisman(_):
                                             var onlyName123: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
@@ -2534,7 +2534,7 @@ class NewItemDesc extends h2d.Layers {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            onlyName85 = synergyIcon = (onlyName123 : LocaleString).add(suffixText);
+                                            onlyName85 = mutationName2 = (onlyName123 : LocaleString).add(suffixText);
                                         case BagItem(_):
                                             var onlyName124: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
@@ -2543,7 +2543,7 @@ class NewItemDesc extends h2d.Layers {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            onlyName85 = synergyIcon = (onlyName124 : LocaleString).add(suffixText);
+                                            onlyName85 = mutationName2 = (onlyName124 : LocaleString).add(suffixText);
                                         case __D_Passive:
                                             onlyName85 = "";
                                         case Consumable(_):
@@ -2554,7 +2554,7 @@ class NewItemDesc extends h2d.Layers {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            onlyName85 = synergyIcon = (onlyName125 : LocaleString).add(suffixText);
+                                            onlyName85 = mutationName2 = (onlyName125 : LocaleString).add(suffixText);
                                         case PreciousLoot(_):
                                             var onlyName126: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
@@ -2563,7 +2563,7 @@ class NewItemDesc extends h2d.Layers {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            onlyName85 = synergyIcon = (onlyName126 : LocaleString).add(suffixText);
+                                            onlyName85 = mutationName2 = (onlyName126 : LocaleString).add(suffixText);
                                         case Meta(_):
                                             var onlyName127: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
@@ -2572,7 +2572,7 @@ class NewItemDesc extends h2d.Layers {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            onlyName85 = synergyIcon = (onlyName127 : LocaleString).add(suffixText);
+                                            onlyName85 = mutationName2 = (onlyName127 : LocaleString).add(suffixText);
                                         case Perk(_):
                                             var onlyName128: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
@@ -2581,7 +2581,7 @@ class NewItemDesc extends h2d.Layers {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            onlyName85 = synergyIcon = (onlyName128 : LocaleString).add(suffixText);
+                                            onlyName85 = mutationName2 = (onlyName128 : LocaleString).add(suffixText);
                                         case Skin(_):
                                             var onlyName129: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
@@ -2590,7 +2590,7 @@ class NewItemDesc extends h2d.Layers {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            onlyName85 = synergyIcon = (onlyName129 : LocaleString).add(suffixText);
+                                            onlyName85 = mutationName2 = (onlyName129 : LocaleString).add(suffixText);
                                         case Head(_):
                                             var onlyName130: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
@@ -2599,7 +2599,7 @@ class NewItemDesc extends h2d.Layers {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            onlyName85 = synergyIcon = (onlyName130 : LocaleString).add(suffixText);
+                                            onlyName85 = mutationName2 = (onlyName130 : LocaleString).add(suffixText);
                                         case Aspect(_):
                                             var onlyName131: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
@@ -2608,7 +2608,7 @@ class NewItemDesc extends h2d.Layers {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            onlyName85 = synergyIcon = (onlyName131 : LocaleString).add(suffixText);
+                                            onlyName85 = mutationName2 = (onlyName131 : LocaleString).add(suffixText);
                                         case BossRushStatueUnlock(_):
                                             var onlyName132: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
@@ -2617,7 +2617,7 @@ class NewItemDesc extends h2d.Layers {
                                             } else {
                                                 suffixText = "";
                                             }
-                                            onlyName85 = synergyIcon = (onlyName132 : LocaleString).add(suffixText);
+                                            onlyName85 = mutationName2 = (onlyName132 : LocaleString).add(suffixText);
                                     }
                                     untranslated = langT10.untranslated("{" + onlyName85 + "@SU}");
                                 } else {
@@ -2627,112 +2627,112 @@ class NewItemDesc extends h2d.Layers {
                                             var onlyName133: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
                                             if (ii12.hasLevels()) {
-                                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                             } else {
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             }
-                                            untranslated = onlyName85 = (onlyName133 : LocaleString).add(synergyIcon);
+                                            untranslated = onlyName85 = (onlyName133 : LocaleString).add(mutationName2);
                                         case Active(_):
                                             var onlyName134: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
                                             if (ii12.hasLevels()) {
-                                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                             } else {
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             }
-                                            untranslated = onlyName85 = (onlyName134 : LocaleString).add(synergyIcon);
+                                            untranslated = onlyName85 = (onlyName134 : LocaleString).add(mutationName2);
                                         case Talisman(_):
                                             var onlyName135: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
                                             if (ii12.hasLevels()) {
-                                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                             } else {
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             }
-                                            untranslated = onlyName85 = (onlyName135 : LocaleString).add(synergyIcon);
+                                            untranslated = onlyName85 = (onlyName135 : LocaleString).add(mutationName2);
                                         case BagItem(_):
                                             var onlyName136: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
                                             if (ii12.hasLevels()) {
-                                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                             } else {
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             }
-                                            untranslated = onlyName85 = (onlyName136 : LocaleString).add(synergyIcon);
+                                            untranslated = onlyName85 = (onlyName136 : LocaleString).add(mutationName2);
                                         case __D_Passive:
                                             untranslated = "";
                                         case Consumable(_):
                                             var onlyName137: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
                                             if (ii12.hasLevels()) {
-                                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                             } else {
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             }
-                                            untranslated = onlyName85 = (onlyName137 : LocaleString).add(synergyIcon);
+                                            untranslated = onlyName85 = (onlyName137 : LocaleString).add(mutationName2);
                                         case PreciousLoot(_):
                                             var onlyName138: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
                                             if (ii12.hasLevels()) {
-                                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                             } else {
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             }
-                                            untranslated = onlyName85 = (onlyName138 : LocaleString).add(synergyIcon);
+                                            untranslated = onlyName85 = (onlyName138 : LocaleString).add(mutationName2);
                                         case Meta(_):
                                             var onlyName139: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
                                             if (ii12.hasLevels()) {
-                                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                             } else {
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             }
-                                            untranslated = onlyName85 = (onlyName139 : LocaleString).add(synergyIcon);
+                                            untranslated = onlyName85 = (onlyName139 : LocaleString).add(mutationName2);
                                         case Perk(_):
                                             var onlyName140: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
                                             if (ii12.hasLevels()) {
-                                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                             } else {
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             }
-                                            untranslated = onlyName85 = (onlyName140 : LocaleString).add(synergyIcon);
+                                            untranslated = onlyName85 = (onlyName140 : LocaleString).add(mutationName2);
                                         case Skin(_):
                                             var onlyName141: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
                                             if (ii12.hasLevels()) {
-                                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                             } else {
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             }
-                                            untranslated = onlyName85 = (onlyName141 : LocaleString).add(synergyIcon);
+                                            untranslated = onlyName85 = (onlyName141 : LocaleString).add(mutationName2);
                                         case Head(_):
                                             var onlyName142: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
                                             if (ii12.hasLevels()) {
-                                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                             } else {
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             }
-                                            untranslated = onlyName85 = (onlyName142 : LocaleString).add(synergyIcon);
+                                            untranslated = onlyName85 = (onlyName142 : LocaleString).add(mutationName2);
                                         case Aspect(_):
                                             var onlyName143: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
                                             if (ii12.hasLevels()) {
-                                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                             } else {
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             }
-                                            untranslated = onlyName85 = (onlyName143 : LocaleString).add(synergyIcon);
+                                            untranslated = onlyName85 = (onlyName143 : LocaleString).add(mutationName2);
                                         case BossRushStatueUnlock(_):
                                             var onlyName144: String = ii12.getOnlyName(useNeutralName);
                                             var suffixText: String;
                                             if (ii12.hasLevels()) {
-                                                synergyIcon = (" " : LocaleString).add(ii12.getNameSuffix());
+                                                mutationName2 = (" " : LocaleString).add(ii12.getNameSuffix());
                                             } else {
-                                                synergyIcon = "";
+                                                mutationName2 = "";
                                             }
-                                            untranslated = onlyName85 = (onlyName144 : LocaleString).add(synergyIcon);
+                                            untranslated = onlyName85 = (onlyName144 : LocaleString).add(mutationName2);
                                     }
                                 }
                             }
@@ -2978,7 +2978,7 @@ class NewItemDesc extends h2d.Layers {
                 mainInfoBg.posChanged = true;
                 var rpPos14: Float = (wid2 - n) / mainInfoBg.rawTile.width;
                 @:bypassAccessor mainInfoBg.scaleX = rpPos14; }
-            var mainInfoBgRawTile:h2d.Tile;{         var n7: Int = Std.int(this.get_pixelScale() * 27.0);
+            var tile2:h2d.Tile;{         var n7: Int = Std.int(this.get_pixelScale() * 27.0);
                 if (!mainInfoBg.destroyed && mainInfoBg.lib != null && mainInfoBg.groupName != null && mainInfoBg.frameData != null) {
                     var frameData6 = hSprite4.frameData;
                     hSprite4.rawTile.setPosition(frameData6.x, frameData6.y);
@@ -3018,7 +3018,7 @@ class NewItemDesc extends h2d.Layers {
                 mainInfoBg.rawTile.dx = iPoint5.x;
                 mainInfoBg.rawTile.dy = iPoint5.y;
                 mainInfoBg.posChanged = true;
-                @:bypassAccessor mainInfoBg.scaleY=(n7:Float)/(mainInfoBgRawTile=mainInfoBg.rawTile).height; }
+                @:bypassAccessor mainInfoBg.scaleY=(n7:Float)/(tile2=mainInfoBg.rawTile).height; }
             mainInfoBg.alpha = 0.15;
             {var realY:Float;         if (outlineBox != null) {
                     realY = Std.int(this.get_pixelScale());
@@ -3064,18 +3064,18 @@ class NewItemDesc extends h2d.Layers {
                         case "Brutality":
                             get2 = Data.truelle.byId.get("ColorlessBrutality");
                             tile = Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
-                            mainInfoBgRawTile = tile;
+                            tile2 = tile;
                         case "Survival":
                             get3 = Data.truelle.byId.get("ColorlessSurvival");
                             tile = Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size);
-                            mainInfoBgRawTile = tile;
+                            tile2 = tile;
                         case "Tactic":
                             get4 = Data.truelle.byId.get("ColorlessTactic");
                             tile = Assets.truelleIcons.sub(get4.tile.x * get4.tile.size, get4.tile.y * get4.tile.size, get4.tile.size, get4.tile.size);
-                            mainInfoBgRawTile = tile;
+                            tile2 = tile;
                         default:
                     }
-                    bmp = new h2d.Bitmap(mainInfoBgRawTile, null);
+                    bmp = new h2d.Bitmap(tile2, null);
                     var realY = this.get_pixelScale();
                     var rpPos17: Float = realY;
                     bmp.posChanged = true;
@@ -3103,15 +3103,15 @@ class NewItemDesc extends h2d.Layers {
                     }
                 }
                 if (value8 > 0) {
-                    bmp1 = Icon.createItemIcon("BrutalityUp", null);
+                    bmp3 = Icon.createItemIcon("BrutalityUp", null);
                     var realY = this.get_pixelScale();
                     var rpPos19: Float = realY;
-                    bmp1.posChanged = true;
-                    @:bypassAccessor bmp1.scaleX = rpPos19;
+                    bmp3.posChanged = true;
+                    @:bypassAccessor bmp3.scaleX = rpPos19;
                     var rpPos20: Float = realY;
-                    bmp1.posChanged = true;
-                    @:bypassAccessor bmp1.scaleY = rpPos20;
-                    flowTierInfo.addChild(bmp1);
+                    bmp3.posChanged = true;
+                    @:bypassAccessor bmp3.scaleY = rpPos20;
+                    flowTierInfo.addChild(bmp3);
                     var langT14 = Lang.t;
                     var ii7 = this.ii; var key2899="BrutalityUp";
                     var value9 = 0;
@@ -3134,15 +3134,15 @@ class NewItemDesc extends h2d.Layers {
                     if (flowTierInfo.children.length > 0) {
                         flowTierInfo.addSpacing(Std.int(4.0 * this.get_pixelScale()));
                     }
-                    bmp1 = Icon.createItemIcon("TacticUp", null);
+                    bmp3 = Icon.createItemIcon("TacticUp", null);
                     var realY = this.get_pixelScale();
                     var rpPos21: Float = realY;
-                    bmp1.posChanged = true;
-                    @:bypassAccessor bmp1.scaleX = rpPos21;
+                    bmp3.posChanged = true;
+                    @:bypassAccessor bmp3.scaleX = rpPos21;
                     var rpPos22: Float = realY;
-                    bmp1.posChanged = true;
-                    @:bypassAccessor bmp1.scaleY = rpPos22;
-                    flowTierInfo.addChild(bmp1);
+                    bmp3.posChanged = true;
+                    @:bypassAccessor bmp3.scaleY = rpPos22;
+                    flowTierInfo.addChild(bmp3);
                     var langT15 = Lang.t;
                     var ii8 = this.ii; var key2934="TacticUp";
                     var value5 = 0;
@@ -3154,7 +3154,7 @@ class NewItemDesc extends h2d.Layers {
                     flowTierInfo.addChild(Assets.makeText(langT15.untranslated(value5), null, null, null));
                 }
                 var ii18 = this.ii;
-                var key2946=synergyIcon="SurvivalUp";
+                var key2946=mutationName2="SurvivalUp";
                 var value5 = 0;
                 for (i4 in 0...ii18.affixes.length) {
                     if (ii18.affixes[i4] == key2946) {
@@ -3165,15 +3165,15 @@ class NewItemDesc extends h2d.Layers {
                     if (flowTierInfo.children.length > 0) {
                         flowTierInfo.addSpacing(Std.int(4.0 * this.get_pixelScale()));
                     }
-                    bmp1 = Icon.createItemIcon("SurvivalUp", null);
+                    bmp3 = Icon.createItemIcon("SurvivalUp", null);
                     var realY = this.get_pixelScale();
                     var rpPos23: Float = realY;
-                    bmp1.posChanged = true;
-                    @:bypassAccessor bmp1.scaleX = rpPos23;
+                    bmp3.posChanged = true;
+                    @:bypassAccessor bmp3.scaleX = rpPos23;
                     var rpPos24: Float = realY;
-                    bmp1.posChanged = true;
-                    @:bypassAccessor bmp1.scaleY = rpPos24;
-                    flowTierInfo.addChild(bmp1);
+                    bmp3.posChanged = true;
+                    @:bypassAccessor bmp3.scaleY = rpPos24;
+                    flowTierInfo.addChild(bmp3);
                     var langT16 = Lang.t;
                     var ii9 = this.ii; var key2969="SurvivalUp";
                     var value7 = 0;
@@ -3534,52 +3534,52 @@ class NewItemDesc extends h2d.Layers {
                 iiKind = this.ii.kind;
                 switch (iiKind) {
                     case Weapon(enumParam3678):
-                        synergyIcon = enumParam3678;
+                        mutationName2 = enumParam3678;
                         onlyName85 = enumParam3678;
                     case Active(enumParam3679):
-                        synergyIcon = enumParam3679;
+                        mutationName2 = enumParam3679;
                         onlyName85 = enumParam3679;
                     case Talisman(enumParam3680):
-                        synergyIcon = enumParam3680;
+                        mutationName2 = enumParam3680;
                         onlyName85 = enumParam3680;
                     case BagItem(enumParam3681):
-                        synergyIcon = enumParam3681;
+                        mutationName2 = enumParam3681;
                         onlyName85 = enumParam3681;
                     case __D_Passive:
                         onlyName85 = null;
                     case Consumable(enumParam3682):
-                        synergyIcon = enumParam3682;
+                        mutationName2 = enumParam3682;
                         onlyName85 = enumParam3682;
                     case PreciousLoot(enumParam3683):
-                        synergyIcon = enumParam3683;
+                        mutationName2 = enumParam3683;
                         onlyName85 = enumParam3683;
                     case Meta(enumParam3684):
-                        synergyIcon = enumParam3684;
+                        mutationName2 = enumParam3684;
                         onlyName85 = enumParam3684;
                     case Perk(enumParam3685):
-                        synergyIcon = enumParam3685;
+                        mutationName2 = enumParam3685;
                         onlyName85 = enumParam3685;
                     case Skin(enumParam3686):
-                        synergyIcon = enumParam3686;
+                        mutationName2 = enumParam3686;
                         onlyName85 = enumParam3686;
                     case Head(enumParam3687):
-                        synergyIcon = enumParam3687;
+                        mutationName2 = enumParam3687;
                         onlyName85 = enumParam3687;
                     case Aspect(enumParam3688):
-                        synergyIcon = enumParam3688;
+                        mutationName2 = enumParam3688;
                         onlyName85 = enumParam3688;
                     case BossRushStatueUnlock(enumParam3689):
-                        synergyIcon = enumParam3689;
+                        mutationName2 = enumParam3689;
                         onlyName85 = enumParam3689;
                 }
                 var itemData:Rows.ItemRow2=cast dataItem14.byId.get(onlyName85); var tags=(cast itemData.synergy : Array<{ var tag: String; var trigger: Bool; }>); var syIndex=0; while(syIndex<tags.length){var index=syIndex++; var synergy = tags[index];
-                    synergyIcon = SynergyUIHandler.getSynergyIcon(synergy.tag, null);
-                    t = t + synergyIcon;
+                    mutationName2 = SynergyUIHandler.getSynergyIcon(synergy.tag, null);
+                    t = t + mutationName2;
                 }
             }
             onlyName85 = this.ii.getGameplayDesc(null);
-            t1 = t + onlyName85;
-            mainTier3=descInfo.set_text(t1);
+            t2 = t + onlyName85;
+            mainTier3=descInfo.set_text(t2);
             {         descInfo.posChanged = true;
                 var rpPos40: Float = 0.0;
                 @:bypassAccessor descInfo.x = rpPos40;
@@ -3810,11 +3810,11 @@ class NewItemDesc extends h2d.Layers {
                     case Weapon(_):
                         var onlyName85 = fromItem.getOnlyName(rpShortName);
                         if (fromItem.hasLevels()) {
-                            synergyIcon = (" " : LocaleString).add(fromItem.getNameSuffix());
+                            mutationName2 = (" " : LocaleString).add(fromItem.getNameSuffix());
                         } else {
-                            synergyIcon = "";
+                            mutationName2 = "";
                         }
-                        synergyIcon = (onlyName85 : LocaleString).add(synergyIcon);
+                        mutationName2 = (onlyName85 : LocaleString).add(mutationName2);
                     case Active(_):
                         var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
@@ -3822,7 +3822,7 @@ class NewItemDesc extends h2d.Layers {
                         } else {
                             suffixText = "";
                         }
-                        synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                        mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case Talisman(_):
                         var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
@@ -3830,7 +3830,7 @@ class NewItemDesc extends h2d.Layers {
                         } else {
                             suffixText = "";
                         }
-                        synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                        mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case BagItem(_):
                         var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
@@ -3838,9 +3838,9 @@ class NewItemDesc extends h2d.Layers {
                         } else {
                             suffixText = "";
                         }
-                        synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                        mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case __D_Passive:
-                        synergyIcon = "";
+                        mutationName2 = "";
                     case Consumable(_):
                         var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
@@ -3848,7 +3848,7 @@ class NewItemDesc extends h2d.Layers {
                         } else {
                             suffixText = "";
                         }
-                        synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                        mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case PreciousLoot(_):
                         var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
@@ -3856,7 +3856,7 @@ class NewItemDesc extends h2d.Layers {
                         } else {
                             suffixText = "";
                         }
-                        synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                        mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case Meta(_):
                         var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
@@ -3864,7 +3864,7 @@ class NewItemDesc extends h2d.Layers {
                         } else {
                             suffixText = "";
                         }
-                        synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                        mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case Perk(_):
                         var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
@@ -3872,7 +3872,7 @@ class NewItemDesc extends h2d.Layers {
                         } else {
                             suffixText = "";
                         }
-                        synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                        mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case Skin(_):
                         var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
@@ -3880,7 +3880,7 @@ class NewItemDesc extends h2d.Layers {
                         } else {
                             suffixText = "";
                         }
-                        synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                        mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case Head(_):
                         var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
@@ -3888,7 +3888,7 @@ class NewItemDesc extends h2d.Layers {
                         } else {
                             suffixText = "";
                         }
-                        synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                        mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case Aspect(_):
                         var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
@@ -3896,7 +3896,7 @@ class NewItemDesc extends h2d.Layers {
                         } else {
                             suffixText = "";
                         }
-                        synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                        mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                     case BossRushStatueUnlock(_):
                         var onlyName85 = fromItem.getOnlyName(rpShortName);var suffixText:String;
                         if (fromItem.hasLevels()) {
@@ -3904,11 +3904,11 @@ class NewItemDesc extends h2d.Layers {
                         } else {
                             suffixText = "";
                         }
-                        synergyIcon = (onlyName85 : LocaleString).add(suffixText);
+                        mutationName2 = (onlyName85 : LocaleString).add(suffixText);
                 }
-                var onlyName85 = (t.length > 0 ? "\n" : "") + Lang.t.get("Ne profite pas de la mutation {::m::@CL}.",{ _m: synergyIcon });
-                t1 = t + onlyName85;
-                mainTier3 = affixInfo.set_text(t1);
+                var onlyName85 = (t.length > 0 ? "\n" : "") + Lang.t.get("Ne profite pas de la mutation {::m::@CL}.",{ _m: mutationName2 });
+                t2 = t + onlyName85;
+                mainTier3 = affixInfo.set_text(t2);
                 lastScrollableY += Std.int(affixInfo.get_textHeight() * affixInfo.scaleY) + Std.int(this.get_pixelScale() * 3.0);
             }
             var isLegendaryAffix: ((String) -> Bool) = function(k: String): Bool {
@@ -3970,9 +3970,9 @@ class NewItemDesc extends h2d.Layers {
             var affixPriorityCompare2: ((String, String) -> Int) = (a, b) -> affixPriorityCompare(a, b);
             list.sort(affixPriorityCompare2);
             for (k in a) {
-                var isLegendaryAffix1 = isLegendaryAffix(k);
+                var isLegendaryAffix = isLegendaryAffix(k);
                 var affixInfo = new Text(this.scrollableContent,false,null,Main.ME.options.itemDescTextScale,ImageVerticalAlign.Middle,null);
-                affixInfo.set_textColor(cast((Text.COLORS.get(isLegendaryAffix1?"LE":"AF"):Dynamic),Int));
+                affixInfo.set_textColor(cast((Text.COLORS.get(isLegendaryAffix?"LE":"AF"):Dynamic),Int));
                 {             var wid4 = this.wid;
                     var pixelScale3 = this.get_pixelScale();
                     affixInfo.maxWidthWanted = wid4 - Std.int(pixelScale3 * 6.0); }
@@ -3990,13 +3990,13 @@ class NewItemDesc extends h2d.Layers {
                     get6 = dataAffix2.byId.get(k);
                     get11 = get6;
                     var tags = get11.synergy; var syIndex=0; while(syIndex<tags.length){var index=syIndex++; var synergy = tags[index];
-                        var synergyIcon = SynergyUIHandler.getSynergyIcon(synergy.tag, null);
-                        onlyName85 = t + synergyIcon;
+                        var mutationName2 = SynergyUIHandler.getSynergyIcon(synergy.tag, null);
+                        onlyName85 = t + mutationName2;
                         t = onlyName85;
                         hasSynergyIcon = true;
                     }
                 }
-                var icon:String; if (isLegendaryAffix1) {
+                var icon:String; if (isLegendaryAffix) {
                     icon="{iconAffectLegendary@img}";
                 } else {
                     var dataAffix3 = Data.affix;
@@ -4030,10 +4030,10 @@ class NewItemDesc extends h2d.Layers {
                         }
                     }
                 }
-                var t1=t+icon;
+                var t2=t+icon;
                 var affixDesc = this.ii.getAffixDesc(k);
-                t1 = t1 + affixDesc;
-                affixInfo.set_text(t1);
+                t2 = t2 + affixDesc;
+                affixInfo.set_text(t2);
                 var textHeight:Float = affixInfo.get_textHeight();
                 lastScrollableY += Std.int(textHeight * affixInfo.scaleY);
             }

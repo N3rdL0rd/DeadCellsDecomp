@@ -68,9 +68,9 @@ class HeroHead implements hxbit.Serializable {
         return headMode.mode;
     }
 
-    public function init(level_: pr.Level, parent: h2d.Object, fromUI: Bool = false): Void {
+    public function init(level: pr.Level, parent: h2d.Object, fromUI: Bool = false): Void {
         this.hero = pr.Game.ME.hero;
-        this.level = level_;
+        this.level = level;
         this.parent = parent;
         this.fromUI = fromUI;
         this.headParts = ([] : Array<HSprite>);
@@ -79,7 +79,7 @@ class HeroHead implements hxbit.Serializable {
         }
         this.cd = new tool.Cooldown(60.0, this.onCooldownEnd);
         this.cd.init(this.onCooldownEnd);
-        var scrollerFogColor: h3d.Vector = level_.lDisp.level.scroller.fogColor;
+        var scrollerFogColor: h3d.Vector = level.lDisp.level.scroller.fogColor;
         var value: Float = scrollerFogColor.w < 0.0 ? 0.0 : (scrollerFogColor.w > 1.0 ? 1.0 : scrollerFogColor.w);
         var n: Int = Std.int(value * 255.0 + 0.499) << 24;
         var value2: Float = scrollerFogColor.x < 0.0 ? 0.0 : (scrollerFogColor.x > 1.0 ? 1.0 : scrollerFogColor.x);
@@ -203,7 +203,7 @@ class HeroHead implements hxbit.Serializable {
         if (dynamicLoadAtlas != DynamicLoadAtlas.Unknow) {
             Assets.loadAtlas(dynamicLoadAtlas);
         }
-        this.initHead(level_, Const.DP_ROOM_MAIN_HERO);
+        this.initHead(level, Const.DP_ROOM_MAIN_HERO);
     }
 
     public function onCooldownEnd(k: String, subIndex: Int): Void {
@@ -219,7 +219,7 @@ class HeroHead implements hxbit.Serializable {
         return this.forcedCustomHead == null ? this._customHeadInfoCache : this.forcedCustomHead;
     }
 
-    public function initHead(level_: pr.Level, layer: Int): Void {
+    public function initHead(level: pr.Level, layer: Int): Void {
         if (this.pool != null) {
             this.pool.dispose();
         }
@@ -241,7 +241,7 @@ class HeroHead implements hxbit.Serializable {
         this.headNormalSb = new HSpriteBatch(assetsFx2.pages[0], this.parent);
         this.headNormalSb.hasRotationScale = true;
         if (this.parent == null) {
-            level_.scroller.addChildAt(this.headNormalSb, layer);
+            level.scroller.addChildAt(this.headNormalSb, layer);
         }
         if (this.headAddSb != null) {
             var headAddSb: HSpriteBatch = this.headAddSb;
@@ -257,7 +257,7 @@ class HeroHead implements hxbit.Serializable {
         this.headAddSb.hasRotationScale = true;
         this.headAddSb.blendMode = h2d.BlendMode.Add;
         if (this.parent == null) {
-            level_.scroller.addChildAt(this.headAddSb, layer);
+            level.scroller.addChildAt(this.headAddSb, layer);
         }
         if (this.eye != null) {
             var eye3: HSprite = this.eye;
@@ -350,7 +350,7 @@ class HeroHead implements hxbit.Serializable {
             this.eye.blendMode = h2d.BlendMode.Add;
         }
         if (this.eye != null && this.parent == null) {
-            level_.scroller.addChildAt(this.eye, Const.DP_ROOM_MAIN_HERO);
+            level.scroller.addChildAt(this.eye, Const.DP_ROOM_MAIN_HERO);
         }
     }
 
@@ -984,14 +984,14 @@ class HeroHead implements hxbit.Serializable {
                 case Normal, NormalNoEye:
                 this.mainNormalFx();
                 case EyeOnly:
-                case Fire(enumParam551, enumParam550):
-                    c1 = enumParam550;
-                    c0 = enumParam551;
-                    this.mainFireFx(enumParam551, enumParam550);
-                case Electric(enumParam553, enumParam552):
-                    c1 = enumParam552;
-                    c0 = enumParam553;
-                    this.mainElectricFx(enumParam553, enumParam552);
+                case Fire(c02, c12):
+                    c1 = c12;
+                    c0 = c02;
+                    this.mainFireFx(c02, c12);
+                case Electric(c02, c12):
+                    c1 = c12;
+                    c0 = c02;
+                    this.mainElectricFx(c02, c12);
             }
         }
         if (!this.cd._hasSetF(1029701632, 0.02 * this.cd.baseFps, false)) {
@@ -1003,14 +1003,14 @@ class HeroHead implements hxbit.Serializable {
                         this.tailEyeFx(0);
                     case NormalNoEye:
                         this.tailNoEyeFx(0);
-                    case Fire(enumParam555, enumParam554):
-                        c1 = enumParam554;
-                        c0 = enumParam555;
-                        this.tailNoEyeFx(enumParam554);
-                    case Electric(enumParam557, enumParam556):
-                        c1 = enumParam556;
-                        c0 = enumParam557;
-                        this.tailNoEyeFx(enumParam556);
+                    case Fire(c02, c12):
+                        c1 = c12;
+                        c0 = c02;
+                        this.tailNoEyeFx(c12);
+                    case Electric(c02, c12):
+                        c1 = c12;
+                        c0 = c02;
+                        this.tailNoEyeFx(c12);
                 }
             }
             if (this.forcedPos == null) {
@@ -1142,8 +1142,8 @@ class HeroHead implements hxbit.Serializable {
         var PI2: Float = 6.283185307179586;
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
-        var rtOwner = this;
-        var p: HParticle = rtOwner.pool.alloc(rtOwner.headAddSb, fxSmallStar, rtOwner.eye.x - rtOwner.headAddSb.x, rtOwner.eye.y - rtOwner.headAddSb.y, (null:{var __alloc:Int;}), null);
+        var heroHead = this;
+        var p: HParticle = heroHead.pool.alloc(heroHead.headAddSb, fxSmallStar, heroHead.eye.x - heroHead.headAddSb.x, heroHead.eye.y - heroHead.headAddSb.y, (null:{var __alloc:Int;}), null);
         var rtMix = 1.0;
         var rtWhitevar79 = 16777215;
         var value: Float = (rtWhitevar79 >>> 16 : UInt);
@@ -1163,7 +1163,7 @@ class HeroHead implements hxbit.Serializable {
         p.dsFrict = 0.8;
         p.scaleMul = 0.9;
         p.set_lifeS(1.0);
-        p = rtOwner.pool.alloc(rtOwner.headAddSb, fxSmallStar, rtOwner.eye.x - rtOwner.headAddSb.x, rtOwner.eye.y - rtOwner.headAddSb.y, (null:{var __alloc:Int;}), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxSmallStar, heroHead.eye.x - heroHead.headAddSb.x, heroHead.eye.y - heroHead.headAddSb.y, (null:{var __alloc:Int;}), null);
         var rtMix = 1.0;
         var rtWhitevar159 = 16777215;
         var value7: Float = (rtWhitevar159 >>> 16 : UInt);
@@ -1306,8 +1306,8 @@ class HeroHead implements hxbit.Serializable {
         this.customHeadFx();
     }
 
-    public function mainFireFx(color: Int, color0: Int): Void {
-        var self = this;
+    public function mainFireFx(c0: Int, c1: Int): Void {
+        var heroHead = this;
         var customHeadInfoCache: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             customHeadInfoCache = null;
@@ -1345,7 +1345,7 @@ class HeroHead implements hxbit.Serializable {
             return;
         }
         if (!this.cd._hasSetF(1027604480, 0.2 * this.cd.baseFps, false)) {
-            FlashLight.create(this.level, this.hero.get_headX(), this.hero.get_headY(), color0, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
+            FlashLight.create(this.level, this.hero.get_headX(), this.hero.get_headY(), c1, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
         }
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
         var sqrt: ((Float) -> Float) = Math.sqrt;
@@ -1357,7 +1357,7 @@ class HeroHead implements hxbit.Serializable {
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
-        var rtParticlePow = Math.pow;
+        var pow = Math.pow;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
         var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -1387,14 +1387,14 @@ class HeroHead implements hxbit.Serializable {
         var PI2: Float = 6.283185307179586;
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
-        var p: HParticle = self.pool.alloc(self.headAddSb, fxDirt, ((self.forcedPos != null ? 1 : self.hero.dir * (Assets.checkBackFrames(self.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        var p: HParticle = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, ((heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
         var rtChannelWeight83: Float = 1.0;
         var value: Float = (((16777215 : UInt) >>> 16) : UInt);
-        p.r = libs.MLib.round(value + (((color >>> 16) : UInt) - value) * rtChannelWeight83) / 255.0;
+        p.r = libs.MLib.round(value + (((c0 >>> 16) : UInt) - value) * rtChannelWeight83) / 255.0;
         var value2: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        p.g = libs.MLib.round(value2 + (((color >>> 8 & 255) : UInt) - value2) * rtChannelWeight83) / 255.0;
+        p.g = libs.MLib.round(value2 + (((c0 >>> 8 & 255) : UInt) - value2) * rtChannelWeight83) / 255.0;
         var value3: Float = (((16777215 : UInt) & 255) : UInt);
-        p.b = libs.MLib.round(value3 + (((color & 255) : UInt) - value3) * rtChannelWeight83) / 255.0;
+        p.b = libs.MLib.round(value3 + (((c0 & 255) : UInt) - value3) * rtChannelWeight83) / 255.0;
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
         p.rotation = rnd(0.0, 6.28);
@@ -1405,14 +1405,14 @@ class HeroHead implements hxbit.Serializable {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        p = self.pool.alloc(self.headAddSb, fxDirt, ((self.forcedPos != null ? 1 : self.hero.dir * (Assets.checkBackFrames(self.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, ((heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
         var rtChannelWeight107: Float = 1.0;
         var value4: Float = (((16777215 : UInt) >>> 16) : UInt);
-        p.r = libs.MLib.round(value4 + (((color >>> 16) : UInt) - value4) * rtChannelWeight107) / 255.0;
+        p.r = libs.MLib.round(value4 + (((c0 >>> 16) : UInt) - value4) * rtChannelWeight107) / 255.0;
         var value5: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        p.g = libs.MLib.round(value5 + (((color >>> 8 & 255) : UInt) - value5) * rtChannelWeight107) / 255.0;
+        p.g = libs.MLib.round(value5 + (((c0 >>> 8 & 255) : UInt) - value5) * rtChannelWeight107) / 255.0;
         var value6: Float = (((16777215 : UInt) & 255) : UInt);
-        p.b = libs.MLib.round(value6 + (((color & 255) : UInt) - value6) * rtChannelWeight107) / 255.0;
+        p.b = libs.MLib.round(value6 + (((c0 & 255) : UInt) - value6) * rtChannelWeight107) / 255.0;
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
         p.rotation = rnd(0.0, 6.28);
@@ -1423,14 +1423,14 @@ class HeroHead implements hxbit.Serializable {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        p = self.pool.alloc(self.headAddSb, fxDirt, ((self.forcedPos != null ? 1 : self.hero.dir * (Assets.checkBackFrames(self.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxDirt, ((heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1))) * rnd(0.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
         var rtChannelWeight131: Float = 1.0;
         var value7: Float = (((16777215 : UInt) >>> 16) : UInt);
-        p.r = libs.MLib.round(value7 + (((color >>> 16) : UInt) - value7) * rtChannelWeight131) / 255.0;
+        p.r = libs.MLib.round(value7 + (((c0 >>> 16) : UInt) - value7) * rtChannelWeight131) / 255.0;
         var value8: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        p.g = libs.MLib.round(value8 + (((color >>> 8 & 255) : UInt) - value8) * rtChannelWeight131) / 255.0;
+        p.g = libs.MLib.round(value8 + (((c0 >>> 8 & 255) : UInt) - value8) * rtChannelWeight131) / 255.0;
         var value9: Float = (((16777215 : UInt) & 255) : UInt);
-        p.b = libs.MLib.round(value9 + (((color & 255) : UInt) - value9) * rtChannelWeight131) / 255.0;
+        p.b = libs.MLib.round(value9 + (((c0 & 255) : UInt) - value9) * rtChannelWeight131) / 255.0;
         p.setFadeS(rnd(0.5, 0.9), 0.1, 0.5);
         p.scaleX = p.scaleY = rnd(1.0, 2.0);
         p.rotation = rnd(0.0, 6.28);
@@ -1441,14 +1441,14 @@ class HeroHead implements hxbit.Serializable {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        p = self.pool.alloc(self.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
         var rtChannelWeight151: Float = 1.0;
         var value10: Float = (((16777215 : UInt) >>> 16) : UInt);
-        p.r = libs.MLib.round(value10 + (((color0 >>> 16) : UInt) - value10) * rtChannelWeight151) / 255.0;
+        p.r = libs.MLib.round(value10 + (((c1 >>> 16) : UInt) - value10) * rtChannelWeight151) / 255.0;
         var value11: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        p.g = libs.MLib.round(value11 + (((color0 >>> 8 & 255) : UInt) - value11) * rtChannelWeight151) / 255.0;
+        p.g = libs.MLib.round(value11 + (((c1 >>> 8 & 255) : UInt) - value11) * rtChannelWeight151) / 255.0;
         var value12: Float = (((16777215 : UInt) & 255) : UInt);
-        p.b = libs.MLib.round(value12 + (((color0 & 255) : UInt) - value12) * rtChannelWeight151) / 255.0;
+        p.b = libs.MLib.round(value12 + (((c1 & 255) : UInt) - value12) * rtChannelWeight151) / 255.0;
         p.setFadeS(rnd(0.5, 0.7), 0.1, 0.5);
         p.scaleX = p.scaleY = irnd(1, 2);
         var rnd2: Float = rnd(0.0, 0.4);
@@ -1462,15 +1462,15 @@ class HeroHead implements hxbit.Serializable {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.92;
         p.set_lifeS(rnd(0.4, 0.6));
-        p.onUpdate = self._headPartUpdate;
-        p = self.pool.alloc(self.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+        p.onUpdate = heroHead._headPartUpdate;
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxDotWhite, rnd(0.0, 2.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
         var rtChannelWeight176: Float = 1.0;
         var value14: Float = (((16777215 : UInt) >>> 16) : UInt);
-        p.r = libs.MLib.round(value14 + (((color0 >>> 16) : UInt) - value14) * rtChannelWeight176) / 255.0;
+        p.r = libs.MLib.round(value14 + (((c1 >>> 16) : UInt) - value14) * rtChannelWeight176) / 255.0;
         var value15: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-        p.g = libs.MLib.round(value15 + (((color0 >>> 8 & 255) : UInt) - value15) * rtChannelWeight176) / 255.0;
+        p.g = libs.MLib.round(value15 + (((c1 >>> 8 & 255) : UInt) - value15) * rtChannelWeight176) / 255.0;
         var value16: Float = (((16777215 : UInt) & 255) : UInt);
-        p.b = libs.MLib.round(value16 + (((color0 & 255) : UInt) - value16) * rtChannelWeight176) / 255.0;
+        p.b = libs.MLib.round(value16 + (((c1 & 255) : UInt) - value16) * rtChannelWeight176) / 255.0;
         p.setFadeS(rnd(0.5, 0.7), 0.1, 0.5);
         p.scaleX = p.scaleY = irnd(1, 2);
         var rnd3: Float = rnd(0.0, 0.4);
@@ -1484,10 +1484,10 @@ class HeroHead implements hxbit.Serializable {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.92;
         p.set_lifeS(rnd(0.4, 0.6));
-        p.onUpdate = self._headPartUpdate;
+        p.onUpdate = heroHead._headPartUpdate;
     }
 
-    public function mainElectricFx(color: Int, color0: Int): Void {
+    public function mainElectricFx(c0: Int, c1: Int): Void {
         var customHeadInfoCache: { var atlas: String; var glowData: Array<DynElem>; var item: String; var particleEffects: Array<Rows.CustomHeadParticleEffectsRow>; var properties: Array<{ var alwaysShow: Bool; var anims: Array<DynElem>; var baseSpr: String; @:optional var colorDark: Null<Int>; @:optional var colorLight: Null<Int>; var offsetX: Int; var offsetY: Int; var part: Int; var scale: Float; var showBack: Bool; }>; };
         if (Main.ME.user.heroHeadSkin == null && this.forcedCustomHead == null) {
             customHeadInfoCache = null;
@@ -1525,7 +1525,7 @@ class HeroHead implements hxbit.Serializable {
             return;
         }
         if (!this.cd._hasSetF(1027604480, 0.2 * this.cd.baseFps, false)) {
-            FlashLight.create(this.level, this.hero.get_headX(), this.hero.get_headY(), color0, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
+            FlashLight.create(this.level, this.hero.get_headX(), this.hero.get_headY(), c1, 72.0, 0.3, 0.2 + Math.random() * 0.14999999999999997, null);
         }
         var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
         var sqrt: ((Float) -> Float) = Math.sqrt;
@@ -1537,7 +1537,7 @@ class HeroHead implements hxbit.Serializable {
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
-        var rtParticlePow = Math.pow;
+        var pow = Math.pow;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
         var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -1565,9 +1565,9 @@ class HeroHead implements hxbit.Serializable {
         var PI2: Float = 6.283185307179586;
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
-        var self: tool.HeroHead = this;
-        var p: HParticle = self.pool.alloc(self.headAddSb, fxLightning, (self.forcedPos != null ? 1 : self.hero.dir * (Assets.checkBackFrames(self.hero.spr, 1) ? -1 : 1)) * rnd(1.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
-        p.colorize(color);
+        var heroHead: tool.HeroHead = this;
+        var p: HParticle = heroHead.pool.alloc(heroHead.headAddSb, fxLightning, (heroHead.forcedPos != null ? 1 : heroHead.hero.dir * (Assets.checkBackFrames(heroHead.hero.spr, 1) ? -1 : 1)) * rnd(1.0, 3.0), rnd(1.0, 3.0, true), (null : { var __alloc: Int; }), null);
+        p.colorize(c0);
         p.setFadeS(rnd(0.4, 0.7), 0.1, 0.5);
         p.scaleX = rnd(0.25, 0.7, true);
         p.scaleY = rnd(0.5, 1.0, true);
@@ -1579,8 +1579,8 @@ class HeroHead implements hxbit.Serializable {
         p.alphaFlicker = 0.4;
         p.scaleMul = 0.9;
         p.set_lifeS(rnd(0.5, 1.0));
-        p = self.pool.alloc(self.headAddSb, fxLightning, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
-        p.colorize(color0);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxLightning, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+        p.colorize(c1);
         p.setFadeS(rnd(0.3, 0.5), 0.1, 0.5);
         p.scaleX = rnd(0.5, 1.0, true);
         p.scaleY = rnd(0.75, 1.0, true);
@@ -1595,8 +1595,8 @@ class HeroHead implements hxbit.Serializable {
         p.scaleMul = 0.92;
         p.set_lifeS(rnd(0.4, 0.6));
         p.onUpdate = this._headPartUpdate;
-        p = self.pool.alloc(self.headAddSb, fxLightning, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
-        p.colorize(color0);
+        p = heroHead.pool.alloc(heroHead.headAddSb, fxLightning, rnd(0.0, 1.0, true), -rnd(0.0, 2.0), (null : { var __alloc: Int; }), null);
+        p.colorize(c1);
         p.setFadeS(rnd(0.3, 0.5), 0.1, 0.5);
         p.scaleX = rnd(0.5, 1.0, true);
         p.scaleY = rnd(0.75, 1.0, true);
@@ -1711,7 +1711,7 @@ class HeroHead implements hxbit.Serializable {
             randRange = MLib.frandRange;
             rand = MLib.rand;
             rad = MLib.toRad;
-            var rpPower = Math.pow;
+            var pow = Math.pow;
             mod = MLib.sMod;
             min = MLib.fmin;
             max = MLib.fmax;
@@ -1852,8 +1852,8 @@ class HeroHead implements hxbit.Serializable {
         }
         var n: Int = 1 + ceil(d * 0.1);
         for (i in 0...n) {
-            var d1: Float = d * i / n;
-            p = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang) * d1 + rnd(0.0, 2.0, true), fy + sin(ang) * d1 - 3.0 + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
+            var d: Float = d * i / n;
+            p = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang) * d + rnd(0.0, 2.0, true), fy + sin(ang) * d - 3.0 + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
             var rtChannelWeight272: Float = 1.0;
             var value13: Float = (((16777215 : UInt) >>> 16) : UInt);
             var value14: Float = (((c >>> 16) : UInt) - value13) * rtChannelWeight272;
@@ -1866,7 +1866,7 @@ class HeroHead implements hxbit.Serializable {
             var value19: Float = (((c & 255) : UInt) - value18) * rtChannelWeight272;
             var value20: Float = value18 + value19;
             p.b = Std.int((value20 > 0.0 ? value20 + 0.5 : (value20 < 0.0 ? value20 - 0.5 : 0.0))) / 255.0;
-            var value21: Float = min(3.0, d1 * 0.7);
+            var value21: Float = min(3.0, d * 0.7);
             p.moveAng(ang, value21);
             p.gy = -rnd(0.05, 0.08);
             var rnd2: Float = rnd(0.3, 0.7);
@@ -1929,7 +1929,7 @@ class HeroHead implements hxbit.Serializable {
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
-        var rtParticlePow = Math.pow;
+        var pow = Math.pow;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
         var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -1998,35 +1998,35 @@ class HeroHead implements hxbit.Serializable {
         }
         var n: Int = 1 + ceil(d * 0.1);
         for (i in 0...n) {
-            var di: Float = d * i / n;
-            var rtParticleValue: HParticle = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang) * di + rnd(0.0, 2.0, true), fy + sin(ang) * di - 3.0 + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
+            var d: Float = d * i / n;
+            var p: HParticle = fxClass.allocBgNormal(fxDotWhite, fx + cos(ang) * d + rnd(0.0, 2.0, true), fy + sin(ang) * d - 3.0 + rnd(0.0, 2.0, true), (null : { var __alloc: Int; }));
             var rtChannelWeight117: Float = 1.0;
             var value7: Float = (((16777215 : UInt) >>> 16) : UInt);
             var value8: Float = (((c >>> 16) : UInt) - value7) * rtChannelWeight117;
             var value9: Float = value7 + value8;
-            rtParticleValue.r = Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) / 255.0;
+            p.r = Std.int((value9 > 0.0 ? value9 + 0.5 : (value9 < 0.0 ? value9 - 0.5 : 0.0))) / 255.0;
             var value10: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
             var value11: Float = value10 + (((c >>> 8 & 255) : UInt) - value10) * rtChannelWeight117;
-            rtParticleValue.g = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / 255.0;
+            p.g = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / 255.0;
             var value12: Float = (((16777215 : UInt) & 255) : UInt);
             var value13: Float = (((c & 255) : UInt) - value12) * rtChannelWeight117;
             var value14: Float = value12 + value13;
-            rtParticleValue.b = Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) / 255.0;
-            var value15: Float = min(3.0, di * 0.7);
-            rtParticleValue.moveAng(ang, value15);
-            rtParticleValue.gy = -rnd(0.05, 0.08);
+            p.b = Std.int((value14 > 0.0 ? value14 + 0.5 : (value14 < 0.0 ? value14 - 0.5 : 0.0))) / 255.0;
+            var value15: Float = min(3.0, d * 0.7);
+            p.moveAng(ang, value15);
+            p.gy = -rnd(0.05, 0.08);
             var rnd2: Float = rnd(0.3, 0.7);
             var heroSpr: HSprite;
             heroSpr = heroHead.hero.spr;
             var alpha: Float;
             alpha = heroSpr.alpha;
-            rtParticleValue.a = rnd2 * heroSpr.alpha;
-            rtParticleValue.scaleX = rtParticleValue.scaleY = rnd(1.5, 2.5);
-            rtParticleValue.dr = rnd(0.0, 0.1, true);
-            rtParticleValue.frictX = rtParticleValue.frictY = 0.97;
-            rtParticleValue.rotation = rnd(0.0, 6.28);
-            rtParticleValue.scaleMul = 0.98;
-            rtParticleValue.set_lifeS(rnd(0.01, 0.05));
+            p.a = rnd2 * heroSpr.alpha;
+            p.scaleX = p.scaleY = rnd(1.5, 2.5);
+            p.dr = rnd(0.0, 0.1, true);
+            p.frictX = p.frictY = 0.97;
+            p.rotation = rnd(0.0, 6.28);
+            p.scaleMul = 0.98;
+            p.set_lifeS(rnd(0.01, 0.05));
         }
     }
 }

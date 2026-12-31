@@ -153,7 +153,7 @@ class BootlegSwordsman extends en.mob.BootlegBase {
         }
         return;
         };
-        atk.dynOnTouchEntity = function(entity: Entity): Void { tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, entity); };
+        atk.dynOnTouchEntity = function(e: Entity): Void { tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e); };
         return atk;
     };
         var swordAttackA: tool.skill.OldMobSkill = initMeleeAttack("swordAttackA", "fxSaberA", "swordAttackB");

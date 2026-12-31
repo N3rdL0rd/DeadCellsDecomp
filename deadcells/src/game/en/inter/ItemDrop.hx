@@ -2293,8 +2293,8 @@ class ItemDrop extends en.Interactive {
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             audioRecv.playEvent((cast loader.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
             this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
-            var _createMoney: ((Int) -> Void) = (this_) -> {
-        var e: en.Loot = en.Loot.create(LootType.MoneyGem(this_), this._level, this.cx, this.cy);
+            var _createMoney: ((Int) -> Void) = (v) -> {
+        var e: en.Loot = en.Loot.create(LootType.MoneyGem(v), this._level, this.cx, this.cy);
         e.allocateTo(by);
         e.dx = (0.03 + Math.random() * 0.12) * (Std.random(2) * 2 - 1);
         e.dy = -(0.2 + Math.random() * 0.39999999999999997);
@@ -3033,8 +3033,8 @@ class ItemDrop extends en.Interactive {
         var pt: h2d.col.IPoint;
         if (hasColl && !this.cd._hasSetF(-1784676352, 99999.0 * this.cd.baseFps, false)) {
             var inBlock: Bool = false;
-            for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 9440) : Array<en.inter.HiddenBlock>)) {
-                if (e1.cx == this.cx && e1.cy == this.cy) {
+            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 9440) : Array<en.inter.HiddenBlock>)) {
+                if (e.cx == this.cx && e.cy == this.cy) {
                     inBlock = true;
                     break;
                 }
@@ -3121,11 +3121,11 @@ class ItemDrop extends en.Interactive {
             if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag16 = true; } else { flag16 = false; }
         }
         if (flag16) {
-            var dh1: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 8) : Array<h2d.col.IPoint>));
-            for (i4 in 0...dh1.elementsCount) {
+            var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 8) : Array<h2d.col.IPoint>));
+            for (i4 in 0...dh.elementsCount) {
                 var flag17: Bool;
-                if (!dh1.all[i4].out) {
-                    var all6: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh1.all[i4];
+                if (!dh.all[i4].out) {
+                    var all6: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i4];
                     var item10: h2d.col.IPoint = all6.item;
                     var item11: h2d.col.IPoint = item10;
                     var levelMap18: LevelMap = (rpOwner._level == null ? null : rpOwner._level.map);
@@ -3136,12 +3136,12 @@ class ItemDrop extends en.Interactive {
                     flag17 = false;
                 }
                 if (flag17) {
-                    dh1.all[i4].out = true;
+                    dh.all[i4].out = true;
                 }
             }
-            for (i5 in 0...dh1.elementsCount) {
-                if (!dh1.all[i5].out) {
-                    var all7: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh1.all[i5];
+            for (i5 in 0...dh.elementsCount) {
+                if (!dh.all[i5].out) {
+                    var all7: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i5];
                     var item12: h2d.col.IPoint = all7.item;
                     var item13: h2d.col.IPoint = item12;
                     var cx10: Int = rpOwner.cx;
@@ -3157,20 +3157,20 @@ class ItemDrop extends en.Interactive {
                     var value15: Float = x6 + 0.5;
                     var y6: Int = item13.y;
                     var value16: Float = y6 + 0.5;
-                    var all8: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh1.all[i5];
+                    var all8: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i5];
                     all8.score += -Math.sqrt((value12 - value15) * (value12 - value15) + (value14 - value16) * (value14 - value16));
                 }
             }
-            for (i6 in 0...dh1.elementsCount) {
-                if (!dh1.all[i6].out) {
-                    var all9: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh1.all[i6];
+            for (i6 in 0...dh.elementsCount) {
+                if (!dh.all[i6].out) {
+                    var all9: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i6];
                     var item14: h2d.col.IPoint = all9.item;
                     var item15: h2d.col.IPoint = item14;
                     var levelMap19: LevelMap = (rpOwner._level == null ? null : rpOwner._level.map);
                     var x7: Int = item15.x;
                     var y7: Int = item15.y;
                     var n11: Int = y7 + 1;
-                    var all10: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh1.all[i6];
+                    var all10: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i6];
                     var score3: Float = all10.score;
                     var flag18: Bool;
                     if (x7 >= 0 && x7 < levelMap19.wid && n11 >= 0 && n11 < levelMap19.hei) {
@@ -3181,16 +3181,16 @@ class ItemDrop extends en.Interactive {
                     all10.score = score3 + (flag18 ? 10.0 : 0.0);
                 }
             }
-            for (i7 in 0...dh1.elementsCount) {
-                if (!dh1.all[i7].out) {
-                    var all11: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh1.all[i7];
+            for (i7 in 0...dh.elementsCount) {
+                if (!dh.all[i7].out) {
+                    var all11: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i7];
                     var item16: h2d.col.IPoint = all11.item;
                     item16;
-                    var all12: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh1.all[i7];
+                    var all12: tool.DecisionHelper.DecisionElement<h2d.col.IPoint> = dh.all[i7];
                     all12.score += Math.random() * 2.0;
                 }
             }
-            pt = dh1.getBest();
+            pt = dh.getBest();
             if (pt != null) {
                 var dir3: Int = ((this : en.inter.ItemDrop).dir * -1 >= 0 ? 1 : -1);
                 if ((this : en.inter.ItemDrop).onDirChange != null && (this : en.inter.ItemDrop).dir != dir3) {

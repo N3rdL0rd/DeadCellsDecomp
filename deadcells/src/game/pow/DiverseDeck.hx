@@ -108,8 +108,8 @@ class DiverseDeckBase extends PassivePower {
             newItem._itemData = dataItem.byId.get(enumParam);
         }
 
-        var itemData = newItem._itemData;
-        (cast this.owner : en.Hero).startCooldownForItem(newItem, itemData.castCD);
+        var r = newItem._itemData;
+        (cast this.owner : en.Hero).startCooldownForItem(newItem, r.castCD);
         var audioTmp = this.owner._level.lAudio;
         var loaderTmp = hxd.Res.get_loader();
         audioTmp.playEvent(loaderTmp.loadCache("sfx/active/card_slaythespire_use.wav", hxd.res.Sound), null, null, null);
@@ -711,15 +711,15 @@ class DiverseDeckJuggernaut extends pow.DiverseDeck.DiverseDeckBase {
             itemData = item._itemData;
         }
         var commonPropsScaledValueCap: Float = cast(itemData.commonProps.scaledValueCap, Float);
-        var commonPropsScaledValueCap2: Float;
+        var scale2: Float;
         if (scale < 0.0) {
-            commonPropsScaledValueCap2 = 0.0;
+            scale2 = 0.0;
         } else if (commonPropsScaledValueCap < scale) {
-            commonPropsScaledValueCap2 = commonPropsScaledValueCap;
+            scale2 = commonPropsScaledValueCap;
         } else {
-            commonPropsScaledValueCap2 = scale;
+            scale2 = scale;
         }
-        return commonPropsScaledValueCap2;
+        return scale2;
     }
 
     public function addBonusLife(amount: Float, duration: Float): Void {
@@ -1067,8 +1067,8 @@ class DiverseDeckWatcher extends pow.DiverseDeck.DiverseDeckBase {
                 return true;
             }
         }
-        var mainSword: tool.Cooldown.Weapon = (cast this.owner : en.Hero).weaponsManager.findItemKindInMain("EvilSword");
-        var findLegCurseSword: tool.Cooldown.Weapon = mainSword == null ? (cast this.owner : en.Hero).weaponsManager.findItemKindInBackpack("EvilSword") : mainSword;
+        var findLegCurseSword2: tool.Cooldown.Weapon = (cast this.owner : en.Hero).weaponsManager.findItemKindInMain("EvilSword");
+        var findLegCurseSword: tool.Cooldown.Weapon = findLegCurseSword2 == null ? (cast this.owner : en.Hero).weaponsManager.findItemKindInBackpack("EvilSword") : findLegCurseSword2;
         if (findLegCurseSword != null && findLegCurseSword.item.hasAffix("TrueEvil")) {
             return true;
         }

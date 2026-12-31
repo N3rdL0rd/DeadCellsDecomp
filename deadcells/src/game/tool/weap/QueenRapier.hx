@@ -30,8 +30,8 @@ class QueenRapier extends tool.Cooldown.Weapon {
         this.currentFxScroller = this.owner._level.scroller;
         var spriteBatch: { function hasNext(): Bool; function next(): HSpriteBatch; } = this.sbGroupQueenRapierFx.getObjects();
         while (spriteBatch.hasNext()) {
-            var spriteBatch1: HSpriteBatch = spriteBatch.next();
-            this.owner._level.scroller.addChildAt(spriteBatch1, Const.DP_FOREGROUND_FX);
+            var spriteBatch: HSpriteBatch = spriteBatch.next();
+            this.owner._level.scroller.addChildAt(spriteBatch, Const.DP_FOREGROUND_FX);
         }
     }
 
@@ -102,10 +102,10 @@ class QueenRapier extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }
@@ -127,9 +127,9 @@ class QueenRapier extends tool.Cooldown.Weapon {
             this.currentFxScroller = lvl.scroller;
             var spriteBatch: { function hasNext(): Bool; function next(): HSpriteBatch; } = this.sbGroupQueenRapierFx.getObjects();
             while (spriteBatch.hasNext()) {
-                var spriteBatch1: HSpriteBatch;
-                spriteBatch1 = spriteBatch.next();
-                this.currentFxScroller.addChildAt(spriteBatch1, Const.DP_FOREGROUND_FX);
+                var spriteBatch2: HSpriteBatch;
+                spriteBatch2 = spriteBatch.next();
+                this.currentFxScroller.addChildAt(spriteBatch2, Const.DP_FOREGROUND_FX);
             }
         }
     }
@@ -343,12 +343,12 @@ class QueenRapier extends tool.Cooldown.Weapon {
         var PI: Float = 3.141592653589793;
         var GRID: Int = 24;
         var spriteBatch: HSpriteBatch = (rpBatch != null ? rpBatch : fx.topAddSb);
-        var dist1: Float = sqrt(dist(x2 - x1, y2 - y1));
+        var dist2: Float = sqrt(dist(x2 - x1, y2 - y1));
         var ang: Float = atan2(y1 - y2, x1 - x2);
         var cx: Float = (x2 + x1) / 2.0;
         var cy: Float = (y2 + y1) / 2.0;
         var buff: Int = 10;
-        var centerDist: Float = dist1 - buff;
+        var centerDist: Float = dist2 - buff;
         var p: HParticle = fx.allocExternal(spriteBatch, fxTile._fxLineWhiteConst[Std.random(fxTile._fxLineWhiteConst.length)], cx, cy, true, null);
         var pT: h2d.Tile = p.t;
         pT.dx = -Std.int(0.5 * pT.width);
@@ -436,26 +436,26 @@ class QueenRapier extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (!e1.isOnScreen) {
+            var e: Entity = e.next();
+            if (!e.isOnScreen) {
                 continue;
             }
             var value21: Float = (x1 - x2) * (x1 - x2) + (y1 - y2) * (y1 - y2);
             if (value21 == 0.0) {
                 pt = { x: x1, y: y1 };
             } else {
-                var value22: Float = (((e1.cx + e1.xr) * 24.0 - x1) * (x2 - x1) + ((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - y1) * (y2 - y1)) / value21;
+                var value22: Float = (((e.cx + e.xr) * 24.0 - x1) * (x2 - x1) + ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - y1) * (y2 - y1)) / value21;
                 var value23: Float = (value22 < 0.0 ? 0.0 : (value22 > 1.0 ? 1.0 : value22));
                 pt = { x: x1 + value23 * (x2 - x1), y: y1 + value23 * (y2 - y1) };
             }
-            var value24: Float = (e1.cx + e1.xr) * 24.0 - pt.x;
-            var value25: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - pt.y;
+            var value24: Float = (e.cx + e.xr) * 24.0 - pt.x;
+            var value25: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5 - pt.y;
             var value26: Float = Math.sqrt(value24 * value24 + value25 * value25);
-            if (e1.radius + cast(this.itemInf.props.width, Float) * 24.0 >= value26) {
+            if (e.radius + cast(this.itemInf.props.width, Float) * 24.0 >= value26) {
                 var n: Int = Std.int(x2 / 24.0);
                 var n2: Int = Std.int(y2 / 24.0);
-                var n3: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                var n4: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                var n3: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var n4: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 var map2: LevelMap = this.owner._level.map;
                 var levelMap: LevelMap;
                 var flag: Bool;
@@ -613,7 +613,7 @@ class QueenRapier extends tool.Cooldown.Weapon {
                     canHitEnnemy = flag3;
                 }
                 if (canHitEnnemy) {
-                    this.queenStrike(e1, pt.x, pt.y, angle);
+                    this.queenStrike(e, pt.x, pt.y, angle);
                 }
             }
         }

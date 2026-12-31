@@ -64,9 +64,9 @@ class EnterRoomMedusa extends GameCinematic {
         }, 500, null);
         this.cm.__add(function(): Void {
         }, 1000, null);
-        for (e1 in bossDoors) {
+        for (e in bossDoors) {
             this.cm.__add(function(): Void {
-        e1.closeAndLock(null);
+        e.closeAndLock(null);
     }, 0, null);
         }
         this.cm.__add(function(): Void {

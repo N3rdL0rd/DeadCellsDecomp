@@ -490,18 +490,18 @@ class DashShield extends tool.weap.BaseShield {
                 }
             }
             var owner4: en.Hero = this.owner;
-            var e1: tool.Team.TeamIterator;
+            var e: tool.Team.TeamIterator;
             if (owner4._team == null) {
-                e1 = null;
+                e = null;
             } else {
                 var team: tool.Team;
                 team = owner4._team;
-                e1 = team.opponentsIterator.reset(team);
+                e = team.opponentsIterator.reset(team);
             }
             var a: tool.atk.AttackData;
-            while (e1.hasNext()) {
+            while (e.hasNext()) {
                 var e2: Entity;
-                e2 = e1.next();
+                e2 = e.next();
                 var e2CanBeHit: Bool;
                 e2CanBeHit = e2.canBeHit();
                 var flag13: Bool;

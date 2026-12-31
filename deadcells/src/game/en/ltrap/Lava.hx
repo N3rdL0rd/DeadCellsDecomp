@@ -108,12 +108,12 @@ class Lava extends en.LevelTrap {
         this.cwid = w;
         this.chei = h;
         var n: Int = this.cx + this.cwid;
-        for (x2 in this.cx...n) {
+        for (x in this.cx...n) {
             var n2: Int;
             n2 = this.cy + this.chei;
-            for (y2 in this.cy...n2) {
+            for (y in this.cy...n2) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                levelMap.addSpot(23, x2, y2);
+                levelMap.addSpot(23, x, y);
             }
         }
     }
@@ -440,7 +440,7 @@ class Lava extends en.LevelTrap {
     }
 
     public override function fixedUpdate(): Void {
-        var e1: en.Hero;
+        var e2: en.Hero;
         var a: tool.atk.AttackData;
         var pollo: pow.PolloPower;
         var r: Float;
@@ -456,23 +456,23 @@ class Lava extends en.LevelTrap {
                         continue;
                     }
                     if (Std.is(e, en.Hero)) {
-                        e1 = (cast e : en.Hero);
+                        e2 = (cast e : en.Hero);
                         a = tool.atk.AttackUtils.createFromMob(this, (30 : Float), null);
                         a.addTag(19);
                         a.addTag(8);
                         a.addTag(7);
                         a.addTag(9);
-                        if (e1.cd.fastCheck.exists(354418688)) {
+                        if (e2.cd.fastCheck.exists(354418688)) {
                             pollo = (cast pr.Level.inlineL41(this._level.entitiesByClass, 40423) : Array<pow.PolloPower>)[0];
                             if (pollo != null) {
                                 tool.atk.AttackUtils.hit(a, pollo);
                             }
                         } else {
-                            tool.atk.AttackUtils.hit(a, e1);
+                            tool.atk.AttackUtils.hit(a, e2);
                         }
                         if (a.isSuccess()) {
-                            e1.cancelMainSkills(null);
-                            e1.stopClimbing();
+                            e2.cancelMainSkills(null);
+                            e2.stopClimbing();
                         }
                     }
                     e.cancelVelocities();
@@ -500,20 +500,20 @@ class Lava extends en.LevelTrap {
                         }
                     } else {
                         if (Std.is(e, en.Hero)) {
-                            e1 = (cast e : en.Hero);
+                            e2 = (cast e : en.Hero);
                         } else {
-                            e1 = (cast e : pow.PolloPower).pHero;
+                            e2 = (cast e : pow.PolloPower).pHero;
                         }
-                        from = new tool.FPoint((e1.cx + e1.xr) * 24.0, (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5);
-                        to = this.getRespawnPoint(e1);
+                        from = new tool.FPoint((e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5);
+                        to = this.getRespawnPoint(e2);
                         if (to != null) {
-                            e1LastStablePt = e1.lastStablePt;
+                            e1LastStablePt = e2.lastStablePt;
                             e1LastStablePt.cx = to.x;
                             e1LastStablePt.cy = to.y;
                         }
-                        e1.respawnOnLastStable(false, 2.0);
-                        this._level.fx.entityTeleport(from.x, from.y, (e1.cx + e1.xr) * 24.0, (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5, 16711680);
-                        this._level.fx.heroRespawnArrival((e1.cx + e1.xr) * 24.0 + e1.dir * 5, (e1.cy + e1.yr) * 24.0, 13796397);
+                        e2.respawnOnLastStable(false, 2.0);
+                        this._level.fx.entityTeleport(from.x, from.y, (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, 16711680);
+                        this._level.fx.heroRespawnArrival((e2.cx + e2.xr) * 24.0 + e2.dir * 5, (e2.cy + e2.yr) * 24.0, 13796397);
                     }
                     var audioRecv = this._level.lAudio;
                     var loader: hxd.res.Loader = hxd.Res.get_loader();

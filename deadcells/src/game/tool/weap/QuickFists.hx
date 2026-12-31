@@ -122,10 +122,10 @@ class QuickFists extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }
@@ -154,7 +154,7 @@ class QuickFists extends tool.Cooldown.Weapon {
         var entitiesToHit: Array<Entity> = ([] : Array<Entity>);
         var typeof: Type.ValueType;
         var rtLimit2: Float;
-        var canHitEntity: ((Entity) -> Bool) = (this_) -> {
+        var canHitEntity: ((Entity) -> Bool) = (e) -> {
         var value: Float;
         var value2: Float;
         var hasColl: Bool;
@@ -188,42 +188,42 @@ class QuickFists extends tool.Cooldown.Weapon {
         var flag10: Bool;
         var n7: Int;
         var owner2: en.Hero = this.owner;
-        if (this_ == null) {
+        if (e == null) {
             value = 99999.0;
         } else {
-            if (this_ == null) {
+            if (e == null) {
                 value2 = 99999.0;
             } else {
-                var value3: Float = owner2.cx + owner2.xr - (this_.cx + this_.xr);
-                var value4: Float = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (this_.cy + this_.yr - 0.020833333333333332 * this_.hei);
+                var value3: Float = owner2.cx + owner2.xr - (e.cx + e.xr);
+                var value4: Float = owner2.cy + owner2.yr - 0.020833333333333332 * owner2.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                 value2 = value3 * value3 + value4 * value4;
             }
             value = Math.sqrt(value2);
         }
         var closeEnough: Bool = value <= cast(range, Float);
-        var canHit: Bool = this_.canBeHitBy(this.owner);
+        var canHit: Bool = e.canBeHitBy(this.owner);
         var owner3: en.Hero = this.owner;
         var rtLimit:Null<Int> = null;
         var rtOwner:Entity = owner3;
-        if (Std.is(this_, en.inter.Door) || Std.is(this_, en.active.EtheralDoorSocle)) {
+        if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
             if (owner3._level == null) {
                 levelMap = null;
             } else {
                 levelMap = owner3._level.map;
             }
-            var this_Cx: Int = this_.cx;
-            var this_Cy: Int = this_.cy;
+            var this_Cx: Int = e.cx;
+            var this_Cy: Int = e.cy;
             hasColl = levelMap.hasColl(this_Cx, this_Cy);
         } else {
             hasColl = false;
         }
         if (hasColl) {
-            sightCheck = owner3.sightCheckCase(this_.cx - 1, this_.cy, (null : Null<Int>)) || owner3.sightCheckCase(this_.cx + 1, this_.cy, (null : Null<Int>));
+            sightCheck = owner3.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || owner3.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
         } else {
             var n8: Int = Std.int((owner3.cx + owner3.xr) * 24.0 / 24.0);
             var n9: Int = Std.int(((owner3.cy + owner3.yr) * 24.0 - owner3.hei * 0.5) / 24.0);
-            var n10: Int = Std.int((this_.cx + this_.xr) * 24.0 / 24.0);
-            var n11: Int = Std.int(((this_.cy + this_.yr) * 24.0 - this_.hei * 0.5) / 24.0);
+            var n10: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+            var n11: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
             if (rtLimit != null) {
                 var n12: Int = n8;
                 var n13: Int = n9;
@@ -553,9 +553,9 @@ class QuickFists extends tool.Cooldown.Weapon {
             opponent = team.opponentsIterator.reset(team);
         }
         while (opponent.hasNext()) {
-            var opponent1: Entity = opponent.next();
-            if (canHitEntity(opponent1)) {
-                entitiesToHit.push(opponent1);
+            var opponent: Entity = opponent.next();
+            if (canHitEntity(opponent)) {
+                entitiesToHit.push(opponent);
             }
         }
         var n13: Null<Int> = 5;

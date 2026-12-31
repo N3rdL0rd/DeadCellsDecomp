@@ -60,8 +60,8 @@ class Worm extends en.Mob {
             anim.stack[anim.stack.length - 1].playDuration = 9.0;
         }
     };
-        atk.dynOnTouchEntity = function(this_: Entity): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(e: Entity): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
     }
 
@@ -162,21 +162,21 @@ class Worm extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (e1 == null) {
+            var e: Entity = e.next();
+            if (e == null) {
                 value5 = 99999.0;
             } else {
-                if (e1 == null) {
+                if (e == null) {
                     value6 = 99999.0;
                 } else {
-                    var value10: Float = g.cx + g.xr - (e1.cx + e1.xr);
-                    var value11: Float = g.cy + g.yr - 0.020833333333333332 * g.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                    var value10: Float = g.cx + g.xr - (e.cx + e.xr);
+                    var value11: Float = g.cy + g.yr - 0.020833333333333332 * g.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     value6 = value10 * value10 + value11 * value11;
                 }
                 value5 = Math.sqrt(value6);
             }
             if (r >= value5) {
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e);
             }
         }
         var radius: Float = inf.radius;

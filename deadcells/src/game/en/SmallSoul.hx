@@ -130,7 +130,7 @@ class SmallSoul extends Entity {
             var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
             var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
             var rad: ((Float) -> Float) = MLib.toRad;
-            var rtParticlePow = Math.pow;
+            var pow = Math.pow;
             var mod: ((Float, Float) -> Float) = MLib.sMod;
             var min: ((Float, Float) -> Float) = MLib.fmin;
             var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -266,12 +266,12 @@ class SmallSoul extends Entity {
                 p.set_lifeS(rnd(0.1, 0.2));
             }
             var scale: Float = 0.5 + (entity.sprScaleX + entity.sprScaleY) * 0.5 * 0.5;
-            var i1: Int = 0;
-            while (i1 < 3) {
-                i1++;
+            var i: Int = 0;
+            while (i < 3) {
+                i++;
                 var ang: Float = rnd(0.0, 6.28);
-                var dist1: Int = 2;
-                p = fx.allocBg(assetFlame, (((entity.spr != null ? entity.spr.x : (entity.cx + entity.xr) * 24.0)) + cos(ang) * dist1), ((entity.spr != null ? entity.spr.y : (entity.cy + entity.yr) * 24.0)) + sin(ang) * dist1, (null : { var __alloc: Int; }));
+                var dist: Int = 2;
+                p = fx.allocBg(assetFlame, (((entity.spr != null ? entity.spr.x : (entity.cx + entity.xr) * 24.0)) + cos(ang) * dist), ((entity.spr != null ? entity.spr.y : (entity.cy + entity.yr) * 24.0)) + sin(ang) * dist, (null : { var __alloc: Int; }));
                 p.colorAnimS(colorCore, colorFlame, rnd(0.3, 0.5));
                 p.setFadeS(rnd(0.5, 0.9), 0.2, 0.8);
                 p.dx = 0.0;

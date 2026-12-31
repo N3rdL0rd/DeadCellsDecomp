@@ -26,8 +26,8 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
         var id = 0;
         var count = this.activeSkills.length;
         while (id < count) {
-            var slot = id++;
-            this.activeSkills[slot] = new tool.hero.HeroActiveSkillsManager.HeroActiveSkill(slot);
+            var id = id++;
+            this.activeSkills[id] = new tool.hero.HeroActiveSkillsManager.HeroActiveSkill(id);
         }
         var passivePowers: Array<PassivePower> = ([] : Array<PassivePower>);
         passivePowers[1] = cast null;
@@ -395,23 +395,23 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 g.onTrigger();
                 if (g.hasReceivedAffix("OilDeploy")) {
                     var grenade:en.Grenade = g;
-                    var get3: Rows.AffixRow = Data.affix.byId.get("OilDeploy");
-                    Bresenham.iterateDisc(g.cx, g.cy, Std.int(cast(get3.props.radius, Float)), (inf, var2) -> {
+                    var inf2: Rows.AffixRow = Data.affix.byId.get("OilDeploy");
+                    Bresenham.iterateDisc(g.cx, g.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
                         if (grenade.sightCheckCase(inf, var2, (null:Null<Int>))) {
-                            grenade._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
+                            grenade._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
                         }
                         return;
                     });
                 }
                 if (g.hasReceivedAffix("PoisonDeploy")) {
                     var grenade:en.Grenade = g;
-                    var get5: Rows.AffixRow = Data.affix.byId.get("PoisonDeploy");
-                    Bresenham.iterateDisc(g.cx, g.cy, Std.int(cast(get5.props.radius, Float)), (inf, var2) -> {
+                    var inf2: Rows.AffixRow = Data.affix.byId.get("PoisonDeploy");
+                    Bresenham.iterateDisc(g.cx, g.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
                         if (grenade.sightCheckCase(inf, var2, (null:Null<Int>))) {
                             var iKind2: pr.Level = grenade._level;
                             var value10: Float = 0.7 + Math.random() * 0.5;
                             var value11: Float = (grenade.brutalityTier + grenade.survivalTier + grenade.tacticTier) / 3.0;
-                            iKind2.addAreaAffectS(inf, var2, value10 * cast(get5.props.aoeDuration, Float), 90, cast(get5.props.duration, Float), Const.scaleHeroValueToTier(get5.props.dps, Std.int(value11)) * grenade.dmgMul, null);
+                            iKind2.addAreaAffectS(inf, var2, value10 * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value11)) * grenade.dmgMul, null);
                         }
                         return;
                     });
@@ -553,7 +553,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 this.activeSkills[id].registerEntity(e, true);
                 this.hero._level.fx.activeDeployed((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0, 11510906);
             } else {
-                var e1: en.inter.DarknessRemover;
+                var e2: en.inter.DarknessRemover;
                 var door: en.inter.door.EtheralDoor;
                 var propsCount: Null<Int>;
                 switch (enumParam4) {
@@ -600,10 +600,10 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         if (value11 == null) {
                             value11 = false;
                         }
-                        e1 = new en.inter.DarknessRemover(this.hero._level, g.cx, g.cy, inf.props.range, value11);
-                        e1.init();
-                        e1.turnOn();
-                        this.hero._level.fx.activeDeployed((e1.cx + e1.xr) * 24.0, (e1.cy + e1.yr) * 24.0, 16777088);
+                        e2 = new en.inter.DarknessRemover(this.hero._level, g.cx, g.cy, inf.props.range, value11);
+                        e2.init();
+                        e2.turnOn();
+                        this.hero._level.fx.activeDeployed((e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0, 16777088);
                     case "Decoy":
                         (new en.mob.Decoy(this.hero, g, i)).init();
                     case "PortableDoor":
@@ -665,15 +665,15 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 var j: Int;
                 var cat: en.mob.S_Cat;
                 var fHardy: en.mob.S_ProtectorMushroom;
-                var e5: en.pet.SpeedRunner;
+                var e4: en.pet.SpeedRunner;
                 switch (infosId) {
                     case "Chicken":
                         e = en.Pet.find(this.hero, i);
                         if (e == null) {
-                            var e1: en.pet.Chicken;
-                            e1 = new en.pet.Chicken(this.hero._level, this.hero.cx + this.hero.dir, this.hero.cy, this.hero, i);
-                            e1.init();
-                            this.hero._level.fx.petSpawn(e1, 14504226);
+                            var e: en.pet.Chicken;
+                            e = new en.pet.Chicken(this.hero._level, this.hero.cx + this.hero.dir, this.hero.cy, this.hero, i);
+                            e.init();
+                            this.hero._level.fx.petSpawn(e, 14504226);
                         } else {
                             e.buff(null);
                         }
@@ -711,9 +711,9 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                         this.hero._level.fx.petSpawn(fHardy, 14504226);
                         wasPet = false;
                     case "SpeedRunner":
-                        e5 = new en.pet.SpeedRunner(this.hero._level, this.hero.cx + this.hero.dir, this.hero.cy, this.hero, i);
-                        e5.init();
-                        this.hero._level.fx.petSpawn(e5, 6895050);
+                        e4 = new en.pet.SpeedRunner(this.hero._level, this.hero.cx + this.hero.dir, this.hero.cy, this.hero, i);
+                        e4.init();
+                        this.hero._level.fx.petSpawn(e4, 6895050);
                     default:
                         throw "No implementation for " + infos.id;
                 }
@@ -729,7 +729,7 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                 var inlineL113: String;
                 var iKind: tool.InventItemKind;
                 var enumParam: String;
-                var e6: pow.PolloPower;
+                var e: pow.PolloPower;
                 var hero: en.Hero;
                 var heroController: tool.Controller.ControllerAccess;
                 var n2: Int;
@@ -848,9 +848,9 @@ class BeheadedActiveSkillsManager extends tool.hero.HeroActiveSkillsManager {
                     case "Pokecharge":
                         new pow.Pokecharge(this.hero, i);
                     case "PolloPower":
-                        e6 = new pow.PolloPower(this.hero._level, this.hero.cx, this.hero.cy);
-                        e6.init();
-                        e6.setInfos(i);
+                        e = new pow.PolloPower(this.hero._level, this.hero.cx, this.hero.cy);
+                        e.init();
+                        e.setInfos(i);
                     case "RichterCross":
                         new pow.RichterCross(this.hero, i);
                     case "SeismicStomp":

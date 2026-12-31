@@ -36,8 +36,8 @@ class FlameThrower extends tool.Cooldown.Weapon {
             this.owner.weaponsManager.onWeaponExecute(this);
         }
     };
-            s.dynOnInterrupt = (this_) -> {
-        this.dynOnInterrupt(s, this_);
+            s.dynOnInterrupt = (r) -> {
+        this.dynOnInterrupt(s, r);
         this.firing = false;
         return;
     };
@@ -152,14 +152,14 @@ class FlameThrower extends tool.Cooldown.Weapon {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var flag2: Bool;
-                if (e1.canBeHitBy(this.owner)) {
+                if (e2.canBeHitBy(this.owner)) {
                     var area: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
                     var flag3: Bool;
-                    if (e1.life > 0 && !e1.destroyed) {
-                        if (e1.useRectHitbox) {
+                    if (e2.life > 0 && !e2.destroyed) {
+                        if (e2.useRectHitbox) {
                             if (area.isCircle) {
                                 var value: Float;
                                 if (area.relativeTo == null) {
@@ -176,15 +176,15 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     value = ((relativeTo3.cx + relativeTo3.xr) * 24.0) + area.x * area.relativeTo.dir;
                                 }
                                 var e1Cx: Int;
-                                e1Cx = e1.cx;
+                                e1Cx = e2.cx;
                                 var e1Xr: Float;
-                                e1Xr = e1.xr;
+                                e1Xr = e2.xr;
                                 var e1Radius: Float;
-                                e1Radius = e1.radius;
+                                e1Radius = e2.radius;
                                 var widPx2: Float;
                                 widPx2 = area.widPx;
                                 var flag4: Bool;
-                                if (value >= (((e1.cx + e1.xr) * 24.0) - e1.radius) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value >= (((e2.cx + e2.xr) * 24.0) - e2.radius) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value2: Float;
                                     if (area.relativeTo == null) {
                                         value2 = area.x;
@@ -200,14 +200,14 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         value2 = ((relativeTo4.cx + relativeTo4.xr) * 24.0) + area.x * area.relativeTo.dir;
                                     }
                                     var e1Cx3: Int;
-                                    e1Cx3 = e1.cx;
+                                    e1Cx3 = e2.cx;
                                     var e1Xr2: Float;
-                                    e1Xr2 = e1.xr;
+                                    e1Xr2 = e2.xr;
                                     var e1Radius2: Float;
-                                    e1Radius2 = e1.radius;
+                                    e1Radius2 = e2.radius;
                                     var widPx3: Float;
                                     widPx3 = area.widPx;
-                                    flag4 = value2 < (((e1.cx + e1.xr) * 24.0) + e1.radius) + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag4 = value2 < (((e2.cx + e2.xr) * 24.0) + e2.radius) + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag4 = false;
                                 }
@@ -242,16 +242,16 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         }
                                     }
                                     var e1Cy: Int;
-                                    e1Cy = e1.cy;
+                                    e1Cy = e2.cy;
                                     var e1Yr: Float;
-                                    e1Yr = e1.yr;
+                                    e1Yr = e2.yr;
                                     var e1Hei: Float;
-                                    e1Hei = e1.hei;
+                                    e1Hei = e2.hei;
                                     var e1Hei2: Float;
-                                    e1Hei2 = e1.hei;
+                                    e1Hei2 = e2.hei;
                                     var widPx4: Float;
                                     widPx4 = area.widPx;
-                                    flag5 = value3 >= ((((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) - e1.hei * 0.5) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag5 = value3 >= ((((e2.cy + e2.yr) * 24.0) - e2.hei * 0.5) - e2.hei * 0.5) - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag5 = false;
                                 }
@@ -287,21 +287,21 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         }
                                     }
                                     var e1Cy3: Int;
-                                    e1Cy3 = e1.cy;
+                                    e1Cy3 = e2.cy;
                                     var e1Cy4: Float;
-                                    e1Cy4 = e1.cy;
+                                    e1Cy4 = e2.cy;
                                     var e1Yr2: Float;
-                                    e1Yr2 = e1.yr;
+                                    e1Yr2 = e2.yr;
                                     var value6: Float;
-                                    value6 = (e1Cy4 + e1.yr) * 24.0;
+                                    value6 = (e1Cy4 + e2.yr) * 24.0;
                                     var e1Hei3: Float;
-                                    e1Hei3 = e1.hei;
+                                    e1Hei3 = e2.hei;
                                     var value7: Float;
-                                    value7 = value6 - e1.hei * 0.5;
+                                    value7 = value6 - e2.hei * 0.5;
                                     var e1Hei4: Float;
-                                    e1Hei4 = e1.hei;
+                                    e1Hei4 = e2.hei;
                                     var value8: Float;
-                                    value8 = value7 + e1.hei * 0.5;
+                                    value8 = value7 + e2.hei * 0.5;
                                     var widPx5: Float;
                                     widPx5 = area.widPx;
                                     flag3 = value4 < value8 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -328,17 +328,17 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     value9 = value10 + area.x * area.relativeTo.dir;
                                 }
                                 var e1Cx5: Int;
-                                e1Cx5 = e1.cx;
+                                e1Cx5 = e2.cx;
                                 var e1Cx6: Float;
-                                e1Cx6 = e1.cx;
+                                e1Cx6 = e2.cx;
                                 var e1Xr3: Float;
-                                e1Xr3 = e1.xr;
+                                e1Xr3 = e2.xr;
                                 var value11: Float;
-                                value11 = (e1Cx6 + e1.xr) * 24.0;
+                                value11 = (e1Cx6 + e2.xr) * 24.0;
                                 var e1Radius3: Float;
-                                e1Radius3 = e1.radius;
+                                e1Radius3 = e2.radius;
                                 var value12: Float;
-                                value12 = value11 - e1.radius;
+                                value12 = value11 - e2.radius;
                                 var widPx6: Float;
                                 widPx6 = area.widPx;
                                 var flag6: Bool;
@@ -362,17 +362,17 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         value13 = value14 + area.x * area.relativeTo.dir;
                                     }
                                     var e1Cx7: Int;
-                                    e1Cx7 = e1.cx;
+                                    e1Cx7 = e2.cx;
                                     var e1Cx8: Float;
-                                    e1Cx8 = e1.cx;
+                                    e1Cx8 = e2.cx;
                                     var e1Xr4: Float;
-                                    e1Xr4 = e1.xr;
+                                    e1Xr4 = e2.xr;
                                     var value15: Float;
-                                    value15 = (e1Cx8 + e1.xr) * 24.0;
+                                    value15 = (e1Cx8 + e2.xr) * 24.0;
                                     var e1Radius4: Float;
-                                    e1Radius4 = e1.radius;
+                                    e1Radius4 = e2.radius;
                                     var value16: Float;
-                                    value16 = value15 + e1.radius;
+                                    value16 = value15 + e2.radius;
                                     var widPx7: Float;
                                     widPx7 = area.widPx;
                                     flag6 = value13 < value16 + area.widPx * 0.5;
@@ -418,21 +418,21 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         }
                                     }
                                     var e1Cy5: Int;
-                                    e1Cy5 = e1.cy;
+                                    e1Cy5 = e2.cy;
                                     var e1Cy6: Float;
-                                    e1Cy6 = e1.cy;
+                                    e1Cy6 = e2.cy;
                                     var e1Yr3: Float;
-                                    e1Yr3 = e1.yr;
+                                    e1Yr3 = e2.yr;
                                     var value20: Float;
-                                    value20 = (e1Cy6 + e1.yr) * 24.0;
+                                    value20 = (e1Cy6 + e2.yr) * 24.0;
                                     var e1Hei5: Float;
-                                    e1Hei5 = e1.hei;
+                                    e1Hei5 = e2.hei;
                                     var value21: Float;
-                                    value21 = value20 - e1.hei * 0.5;
+                                    value21 = value20 - e2.hei * 0.5;
                                     var e1Hei6: Float;
-                                    e1Hei6 = e1.hei;
+                                    e1Hei6 = e2.hei;
                                     var value22: Float;
-                                    value22 = value21 - e1.hei * 0.5;
+                                    value22 = value21 - e2.hei * 0.5;
                                     var heiPx2: Float;
                                     heiPx2 = area.heiPx;
                                     flag7 = value17 >= value22 - area.heiPx * 0.5;
@@ -477,21 +477,21 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         }
                                     }
                                     var e1Cy7: Int;
-                                    e1Cy7 = e1.cy;
+                                    e1Cy7 = e2.cy;
                                     var e1Cy8: Float;
-                                    e1Cy8 = e1.cy;
+                                    e1Cy8 = e2.cy;
                                     var e1Yr4: Float;
-                                    e1Yr4 = e1.yr;
+                                    e1Yr4 = e2.yr;
                                     var value26: Float;
-                                    value26 = (e1Cy8 + e1.yr) * 24.0;
+                                    value26 = (e1Cy8 + e2.yr) * 24.0;
                                     var e1Hei7: Float;
-                                    e1Hei7 = e1.hei;
+                                    e1Hei7 = e2.hei;
                                     var value27: Float;
-                                    value27 = value26 - e1.hei * 0.5;
+                                    value27 = value26 - e2.hei * 0.5;
                                     var e1Hei8: Float;
-                                    e1Hei8 = e1.hei;
+                                    e1Hei8 = e2.hei;
                                     var value28: Float;
-                                    value28 = value27 + e1.hei * 0.5;
+                                    value28 = value27 + e2.hei * 0.5;
                                     var heiPx3: Float;
                                     heiPx3 = area.heiPx;
                                     flag3 = value23 < value28 + area.heiPx * 0.5;
@@ -556,40 +556,40 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     }
                                 }
                                 var e1Cx9: Int;
-                                e1Cx9 = e1.cx;
+                                e1Cx9 = e2.cx;
                                 var e1Cx10: Float;
-                                e1Cx10 = e1.cx;
+                                e1Cx10 = e2.cx;
                                 var e1Xr5: Float;
-                                e1Xr5 = e1.xr;
+                                e1Xr5 = e2.xr;
                                 var value34: Float;
-                                value34 = (e1Cx10 + e1.xr) * 24.0;
+                                value34 = (e1Cx10 + e2.xr) * 24.0;
                                 var e1Cy9: Int;
-                                e1Cy9 = e1.cy;
+                                e1Cy9 = e2.cy;
                                 var e1Cy10: Float;
-                                e1Cy10 = e1.cy;
+                                e1Cy10 = e2.cy;
                                 var e1Yr5: Float;
-                                e1Yr5 = e1.yr;
+                                e1Yr5 = e2.yr;
                                 var value35: Float;
-                                value35 = (e1Cy10 + e1.yr) * 24.0;
+                                value35 = (e1Cy10 + e2.yr) * 24.0;
                                 var e1Hei9: Float;
-                                e1Hei9 = e1.hei;
+                                e1Hei9 = e2.hei;
                                 var value36: Float;
-                                value36 = value35 - e1.hei * 0.5;
+                                value36 = value35 - e2.hei * 0.5;
                                 var widPx8: Float;
                                 widPx8 = area.widPx;
                                 var value37: Float;
                                 value37 = area.widPx / 24.0 * 24.0 * 0.5;
                                 var e1Radius5: Float;
-                                e1Radius5 = e1.radius;
+                                e1Radius5 = e2.radius;
                                 var value38: Float;
-                                value38 = value37 + e1.radius;
+                                value38 = value37 + e2.radius;
                                 var widPx9: Float;
                                 widPx9 = area.widPx;
                                 var value39: Float;
                                 value39 = area.widPx / 24.0;
                                 var e1Radius6: Float;
-                                e1Radius6 = e1.radius;
-                                flag3 = (value29 - value34) * (value29 - value34) + (value31 - value36) * (value31 - value36) <= value38 * (value39 * 24.0 * 0.5 + e1.radius);
+                                e1Radius6 = e2.radius;
+                                flag3 = (value29 - value34) * (value29 - value34) + (value31 - value36) * (value31 - value36) <= value38 * (value39 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value40: Float;
                                 if (area.relativeTo == null) {
@@ -610,21 +610,21 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                     value40 = value41 * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var e1Cx11: Int;
-                                e1Cx11 = e1.cx;
+                                e1Cx11 = e2.cx;
                                 var e1Cx12: Float;
-                                e1Cx12 = e1.cx;
+                                e1Cx12 = e2.cx;
                                 var e1Xr6: Float;
-                                e1Xr6 = e1.xr;
+                                e1Xr6 = e2.xr;
                                 var value42: Float;
-                                value42 = (e1Cx12 + e1.xr) * 24.0;
+                                value42 = (e1Cx12 + e2.xr) * 24.0;
                                 var widPx10: Float;
                                 widPx10 = area.widPx;
                                 var value43: Float;
                                 value43 = value40 - area.widPx * 0.5;
                                 var e1Radius7: Float;
-                                e1Radius7 = e1.radius;
+                                e1Radius7 = e2.radius;
                                 var flag8: Bool;
-                                if (value42 >= value43 - e1.radius * 0.75) {
+                                if (value42 >= value43 - e2.radius * 0.75) {
                                     var value44: Float;
                                     if (area.relativeTo == null) {
                                         value44 = area.x;
@@ -644,20 +644,20 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         value44 = value45 * 24.0 + area.x * area.relativeTo.dir;
                                     }
                                     var e1Cx13: Int;
-                                    e1Cx13 = e1.cx;
+                                    e1Cx13 = e2.cx;
                                     var e1Cx14: Float;
-                                    e1Cx14 = e1.cx;
+                                    e1Cx14 = e2.cx;
                                     var e1Xr7: Float;
-                                    e1Xr7 = e1.xr;
+                                    e1Xr7 = e2.xr;
                                     var value46: Float;
-                                    value46 = e1Cx14 + e1.xr;
+                                    value46 = e1Cx14 + e2.xr;
                                     var widPx11: Float;
                                     widPx11 = area.widPx;
                                     var value47: Float;
                                     value47 = value44 + area.widPx * 0.5;
                                     var e1Radius8: Float;
-                                    e1Radius8 = e1.radius;
-                                    flag8 = value46 * 24.0 < value47 + e1.radius * 0.75;
+                                    e1Radius8 = e2.radius;
+                                    flag8 = value46 * 24.0 < value47 + e2.radius * 0.75;
                                 } else {
                                     flag8 = false;
                                 }
@@ -700,24 +700,24 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         }
                                     }
                                     var e1Cy11: Int;
-                                    e1Cy11 = e1.cy;
+                                    e1Cy11 = e2.cy;
                                     var e1Cy12: Float;
-                                    e1Cy12 = e1.cy;
+                                    e1Cy12 = e2.cy;
                                     var e1Yr6: Float;
-                                    e1Yr6 = e1.yr;
+                                    e1Yr6 = e2.yr;
                                     var value51: Float;
-                                    value51 = (e1Cy12 + e1.yr) * 24.0;
+                                    value51 = (e1Cy12 + e2.yr) * 24.0;
                                     var e1Hei10: Float;
-                                    e1Hei10 = e1.hei;
+                                    e1Hei10 = e2.hei;
                                     var value52: Float;
-                                    value52 = value51 - e1.hei * 0.5;
+                                    value52 = value51 - e2.hei * 0.5;
                                     var heiPx4: Float;
                                     heiPx4 = area.heiPx;
                                     var value53: Float;
                                     value53 = value48 - area.heiPx * 0.5;
                                     var e1Radius9: Float;
-                                    e1Radius9 = e1.radius;
-                                    flag9 = value52 >= value53 - e1.radius * 0.75;
+                                    e1Radius9 = e2.radius;
+                                    flag9 = value52 >= value53 - e2.radius * 0.75;
                                 } else {
                                     flag9 = false;
                                 }
@@ -759,24 +759,24 @@ class FlameThrower extends tool.Cooldown.Weapon {
                                         }
                                     }
                                     var e1Cy13: Int;
-                                    e1Cy13 = e1.cy;
+                                    e1Cy13 = e2.cy;
                                     var e1Cy14: Float;
-                                    e1Cy14 = e1.cy;
+                                    e1Cy14 = e2.cy;
                                     var e1Yr7: Float;
-                                    e1Yr7 = e1.yr;
+                                    e1Yr7 = e2.yr;
                                     var value57: Float;
-                                    value57 = (e1Cy14 + e1.yr) * 24.0;
+                                    value57 = (e1Cy14 + e2.yr) * 24.0;
                                     var e1Hei11: Float;
-                                    e1Hei11 = e1.hei;
+                                    e1Hei11 = e2.hei;
                                     var value58: Float;
-                                    value58 = value57 - e1.hei * 0.5;
+                                    value58 = value57 - e2.hei * 0.5;
                                     var heiPx5: Float;
                                     heiPx5 = area.heiPx;
                                     var value59: Float;
                                     value59 = value54 + area.heiPx * 0.5;
                                     var e1Radius10: Float;
-                                    e1Radius10 = e1.radius;
-                                    flag3 = value58 < value59 + e1.radius * 0.75;
+                                    e1Radius10 = e2.radius;
+                                    flag3 = value58 < value59 + e2.radius * 0.75;
                                 } else {
                                     flag3 = false;
                                 }
@@ -794,16 +794,16 @@ class FlameThrower extends tool.Cooldown.Weapon {
                     var owner11: en.Hero;
                     owner11 = this.owner;
                     var is2: Bool;
-                    is2 = Std.is(e1, en.inter.Door);
+                    is2 = Std.is(e2, en.inter.Door);
                     var flag14: Bool;
-                    if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                    if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag14 = false;
                     } else {
                         var levelMap: LevelMap = (owner11._level == null ? null : owner11._level.map);
                         var e1Cx15: Int;
-                        e1Cx15 = e1.cx;
+                        e1Cx15 = e2.cx;
                         var e1Cy15: Int;
-                        e1Cy15 = e1.cy;
+                        e1Cy15 = e2.cy;
                         if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
                             var wid4: Int;
                             wid4 = levelMap.wid;
@@ -815,12 +815,12 @@ class FlameThrower extends tool.Cooldown.Weapon {
                     var flag15: Bool;
                     if (flag14) {
                         var e1Cx16: Int;
-                        e1Cx16 = e1.cx;
+                        e1Cx16 = e2.cx;
                         var n4: Int;
-                        n4 = e1.cx - 1;
+                        n4 = e2.cx - 1;
                         var e1Cy16: Int;
-                        e1Cy16 = e1.cy;
-                        flag15 = owner11.sightCheckCase(n4, e1.cy, (null : Null<Int>)) || owner11.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                        e1Cy16 = e2.cy;
+                        flag15 = owner11.sightCheckCase(n4, e2.cy, (null : Null<Int>)) || owner11.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                     } else {
                         var cx16: Int;
                         cx16 = owner11.cx;
@@ -843,25 +843,25 @@ class FlameThrower extends tool.Cooldown.Weapon {
                         var n7: Int;
                         n7 = Std.int((value60 - owner11.hei * 0.5) / 24.0);
                         var e1Cx17: Int;
-                        e1Cx17 = e1.cx;
+                        e1Cx17 = e2.cx;
                         var e1Cx18: Float;
-                        e1Cx18 = e1.cx;
+                        e1Cx18 = e2.cx;
                         var e1Xr8: Float;
-                        e1Xr8 = e1.xr;
+                        e1Xr8 = e2.xr;
                         var n8: Int;
-                        n8 = Std.int((e1Cx18 + e1.xr) * 24.0 / 24.0);
+                        n8 = Std.int((e1Cx18 + e2.xr) * 24.0 / 24.0);
                         var e1Cy17: Int;
-                        e1Cy17 = e1.cy;
+                        e1Cy17 = e2.cy;
                         var e1Cy18: Float;
-                        e1Cy18 = e1.cy;
+                        e1Cy18 = e2.cy;
                         var e1Yr8: Float;
-                        e1Yr8 = e1.yr;
+                        e1Yr8 = e2.yr;
                         var value61: Float;
-                        value61 = (e1Cy18 + e1.yr) * 24.0;
+                        value61 = (e1Cy18 + e2.yr) * 24.0;
                         var e1Hei12: Float;
-                        e1Hei12 = e1.hei;
+                        e1Hei12 = e2.hei;
                         var n9: Int;
-                        n9 = Std.int((value61 - e1.hei * 0.5) / 24.0);
+                        n9 = Std.int((value61 - e2.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
                             var n10: Int;
                             n10 = n6;
@@ -1457,13 +1457,13 @@ class FlameThrower extends tool.Cooldown.Weapon {
                     }
                     if (!flag15) {
                         var level2: pr.Level;
-                        level2 = e1._level;
+                        level2 = e2._level;
                         var map2: LevelMap;
-                        map2 = e1._level.map;
+                        map2 = e2._level.map;
                         var e1Cx19: Int;
-                        e1Cx19 = e1.cx;
+                        e1Cx19 = e2.cx;
                         var e1Cy19: Int;
-                        e1Cy19 = e1.cy;
+                        e1Cy19 = e2.cy;
                         var flag32: Bool;
                         if (e1Cx19 >= 0 && e1Cx19 < map2.wid && e1Cy19 >= 0 && e1Cy19 < map2.hei) {
                             var wid15: Int;
@@ -1482,7 +1482,7 @@ class FlameThrower extends tool.Cooldown.Weapon {
                 if (flag13) {
                     continue;
                 }
-                this.hitFromWeapon(e1);
+                this.hitFromWeapon(e2);
             }
         }
         if (!this.owner.cd._hasSetF(1289748480, 0.03 * this.owner.cd.baseFps, false)) {

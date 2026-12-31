@@ -153,17 +153,17 @@ class WormZombie extends en.Mob {
             atk.dynOnChargeComplete = function(): Void {
                 this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
             };
-            atk.dynOnTouchEntity = function(this_): Void {
-                tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+            atk.dynOnTouchEntity = function(e): Void {
+                tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
             };
         }
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("hurl");
-        if (inf1 != null) {
-            var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("hurl");
+        if (inf2 != null) {
+            var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
             var range: Int = Std.int(cast 11);
-            atk1.addFrontRect(range, 3.0, inf1.props.distance, null, null);
-            atk1.addAboveRect(range, 8.0, cast 2, true);
-            atk1.canUse = () -> {
+            atk.addFrontRect(range, 3.0, inf2.props.distance, null, null);
+            atk.addAboveRect(range, 8.0, cast 2, true);
+            atk.canUse = () -> {
         var levelMap: LevelMap;
         var cx3: Int;
         var cy2: Int;
@@ -182,25 +182,25 @@ class WormZombie extends en.Mob {
         } else {
             dir2 = false;
         }
-        return dir2 && this.countChildren() < cast(inf1.props.max, Int);
+        return dir2 && this.countChildren() < cast(inf2.props.max, Int);
     };
-            atk1.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
+            atk.dynOnChargeStart = () -> {
+        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
-        atk1.playChargeSfx(null, null);
+        atk.playChargeSfx(null, null);
         return;
     };
-            atk1.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+            atk.dynOnAttackAnim = () -> {
+        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null);
+        atk.playReleaseSfx(null, null);
         return;
     };
-            atk1.dynOnCharging = function(_arg: Float) {
+            atk.dynOnCharging = function(_arg: Float) {
         var owner = this.aTarget;
         var dir2: Int = (((this.cx + this.xr) * 24.0 > (owner.cx + owner.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != dir2) {
@@ -208,7 +208,7 @@ class WormZombie extends en.Mob {
         }
         @:bypassAccessor this.dir = dir2;
     };
-            atk1.dynOnExecute = (inf) -> {
+            atk.dynOnExecute = (inf) -> {
         var g: en.gr.EnemyGrenadeWorm = new en.gr.EnemyGrenadeWorm(this, null);
         g.init();
         g.cancelVelocities();
@@ -257,14 +257,14 @@ class WormZombie extends en.Mob {
             } else {
                 dir = ((hero3.cx + hero3.xr) * 24.0 < (g.cx + g.xr : Float) * 24.0 ? -1 : 1);
             }
-            pr.Game.ME.hero.bump(dir * cast(inf1.props.bump, Float), -0.1, null);
-            worm.bump(-dir * cast(inf1.props.bump, Float), -0.1, null);
+            pr.Game.ME.hero.bump(dir * cast(inf2.props.bump, Float), -0.1, null);
+            worm.bump(-dir * cast(inf2.props.bump, Float), -0.1, null);
         }
         return;
         };
         return;
     };
-            atk1.dynNeedFacing = function(): Bool {
+            atk.dynNeedFacing = function(): Bool {
         var value7: Float;
         var value8: Float = this.aTarget.cy - this.cy;
         if ((value8 < 0.0 ? -value8 : value8) >= 2.0) {

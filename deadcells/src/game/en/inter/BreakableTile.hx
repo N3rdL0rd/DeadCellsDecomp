@@ -342,24 +342,24 @@ class BreakableTile extends en.Interactive {
         if (flag2 == null) {
             flag2 = false;
         }
-        var e1: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, flag2, true);
-        e1.init();
-        e1.xr = 0.5;
-        e1.yr = 0.5;
+        var e2: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, flag2, true);
+        e2.init();
+        e2.xr = 0.5;
+        e2.yr = 0.5;
         var n2: Int = this.lastHitDir * 2;
         var value2: Float = Math.random() * 0.4;
-        e1.bump(n2 + (-0.2 + value2), -0.2 + Math.random() * 0.4, null);
+        e2.bump(n2 + (-0.2 + value2), -0.2 + Math.random() * 0.4, null);
         var flag3: Null<Bool> = true;
         if (flag3 == null) {
             flag3 = false;
         }
-        var e11: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, flag3, true);
-        e11.init();
-        e11.xr = 0.25;
-        e11.yr = 1.0;
+        var e3: en.GroundPart = new en.GroundPart(this._level, this.cx, this.cy, a.source, flag3, true);
+        e3.init();
+        e3.xr = 0.25;
+        e3.yr = 1.0;
         var n3: Int = this.lastHitDir * 2;
         var value3: Float = Math.random() * 0.4;
-        e11.bump(n3 + (-0.2 + value3), -0.2 + Math.random() * 0.4, null);
+        e3.bump(n3 + (-0.2 + value3), -0.2 + Math.random() * 0.4, null);
         var flag4: Null<Bool> = true;
         if (flag4 == null) {
             flag4 = false;
@@ -609,14 +609,14 @@ class BreakableTile extends en.Interactive {
     public function destroyBreakableAbove(_source: Entity): Void {
         var attackedSecond: Bool = false;
         var waitingThirdToAttack: Entity = null;
-        var attackTile: ((Entity) -> Void) = (tile: Entity) -> {
-            (cast tile : en.inter.BreakableTile).shouldKillSurroundingBlocks = false;
+        var attackTile: ((Entity) -> Void) = (tileToBreak: Entity) -> {
+            (cast tileToBreak : en.inter.BreakableTile).shouldKillSurroundingBlocks = false;
             if (_source != null && _source._team == this._level.teamMob && Std.is(_source, en.Mob)) {
-                tool.atk.AttackUtils.createFromMobAndHit(_source, 1, Std.int((_source.brutalityTier + _source.survivalTier + _source.tacticTier) / 3.0), tile);
+                tool.atk.AttackUtils.createFromMobAndHit(_source, 1, Std.int((_source.brutalityTier + _source.survivalTier + _source.tacticTier) / 3.0), tileToBreak);
             } else {
                 var hero: en.Hero = this._level.game.hero;
                 var tier: Float = (hero.brutalityTier + hero.survivalTier + hero.tacticTier) / 3.0;
-                tool.atk.AttackUtils.createFromHeroAndHit(this._level.game.hero, 1, Std.int(tier), tile);
+                tool.atk.AttackUtils.createFromHeroAndHit(this._level.game.hero, 1, Std.int(tier), tileToBreak);
             }
             return;
         };

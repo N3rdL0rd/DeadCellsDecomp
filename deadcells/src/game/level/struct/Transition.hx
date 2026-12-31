@@ -10,8 +10,8 @@ import level.struct.T_Bank;
 import libs.Rand;
 
 class Transition extends level.LevelStruct {
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public function get_bankChance(): Float {
@@ -193,8 +193,8 @@ class Transition extends level.LevelStruct {
         }
         var seenALevelFromNextDepth: Bool = false;
         var nextLevel: { var gates: Int; var level: String; } = null;
-        for (nextLevel_it in this.lInfos.nextLevels) {
-            nextLevel = nextLevel_it;
+        for (nextLevel2 in this.lInfos.nextLevels) {
+            nextLevel = nextLevel2;
             dataLevel = Data.level;
             all = dataLevel.all;
             for (lvl in (cast (cast (dataLevel.all)) : Array<Rows.LevelRow2>)) {

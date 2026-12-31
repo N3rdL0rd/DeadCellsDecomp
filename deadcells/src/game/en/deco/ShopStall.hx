@@ -33,7 +33,7 @@ class ShopStall extends en.Deco {
     }
 
     public override function initGfx(): Void {
-        var str: String;
+        var tname: String;
         var lightDat: Array<{ var c: Int; var x: Int; var y: Int; }>;
         var el: tool.EntityLight;
         var n: Int;
@@ -43,17 +43,17 @@ class ShopStall extends en.Deco {
             case Mini:
                 throw "Should not happen";
             case Actives:
-                str = "secretShop";
+                tname = "secretShop";
             case Heals:
-                str = "secretShopHealBack";
+                tname = "secretShopHealBack";
             case Weapons:
-                str = "secretShopWeapon";
+                tname = "secretShopWeapon";
             case Talismans:
-                str = "secretShopWeapon";
+                tname = "secretShopWeapon";
         }
         var slib: SpriteLib = Assets.common;
-        var norm: h3d.mat.Texture = Assets.common.getNormalMapFromGroup(str);
-        super.initSprite(slib, str, 0.5, 1.0, Const.DP_ROOM_BACK_DECO, true, 0.75, norm);
+        var norm: h3d.mat.Texture = Assets.common.getNormalMapFromGroup(tname);
+        super.initSprite(slib, tname, 0.5, 1.0, Const.DP_ROOM_BACK_DECO, true, 0.75, norm);
         if (this.type == MerchantType.Heals) {
             this._level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         } else {

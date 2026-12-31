@@ -1504,10 +1504,10 @@ class CollectorPanel extends Process {
         switch (iGroup) {
             case 0, 1, 2, 3, 4, 5, 6, 7:
                 if (pr.Game.ME.data.cgData == null || !pr.Game.ME.data.cgData.itemIsLocked(i.id)) {
-                    var i1: tool.InventItem;
-                    i1 = this.makeItem(k);
+                    var i: tool.InventItem;
+                    i = this.makeItem(k);
                     var ei: en.inter.ItemDrop;
-                    ei = new en.inter.ItemDrop(pr.Game.ME.curLevel, this.collectorNpc.cx, this.collectorNpc.cy, i1, true, false);
+                    ei = new en.inter.ItemDrop(pr.Game.ME.curLevel, this.collectorNpc.cx, this.collectorNpc.cy, i, true, false);
                     ei.init();
                     ei.dx = (0.15 + 0.1 * this.get_itemPops()) * ((this.get_itemPops() : Int) % 2 == 0 ? 1 : -1);
                     ei.dy = -0.45;
@@ -1533,15 +1533,15 @@ class CollectorPanel extends Process {
         var c1: Int = 7490464;
         var pad: Int = Std.int(this.get_pixelScale() * 10.0);
         var n: Int = 150;
-        var finalizeBorder: ((HParticle) -> Void) = function(particle: HParticle): Void {
-            particle.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
-            particle.colorAnimS(c0, c1, (0.3 + Math.random() * 0.5 : Float));
-            particle.alphaFlicker = 0.5;
-            particle.frictX = particle.frictY = 0.96 + (Math.random() * 0.020000000000000018 : Float);
-            particle.scaleX = this.get_pixelScale() * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-            particle.scaleY = this.get_pixelScale() * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-            particle.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-            particle.set_lifeS(0.3 + Math.random() * 0.2);
+        var finalizeBorder: ((HParticle) -> Void) = function(p: HParticle): Void {
+            p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
+            p.colorAnimS(c0, c1, (0.3 + Math.random() * 0.5 : Float));
+            p.alphaFlicker = 0.5;
+            p.frictX = p.frictY = 0.96 + (Math.random() * 0.020000000000000018 : Float);
+            p.scaleX = this.get_pixelScale() * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            p.scaleY = this.get_pixelScale() * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
+            p.set_lifeS(0.3 + Math.random() * 0.2);
         };
         var p: HParticle;
         for (i in 0...n) {
@@ -1816,31 +1816,31 @@ class CollectorPanel extends Process {
         }
         pad = 10.0 * this.get_pixelScale();
         n = 150;
-        var finalizeBorder: ((HParticle) -> Void) = function(particle: HParticle): Void {
-            particle.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
+        var finalizeBorder: ((HParticle) -> Void) = function(p: HParticle): Void {
+            p.setFadeS(0.7 + Math.random() * 0.30000000000000004, 0.0, 0.2 + Math.random() * 0.09999999999999998);
             var value6: Float = 0.3 + Math.random() * 0.5;
-            particle.colorAnimS(c0, c1, value6);
-            particle.alphaFlicker = 0.5;
-            particle.frictX = particle.frictY = 0.96 + Math.random() * 0.020000000000000018;
-            particle.scaleX = this.get_pixelScale() * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-            particle.scaleY = this.get_pixelScale() * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
-            particle.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
-            particle.set_lifeS(0.3 + Math.random() * 0.2);
+            p.colorAnimS(c0, c1, value6);
+            p.alphaFlicker = 0.5;
+            p.frictX = p.frictY = 0.96 + Math.random() * 0.020000000000000018;
+            p.scaleX = this.get_pixelScale() * ((1.5 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            p.scaleY = this.get_pixelScale() * ((1.0 + Math.random() * 0.5) * (Std.random(2) * 2 - 1));
+            p.scaleMul = 0.94 + Math.random() * 0.030000000000000027;
+            p.set_lifeS(0.3 + Math.random() * 0.2);
         };
-        for (i1 in 0...n) {
+        for (i in 0...n) {
             var fxTile3: tool.FxTileCache.FxTile;
             fxTile3 = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
-            p = this.fxPool.alloc(this.fxSb, fxTile3, r.x + r.wid - pad - (r.wid - pad * 2.0) * i1 / (n - 1), r.y, (null : { var __alloc: Int; }), null);
+            p = this.fxPool.alloc(this.fxSb, fxTile3, r.x + r.wid - pad - (r.wid - pad * 2.0) * i / (n - 1), r.y, (null : { var __alloc: Int; }), null);
             finalizeBorder(p);
             var value7: Float;
-            value7 = d * i1 / n;
+            value7 = d * i / n;
             p.set_delayS(value7);
             var fxTile2: tool.FxTileCache.FxTile;
             fxTile2 = new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxLineWhite", (null : ((Int) -> Int)), null));
-            p = this.fxPool.alloc(this.fxSb, fxTile2, r.x + r.wid - pad - (r.wid - pad * 2.0) * i1 / (n - 1), r.y + r.hei, (null : { var __alloc: Int; }), null);
+            p = this.fxPool.alloc(this.fxSb, fxTile2, r.x + r.wid - pad - (r.wid - pad * 2.0) * i / (n - 1), r.y + r.hei, (null : { var __alloc: Int; }), null);
             finalizeBorder(p);
             var value8: Float;
-            value8 = d * i1 / n;
+            value8 = d * i / n;
             p.set_delayS(value8);
         }
         n = 5;

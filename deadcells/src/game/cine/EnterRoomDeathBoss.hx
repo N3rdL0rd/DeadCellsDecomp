@@ -135,12 +135,12 @@ class EnterRoomDeathBoss extends GameCinematic {
         pr.Game.ME.curLevel.viewport.goTo(moveDestX * 24, moveDestY * 24, null);
     }, 0, null);
             if (bossDoors.length > 0) {
-                for (e2 in bossDoors) {
+                for (e in bossDoors) {
                     this.cm.__add(function(): Void {
-        e2.closeAndLock(function() {
-        if (e2.isMain) {
+        e.closeAndLock(function() {
+        if (e.isMain) {
             pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-            hero.lookAt(e2);
+            hero.lookAt(e);
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
         }
     });
@@ -262,9 +262,9 @@ class EnterRoomDeathBoss extends GameCinematic {
             }
             this.cm.__add(function(): Void {
         }, 1500, null);
-            for (e1 in forceFields) {
+            for (e in forceFields) {
                 this.cm.__add(function(): Void {
-        e1.close(null);
+        e.close(null);
     }, 0, null);
             }
             this.cm.__add(function(): Void {

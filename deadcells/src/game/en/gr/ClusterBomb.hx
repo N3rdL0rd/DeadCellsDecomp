@@ -44,7 +44,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e11: Entity = e.next();
+            var e: Entity = e.next();
             var item4: tool.InventItem = this.item;
             if (item4._itemData == null) {
                 var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -85,7 +85,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             } else {
                 prct = cast 1;
             }
-            var ratio: Float = super.getIntensityFromDist(e11, explosionRange * cast(prct, Float));
+            var ratio: Float = super.getIntensityFromDist(e, explosionRange * cast(prct, Float));
             var item12: tool.InventItem = this.item;
             if (item12._itemData == null) {
                 var dataItem3: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -161,7 +161,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             }
         }
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroGrenade(this, propsPower3 * ratio);
-            tool.atk.AttackUtils.hit(atk, e11);
+            tool.atk.AttackUtils.hit(atk, e);
             var item6: tool.InventItem = this.item;
             if (item6._itemData == null) {
                 var dataItem4: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -197,7 +197,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             }
             atk.breachBonus = cast(item6._itemData.props.bonus, Float);
             if (atk.isSuccess()) {
-                e11.bump(0.1 * (e11 == null ? this.dir : (((e11.cx : Float) + e11.xr) * 24.0 < ((this.cx : Float) + this.xr : Float) * 24.0 ? -1 : 1)) * ratio, ratio * -0.05, null);
+                e.bump(0.1 * (e == null ? this.dir : (((e.cx : Float) + e.xr) * 24.0 < ((this.cx : Float) + this.xr : Float) * 24.0 ? -1 : 1)) * ratio, ratio * -0.05, null);
             }
         }
         var item13: tool.InventItem = this.item;
@@ -520,9 +520,9 @@ class ClusterBomb extends en.gr.GrenadeSkill {
                 item9._itemData = dataItem11.byId.get(itemKey);
             }
             var propsCastTime2: Float = cast(propsCastTime, Float);
-            var e1: en.gr.ClusterBombSub = new en.gr.ClusterBombSub(downcast, item17, propsCastTime2 + value9 / ((cast(item9._itemData.props.count, Int) : Int) - 1));
-            e1.init();
-            e1.setPosPixel(((this.cx : Float) + this.xr : Float) * 24.0, ((this.cy : Float) + this.yr) * 24.0 - 1.0);
+            var e: en.gr.ClusterBombSub = new en.gr.ClusterBombSub(downcast, item17, propsCastTime2 + value9 / ((cast(item9._itemData.props.count, Int) : Int) - 1));
+            e.init();
+            e.setPosPixel(((this.cx : Float) + this.xr : Float) * 24.0, ((this.cy : Float) + this.yr) * 24.0 - 1.0);
             var throwPow2: Float = cast(throwPow, Float);
             var throwPow3: Float = cast(throwPow, Float);
             var value10: Float = i;
@@ -562,10 +562,10 @@ class ClusterBomb extends en.gr.GrenadeSkill {
             }
             props = item10._itemData.props;
             count = props.count;
-            e1.throwFree(-throwPow2 * 0.5 + throwPow3 * value10 / ((cast(props.count, Int) : Int) - 1) + Math.random() * 0.1 * (Std.random(2) * 2 - 1), -(0.4 + Math.random() * 0.29999999999999993));
+            e.throwFree(-throwPow2 * 0.5 + throwPow3 * value10 / ((cast(props.count, Int) : Int) - 1) + Math.random() * 0.1 * (Std.random(2) * 2 - 1), -(0.4 + Math.random() * 0.29999999999999993));
             item11 = this.item;
             if (this.item.hasAffix("Echo")) {
-                e1.onExplode = () -> {
+                e.onExplode = () -> {
         var parent: en.Hero = (cast this.parent : en.Hero);
         var item2: tool.InventItem = this.item;
         var item3: tool.InventItem = this.item;
@@ -603,7 +603,7 @@ class ClusterBomb extends en.gr.GrenadeSkill {
         }
         var echoGr: en.gr.ClusterBombSub = new en.gr.ClusterBombSub(parent, item2, cast(item3._itemData.props.duration, Float));
         echoGr.init();
-        echoGr.setPosPixel((e1.cx + e1.xr) * 24.0, (e1.cy + e1.yr) * 24.0);
+        echoGr.setPosPixel((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0);
         echoGr.throwFree(0.0, -(0.4 + Math.random() * 0.29999999999999993));
         return;
     };

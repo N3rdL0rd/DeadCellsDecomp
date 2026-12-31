@@ -455,31 +455,31 @@ class HiddenGroundBlock extends en.Interactive {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var value: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
-                    value2 = this.cx + this.xr - (e1.cx + e1.xr);
+                    value2 = this.cx + this.xr - (e2.cx + e2.xr);
                     var value3: Float;
-                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
                     value = value2 * value2 + value3 * value3;
                 }
                 if (max * max >= value) {
                     var value4: Float;
-                    if (e1 == null) {
+                    if (e2 == null) {
                         value4 = 99999.0;
                     } else {
                         var value5: Float;
-                        if (e1 == null) {
+                        if (e2 == null) {
                             value5 = 99999.0;
                         } else {
                             var value6: Float;
-                            value6 = this.cx + this.xr - (e1.cx + e1.xr);
+                            value6 = this.cx + this.xr - (e2.cx + e2.xr);
                             var value7: Float;
-                            value7 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                            value7 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
                             value5 = value6 * value6 + value7 * value7;
                         }
                         value4 = Math.sqrt(value5);

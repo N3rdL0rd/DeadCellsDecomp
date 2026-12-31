@@ -77,8 +77,8 @@ class Console extends h2d.Console {
         this.log("Current flags:", null);
         var k: { function hasNext(): Bool; function next(): String; } = this.flags.keys();
         while (k.hasNext()) {
-            var k1: String = k.next();
-            this.log("  " + k1, null);
+            var k: String = k.next();
+            this.log("  " + k, null);
         }
     });
         super.addCommand("inv", "Print inventory", ([] : Array<{ @:optional var name: String; @:optional var opt: Null<Bool>; @:optional var t: h2d.Console.ConsoleArg; }>), function() {
@@ -265,9 +265,9 @@ class Console extends h2d.Console {
         }
     }
 
-    public override function log(text: String, ?color: Int): Void {
+    public override function log(logText: String, ?color: Int): Void {
 #if deadcells_debug_console
-        super.log(text, color);
+        super.log(logText, color);
 #end
     }
 
@@ -559,15 +559,15 @@ class Console extends h2d.Console {
                 }
             }
             var maxLife: Int = 100;
-            var testTiers = function(brut: Int, best: Int, mid: Int): Void {
-                this.log('T.$brut.$best.$mid (ups=${(brut + best + mid - 3)})', null);
-                var str: String = "> B: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, brut, best, mid) + Const.scaleHeroLifeToTier(maxLife, null, brut, mid, best)) * 0.5) + " HP";
+            var testTiers = function(best2: Int, mid2: Int, low: Int): Void {
+                this.log('T.$best2.$mid2.$low (ups=${(best2 + mid2 + low - 3)})', null);
+                var str: String = "> B: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, best2, mid2, low) + Const.scaleHeroLifeToTier(maxLife, null, best2, low, mid2)) * 0.5) + " HP";
                 var color2: Int = (cast Data.tier.byId.get("Brutality") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
                 this.log(str, color2);
-                var str2: String = "> T: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, best, brut, mid) + Const.scaleHeroLifeToTier(maxLife, null, mid, brut, best)) * 0.5) + " HP";
+                var str2: String = "> T: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, mid2, best2, low) + Const.scaleHeroLifeToTier(maxLife, null, low, best2, mid2)) * 0.5) + " HP";
                 var color3: Int = (cast Data.tier.byId.get("Tactic") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
                 this.log(str2, color3);
-                var value6: String = "> S: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, best, mid, brut) + Const.scaleHeroLifeToTier(maxLife, null, mid, best, brut)) * 0.5) + " HP";
+                var value6: String = "> S: avg~" + (Std.int(Const.scaleHeroLifeToTier(maxLife, null, mid2, low, best2) + Const.scaleHeroLifeToTier(maxLife, null, low, mid2, best2)) * 0.5) + " HP";
                 var color4: Int = (cast Data.tier.byId.get("Survival") : { var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).color;
                 this.log(value6, color4);
             };

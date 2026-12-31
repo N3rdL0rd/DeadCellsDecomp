@@ -60,9 +60,9 @@ class GameCinematic extends Process {
                 }
                 e.interruptSkills();
             }
-            for (e1 in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 1428) : Array<en.Bullet>)) {
-                if (e1.destroyOnCinematic) {
-                    e1.destroy();
+            for (e in (cast pr.Level.inlineL41(pr.Game.ME.curLevel.entitiesByClass, 1428) : Array<en.Bullet>)) {
+                if (e.destroyOnCinematic) {
+                    e.destroy();
                 }
             }
         }
@@ -233,9 +233,9 @@ class GameCinematic extends Process {
         var _tween: Tween = tw2.create_(function(): Dynamic { return v; },function(_setV: Dynamic): Void { v = cast(_setV, Float); },cast 0,1.0, null,totalDurationS * 1000.0);
         var cb2: (Void -> Void) = () -> cb(0.0);
         var cb3: (Void -> Void) = () -> cb(1.0);
-        _tween.start(cb2).updateT(function(value: Float): Void {
+        _tween.start(cb2).updateT(function(ratio: Float): Void {
             if (pr.Game.ME.framesToSec(pr.Game.ME.ftime) - last[0] >= freqS) {
-                cb(value);
+                cb(ratio);
                 last[0] = pr.Game.ME.framesToSec(pr.Game.ME.ftime);
             }
         }).end(cb3);
@@ -320,8 +320,8 @@ class GameCinematic extends Process {
     }
 
     public function walkUntil(e: Entity, px: Float, dir: Null<Int>, spd: Float, walking: Bool, timeLimitS: Float = 2.0, onEnd: (Void -> Void)): Void {
-        var px1: Int = Std.int(px);
-        var dir3: Int = ((px1 > (e.cx + e.xr) * 24.0 ? 1 : -1) >= 0 ? 1 : -1);
+        var px2: Int = Std.int(px);
+        var dir3: Int = ((px2 > (e.cx + e.xr) * 24.0 ? 1 : -1) >= 0 ? 1 : -1);
         if (e.onDirChange != null && e.dir != dir3) {
             e.onDirChange(dir3);
         }
@@ -329,23 +329,23 @@ class GameCinematic extends Process {
         var bytes: hl.Bytes = new hl.Bytes(8);
         bytes.setF64(0 << 3, 0.0);
         var frames: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes, 1);
-        super.createChildProcess(function(proc: Process): Void {
-            if ((e.dir > 0 && (e.cx + e.xr) * 24.0 >= px1) || (e.dir < 0 && px1 >= (e.cx + e.xr) * 24.0)) {
-                proc.destroyed = true;
+        super.createChildProcess(function(p: Process): Void {
+            if ((e.dir > 0 && (e.cx + e.xr) * 24.0 >= px2) || (e.dir < 0 && px2 >= (e.cx + e.xr) * 24.0)) {
+                p.destroyed = true;
                 return;
             }
             frames[0] += pr.Game.ME.tmod;
             if (frames[0] >= 60.0 * timeLimitS) {
-                proc.destroyed = true;
+                p.destroyed = true;
                 return;
             }
             if (walking) {
                 e.cd._setF(222298112, 3.0, false);
             }
             e.dx = e.dir * spd * (0.85 + 0.15 * Math.sin(pr.Game.ME.ftime * 0.25));
-        }, function(proc: Process): Void {
-            var cx: Int = Std.int(px1 / 24);
-            var xr: Float = (px1 - cx * 24) / 24.0;
+        }, function(p: Process): Void {
+            var cx: Int = Std.int(px2 / 24);
+            var xr: Float = (px2 - cx * 24) / 24.0;
             e.setPosCase(cx, e.cy, xr, e.yr);
             e.dx = 0.0;
             if (dir == null || e.dir == dir) {

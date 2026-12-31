@@ -242,8 +242,8 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
         }
         var searchWp: String = item3._itemData.commonProps.item;
         var weapon: tool.Cooldown.Weapon = null;
-        for (weapon_it in this.owner.weaponsManager.mainWeapons) {
-            weapon = weapon_it;
+        for (weapon2 in this.owner.weaponsManager.mainWeapons) {
+            weapon = weapon2;
             if (weapon != null) {
                 var wInfosItem: String;
                 wInfosItem = weapon.wInfos.item;
@@ -337,10 +337,10 @@ class SnakeSwordSwap extends tool.Cooldown.Weapon {
             return false;
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }

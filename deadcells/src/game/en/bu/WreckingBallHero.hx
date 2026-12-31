@@ -122,9 +122,9 @@ class WreckingBallHero extends en.Bullet {
                 var sdy: Float = -(3.0 + Math.random() * 2.0);
                 var sdr: Float = (this.dir * (0.5 + Math.random() * 0.19999999999999996) : Float);
         var t: Float = 60.0 * (0.4 + Math.random() * 0.19999999999999996);
-        this._level.game.createChildProcess(function(process: Process): Void {
+        this._level.game.createChildProcess(function(p: Process): Void {
             if (s.destroyed) {
-                process.destroyed = true;
+                p.destroyed = true;
             }
             var sprite: HSprite = s;
             var rotation: Float = sprite.rotation + sdr * this.get_tmod();
@@ -143,7 +143,7 @@ class WreckingBallHero extends en.Bullet {
             if (t <= 0.0) {
                 s.alpha -= 0.03;
                 if (s.alpha <= 0.0) {
-                    process.destroyed = true;
+                    p.destroyed = true;
                 }
             }
         }, function(_arg: Process) {

@@ -95,8 +95,8 @@ class DookuInteractionsManager extends Entity {
         for (interaction in this.ignoreCdInteractionList) {
             var canTrigger: Bool = interaction.canTrigger();
             var chance: Float = (cast Data.dookuInteraction.byId.get(interaction.type) : Rows.DookuInteractionRow).chance;
-            var success: Bool = Math.random() < (chance < 0.0 ? 0.0 : (chance > 1.0 ? 1.0 : chance));
-            if (canTrigger && success) {
+            var pct: Bool = Math.random() < (chance < 0.0 ? 0.0 : (chance > 1.0 ? 1.0 : chance));
+            if (canTrigger && pct) {
                 this.triggerInteraction(interaction);
                 return;
             }
@@ -104,8 +104,8 @@ class DookuInteractionsManager extends Entity {
                 interaction.onTriggerFail();
             }
         }
-                var available: Bool = !this.cd.fastCheck.exists(784334848) && !this.cd.fastCheck.exists(1136656384) && this.uses < (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).maxUses;
-        if (!available) {
+                var canUpdate: Bool = !this.cd.fastCheck.exists(784334848) && !this.cd.fastCheck.exists(1136656384) && this.uses < (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).maxUses;
+        if (!canUpdate) {
             return;
         }
         this.interactionDh.reset(true, false);

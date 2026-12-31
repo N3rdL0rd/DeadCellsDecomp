@@ -23,11 +23,11 @@ class GreedShield extends tool.weap.BaseShield {
             if (sourceAtk.source != null && !sourceAtk.hasTag(18) && (sourceAtk.source == null || sourceAtk.carrier != null || sourceAtk.hasTag(14) || sourceAtk.hasTag(29)) && sourceAtk.carrier != null && !this.owner.cd.fastCheck.exists(1495269376 | (sourceAtk.source.__uid & 2097151))) {
                 this.owner.cd._setF((1495269376 | (sourceAtk.source.__uid & 2097151)), 10.0 * this.owner.cd.baseFps, false);
                 iid = "GreedArrow";
-                var preciousItem: en.loot.PreciousItem;
-                preciousItem = new en.loot.PreciousItem(this.owner._level, (((sourceAtk.carrier != null ? sourceAtk.carrier : sourceAtk.source)).lastStablePt.cx), ((sourceAtk.carrier != null ? sourceAtk.carrier : sourceAtk.source)).lastStablePt.cy, tool.InventItem.fromItem(iid, this.owner._level.map.lootLevel));
-                preciousItem.init();
-                preciousItem.cancelVelocities();
-                preciousItem.bump(-sourceAtk.dirSourceToTarget() * 0.3, -0.2, null);
+                var e: en.loot.PreciousItem;
+                e = new en.loot.PreciousItem(this.owner._level, (((sourceAtk.carrier != null ? sourceAtk.carrier : sourceAtk.source)).lastStablePt.cx), ((sourceAtk.carrier != null ? sourceAtk.carrier : sourceAtk.source)).lastStablePt.cy, tool.InventItem.fromItem(iid, this.owner._level.map.lootLevel));
+                e.init();
+                e.cancelVelocities();
+                e.bump(-sourceAtk.dirSourceToTarget() * 0.3, -0.2, null);
             }
         }
     }

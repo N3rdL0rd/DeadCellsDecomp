@@ -150,21 +150,21 @@ class SkillCommonEffect extends tool.skill.SkillEvent {
             opponent = team.opponentsIterator.reset(team);
         }
         while (opponent.hasNext()) {
-            var opponent1: Entity;
-            opponent1 = opponent.next();
+            var opponent2: Entity;
+            opponent2 = opponent.next();
             var skillOwner2: Entity = this.skill.owner;
             var dist: Float;
-            if (opponent1 == null) {
+            if (opponent2 == null) {
                 dist = 99999.0;
             } else {
                 var value: Float = (skillOwner2.cx + skillOwner2.xr) * 24.0;
                 var value2: Float = (skillOwner2.cy + skillOwner2.yr) * 24.0 - skillOwner2.hei * 0.5;
-                var value3: Float = (opponent1.cx + opponent1.xr) * 24.0;
-                var value4: Float = (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5;
+                var value3: Float = (opponent2.cx + opponent2.xr) * 24.0;
+                var value4: Float = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5;
                 dist = Math.sqrt((value - value3) * (value - value3) + (value2 - value4) * (value2 - value4));
             }
             if (dist < closestDist) {
-                closestOpponent = opponent1;
+                closestOpponent = opponent2;
             }
         }
         return closestOpponent;

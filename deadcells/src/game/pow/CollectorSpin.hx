@@ -1439,13 +1439,13 @@ class CollectorSpin extends Power {
             }
             var atk: tool.atk.AttackData;
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var flag: Bool;
-                if (e1.life <= 0 || e1.destroyed) {
+                if (e2.life <= 0 || e2.destroyed) {
                     flag = false;
                 } else {
-                    if (e1.useRectHitbox) {
+                    if (e2.useRectHitbox) {
                         if (hitArea.isCircle) {
                             var value2: Float;
                             if (hitArea.relativeTo == null) {
@@ -1466,17 +1466,17 @@ class CollectorSpin extends Power {
                                 value2 = value3 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var e1Cx: Int;
-                            e1Cx = e1.cx;
+                            e1Cx = e2.cx;
                             var e1Cx2: Float;
-                            e1Cx2 = e1.cx;
+                            e1Cx2 = e2.cx;
                             var e1Xr: Float;
-                            e1Xr = e1.xr;
+                            e1Xr = e2.xr;
                             var value4: Float;
-                            value4 = (e1Cx2 + e1.xr) * 24.0;
+                            value4 = (e1Cx2 + e2.xr) * 24.0;
                             var e1Radius: Float;
-                            e1Radius = e1.radius;
+                            e1Radius = e2.radius;
                             var value5: Float;
-                            value5 = value4 - e1.radius;
+                            value5 = value4 - e2.radius;
                             var hitAreaWidPx: Float;
                             hitAreaWidPx = hitArea.widPx;
                             var flag2: Bool;
@@ -1500,17 +1500,17 @@ class CollectorSpin extends Power {
                                     value6 = value7 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx3: Int;
-                                e1Cx3 = e1.cx;
+                                e1Cx3 = e2.cx;
                                 var e1Cx4: Float;
-                                e1Cx4 = e1.cx;
+                                e1Cx4 = e2.cx;
                                 var e1Xr2: Float;
-                                e1Xr2 = e1.xr;
+                                e1Xr2 = e2.xr;
                                 var value8: Float;
-                                value8 = (e1Cx4 + e1.xr) * 24.0;
+                                value8 = (e1Cx4 + e2.xr) * 24.0;
                                 var e1Radius2: Float;
-                                e1Radius2 = e1.radius;
+                                e1Radius2 = e2.radius;
                                 var value9: Float;
-                                value9 = value8 + e1.radius;
+                                value9 = value8 + e2.radius;
                                 var hitAreaWidPx2: Float;
                                 hitAreaWidPx2 = hitArea.widPx;
                                 flag2 = value6 < value9 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1556,21 +1556,21 @@ class CollectorSpin extends Power {
                                     }
                                 }
                                 var e1Cy: Int;
-                                e1Cy = e1.cy;
+                                e1Cy = e2.cy;
                                 var e1Cy2: Float;
-                                e1Cy2 = e1.cy;
+                                e1Cy2 = e2.cy;
                                 var e1Yr: Float;
-                                e1Yr = e1.yr;
+                                e1Yr = e2.yr;
                                 var value13: Float;
-                                value13 = (e1Cy2 + e1.yr) * 24.0;
+                                value13 = (e1Cy2 + e2.yr) * 24.0;
                                 var e1Hei: Float;
-                                e1Hei = e1.hei;
+                                e1Hei = e2.hei;
                                 var value14: Float;
-                                value14 = value13 - e1.hei * 0.5;
+                                value14 = value13 - e2.hei * 0.5;
                                 var e1Hei2: Float;
-                                e1Hei2 = e1.hei;
+                                e1Hei2 = e2.hei;
                                 var value15: Float;
-                                value15 = value14 - e1.hei * 0.5;
+                                value15 = value14 - e2.hei * 0.5;
                                 var hitAreaWidPx3: Float;
                                 hitAreaWidPx3 = hitArea.widPx;
                                 flag3 = value10 >= value15 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1615,21 +1615,21 @@ class CollectorSpin extends Power {
                                     }
                                 }
                                 var e1Cy3: Int;
-                                e1Cy3 = e1.cy;
+                                e1Cy3 = e2.cy;
                                 var e1Cy4: Float;
-                                e1Cy4 = e1.cy;
+                                e1Cy4 = e2.cy;
                                 var e1Yr2: Float;
-                                e1Yr2 = e1.yr;
+                                e1Yr2 = e2.yr;
                                 var value19: Float;
-                                value19 = (e1Cy4 + e1.yr) * 24.0;
+                                value19 = (e1Cy4 + e2.yr) * 24.0;
                                 var e1Hei3: Float;
-                                e1Hei3 = e1.hei;
+                                e1Hei3 = e2.hei;
                                 var value20: Float;
-                                value20 = value19 - e1.hei * 0.5;
+                                value20 = value19 - e2.hei * 0.5;
                                 var e1Hei4: Float;
-                                e1Hei4 = e1.hei;
+                                e1Hei4 = e2.hei;
                                 var value21: Float;
-                                value21 = value20 + e1.hei * 0.5;
+                                value21 = value20 + e2.hei * 0.5;
                                 var hitAreaWidPx4: Float;
                                 hitAreaWidPx4 = hitArea.widPx;
                                 flag = value16 < value21 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1656,17 +1656,17 @@ class CollectorSpin extends Power {
                                 value22 = value23 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var e1Cx5: Int;
-                            e1Cx5 = e1.cx;
+                            e1Cx5 = e2.cx;
                             var e1Cx6: Float;
-                            e1Cx6 = e1.cx;
+                            e1Cx6 = e2.cx;
                             var e1Xr3: Float;
-                            e1Xr3 = e1.xr;
+                            e1Xr3 = e2.xr;
                             var value24: Float;
-                            value24 = (e1Cx6 + e1.xr) * 24.0;
+                            value24 = (e1Cx6 + e2.xr) * 24.0;
                             var e1Radius3: Float;
-                            e1Radius3 = e1.radius;
+                            e1Radius3 = e2.radius;
                             var value25: Float;
-                            value25 = value24 - e1.radius;
+                            value25 = value24 - e2.radius;
                             var hitAreaWidPx5: Float;
                             hitAreaWidPx5 = hitArea.widPx;
                             var flag4: Bool;
@@ -1690,17 +1690,17 @@ class CollectorSpin extends Power {
                                     value26 = value27 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx7: Int;
-                                e1Cx7 = e1.cx;
+                                e1Cx7 = e2.cx;
                                 var e1Cx8: Float;
-                                e1Cx8 = e1.cx;
+                                e1Cx8 = e2.cx;
                                 var e1Xr4: Float;
-                                e1Xr4 = e1.xr;
+                                e1Xr4 = e2.xr;
                                 var value28: Float;
-                                value28 = (e1Cx8 + e1.xr) * 24.0;
+                                value28 = (e1Cx8 + e2.xr) * 24.0;
                                 var e1Radius4: Float;
-                                e1Radius4 = e1.radius;
+                                e1Radius4 = e2.radius;
                                 var value29: Float;
-                                value29 = value28 + e1.radius;
+                                value29 = value28 + e2.radius;
                                 var hitAreaWidPx6: Float;
                                 hitAreaWidPx6 = hitArea.widPx;
                                 flag4 = value26 < value29 + hitArea.widPx * 0.5;
@@ -1746,21 +1746,21 @@ class CollectorSpin extends Power {
                                     }
                                 }
                                 var e1Cy5: Int;
-                                e1Cy5 = e1.cy;
+                                e1Cy5 = e2.cy;
                                 var e1Cy6: Float;
-                                e1Cy6 = e1.cy;
+                                e1Cy6 = e2.cy;
                                 var e1Yr3: Float;
-                                e1Yr3 = e1.yr;
+                                e1Yr3 = e2.yr;
                                 var value33: Float;
-                                value33 = (e1Cy6 + e1.yr) * 24.0;
+                                value33 = (e1Cy6 + e2.yr) * 24.0;
                                 var e1Hei5: Float;
-                                e1Hei5 = e1.hei;
+                                e1Hei5 = e2.hei;
                                 var value34: Float;
-                                value34 = value33 - e1.hei * 0.5;
+                                value34 = value33 - e2.hei * 0.5;
                                 var e1Hei6: Float;
-                                e1Hei6 = e1.hei;
+                                e1Hei6 = e2.hei;
                                 var value35: Float;
-                                value35 = value34 - e1.hei * 0.5;
+                                value35 = value34 - e2.hei * 0.5;
                                 var hitAreaHeiPx: Float;
                                 hitAreaHeiPx = hitArea.heiPx;
                                 flag5 = value30 >= value35 - hitArea.heiPx * 0.5;
@@ -1805,21 +1805,21 @@ class CollectorSpin extends Power {
                                     }
                                 }
                                 var e1Cy7: Int;
-                                e1Cy7 = e1.cy;
+                                e1Cy7 = e2.cy;
                                 var e1Cy8: Float;
-                                e1Cy8 = e1.cy;
+                                e1Cy8 = e2.cy;
                                 var e1Yr4: Float;
-                                e1Yr4 = e1.yr;
+                                e1Yr4 = e2.yr;
                                 var value39: Float;
-                                value39 = (e1Cy8 + e1.yr) * 24.0;
+                                value39 = (e1Cy8 + e2.yr) * 24.0;
                                 var e1Hei7: Float;
-                                e1Hei7 = e1.hei;
+                                e1Hei7 = e2.hei;
                                 var value40: Float;
-                                value40 = value39 - e1.hei * 0.5;
+                                value40 = value39 - e2.hei * 0.5;
                                 var e1Hei8: Float;
-                                e1Hei8 = e1.hei;
+                                e1Hei8 = e2.hei;
                                 var value41: Float;
-                                value41 = value40 + e1.hei * 0.5;
+                                value41 = value40 + e2.hei * 0.5;
                                 var hitAreaHeiPx2: Float;
                                 hitAreaHeiPx2 = hitArea.heiPx;
                                 flag = value36 < value41 + hitArea.heiPx * 0.5;
@@ -1884,40 +1884,40 @@ class CollectorSpin extends Power {
                                 }
                             }
                             var e1Cx9: Int;
-                            e1Cx9 = e1.cx;
+                            e1Cx9 = e2.cx;
                             var e1Cx10: Float;
-                            e1Cx10 = e1.cx;
+                            e1Cx10 = e2.cx;
                             var e1Xr5: Float;
-                            e1Xr5 = e1.xr;
+                            e1Xr5 = e2.xr;
                             var value47: Float;
-                            value47 = (e1Cx10 + e1.xr) * 24.0;
+                            value47 = (e1Cx10 + e2.xr) * 24.0;
                             var e1Cy9: Int;
-                            e1Cy9 = e1.cy;
+                            e1Cy9 = e2.cy;
                             var e1Cy10: Float;
-                            e1Cy10 = e1.cy;
+                            e1Cy10 = e2.cy;
                             var e1Yr5: Float;
-                            e1Yr5 = e1.yr;
+                            e1Yr5 = e2.yr;
                             var value48: Float;
-                            value48 = (e1Cy10 + e1.yr) * 24.0;
+                            value48 = (e1Cy10 + e2.yr) * 24.0;
                             var e1Hei9: Float;
-                            e1Hei9 = e1.hei;
+                            e1Hei9 = e2.hei;
                             var value49: Float;
-                            value49 = value48 - e1.hei * 0.5;
+                            value49 = value48 - e2.hei * 0.5;
                             var hitAreaWidPx7: Float;
                             hitAreaWidPx7 = hitArea.widPx;
                             var value50: Float;
                             value50 = hitArea.widPx / 24.0 * 24.0 * 0.5;
                             var e1Radius5: Float;
-                            e1Radius5 = e1.radius;
+                            e1Radius5 = e2.radius;
                             var value51: Float;
-                            value51 = value50 + e1.radius;
+                            value51 = value50 + e2.radius;
                             var hitAreaWidPx8: Float;
                             hitAreaWidPx8 = hitArea.widPx;
                             var value52: Float;
                             value52 = hitArea.widPx / 24.0;
                             var e1Radius6: Float;
-                            e1Radius6 = e1.radius;
-                            flag = (value42 - value47) * (value42 - value47) + (value44 - value49) * (value44 - value49) <= value51 * (value52 * 24.0 * 0.5 + e1.radius);
+                            e1Radius6 = e2.radius;
+                            flag = (value42 - value47) * (value42 - value47) + (value44 - value49) * (value44 - value49) <= value51 * (value52 * 24.0 * 0.5 + e2.radius);
                         } else {
                             var value53: Float;
                             if (hitArea.relativeTo == null) {
@@ -1938,21 +1938,21 @@ class CollectorSpin extends Power {
                                 value53 = value54 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                             }
                             var e1Cx11: Int;
-                            e1Cx11 = e1.cx;
+                            e1Cx11 = e2.cx;
                             var e1Cx12: Float;
-                            e1Cx12 = e1.cx;
+                            e1Cx12 = e2.cx;
                             var e1Xr6: Float;
-                            e1Xr6 = e1.xr;
+                            e1Xr6 = e2.xr;
                             var value55: Float;
-                            value55 = (e1Cx12 + e1.xr) * 24.0;
+                            value55 = (e1Cx12 + e2.xr) * 24.0;
                             var hitAreaWidPx9: Float;
                             hitAreaWidPx9 = hitArea.widPx;
                             var value56: Float;
                             value56 = value53 - hitArea.widPx * 0.5;
                             var e1Radius7: Float;
-                            e1Radius7 = e1.radius;
+                            e1Radius7 = e2.radius;
                             var flag7: Bool;
-                            if (value55 >= value56 - e1.radius * 0.75) {
+                            if (value55 >= value56 - e2.radius * 0.75) {
                                 var value57: Float;
                                 if (hitArea.relativeTo == null) {
                                     value57 = hitArea.x;
@@ -1972,20 +1972,20 @@ class CollectorSpin extends Power {
                                     value57 = value58 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx13: Int;
-                                e1Cx13 = e1.cx;
+                                e1Cx13 = e2.cx;
                                 var e1Cx14: Float;
-                                e1Cx14 = e1.cx;
+                                e1Cx14 = e2.cx;
                                 var e1Xr7: Float;
-                                e1Xr7 = e1.xr;
+                                e1Xr7 = e2.xr;
                                 var value59: Float;
-                                value59 = e1Cx14 + e1.xr;
+                                value59 = e1Cx14 + e2.xr;
                                 var hitAreaWidPx10: Float;
                                 hitAreaWidPx10 = hitArea.widPx;
                                 var value60: Float;
                                 value60 = value57 + hitArea.widPx * 0.5;
                                 var e1Radius8: Float;
-                                e1Radius8 = e1.radius;
-                                flag7 = value59 * 24.0 < value60 + e1.radius * 0.75;
+                                e1Radius8 = e2.radius;
+                                flag7 = value59 * 24.0 < value60 + e2.radius * 0.75;
                             } else {
                                 flag7 = false;
                             }
@@ -2028,24 +2028,24 @@ class CollectorSpin extends Power {
                                     }
                                 }
                                 var e1Cy11: Int;
-                                e1Cy11 = e1.cy;
+                                e1Cy11 = e2.cy;
                                 var e1Cy12: Float;
-                                e1Cy12 = e1.cy;
+                                e1Cy12 = e2.cy;
                                 var e1Yr6: Float;
-                                e1Yr6 = e1.yr;
+                                e1Yr6 = e2.yr;
                                 var value64: Float;
-                                value64 = (e1Cy12 + e1.yr) * 24.0;
+                                value64 = (e1Cy12 + e2.yr) * 24.0;
                                 var e1Hei10: Float;
-                                e1Hei10 = e1.hei;
+                                e1Hei10 = e2.hei;
                                 var value65: Float;
-                                value65 = value64 - e1.hei * 0.5;
+                                value65 = value64 - e2.hei * 0.5;
                                 var hitAreaHeiPx3: Float;
                                 hitAreaHeiPx3 = hitArea.heiPx;
                                 var value66: Float;
                                 value66 = value61 - hitArea.heiPx * 0.5;
                                 var e1Radius9: Float;
-                                e1Radius9 = e1.radius;
-                                flag8 = value65 >= value66 - e1.radius * 0.75;
+                                e1Radius9 = e2.radius;
+                                flag8 = value65 >= value66 - e2.radius * 0.75;
                             } else {
                                 flag8 = false;
                             }
@@ -2087,24 +2087,24 @@ class CollectorSpin extends Power {
                                     }
                                 }
                                 var e1Cy13: Int;
-                                e1Cy13 = e1.cy;
+                                e1Cy13 = e2.cy;
                                 var e1Cy14: Float;
-                                e1Cy14 = e1.cy;
+                                e1Cy14 = e2.cy;
                                 var e1Yr7: Float;
-                                e1Yr7 = e1.yr;
+                                e1Yr7 = e2.yr;
                                 var value70: Float;
-                                value70 = (e1Cy14 + e1.yr) * 24.0;
+                                value70 = (e1Cy14 + e2.yr) * 24.0;
                                 var e1Hei11: Float;
-                                e1Hei11 = e1.hei;
+                                e1Hei11 = e2.hei;
                                 var value71: Float;
-                                value71 = value70 - e1.hei * 0.5;
+                                value71 = value70 - e2.hei * 0.5;
                                 var hitAreaHeiPx4: Float;
                                 hitAreaHeiPx4 = hitArea.heiPx;
                                 var value72: Float;
                                 value72 = value67 + hitArea.heiPx * 0.5;
                                 var e1Radius10: Float;
-                                e1Radius10 = e1.radius;
-                                flag = value71 < value72 + e1.radius * 0.75;
+                                e1Radius10 = e2.radius;
+                                flag = value71 < value72 + e2.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -2114,9 +2114,9 @@ class CollectorSpin extends Power {
                 var flag11: Bool;
                 if (flag) {
                     var e1Cd2: tool.Cooldown;
-                    e1Cd2 = e1.cd;
+                    e1Cd2 = e2.cd;
                     var e1Cd: tool.Cooldown;
-                    e1Cd = e1.cd;
+                    e1Cd = e2.cd;
                     var itemData3: Rows.ItemRow2;
                     if (this.item == null) {
                         itemData3 = null;
@@ -2218,16 +2218,16 @@ class CollectorSpin extends Power {
                     var owner4: Entity;
                     owner4 = this.owner;
                     var is2: Bool;
-                    is2 = Std.is(e1, en.inter.Door);
+                    is2 = Std.is(e2, en.inter.Door);
                     var flag6: Bool;
-                    if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                    if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag6 = false;
                     } else {
                         var levelMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
                         var e1Cx15: Int;
-                        e1Cx15 = e1.cx;
+                        e1Cx15 = e2.cx;
                         var e1Cy15: Int;
-                        e1Cy15 = e1.cy;
+                        e1Cy15 = e2.cy;
                         if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
                             var wid2: Int;
                             wid2 = levelMap.wid;
@@ -2238,8 +2238,8 @@ class CollectorSpin extends Power {
                     }
                     if (flag6) {
                         var e1Cx16: Int;
-                        e1Cx16 = e1.cx;
-                        flag12 = owner4.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || owner4.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                        e1Cx16 = e2.cx;
+                        flag12 = owner4.sightCheckCase(e2.cx - 1, e2.cy, (null : Null<Int>)) || owner4.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                     } else {
                         var cx16: Int;
                         cx16 = owner4.cx;
@@ -2262,25 +2262,25 @@ class CollectorSpin extends Power {
                         var n6: Int;
                         n6 = Std.int((value74 - owner4.hei * 0.5) / 24.0);
                         var e1Cx17: Int;
-                        e1Cx17 = e1.cx;
+                        e1Cx17 = e2.cx;
                         var e1Cx18: Float;
-                        e1Cx18 = e1.cx;
+                        e1Cx18 = e2.cx;
                         var e1Xr8: Float;
-                        e1Xr8 = e1.xr;
+                        e1Xr8 = e2.xr;
                         var n7: Int;
-                        n7 = Std.int((e1Cx18 + e1.xr) * 24.0 / 24.0);
+                        n7 = Std.int((e1Cx18 + e2.xr) * 24.0 / 24.0);
                         var e1Cy17: Int;
-                        e1Cy17 = e1.cy;
+                        e1Cy17 = e2.cy;
                         var e1Cy18: Float;
-                        e1Cy18 = e1.cy;
+                        e1Cy18 = e2.cy;
                         var e1Yr8: Float;
-                        e1Yr8 = e1.yr;
+                        e1Yr8 = e2.yr;
                         var value75: Float;
-                        value75 = (e1Cy18 + e1.yr) * 24.0;
+                        value75 = (e1Cy18 + e2.yr) * 24.0;
                         var e1Hei12: Float;
-                        e1Hei12 = e1.hei;
+                        e1Hei12 = e2.hei;
                         var n8: Int;
-                        n8 = Std.int((value75 - e1.hei * 0.5) / 24.0);
+                        n8 = Std.int((value75 - e2.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
                             var n9: Int;
                             n9 = n5;
@@ -3061,11 +3061,11 @@ class CollectorSpin extends Power {
                     atk.dmgMultiplier += tierDamage;
                     atk.addTag(7);
                     atk.breachBonus = 1.0;
-                    tool.atk.AttackUtils.hit(atk, e1);
+                    tool.atk.AttackUtils.hit(atk, e2);
                     if (atk.isSuccess()) {
                         var owner2: Entity;
                         owner2 = this.owner;
-                        e1.bump(this.owner.dir * 0.03, 0.0, null);
+                        e2.bump(this.owner.dir * 0.03, 0.0, null);
                     }
                 }
             }

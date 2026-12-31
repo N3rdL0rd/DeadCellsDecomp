@@ -15,8 +15,8 @@ class Castle extends level.LevelStruct {
     public var zDoors: Array<RoomNode>;
     public var zBosses: Array<RoomNode>;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -108,8 +108,8 @@ class Castle extends level.LevelStruct {
             if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.66) {
                 x.addBefore(to, null);
             } else {
-                var c2: RoomNode = super.createNode("Corridor", null, null, null).addBefore(to, null);
-                x.set_parent(c2);
+                var c: RoomNode = super.createNode("Corridor", null, null, null).addBefore(to, null);
+                x.set_parent(c);
             }
             var rng2: Rand;
             rng2 = this.rng;
@@ -159,8 +159,8 @@ class Castle extends level.LevelStruct {
         super.addRooms("Combat", null, 11, 1, "start", this.branches, null);
         super.addRooms("Combat", null, 12, 1, "start", this.branches, null);
         var r: RoomNode = null;
-        for (r_it in this.zDoors) {
-            r = r_it;
+        for (r2 in this.zDoors) {
+            r = r2;
             super.createNode("Combat", null, 51, null).addBefore(r, null);
         }
         for (r in this.zBosses) {

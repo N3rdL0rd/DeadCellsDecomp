@@ -51,8 +51,8 @@ class EnterModifiedGiantRoom extends GameCinematic {
             var secondaryLeftHand: en.mob.boss.giant.HandBase = null;
             var secondaryRightHand: en.mob.boss.giant.HandBase = null;
             var hand: en.mob.boss.giant.HandBase = null;
-            for (hand_it in this.boss.hands) {
-                hand = hand_it;
+            for (hand2 in this.boss.hands) {
+                hand = hand2;
                 if (Std.is(hand, en.mob.boss.giant.SecondaryHand)) {
                     if (hand.right) {
                         secondaryRightHand = hand;
@@ -106,9 +106,9 @@ class EnterModifiedGiantRoom extends GameCinematic {
         this.boss.leftHand.cineStomp();
     }, 0, null);
             if (bossDoors.length > 0) {
-                for (e2 in bossDoors) {
+                for (e in bossDoors) {
                     this.cm.__add(function(): Void {
-        e2.closeAndLock(function(): Void {
+        e.closeAndLock(function(): Void {
         });
     }, 0, null);
                 }
@@ -242,9 +242,9 @@ class EnterModifiedGiantRoom extends GameCinematic {
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 2000, null);
-            for (e1 in forceFields) {
+            for (e in forceFields) {
                 this.cm.__add(function(): Void {
-        e1.close(null);
+        e.close(null);
     }, 0, null);
             }
             this.cm.__add(function(): Void {

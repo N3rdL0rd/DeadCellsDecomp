@@ -624,9 +624,9 @@ class KingScepter extends tool.Cooldown.Weapon {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
-                this.checkHit(e1);
+                var e2: Entity;
+                e2 = e.next();
+                this.checkHit(e2);
             }
             this.dashingF -= 1.0;
             if (this.dashingF <= 0.0) {

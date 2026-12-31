@@ -776,9 +776,9 @@ class GiantWhistle extends Power {
                 oth = team.opponentsIterator.reset(team);
             }
             while (oth.hasNext()) {
-                var oth1: Entity;
-                oth1 = oth.next();
-                if (oth1 == e) {
+                var oth2: Entity;
+                oth2 = oth.next();
+                if (oth2 == e) {
                     continue;
                 }
                 var value2: Float;
@@ -791,9 +791,9 @@ class GiantWhistle extends Power {
                     } else {
                         var rpHalf = 0.020833333333333332;
                         var value4: Float;
-                        value4 = oth1.cx + oth1.xr - (e.cx + e.xr);
+                        value4 = oth2.cx + oth2.xr - (e.cx + e.xr);
                         var value5: Float;
-                        value5 = oth1.cy + oth1.yr - rpHalf * oth1.hei - (e.cy + e.yr - rpHalf * e.hei);
+                        value5 = oth2.cy + oth2.yr - rpHalf * oth2.hei - (e.cy + e.yr - rpHalf * e.hei);
                         value3 = value4 * value4 + value5 * value5;
                     }
                     value2 = Math.sqrt(value3);
@@ -889,7 +889,7 @@ class GiantWhistle extends Power {
                     }
                     var propsBump: Float;
                     propsBump = cast(itemData5.props.bump, Float);
-                    var dir: Int = (oth1 == null ? e.dir : ((oth1.cx + oth1.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (oth2 == null ? e.dir : ((oth2.cx + oth2.xr) * 24.0 < (e.cx + e.xr) * 24.0 ? -1 : 1));
                     var value6: Float;
                     value6 = propsBump * dir * (0.8 + Math.random() * 0.3999999999999999);
                     var itemData6: Rows.ItemRow2;
@@ -936,8 +936,8 @@ class GiantWhistle extends Power {
                         }
                         itemData6 = (cast item9._itemData);
                     }
-                    oth1.bump(value6, -cast(itemData6.props.bump, Float) * (0.4 + Math.random() * 0.19999999999999996), null);
-                    oth1.setAffectS(8, 0.5);
+                    oth2.bump(value6, -cast(itemData6.props.bump, Float) * (0.4 + Math.random() * 0.19999999999999996), null);
+                    oth2.setAffectS(8, 0.5);
                 }
             }
             var flag4: Bool;

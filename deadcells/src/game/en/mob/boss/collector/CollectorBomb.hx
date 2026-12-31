@@ -84,15 +84,15 @@ class CollectorBomb extends en.Grenade {
             o = team.opponentsIterator.reset(team);
         }
         while (o.hasNext()) {
-            var o1: Entity = o.next();
-            if (o1 == null) {
+            var o: Entity = o.next();
+            if (o == null) {
                 value = 99999.0;
             } else {
                 var value5: Float = ((this.cx : Float) + this.xr) * 24.0;
                 var value6: Float = (((this.cy : Float) + this.yr) * 24.0 : Float) - this.hei * 0.5;
-                var value7: Float = ((o1.cx : Float) + o1.xr) * 24.0;
-                var value8: Float = ((o1.cy : Float) + o1.yr) * 24.0;
-                var value9: Float = o1.hei * 0.5;
+                var value7: Float = ((o.cx : Float) + o.xr) * 24.0;
+                var value8: Float = ((o.cy : Float) + o.yr) * 24.0;
+                var value9: Float = o.hei * 0.5;
                 var bodyY_var: Float = value8 - value9;
                 value = Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - bodyY_var) * (value6 - bodyY_var));
             }
@@ -100,13 +100,13 @@ class CollectorBomb extends en.Grenade {
                 var pickFlag: Bool = false;
                     var pickLimit: Null<Int> = null;
                     var this2: Entity = this;
-                    if ((Std.is(o1, en.inter.Door) || Std.is(o1, en.active.EtheralDoorSocle)) && ((this._level == null ? null : this._level.map)).hasColl(o1.cx, o1.cy)) {
-                        sightCheckCase = (!(this.sightCheckCase((o1.cx - 1), o1.cy, (null : Null<Int>))) ? this.sightCheckCase((o1.cx + 1), o1.cy, (null : Null<Int>)) : true);
+                    if ((Std.is(o, en.inter.Door) || Std.is(o, en.active.EtheralDoorSocle)) && ((this._level == null ? null : this._level.map)).hasColl(o.cx, o.cy)) {
+                        sightCheckCase = (!(this.sightCheckCase((o.cx - 1), o.cy, (null : Null<Int>))) ? this.sightCheckCase((o.cx + 1), o.cy, (null : Null<Int>)) : true);
                     } else {
                         var n6: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                         var n7: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var n8: Int = Std.int((o1.cx + o1.xr) * 24.0 / 24.0);
-                        var n9: Int = Std.int(((o1.cy + o1.yr) * 24.0 - o1.hei * 0.5) / 24.0);
+                        var n8: Int = Std.int((o.cx + o.xr) * 24.0 / 24.0);
+                        var n9: Int = Std.int(((o.cy + o.yr) * 24.0 - o.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
                             var n10: Int;
                             n10 = n6;
@@ -366,15 +366,15 @@ class CollectorBomb extends en.Grenade {
                 sightCheckCase = false;
             }
             if (sightCheckCase) {
-                if (o1.canBeHitBy(this)) {
+                if (o.canBeHitBy(this)) {
                                         inf2 = inf;
                     props = inf2.props;
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromCollector(this.collector, inf2.props.power2, null);
                     a.addTag(9);
                     a.carrier = this;
-                    tool.atk.AttackUtils.hit(a, o1);
+                    tool.atk.AttackUtils.hit(a, o);
                     if (a.isSuccess()) {
-                        o1.bumpAwayFrom(this, null, null);
+                        o.bumpAwayFrom(this, null, null);
                     }
                 }
             }

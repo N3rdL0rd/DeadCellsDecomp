@@ -244,20 +244,20 @@ class Orb extends en.Bullet {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var value2: Float;
-            if (e1 == null) {
+            if (e2 == null) {
                 value2 = 99999.0;
             } else {
                 var value3: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value3 = 99999.0;
                 } else {
                     var value4: Float;
-                    value4 = this.cx + this.xr - (e1.cx + e1.xr);
+                    value4 = this.cx + this.xr - (e2.cx + e2.xr);
                     var value5: Float;
-                    value5 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                    value5 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
                     value3 = value4 * value4 + value5 * value5;
                 }
                 value2 = Math.sqrt(value3);
@@ -299,8 +299,8 @@ class Orb extends en.Bullet {
                     }
                     item._itemData = dataItem.byId.get(enumParam);
                 }
-                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(this, item._itemData.props.power, null, e1);
-                e1.bump(this.dir * (a.isSuccess() ? 0.3 : 0.1), 0.0, null);
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroAndHit(this, item._itemData.props.power, null, e2);
+                e2.bump(this.dir * (a.isSuccess() ? 0.3 : 0.1), 0.0, null);
             }
         }
         var audioRecv = this._level.lAudio;
@@ -362,14 +362,14 @@ class Orb extends en.Bullet {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var flag2: Bool;
-                if (e1 == null) {
+                if (e2 == null) {
                     flag2 = false;
                 } else {
                     var value8: Float;
-                    if (e1 == null) {
+                    if (e2 == null) {
                         value8 = 99999.0;
                     } else {
                         var value9: Float;
@@ -377,12 +377,12 @@ class Orb extends en.Bullet {
                         var value10: Float;
                         value10 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                         var value11: Float;
-                        value11 = (e1.cx + e1.xr) * 24.0;
+                        value11 = (e2.cx + e2.xr) * 24.0;
                         var value12: Float;
-                        value12 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                        value12 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                         value8 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12);
                     }
-                    flag2 = value8 <= (this.radius + e1.radius) * (this.radius + e1.radius);
+                    flag2 = value8 <= (this.radius + e2.radius) * (this.radius + e2.radius);
                 }
                 if (flag2) {
                     var parent3: Entity;
@@ -530,13 +530,13 @@ class Orb extends en.Bullet {
                     a = tool.atk.AttackUtils.createFromHeroItem(parent3, item2, propsDps2 * cast(item4._itemData.props.tick, Float));
                     a.carrier = this;
                     a.removeTag(1);
-                    tool.atk.AttackUtils.hit(a, e1);
+                    tool.atk.AttackUtils.hit(a, e2);
                     if (a.isSuccess()) {
                         this.curDmg += a.finalDmg;
                         cd3 = this.cd;
                         cd3._setF(-1927282688, this.tickrate * 0.75 * this.cd.baseFps, false);
-                        if (!e1.cd._hasSetF(-1925185536, 15.0 * e1.cd.baseFps, false)) {
-                            e1.setAffectS(8, 0.5);
+                        if (!e2.cd._hasSetF(-1925185536, 15.0 * e2.cd.baseFps, false)) {
+                            e2.setAffectS(8, 0.5);
                         }
                     }
                 }

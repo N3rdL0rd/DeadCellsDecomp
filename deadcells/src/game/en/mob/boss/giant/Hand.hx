@@ -254,11 +254,11 @@ class Hand extends en.mob.boss.giant.HandBase {
                 for (d in 0...this.giant.combatZoneCWid + 2) {
                     cx = this.cx + -dir * 2 + d * dir;
                     if (keepGoing && (this._level == null ? null : this._level.map).hasColl(cx, this.giant.combatZoneCYMax - 1 + 1) && !(this._level == null ? null : this._level.map).hasColl(cx, this.giant.combatZoneCYMax - 1)) {
-                        var cb = this.shockWaveHit;
+                        var f2 = this.shockWaveHit;
                         var x = (cx + 0.5) * 24.0;
                         var y: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;
-                        var p = inf.props.power2;
-                        var f: Void->Void = () -> cb(x, y, p);
+                        var power = inf.props.power2;
+                        var f: Void->Void = () -> f2(x, y, power);
                         this.delayer.addS(null, f, d * 0.05);
                     } else {
                         keepGoing = true;
@@ -298,21 +298,21 @@ class Hand extends en.mob.boss.giant.HandBase {
                         var cxL = this.cx + d * -1;
                         var cxR = this.cx + d;
                         if (keepLeft && (this._level == null ? null : this._level.map).hasColl(cxL, this.giant.combatZoneCYMax - 1 + 1) && !(this._level == null ? null : this._level.map).hasColl(cxL, this.giant.combatZoneCYMax - 1)) {
-                            var cb = this.shockWaveHit;
+                            var f2 = this.shockWaveHit;
                             var x = (cxL + 0.5) * 24.0;
                             var y: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;
-                            var p = inf.props.power2;
-                            var f: Void->Void = () -> cb(x, y, p);
+                            var power = inf.props.power2;
+                            var f: Void->Void = () -> f2(x, y, power);
                             this.delayer.addS(null, f, d * 0.05);
                         } else {
                             keepLeft = false;
                         }
                         if (keepRight && (this._level == null ? null : this._level.map).hasColl(cxR, this.giant.combatZoneCYMax - 1 + 1) && !(this._level == null ? null : this._level.map).hasColl(cxR, this.giant.combatZoneCYMax - 1)) {
-                            var cb2 = this.shockWaveHit;
-                            var x2 = (cxR + 0.5) * 24.0;
-                            var y2: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;
-                            var p2 = inf.props.power2;
-                            var f2: Void->Void = () -> cb2(x2, y2, p2);
+                            var f = this.shockWaveHit;
+                            var x = (cxR + 0.5) * 24.0;
+                            var y: Float = (this.giant.combatZoneCYMax - 1 + 1) * 24;
+                            var power = inf.props.power2;
+                            var f2: Void->Void = () -> f(x, y, power);
                             this.delayer.addS(null, f2, d * 0.05);
                         } else {
                             keepRight = true;
@@ -382,53 +382,53 @@ class Hand extends en.mob.boss.giant.HandBase {
         var ty: Int = this.giant.combatZoneCYMax - 1 - 4;
         var levelMap: LevelMap = (this._level == null ? null : this._level.map);
         var c: Int = levelMap.collisions[tx + ty * levelMap.wid];
-        var c1: Int = c | 4 | 32 | 8;
-        c1 = (v ? c1 | 2 : c1 & -3);
+        var c2: Int = c | 4 | 32 | 8;
+        c2 = (v ? c2 | 2 : c2 & -3);
         if (v) {
-            c1 = c1 | 1;
-            c = c1;
+            c2 = c2 | 1;
+            c = c2;
         } else {
-            c1 = c1 & -2;
-            c = c1;
+            c2 = c2 & -2;
+            c = c2;
         }
         var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
         levelMap2.collisions[tx + ty * levelMap2.wid] = c;
         var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
         c = levelMap3.collisions[tx + 1 + ty * levelMap3.wid];
-        c1 = c | 4 | 32 | 8;
-        c1 = (v ? c1 | 2 : c1 & -3);
+        c2 = c | 4 | 32 | 8;
+        c2 = (v ? c2 | 2 : c2 & -3);
         if (v) {
-            c1 = c1 | 1;
-            c = c1;
+            c2 = c2 | 1;
+            c = c2;
         } else {
-            c1 = c1 & -2;
-            c = c1;
+            c2 = c2 & -2;
+            c = c2;
         }
         var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
         levelMap4.collisions[tx + 1 + ty * levelMap4.wid] = c;
         var levelMap5: LevelMap = (this._level == null ? null : this._level.map);
         c = levelMap5.collisions[tx + 2 + ty * levelMap5.wid];
-        c1 = c | 4 | 32 | 8;
-        c1 = (v ? c1 | 2 : c1 & -3);
+        c2 = c | 4 | 32 | 8;
+        c2 = (v ? c2 | 2 : c2 & -3);
         if (v) {
-            c1 = c1 | 1;
-            c = c1;
+            c2 = c2 | 1;
+            c = c2;
         } else {
-            c1 = c1 & -2;
-            c = c1;
+            c2 = c2 & -2;
+            c = c2;
         }
         var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
         levelMap6.collisions[tx + 2 + ty * levelMap6.wid] = c;
         var levelMap7: LevelMap = (this._level == null ? null : this._level.map);
         c = levelMap7.collisions[tx + 3 + ty * levelMap7.wid];
-        c1 = c | 4 | 32 | 8;
-        c1 = (v ? c1 | 2 : c1 & -3);
+        c2 = c | 4 | 32 | 8;
+        c2 = (v ? c2 | 2 : c2 & -3);
         if (v) {
-            c1 = c1 | 1;
-            c = c1;
+            c2 = c2 | 1;
+            c = c2;
         } else {
-            c1 = c1 & -2;
-            c = c1;
+            c2 = c2 & -2;
+            c = c2;
         }
         var levelMap8: LevelMap = (this._level == null ? null : this._level.map);
         levelMap8.collisions[tx + 3 + ty * levelMap8.wid] = c;

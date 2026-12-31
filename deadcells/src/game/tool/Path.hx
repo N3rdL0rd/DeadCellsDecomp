@@ -36,10 +36,10 @@ class Path implements hxbit.Serializable {
         if (end < this.offset + this.length) {
             var endItems: Int = end - this.offset;
             for (i in 0...endItems) {
-                var np2: tool.CPoint = this.data[this.data.length - endItems + i];
-                var op2: tool.CPoint = this.data[this.offset + i];
-                np2.cx = op2.cx;
-                np2.cy = op2.cy;
+                var np: tool.CPoint = this.data[this.data.length - endItems + i];
+                var op: tool.CPoint = this.data[this.offset + i];
+                np.cx = op.cx;
+                np.cy = op.cy;
             }
             this.offset += this.data.length - end;
         }

@@ -570,8 +570,8 @@ class OldShopCategory extends en.Interactive {
         audioRecv.playEvent((cast loader.loadCache("sfx/inter/mechanism2.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
         var left: Int = this.cx;
         var e: en.inter.OldShopCategory = null;
-        for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56343) : Array<en.inter.OldShopCategory>)) {
-            e = e_it;
+        for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 56343) : Array<en.inter.OldShopCategory>)) {
+            e = e2;
             var n2: Int;
             if (e._level == null) {
                 n2 = -1;
@@ -629,19 +629,19 @@ class OldShopCategory extends en.Interactive {
             if (this.oldCat != null && mi.oldCat != this.oldCat) {
                 i++;
             } else {
-                var e1: en.inter.ShopBooth = new en.inter.ShopBooth(this._level, x, this.cy, mi.i, mi.p);
-                e1.init();
+                var e: en.inter.ShopBooth = new en.inter.ShopBooth(this._level, x, this.cy, mi.i, mi.p);
+                e.init();
                 var fx2: Fx = this._level.fx;
-                var e1Cx: Int = e1.cx;
-                var e1Cx2: Float = e1.cx;
-                var e1Xr: Float = e1.xr;
-                var value: Float = e1Cx2 + e1.xr;
-                var e1Cy: Int = e1.cy;
-                var e1Cy2: Float = e1.cy;
-                var e1Yr: Float = e1.yr;
-                var value2: Float = e1Cy2 + e1.yr;
-                var e1Hei: Float = e1.hei;
-                fx2.shopReroll(value * 24.0, value2 * 24.0 - e1.hei * 0.5, 16754176);
+                var e1Cx: Int = e.cx;
+                var e1Cx2: Float = e.cx;
+                var e1Xr: Float = e.xr;
+                var value: Float = e1Cx2 + e.xr;
+                var e1Cy: Int = e.cy;
+                var e1Cy2: Float = e.cy;
+                var e1Yr: Float = e.yr;
+                var value2: Float = e1Cy2 + e.yr;
+                var e1Hei: Float = e.hei;
+                fx2.shopReroll(value * 24.0, value2 * 24.0 - e.hei * 0.5, 16754176);
                 n--;
                 x += Std.int(cast 3);
                 var roomAt3: Room;

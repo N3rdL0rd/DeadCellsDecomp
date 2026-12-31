@@ -167,9 +167,9 @@ class DookuArena extends DynamicBiomeDisp {
         this.sbBg.blendMode = h2d.BlendMode.Add;
         if (this.lmap.id != "T_DookuArena" && this.lmap.id != "T_DeathArena") {
             for (r in this.lmap.rooms) {
-                for (m1 in (cast r.markers : Array<Marker>)) {
-                    if (m1.kind == "CustomSpot" && m1.customId == "viewportLimitXMin") {
-                        this.emitterSpot = new tool.FPoint((r.x + m1.cx) * 24, (r.y + m1.cy) * 24);
+                for (m in (cast r.markers : Array<Marker>)) {
+                    if (m.kind == "CustomSpot" && m.customId == "viewportLimitXMin") {
+                        this.emitterSpot = new tool.FPoint((r.x + m.cx) * 24, (r.y + m.cy) * 24);
                     }
                 }
             }
@@ -818,9 +818,9 @@ class DookuArena extends DynamicBiomeDisp {
             if (p.data.dissolve == true) {
                 var bmp: h2d.Bitmap;
                 bmp = (cast p.p.children[0] : h2d.Bitmap);
-                var shader_: Dissolve;
-                shader_ = new Dissolve(noiseTex);
-                (cast bmp.addShader(shader_) : Dissolve);
+                var shader: Dissolve;
+                shader = new Dissolve(noiseTex);
+                (cast bmp.addShader(shader) : Dissolve);
             }
         }
     }
@@ -864,10 +864,10 @@ class DookuArena extends DynamicBiomeDisp {
         if (this.cd.fastCheck.exists(650117120) && this.fallingObject.length > 0) {
             var fallingObjectLength: Int = this.fallingObject.length;
             for (i in 0...fallingObjectLength) {
-                var shader_: Dissolve;
-                shader_ = (cast ((cast this.fallingObject[i].p.children[0] : h2d.Bitmap).getShader(Dissolve)) : Dissolve);
-                if (shader_ != null) {
-                    shader_.sTime += this.foDissolveSpeed * this.tmod;
+                var shader: Dissolve;
+                shader = (cast ((cast this.fallingObject[i].p.children[0] : h2d.Bitmap).getShader(Dissolve)) : Dissolve);
+                if (shader != null) {
+                    shader.sTime += this.foDissolveSpeed * this.tmod;
                 }
             }
         }

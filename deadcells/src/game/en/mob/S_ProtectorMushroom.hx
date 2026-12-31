@@ -548,7 +548,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                var flesh: Int = cast(this._infos.flesh1, Int);
+                var col: Int = cast(this._infos.flesh1, Int);
                 var arg0Cd: tool.Cooldown = this.cd;
                 var frames2: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(377487360);
@@ -575,7 +575,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     if(!(pet.cd.fastCheck.exists(377487360) && !pet.cd.fastCheck.exists(494927872))) return;
                     var fx2: Fx = pet._level.fx;
                     var value13: Float = 0.1 + 0.9 * pet.cd._getRatio(377487360);
-                    fx2.tailLine(pet, flesh, value13, 0.5, null);
+                    fx2.tailLine(pet, col, value13, 0.5, null);
                     return;
                 };
                 if (this.sacrifice) {
@@ -645,21 +645,21 @@ class S_ProtectorMushroom extends en.pet.PetMob {
             var dc: Float;
             var atk: tool.atk.AttackData;
             while (target.hasNext()) {
-                var target1: Entity = target.next();
+                var target: Entity = target.next();
                 var value26: Float;
-                if (target1 == null) {
+                if (target == null) {
                     value26 = 99999.0;
                 } else {
                     var value27: Float;
-                    if (target1 == null) {
+                    if (target == null) {
                         value27 = 99999.0;
                     } else {
-                        var scale=0.020833333333333332;var dx=this.cx+this.xr-(target1.cx+target1.xr);var dy=this.cy+this.yr-scale*this.hei-(target1.cy+target1.yr-scale*target1.hei); value27=dx*dx+dy*dy;
+                        var scale=0.020833333333333332;var dx=this.cx+this.xr-(target.cx+target.xr);var dy=this.cy+this.yr-scale*this.hei-(target.cy+target.yr-scale*target.hei); value27=dx*dx+dy*dy;
                     }
                     value26 = Math.sqrt(value27);
                 }
                 var tr0_var361_2: Bool;
-                if(range>=value26 && target1.canBeHitBy(this)){
+                if(range>=value26 && target.canBeHitBy(this)){
                     var tr0_var9: level.LevelMap;
                     var tr0_var129: level.LevelMap;
                     var tr0_var16: level.LevelMap;
@@ -682,25 +682,25 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     var tr0_rtLimit0:Null<Int> = null;
                     var tr0_rtOwner0:Entity = this;
                     var tr0_var13: Bool;
-                    if (Std.is(target1, en.inter.Door) || Std.is(target1, en.active.EtheralDoorSocle)) {
+                    if (Std.is(target, en.inter.Door) || Std.is(target, en.active.EtheralDoorSocle)) {
                         if (this._level == null) {
                             tr0_var9 = null;
                         } else {
                             tr0_var9 = this._level.map;
                         }
-                        var tr0_eCx: Int = target1.cx;
-                        var tr0_eCy: Int = target1.cy;
+                        var tr0_eCx: Int = target.cx;
+                        var tr0_eCy: Int = target.cy;
                         tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                     } else {
                         tr0_var13 = false;
                     }
                     if (tr0_var13) {
-                        tr0_var361_2 = this.sightCheckCase(target1.cx - 1, target1.cy, (null : Null<Int>)) || this.sightCheckCase(target1.cx + 1, target1.cy, (null : Null<Int>));
+                        tr0_var361_2 = this.sightCheckCase(target.cx - 1, target.cy, (null : Null<Int>)) || this.sightCheckCase(target.cx + 1, target.cy, (null : Null<Int>));
                     } else {
                         var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                         var tr0_var182: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var tr0_var115: Int = Std.int((target1.cx + target1.xr) * 24.0 / 24.0);
-                        var tr0_var126: Int = Std.int(((target1.cy + target1.yr) * 24.0 - target1.hei * 0.5) / 24.0);
+                        var tr0_var115: Int = Std.int((target.cx + target.xr) * 24.0 / 24.0);
+                        var tr0_var126: Int = Std.int(((target.cy + target.yr) * 24.0 - target.hei * 0.5) / 24.0);
                         if (tr0_rtLimit0 != null) {
                             var tr0_var127: Int = tr0_var95;
                             var tr0_var29: Int = tr0_var182;
@@ -1029,18 +1029,18 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                 }else tr0_var361_2=false;
                 if (tr0_var361_2) {
                     var value32: Float;
-                    if (target1 == null) {
+                    if (target == null) {
                         value32 = 99999.0;
                     } else {
                         var value33: Float;
-                        if (target1 == null) {
+                        if (target == null) {
                             value33 = 99999.0;
                         } else {
-                            var scale=0.020833333333333332;var dx=this.cx+this.xr-(target1.cx+target1.xr);var dy=this.cy+this.yr-scale*this.hei-(target1.cy+target1.yr-scale*target1.hei); value33=dx*dx+dy*dy;
+                            var scale=0.020833333333333332;var dx=this.cx+this.xr-(target.cx+target.xr);var dy=this.cy+this.yr-scale*this.hei-(target.cy+target.yr-scale*target.hei); value33=dx*dx+dy*dy;
                         }
                         value32 = Math.sqrt(value33);
                     }
-                    var target1Radius: Float = target1.radius;
+                    var target1Radius: Float = target.radius;
                     dc = value32 - target1Radius / 24.0;
                     var fullDist2: Float = fullDist;
                     if (fullDist2 >= dc) {
@@ -1106,9 +1106,9 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     }
                     var this3: en.mob.S_ProtectorMushroom = this;
                     atk = tool.atk.AttackUtils.createFromHeroItem(this3, item2, power * ratio);
-                    tool.atk.AttackUtils.hit(atk, target1);
+                    tool.atk.AttackUtils.hit(atk, target);
                     if (atk.isSuccess()) {
-                        target1.bump(0.5*(target1==null?this.dir:((this.cx+this.xr)*24.0>(target1.cx+target1.xr)*24.0?-1:1))*ratio,ratio*-0.5,null);
+                        target.bump(0.5*(target==null?this.dir:((this.cx+this.xr)*24.0>(target.cx+target.xr)*24.0?-1:1))*ratio,ratio*-0.5,null);
                     }
                 }
             }

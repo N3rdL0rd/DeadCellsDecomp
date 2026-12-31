@@ -111,8 +111,8 @@ class ShovelCampFire extends en.Interactive {
         var life: Int = this.life;
         var i: tool.InventItem;
         var id: en.inter.ItemDrop;
-        var id1: en.inter.ItemDrop;
-        var id11: en.inter.ItemDrop;
+        var id2: en.inter.ItemDrop;
+        var id3: en.inter.ItemDrop;
         switch (life) {
             case 0:
                 i = tool.InventItem.fromItem("BigGem", null);
@@ -125,30 +125,30 @@ class ShovelCampFire extends en.Interactive {
                 id.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
                 id.dy = -(0.3 + Math.random() * 0.3);
                 i = tool.InventItem.fromItem("MediumGem", null);
-                id1 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
-                id1.init();
-                id1.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
-                id1.dy = -(0.3 + Math.random() * 0.3);
+                id2 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
+                id2.init();
+                id2.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
+                id2.dy = -(0.3 + Math.random() * 0.3);
                 i = tool.InventItem.fromItem("SmallGem", null);
-                id11 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
-                id11.init();
-                id11.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
-                id11.dy = -(0.3 + Math.random() * 0.3);
+                id3 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
+                id3.init();
+                id3.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
+                id3.dy = -(0.3 + Math.random() * 0.3);
                 i = tool.InventItem.fromItem("SmallGem", null);
                 id = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
                 id.init();
                 id.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
                 id.dy = -(0.3 + Math.random() * 0.3);
                 i = tool.InventItem.fromItem("SmallGem", null);
-                id1 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
-                id1.init();
-                id1.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
-                id1.dy = -(0.3 + Math.random() * 0.3);
+                id2 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
+                id2.init();
+                id2.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
+                id2.dy = -(0.3 + Math.random() * 0.3);
                 i = tool.InventItem.fromItem("SmallGem", null);
-                id11 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
-                id11.init();
-                id11.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
-                id11.dy = -(0.3 + Math.random() * 0.3);
+                id3 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
+                id3.init();
+                id3.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
+                id3.dy = -(0.3 + Math.random() * 0.3);
             case 1:
                 i = tool.InventItem.fromItem("MediumGem", null);
                 id = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
@@ -156,15 +156,15 @@ class ShovelCampFire extends en.Interactive {
                 id.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
                 id.dy = -(0.3 + Math.random() * 0.3);
                 i = tool.InventItem.fromItem("MediumGem", null);
-                id1 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
-                id1.init();
-                id1.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
-                id1.dy = -(0.3 + Math.random() * 0.3);
+                id2 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
+                id2.init();
+                id2.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
+                id2.dy = -(0.3 + Math.random() * 0.3);
                 i = tool.InventItem.fromItem("SmallGem", null);
-                id11 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
-                id11.init();
-                id11.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
-                id11.dy = -(0.3 + Math.random() * 0.3);
+                id3 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
+                id3.init();
+                id3.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
+                id3.dy = -(0.3 + Math.random() * 0.3);
                 i = tool.InventItem.fromItem("SmallGem", null);
                 id = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
                 id.init();
@@ -177,10 +177,10 @@ class ShovelCampFire extends en.Interactive {
                 id.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
                 id.dy = -(0.3 + Math.random() * 0.3);
                 i = tool.InventItem.fromItem("SmallGem", null);
-                id1 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
-                id1.init();
-                id1.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
-                id1.dy = -(0.3 + Math.random() * 0.3);
+                id2 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
+                id2.init();
+                id2.dx = (0.1 + Math.random() * 0.19999999999999998) * (Std.random(2) * 2 - 1);
+                id2.dy = -(0.3 + Math.random() * 0.3);
         }
         super.onDamage(a);
     }

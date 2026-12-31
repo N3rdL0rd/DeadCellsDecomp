@@ -219,30 +219,30 @@ class Scorpio extends en.Mob {
         atk.dynOnChargeComplete = function(): Void {
             this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + 22 * this.dir, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
         };
-        atk.dynOnTouchEntity = (this_) -> {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = (e) -> {
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         if (a.isSuccess()) {
             var value: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-            this_.setAffectS(90, cast(inf.props.duration, Float), Const.scaleMobValueToTier(inf.props.dps, Std.int(value)), null);
+            e.setAffectS(90, cast(inf.props.duration, Float), Const.scaleMobValueToTier(inf.props.dps, Std.int(value)), null);
         }
         return;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addFrontRect(cast 11, 3.0, null, null, null);
-        atk1.dynOnChargeStart = () -> {
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
+        var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
+        atk2.addFrontRect(cast 11, 3.0, null, null, null);
+        atk2.dynOnChargeStart = () -> {
         this.spr.get_anim().play("SpitLoad", null, null).loop(null);
-        atk1.playChargeSfx(null, null);
+        atk2.playChargeSfx(null, null);
         return;
     };
-        atk1.dynOnAttackAnim = () -> {
+        atk2.dynOnAttackAnim = () -> {
         this.spr.get_anim().play("spit", null, null);
-        atk1.playReleaseSfx(null, null);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
-        a.onHit = (__lam0: Entity, __lam1: Entity) -> {
+        atk2.playReleaseSfx(null, null);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
+        a.onHit = (from: Entity, e: Entity) -> {
             if (a.isSuccess()) {
                 var value2: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-                __lam1.setAffectS(90, cast(inf1.props.duration, Float), Const.scaleMobValueToTier(inf1.props.dps, Std.int(value2)), null);
+                e.setAffectS(90, cast(inf2.props.duration, Float), Const.scaleMobValueToTier(inf2.props.dps, Std.int(value2)), null);
             }
         };
         var ang: Float = (this.dir == 1 ? 0.0 : 3.14);

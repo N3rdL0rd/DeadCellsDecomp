@@ -194,7 +194,7 @@ class Golem extends en.Mob {
         return;
     };
         atk.dynOnCharging = function(r): Void { this._level.fx.chargePunchGolem(this.__uid, (this.cx + this.xr) * 24.0 - this.dir * 50, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 96.0, r, 15700282); };
-        atk.dynOnExecute = function(value: Float): Void {
+        atk.dynOnExecute = function(r: Float): Void {
                 this.spr.get_anim().play("atk", null, null).loop(null).stopOnLastFrame();
                 this.cd._setF(1170210816, 0.5 * this.cd.baseFps, false);
                 this.get_mvWalk().hJump(this.dir * cast(inf.props.distance, Float) * 1.5, 0.0, 3.0, false);
@@ -491,10 +491,10 @@ class Golem extends en.Mob {
         };
         atk.canUse = () -> this.isOnScreen;
         if (this.isAngry) {
-            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("stunGround");
-            var stunGroundAttack: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-            stunGroundAttack.addFrontRect(cast(inf1.props.range, Int), 3.0, null, null, null);
-            stunGroundAttack.setTimers(inf1.charge, inf1.coolDown, null);
+            var inf2: Rows.MobSkillRow = super.getOldSkillInfos("stunGround");
+            var stunGroundAttack: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
+            stunGroundAttack.addFrontRect(cast(inf2.props.range, Int), 3.0, null, null, null);
+            stunGroundAttack.setTimers(inf2.charge, inf2.coolDown, null);
             stunGroundAttack.dynOnChargeStart = () -> {
         this.spr.get_anim().play("smashLoad", null, null).loop(null);
         stunGroundAttack.playChargeSfx(null, null);
@@ -544,14 +544,14 @@ class Golem extends en.Mob {
             o = team2.opponentsIterator.reset(team2);
         }
         while (o.hasNext()) {
-            var o1: Entity = o.next();
-            if (o1.get_pf() == this.get_pf()) {
-                if (o1._level != null) {
-                    if ((o1._level == null ? null : o1._level.map) != null) {
-                        flag9 = (o1._level == null ? null : o1._level.map).hasColl(o1.cx, (o1.cy + 1)) && o1.yr >= (o1._level == null ? null : o1._level.map).getGroundYr(o1.cx, o1.cy, o1.xr, o1.yr) && o1.dy == 0.0 || !o1.ignoreSlopes && Math.abs(o1.dy) < 0.1 && ({
-                            var slopeMap: LevelMap = (o1._level == null ? null : o1._level.map);
-                            var slopeX: Int = o1.cx;
-                            var slopeY: Int = o1.cy;
+            var o: Entity = o.next();
+            if (o.get_pf() == this.get_pf()) {
+                if (o._level != null) {
+                    if ((o._level == null ? null : o._level.map) != null) {
+                        flag9 = (o._level == null ? null : o._level.map).hasColl(o.cx, (o.cy + 1)) && o.yr >= (o._level == null ? null : o._level.map).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0 || !o.ignoreSlopes && Math.abs(o.dy) < 0.1 && ({
+                            var slopeMap: LevelMap = (o._level == null ? null : o._level.map);
+                            var slopeX: Int = o.cx;
+                            var slopeY: Int = o.cy;
                             slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0;
                         });
                     } else {
@@ -564,27 +564,27 @@ class Golem extends en.Mob {
                 flag9 = false;
             }
             if (flag9) {
-                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
                 a.addTag(7);
                 a.addTag(9);
                 a.addTag(14);
-                tool.atk.AttackUtils.hit(a, o1);
+                tool.atk.AttackUtils.hit(a, o);
                 if (a.isSuccess()) {
-                    o1.setAffectS(8, cast(inf1.props.stunTime, Float), true);
+                    o.setAffectS(8, cast(inf2.props.stunTime, Float), true);
                 }
             }
         }
-        this.lockAiS(inf1.lockAiAfter);
+        this.lockAiS(inf2.lockAiAfter);
         stunGroundAttack.playReleaseSfx(null, null);
         return;
     };
             stunGroundAttack.canUse = () -> this.isOnScreen;
         }
-        var inf11: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf11);
-        atk1.addSurroundingCircle(inf11.radius);
-        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
-        atk1.dynOnCharging = (atk) -> {
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+        var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
+        atk2.addSurroundingCircle(inf2.radius);
+        atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null); };
+        atk2.dynOnCharging = (atk) -> {
         var hasSetF: Bool;
         var value2: Float;
         var flag5: Bool;
@@ -614,11 +614,11 @@ class Golem extends en.Mob {
             flag5 = false;
         }
         if (flag5 && this.nemesisTarget.get_pf() == this.get_pf()) {
-            atk1.interrupt();
+            atk2.interrupt();
         }
         return;
     };
-        atk1.dynOnChargeComplete = () -> {
+        atk2.dynOnChargeComplete = () -> {
         var viewport: Viewport = this._level.viewport;
         viewport.cd._setF(226492416, 0.5 * viewport.cd.baseFps, true, null);
         this.lockAiS(0.75);
@@ -627,11 +627,11 @@ class Golem extends en.Mob {
         this._level.fx.entityTeleport((nemesisTarget2.cx + nemesisTarget2.xr) * 24.0, (nemesisTarget3.cy + nemesisTarget3.yr) * 24.0 - nemesisTarget3.hei * 0.5, (cast(this.tcx, Int) : Int) * 24, this.cy * 24, 16737792);
         this.nemesisTarget.setPosCase(cast(this.tcx, Int), this.cy, null, null);
         this.lookAt(this.nemesisTarget);
-        atk1.playReleaseSfx(null, null);
+        atk2.playReleaseSfx(null, null);
         this.tcx = null;
         return;
     };
-        atk1.dynOnInterrupt = function(r): Void { this.tcx = null; };
+        atk2.dynOnInterrupt = function(r): Void { this.tcx = null; };
     }
 
     public function addOrgue(tcx: Int, tcy: Int): Void {

@@ -1467,13 +1467,13 @@ class JavelinSnake extends en.Mob {
 
     public override function initSkills(): Void {
         super.initSkills();
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
-        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
-        atk.addSurroundingCircle(inf.radius);
+        var e: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(e);
+        atk.addSurroundingCircle(e.radius);
         atk.canUse = () -> this.stuckInGroundJavelin != null;
         atk.dynOnChargeStart = () -> {
-        this.setAffectS(5, inf.charge + inf.lockAiAfter);
-        this.spr.get_anim().play(inf.chargeAnim, null, null);
+        this.setAffectS(5, e.charge + e.lockAiAfter);
+        this.spr.get_anim().play(e.chargeAnim, null, null);
         atk.playChargeSfx(null, null);
         this._level.fx.attackAnnounce(this.stuckInGroundJavelin);
         return;
@@ -1505,11 +1505,11 @@ class JavelinSnake extends en.Mob {
         }
         @:bypassAccessor this.dir = dir2;
         this.javelinAndTeleportPhase = false;
-        this.spr.get_anim().play(inf.execAnim, null, null);
+        this.spr.get_anim().play(e.execAnim, null, null);
         atk.playReleaseSfx(null, null);
         return;
     };
-        atk.dynOnTouchEntity = (this_) -> {
+        atk.dynOnTouchEntity = (e2) -> {
         var x: Float = (this.cx + this.xr) * 24.0;
         var y: Float = (this.cy + this.yr) * 24.0;
         var attackWid: Int = 96;
@@ -1517,15 +1517,15 @@ class JavelinSnake extends en.Mob {
         if (ui.Console.ME.flags.exists("area")) {
             this._level.fx.debugShockWaveHit(x, y, attackWid, attackHeight, 16711680);
         }
-        var value2: Float = (this_.cx + this_.xr) * 24.0 - x;
-        var atkSucceed: Bool = (attackWid : Float) >= (value2 < 0.0 ? -value2 : value2) && y >= (this_.cy + this_.yr) * 24.0 - this_.hei * 0.5 - 24.0 && attackHeight >= y - ((this_.cy + this_.yr) * 24.0 - this_.hei * 0.5 - 24.0) && !this_.cd.fastCheck.exists(1920991232);
+        var value2: Float = (e2.cx + e2.xr) * 24.0 - x;
+        var atkSucceed: Bool = (attackWid : Float) >= (value2 < 0.0 ? -value2 : value2) && y >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - 24.0 && attackHeight >= y - ((e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - 24.0) && !e2.cd.fastCheck.exists(1920991232);
         if (atkSucceed) {
-            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
-            if (atk.isSuccess() && this_.life > 0 && !this_.destroyed) {
-                var value3: Float = this.dir * inf.props.bump;
-                this_.bump(value3, 0.0, null);
-                var this_Cd: tool.Cooldown = this_.cd;
-                var frames: Float = Math.ffloor(this_.cd.baseFps * 1000.0) / 1000.0;
+            var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, e.power, null, e2);
+            if (atk.isSuccess() && e2.life > 0 && !e2.destroyed) {
+                var value3: Float = this.dir * e.props.bump;
+                e2.bump(value3, 0.0, null);
+                var this_Cd: tool.Cooldown = e2.cd;
+                var frames: Float = Math.ffloor(e2.cd.baseFps * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.ToolCdInst = this_Cd.fastCheck.get(1920991232);
                 if (get2 == null || !(frames < get2.frames) || !false) {
                     if (frames <= 0.0 && get2 != null) {
@@ -1548,9 +1548,9 @@ class JavelinSnake extends en.Mob {
         }
         return;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("javelinThrow");
-        var javelinThrow: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        javelinThrow.addFrontRect(inf1.radius, cast(inf1.props.height, Float), inf1.props.triggerDistance, null, null);
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("javelinThrow");
+        var javelinThrow: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+        javelinThrow.addFrontRect(inf.radius, cast(inf.props.height, Float), inf.props.triggerDistance, null, null);
         javelinThrow.canUse = function(): Bool {
         var levelMap2: LevelMap;
         var levelMap3: LevelMap;
@@ -1588,17 +1588,17 @@ class JavelinSnake extends en.Mob {
         return flag && this.aTarget != null && this.stuckInGroundJavelin == null && this.get_pf() != null && this.aTarget.get_pf() != null && this.aTarget.get_pf() != this.get_pf();
     };
         javelinThrow.dynOnChargeStart = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null);
+        var play: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+            play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
         play.stopOnLastFrame();
         javelinThrow.playChargeSfx(null, null);
         return;
     };
-        javelinThrow.dynOnCharging = (inf) -> {
-        var propsDelay: Float = cast(inf1.props.delay, Float);
-        if (propsDelay < inf && !this.hasJavelinTarget) {
+        javelinThrow.dynOnCharging = (e) -> {
+        var propsDelay: Float = cast(inf.props.delay, Float);
+        if (propsDelay < e && !this.hasJavelinTarget) {
             this.javelinTargetCX = this.aTarget.cx;
             this.javelinTargetCY = this.aTarget.cy;
             this.hasJavelinTarget = true;
@@ -1609,20 +1609,20 @@ class JavelinSnake extends en.Mob {
         var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
     };
         javelinThrow.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+        var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+            play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
         }
         javelinThrow.playReleaseSfx(null, null);
         return;
     };
         var fn: (Void -> Bool) = () -> {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         if (this.currentJavelinBullet != null) {
             this.currentJavelinBullet.destroy();
             this.currentJavelinBullet = null;
         }
-        var propsSpeed: Float = cast(inf1.props.speed, Float);
+        var propsSpeed: Float = cast(inf.props.speed, Float);
         var javelinTargetCX2: Int = this.javelinTargetCX;
         var javelinTargetCY2: Int = this.javelinTargetCY;
         if (this._infos == null) {
@@ -1634,7 +1634,7 @@ class JavelinSnake extends en.Mob {
             var get3: Rows.MobRow = Data.mob.byId.get(this.type);
             this._infos = get3;
         }
-        var javelin: en.bu.Javelin = new en.bu.Javelin(this, a, propsSpeed, javelinTargetCX2, javelinTargetCY2, glowInnerColor, cast(this._infos.glowOuterColor, Int), inf1.sfxHit);
+        var javelin: en.bu.Javelin = new en.bu.Javelin(this, a, propsSpeed, javelinTargetCX2, javelinTargetCY2, glowInnerColor, cast(this._infos.glowOuterColor, Int), inf.sfxHit);
         javelin.init();
         this.currentJavelinBullet = javelin;
         this.javelinAndTeleportPhase = true;
@@ -1645,7 +1645,7 @@ class JavelinSnake extends en.Mob {
         }
         currentJavelinBullet.removeAllLights(true);
         currentJavelinBullet.createLight(16758801, 1.2 * cast(value4, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
-        this.currentJavelinBullet.maxDist = cast(inf1.props.distance, Float) * 24.0;
+        this.currentJavelinBullet.maxDist = cast(inf.props.distance, Float) * 24.0;
         if (this._infos == null) {
             var get4: Rows.MobRow = Data.mob.byId.get(this.type);
             this._infos = get4;
@@ -1665,30 +1665,30 @@ class JavelinSnake extends en.Mob {
         var fn2: (Void -> Void) = fn;
         javelinThrow.dynOnChargeComplete = fn2;
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("claw1");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
-        atk1.addFrontRect(inf2.radius, cast(inf2.props.height, Float), inf2.props.distance, null, null);
-        atk1.canUse = () -> !this.lastAttackUsed;
-        atk1.dynOnChargeStart = () -> {
+        var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
+        atk4.addFrontRect(inf2.radius, cast(inf2.props.height, Float), inf2.props.distance, null, null);
+        atk4.canUse = () -> !this.lastAttackUsed;
+        atk4.dynOnChargeStart = () -> {
         this.lastAttackUsed = true;
         var play: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
-        atk1.playChargeSfx(null, null);
+        atk4.playChargeSfx(null, null);
         return;
     };
-        atk1.dynOnAttackAnim = () -> {
+        atk4.dynOnAttackAnim = () -> {
         var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null);
+        atk4.playReleaseSfx(null, null);
         return;
     };
-        atk1.dynOnChargeComplete = function(): Void {
-            this._level.fx.playEnmAnim("FxSerpentAtkA/FxSerpentAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), false);
+        atk4.dynOnChargeComplete = function(): Void {
+            this._level.fx.playEnmAnim("FxSerpentAtkA/FxSerpentAtkA", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk4.getCastSpeed(), false);
         };
-        atk1.dynOnExecute = (inf) -> {
+        atk4.dynOnExecute = (e) -> {
         var value5: Float;
         var left: Int;
         var value6: Float = this.dir * cast(inf2.props.bump, Float) * 2.0;
@@ -1715,12 +1715,12 @@ class JavelinSnake extends en.Mob {
         }
         return;
     };
-        atk1.dynOnTouchEntity = (inf) -> {
-        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf);
-        if (atk.isSuccess() && inf.life > 0 && !inf.destroyed) {
-            inf.setAffectS(90, cast(inf2.props.duration, Float), inf2.props.dps, null);
+        atk4.dynOnTouchEntity = (e) -> {
+        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e);
+        if (atk.isSuccess() && e.life > 0 && !e.destroyed) {
+            e.setAffectS(90, cast(inf2.props.duration, Float), inf2.props.dps, null);
             var value9: Float = this.dir * cast(inf2.props.bump, Float);
-            inf.bump(value9, 0.0, null);
+            e.bump(value9, 0.0, null);
         }
         var oldSkill: OldSkill = this.getOldSkill("claw2");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
@@ -1752,7 +1752,7 @@ class JavelinSnake extends en.Mob {
         atk2.playReleaseSfx(null, null);
         return;
     };
-        atk2.dynOnExecute = (inf) -> {
+        atk2.dynOnExecute = (e) -> {
         var value5: Float;
         var left: Int;
         var value6: Float = this.dir * cast(inf3.props.bump, Float) * 2.0;
@@ -1782,12 +1782,12 @@ class JavelinSnake extends en.Mob {
         atk2.dynOnChargeComplete = function(): Void {
             this._level.fx.playEnmAnim("FxSerpentAtkB/FxSerpentAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), false);
         };
-        atk2.dynOnTouchEntity = (inf) -> {
-        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, inf);
-        if (atk.isSuccess() && inf.life > 0 && !inf.destroyed) {
-            inf.setAffectS(90, cast(inf3.props.duration, Float), inf3.props.dps, null);
+        atk2.dynOnTouchEntity = (e) -> {
+        var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, e);
+        if (atk.isSuccess() && e.life > 0 && !e.destroyed) {
+            e.setAffectS(90, cast(inf3.props.duration, Float), inf3.props.dps, null);
             var value9: Float = this.dir * cast(inf3.props.bump, Float);
-            inf.bump(value9, 0.0, null);
+            e.bump(value9, 0.0, null);
             var oldSkill: OldSkill = this.getOldSkill("tail");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "tail";
@@ -1827,12 +1827,12 @@ class JavelinSnake extends en.Mob {
         atk3.dynOnChargeComplete = function(): Void {
             this._level.fx.playEnmAnim("FxSerpentAtkC/FxSerpentAtkC", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk3.getCastSpeed(), false);
         };
-        atk3.dynOnTouchEntity = (inf) -> {
+        atk3.dynOnTouchEntity = (e) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf4.power, null);
-        tool.atk.AttackUtils.hit(a, inf);
+        tool.atk.AttackUtils.hit(a, e);
         if (a.isSuccess()) {
-            inf.bump(this.dir * cast(inf4.props.bump, Float), -0.1, null);
-            inf.setAffectS(8, cast(inf4.props.duration, Float));
+            e.bump(this.dir * cast(inf4.props.bump, Float), -0.1, null);
+            e.setAffectS(8, cast(inf4.props.duration, Float));
         }
         return;
     };

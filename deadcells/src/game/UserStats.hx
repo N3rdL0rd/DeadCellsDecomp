@@ -411,8 +411,8 @@ class UserStats implements hxbit.Serializable {
             }
         }
         if (b) {
-            var monsterStat: MonsterStat = new MonsterStat(id, 1, 0, (isElite ? 1 : 0));
-            this.monsters.push(monsterStat);
+            var m: MonsterStat = new MonsterStat(id, 1, 0, (isElite ? 1 : 0));
+            this.monsters.push(m);
         }
         var n: Int = 0;
         for (monster in this.monsters) {
@@ -426,8 +426,8 @@ class UserStats implements hxbit.Serializable {
     public function killedByMob(id: String): Void {
         var m: MonsterStat;
         var m: MonsterStat;
-        for (m_it in this.monsters) {
-            m = m_it;
+        for (m2 in this.monsters) {
+            m = m2;
             if (m.id == id) {
                 m.killedBy++;
                 return;

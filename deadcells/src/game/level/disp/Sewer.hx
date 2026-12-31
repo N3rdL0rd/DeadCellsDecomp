@@ -386,21 +386,21 @@ class Sewer extends BiomeDisp {
                 if (sbAddProps3.tile.isDisposed() && assetsFx2.pages.length == 1) {
                     sbAddProps3.tile.setTexture(assetsFx2.pages[0].innerTex);
                 }
-                var hSpriteBE: HSpriteBE;
-                hSpriteBE = new HSpriteBE(sbAddProps3, assetsFx2, "fxGlowRed", n2);
+                var gg: HSpriteBE;
+                gg = new HSpriteBE(sbAddProps3, assetsFx2, "fxGlowRed", n2);
                 var pivot: SpritePivot;
-                pivot = hSpriteBE.pivot;
+                pivot = gg.pivot;
                 pivot.centerFactorX = cast(centerFactorX2, Float);
                 pivot.centerFactorY = cast(centerFactorY2, Float);
                 pivot.usingFactor = true;
                 pivot.isUndefined = false;
-                hSpriteBE.updateTile();
-                hSpriteBE.scaleX = 1.5;
-                hSpriteBE.scaleY = 1.5;
-                hSpriteBE.a = 0.1;
-                hSpriteBE.x = (xmin + (xmax - xmin + 1) * 0.5) * 24.0;
-                hSpriteBE.y = (ymin + (ymax - ymin + 1) * 0.5) * 24.0;
-                super.addDecoLight(hSpriteBE.x, hSpriteBE.y, "SewersAlcove_Red");
+                gg.updateTile();
+                gg.scaleX = 1.5;
+                gg.scaleY = 1.5;
+                gg.a = 0.1;
+                gg.x = (xmin + (xmax - xmin + 1) * 0.5) * 24.0;
+                gg.y = (ymin + (ymax - ymin + 1) * 0.5) * 24.0;
+                super.addDecoLight(gg.x, gg.y, "SewersAlcove_Red");
             }
         }
     }
@@ -2105,8 +2105,8 @@ class Sewer extends BiomeDisp {
                 var pipe: { var childs: Array<DynElem>; var cx: Int; var cy: Int; } = pipes[i].child;
                 var j: Int = 0;
                 while (j < pipe.childs.length) {
-                    var next = { parent: pipe, child: (cast pipe.childs : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>)[j] };
-                    pipes.push(next);
+                    var info = { parent: pipe, child: (cast pipe.childs : Array<{ var childs: Array<DynElem>; var cx: Int; var cy: Int; }>)[j] };
+                    pipes.push(info);
                     j++;
                 }
                 i++;

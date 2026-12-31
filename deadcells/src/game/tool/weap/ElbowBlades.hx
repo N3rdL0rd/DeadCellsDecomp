@@ -72,11 +72,11 @@ class ElbowBlades extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (!super.canHit(e1, null)) {
+            var e: Entity = e.next();
+            if (!super.canHit(e, null)) {
                 continue;
             }
-            this.hitFromWeapon(e1);
+            this.hitFromWeapon(e);
             anyHit = true;
         }
         if (super.get_cycle() == 0 && !anyHit) {

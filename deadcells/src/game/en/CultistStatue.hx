@@ -11,8 +11,8 @@ class CultistStatue extends Entity {
 
     public var lock: Bool;
 
-    public function new(level_: pr.Level, x: Int, y: Int) {
-        super(level_, x, y);
+    public function new(level: pr.Level, x: Int, y: Int) {
+        super(level, x, y);
         super.disableAllPhysics();
         this.lock = true;
     }

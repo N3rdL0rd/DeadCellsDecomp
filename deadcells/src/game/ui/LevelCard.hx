@@ -16,10 +16,10 @@ class LevelCard {
     public var name: String;
     public var levelLogoBitmap: h2d.Bitmap;
 
-    public function new(level_: Rows.LevelRow2, levelLogoTile: h2d.Tile) {
-        this.level = level_;
-        this.id = level_.id;
-        this.name = level_.name;
+    public function new(level: Rows.LevelRow2, levelLogoTile: h2d.Tile) {
+        this.level = level;
+        this.id = level.id;
+        this.name = level.name;
         this.levelLogoBitmap = new h2d.Bitmap(levelLogoTile, null);
     }
 
@@ -152,7 +152,7 @@ class LevelCard {
             var m: h3d.Matrix = new h3d.Matrix();
             m.identity();
             m.colorSaturate(-1.0);
-            var lockedFilter: h2d.filter.ColorMatrix = new h2d.filter.ColorMatrix(m);
+            var greyFilter: h2d.filter.ColorMatrix = new h2d.filter.ColorMatrix(m);
             m = new h3d.Matrix();
             m.identity();
             m.colorSaturate(-1.0);
@@ -160,9 +160,9 @@ class LevelCard {
             m._41 += 0.03137254901960784;
             m._42 += 0.1411764705882353;
             m._43 += 0.38823529411764707;
-            var logoFilter: h2d.filter.ColorMatrix = new h2d.filter.ColorMatrix(m);
-            frame.set_filter(lockedFilter);
-            this.levelLogoBitmap.set_filter(logoFilter);
+            var blueFilter: h2d.filter.ColorMatrix = new h2d.filter.ColorMatrix(m);
+            frame.set_filter(greyFilter);
+            this.levelLogoBitmap.set_filter(blueFilter);
         } else {
             if (showTitle) {
                 var n2: Null<Int>;

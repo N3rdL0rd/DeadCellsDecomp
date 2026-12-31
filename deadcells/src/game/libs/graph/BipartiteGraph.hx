@@ -56,10 +56,10 @@ class BipartiteGraph {
             pairV[m2 - 1] = cast(null, Int);
         }
         this.pairV = pairV;
-        for (u1 in 0...this.n) {
-            this.adj[u1] = ([] : Array<Int>);
-            this.pairU[u1] = libs.graph.BipartiteGraph.NIL;
-            this._dist[u1] = libs.graph.BipartiteGraph.INF;
+        for (u in 0...this.n) {
+            this.adj[u] = ([] : Array<Int>);
+            this.pairU[u] = libs.graph.BipartiteGraph.NIL;
+            this._dist[u] = libs.graph.BipartiteGraph.INF;
         }
         for (v in 0...this.m) {
             this.pairV[v] = libs.graph.BipartiteGraph.NIL;
@@ -197,8 +197,8 @@ class BipartiteGraph {
         }
         var right: Array<Int> = list2;
         var i: Int = 0;
-        for (i_it in cover[0]) {
-            i = i_it;
+        for (i2 in cover[0]) {
+            i = i2;
             left.remove(i);
         }
         for (i in cover[1]) {
@@ -236,15 +236,15 @@ class BipartiteGraph {
             this._dist[nil] = inf2;
         }
         while (queue.length > 0) {
-            var u1: Null<Int> = queue.shift();
-            var u1_2: Int = cast(u1, Int);
+            var u: Null<Int> = queue.shift();
+            var u1_2: Int = cast(u, Int);
             var nil2: Int = libs.graph.BipartiteGraph.NIL;
             var maxDist: Int = (u1_2 < 0 ? this._maxDist : this._dist[u1_2]);
             var maxDist2: Int = (nil2 < 0 ? this._maxDist : this._dist[nil2]);
             if (maxDist >= maxDist2) {
                 continue;
             }
-            for (v in (cast this.adj[cast(u1, Int)] : Array<Int>)) {
+            for (v in (cast this.adj[cast(u, Int)] : Array<Int>)) {
                 var pairV: Int;
                 pairV = this.pairV[v];
                 var maxDist3: Int = (pairV < 0 ? this._maxDist : this._dist[pairV]);
@@ -252,7 +252,7 @@ class BipartiteGraph {
                     var pairV2: Int;
                     pairV2 = this.pairV[v];
                     var u1_3: Int;
-                    u1_3 = cast(u1, Int);
+                    u1_3 = cast(u, Int);
                     var maxDist4: Int = (u1_3 < 0 ? this._maxDist : this._dist[u1_3]);
                     var maxDist5: Int;
                     maxDist5 = maxDist4 + 1;

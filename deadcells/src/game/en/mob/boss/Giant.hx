@@ -281,8 +281,8 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public override function onBossLevelUp(): Void {
         super.onBossLevelUp();
         var hand: en.mob.boss.giant.HandBase = null;
-        for (hand_it in this.hands) {
-            hand = hand_it;
+        for (hand2 in this.hands) {
+            hand = hand2;
             hand.resetAction();
             hand.idleTime = 99999.0;
         }
@@ -848,9 +848,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            var value: Float = (e1.cx + e1.xr) * 24.0;
-            var value2: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var e: Entity = e.next();
+            var value: Float = (e.cx + e.xr) * 24.0;
+            var value2: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             var value3: Float = (fromX - toX) * (fromX - toX) + (fromY - toY) * (fromY - toY);
             var value4: Float;
             if (value3 == 0.0) {
@@ -865,18 +865,18 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             var d: Float;
             d = Math.sqrt(value4);
             if (d < 6.0) {
-                e1.cancelVelocities();
+                e.cancelVelocities();
                 var gameHero: en.Hero = this._level.game.hero;
                 var dist: Float = this.combatZoneCXMid * 24 - (gameHero.cx + gameHero.xr) * 24.0;
                 dir = (dist > 0.0 ? 1 : -1);
                 var strength: Float = Math.max(Math.abs(dist / 24.0), 2.0);
-                e1.bump(dir * strength / 30.0 * 2.0, 0.0, null);
-                if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && !e1.cd._hasSetF(1654652928, e1.cd.baseFps, false)) {
+                e.bump(dir * strength / 30.0 * 2.0, 0.0, null);
+                if (e.life > 0 && !e.destroyed && e.canBeHitBy(this) && !e.cd._hasSetF(1654652928, e.cd.baseFps, false)) {
                     var inf: Rows.MobSkillRow;
                     inf = super.getOldSkillInfos("laserVise");
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-                    tool.atk.AttackUtils.hit(a, e1);
+                    tool.atk.AttackUtils.hit(a, e);
                 }
             }
         }
@@ -893,18 +893,18 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.jawsOffsetX = (2.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
             }
             var rate: Float = this.cd._getRatio(1602224128);
-            var jawOpen: Int = 24;
+            var openHei: Int = 24;
             if (rate < 0.25) {
-                this.jawsOffsetY = rate / 0.25 * jawOpen;
+                this.jawsOffsetY = rate / 0.25 * openHei;
             } else {
                 if (rate < 0.75) {
-                    this.jawsOffsetY = jawOpen;
+                    this.jawsOffsetY = openHei;
                     var hasSetF: Bool = this.cd._hasSetF(-1623195648, 0.1 * this.cd.baseFps, false);
                     if (!hasSetF && this.screamFx) {
                         this._level.fx.giantScream((this.cx + this.xr) * 24.0 + this.curHeadOffsetX, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.curHeadOffsetY + 72.0);
                     }
                 } else {
-                    this.jawsOffsetY = (1.0 - (rate - 0.75) / 0.25) * jawOpen;
+                    this.jawsOffsetY = (1.0 - (rate - 0.75) / 0.25) * openHei;
                 }
             }
         } else {
@@ -1020,9 +1020,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         rightShoulderGlow3.rotation = this.rightShoulder.rotation;
         this.leftShoulderFx.alpha = 0.7 + (Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.3) + 1.0) * 0.5 * 0.3;
         this.rightShoulderFx.alpha = 0.7 + (Math.cos(pr.Game.ME.ftime * en.mob.boss.Giant.BREATHE_SPEED + 0.4) + 1.0) * 0.5 * 0.3;
-        var n: Int = this.bossLevel - 1;
-        if (n > 2) {
-            n = 2;
+        var destroyedLevel: Int = this.bossLevel - 1;
+        if (destroyedLevel > 2) {
+            destroyedLevel = 2;
         }
         if (!this._level.game.hasCinematic()) {
             var gameHero: en.Hero = this._level.game.hero;
@@ -1038,30 +1038,30 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (this.cd.fastCheck.exists(-1619001344) && this.lastGroundedHand != null) {
                 this.jaws.set_visible(true);
                 if (({ var hand: en.mob.boss.giant.Hand = this.lastGroundedHand; (hand.cx + hand.xr) * 24.0; }) < this.weakenedX) {
-                                        this.spr.set(null, "leftHeadSide", n);
-                                        this.jaws.set(null, "leftMouthSide", n);
+                                        this.spr.set(null, "leftHeadSide", destroyedLevel);
+                                        this.jaws.set(null, "leftMouthSide", destroyedLevel);
                 } else {
-                                        this.spr.set(null, "rightHeadSide", n);
-                                        this.jaws.set(null, "rightMouthSide", n);
+                                        this.spr.set(null, "rightHeadSide", destroyedLevel);
+                                        this.jaws.set(null, "rightMouthSide", destroyedLevel);
                 }
             } else {
                 if (this.cd.fastCheck.exists(1077936128)) {
                     this.jaws.set_visible(false);
-                                        this.spr.set(null, "headMiddle", n);
+                                        this.spr.set(null, "headMiddle", destroyedLevel);
                 } else {
                     if (this.stableHeroTime > 0.2) {
                         if (this.stableHeroTime < 0.3 && this.stableHeroSide != heroSide) {
-                                                        this.spr.set(null, "headMiddle", n);
-                                                        this.jaws.set(null, "rightMouthSide", n);
+                                                        this.spr.set(null, "headMiddle", destroyedLevel);
+                                                        this.jaws.set(null, "rightMouthSide", destroyedLevel);
                             this.jaws.set_visible(false);
                         } else {
                             this.jaws.set_visible(true);
                             if (heroSide) {
-                                                                this.spr.set(null, "rightHeadSide", n);
-                                                                this.jaws.set(null, "rightMouthSide", n);
+                                                                this.spr.set(null, "rightHeadSide", destroyedLevel);
+                                                                this.jaws.set(null, "rightMouthSide", destroyedLevel);
                             } else {
-                                                                this.spr.set(null, "leftHeadSide", n);
-                                                                this.jaws.set(null, "leftMouthSide", n);
+                                                                this.spr.set(null, "leftHeadSide", destroyedLevel);
+                                                                this.jaws.set(null, "leftMouthSide", destroyedLevel);
                             }
                             this.stableHeroSide = heroSide;
                         }
@@ -1070,7 +1070,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             this.lastHeroSide = heroSide;
         } else {
-                        this.jaws.set(null, "leftMouthSide", n);
+                        this.jaws.set(null, "leftMouthSide", destroyedLevel);
             this.jaws.set_visible(true);
         }
         if (this.ruby != null) {
@@ -1148,19 +1148,19 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var rmap: RandMap = new RandMap(wid, NOISE_FREQS, NOISE_WEIGHTS, null);
         for (i in 0...wid) {
             var v = rmap.data[i];
-            var cb: (Float, Float) -> Void = this.createStalactite;
+            var f: (Float, Float) -> Void = this.createStalactite;
             var x: Float = this.combatZoneCXMin * 24 + i * 2 * 24;
             var y: Float = this.combatZoneCYMin * 24;
-            var sequenceCallback = () -> cb(x, y);
+            var sequenceCallback = () -> f(x, y);
             this.delayer.addS(null, sequenceCallback, v * 2.0);
         }
         rmap.shuffle();
         for (i in 0...wid) {
             var v = rmap.data[i];
-            var cb: (Float, Float) -> Void = this.createStalactite;
+            var f: (Float, Float) -> Void = this.createStalactite;
             var x: Float = this.combatZoneCXMin * 24 + i * 2 * 24;
             var y: Float = this.combatZoneCYMin * 24;
-            var sequenceCallback = () -> cb(x, y);
+            var sequenceCallback = () -> f(x, y);
             this.delayer.addS(null, sequenceCallback, 3.0 + v * 2.0);
         }
         var cd2: tool.Cooldown = this.cd;
@@ -1360,9 +1360,9 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             p.set_lifeS(0.1 + Math.random() * 0.15);
         }
         n = 4;
-        var i1: Int = 0;
-        while (i1 < n) {
-            i1++;
+        var i2: Int = 0;
+        while (i2 < n) {
+            i2++;
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             p = this.particlePool.alloc(this.sbFxNormal, assetsFxTile2._fxSmokeWhite[Std.random(assetsFxTile2._fxSmokeWhite.length)], x + radius * 0.5 * (Math.random() * 0.2) * 0.5, y + radius * (Math.random() * 0.2), (null : { var __alloc: Int; }), null);
             var value11: Float = 0.7 + Math.random() * 0.30000000000000004;
@@ -1471,7 +1471,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function subColorBlink(s: HSprite, c: Int, pow_: Null<Float> = 1.0, t: Null<Float> = 0.1): Void {
+    public function subColorBlink(s: HSprite, c: Int, pow: Null<Float> = 1.0, t: Null<Float> = 0.1): Void {
         if (this.destroyed || s == null) {
             return;
         }
@@ -1479,7 +1479,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             s.set_colorMatrix(h3d.Matrix.I());
         }
         var powers = new hl.NativeArray<Null<Float>>(1);
-        powers[0] = pow_;
+        powers[0] = pow;
         var blinkPow: Array<Null<Float>> = cast hl.types.ArrayObj.alloc(powers);
         var _tween: Tween = this.tw.create_(function(): Dynamic {
             return blinkPow[0];
@@ -1544,7 +1544,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
     }
 
-    public function updateSlotsGfx(right: Bool, level_: Int): Void { if (right) {
+    public function updateSlotsGfx(right: Bool, level: Int): Void { if (right) {
 		if (this.rightSuperCharges == 0) {
 			this.rightShoulderSlots.set(Assets.gameElements, "empty");
 			this.rightShoulderFx.set(Assets.gameElements, "empty");

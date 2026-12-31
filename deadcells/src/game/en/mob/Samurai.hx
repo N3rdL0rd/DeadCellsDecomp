@@ -106,15 +106,15 @@ class Samurai extends en.Mob {
             loop.stack[loop.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
         }
         atk.playChargeSfx(null, null);
-        var lineX1: Float = (this.cx + this.xr) * 24.0 + this.dir * 4 * 24;
-        var lineX2: Float = (this.cx + this.xr) * 24.0 + this.dir * 24 * (Std.int((inf.radius : Float)) + 1);
-        this._level.fx.tailLineFree(lineX1, (this.cy + this.yr) * 24.0 - this.hei * 0.5, lineX2, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 56831, 1.0, 1.0, 0.5);
+        var baseX: Float = (this.cx + this.xr) * 24.0 + this.dir * 4 * 24;
+        var endX: Float = (this.cx + this.xr) * 24.0 + this.dir * 24 * (Std.int((inf.radius : Float)) + 1);
+        this._level.fx.tailLineFree(baseX, (this.cy + this.yr) * 24.0 - this.hei * 0.5, endX, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 56831, 1.0, 1.0, 0.5);
         return;
         };
         atk.dynOnAnnounce = function(): Void {
-        var lineX1: Float = (this.cx + this.xr) * 24.0 + this.dir * 4 * 24;
-        var lineX2: Float = (this.cx + this.xr) * 24.0 + this.dir * 24 * (Std.int((inf.radius : Float)) + 1);
-        this._level.fx.tailLineFree(lineX1, (this.cy + this.yr) * 24.0 - this.hei * 0.5, lineX2, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16768256, 1.0, 1.0, 0.5);
+        var baseX: Float = (this.cx + this.xr) * 24.0 + this.dir * 4 * 24;
+        var endX: Float = (this.cx + this.xr) * 24.0 + this.dir * 24 * (Std.int((inf.radius : Float)) + 1);
+        this._level.fx.tailLineFree(baseX, (this.cy + this.yr) * 24.0 - this.hei * 0.5, endX, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 16768256, 1.0, 1.0, 0.5);
         };
         atk.dynOnAttackAnim = () -> {
         var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
@@ -183,19 +183,19 @@ class Samurai extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (atk.getTouchingAreaFor(e1) != null) {
+            var e: Entity = e.next();
+            if (atk.getTouchingAreaFor(e) != null) {
                 var rtFlag:Bool = false;
                 var rtLimit:Null<Int> = null;
                 var this2: Entity = this;
-                if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     if (this._level == null) {
                         levelMap = null;
                     } else {
                         levelMap = this._level.map;
                     }
-                    var e1Cx: Int = e1.cx;
-                    var e1Cy: Int = e1.cy;
+                    var e1Cx: Int = e.cx;
+                    var e1Cy: Int = e.cy;
                     if (e1Cx >= 0 && e1Cx < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei) {
                         flag = levelMap.collisions[e1Cx + e1Cy * levelMap.wid] & 1 != 0;
                     } else {
@@ -205,7 +205,7 @@ class Samurai extends en.Mob {
                     flag = false;
                 }
                 if (flag) {
-                    sightCheckCase = (!this.sightCheckCase((e1.cx - 1), e1.cy, (null : Null<Int>)) ? this.sightCheckCase((e1.cx + 1), e1.cy, (null : Null<Int>)) : true);
+                    sightCheckCase = (!this.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>)) ? this.sightCheckCase((e.cx + 1), e.cy, (null : Null<Int>)) : true);
                 } else {
                     var n7: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var cy3: Float = this.cy;
@@ -213,11 +213,11 @@ class Samurai extends en.Mob {
                     var value3: Float = (cy3 + this3.yr) * 24.0;
                     var this4: en.mob.Samurai = this;
                     var n8: Int = Std.int((value3 - this4.hei * 0.5) / 24.0);
-                    var e1Cx5: Float = e1.cx;
-                    var n9: Int = Std.int((e1Cx5 + e1.xr) * 24.0 / 24.0);
-                    var e1Cy5: Float = e1.cy;
-                    var value4: Float = (e1Cy5 + e1.yr) * 24.0;
-                    var n10: Int = Std.int((value4 - e1.hei * 0.5) / 24.0);
+                    var e1Cx5: Float = e.cx;
+                    var n9: Int = Std.int((e1Cx5 + e.xr) * 24.0 / 24.0);
+                    var e1Cy5: Float = e.cy;
+                    var value4: Float = (e1Cy5 + e.yr) * 24.0;
+                    var n10: Int = Std.int((value4 - e.hei * 0.5) / 24.0);
                     if (rtLimit != null) {
                         var n11: Int = n7;
                         var n4: Int = n8;
@@ -464,11 +464,11 @@ class Samurai extends en.Mob {
                 sightCheckCase = false;
             }
             if (sightCheckCase) {
-                if (this.isTargetReachable(x, e1)) {
+                if (this.isTargetReachable(x, e)) {
                     var this5: en.mob.Samurai = this;
                     inf2 = inf;
-                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this5, inf2.power, null, e1);
-                    if (Std.is(e1, en.Hero)) {
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this5, inf2.power, null, e);
+                    if (Std.is(e, en.Hero)) {
                         res = a.hitResult;
                     }
                 }

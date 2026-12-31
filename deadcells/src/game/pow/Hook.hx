@@ -75,7 +75,7 @@ class Hook extends Power {
         a.useItemAffixes(this.item);
         a.addTag(14);
         a.addTag(12);
-        chain.onHook = (this_) -> {
+        chain.onHook = (e) -> {
         var cdInst: tool.Cooldown.ToolCdInst;
         var itemData2: Rows.ItemRow2;
         var enumParam2: String;
@@ -89,13 +89,13 @@ class Hook extends Power {
         var bonus: Float;
         var itemData7: Rows.ItemRow2;
         var itemData8: Rows.ItemRow2;
-        this.hookedEntity = this_;
+        this.hookedEntity = e;
         this.hasReachedSomething = true;
-        if (this_.getDiminishingFactor(20, 4, 8, null) > 0.0) {
-            var stunDuration: Float = 0.2 * this_.getDiminishingFactor(37, 1, 3, null);
-            this_.cd._setF(1717567488, stunDuration * this_.cd.baseFps, false);
-            this_.cancelVelocities();
-            this_.bump((chain.dir * 0.2), 0.0, null);
+        if (e.getDiminishingFactor(20, 4, 8, null) > 0.0) {
+            var stunDuration: Float = 0.2 * e.getDiminishingFactor(37, 1, 3, null);
+            e.cd._setF(1717567488, stunDuration * e.cd.baseFps, false);
+            e.cancelVelocities();
+            e.bump((chain.dir * 0.2), 0.0, null);
             if (this.item == null) {
                 itemData2 = null;
             } else {
@@ -134,8 +134,8 @@ class Hook extends Power {
                 }
                 itemData2 = (cast item3._itemData);
             }
-            this_.setAffectS(9, (cast(itemData2.props.duration, Float) * this_.getDiminishingFactor(21, 1, 5, null)));
-            this_.setAffectS(8, stunDuration);
+            e.setAffectS(9, (cast(itemData2.props.duration, Float) * e.getDiminishingFactor(21, 1, 5, null)));
+            e.setAffectS(8, stunDuration);
             var cd3: tool.Cooldown = this.cd;
             var cd4: tool.Cooldown = this.cd;
             if (this.item == null) {
@@ -384,9 +384,9 @@ class Hook extends Power {
             }
             itemData7 = (cast item9._itemData);
         }
-        this_.setAffectS(113, cast(itemData7.props.duration2, Float), bonus, null);
-        if (Std.is(this_.attackTarget, tool.atk.atkTargets.MobAttackTarget)) {
-            (cast this_.attackTarget : tool.atk.atkTargets.MobAttackTarget).addTargetAffixes(113, cast this.item.affixes);
+        e.setAffectS(113, cast(itemData7.props.duration2, Float), bonus, null);
+        if (Std.is(e.attackTarget, tool.atk.atkTargets.MobAttackTarget)) {
+            (cast e.attackTarget : tool.atk.atkTargets.MobAttackTarget).addTargetAffixes(113, cast this.item.affixes);
         }
         if (this.item == null) {
             itemData8 = null;
@@ -426,13 +426,13 @@ class Hook extends Power {
             }
             itemData8 = (cast item10._itemData);
         }
-        this_.setAffectS(9, (cast(itemData8.props.lock, Float) * this_.getDiminishingFactor(21, 3, 10, null)));
+        e.setAffectS(9, (cast(itemData8.props.lock, Float) * e.getDiminishingFactor(21, 3, 10, null)));
         return;
     };
-        chain.onRetractComplete = (this_) -> {
+        chain.onRetractComplete = (e) -> {
         var itemData: Rows.ItemRow2;
         var enumParam: String;
-        if (this_ && this.hookedEntity != null) {
+        if (e && this.hookedEntity != null) {
             var hookedEntity: Entity = this.hookedEntity;
             if (this.item == null) {
                 itemData = null;

@@ -367,13 +367,13 @@ class Runner extends en.Mob {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
             return;
         };
-        var inf1 = super.getOldSkillInfos("teleport");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addSurroundingCircle(inf1.radius);
-        atk1.canUse = () -> !this.moveBlocked();
-        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
-        atk1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
-        atk1.dynOnChargeComplete = () -> {
+        var inf2 = super.getOldSkillInfos("teleport");
+        var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
+        atk2.addSurroundingCircle(inf2.radius);
+        atk2.canUse = () -> !this.moveBlocked();
+        atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null); };
+        atk2.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
+        atk2.dynOnChargeComplete = () -> {
         this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.tcx + 0.5) * 24.0, (this.tcy + 0.5) * 24.0, 16737792);
         var dir:Int = (this.cx < this.tcx ? 1 : (this.tcx < this.cx ? -1 : this.dir)) >= 0 ? 1 : -1;
         if (this.onDirChange != null && this.dir != dir) {
@@ -382,7 +382,7 @@ class Runner extends en.Mob {
         @:bypassAccessor this.dir = dir;
         this.setPosCase(this.tcx, this.tcy, null, null);
         this.interruptRunningEliteSkills();
-        atk1.playReleaseSfx(null, null);
+        atk2.playReleaseSfx(null, null);
         return;
     };
     }

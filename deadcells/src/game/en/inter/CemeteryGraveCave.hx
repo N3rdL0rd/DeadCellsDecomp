@@ -339,44 +339,44 @@ class CemeteryGraveCave extends en.Interactive {
             }, 0, null);
             gc.cm.__add(function(): Void { by.lookAt(this); }, 0, null);
         } else {
-            var gc1: GameCinematic = new GameCinematic();
+            var gc: GameCinematic = new GameCinematic();
             var standX = (this.cx + this.xr) * 24.0 - 36.0;
-            gc1.cm.__beginNewQueue();
-            gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
+            gc.cm.__beginNewQueue();
+            gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
             if (by.cx != standX) {
-                gc1.cm.__add(function(): Void {
-                    gc1.heroWalkUntil(by, standX, null, (null : (Void -> Void)));
+                gc.cm.__add(function(): Void {
+                    gc.heroWalkUntil(by, standX, null, (null : (Void -> Void)));
                 }, 0, null);
-                gc1.cm.__add(function() {}, 0, "");
+                gc.cm.__add(function() {}, 0, "");
             }
-            gc1.cm.__add(() -> by.lookAt(this), 0, null);
-            gc1.cm.__add(function() {}, 100, null);
-            gc1.cm.__add(function() { by.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
-            gc1.cm.__add(() -> {
+            gc.cm.__add(() -> by.lookAt(this), 0, null);
+            gc.cm.__add(function() {}, 100, null);
+            gc.cm.__add(function() { by.spr.get_anim().play("remain", null, null).loop(null); }, 0, null);
+            gc.cm.__add(() -> {
                 var inlineL113: String = Lang.t.get("Drôle d'idée d'avoir placé une tombe sous terre...",null);
                 this.narrate(by, inlineL113, null);
                 return;
             }, 0, null);
-            gc1.cm.__add(function() {}, 0, "");
-            gc1.cm.__add(function() { by.spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
-            gc1.cm.__add(() -> {
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(function() { by.spr.get_anim().play("what", null, null).stopOnLastFrame(); }, 0, null);
+            gc.cm.__add(() -> {
                 var inlineL113: String = Lang.t.get("Et puis le trou qui sert à placer un artefact pour ouvrir la porte...Pas très discret !",null);
                 this.narrate(by, inlineL113, null);
                 return;
             }, 0, null);
-            gc1.cm.__add(function() {}, 0, "");
-            gc1.cm.__add(() -> this.closeSay(), 0, null);
-            gc1.cm.__add(() -> this._level.viewport.track(by, null), 0, null);
-            gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
-            gc1.cm.__add(() -> by.cancelVelocities(), 0, null);
-            gc1.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
-            gc1.cm.__add(function() {
+            gc.cm.__add(function() {}, 0, "");
+            gc.cm.__add(() -> this.closeSay(), 0, null);
+            gc.cm.__add(() -> this._level.viewport.track(by, null), 0, null);
+            gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+            gc.cm.__add(() -> by.cancelVelocities(), 0, null);
+            gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
+            gc.cm.__add(function() {
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var byCd: tool.Cooldown = by.cd;
                 byCd._setF(538968064, 0.15 * by.cd.baseFps, false);
             }, 0, null);
-            gc1.cm.__add(() -> by.lookAt(this), 0, null);
+            gc.cm.__add(() -> by.lookAt(this), 0, null);
         }
     }
 

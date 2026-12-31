@@ -1138,11 +1138,11 @@ class Lang {
     public static function getTexts(lg: String): GetText {
         var t: GetText = new GetText();
         var __get: ((String) -> Void) = null;
-        __get = (function(str3: String): Void {
-            var inf: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = Lang.get(str3);
+        __get = (function(l: String): Void {
+            var inf: { var chars: String; var codes: Array<String>; var id: String; var isMod: Bool; var mo: String; var name: String; var src: String; } = Lang.get(l);
             var data: haxe.io.Bytes;
             if (inf.mo == null) {
-                data = hxd.Res.load("lang/main." + str3 + ".mo").entry.getBytes();
+                data = hxd.Res.load("lang/main." + l + ".mo").entry.getBytes();
             } else {
                 data = sys.io.File.getBytes(inf.mo);
             }
@@ -1173,13 +1173,13 @@ class Lang {
         if (lg.substr(0, 2) == "zh") {
             var k: { function hasNext(): Bool; function next(): String; } = t.texts.keys();
             while (k.hasNext()) {
-                var k1: String;
-                k1 = k.next();
+                var k2: String;
+                k2 = k.next();
                 var str: String;
-                str = t.texts.get(k1);
+                str = t.texts.get(k2);
                 var str2: String;
                 str2 = (new EReg("(?:^|[^:\n]?)\\*(.+?[^:])\\*", "g")).map(str, (r) -> r.matched(1));
-                t.texts.set(k1, str2);
+                t.texts.set(k2, str2);
             }
         }
         return t;
@@ -1258,13 +1258,13 @@ class Lang {
         return null;
     }
 
-    public static function getId(l: String, level_: Int = 0): String {
+    public static function getId(l: String, level: Int = 0): String {
         for (lg in Lang.LANGS) {
             if (lg.id == l) {
                 return lg.id;
             }
         }
-        if (level_ >= 2) {
+        if (level >= 2) {
             return null;
         }
         for (lg in Lang.LANGS) {
@@ -1274,7 +1274,7 @@ class Lang {
                 }
             }
         }
-        if (level_ >= 1) {
+        if (level >= 1) {
             return null;
         }
         for (lg in Lang.LANGS) {
@@ -1293,16 +1293,16 @@ class Lang {
         defaults.push("_debug");
         var l: String = null;
         var id: String;
-        for (l_it in defaults) {
-            l = l_it;
+        for (l2 in defaults) {
+            l = l2;
             id = Lang.getId(l, 0);
             if (id != null) {
                 def = id;
             }
         }
         var l: String = null;
-        for (l_it in defaults) {
-            l = l_it;
+        for (l2 in defaults) {
+            l = l2;
             id = Lang.getId(l, 1);
             if (id != null) {
                 def = id;

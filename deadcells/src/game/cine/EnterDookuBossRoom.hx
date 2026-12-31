@@ -153,8 +153,8 @@ class EnterDookuBossRoom {
         }
     }
 
-    public function killCine(cine_: Pkg_cine_EnterDookuBossRoom_EnterDookuBRCineBase): Void {
-        cine_.onEnd();
+    public function killCine(cine: Pkg_cine_EnterDookuBossRoom_EnterDookuBRCineBase): Void {
+        cine.onEnd();
         this.boss.visible = true;
         this.boss.spr.set_visible(true);
         if (this.nameBossTxt != null) {
@@ -223,6 +223,6 @@ class EnterDookuBossRoom {
         }
         @:bypassAccessor boss5.dir = 1;
         this.boss.setReady();
-        cine_.destroyed = true;
+        cine.destroyed = true;
     }
 }

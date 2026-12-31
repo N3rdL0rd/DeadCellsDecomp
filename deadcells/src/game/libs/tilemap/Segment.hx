@@ -88,11 +88,11 @@ class Segment {
         var map: haxe.ds.ObjectMap<Dynamic,Bool> = new haxe.ds.ObjectMap<Dynamic,Bool>();
         var g: IntersectionGroup = null;
         var set: Array<Array<Int>>;
-        for (g_it in groups) {
-            g = g_it;
+        for (g2 in groups) {
+            g = g2;
             var s: Segment = null;
-            for (s_it in g.hSegs) {
-                s = s_it;
+            for (s2 in g.hSegs) {
+                s = s2;
                 map.set(s, true);
             }
             for (s in g.vSegs) {
@@ -209,10 +209,10 @@ class Segment {
         var rects: Array<Rectangle> = new Array();
         var vs: { function hasNext(): Bool; function next(): Neighbors; } = vertToSegs.iterator();
         while (vs.hasNext()) {
-            var vs1: Neighbors;
-            vs1 = vs.next();
-            if (vs1.vert.sample & 4 != 0 && vs1.right != null && vs1.down != null) {
-                var r: Rectangle = Segment.getRectangle(vertToSegs, vs1);
+            var vs2: Neighbors;
+            vs2 = vs.next();
+            if (vs2.vert.sample & 4 != 0 && vs2.right != null && vs2.down != null) {
+                var r: Rectangle = Segment.getRectangle(vertToSegs, vs2);
                 if (r != null) {
                     rects.push(r);
                 }

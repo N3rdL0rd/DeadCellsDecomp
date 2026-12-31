@@ -15,8 +15,8 @@ class Inventory implements hxbit.Serializable {
         var pairedItemIds: Array<Int> = ([] : Array<Int>);
         var it: tool.InventItem;
         var it: tool.InventItem;
-        for (it_it in this.items) {
-            it = it_it;
+        for (it2 in this.items) {
+            it = it2;
             if (it.get_pairedItem() != null) {
                 pairedItemIds.push(it.permanentId);
             }
@@ -1702,8 +1702,8 @@ class Inventory implements hxbit.Serializable {
         var i: tool.InventItem = null;
         var enumParam: String;
         var altItem: Rows.ItemRow2;
-        for (i_it in this.items) {
-            i = i_it;
+        for (i2 in this.items) {
+            i = i2;
             if (cast(ignoreLegendary, Bool) && i.hasAffix("Legendary")) {
                 continue;
             }
@@ -2257,8 +2257,8 @@ class Inventory implements hxbit.Serializable {
             }
             this.remove(this.items[i]);
         }
-        for (i1 in this.items) {
-            i1.onReload();
+        for (i in this.items) {
+            i.onReload();
         }
     }
 }

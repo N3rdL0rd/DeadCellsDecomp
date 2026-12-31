@@ -154,10 +154,10 @@ class LightningWhip extends tool.Cooldown.Weapon {
         }
         if (value - e.radius > cast(range, Float)) {
             var owner5: en.Hero = this.owner;
-            var a1: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner5.cx + owner5.xr) * 24.0));
+            var a: Float = (e == null ? 0.0 : Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner5.cy + owner5.yr) * 24.0 - owner5.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner5.cx + owner5.xr) * 24.0));
             var r: Float = cast(range, Float) - 1.5;
-            var tx: Float = this.get_shootX() + Math.cos(a1) * r * 24.0;
-            var ty: Float = this.get_shootY() + Math.sin(a1) * r * 24.0;
+            var tx: Float = this.get_shootX() + Math.cos(a) * r * 24.0;
+            var ty: Float = this.get_shootY() + Math.sin(a) * r * 24.0;
             this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY(), tx, ty, 8.0 + Math.random() * 7.0, 14886952, 16755035, false);
             if (super.isLastCycle()) {
                 this.owner._level.fx.lightningBoltWhip(this.get_shootX(), this.get_shootY() + (1.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1), tx, ty + (10.0 + Math.random() * 5.0) * (Std.random(2) * 2 - 1), 8.0 + Math.random() * 7.0, 16036631, 16755035, false);
@@ -179,8 +179,8 @@ class LightningWhip extends tool.Cooldown.Weapon {
         a.addTag(7);
         tool.atk.AttackUtils.hit(a, e);
         if (a.isSuccess()) {
-            var dotValue: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps2, e, this);
-            e.setAffectS(91, cast 3, dotValue, null);
+            var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps2, e, this);
+            e.setAffectS(91, cast 3, dotDmg, null);
             var i: Int = 0;
             var count: Null<Int> = this.itemInf.props.count;
             while (i < cast(count, Int)) {

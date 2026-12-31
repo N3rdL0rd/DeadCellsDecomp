@@ -1010,9 +1010,9 @@ class AttackTargetImpl<T:Entity> implements tool.atk.AttackTarget {
             if (this.parent._level != null && atk.hasAffix("PoisonCloudOnHit")) {
                 var inf: Rows.AffixRow;
                 inf = Data.affix.byId.get("PoisonCloudOnHit");
-                Bresenham.iterateDisc(this.parent.cx, this.parent.cy, Std.int(cast(inf.props.radius, Float)), function(n: Int, __lam1: Int): Void {
-                    if (this.parent.sightCheckCase(n, __lam1, false, null)) {
-                        this.parent._level.addAreaAffectS(n, __lam1, (0.7 + Math.random() * 0.5) * cast(inf.props.aoeDuration, Float), 90, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, atk.sourceTier) * atk.dmgMultiplier, null);
+                Bresenham.iterateDisc(this.parent.cx, this.parent.cy, Std.int(cast(inf.props.radius, Float)), function(x: Int, y: Int): Void {
+                    if (this.parent.sightCheckCase(x, y, false, null)) {
+                        this.parent._level.addAreaAffectS(x, y, (0.7 + Math.random() * 0.5) * cast(inf.props.aoeDuration, Float), 90, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, atk.sourceTier) * atk.dmgMultiplier, null);
                     }
                 });
             }

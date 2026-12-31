@@ -110,7 +110,7 @@ class CritterGen {
             CritterGen.LAST_LOG.push({ str: Std.string(total + " rats"), c: cast(n6, Int) });
         }
         this.rseed = new Rand(Std.random(99999));
-        var rpCrowCount: Int = 0;
+        var total2: Int = 0;
         for (r in rooms) {
             if (r.flags.toInt() & 8 == 0 || r.flags.toInt() & 1024 != 0) continue;
                 var all: Array<Platform> = this.level.map.getRoomPlatforms(r.id, true);
@@ -173,7 +173,7 @@ class CritterGen {
                             n = 10 + ((Std.int(seed10) & 1073741823) : Int) % 6;
                         }
                     }
-                    rpCrowCount += n;
+                    total2 += n;
                     var i = 0;
                     while (i < n) {
                         i++;
@@ -188,15 +188,15 @@ class CritterGen {
                     pfCount--;
                 }
         }
-        if (rpCrowCount > 0) {
+        if (total2 > 0) {
             var n10: Null<Int> = 15249550;
             if (n10 == null) {
                 n10 = 16777215;
             }
-            CritterGen.LAST_LOG.push({ str: Std.string(rpCrowCount + " crows"), c: cast(n10, Int) });
+            CritterGen.LAST_LOG.push({ str: Std.string(total2 + " crows"), c: cast(n10, Int) });
         }
         this.rseed = new Rand(Std.random(99999));
-        var rpBatCount: Int = 0;
+        var total3: Int = 0;
         var value: Float = rooms.length * 0.2;
         var n11: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
         var rseed10: Rand = this.rseed;
@@ -256,9 +256,9 @@ class CritterGen {
                 if (flag10) {
                     continue;
                 }
-                var r1: Int = 7;
+                var r: Int = 7;
                 var iPoints: Array<h2d.col.IPoint> = ([] : Array<h2d.col.IPoint>);
-                for (item in Bresenham.getDisc(pt.cx, pt.cy - h + 1, r1)) {
+                for (item in Bresenham.getDisc(pt.cx, pt.cy - h + 1, r)) {
                     var levelMap2: LevelMap = rpOwner.level.map;
                     var x2: Int = item.x;
                     var n15: Int = item.y - 1;
@@ -299,19 +299,19 @@ class CritterGen {
                 var seed4: Float = rseed11.seed;
                 var seed13: Float = (seed4 * 16807.0) % 2147483647.0;
                 rseed11.seed = seed13;
-                var rpBatN: Int = 20 + ((Std.int(seed13) & 1073741823) : Int) % 6;
+                var n: Int = 20 + ((Std.int(seed13) & 1073741823) : Int) % 6;
                 var n17: Null<Int> = 9799123;
                 if (n17 == null) {
                     n17 = 16777215;
                 }
-                CritterGen.LAST_LOG.push({ str: Std.string('Added nest around ${pt.cx},${pt.cy} n=' + rpBatN), c: cast(n17, Int) });
+                CritterGen.LAST_LOG.push({ str: Std.string('Added nest around ${pt.cx},${pt.cy} n=' + n), c: cast(n17, Int) });
                 var i = 0;
-                while (i < rpBatN) {
+                while (i < n) {
                     i++;
-                    var pt1: h2d.col.IPoint = this.rseed.arrayPick(cast pts);
-                    new Bat(this.level, pt1.x, pt1.y);
+                    var pt: h2d.col.IPoint = this.rseed.arrayPick(cast pts);
+                    new Bat(this.level, pt.x, pt.y);
                 }
-                rpBatCount += rpBatN;
+                total3 += n;
                 nests--;
             }
             if (nests > 0) {
@@ -322,12 +322,12 @@ class CritterGen {
                 CritterGen.LAST_LOG.push({ str: Std.string("ERROR: no room for " + (totalNests - nests) + " nest(s)"), c: cast(n18, Int) });
             }
         }
-        if (rpBatCount > 0) {
+        if (total3 > 0) {
             var n19: Null<Int> = 9799123;
             if (n19 == null) {
                 n19 = 16777215;
             }
-            CritterGen.LAST_LOG.push({ str: Std.string(" -> " + rpBatCount + " bats"), c: cast(n19, Int) });
+            CritterGen.LAST_LOG.push({ str: Std.string(" -> " + total3 + " bats"), c: cast(n19, Int) });
         }
         CritterGen.LAST_LOG.push({ str: "Done.", c: 16777215 });
     }

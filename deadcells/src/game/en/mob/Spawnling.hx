@@ -57,8 +57,8 @@ class Spawnling extends en.Mob {
         atk.dynOnChargeComplete = function(): Void {
             this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
         };
-        atk.dynOnTouchEntity = function(this_): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(e): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
     }
 

@@ -323,9 +323,9 @@ class Teleport extends en.Interactive {
                 targets.push(t);
             }
         }
-        for (t1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 20446) : Array<en.inter.exit.BgDoor>)) {
-            if (t1.shouldServeAsTp) {
-                targets.push(t1);
+        for (t in (cast pr.Level.inlineL41(this._level.entitiesByClass, 20446) : Array<en.inter.exit.BgDoor>)) {
+            if (t.shouldServeAsTp) {
+                targets.push(t);
             }
         }
         HUD.ME.fullscreenMap(true, false);
@@ -350,9 +350,9 @@ class Teleport extends en.Interactive {
             e.title(Lang.t.get("Téléporteur cassé",null));
         } else {
             if (this._level.nbTeleportOpened >= 2) {
-                var e1: LightTip;
-                e1 = super.createLightTip(null);
-                e1.addActivate(Lang.t.get("Se téléporter",null), null, null);
+                var e: LightTip;
+                e = super.createLightTip(null);
+                e.addActivate(Lang.t.get("Se téléporter",null), null, null);
             }
         }
     }

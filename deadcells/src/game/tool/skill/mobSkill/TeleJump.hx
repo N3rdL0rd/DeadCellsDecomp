@@ -317,16 +317,16 @@ class TeleJump extends tool.skill.OldMobSkill {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var flag: Bool;
-            if (e1.canBeHitBy(this.owner)) {
+            if (e.canBeHitBy(this.owner)) {
                 var owner2: Entity = this.owner;
                 var value6: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value6 = 99999.0;
                 } else {
                     var value7: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value7 = 99999.0;
                     } else {
                         var cx3: Float;
@@ -334,9 +334,9 @@ class TeleJump extends tool.skill.OldMobSkill {
                         var value8: Float;
                         value8 = cx3 + owner2.xr;
                         var e1Cx2: Float;
-                        e1Cx2 = e1.cx;
+                        e1Cx2 = e.cx;
                         var value9: Float;
-                        value9 = value8 - (e1Cx2 + e1.xr);
+                        value9 = value8 - (e1Cx2 + e.xr);
                         var cy3: Float;
                         cy3 = owner2.cy;
                         var value10: Float;
@@ -344,11 +344,11 @@ class TeleJump extends tool.skill.OldMobSkill {
                         var value11: Float;
                         value11 = value10 - 0.020833333333333332 * owner2.hei;
                         var e1Cy2: Float;
-                        e1Cy2 = e1.cy;
+                        e1Cy2 = e.cy;
                         var value12: Float;
-                        value12 = e1Cy2 + e1.yr;
+                        value12 = e1Cy2 + e.yr;
                         var value13: Float;
-                        value13 = value12 - 0.020833333333333332 * e1.hei;
+                        value13 = value12 - 0.020833333333333332 * e.hei;
                         value7 = value9 * value9 + (value11 - value13) * (value11 - value13);
                     }
                     value6 = Math.sqrt(value7);
@@ -361,14 +361,14 @@ class TeleJump extends tool.skill.OldMobSkill {
             if (flag) {
                 var owner6: Entity = this.owner;
                 var flag3: Bool;
-                if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag3 = false;
                 } else {
                     var levelMap: LevelMap = (owner6._level == null ? null : owner6._level.map);
                     var e1Cx3: Int;
-                    e1Cx3 = e1.cx;
+                    e1Cx3 = e.cx;
                     var e1Cy3: Int;
-                    e1Cy3 = e1.cy;
+                    e1Cy3 = e.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei) {
                         flag3 = levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0;
                     } else {
@@ -377,8 +377,8 @@ class TeleJump extends tool.skill.OldMobSkill {
                 }
                 if (flag3) {
                     var n2: Int;
-                    n2 = e1.cx - 1;
-                    flag2 = owner6.sightCheckCase(n2, e1.cy, (null : Null<Int>)) || owner6.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    n2 = e.cx - 1;
+                    flag2 = owner6.sightCheckCase(n2, e.cy, (null : Null<Int>)) || owner6.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx5: Float;
                     cx5 = owner6.cx;
@@ -391,15 +391,15 @@ class TeleJump extends tool.skill.OldMobSkill {
                     var n4: Int;
                     n4 = Std.int((value14 - owner6.hei * 0.5) / 24.0);
                     var e1Cx6: Float;
-                    e1Cx6 = e1.cx;
+                    e1Cx6 = e.cx;
                     var n5: Int;
-                    n5 = Std.int((e1Cx6 + e1.xr) * 24.0 / 24.0);
+                    n5 = Std.int((e1Cx6 + e.xr) * 24.0 / 24.0);
                     var e1Cy6: Float;
-                    e1Cy6 = e1.cy;
+                    e1Cy6 = e.cy;
                     var value15: Float;
-                    value15 = (e1Cy6 + e1.yr) * 24.0;
+                    value15 = (e1Cy6 + e.yr) * 24.0;
                     var n6: Int;
-                    n6 = Std.int((value15 - e1.hei * 0.5) / 24.0);
+                    n6 = Std.int((value15 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n7: Int;
                         n7 = n3;
@@ -914,7 +914,7 @@ class TeleJump extends tool.skill.OldMobSkill {
             }
             var flag21: Bool;
             if (flag2) {
-                if (e1.affects[3].length <= 0) {
+                if (e.affects[3].length <= 0) {
                     var owner8: en.Mob;
                     owner8 = (cast this.owner : en.Mob);
                     if (owner8._infos == null) {
@@ -931,12 +931,12 @@ class TeleJump extends tool.skill.OldMobSkill {
             }
             if (flag21) {
                 var infosProps: Rows.MobSkillRowProps = this.infos.props;
-                e1.setAffectS(8, cast(infosProps.stunTime, Float));
+                e.setAffectS(8, cast(infosProps.stunTime, Float));
                 var owner9: Entity = this.owner;
                 var infosProps2: Rows.MobSkillRowProps = this.infos.props;
                 var bump: Float = cast(infosProps2.bump, Float);
                 var dir: Int;
-                if (e1 == null) {
+                if (e == null) {
                     dir = owner9.dir;
                 } else {
                     var cx7: Float;
@@ -944,14 +944,14 @@ class TeleJump extends tool.skill.OldMobSkill {
                     var value16: Float;
                     value16 = cx7 + owner9.xr;
                     var e1Cx8: Float;
-                    e1Cx8 = e1.cx;
-                    if ((e1Cx8 + e1.xr) * 24.0 < value16 * 24.0) {
+                    e1Cx8 = e.cx;
+                    if ((e1Cx8 + e.xr) * 24.0 < value16 * 24.0) {
                         dir = -1;
                     } else {
                         dir = 1;
                     }
                 }
-                e1.bump(bump * dir, -0.1, null);
+                e.bump(bump * dir, -0.1, null);
             }
         }
         this.onJumpEndCallback();

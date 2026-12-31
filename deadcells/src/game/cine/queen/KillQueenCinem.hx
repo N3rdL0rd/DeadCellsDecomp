@@ -97,7 +97,7 @@ class KillQueenCinem extends KeyframesCinematic {
                     randRange = MLib.frandRange;
                     rand = MLib.rand;
                     rad = MLib.toRad;
-                    var rpPower = Math.pow;
+                    var pow = Math.pow;
                     mod = MLib.sMod;
                     min = MLib.fmin;
                     max = MLib.fmax;
@@ -185,7 +185,7 @@ class KillQueenCinem extends KeyframesCinematic {
                     var centerY: Float = value5;
                     var wid: Float = value7;
                     var hei: Float = rpHeight;
-                    var frequency1: Float = frequency;
+                    var frequency2: Float = frequency;
                     var amount: Int = ceil(frequency * 100.0);
                     var p: HParticle;
                     if ((this : KillQueenCinem).fxPool != null && frame >= 35.0 && frame < 101.0) {
@@ -217,7 +217,7 @@ class KillQueenCinem extends KeyframesCinematic {
                             p.gx = rnd(0.0, 0.02);
                             p.frictX = 0.97;
                             p.frictY = 0.999;
-                            var rnd2: Float = rnd(0.0, frequency1);
+                            var rnd2: Float = rnd(0.0, frequency2);
                             var pFps: Int = p.fps;
                             var pFps2: Float = pFps;
                             var value17: Float = rnd2 * pFps2;

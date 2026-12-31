@@ -59,9 +59,9 @@ class KnivesCircle extends Power {
             itemData = (cast item6._itemData);
         }
         var n: Null<Int> = itemData.props.count;
-        for (i1 in 0...n) {
+        for (i in 0...n) {
             var ang: Float;
-            ang = 6.28 * i1 / cast(n, Int);
+            ang = 6.28 * i / cast(n, Int);
             var itemData2: Rows.ItemRow2;
             if (this.item == null) {
                 itemData2 = null;
@@ -129,14 +129,14 @@ class KnivesCircle extends Power {
             b.removeAllLights(true);
             b.createLight(16719904, 1.2 * cast(value2, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
             b.canHit = (e) -> !hitLimit.exists(e.__uid) || cast(hitLimit.get(e.__uid), Int) < 3;
-            b.onBulletHit = (this_, e) -> {
+            b.onBulletHit = (e2, e) -> {
         var itemData3: Rows.ItemRow2;
         var enumParam2: String;
         if (e.isSuccess()) {
-            if (hitLimit.exists(this_.__uid)) {
-                hitLimit.set(this_.__uid, cast(hitLimit.get(this_.__uid), Int) + 1);
+            if (hitLimit.exists(e2.__uid)) {
+                hitLimit.set(e2.__uid, cast(hitLimit.get(e2.__uid), Int) + 1);
             } else {
-                hitLimit.set(this_.__uid, 1);
+                hitLimit.set(e2.__uid, 1);
             }
             var owner2: en.Hero = (cast this.owner : en.Hero);
             var item3: tool.InventItem = this.item;
@@ -180,7 +180,7 @@ class KnivesCircle extends Power {
                 }
                 itemData3 = (cast item4._itemData);
             }
-            var dotDmg: Float = owner2.getDoTValue(item3, itemData3.props.dps, this_, null);
+            var dotDmg: Float = owner2.getDoTValue(item3, itemData3.props.dps, e2, null);
             if (this.item == null) {
                 itemData4 = null;
             } else {
@@ -220,7 +220,7 @@ class KnivesCircle extends Power {
                 }
                 itemData4 = (cast item5._itemData);
             }
-            this_.setAffectS(89, cast(itemData4.props.duration, Float), dotDmg, null);
+            e2.setAffectS(89, cast(itemData4.props.duration, Float), dotDmg, null);
         }
         return;
     };

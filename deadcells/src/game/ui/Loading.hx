@@ -76,12 +76,12 @@ class Loading extends h2d.Layers {
     }
 
     public function setDispData(data: { @:optional var bossRuneActivated: Null<Int>; @:optional var gameTimeS: Null<Float>; @:optional var level: String; }): Void {
-        var level_: Rows.LevelRow2 = null;
+        var level: Rows.LevelRow2 = null;
         if (data != null) {
-            level_ = Data.level.byId.get(data.level);
+            level = Data.level.byId.get(data.level);
         }
-        if (level_ != null && level_.group != 0 && level_.group != 1 && level_.id != "RichterCastle") {
-            level_ = null;
+        if (level != null && level.group != 0 && level.group != 1 && level.id != "RichterCastle") {
+            level = null;
         }
         if (this.lvlContent != null) {
             var lvlContent: h2d.Object = this.lvlContent;
@@ -98,16 +98,16 @@ class Loading extends h2d.Layers {
         this.lvlTexts = null;
         this.tgCorners = null;
         this.lines = null;
-        if (level_ == null) {
+        if (level == null) {
             this.setColor(null);
             return;
         }
         this.lvlContent = new h2d.Object(null);
         super.addChildAt(this.lvlContent, 1);
-        var color: Null<Int> = (level_.props.loadingColor == null ? 0 : level_.props.loadingColor);
-        var tile: h2d.Tile = Assets.getLevelBanner(level_);
-        if (tile == null && level_.group == 1) {
-            var image: hxd.res.Image = (level_.dlc == "Purple" ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/loadingScreens/CollectorPurple.png", hxd.res.Image); }) : hxd.res.Image) : (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/loadingScreens/Collector.png", hxd.res.Image); }) : hxd.res.Image));
+        var color: Null<Int> = (level.props.loadingColor == null ? 0 : level.props.loadingColor);
+        var tile: h2d.Tile = Assets.getLevelBanner(level);
+        if (tile == null && level.group == 1) {
+            var image: hxd.res.Image = (level.dlc == "Purple" ? (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/loadingScreens/CollectorPurple.png", hxd.res.Image); }) : hxd.res.Image) : (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/loadingScreens/Collector.png", hxd.res.Image); }) : hxd.res.Image));
             tile = image.toTile().sub(0, 0, 640, 180);
             color = 531499;
         }
@@ -122,22 +122,22 @@ class Loading extends h2d.Layers {
         this.lvlName = new Text(this.lvlFlow, false, true);
         var lvlName: Text = this.lvlName;
         var caption: String;
-        caption = Lang.t.get(level_.name, null).toUpperCase();
+        caption = Lang.t.get(level.name, null).toUpperCase();
         lvlName.set_text(caption);
         this.lvlName.set_textAlign(h2d.Text.Align.Center);
         this.addLine();
         var descText: String = null;
-        if (level_.loreDescriptions.length > 0) {
-            descText = level_.loreDescriptions[Std.random(level_.loreDescriptions.length)].text;
+        if (level.loreDescriptions.length > 0) {
+            descText = level.loreDescriptions[Std.random(level.loreDescriptions.length)].text;
         }
-        if (descText == null && level_.group == 1) {
+        if (descText == null && level.group == 1) {
             var texts: Array<String> = ["Un voyage bien préparé, c'est la clé du succès !", "Même les héros ont besoin d'un peu de repos.", "Prendre soin de son équipement, c'est important.", "Les Mutations sont des alliées précieuses. Choisissez bien...", "Une arme bien affûtée fait toujours plus mal, il paraît.", "Enfin un peu de répit...", "Le réseau qui relie les différentes parties de l'île permet de rencontrer des gens pour le moins étonnant.", "Le Collecteur vous sera d'une aide précieuse...si vous arrivez jusqu'à lui !", "Les Cellules sont une monnaie rare. Vous pourriez presque mourir pour elles.", "Ils ne sont pas mignons, avec leurs gros sacs sur le dos ?", "Non, vraiment, ça ne sent pas meilleur ici que sur le reste de l'île.", "Qui voyage loin ménage sa monture.", "Une forge qui fonctionne grâce aux Cellules, c'est bien la première fois que je vois ça !", "Ce n'est pas très lumineux, mais au moins il n'y a pas de monstre ici.", "Le Mal-Être a peut-être épargné cette partie de l'île ?"];
             descText = texts[Std.random(texts.length)];
         }
         if (descText != null) {
             this.lvlDesc = new Text(this.lvlFlow, true, false);
             this.lvlDesc.set_text(Lang.t.get(descText, null));
-            this.lvlDesc.set_textColor((level_.props.loadingDescColor == null ? Color.brightnessInt(cast(color, Int), 0.65) : cast(level_.props.loadingDescColor, Int)));
+            this.lvlDesc.set_textColor((level.props.loadingDescColor == null ? Color.brightnessInt(cast(color, Int), 0.65) : cast(level.props.loadingDescColor, Int)));
         }
         this.subFlow = new h2d.Flow(this.lvlFlow);
         if (data.gameTimeS != null) {

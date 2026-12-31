@@ -230,8 +230,8 @@ class Archer extends en.Mob {
     atk.dynOnExecute = function(value: Float): Void {
         atk.playReleaseSfx(null, null);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-        a.onHit = function(e1: Entity, e2: Entity): Void {
-            e2.cd._setF(1690304512 | (this.__uid & 2097151), e2.cd.baseFps, false);
+        a.onHit = function(f: Entity, t: Entity): Void {
+            t.cd._setF(1690304512 | (this.__uid & 2097151), t.cd.baseFps, false);
         };
         var ang: Float = (this.dir == 1 ? 0.0 : 3.14);
         for (i in 0...(this.elite ? 2 : 1)) {
@@ -245,23 +245,23 @@ class Archer extends en.Mob {
             b.maxDist = (cast 11) * 2.0 * 24.0;
             b.tail = en.BulletTail.Line(16711680, 1.0, null);
             b.sprScaleX = b.sprScaleY = 1.0;
-            b.canHit = function(t: Entity): Bool {
-                return !t.cd.fastCheck.exists(1690304512 | (this.__uid & 2097151));
+            b.canHit = function(e: Entity): Bool {
+                return !e.cd.fastCheck.exists(1690304512 | (this.__uid & 2097151));
             };
             this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
         }
         return;
     };
-    var inf1 = super.getOldSkillInfos("swap");
-    this.swap = new OldSkill(inf1.id, this, function(_arg: Float) {
+    var inf3 = super.getOldSkillInfos("swap");
+    this.swap = new OldSkill(inf3.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.swap.data, Int), 7628951);
         this._level.fx.smokeBomb((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 7628951, null, null);
         this.setPosCase(this.cx + (cast(this.swap.data, Int) : Int) * 3, this.cy, null, null);
         this.bump(cast(this.swap.data, Int) * 0.4, 0.0, null);
         this.swap.playReleaseSfx(null, null);
     });
-    this.swap.useSoundsFromMob(inf1);
-    this.swap.setTimers(inf1.charge, inf1.coolDown, null);
+    this.swap.useSoundsFromMob(inf3);
+    this.swap.setTimers(inf3.charge, inf3.coolDown, null);
     this.swap.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 7628951); };
     var inf2 = super.getOldSkillInfos("dodge");
     this.dodge = new OldSkill(inf2.id, this, function(_arg: Float) {

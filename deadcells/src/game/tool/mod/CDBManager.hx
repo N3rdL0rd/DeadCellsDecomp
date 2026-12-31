@@ -67,9 +67,9 @@ class CDBManager {
                 }
                 if (entry.get_isDirectory()) {
                     dirUnfolder.push(entry);
-                    var subDirName1: String;
-                    subDirName1 = subDirName + entry.name;
-                    dirFullName.push(subDirName1);
+                    var subDirName2: String;
+                    subDirName2 = subDirName + entry.name;
+                    dirFullName.push(subDirName2);
                 } else {
                     if (_filesContent.exists(subDirName + entry.name)) {
                         if (!tool.mod.DLCSecurityTools.canOverride(subDirName, entry, _filesContent)) {
@@ -197,26 +197,26 @@ class CDBManager {
         var sortedSheets: Array<{ var index: Int; var object: Dynamic; }> = new Array();
         var dir: { function hasNext(): Bool; function next(): String; } = _fileTree.keys();
         while (dir.hasNext()) {
-            var dir1: String = dir.next();
+            var dir: String = dir.next();
             var sheet: Dynamic = {};
             var lines: Array<Dynamic> = [];
             var props: Dynamic = null;
             var separators: Array<Dynamic> = [];
-            Reflect.setField(sheet, "name", dir1);
+            Reflect.setField(sheet, "name", dir);
             var separatorList: Array<tool.mod.CDBManager.CDBSeparator> = new Array();
             var invalidatedGroupID: Int = -2;
             var oldSeparatorList: Array<tool.mod.CDBManager.CDBSeparator> = new Array();
             var originalSeparatorList: Array<String> = new Array();
-            for (file in (cast _fileTree : haxe.ds.StringMap<Array<String>>).get(dir1)) {
+            for (file in (cast _fileTree : haxe.ds.StringMap<Array<String>>).get(dir)) {
                 if (file.substr(file.length - 5, 5).toLowerCase() == ".json" && file != "__STRUCTURE__.json" && file != "__PROPS__.json") {
                     var fullFileName:String;
-                    if (dir1 == "") {
+                    if (dir == "") {
                         fullFileName = "";
                     } else {
-                        fullFileName = dir1 + "/";
+                        fullFileName = dir + "/";
                     }
-                    var fullFileName1 = fullFileName + file;
-                    var fileContent = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName1);
+                    var fullFileName2 = fullFileName + file;
+                    var fileContent = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName2);
                     var oldSeparatorInfo = fileContent.additionalData;
                     if (oldSeparatorInfo != "") {
                         var whereIs = oldSeparatorInfo.indexOf(";", null);
@@ -227,21 +227,21 @@ class CDBManager {
                     }
                 }
             }
-            for (file in (cast _fileTree : haxe.ds.StringMap<Array<String>>).get(dir1)) {
+            for (file in (cast _fileTree : haxe.ds.StringMap<Array<String>>).get(dir)) {
                 if (file.substr(file.length - 5, 5).toLowerCase() == ".json" && file != "__STRUCTURE__.json" && file != "__PROPS__.json") {
                     var fullFileName:String;
-                    if (dir1 == "") {
+                    if (dir == "") {
                         fullFileName = "";
                     } else {
-                        fullFileName = dir1 + "/";
+                        fullFileName = dir + "/";
                     }
-                    var fullFileName1 = fullFileName + file;
-                    var fileContent = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName1);
+                    var fullFileName2 = fullFileName + file;
+                    var fileContent = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName2);
                     var content = fileContent.content;
                     var line = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(content)).doParse());
                     var groupID = cast(Reflect.field(line, "__separator_group_ID"), Int);
                     var name = cast(Reflect.field(line, "__separator_group_Name"), String);
-                    var sep1: tool.mod.CDBManager.CDBSeparator = new tool.mod.CDBManager.CDBSeparator(groupID, name, 0);
+                    var sep: tool.mod.CDBManager.CDBSeparator = new tool.mod.CDBManager.CDBSeparator(groupID, name, 0);
                     var findOccurence = function(_name: String): Bool {
                         for (separator in separatorList) {
                             if (separator.name == _name) {
@@ -252,7 +252,7 @@ class CDBManager {
                     };
                     if (groupID != -1 && !findOccurence(name)) {
                         var bFound: Bool = false;
-                        var bExistedInMaster: Bool = originalSeparatorList.indexOf(sep1.name, null) != -1;
+                        var bExistedInMaster: Bool = originalSeparatorList.indexOf(sep.name, null) != -1;
                         var removeDuplicates = function(rtLiftedArg: tool.mod.CDBManager.CDBSeparator): Void {
                             while (true) {
                                 var length: Int = separatorList.length;
@@ -280,8 +280,8 @@ class CDBManager {
                             }
                         };
                         if (bExistedInMaster) {
-                            removeDuplicates(sep1);
-                            separatorList.push(sep1);
+                            removeDuplicates(sep);
+                            separatorList.push(sep);
                         } else {
                             var oldSeparatorInfo = fileContent.additionalData;
                             if (oldSeparatorInfo != "") {
@@ -289,8 +289,8 @@ class CDBManager {
                                 var sepName = oldSeparatorInfo.substr(0, whereIs);
                                 var sepID: Null<Int> = Std.parseInt(oldSeparatorInfo.substr(whereIs + 1, oldSeparatorInfo.length - (whereIs + 1)));
                                 if (sepID != -1 && !findOccurence(sepName)) {
-                                    var bExistedInMaster1: Bool = originalSeparatorList.indexOf(sepName, null) != -1;
-                                    if (bExistedInMaster1) {
+                                    var bExistedInMaster: Bool = originalSeparatorList.indexOf(sepName, null) != -1;
+                                    if (bExistedInMaster) {
                                         var sep = new tool.mod.CDBManager.CDBSeparator(cast(sepID, Int), sepName, 0);
                                         removeDuplicates(sep);
                                         separatorList.push(sep);
@@ -310,19 +310,19 @@ class CDBManager {
             }
             var sortedLines: Array<{ var index: Int; var sorter: haxe.Int64; }> = new Array();
             var lineObjs: Array<Dynamic> = new Array<Dynamic>();
-            for (file in (cast _fileTree : haxe.ds.StringMap<Array<String>>).get(dir1)) {
+            for (file in (cast _fileTree : haxe.ds.StringMap<Array<String>>).get(dir)) {
                 if (file.substr(file.length - 5, 5).toLowerCase() != ".json") {
                     continue;
                 }
                 var fullFileName:String;
-                if (dir1 == "") {
+                if (dir == "") {
                     fullFileName = "";
                 } else {
-                    fullFileName = dir1 + "/";
+                    fullFileName = dir + "/";
                 }
-                var fullFileName1 = fullFileName + file;
+                var fullFileName2 = fullFileName + file;
                 var get2: { var additionalData: String; var content: String; };
-                get2 = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName1);
+                get2 = (cast _filesContent : haxe.ds.StringMap<{ var additionalData:String; var content:String; }>).get(fullFileName2);
                 var content = get2.content;
                 var jsonObj: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(content)).doParse());
                 if (file == "__STRUCTURE__.json") {
@@ -352,14 +352,14 @@ class CDBManager {
                         var groupID = getGroupIDForName((cast Reflect.field(jsonObj, "__separator_group_Name") : String));
                         if (groupID != invalidatedGroupID) {
                             jsonObj.group = groupID;
-                            for (i1 in 0...separatorList.length) {
-                                if (groupID < separatorList[i1].id) {
-                                    separatorList[i1].pushLine();
+                            for (i in 0...separatorList.length) {
+                                if (groupID < separatorList[i].id) {
+                                    separatorList[i].pushLine();
                                 } else {
-                                    if (separatorList[i1].id == groupID) {
+                                    if (separatorList[i].id == groupID) {
                                         var name:String = Reflect.field(line, "__separator_group_Name");
-                                        if (separatorList[i1].name != name) {
-                                            separatorList[i1].pushLine();
+                                        if (separatorList[i].name != name) {
+                                            separatorList[i].pushLine();
                                         }
                                     }
                                 }
@@ -381,8 +381,8 @@ class CDBManager {
                 }
                 return Reflect.compare(a.sorter.high, b.sorter.high);
             });
-            for (i1 in 0...sortedLines.length) {
-                lines.push(lineObjs[sortedLines[i1].index]);
+            for (i in 0...sortedLines.length) {
+                lines.push(lineObjs[sortedLines[i].index]);
             }
             if (separatorList.length > 0) {
                 if (props == null) {

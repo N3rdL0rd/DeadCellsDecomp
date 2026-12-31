@@ -82,8 +82,8 @@ class HeroDeathBase extends GameCinematic {
             @:bypassAccessor corpse.dir = dir;
             this.attacker.setSpriteParent(this.container);
         }
-        for (e1 in this.hero._level.entities) {
-            e1.setAffectS(22, 99999.0);
+        for (e in this.hero._level.entities) {
+            e.setAffectS(22, 99999.0);
         }
         this.cancellable = false;
     }

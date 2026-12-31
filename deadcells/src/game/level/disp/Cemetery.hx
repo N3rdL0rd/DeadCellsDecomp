@@ -426,9 +426,9 @@ class Cemetery extends BiomeDisp {
                 throw "Unknown group " + "alcove";
             }
             var frame: Int = (rngRandom == null ? Std.random : rngRandom)((levelSlib.groups.get("alcove") : LibGroup).frames.length);
-            var tile2: h2d.Tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
-            var px: Int = Std.int(z.xmin * 24 + (margin + tile2.width) * (i + 1) - (tile2.width >> 1));
-            var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile2, px, floorY, 786432, null, null, null, null, null);
+            var tile: h2d.Tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
+            var px: Int = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
+            var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null);
             if (t == null || fxLevelCandle == null) {
                 continue;
             }
@@ -562,7 +562,7 @@ class Cemetery extends BiomeDisp {
         }
         stack.sort((a, b) -> a - b);
         horizonY = (stack[Std.int(stack.length * 0.75)] + 1) * 24;
-        var addWillos: ((Float, Float, Float) -> Void) = (function(value: Float, __a1: Float, __a2: Float): Void {
+        var addWillos: ((Float, Float, Float) -> Void) = (function(fromDepth: Float, toDepth: Float, py: Float): Void {
             var highest: Int = horizonY - 192;
             var fxLevelFire: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelFire);
             for (plat in outPlats) {
@@ -572,7 +572,7 @@ class Cemetery extends BiomeDisp {
                 var rng2: Rand = this.rng;
                 var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = seed;
-                var scrollX: Float = (__a1 - value) * (((Std.int(seed) & 1073741823) % 10007) / 10007.0) + value;
+                var scrollX: Float = (toDepth - fromDepth) * (((Std.int(seed) & 1073741823) % 10007) / 10007.0) + fromDepth;
                 var p: Parallax = this.createParallax(Const.DP_BACKGROUND, scrollX, 1.0);
                 var rng3: Rand = this.rng;
                 var platCx: Float = plat.cx;
@@ -580,7 +580,7 @@ class Cemetery extends BiomeDisp {
                 var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
                 rng3.seed = seed2;
                 var x: Float = (platCx + ((Std.int(seed2) & 1073741823) % 10007) / 10007.0 * (value2 - platCx)) * 24.0;
-                var min: Float = Math.min((plat.cy + 1) * 24, __a2);
+                var min: Float = Math.min((plat.cy + 1) * 24, py);
                 var rng4: Rand = this.rng;
                 var seed3: Float = (rng4.seed * 16807.0) % 2147483647.0;
                 rng4.seed = seed3;
@@ -658,14 +658,14 @@ class Cemetery extends BiomeDisp {
         if (levelSlib.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
-        var p1: ParallaxBatch = super.createParallaxBatch(levelSlib.pages[0], Const.DP_BACKGROUND);
-        (cast p1.addShader(new LScatContrib(0.25)) : LScatContrib);
-        var l: ParallaxLayer = p1.createLayer(0, 0.02, 1.0);
+        var p3: ParallaxBatch = super.createParallaxBatch(levelSlib.pages[0], Const.DP_BACKGROUND);
+        (cast p3.addShader(new LScatContrib(0.25)) : LScatContrib);
+        var l: ParallaxLayer = p3.createLayer(0, 0.02, 1.0);
         var rpKey151 = "bg/" + "moonClouds";
         var e: ParallaxElement = l.alloc(atlas.getTile(rpKey151, 0, 0.5, 0.5, null));
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
         e.setPosition((lmapBounds2.xMax - lmapBounds2.xMin) * 0.25, horizonY - 312);
-        var l = p1.createLayer(1, 0.2, 1.0);
+        var l = p3.createLayer(1, 0.2, 1.0);
         var rpThis = this;
         var levelSlib2: SpriteLib = this.level.slib;
         var tiles2: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
@@ -673,7 +673,7 @@ class Cemetery extends BiomeDisp {
             tiles2.push(rpThis.level.slib.getTile("bg/cloudBg", item, 0.0, 0.5, null));
         }
         l.hfill(tiles2, horizonY - 264, null, null, null, null, null);
-        var l = p1.createLayer(1, 0.25, 1.0);
+        var l = p3.createLayer(1, 0.25, 1.0);
         var rpThis = this;
         var levelSlib3: SpriteLib = this.level.slib;
         var seed3: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
@@ -763,26 +763,26 @@ class Cemetery extends BiomeDisp {
             tiles.push(rpThis.level.slib.getTile("bg/fog", item, 0.0, 0.7, null));
         }
         p2.hfill(tiles, horizonY, null, null, null, this.rng.random, null);
-        var e1: h2d.Bitmap;
+        var e2: h2d.Bitmap;
         if (this.lmap.infos.id == "Cemetery") {
             p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         {
         var rpKey287 = "bg/" + "linearGradientAlpha";
-            e1 = new h2d.Bitmap(atlas.getTile(rpKey287, 0), p);
-            e1.y = -1.0;
+            e2 = new h2d.Bitmap(atlas.getTile(rpKey287, 0), p);
+            e2.y = -1.0;
             var vwid: Float = p.vwid;
             var pBounds3: h2d.col.Bounds = p.bounds;
-            e1.scaleX = ((pBounds3.xMax - pBounds3.xMin - vwid) * p.scrollX + vwid) / e1.tile.width;
+            e2.scaleX = ((pBounds3.xMax - pBounds3.xMin - vwid) * p.scrollX + vwid) / e2.tile.width;
             vwid = p.vhei;
             var pBounds4: h2d.col.Bounds = p.bounds;
-            e1.scaleY = ((pBounds4.yMax - pBounds4.yMin - vwid) * p.scrollY + vwid) / e1.tile.height;
-            e1.scaleY *= 0.4;
-            var e1Color: h3d.Vector = e1.color;
+            e2.scaleY = ((pBounds4.yMax - pBounds4.yMin - vwid) * p.scrollY + vwid) / e2.tile.height;
+            e2.scaleY *= 0.4;
+            var e1Color: h3d.Vector = e2.color;
             e1Color.x = 0.0392156862745098;
             e1Color.y = 0.050980392156862744;
             e1Color.z = 0.1450980392156863;
             e1Color.w = 1.0;
-            e1.alpha = 0.65;
+            e2.alpha = 0.65;
         }
         }
         addWillos(0.9, 0.8, horizonY - 84.0);
@@ -833,20 +833,20 @@ class Cemetery extends BiomeDisp {
             t.flipY();
             t.dx = -Std.int(0.0 * t.width);
             t.dy = -Std.int(1.0 * t.height);
-            e1 = new h2d.Bitmap(t, p);
+            e2 = new h2d.Bitmap(t, p);
             var pVwid2: Float = p.vwid;
             var pBounds6: h2d.col.Bounds = p.bounds;
-            e1.scaleX = ((pBounds6.xMax - pBounds6.xMin - pVwid2) * p.scrollX + pVwid2) / e1.tile.width;
+            e2.scaleX = ((pBounds6.xMax - pBounds6.xMin - pVwid2) * p.scrollX + pVwid2) / e2.tile.width;
             var pVhei2: Float = p.vhei;
             var pBounds7: h2d.col.Bounds = p.bounds;
-            e1.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei2) * p.scrollY + pVhei2) / e1.tile.height;
-            e1.scaleY *= 0.3;
-            var e1Color2: h3d.Vector = e1.color;
+            e2.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei2) * p.scrollY + pVhei2) / e2.tile.height;
+            e2.scaleY *= 0.3;
+            var e1Color2: h3d.Vector = e2.color;
             e1Color2.x = 0.9176470588235294;
             e1Color2.y = 0.07058823529411765;
             e1Color2.z = 0.30980392156862746;
             e1Color2.w = 1.0;
-            e1.alpha = 0.12;
+            e2.alpha = 0.12;
         }
     }
 

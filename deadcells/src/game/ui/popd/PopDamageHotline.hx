@@ -14,16 +14,16 @@ class PopDamageHotline extends PopDamage {
         this.textLayer = ([] : Array<Text>);
         super(e, ad, dmgIdx, big, customFont);
         for (i in 0...5) {
-            var text2: Text;
-            text2 = new Text(null, big, ad.hitResult == HitResult.Critical || ad.dmgType == DamageType.BleedExplosion, (null : Null<Float>), null, customFont);
-            text2.set_textAlign(h2d.Text.Align.Center);
-            text2.set_text(Std.string(ad.finalDmg) + (!(1.0 < ad.dmgBonusMul) && !(0.0 < ad.dmgScaledAdd) ? "" : "+"));
+            var nText: Text;
+            nText = new Text(null, big, ad.hitResult == HitResult.Critical || ad.dmgType == DamageType.BleedExplosion, (null : Null<Float>), null, customFont);
+            nText.set_textAlign(h2d.Text.Align.Center);
+            nText.set_text(Std.string(ad.finalDmg) + (!(1.0 < ad.dmgBonusMul) && !(0.0 < ad.dmgScaledAdd) ? "" : "+"));
             var shad: HotlineText;
-            shad = (cast text2.addShader(new HotlineText()) : HotlineText);
+            shad = (cast nText.addShader(new HotlineText()) : HotlineText);
             shad.depth = i;
-            text2.canHaveBackground = false;
-            this.textLayer.push(text2);
-            this.flow.addChildAt(text2, 0);
+            nText.canHaveBackground = false;
+            this.textLayer.push(nText);
+            this.flow.addChildAt(nText, 0);
         }
         (cast this.text.addShader(new HotlineText()) : HotlineText);
         var text3: Text = this.text;

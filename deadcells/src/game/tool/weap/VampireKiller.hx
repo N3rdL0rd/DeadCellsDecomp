@@ -74,10 +74,10 @@ class VampireKiller extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1, super.get_cycle());
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2, super.get_cycle());
                 anyHit = true;
             }
         }
@@ -136,9 +136,9 @@ class VampireKiller extends tool.Cooldown.Weapon {
             var au = this.owner._level.lAudio;
             var loader = hxd.Res.get_loader();
             au.playEvent((cast loader.loadCache("sfx/weapon/purpleDLC_vampireKiller_kill.wav", hxd.res.Sound) : hxd.res.Sound), null, null, null);
-            Bresenham.iterateDisc(target.cx, target.cy, Std.int(cast(this.itemInf.props.range, Float)), (this_, x) -> {
-        this.owner._level.addAreaAffectS(this_, x, (0.8 + Math.random() * 0.19999999999999996) * cast(this.itemInf.props.aoeDuration, Float), 94, cast(this.itemInf.props.duration, Float), Const.scaleHeroValueToTier(this.itemInf.props.dps, atk.sourceTier), null);
-        this.owner._level.addAreaAffectS(this_, x, (0.8 + Math.random() * 0.19999999999999996) * cast(this.itemInf.props.aoeDuration, Float), 88, cast(this.itemInf.props.duration, Float), Const.scaleHeroValueToTier(this.itemInf.props.dps, atk.sourceTier), null);
+            Bresenham.iterateDisc(target.cx, target.cy, Std.int(cast(this.itemInf.props.range, Float)), (x2, y) -> {
+        this.owner._level.addAreaAffectS(x2, y, (0.8 + Math.random() * 0.19999999999999996) * cast(this.itemInf.props.aoeDuration, Float), 94, cast(this.itemInf.props.duration, Float), Const.scaleHeroValueToTier(this.itemInf.props.dps, atk.sourceTier), null);
+        this.owner._level.addAreaAffectS(x2, y, (0.8 + Math.random() * 0.19999999999999996) * cast(this.itemInf.props.aoeDuration, Float), 88, cast(this.itemInf.props.duration, Float), Const.scaleHeroValueToTier(this.itemInf.props.dps, atk.sourceTier), null);
         return;
     });
         }

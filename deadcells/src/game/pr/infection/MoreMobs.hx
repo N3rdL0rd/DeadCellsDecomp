@@ -62,7 +62,7 @@ class MoreMobs extends pr.InfectionRule {
     }
 
     public function findMobSpawningSpot(hero: en.Hero): tool.CPoint {
-        var heroMap: LevelMap = (hero._level == null ? null : hero._level.map);
+        var lMap: LevelMap = (hero._level == null ? null : hero._level.map);
         var heroRoom: Room;
         if (hero._level == null) {
             heroRoom = null;
@@ -70,7 +70,7 @@ class MoreMobs extends pr.InfectionRule {
             heroRoom = ((hero._level == null ? null : hero._level.map)).getRoomAt(hero.cx, hero.cy);
         }
         var flag: Bool;
-        if (heroMap != null && heroRoom != null) {
+        if (lMap != null && heroRoom != null) {
             if (heroRoom.rType != "Combat" && heroRoom.rType != "Corridor") {
                 if (heroRoom.hasMarker("BossSpot", null) && super.get_game().curLevel.boss != null) {
                     var curLevelBoss: en.mob.Boss = super.get_game().curLevel.boss;

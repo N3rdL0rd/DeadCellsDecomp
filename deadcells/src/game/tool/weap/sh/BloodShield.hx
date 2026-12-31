@@ -62,43 +62,43 @@ class BloodShield extends tool.weap.BaseShield {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e11: Entity;
-                e11 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var owner5: en.Hero;
                 owner5 = this.owner;
                 var value: Float;
-                if (e11 == null) {
+                if (e2 == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
-                    if (e11 == null) {
+                    if (e2 == null) {
                         value2 = 99999.0;
                     } else {
                         var heiScale: Float = 0.020833333333333332;
-                        var value3: Float = owner5.cx + owner5.xr - (e11.cx + e11.xr);
+                        var value3: Float = owner5.cx + owner5.xr - (e2.cx + e2.xr);
                         var value4: Float;
-                        value4 = owner5.cy + owner5.yr - heiScale * owner5.hei - (e11.cy + e11.yr - heiScale * e11.hei);
+                        value4 = owner5.cy + owner5.yr - heiScale * owner5.hei - (e2.cy + e2.yr - heiScale * e2.hei);
                         value2 = value3 * value3 + value4 * value4;
                     }
                     value = Math.sqrt(value2);
                 }
                 if ((cast(super.get_curSkillInf().props.range, Float)) >= value) {
                     if (this.item.hasAffix("BleedPoison")) {
-                        e11.addReceivedAffix("BleedPoison");
+                        e2.addReceivedAffix("BleedPoison");
                     }
-                    var dotDmg: Float = this.owner.getDoTValue(this.item, inf.props.dps, e11, this);
-                    e11.setAffectS(89, cast(inf.props.duration, Float), dotDmg, null);
+                    var dotDmg: Float = this.owner.getDoTValue(this.item, inf.props.dps, e2, this);
+                    e2.setAffectS(89, cast(inf.props.duration, Float), dotDmg, null);
                 }
             }
         } else {
             if (sourceAtk != null && sourceAtk.source != null && Std.is(sourceAtk.source, en.Mob)) {
-                var e1: en.Mob;
-                e1 = (cast sourceAtk.source : en.Mob);
+                var e: en.Mob;
+                e = (cast sourceAtk.source : en.Mob);
                 if (this.item.hasAffix("BleedPoison")) {
-                    e1.addReceivedAffix("BleedPoison");
+                    e.addReceivedAffix("BleedPoison");
                 }
-                var dotDmg: Float = this.owner.getDoTValue(this.item, inf.props.dps, e1, null);
-                e1.setAffectS(89, cast(inf.props.duration, Float), dotDmg, null);
+                var dotDmg: Float = this.owner.getDoTValue(this.item, inf.props.dps, e, null);
+                e.setAffectS(89, cast(inf.props.duration, Float), dotDmg, null);
             }
         }
     }

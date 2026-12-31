@@ -77,12 +77,12 @@ class DookuExplosiveFireBall extends en.Bullet {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var flag: Bool;
-            if (e1.canBeHitBy(this)) {
+            if (e2.canBeHitBy(this)) {
                 var value: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
@@ -90,9 +90,9 @@ class DookuExplosiveFireBall extends en.Bullet {
                     var value3: Float;
                     value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     var value4: Float;
-                    value4 = (e1.cx + e1.xr) * 24.0;
+                    value4 = (e2.cx + e2.xr) * 24.0;
                     var value5: Float;
-                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
                 }
                 flag = value <= r * r;
@@ -101,10 +101,10 @@ class DookuExplosiveFireBall extends en.Bullet {
             }
             if (flag) {
                 this.atk.addTag(9);
-                tool.atk.AttackUtils.hit(this.atk, e1);
+                tool.atk.AttackUtils.hit(this.atk, e2);
                 if (this.atk.isSuccess()) {
-                    var dir: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    e1.bump(dir * 0.3, -0.2, null);
+                    var dir: Int = (e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    e2.bump(dir * 0.3, -0.2, null);
                 }
             }
         }

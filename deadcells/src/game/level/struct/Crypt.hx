@@ -9,8 +9,8 @@ import libs.misc.Lib;
 class Crypt extends level.LevelStruct {
     public var branches: Array<String>;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -132,8 +132,8 @@ class Crypt extends level.LevelStruct {
             }
         }
         var r: RoomNode = null;
-        for (r_it in roomNodes) {
-            r = r_it;
+        for (r2 in roomNodes) {
+            r = r2;
             if (r.calcTypeDistance("Teleport", false) > 1) {
                 super.createTeleportBefore(r, null);
             }
@@ -145,8 +145,8 @@ class Crypt extends level.LevelStruct {
             }
         }
         var r2: RoomNode = null;
-        for (r_it2 in roomNodes2) {
-            r2 = r_it2;
+        for (r in roomNodes2) {
+            r2 = r;
             if (r2.calcTypeDistance("Teleport", false) > 1) {
                 r2.rType = "Teleport";
             }
@@ -162,11 +162,11 @@ class Crypt extends level.LevelStruct {
             return Reflect.compare(a.spawnDistance, b.spawnDistance);
         });
         rooms.sort(fn);
-        for (r3 in rooms) {
-            if (r3.calcTypeDistance("Teleport", true) <= 2) {
+        for (r in rooms) {
+            if (r.calcTypeDistance("Teleport", true) <= 2) {
                 continue;
             }
-            super.createTeleportBefore(r3, null);
+            super.createTeleportBefore(r, null);
         }
     }
 

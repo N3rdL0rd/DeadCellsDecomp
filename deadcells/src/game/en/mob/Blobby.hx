@@ -751,36 +751,36 @@ class Blobby extends en.Mob {
             this.spr.get_anim().play("stun", null, null);
             atk.playReleaseSfx(null, null);
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("bodySlam");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("bodySlam");
+        var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         var offset: Float = -18.0;
-        atk1.addSurroundingCircle(inf1.radius, offset);
-        atk1.dynOnChargeStart = () -> {
-            var play: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null);
+        atk3.addSurroundingCircle(inf3.radius, offset);
+        atk3.dynOnChargeStart = () -> {
+            var play: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null);
             if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+                play.stack[play.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
             }
             play.stopOnLastFrame();
-            atk1.playChargeSfx(null, null);
+            atk3.playChargeSfx(null, null);
             return;
         };
-        atk1.dynOnCharging = (inf) -> {
+        atk3.dynOnCharging = (inf) -> {
             var f=0.32;var announce=1.0-f;
-            this._level.fx.chargeSemiCircle((this.cx + this.xr) * 24.0 + this.dir * offset, (this.cy + this.yr) * 24.0 - this.hei * 0.5, inf1.radius * 24.0, Math.min(1.0, inf / announce), 30952);
+            this._level.fx.chargeSemiCircle((this.cx + this.xr) * 24.0 + this.dir * offset, (this.cy + this.yr) * 24.0 - this.hei * 0.5, inf3.radius * 24.0, Math.min(1.0, inf / announce), 30952);
             return;
         };
-        atk1.dynOnAttackAnim = () -> {
+        atk3.dynOnAttackAnim = () -> {
             var fn5: pr.Level;
             var value6: en.mob.Blobby;
             var get2: Rows.MobRow;
             var mob: Rows.MobRow;
             var get3: Rows.MobRow;
             var mob2: Rows.MobRow;
-            var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+            var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
             if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+                play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
             }
-            atk1.playReleaseSfx(null, null);
+            atk3.playReleaseSfx(null, null);
             var start: Int = -3;
             var stop: Int = 6;
             var count: Int = 4;
@@ -799,8 +799,8 @@ class Blobby extends en.Mob {
             }
             return;
         };
-        atk1.dynOnChargeComplete = () -> {
-            var p: HParticle = this._level.fx.playEnmAnim("fxBlobbyAtkB/fxBlobbyAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 1.0, atk1.getCastSpeed(), null);
+        atk3.dynOnChargeComplete = () -> {
+            var p: HParticle = this._level.fx.playEnmAnim("fxBlobbyAtkB/fxBlobbyAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 1.0, atk3.getCastSpeed(), null);
             var pT: h2d.Tile = p.t;
             pT.dx = -Std.int(0.55 * pT.width);
             pT.dy = -Std.int(0.5 * pT.height);
@@ -809,7 +809,7 @@ class Blobby extends en.Mob {
             return;
         };
         var dynOnChargeComplete: (Void -> Void);
-        atk1.dynOnTouchEntity = (inf) -> {
+        atk3.dynOnTouchEntity = (inf) -> {
             var fn5: Int;
             var n36: Int;
             var value24: Bool;
@@ -1209,9 +1209,9 @@ class Blobby extends en.Mob {
             if (!tr0_var361_2) {
                 return;
             }
-            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, inf);
             if (a.isSuccess()) {
-                inf.bump(cast(inf1.props.bump,Float)*(inf==null?this.dir:((this.cx+this.xr)*24.0>(inf.cx+inf.xr)*24.0?-1:1)),0.1,null);
+                inf.bump(cast(inf3.props.bump,Float)*(inf==null?this.dir:((this.cx+this.xr)*24.0>(inf.cx+inf.xr)*24.0?-1:1)),0.1,null);
                 var cd2: tool.Cooldown = this.cd;
                 var value25: Float = 0.5 * this.cd.baseFps;
                 var flag31: Bool;
@@ -1240,12 +1240,12 @@ class Blobby extends en.Mob {
                     flag31 = false;
                 }
                 if (!flag31) {
-                    atk1.playHitSfx(null, null);
+                    atk3.playHitSfx(null, null);
                 }
             }
             return;
         };
-        atk1.dynOnAnnounce = function(): Void { this._level.fx.attackAnnounceFree(this.get_headX() + this.dir * offset, this.get_headY(), null); };
+        atk3.dynOnAnnounce = function(): Void { this._level.fx.attackAnnounceFree(this.get_headX() + this.dir * offset, this.get_headY(), null); };
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("spit");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         atk2.addFrontRect(inf2.radius, 3.0, inf2.props.triggerDistance, null, null);
@@ -1311,8 +1311,8 @@ class Blobby extends en.Mob {
             b.trailColor2 = cast(this._infos.flesh2, Int);
             b.tail = en.BulletTail.Line(16758801, 0.4, null);
             b.isHeavy = true;
-            var fastSpot: ((Entity, tool.atk.AttackData) -> Void) = function(inf: Entity, rtLiftedArg1: tool.atk.AttackData): Void {
-                if (rtLiftedArg1.isSuccess()) {
+            var fastSpot: ((Entity, tool.atk.AttackData) -> Void) = function(inf: Entity, a: tool.atk.AttackData): Void {
+                if (a.isSuccess()) {
                     this._level.fx.dirtExplosion((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 5.0, 6507316, 6451334);
                     inf.bump(this.dir * cast(inf2.props.bump, Float), 0.0, null);
                 }
@@ -1427,11 +1427,11 @@ if (levelMap2.collisions[caseX + n * levelMap2.wid] & 8 != 0) {
         if (flag5 && super.isWalking() && this.spr != null && this.spr.get_anim() != null) {
             var stack: AnimInstance = this.spr.get_anim().stack[0];
             if (stack != null) {
-                var value: Float;
-                value = 1.0 - Math.cos((this.spr.frame + this.spr.get_anim().stack[0].curFrameCpt) / 4.0 * Math.PI);
+                var t: Float;
+                t = 1.0 - Math.cos((this.spr.frame + this.spr.get_anim().stack[0].curFrameCpt) / 4.0 * Math.PI);
                 var spr2: HSprite;
                 spr2 = this.spr;
-                spr2.scaleX = this.dir * (1.0 + value * 0.1);
+                spr2.scaleX = this.dir * (1.0 + t * 0.1);
                 var spr3: HSprite;
                 spr3 = this.spr;
                 var sprScaleX: Float;

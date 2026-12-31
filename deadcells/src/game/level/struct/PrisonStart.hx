@@ -11,10 +11,10 @@ class PrisonStart extends level.LevelStruct {
     public var ldTool: Bool;
     public var friendLoreRoomGenerated: Bool;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
         this.friendLoreRoomGenerated = false;
         this.ldTool = false;
-        super(user, level_, rng);
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {

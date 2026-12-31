@@ -346,8 +346,8 @@ class HookChainTimeKeeper extends Process {
         }
         this.grappling = null;
         var e: HSprite = null;
-        for (e_it in this.parts) {
-            e = e_it;
+        for (e2 in this.parts) {
+            e = e2;
             if (e != null && e.parent != null) {
                 e.parent.removeChild(e);
             }
@@ -794,10 +794,10 @@ class HookChainTimeKeeper extends Process {
             sp.alpha = 0.5;
             sp.rotation = this.grappling.rotation;
         }
-        for (o1 in this.onions) {
-            o1.alpha -= 0.03 * this.tmod;
-            if (o1.alpha < 0.0) {
-                o1.alpha = 0.0;
+        for (o in this.onions) {
+            o.alpha -= 0.03 * this.tmod;
+            if (o.alpha < 0.0) {
+                o.alpha = 0.0;
             }
         }
         var circleDebug3: h2d.Graphics = this.circleDebug;

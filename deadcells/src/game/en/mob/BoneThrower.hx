@@ -380,8 +380,8 @@ class BoneThrower extends en.Mob {
         }
         return flag && this.aTarget != null;
     };
-        var rtCellX = list2;
-        var rtCellY = list;
+        var tPoint_cx = list2;
+        var tPoint_cy = list;
         atk.dynOnChargeStart = () -> {
         this._level.fx.attackAnnounce(this);
         var loop: AnimManager = this.spr.get_anim().play(inf.chargeAnim, null, null).loop(null);
@@ -391,9 +391,9 @@ class BoneThrower extends en.Mob {
         tLocked = false;
         var cx: Int = Std.int(this.aTarget.get_headX() / 24.0);
         var n2: Int = Std.int(this.aTarget.get_headY() / 24.0) + 1;
-        var rtCellX2: Array<Int> = rtCellX;
+        var rtCellX2: Array<Int> = tPoint_cx;
         rtCellX2[0] = cx;
-        var rtCellY2: Array<Int> = rtCellY;
+        var rtCellY2: Array<Int> = tPoint_cy;
         rtCellY2[0] = n2;
         atk.playChargeSfx(null, null);
         return;
@@ -403,9 +403,9 @@ class BoneThrower extends en.Mob {
             if (!tLocked2 && atk.getTouchingAreaFor(this.aTarget) != null) {
                 var n3: Int = Std.int(this.aTarget.get_headX() / 24.0);
                 var n4: Int = Std.int(this.aTarget.get_headY() / 24.0) + 1;
-                var rtCellX3: Array<Int> = rtCellX;
+                var rtCellX3: Array<Int> = tPoint_cx;
                 rtCellX3[0] = n3;
-                var rtCellY3: Array<Int> = rtCellY;
+                var rtCellY3: Array<Int> = tPoint_cy;
                 rtCellY3[0] = n4;
             }
         };
@@ -455,17 +455,17 @@ class BoneThrower extends en.Mob {
         b.maxDist = cast(inf.props.distance, Float) * 24.0;
         return;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("jump");
-        var s: OldSkill = super.createOldSkill(inf1.id, null);
-        s.setTimers(inf1.charge, inf1.coolDown, null);
-        s.useSoundsFromMob(inf1);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("jump");
+        var s: OldSkill = super.createOldSkill(inf2.id, null);
+        s.setTimers(inf2.charge, inf2.coolDown, null);
+        s.useSoundsFromMob(inf2);
         s.dynOnExecute = (inf) -> {
         var n5: Int;
         var dir: Int;
         s.playReleaseSfx(null, null);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget2: Entity = this.aTarget;
-        mvWalk.hJump(-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * cast(inf1.props.distance, Float), 0.5, 0.75, false);
+        mvWalk.hJump(-(aTarget2 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.distance, Float), 0.5, 0.75, false);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(562036736, 2.0 * this.cd.baseFps, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);

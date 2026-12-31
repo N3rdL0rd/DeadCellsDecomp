@@ -957,8 +957,8 @@ class ItemAltar extends en.Interactive {
                 audioRecv1.playEvent((cast loader1.loadCache("sfx/inter/pick_sell.wav", hxd.res.Sound) : hxd.res.Sound), cast 1, null, null);
                 this._level.fx.itemSold((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
                 var _createMoney: ((Int) -> Void);
-                _createMoney = (this_) -> {
-        var e: en.Loot = en.Loot.create(LootType.MoneyGem(this_), this._level, this.cx, this.cy);
+                _createMoney = (v) -> {
+        var e: en.Loot = en.Loot.create(LootType.MoneyGem(v), this._level, this.cx, this.cy);
         e.allocateTo(by);
         e.dx = (0.03 + Math.random() * 0.12) * (Std.random(2) * 2 - 1);
         e.dy = -(0.2 + Math.random() * 0.39999999999999997);

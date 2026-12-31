@@ -36,8 +36,8 @@ class Mushroom extends en.Interactive {
     @:s public var sideOfTheRoom: Int = 0;
     public var bumpForce: Float = -1.18;
 
-    public function new(level_: pr.Level, cx: Int, cy: Int, coll: en.mob.boss.GardenerBoss, _sideOfTheRoom: Null<Int> = 0) {
-        super(level_, cx, cy);
+    public function new(level: pr.Level, cx: Int, cy: Int, coll: en.mob.boss.GardenerBoss, _sideOfTheRoom: Null<Int> = 0) {
+        super(level, cx, cy);
         this.coll = coll;
         this.sideOfTheRoom = cast(_sideOfTheRoom, Int);
     }

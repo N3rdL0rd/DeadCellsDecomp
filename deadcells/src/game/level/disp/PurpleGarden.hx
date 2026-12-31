@@ -63,7 +63,7 @@ class PurpleGarden extends BiomeDisp {
         var lastFrameUsed = 0;
         while (remainingHei > 0.0) {
             var levelSlib: SpriteLib = this.level.slib;
-            var towerPartRand: ((Int) -> Int) = (this_) -> this.towerPartRand(this_, 0.5, lastFrameUsed);
+            var towerPartRand: ((Int) -> Int) = (n) -> this.towerPartRand(n, 0.5, lastFrameUsed);
             var firstFrame = 0;
             if (firstFrame < 0 || !levelSlib.groups.exists("bgFrontTowerMiddle") || (levelSlib.groups.get("bgFrontTowerMiddle") : LibGroup).frames.length <= firstFrame) {
                 throw "Unknown group " + "bgFrontTowerMiddle";
@@ -147,16 +147,16 @@ class PurpleGarden extends BiomeDisp {
                 seed3 = rng4.seed * 16807.0;
                 seed3 %= 2147483647.0;
                 rng4.seed = seed3;
-                var value2 = (Std.int(seed3) & 1073741823) % value;
+                var holePos = (Std.int(seed3) & 1073741823) % value;
                 grids.remove(curGrid);
                 var hasAddedGrid: Bool = false;
-                if (value2 > 0) {
-                    var leftGrid: Grid = new Grid(curGrid.leftPos, curGrid.yPos, value2 + 1);
+                if (holePos > 0) {
+                    var leftGrid: Grid = new Grid(curGrid.leftPos, curGrid.yPos, holePos + 1);
                     grids.insert(i, leftGrid);
                     i++;
                 }
-                if (value2 + holeLength < curGrid.get_length()) {
-                    var rightGrid: Grid = new Grid(curGrid.leftPos + value2 + holeLength, curGrid.yPos, curGrid.get_length() - (value2 + holeLength));
+                if (holePos + holeLength < curGrid.get_length()) {
+                    var rightGrid: Grid = new Grid(curGrid.leftPos + holePos + holeLength, curGrid.yPos, curGrid.get_length() - (holePos + holeLength));
                     grids.insert(i, rightGrid);
                     i++;
                 }
@@ -173,9 +173,9 @@ class PurpleGarden extends BiomeDisp {
                 t = this.level.slib.getTile("bgGrille", 0, 0.0, 1.0, null);
             } else {
                 var lmap2: LevelMap = this.lmap;
-                var value2 = grid.leftPos - 1;
+                var holePos = grid.leftPos - 1;
                 var n3: Int = grid.yPos + 1;
-                var hasColl2: Bool = lmap2.hasColl(value2, n3);
+                var hasColl2: Bool = lmap2.hasColl(holePos, n3);
                 if (!hasColl2) {
                     t = this.level.slib.getTile("bgGrille", 0, 0.0, 1.0, null);
                 } else {
@@ -184,9 +184,9 @@ class PurpleGarden extends BiomeDisp {
             }
             this.groupBackProps.add(grid.leftPos * 24, (grid.yPos + 1) * 24, t);
             }
-            for (x1 in grid.leftPos + 1...grid.rightPos) {
+            for (x in grid.leftPos + 1...grid.rightPos) {
                 t = this.level.slib.getTileRandom("bgGrille", 0.0, 1.0, this.rng.random, null);
-                this.groupBackProps.add(x1 * 24, (grid.yPos + 1) * 24, t);
+                this.groupBackProps.add(x * 24, (grid.yPos + 1) * 24, t);
             }
             t = null;
             var lmap5: LevelMap = this.lmap;
@@ -281,13 +281,13 @@ class PurpleGarden extends BiomeDisp {
     public override function parallaxHFill(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow, rng: ((Int) -> Int), onAdd: ((Float, Float, Int) -> Void), y: Float = 0.0, randomAdditionalTile: h2d.Tile): Void {
         var newOnAdd: ((Float, Float, Int) -> Void) = onAdd;
         if (inf.name == "PGarden_FrontTower") {
-            newOnAdd = (function(value: Float, __a1: Float, __a2: Int): Void {
+            newOnAdd = (function(x: Float, y: Float, i: Int): Void {
                 if (onAdd != null) {
-                    onAdd(value, __a1, __a2);
+                    onAdd(x, y, i);
                 }
                 var bounds: h2d.col.Bounds = p.bounds;
-                var hei: Float = bounds.yMax - bounds.yMin - __a1;
-                this.placeTower(value, __a1, hei, inf.pivotX, inf.pivotY, p);
+                var hei: Float = bounds.yMax - bounds.yMin - y;
+                this.placeTower(x, y, hei, inf.pivotX, inf.pivotY, p);
             });
         }
         super.parallaxHFill(p, cast tiles, inf, rng, newOnAdd, y, null);
@@ -446,9 +446,9 @@ class PurpleGarden extends BiomeDisp {
         var width: Int = xmax - xmin + 1;
         var margin: Int = 2;
         var padding: Int = 4;
-        this.fillHorizontalCentered(width, margin, padding, xmin, ymax, 0.5, 1.0, 0.9, ["columnTileBase"], setFlags, abortFlags, requiredFlags, group, (function(str: String, __a1: Int, __a2: Int, __a3: Int, __a4: Int): Void {
+        this.fillHorizontalCentered(width, margin, padding, xmin, ymax, 0.5, 1.0, 0.9, ["columnTileBase"], setFlags, abortFlags, requiredFlags, group, (function(str: String, pixelPosX: Int, pixelPosY: Int, __a3: Int, heightBase: Int): Void {
             var tileTop: h2d.Tile = group.getTile("columnTileTop", 0, 0.5, 1.0, TileFlipMode.None, Main.ME != null && Main.ME.options.noBlood == false);
-            var curPixY: Int = __a2 - __a4;
+            var curPixY: Int = pixelPosY - heightBase;
             var nTry: Int = 0;
             while ((curPixY - tileTop.height) > ymin * 24 && nTry < 100) {
                 var group2: StaticGeometryGroup = group;
@@ -462,7 +462,7 @@ class PurpleGarden extends BiomeDisp {
                 n = curPixY - tileTop.height;
                 if (n - ymin * 24 >= tileHeight) {
                     var this3: PurpleGarden = this;
-                    this3.addPixelTile(group, tile, (__a1), (curPixY), setFlags, abortFlags, null, null, null, null);
+                    this3.addPixelTile(group, tile, (pixelPosX), (curPixY), setFlags, abortFlags, null, null, null, null);
                     curPixY -= tile.height;
                 }
             }
@@ -470,7 +470,7 @@ class PurpleGarden extends BiomeDisp {
                 tool.log.LogUtils.logWarning("Number of tries over 100 in column placement for seed " + this.level.map.seed, cast { fileName: "src/level/disp/PurpleGarden.hx", lineNumber: 309, className: "level.disp.PurpleGarden", methodName: "addColumnsInArea" });
             }
             var this4: PurpleGarden = this;
-            this4.addPixelTile(group, tileTop, __a1, curPixY, setFlags, (abortFlags), null, null, null, null);
+            this4.addPixelTile(group, tileTop, pixelPosX, curPixY, setFlags, (abortFlags), null, null, null, null);
         }));
     }
 

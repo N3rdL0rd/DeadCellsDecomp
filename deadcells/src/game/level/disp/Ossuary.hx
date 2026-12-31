@@ -54,32 +54,32 @@ class Ossuary extends BiomeDisp {
         var ry: Float = 1.0;
         var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
         while (k.hasNext()) {
-            var k1: String;
-            k1 = k.next();
-            var frames: Array<libs.heaps.slib.SpriteLib.FrameData> = (groups.get(k1) : LibGroup).frames;
-            if (k1.indexOf("bodyGroundBack", null) == 0) {
+            var k2: String;
+            k2 = k.next();
+            var frames: Array<libs.heaps.slib.SpriteLib.FrameData> = (groups.get(k2) : LibGroup).frames;
+            if (k2.indexOf("bodyGroundBack", null) == 0) {
                 var framesLength: Int = frames.length;
                 for (i in 0...framesLength) {
                     if (frames[i] != null) {
-                        this.backBodyDeck.push(this.level.slib.getTile(k1, i, rx, ry, null));
+                        this.backBodyDeck.push(this.level.slib.getTile(k2, i, rx, ry, null));
                     }
                 }
             } else {
-                if (k1.indexOf("bodyGround", null) == 0) {
+                if (k2.indexOf("bodyGround", null) == 0) {
                     var framesLength2: Int;
                     framesLength2 = frames.length;
                     for (i in 0...framesLength2) {
                         if (frames[i] != null) {
-                            this.frontBodyDeck.push(this.level.slib.getTile(k1, i, rx, ry, null));
+                            this.frontBodyDeck.push(this.level.slib.getTile(k2, i, rx, ry, null));
                         }
                     }
                 } else {
-                    if (k1.indexOf("pike", null) == 0) {
+                    if (k2.indexOf("pike", null) == 0) {
                         var framesLength3: Int;
                         framesLength3 = frames.length;
                         for (i in 0...framesLength3) {
                             if (frames[i] != null) {
-                                this.spikeDeck.push(this.level.slib.getTile(k1, i, rx, ry, null));
+                                this.spikeDeck.push(this.level.slib.getTile(k2, i, rx, ry, null));
                             }
                         }
                     }
@@ -551,10 +551,10 @@ class Ossuary extends BiomeDisp {
                     tname = "bodyStack";
                     var tname2: String;
                     if (big) {
-                        var tname1: String;
-                        tname1 = tname + "Big";
+                        var tname3: String;
+                        tname3 = tname + "Big";
                         twid = 8;
-                        tname2 = tname1;
+                        tname2 = tname3;
                     } else {
                         tname = tname + "Medium";
                         twid = 5;
@@ -593,20 +593,20 @@ class Ossuary extends BiomeDisp {
                     if (sbAddProps6.tile.isDisposed() && assetsFx5.pages.length == 1) {
                         sbAddProps6.tile.setTexture(assetsFx5.pages[0].innerTex);
                     }
-                    var hSpriteBE9: HSpriteBE;
-                    hSpriteBE9 = new HSpriteBE(sbAddProps6, assetsFx5, "fxGlowRed", n17);
+                    var gg: HSpriteBE;
+                    gg = new HSpriteBE(sbAddProps6, assetsFx5, "fxGlowRed", n17);
                     var pivot10: SpritePivot;
-                    pivot10 = hSpriteBE9.pivot;
+                    pivot10 = gg.pivot;
                     pivot10.centerFactorX = cast(centerFactorX9, Float);
                     pivot10.centerFactorY = cast(centerFactorY9, Float);
                     pivot10.usingFactor = true;
                     pivot10.isUndefined = false;
-                    hSpriteBE9.updateTile();
-                    hSpriteBE9.scaleX = 2.0;
-                    hSpriteBE9.scaleY = 2.0;
-                    hSpriteBE9.a = 0.1;
-                    hSpriteBE9.x = cx * 24 + (t.width >> 1);
-                    hSpriteBE9.y = cy * 24;
+                    gg.updateTile();
+                    gg.scaleX = 2.0;
+                    gg.scaleY = 2.0;
+                    gg.a = 0.1;
+                    gg.x = cx * 24 + (t.width >> 1);
+                    gg.y = cy * 24;
                     var assetsCommon5: SpriteLib;
                     assetsCommon5 = Assets.common;
                     var sbBodySmoke6: HSpriteBatch;
@@ -880,8 +880,8 @@ class Ossuary extends BiomeDisp {
                     flag4 = false;
                 }
                 if (flag4) {
-                    var rpPerlin = (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5;
-                    if (threshold < rpPerlin) {
+                    var p = (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5;
+                    if (threshold < p) {
                     var t: h2d.Tile = this.level.slib.getTileRandom("stampPipe", cast 0, cast 0, this.rng.random, null);
                     var rng6: Rand = this.rng;
                     var seed7: Float = (rng6.seed * 16807.0) % 2147483647.0;

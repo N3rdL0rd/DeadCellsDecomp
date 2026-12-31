@@ -115,7 +115,7 @@ class AdeleScythe extends tool.Cooldown.Weapon {
 }
 
     public override function onExecute(): Bool {
-    var chk: (Entity, Int) -> Void;
+    var f: (Entity, Int) -> Void;
     var anyHit: Bool = false;
     super.onExecute();
     super.playReleaseSfx(null, null);
@@ -168,17 +168,17 @@ class AdeleScythe extends tool.Cooldown.Weapon {
         e = t.opponentsIterator.reset(t);
     }
     while (e.hasNext()) {
-        var e1: Entity = e.next();
+        var e: Entity = e.next();
         if (super.get_cycle() == 3) {
             for (i in 1...cast(super.get_curSkillInf().props.count, Int) + 1) {
                 var d: Delayer = this.delayer;
-                chk = this.checkAreahit;
-                var cyc: Int = super.get_cycle();
-                d.addF("scythe_atk" + i, () -> chk(e1, cyc), i * cast(super.get_curSkillInf().props.tick, Float));
+                f = this.checkAreahit;
+                var previousCycle: Int = super.get_cycle();
+                d.addF("scythe_atk" + i, () -> f(e, previousCycle), i * cast(super.get_curSkillInf().props.tick, Float));
             }
         }
-        if (super.canHit(e1, null)) {
-            this.hitFromWeapon(e1);
+        if (super.canHit(e, null)) {
+            this.hitFromWeapon(e);
             anyHit = true;
         }
     }

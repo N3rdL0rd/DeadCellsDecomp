@@ -65,8 +65,8 @@ class ShaderTool {
             if (shaderData.name.indexOf(ShaderCacheErrorManager.SHADER_LINKER_SYMBOL, null) != -1) {
                 shaderLinker = shaderInstance2.shader.data.name;
             } else {
-                for (i1 in 0...30) {
-                    bitsArray[i1] = shaderInstance.bits >> i1 & 1;
+                for (i in 0...30) {
+                    bitsArray[i] = shaderInstance.bits >> i & 1;
                 }
                 missingCombinationStringBuf.add("" + shaderInstance.shader.data.name);
                 if (shaderInstance.shader.consts != null) {

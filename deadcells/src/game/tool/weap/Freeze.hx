@@ -67,30 +67,30 @@ class Freeze extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (e1.canBeHitBy(this.owner) && super.canHit(e1, null) && !Std.is(e1, en.inter.BreakableProp)) {
-                if (e1.affects[23].length <= 0) {
+            var e2: Entity;
+            e2 = e.next();
+            if (e2.canBeHitBy(this.owner) && super.canHit(e2, null) && !Std.is(e2, en.inter.BreakableProp)) {
+                if (e2.affects[23].length <= 0) {
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                     a.addTag(14);
                     a.addTag(7);
-                    tool.atk.AttackUtils.hit(a, e1);
+                    tool.atk.AttackUtils.hit(a, e2);
                 }
-                if (!e1.cd.fastCheck.exists(1465909248)) {
-                    e1.diminishingReturns[3] = 0;
-                    e1.diminishingReturnsTimers[3] = 0.0;
+                if (!e2.cd.fastCheck.exists(1465909248)) {
+                    e2.diminishingReturns[3] = 0;
+                    e2.diminishingReturnsTimers[3] = 0.0;
                 }
-                e1.addAllAffixesFrom(this.item);
-                var f: Float = e1.getDiminishingFactor(3, 1, 8, null);
+                e2.addAllAffixesFrom(this.item);
+                var f: Float = e2.getDiminishingFactor(3, 1, 8, null);
                 var value2: Float = cast(super.get_curSkillInf().props.duration, Float) * f;
-                e1.setAffectS(23, value2);
+                e2.setAffectS(23, value2);
                 if (f > 0.0) {
                     var e1Cd: tool.Cooldown;
-                    e1Cd = e1.cd;
-                    e1Cd._setF(1465909248, 18.0 * e1.cd.baseFps, false);
+                    e1Cd = e2.cd;
+                    e1Cd._setF(1465909248, 18.0 * e2.cd.baseFps, false);
                 } else {
-                    e1.popText(Lang.t.get("Résiste",null), 16748823);
+                    e2.popText(Lang.t.get("Résiste",null), 16748823);
                 }
                 anyHit = true;
             }

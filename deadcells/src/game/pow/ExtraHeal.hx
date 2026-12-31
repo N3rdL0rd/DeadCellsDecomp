@@ -319,17 +319,17 @@ class ExtraHeal extends Power {
                 itemData4 = (cast item6._itemData);
             }
             var commonPropsScaledValueCap: Float = cast(itemData4.commonProps.scaledValueCap, Float);
-            var commonPropsScaledValueCap2: Float;
+            var scale2: Float;
             if (scale < 0.0) {
-                commonPropsScaledValueCap2 = 0.0;
+                scale2 = 0.0;
             } else {
                 if (commonPropsScaledValueCap < scale) {
-                    commonPropsScaledValueCap2 = commonPropsScaledValueCap;
+                    scale2 = commonPropsScaledValueCap;
                 } else {
-                    commonPropsScaledValueCap2 = scale;
+                    scale2 = scale;
                 }
             }
-            scale = commonPropsScaledValueCap2;
+            scale = scale2;
             var missingLife: Int = this.owner.maxLife - this.owner.life;
             this.owner.setAffectS(125, duration, missingLife * scale, null);
             var owner3: Entity = this.owner;

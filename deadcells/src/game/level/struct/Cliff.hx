@@ -16,13 +16,13 @@ class Cliff extends level.LevelStruct {
     public var zDoorHost: Array<RoomNode>;
     public var verticalSpacers: Array<RoomNode>;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
         this.verticalSpacers = ([] : Array<RoomNode>);
         this.zDoorHost = ([] : Array<RoomNode>);
         this.benchLoreHost = ([] : Array<RoomNode>);
         this.loreHost = ([] : Array<RoomNode>);
         this.mainPath = ([] : Array<RoomNode>);
-        super(user, level_, rng);
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -35,10 +35,10 @@ class Cliff extends level.LevelStruct {
             var addToList3: RoomNode = addToList2.addToList(cast this.zDoorHost, null);
             var addFlag2: RoomNode = addToList3.addFlag(RoomFlag.Outside);
             var setConstraint2: RoomNode = addFlag2.setConstraint(LinkConstraint.RightOnly);
-            var current1: RoomNode = setConstraint2.setChildPriority(100);
-            current1.set_parent(current);
+            var current4: RoomNode = setConstraint2.setChildPriority(100);
+            current4.set_parent(current);
             current = super.createNode("Combat", null, 98, null).addToList(cast this.mainPath, null).setChildPriority(100).addFlag(RoomFlag.Outside).setConstraint(LinkConstraint.RightOnly);
-            current.set_parent(current1);
+            current.set_parent(current4);
             var current2: RoomNode = super.createNode("Teleport", null, 98, null).addToList(cast this.mainPath, null).addToList(cast this.benchLoreHost, null).setChildPriority(100).addFlag(RoomFlag.Outside).setConstraint(LinkConstraint.DownOnly);
             current2.set_parent(current);
             var current3: RoomNode = super.createNode("Combat", null, 98, null).addToList(cast this.mainPath, null).addToList(cast this.benchLoreHost, null).setChildPriority(100).addFlag(RoomFlag.Outside).setConstraint(LinkConstraint.DownOnly);
@@ -97,8 +97,8 @@ class Cliff extends level.LevelStruct {
             element2;
             return self.rng.rand();
         });
-        var best: RoomNode = dh.getBest();
-        var entrance: RoomNode = this.createNode(null, "CL_Enigma", null, null).addBefore(best, null).addGenData({ zDoorType: ZDoorType.CliffEnigma });
+        var parent: RoomNode = dh.getBest();
+        var entrance: RoomNode = this.createNode(null, "CL_Enigma", null, null).addBefore(parent, null).addGenData({ zDoorType: ZDoorType.CliffEnigma });
         var exit: RoomNode = this.createNode("GenericZDoor", null, null, null);
         this.createNode(null, "CL_EnigmaReward", null, null).set_parent(exit);
         entrance.addZChild(exit, null);
@@ -165,10 +165,10 @@ class Cliff extends level.LevelStruct {
                 var group: Int;
                 group = (lore : Data.LoreRoom).room.group;
                 if (group == 52 && structMode != 1) {
-                    var lr1: RoomNode;
-                    lr1 = super.createNode(null, lore.room, null, null);
-                    this.addInside(lr1);
-                    if (lr1.parent == null) {
+                    var lr: RoomNode;
+                    lr = super.createNode(null, lore.room, null, null);
+                    this.addInside(lr);
+                    if (lr.parent == null) {
                         super.addLoreRoom(lore, overrideStructMode);
                     }
                 } else {

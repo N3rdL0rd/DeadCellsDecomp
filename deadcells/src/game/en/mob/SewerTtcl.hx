@@ -14,13 +14,13 @@ import libs.misc.Tweenie.Tween;
 import ui.LifeBar;
 
 class SewerTtcl extends en.Mob {
-    public static function canSpawnAt(level_: pr.Level, cx: Int, cy: Int): tool.CPoint {
-        var level_Map: LevelMap = level_.map;
+    public static function canSpawnAt(level: pr.Level, cx: Int, cy: Int): tool.CPoint {
+        var level_Map: LevelMap = level.map;
         var pf: Platform = level_Map.platformGrid[cx + cy * level_Map.wid];
         if (pf == null) {
             return null;
         }
-        var level_Map2: LevelMap = level_.map;
+        var level_Map2: LevelMap = level.map;
         var n: Int = cy + 1;
         var flag: Bool;
         if (cx >= 0 && cx < level_Map2.wid && n >= 0 && n < level_Map2.hei) {
@@ -45,7 +45,7 @@ class SewerTtcl extends en.Mob {
             var count: Int = 0;
             for (i in 0...pf.wid) {
                 var level_Map3: LevelMap;
-                level_Map3 = level_.map;
+                level_Map3 = level.map;
                 var n2: Int;
                 n2 = pf.left + i;
                 var n3: Int;
@@ -85,7 +85,7 @@ class SewerTtcl extends en.Mob {
             var spanX: Int = notPassThrough[0].cx;
             cx = spanX + Std.random(spanWid + 1);
         }
-        if (level_.map.hasColl(cx, cy)) {
+        if (level.map.hasColl(cx, cy)) {
             return null;
         }
         return new tool.CPoint(cx, cy);
@@ -275,8 +275,8 @@ class SewerTtcl extends en.Mob {
         }
         this.sweepArea = new tool.Area(24.0, 0.5 * this.heiC * 24.0);
         this.sweepArea.setRelativePos(this, 0.0, 0.0);
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
-        this.sweepAtk = super.createOldMobSkill(inf1);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
+        this.sweepAtk = super.createOldMobSkill(inf2);
         this.sweepAtk.dynOnExecute = function(_arg: Float) {
         var left2: Int;
         this.isSweepingAttk = true;
@@ -762,13 +762,13 @@ class SewerTtcl extends en.Mob {
         var flag: Bool;
         var flag2: Bool;
         var end: Int = this.cx;
-        var tooFar: ((Int) -> Bool) = (this_) -> {
-            if (dir == -1 && this.get_pf().left + 1 >= this_) {
+        var tooFar: ((Int) -> Bool) = (x) -> {
+            if (dir == -1 && this.get_pf().left + 1 >= x) {
                 return true;
             }
             if (dir == 1) {
                 var pf: Platform = this.get_pf();
-                return this_ >= pf.left + pf.wid - 1 - 1;
+                return x >= pf.left + pf.wid - 1 - 1;
             }
             return false;
         };

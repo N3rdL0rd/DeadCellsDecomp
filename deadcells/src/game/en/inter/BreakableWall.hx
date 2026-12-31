@@ -262,12 +262,12 @@ class BreakableWall extends en.Interactive {
                 e.xr = 0.25;
                 e.yr = 0.5;
                 e.bump(this.lastHitDir, 0.0, null);
-                var e1: en.GroundPart;
-                e1 = new en.GroundPart(this._level, x, y, null, false, false);
-                e1.init();
-                e1.xr = 0.25;
-                e1.yr = 1.0;
-                e1.bump(this.lastHitDir, 0.0, null);
+                var e2: en.GroundPart;
+                e2 = new en.GroundPart(this._level, x, y, null, false, false);
+                e2.init();
+                e2.xr = 0.25;
+                e2.yr = 1.0;
+                e2.bump(this.lastHitDir, 0.0, null);
             }
         }
         this._level.needReparsePlatforms(null);

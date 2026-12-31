@@ -479,17 +479,17 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var flag: Bool;
-                if (Std.is(e1, en.Mob)) {
+                if (Std.is(e2, en.Mob)) {
                     var hero3: en.Hero;
                     hero3 = this.hero;
-                    if (e1 == null) {
+                    if (e2 == null) {
                         flag = false;
                     } else {
                         var value: Float;
-                        if (e1 == null) {
+                        if (e2 == null) {
                             value = 99999.0;
                         } else {
                             var value2: Float;
@@ -497,12 +497,12 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                             var value3: Float;
                             value3 = (hero3.cy + hero3.yr) * 24.0 - hero3.hei * 0.5;
                             var value4: Float;
-                            value4 = (e1.cx + e1.xr) * 24.0;
+                            value4 = (e2.cx + e2.xr) * 24.0;
                             var value5: Float;
-                            value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                            value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                             value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
                         }
-                        flag = value <= (hero3.radius + e1.radius) * (hero3.radius + e1.radius);
+                        flag = value <= (hero3.radius + e2.radius) * (hero3.radius + e2.radius);
                     }
                 } else {
                     flag = false;

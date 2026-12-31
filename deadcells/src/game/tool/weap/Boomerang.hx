@@ -113,18 +113,18 @@ class Boomerang extends tool.Cooldown.Weapon {
         super.consumeAmmo();
         var c: Null<Int> = super.get_curSkillInf().glowColor;
         this.owner._level.viewport.bumpDir(-this.owner.dir, 0.3);
-        var c1: Int = 16711680;
+        var c2: Int = 16711680;
         var ang: Float = (this.owner.dir == 1 ? 0.0 : 3.14) + Math.random() * 0.01 * (Std.random(2) * 2 - 1);
         var b: en.Boomerang = new en.Boomerang(this.owner, this.item, ang);
         b.init();
-        b.onTouchTarget = (this_) -> {
+        b.onTouchTarget = (e) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this.owner, this.item, this.get_curSkillInf().power);
         a.addTag(1);
         a.addTag(14);
         a.addTag(17);
         a.carrier = b;
         a.setTag(2, b.isPowerful && !this.item.hasTag("NoCritical"));
-        tool.atk.AttackUtils.hit(a, this_);
+        tool.atk.AttackUtils.hit(a, e);
         if (a.isSuccess()) {
             return true;
         }
@@ -141,8 +141,8 @@ class Boomerang extends tool.Cooldown.Weapon {
         }
         return;
     };
-        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, c1);
-        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), c1, 48.0, 0.8, null, null);
+        this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, c2);
+        FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), c2, 48.0, 0.8, null, null);
         return false;
     }
 }

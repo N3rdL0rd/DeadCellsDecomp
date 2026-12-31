@@ -50,8 +50,8 @@ class Astrolab extends BiomeDisp {
         this.groupBackStructures.setBlendMode(h2d.BlendMode.None);
         super.applyGroupLayerConf(this.groupBackStructures, "MainBackWalls");
         var glowAnimationMask: h3d.mat.Texture = hxd.Res.get_loader().loadCache("rgbCloud.png", hxd.res.Image).toTexture();
-        var colorsData1: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 54015, outer: (1282546 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }];
-        var backWallsGlowShader: GlowKey = new GlowKey(colorsData1);
+        var colorsData2: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 54015, outer: (1282546 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) }];
+        var backWallsGlowShader: GlowKey = new GlowKey(colorsData2);
         this.groupBackWalls.addShader(backWallsGlowShader);
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: 65412, outer: (1816985 : Null<Int>) }];
         var backStructuresGlowShader: GlowKey = new GlowKey(colorsData);
@@ -76,22 +76,22 @@ class Astrolab extends BiomeDisp {
         var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;
         var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
         while (k.hasNext()) {
-            var k1: String;
-            k1 = k.next();
-            var frames: Array<libs.heaps.slib.SpriteLib.FrameData> = (groups.get(k1) : LibGroup).frames;
-            if (k1 == "shelf") {
+            var k2: String;
+            k2 = k.next();
+            var frames: Array<libs.heaps.slib.SpriteLib.FrameData> = (groups.get(k2) : LibGroup).frames;
+            if (k2 == "shelf") {
                 var framesLength: Int = frames.length;
                 for (i in 0...framesLength) {
                     if (frames[i] != null) {
-                        this.shelfDeck.push(this.level.slib.getTile(k1, i, 0.5, 1.0, null));
+                        this.shelfDeck.push(this.level.slib.getTile(k2, i, 0.5, 1.0, null));
                     }
                 }
             }
-            if (k1 == "whatnot") {
+            if (k2 == "whatnot") {
                 var framesLength2: Int = frames.length;
                 for (i in 0...framesLength2) {
                     if (frames[i] != null) {
-                        this.shelfDeck.push(this.level.slib.getTile(k1, i, 0.5, 2.0, null));
+                        this.shelfDeck.push(this.level.slib.getTile(k2, i, 0.5, 2.0, null));
                     }
                 }
             }
@@ -279,29 +279,29 @@ class Astrolab extends BiomeDisp {
             for (c in corners) {
                 var flip: Bool;
                 flip = false;
-                var t1: { var hei: Int; var tile: h2d.Tile; var wid: Int; };
-                t1 = null;
+                var t: { var hei: Int; var tile: h2d.Tile; var wid: Int; };
+                t = null;
                 var enumIndex: Int;
                 enumIndex = Type.enumIndex(c.type);
                 switch (enumIndex) {
                     case 0:
-                        t1 = (topDecks : SizedTileDecks).getBestFit(c.wid * 24, c.hei * 24);
+                        t = (topDecks : SizedTileDecks).getBestFit(c.wid * 24, c.hei * 24);
                     case 1:
-                        t1 = (topDecks : SizedTileDecks).getBestFit(c.wid * 24, c.hei * 24);
+                        t = (topDecks : SizedTileDecks).getBestFit(c.wid * 24, c.hei * 24);
                         flip = true;
                     case 2:
-                        t1 = (botDecks : SizedTileDecks).getBestFit(c.wid * 24, c.hei * 24);
+                        t = (botDecks : SizedTileDecks).getBestFit(c.wid * 24, c.hei * 24);
                         flip = true;
                     case 3:
-                        t1 = (botDecks : SizedTileDecks).getBestFit(c.wid * 24, c.hei * 24);
+                        t = (botDecks : SizedTileDecks).getBestFit(c.wid * 24, c.hei * 24);
                 }
-                if (t1 == null) {
+                if (t == null) {
                     continue;
                 }
                 var t1Tile: h2d.Tile;
-                t1Tile = t1.tile;
+                t1Tile = t.tile;
                 var t2: h2d.Tile;
-                t2 = t1.tile.clone();
+                t2 = t.tile.clone();
                 if (flip) {
                     t2.flipX();
                 }
@@ -613,8 +613,8 @@ class Astrolab extends BiomeDisp {
                 if (atlas.pages.length > 1) {
                     throw "Cannot access tile when there is multiple pages";
                 }
-                var hSpriteBatch: HSpriteBatch = new HSpriteBatch(atlas.pages[0], p);
-                hSpriteBatch.blendMode = h2d.BlendMode.Alpha;
+                var sb: HSpriteBatch = new HSpriteBatch(atlas.pages[0], p);
+                sb.blendMode = h2d.BlendMode.Alpha;
                 var n: Null<Int> = 0;
                 var centerFactorX: Null<Float> = 0.5;
                 var centerFactorY: Null<Float> = 0.5;
@@ -627,10 +627,10 @@ class Astrolab extends BiomeDisp {
                 if (n == null) {
                     n = 0;
                 }
-                if (hSpriteBatch.tile.isDisposed() && atlas.pages.length == 1) {
-                    hSpriteBatch.tile.setTexture(atlas.pages[0].innerTex);
+                if (sb.tile.isDisposed() && atlas.pages.length == 1) {
+                    sb.tile.setTexture(atlas.pages[0].innerTex);
                 }
-                var hSpriteBE: HSpriteBE = new HSpriteBE(hSpriteBatch, atlas, "galaxie", n);
+                var hSpriteBE: HSpriteBE = new HSpriteBE(sb, atlas, "galaxie", n);
                 var pivot: SpritePivot = hSpriteBE.pivot;
                 pivot.centerFactorX = cast(centerFactorX, Float);
                 pivot.centerFactorY = cast(centerFactorY, Float);
@@ -658,10 +658,10 @@ class Astrolab extends BiomeDisp {
                     if (n2 == null) {
                         n2 = 0;
                     }
-                    if (hSpriteBatch.tile.isDisposed() && atlas.pages.length == 1) {
-                        hSpriteBatch.tile.setTexture(atlas.pages[0].innerTex);
+                    if (sb.tile.isDisposed() && atlas.pages.length == 1) {
+                        sb.tile.setTexture(atlas.pages[0].innerTex);
                     }
-                    var e: HSpriteBE = new HSpriteBE(hSpriteBatch, atlas, "bg/star", n2);
+                    var e: HSpriteBE = new HSpriteBE(sb, atlas, "bg/star", n2);
                     var ePivot: SpritePivot = e.pivot;
                     ePivot.centerFactorX = cast(centerFactorX2, Float);
                     ePivot.centerFactorY = cast(centerFactorY2, Float);
@@ -749,7 +749,7 @@ class Astrolab extends BiomeDisp {
                 throw "Cannot access tile when there is multiple pages";
             }
         }
-        var p1: ParallaxBatch = super.createParallaxBatch(atlas.pages[0], Const.DP_BACKGROUND);
+        var p: ParallaxBatch = super.createParallaxBatch(atlas.pages[0], Const.DP_BACKGROUND);
         var nlayers: Int = 12;
         var onSkyCloudAdd: (({ var py: Float; }, Int) -> Void) = function(e, i: Int) {
         var n9: Int;
@@ -773,11 +773,11 @@ class Astrolab extends BiomeDisp {
     };
         var dy: Int = 96;
         for (i in 0...nlayers) {
-            var value18: Float;
-            value18 = -0.3 * (i / (nlayers - 1)) + 0.5;
+            var scrollX: Float;
+            scrollX = -0.3 * (i / (nlayers - 1)) + 0.5;
             var scrollY = -0.30000000000000004 * (i / (nlayers - 1)) + 0.4;
             var l: ParallaxLayer;
-            l = p1.createLayer(nlayers - i, value18, scrollY);
+            l = p.createLayer(nlayers - i, scrollX, scrollY);
             var tiles: Array<h2d.Tile>;
             tiles = ([] : Array<h2d.Tile>);
             for (item in (atlas.groups.get("cloud") : LibGroup).anim) {

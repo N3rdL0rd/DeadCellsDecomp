@@ -110,16 +110,16 @@ class Buer extends en.Mob {
         };
         }
         {
-            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("rush");
-            var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-            atk1.addFrontRect(cast(inf1.props.distance, Float), 4.0, null, null, null);
-            atk1.canUse = () -> this.get_pf() != null && this.aTarget != null && this.aTarget.get_pf() == this.get_pf() && this.get_mvWalk().curJump == null;
-            atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
-            atk1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
-            atk1.dynOnChargeComplete = () -> {
-            atk1.playReleaseSfx(null, null);
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("rush");
+            var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+            atk.addFrontRect(cast(inf.props.distance, Float), 4.0, null, null, null);
+            atk.canUse = () -> this.get_pf() != null && this.aTarget != null && this.aTarget.get_pf() == this.get_pf() && this.get_mvWalk().curJump == null;
+            atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
+            atk.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16711680); };
+            atk.dynOnChargeComplete = () -> {
+            atk.playReleaseSfx(null, null);
             this.bump(this.dir * 0.2, -0.1, null);
-            this.cd._setF(1700790272, cast(inf1.props.duration, Float) * this.cd.baseFps, false);
+            this.cd._setF(1700790272, cast(inf.props.duration, Float) * this.cd.baseFps, false);
             return;
         };
             this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
@@ -191,30 +191,30 @@ class Buer extends en.Mob {
         var sRushInf: Rows.MobSkillRow = super.getOldSkillInfos("superRush");
         var e: { function hasNext(): Bool; function next(): Entity; } = this.fireBuildUp.keys();
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var n2: Int;
             n2 = -1;
             var n3: Int = -1;
             for (item in this.touchedByFire) {
                 n3++;
-                if (item == e1) {
+                if (item == e) {
                     n2 = n3;
                     break;
                 }
             }
             if (n2 >= 0) {
-                var n4: Int = cast(this.fireBuildUp.get(e1), Int) + 1;
-                this.fireBuildUp.set(e1, n4);
-                var get2: Int = cast(this.fireBuildUp.get(e1), Int);
+                var n4: Int = cast(this.fireBuildUp.get(e), Int) + 1;
+                this.fireBuildUp.set(e, n4);
+                var get2: Int = cast(this.fireBuildUp.get(e), Int);
                 if (cast(sRushInf.props.count, Int) < get2) {
-                    if (e1.affects[88].length <= 0) {
+                    if (e.affects[88].length <= 0) {
                         var scaleMobValueToTier: Float;
                         scaleMobValueToTier = Const.scaleMobValueToTier(sRushInf.props.dps, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
-                        e1.setAffectS(88, 2.0, scaleMobValueToTier, null);
+                        e.setAffectS(88, 2.0, scaleMobValueToTier, null);
                     }
                 }
             } else {
-                this.fireBuildUp.remove(e1);
+                this.fireBuildUp.remove(e);
             }
         }
     }
@@ -456,12 +456,12 @@ class Buer extends en.Mob {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var flag5: Bool;
-                if (e1.canBeHitBy(this)) {
+                if (e2.canBeHitBy(this)) {
                     var value5: Float;
-                    if (e1 == null) {
+                    if (e2 == null) {
                         value5 = 99999.0;
                     } else {
                         var value6: Float;
@@ -469,24 +469,24 @@ class Buer extends en.Mob {
                         var value7: Float;
                         value7 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                         var value8: Float;
-                        value8 = (e1.cx + e1.xr) * 24.0;
+                        value8 = (e2.cx + e2.xr) * 24.0;
                         var value9: Float;
-                        value9 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                        value9 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                         value5 = Math.sqrt((value6 - value8) * (value6 - value8) + (value7 - value9) * (value7 - value9));
                     }
-                    flag5 = value5 <= this.radius + e1.radius;
+                    flag5 = value5 <= this.radius + e2.radius;
                 } else {
                     flag5 = false;
                 }
-                if (flag5 && !this.cd.fastCheck.exists(1707081728 | (e1.__uid & 2097151))) {
+                if (flag5 && !this.cd.fastCheck.exists(1707081728 | (e2.__uid & 2097151))) {
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this, inf.power, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
-                    tool.atk.AttackUtils.hit(a, e1);
+                    tool.atk.AttackUtils.hit(a, e2);
                     if (a.isSuccess()) {
-                        var dir4: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                        e1.bump(dir4 * cast(inf.props.bump, Float), 0.0, null);
+                        var dir4: Int = (e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        e2.bump(dir4 * cast(inf.props.bump, Float), 0.0, null);
                     }
-                    if (a.hitResult != HitResult.Miss && !Std.is(e1, en.PerfectDodgeCollision)) {
+                    if (a.hitResult != HitResult.Miss && !Std.is(e2, en.PerfectDodgeCollision)) {
                         if (sRush) {
                             this.stopSRush(true, -this.dir);
                         } else {

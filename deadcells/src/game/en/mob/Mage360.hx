@@ -367,12 +367,12 @@ class Mage360 extends en.Mob {
         atk.playChargeSfx(null, null);
         return;
     };
-        atk.dynOnCharging = (this_) -> {
+        atk.dynOnCharging = (r) -> {
         var aTarget2: Entity = this.aTarget;
         if ((aTarget2 == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget2.cx + aTarget2.xr) * 24.0 ? -1 : 1)) != this.dir) {
             atk.interrupt();
         } else {
-            this._level.fx.chargeMage360(this, this_, 7819992, 13186677);
+            this._level.fx.chargeMage360(this, r, 7819992, 13186677);
         }
         return;
     };
@@ -428,15 +428,15 @@ class Mage360 extends en.Mob {
     };
         atk.dynOnExecute = function(value10: Float): Void {
             atk.playReleaseSfx(null, null);
-            var magicBall: en.bu.MagicBall = new en.bu.MagicBall(this, tool.atk.AttackUtils.createFromMob(this, inf.power, null), cast(shootAng, Float), cast(inf.props.speed, Float), 7819992);
-            magicBall.init();
-            this._level.fx.playAnimOld("shot", (magicBall.cx + magicBall.xr) * 24.0, (magicBall.cy + magicBall.yr) * 24.0 - magicBall.hei * 0.5, this.dir, null, null, null);
-            magicBall.maxDist = (cast 11) * 1.5 * 24.0;
-            magicBall.tail = en.BulletTail.Line(7819992, 1.0, null);
-            var spr: HSprite = magicBall.spr;
+            var b: en.bu.MagicBall = new en.bu.MagicBall(this, tool.atk.AttackUtils.createFromMob(this, inf.power, null), cast(shootAng, Float), cast(inf.props.speed, Float), 7819992);
+            b.init();
+            this._level.fx.playAnimOld("shot", (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, this.dir, null, null, null);
+            b.maxDist = (cast 11) * 1.5 * 24.0;
+            b.tail = en.BulletTail.Line(7819992, 1.0, null);
+            var spr: HSprite = b.spr;
             spr.scaleX = 1.0;
             spr.scaleY = 1.0;
-            magicBall.ignoreWalls = true;
+            b.ignoreWalls = true;
             this._level.fx.shoot(this.get_shootX(), this.get_shootY(), cast(shootAng, Float), 7819992);
             var leftHandOrb: HSpriteBE = this.leftHandOrb;
             if (leftHandOrb._animManager == null) {
@@ -461,7 +461,7 @@ class Mage360 extends en.Mob {
             }
             rightHandOrb._animManager.play("fxMagicOrb", null, null).loop(null);
         };
-        atk.canUseOn = (this_) -> {
+        atk.canUseOn = (r) -> {
         var aTarget2: Entity = this.aTarget;
         var value11: Float = (aTarget2 == null ? 0.0 : Math.atan2((aTarget2.cy + aTarget2.yr) * 24.0 - aTarget2.hei * 0.5 - this.get_shootY(), (aTarget2.cx + aTarget2.xr) * 24.0 - this.get_shootX()));
         var aTarget3: Entity = this.aTarget;
@@ -490,13 +490,13 @@ class Mage360 extends en.Mob {
         shootAng = (((value5 < 0.0 ? -value5 : value5) < this.distAngMax ? value11 : null) : Null<Float>);
         return shootAng != null;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
-        this.dodge = new OldSkill(inf1.id, this, (this_) -> {
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
+        this.dodge = new OldSkill(inf2.id, this, (r) -> {
         this._level.fx.dash(this, cast(this.dodge.data, Int), 7628951);
-        this.get_mvWalk().hJump(cast(this.dodge.data, Int) * cast(inf1.props.distance, Float), 0.5, 2.0, false);
+        this.get_mvWalk().hJump(cast(this.dodge.data, Int) * cast(inf2.props.distance, Float), 0.5, 2.0, false);
         return;
     });
-        this.dodge.setTimers(inf1.charge, inf1.coolDown, null);
+        this.dodge.setTimers(inf2.charge, inf2.coolDown, null);
     }
 
     public override function inDetectArea(e: Entity): Bool {

@@ -180,22 +180,22 @@ class Splatter {
             value4 = Math.sin(a);
             var value5: Float;
             value5 = e.hei * 0.5;
-            var e1: Splatter;
-            e1 = Splatter.create(level2, "bloodSplatter", value2, value3 + value4 * (d + Math.random() * value5), null);
-            if (e1 != null) {
-                e1.spr.rotation = (Math.random() * 6.28 : Float);
+            var e: Splatter;
+            e = Splatter.create(level2, "bloodSplatter", value2, value3 + value4 * (d + Math.random() * value5), null);
+            if (e != null) {
+                e.spr.rotation = (Math.random() * 6.28 : Float);
                 var e1Spr: HSpriteBE;
-                e1Spr = e1.spr;
+                e1Spr = e.spr;
                 e1Spr.scaleX = e1Spr.scaleY = 1.0 + (Math.random() * 0.5 : Float);
                 var value6: Float;
                 value6 = Math.random() * 0.05;
                 if (!(value6 < 0.0)) {
                     var e1Cd: Cooldown;
-                    e1Cd = e1.cd;
+                    e1Cd = e.cd;
                     var value7: Float;
-                    value7 = value6 * e1.cd.baseFps;
+                    value7 = value6 * e.cd.baseFps;
                     var cb: (Void -> Void);
-                    cb = function(): Void { e1.spr.visible = true; };
+                    cb = function(): Void { e.spr.visible = true; };
                     var frames: Float;
                     frames = Math.ffloor(value7 * 1000.0) / 1000.0;
                     var getCdObject: CdInst;
@@ -219,7 +219,7 @@ class Splatter {
                         }
                         if (cb != null) {
                             if (frames <= 0.0) {
-                                e1.spr.visible = true;
+                                e.spr.visible = true;
                             } else {
                                 var getCdObject2: CdInst;
                                 getCdObject2 = e1Cd._getCdObject(8388608);
@@ -230,7 +230,7 @@ class Splatter {
                             }
                         }
                     }
-                    e1.spr.visible = false;
+                    e.spr.visible = false;
                 }
             }
         }

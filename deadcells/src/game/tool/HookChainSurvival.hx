@@ -512,10 +512,10 @@ class HookChainSurvival extends Process {
             sp.alpha = 0.5;
             sp.rotation = this.grappling.rotation;
         }
-        for (o1 in this.onions) {
-            o1.alpha -= 0.03 * this.tmod;
-            if (o1.alpha < 0.0) {
-                o1.alpha = 0.0;
+        for (o in this.onions) {
+            o.alpha -= 0.03 * this.tmod;
+            if (o.alpha < 0.0) {
+                o.alpha = 0.0;
             }
         }
     }

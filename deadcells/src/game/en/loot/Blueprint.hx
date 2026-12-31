@@ -627,21 +627,21 @@ class Blueprint extends en.Loot {
             if (fastSpot != null && (spotK > 31 ? fastSpot.high : fastSpot.low) & 1 << spotK != 0) { flag4 = true; } else { flag4 = false; }
         }
         if (flag4) {
-            var dh1: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 8) : Array<h2d.col.IPoint>));
-            dh1.remove(function(element1) return !!(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y)));
-            dh1.score(function(element2) {
+            var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.lastStablePt.cx, this.lastStablePt.cy, 8) : Array<h2d.col.IPoint>));
+            dh.remove(function(element1) return !!(((this._level == null ? null : this._level.map)).hasColl(element1.x, element1.y)));
+            dh.score(function(element2) {
                 var value5: Float = this.cx + this.xr;
                 var value6: Float = this.cy + this.yr - 0.020833333333333332 * this.hei;
                 var value7: Float = element2.x + 0.5;
                 var value8: Float = element2.y + 0.5;
                 return -Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8));
             });
-            dh1.score(function(element3) return ((this._level == null ? null : this._level.map)).hasColl(element3.x, (element3.y + 1)) ? 10.0 : 0.0);
-            dh1.score(function(element4) {
+            dh.score(function(element3) return ((this._level == null ? null : this._level.map)).hasColl(element3.x, (element3.y + 1)) ? 10.0 : 0.0);
+            dh.score(function(element4) {
                 element4;
                 return Math.random() * 2.0;
             });
-            pt = dh1.getBest();
+            pt = dh.getBest();
             if (pt != null) {
                 var rtMotionSelf = this;
                 var dir: Int = (rtMotionSelf.dir * -1 >= 0 ? 1 : -1);

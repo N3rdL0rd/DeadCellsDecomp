@@ -570,13 +570,13 @@ class DeathArena extends BiomeDisp {
             flag2 = false;
         }
         if (!flag2) {
-            var sprite: HSprite = this.spectreFx.sprites[0];
-            sprite.set_visible(true);
-            var play5: AnimManager = sprite.get_anim().play("fx_spectre1", null, null);
+            var spectreFxSpr1: HSprite = this.spectreFx.sprites[0];
+            spectreFxSpr1.set_visible(true);
+            var play5: AnimManager = spectreFxSpr1.get_anim().play("fx_spectre1", null, null);
             if (!play5.destroyed && play5.stack.length > 0) {
                 play5.stack[play5.stack.length - 1].speed = cast(this.spectreFx.inf.props.prct, Float);
             }
-            var visible4: (Void -> Bool) = () -> sprite.set_visible(false);
+            var visible4: (Void -> Bool) = () -> spectreFxSpr1.set_visible(false);
             var visible5: (Void -> Void);
             visible5 = visible4;
             play5.onEnd(visible5);
@@ -585,13 +585,13 @@ class DeathArena extends BiomeDisp {
             var value10: Float = rnd(0.0, 0.5) * cdD.baseFps;
             cd4._setF(406847488, value10, true, function(): AnimManager {
         var yMin: (Void -> Void);
-        var spectreFxSpr: HSprite = self.spectreFx.sprites[1];
-        spectreFxSpr.set_visible(true);
-        var play2: AnimManager = spectreFxSpr.get_anim().play("fx_spectre2", null, null);
+        var spectreFxSpr2: HSprite = self.spectreFx.sprites[1];
+        spectreFxSpr2.set_visible(true);
+        var play2: AnimManager = spectreFxSpr2.get_anim().play("fx_spectre2", null, null);
         if (!play2.destroyed && play2.stack.length > 0) {
             play2.stack[play2.stack.length - 1].speed = cast(self.spectreFx.inf.props.prct, Float);
         }
-        var visible3: (Void -> Bool) = () -> spectreFxSpr.set_visible(false);
+        var visible3: (Void -> Bool) = () -> spectreFxSpr2.set_visible(false);
         yMin = visible3;
         return play2.onEnd(yMin);
             });

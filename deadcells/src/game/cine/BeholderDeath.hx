@@ -188,9 +188,9 @@ class BeholderDeath extends GameCinematic {
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.shakeS(0.0, 1.2, 0.2);
     }, 0, null);
-        for (i1 in 0...25) {
+        for (i in 0...25) {
             this.cm.__add(function(): Void {
-        this.eyeRolling(i1);
+        this.eyeRolling(i);
     }, 0, null);
             this.cm.__add(function(): Void {
         }, 30, null);
@@ -347,11 +347,11 @@ class BeholderDeath extends GameCinematic {
             if (b3._infos == null) {
                 b3._infos = Data.mob.byId.get(b3.type);
             }
-            var bodyPart: en.BodyPart = new en.BodyPart(level2, value, value2, cast affixes, cast([flesh1, b3._infos.flesh2][Std.random(2)], Int), 7278867, false, true, null, null);
-            bodyPart.init();
-            bodyPart.bump(Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 2.0 * (Std.random(2) * 2 - 1), null);
+            var bp: en.BodyPart = new en.BodyPart(level2, value, value2, cast affixes, cast([flesh1, b3._infos.flesh2][Std.random(2)], Int), 7278867, false, true, null, null);
+            bp.init();
+            bp.bump(Math.random() * 2.0 * (Std.random(2) * 2 - 1), Math.random() * 2.0 * (Std.random(2) * 2 - 1), null);
             var random: Float = Math.random();
-            bodyPart.sprScaleX = bodyPart.sprScaleY = 1.0 + random;
+            bp.sprScaleX = bp.sprScaleY = 1.0 + random;
         }
     }
 

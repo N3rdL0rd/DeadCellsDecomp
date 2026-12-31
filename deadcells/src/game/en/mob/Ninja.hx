@@ -160,37 +160,37 @@ class Ninja extends en.Mob {
         a.playReleaseSfx(null, null);
         return;
     };
-        a.dynOnTouchEntity = (this_) -> {
+        a.dynOnTouchEntity = (e) -> {
         var power: Dynamic = inf.power;
         var n: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, n);
-        tool.atk.AttackUtils.hit(a, this_);
+        tool.atk.AttackUtils.hit(a, e);
         return;
     };
         var inf1: Rows.MobSkillRow = super.getOldSkillInfos("heavy");
-        var a1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
+        var a2: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
         var w: Float = inf1.radius * 24.0;
         var h: Float = 36.0;
         var area: tool.Area = new tool.Area(w, h);
         area.setRelativePos(this, w * 0.5, this.hei / 2.0 - h / 2.0);
-        a1.areas.push(area);
-        a1.canUse = () -> this.cd.fastCheck.exists(-2103443456);
-        a1.dynOnChargeStart = () -> {
+        a2.areas.push(area);
+        a2.canUse = () -> this.cd.fastCheck.exists(-2103443456);
+        a2.dynOnChargeStart = () -> {
         this.cancelVelocities();
         this.spr.get_anim().play("atkLoadB", null, null).loop(null);
         this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 21, (this.cy + this.yr) * 24.0 - 53.0, inf1.charge, 11836390);
-        a1.playChargeSfx(null, null);
+        a2.playChargeSfx(null, null);
         return;
     };
-        a1.dynOnAttackAnim = () -> {
+        a2.dynOnAttackAnim = () -> {
         var fx2: Fx = this._level.fx;
-        var castSpeed: Float = a1.getCastSpeed();
+        var castSpeed: Float = a2.getCastSpeed();
         fx2.playMobAttackAnim(this, "ninjaFxAtkB", null, 1.0, castSpeed);
         this.spr.get_anim().play("atkB", null, null);
-        a1.playReleaseSfx(null, null);
+        a2.playReleaseSfx(null, null);
         return;
     };
-        a1.dynOnExecute = function(_arg: Float) {
+        a2.dynOnExecute = function(_arg: Float) {
         var arg0Cd: tool.Cooldown = this.cd;
         var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(-2103443456);
         if (get2 != null) {
@@ -199,7 +199,7 @@ class Ninja extends en.Mob {
             arg0Cd.fastCheck.remove(get2.k);
         }
     };
-        a1.dynOnTouchEntity = (inf) -> {
+        a2.dynOnTouchEntity = (inf) -> {
         var power: Dynamic = inf1.power;
         var n: Int = Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0);
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, n);
@@ -309,15 +309,15 @@ class Ninja extends en.Mob {
         }
         return;
     };
-        s.dynOnExecute = (this_) -> {
+        s.dynOnExecute = (e) -> {
         this.spr.get_anim().stopWithStateAnims();
         this.get_mvWalk().hJump(-this.dir * cast(inf3.props.distance, Float), 0.6, 1.4, false);
-        a1.playReleaseSfx(null, null);
+        a2.playReleaseSfx(null, null);
         return;
     };
         s.setTimers(inf3.charge, inf3.coolDown, null);
         var inf4: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
-        var s1: OldSkill = super.createOldSkill(inf4.id, function(value: Float): Void {
+        var s2: OldSkill = super.createOldSkill(inf4.id, function(value: Float): Void {
             this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 9711313);
             var teleportToCx: Int = this.teleportTo.cx;
             var dir3: Int;
@@ -341,10 +341,10 @@ class Ninja extends en.Mob {
             s.playReleaseSfx(null, null);
             this.interruptRunningEliteSkills();
         });
-        s1.useSoundsFromMob(inf4);
-        s1.setTimers(inf4.charge, inf4.coolDown, null);
-        s1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
-        s1.dynOnChargeStart = () -> {
+        s2.useSoundsFromMob(inf4);
+        s2.setTimers(inf4.charge, inf4.coolDown, null);
+        s2.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
+        s2.dynOnChargeStart = () -> {
         var value2: Float;
         var value3: Float;
         var flag: Bool;
@@ -511,9 +511,9 @@ class Ninja extends en.Mob {
                     var d: Int = c4 - this.aTarget.cx;
                     return -(d < 0 ? -d : d);
                 });
-                var x1: Null<Int>;
-                x1 = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
-                if (x1 != null) {
+                var x2: Null<Int>;
+                x2 = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
+                if (x2 != null) {
                     if (this.teleportTo == null) {
                         this.teleportTo = new tool.CPoint(0, 0);
                     }
@@ -521,7 +521,7 @@ class Ninja extends en.Mob {
                     teleportTo = this.teleportTo;
                     var walkY2: Int;
                     walkY2 = this.aTarget.get_pf().walkY;
-                    teleportTo.cx = cast(x1, Int);
+                    teleportTo.cx = cast(x2, Int);
                     teleportTo.cy = walkY2;
                     super.getOldSkill("teleport").prepare(null);
                 }

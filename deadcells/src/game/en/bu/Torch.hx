@@ -165,7 +165,7 @@ class Torch extends en.Bullet {
                 weaponItem._itemData = dataItem.byId.get(enumParam);
             }
             var inf: Rows.ItemRow2 = (cast weaponItem._itemData);
-            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.distance, Float)), (this_, x) -> {
+            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.distance, Float)), (x2, y) -> {
         var weaponItem: Bool;
         var n3: Int;
         var flag: Bool;
@@ -179,8 +179,8 @@ class Torch extends en.Bullet {
         var self: Entity = this;
         var cx: Int = this.lastStablePt.cx;
         var cy: Int = this.lastStablePt.cy;
-        var this2: Int = this_;
-        var n5: Int = x;
+        var this2: Int = x2;
+        var n5: Int = y;
         var levelMap: LevelMap = (self._level == null ? null : self._level.map);
         var flag4: Bool;
         if (levelMap == null) {
@@ -223,14 +223,14 @@ class Torch extends en.Bullet {
                 var levelMap7: LevelMap = (self._level == null ? null : self._level.map);
                 var levelMap8: LevelMap;
                 var flag2: Bool;
-                flag2 = (this_ >= 0 && this_ < levelMap7.wid && x >= 0 && x < levelMap7.hei) && (!(levelMap7.hasColl(this_, x) && levelMap7.collisions[this_ + x * levelMap7.wid] & 4 == 0)) || (ignoreOneWay && ({ levelMap8 = (self._level == null ? null : self._level.map); this_ >= 0 && this_ < levelMap8.wid && x >= 0 && x < levelMap8.hei && (levelMap8.collisions[this_ + x * levelMap8.wid] & 8 != 0 && (!(levelMap8.hasColl(this_, x + 1)) || ({ var probeY: Int = x - 1; this_ >= 0 && this_ < levelMap8.wid && probeY >= 0 && probeY < levelMap8.hei && levelMap8.collisions[this_ + probeY * levelMap8.wid] & 512 != 0; }))); }));
+                flag2 = (x2 >= 0 && x2 < levelMap7.wid && y >= 0 && y < levelMap7.hei) && (!(levelMap7.hasColl(x2, y) && levelMap7.collisions[x2 + y * levelMap7.wid] & 4 == 0)) || (ignoreOneWay && ({ levelMap8 = (self._level == null ? null : self._level.map); x2 >= 0 && x2 < levelMap8.wid && y >= 0 && y < levelMap8.hei && (levelMap8.collisions[x2 + y * levelMap8.wid] & 8 != 0 && (!(levelMap8.hasColl(x2, y + 1)) || ({ var probeY: Int = y - 1; x2 >= 0 && x2 < levelMap8.wid && probeY >= 0 && probeY < levelMap8.hei && levelMap8.collisions[x2 + probeY * levelMap8.wid] & 512 != 0; }))); }));
                 if (!flag2) {
                     if (ignoreSpotType != null) {
                         var levelMap9: LevelMap = (self._level == null ? null : self._level.map);
                         var ignoreSpotType3: Int;
                         ignoreSpotType3 = cast(ignoreSpotType, Int);
                         var n7: Int;
-                        n7 = this_ + x * levelMap9.wid;
+                        n7 = x2 + y * levelMap9.wid;
                         if (n7 >= levelMap9.fastSpots.length) {
                             flag8 = false;
                         } else {
@@ -255,8 +255,8 @@ var flag3: Bool;
         if (flag7) {
             flag3 = false;
         } else {
-        var n8: Int = x - cy;
-        var n3: Int = this_ - cx;
+        var n8: Int = y - cy;
+        var n3: Int = x2 - cx;
         var n9: Int = (n8 < 0 ? -n8 : n8);
         var n10: Int = (n3 < 0 ? -n3 : n3);
         var flag: Bool = n9 > n10;
@@ -264,8 +264,8 @@ var flag3: Bool;
             var cx2: Int = cx;
             cx = cy;
             cy = cx2;
-            this2 = x;
-            n5 = this_;
+            this2 = y;
+            n5 = x2;
         }
         if (this2 < cx) {
             var cx3: Int = cx;
@@ -380,7 +380,7 @@ var flag3: Bool;
         }
 
         if (flag3) {
-            this._level.addAreaAffectS(this_, x, cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, this.atk.sourceTier) * this.atk.dmgMultiplier, cast this.weaponItem.affixes);
+            this._level.addAreaAffectS(x2, y, cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, this.atk.sourceTier) * this.atk.dmgMultiplier, cast this.weaponItem.affixes);
         }
         return;
     });

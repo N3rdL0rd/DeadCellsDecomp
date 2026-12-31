@@ -79,49 +79,49 @@ class DarknessRemover extends en.Interactive {
         s.alpha = 0.6;
         this.holes.push(cast { s: s, dr: 0.004 + Math.random() * 0.001, scale: 1.0 });
         var deferred3: Pkg_light_DarknessRemover = this.deferred;
-        var s1: HSprite = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
+        var s2: HSprite = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
         if (deferred3 != null) {
-            deferred3.addChild(s1);
+            deferred3.addChild(s2);
         }
-        var s1Pivot: SpritePivot = s1.pivot;
+        var s1Pivot: SpritePivot = s2.pivot;
         s1Pivot.centerFactorX = 0.0;
         s1Pivot.centerFactorY = 0.0;
         s1Pivot.usingFactor = true;
         s1Pivot.isUndefined = false;
         if (__dcNs != null) {
-            s1.smooth = __dcNs;
+            s2.smooth = __dcNs;
         }
-        var s1Pivot2: SpritePivot = s1.pivot;
+        var s1Pivot2: SpritePivot = s2.pivot;
         s1Pivot2.centerFactorX = 0.5;
         s1Pivot2.centerFactorY = 0.5;
         s1Pivot2.usingFactor = true;
         s1Pivot2.isUndefined = false;
         var rotation2: Float = Math.random() * 6.28;
-        s1.rotation = rotation2;
-        s1.alpha = 0.6;
-        this.holes.push(cast { s: s1, dr: (0.004 + Math.random() * 0.001) * 2.0, scale: 0.85 });
+        s2.rotation = rotation2;
+        s2.alpha = 0.6;
+        this.holes.push(cast { s: s2, dr: (0.004 + Math.random() * 0.001) * 2.0, scale: 0.85 });
         var deferred4: Pkg_light_DarknessRemover = this.deferred;
-        var s11: HSprite = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
+        var s3: HSprite = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
         if (deferred4 != null) {
-            deferred4.addChild(s11);
+            deferred4.addChild(s3);
         }
-        var s11Pivot: SpritePivot = s11.pivot;
+        var s11Pivot: SpritePivot = s3.pivot;
         s11Pivot.centerFactorX = 0.0;
         s11Pivot.centerFactorY = 0.0;
         s11Pivot.usingFactor = true;
         s11Pivot.isUndefined = false;
         if (__dcNs != null) {
-            s11.smooth = __dcNs;
+            s3.smooth = __dcNs;
         }
-        var s11Pivot2: SpritePivot = s11.pivot;
+        var s11Pivot2: SpritePivot = s3.pivot;
         s11Pivot2.centerFactorX = 0.5;
         s11Pivot2.centerFactorY = 0.5;
         s11Pivot2.usingFactor = true;
         s11Pivot2.isUndefined = false;
         var rotation3: Float = Math.random() * 6.28;
-        s11.rotation = rotation3;
-        s11.alpha = 0.6;
-        this.holes.push(cast { s: s11, dr: (0.004 + Math.random() * 0.001) * 3.0, scale: 0.7 });
+        s3.rotation = rotation3;
+        s3.alpha = 0.6;
+        this.holes.push(cast { s: s3, dr: (0.004 + Math.random() * 0.001) * 3.0, scale: 0.7 });
         var deferred5: Pkg_light_DarknessRemover = this.deferred;
         s = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
         if (deferred5 != null) {
@@ -889,11 +889,11 @@ class DarknessRemover extends en.Interactive {
                     entitiesByClass = this._level.entitiesByClass;
                     var inlineL41: Dynamic;
                     inlineL41 = pr.Level.inlineL41(entitiesByClass, 47871);
-                    for (e1 in (cast inlineL41 : Array<en.inter.DarknessRemover>)) {
+                    for (e in (cast inlineL41 : Array<en.inter.DarknessRemover>)) {
                         var flag2: Bool;
-                        if (e1 != this && e1.active) {
+                        if (e != this && e.active) {
                             var value9: Float;
-                            if (e1 == null) {
+                            if (e == null) {
                                 value9 = 99999.0;
                             } else {
                                 var cx6: Int;
@@ -917,28 +917,28 @@ class DarknessRemover extends en.Interactive {
                                 var value12: Float;
                                 value12 = value11 - this.hei * 0.5;
                                 var e1Cx: Int;
-                                e1Cx = e1.cx;
+                                e1Cx = e.cx;
                                 var e1Cx2: Float;
-                                e1Cx2 = e1.cx;
+                                e1Cx2 = e.cx;
                                 var e1Xr: Float;
-                                e1Xr = e1.xr;
+                                e1Xr = e.xr;
                                 var value13: Float;
-                                value13 = (e1Cx2 + e1.xr) * 24.0;
+                                value13 = (e1Cx2 + e.xr) * 24.0;
                                 var e1Cy: Int;
-                                e1Cy = e1.cy;
+                                e1Cy = e.cy;
                                 var e1Cy2: Float;
-                                e1Cy2 = e1.cy;
+                                e1Cy2 = e.cy;
                                 var e1Yr: Float;
-                                e1Yr = e1.yr;
+                                e1Yr = e.yr;
                                 var value14: Float;
-                                value14 = (e1Cy2 + e1.yr) * 24.0;
+                                value14 = (e1Cy2 + e.yr) * 24.0;
                                 var e1Hei: Float;
-                                e1Hei = e1.hei;
+                                e1Hei = e.hei;
                                 var value15: Float;
-                                value15 = e1.hei * 0.5;
+                                value15 = e.hei * 0.5;
                                 value9 = Math.sqrt((value10 - value13) * (value10 - value13) + (value12 - (value14 - value15)) * (value12 - (value14 - value15)));
                             }
-                            flag2 = value9 <= e1.getLightRadius() * 1.1;
+                            flag2 = value9 <= e.getLightRadius() * 1.1;
                         } else {
                             flag2 = false;
                         }

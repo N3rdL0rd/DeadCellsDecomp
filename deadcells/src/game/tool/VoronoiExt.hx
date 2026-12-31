@@ -23,12 +23,12 @@ class VoronoiExt {
     }
 
     public static function cellCentroid(c: h2d.col.Voronoi.Cell): h2d.col.Point {
-        var pr_: h2d.col.Point = new h2d.col.Point();
+        var pr: h2d.col.Point = new h2d.col.Point();
         var area: Float = tool.VoronoiExt.cellArea(c);
         if (area == 0.0) {
-            pr_.x = c.point.x;
-            pr_.y = c.point.y;
-            return pr_;
+            pr.x = c.point.x;
+            pr.y = c.point.y;
+            return pr;
         }
         for (he in c.halfedges) {
             var p1: h2d.col.Point = (he.edge.lPoint == he.point ? he.edge.va : he.edge.vb);
@@ -36,20 +36,20 @@ class VoronoiExt {
             var v: Float;
             v = p1.x * p2.y - p2.x * p1.y;
             var pr_X: Float;
-            pr_X = pr_.x;
+            pr_X = pr.x;
             var value: Float;
             value = (p1.x + p2.x) * v;
-            pr_.x = pr_X + value;
+            pr.x = pr_X + value;
             var pr_Y: Float;
-            pr_Y = pr_.y;
+            pr_Y = pr.y;
             var value2: Float;
             value2 = (p1.y + p2.y) * v;
-            pr_.y = pr_Y + value2;
+            pr.y = pr_Y + value2;
         }
         var value3: Float = 1.0 / (area * 6.0);
-        pr_.x *= value3;
-        pr_.y *= value3;
-        return pr_;
+        pr.x *= value3;
+        pr.y *= value3;
+        return pr;
     }
 
     public static function cellArea(c: h2d.col.Voronoi.Cell): Float {

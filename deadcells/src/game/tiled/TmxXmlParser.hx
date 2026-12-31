@@ -377,8 +377,8 @@ class TmxXmlParser {
         var tag: Xml = null;
         var id: Int;
         var imageSource: String;
-        for (tag_it in (cast (cast ((cast tilesetNode : haxe.xml.Access).nodes.resolve("tile")) : Array<Dynamic>) : Array<Xml>)) {
-            tag = tag_it;
+        for (tag2 in (cast (cast ((cast tilesetNode : haxe.xml.Access).nodes.resolve("tile")) : Array<Dynamic>) : Array<Xml>)) {
+            tag = tag2;
             id = firstGID + cast(Std.parseInt((cast ((cast tag : haxe.xml.Access).att.resolve("id")) : String)), Int);
             var imageTag: Xml;
             imageTag = (cast ((cast tag : haxe.xml.Access).node.resolve("image")) : Xml);
@@ -390,12 +390,12 @@ class TmxXmlParser {
             imageSource = substr;
             var needle: String;
             needle = "tiles/";
-            var imageSource1: String;
-            imageSource1 = imageSource.substr(needle.length + imageSource.lastIndexOf(needle, null), null);
+            var imageSource2: String;
+            imageSource2 = imageSource.substr(needle.length + imageSource.lastIndexOf(needle, null), null);
             var tsi: tiled.TmxTilesetImage;
             tsi = new tiled.TmxTilesetImage();
             tsi.id = id;
-            tsi.imageSource = imageSource1;
+            tsi.imageSource = imageSource2;
             tsi.width = cast(Std.parseInt((cast ((cast imageTag : haxe.xml.Access).att.resolve("width")) : String)), Int);
             tsi.height = cast(Std.parseInt((cast ((cast imageTag : haxe.xml.Access).att.resolve("height")) : String)), Int);
             if ((cast tag : haxe.xml.Access).has.resolve("type")) {
@@ -410,22 +410,22 @@ class TmxXmlParser {
             tmx.tilesetImages.set(id, tsi);
         }
         for (tag in (cast (cast ((cast tilesetNode : haxe.xml.Access).nodes.resolve("packedtile")) : Array<Dynamic>) : Array<Xml>)) {
-            var tsi1: tiled.TmxTilesetImage;
-            tsi1 = new tiled.TmxTilesetImage();
-            tsi1.id = firstGID + cast(Std.parseInt((cast ((cast tag : haxe.xml.Access).att.resolve("id")) : String)), Int);
-            tsi1.imageSource = (cast ((cast tag : haxe.xml.Access).att.resolve("source")) : String);
-            tsi1.width = cast(Std.parseInt((cast ((cast tag : haxe.xml.Access).att.resolve("width")) : String)), Int);
-            tsi1.height = cast(Std.parseInt((cast ((cast tag : haxe.xml.Access).att.resolve("height")) : String)), Int);
+            var tsi: tiled.TmxTilesetImage;
+            tsi = new tiled.TmxTilesetImage();
+            tsi.id = firstGID + cast(Std.parseInt((cast ((cast tag : haxe.xml.Access).att.resolve("id")) : String)), Int);
+            tsi.imageSource = (cast ((cast tag : haxe.xml.Access).att.resolve("source")) : String);
+            tsi.width = cast(Std.parseInt((cast ((cast tag : haxe.xml.Access).att.resolve("width")) : String)), Int);
+            tsi.height = cast(Std.parseInt((cast ((cast tag : haxe.xml.Access).att.resolve("height")) : String)), Int);
             if ((cast tag : haxe.xml.Access).has.resolve("type")) {
-                tsi1.type = (cast ((cast tag : haxe.xml.Access).att.resolve("type")) : String);
+                tsi.type = (cast ((cast tag : haxe.xml.Access).att.resolve("type")) : String);
             }
             if ((cast tag : haxe.xml.Access).has.resolve("probability")) {
-                tsi1.probability = Std.parseFloat((cast ((cast tag : haxe.xml.Access).att.resolve("probability")) : String));
+                tsi.probability = Std.parseFloat((cast ((cast tag : haxe.xml.Access).att.resolve("probability")) : String));
             }
             if ((cast tag : haxe.xml.Access).hasNode.resolve("properties")) {
-                tiled.TmxXmlParser.parseProperties((cast ((cast tag : haxe.xml.Access).node.resolve("properties")) : Xml), tsi1.properties);
+                tiled.TmxXmlParser.parseProperties((cast ((cast tag : haxe.xml.Access).node.resolve("properties")) : Xml), tsi.properties);
             }
-            tmx.tilesetImages.set(tsi1.id, tsi1);
+            tmx.tilesetImages.set(tsi.id, tsi);
         }
     }
 
@@ -510,10 +510,10 @@ class TmxXmlParser {
             var tsi: tiled.TmxTilesetImage = tmx.tilesetImages.get(rawGid);
             if (tsi != null) {
                 tmxObj.type = tsi.type;
-                for (k1 in tsi.properties.keys()) {
+                for (k in tsi.properties.keys()) {
                     var props: haxe.Constraints.IMap<String, String> = tmxObj.properties;
-                    var propValue: String = tsi.properties.get(k1);
-                    (cast props : haxe.ds.StringMap<String>).set(k1, propValue);
+                    var propValue: String = tsi.properties.get(k);
+                    (cast props : haxe.ds.StringMap<String>).set(k, propValue);
                 }
             }
         }

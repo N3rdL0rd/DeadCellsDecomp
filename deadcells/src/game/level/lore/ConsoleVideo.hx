@@ -55,10 +55,10 @@ class ConsoleVideo extends LoreManager {
                     if (n2 >= inlineL41.length) {
                         break;
                     }
-                    var e1: en.GroundPart;
-                    e1 = inlineL41[n2];
+                    var e: en.GroundPart;
+                    e = inlineL41[n2];
                     n2++;
-                    e1.destroy();
+                    e.destroy();
                 }
             case "kill":
                 this.get_viewport().shakeS(0.2, 1.5, 2.0);

@@ -128,24 +128,24 @@ class RollingBomb extends en.Grenade {
             cd2._setF(973078528, 99999.0 * this.cd.baseFps, false);
             this.onTrigger();
             if (super.hasReceivedAffix("OilDeploy")) {
-                var get3: Rows.AffixRow;
-                get3 = Data.affix.byId.get("OilDeploy");
-                Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get3.props.radius, Float)), (inf, var2) -> {
+                var inf2: Rows.AffixRow;
+                inf2 = Data.affix.byId.get("OilDeploy");
+                Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
-            rtCaptured._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
+            rtCaptured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
         }
         return;
     });
             }
             if (super.hasReceivedAffix("PoisonDeploy")) {
-                var get5: Rows.AffixRow;
-                get5 = Data.affix.byId.get("PoisonDeploy");
-                Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get5.props.radius, Float)), (inf, var2) -> {
+                var inf2: Rows.AffixRow;
+                inf2 = Data.affix.byId.get("PoisonDeploy");
+                Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
             var level2: pr.Level = rtCaptured._level;
             var value: Float = 0.7 + Math.random() * 0.5;
             var value2: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
-            level2.addAreaAffectS(inf, var2, value * cast(get5.props.aoeDuration, Float), 90, cast(get5.props.duration, Float), Const.scaleHeroValueToTier(get5.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
+            level2.addAreaAffectS(inf, var2, value * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
         }
         return;
     });
@@ -246,23 +246,23 @@ class RollingBomb extends en.Grenade {
                     this.cd._setF(973078528, 99999.0 * this.cd.baseFps, false);
                     this.onTrigger();
                     if (super.hasReceivedAffix("OilDeploy")) {
-                        var affix: Rows.AffixRow = Data.affix.byId.get("OilDeploy");
-                        var radius = cast(affix.props.radius,Float);
+                        var inf2: Rows.AffixRow = Data.affix.byId.get("OilDeploy");
+                        var radius = cast(inf2.props.radius,Float);
                         Bresenham.iterateDisc(this.cx,this.cy,Std.int(radius),function(inf:Int,var2:Int){
                             if (self.sightCheckCase(inf, var2, (null : Null<Int>))) {
-                                self._level.addAreaAffectS(inf, var2, cast(affix.props.aoeDuration, Float), 94, cast(affix.props.aoeDuration, Float), 0.0, null);
+                                self._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
                             }
                         });
                     }
                     if (super.hasReceivedAffix("PoisonDeploy")) {
-                        var affix2: Rows.AffixRow = Data.affix.byId.get("PoisonDeploy");
-                        var radius = cast(affix2.props.radius,Float);
+                        var inf3: Rows.AffixRow = Data.affix.byId.get("PoisonDeploy");
+                        var radius = cast(inf3.props.radius,Float);
                         Bresenham.iterateDisc(this.cx,this.cy,Std.int(radius),function(inf:Int,var2:Int){
                             if (self.sightCheckCase(inf, var2, (null : Null<Int>))) {
                                 var level2: pr.Level = self._level;
-                                var affix: Float = 0.7 + Math.random() * 0.5;
+                                var inf2: Float = 0.7 + Math.random() * 0.5;
                                 var value: Float = (self.brutalityTier + self.survivalTier + self.tacticTier) / 3.0;
-                                level2.addAreaAffectS(inf, var2, affix * cast(affix2.props.aoeDuration, Float), 90, cast(affix2.props.duration, Float), Const.scaleHeroValueToTier(affix2.props.dps, Std.int(value)) * self.dmgMul, null);
+                                level2.addAreaAffectS(inf, var2, inf2 * cast(inf3.props.aoeDuration, Float), 90, cast(inf3.props.duration, Float), Const.scaleHeroValueToTier(inf3.props.dps, Std.int(value)) * self.dmgMul, null);
                             }
                         });
                     }
@@ -374,24 +374,24 @@ class RollingBomb extends en.Grenade {
                 cd2._setF(973078528, 99999.0 * this.cd.baseFps, false);
                 this.onTrigger();
                 if (super.hasReceivedAffix("OilDeploy")) {
-                    var get3: Rows.AffixRow;
-                    get3 = Data.affix.byId.get("OilDeploy");
-                    Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get3.props.radius, Float)), (inf, var2) -> {
+                    var inf2: Rows.AffixRow;
+                    inf2 = Data.affix.byId.get("OilDeploy");
+                    Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
-            rtCaptured._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
+            rtCaptured._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
         }
         return;
     });
                 }
                 if (super.hasReceivedAffix("PoisonDeploy")) {
-                    var get5: Rows.AffixRow;
-                    get5 = Data.affix.byId.get("PoisonDeploy");
-                    Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(get5.props.radius, Float)), (inf, var2) -> {
+                    var inf2: Rows.AffixRow;
+                    inf2 = Data.affix.byId.get("PoisonDeploy");
+                    Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (rtCaptured.sightCheckCase(inf, var2, (null : Null<Int>))) {
             var level2: pr.Level = rtCaptured._level;
             var value: Float = 0.7 + Math.random() * 0.5;
             var value2: Float = (rtCaptured.brutalityTier + rtCaptured.survivalTier + rtCaptured.tacticTier) / 3.0;
-            level2.addAreaAffectS(inf, var2, value * cast(get5.props.aoeDuration, Float), 90, cast(get5.props.duration, Float), Const.scaleHeroValueToTier(get5.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
+            level2.addAreaAffectS(inf, var2, value * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value2)) * rtCaptured.dmgMul, null);
         }
         return;
     });

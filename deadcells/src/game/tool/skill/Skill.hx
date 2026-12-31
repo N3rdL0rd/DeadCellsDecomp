@@ -642,9 +642,9 @@ class Skill extends Process {
             if (projectile == null) {
                 continue;
             }
-            for (j in 0...projectile.spawnRepeat.count) {
-                var ang: Float = cast(projectile.movement.ang, Float) + projectile.spawnRepeat.angOffset * j;
-                var spawnDelay: Float = projectile.triggerParams.delay + cast(projectile.spawnRepeat.tick, Float) * j;
+            for (i in 0...projectile.spawnRepeat.count) {
+                var ang: Float = cast(projectile.movement.ang, Float) + projectile.spawnRepeat.angOffset * i;
+                var spawnDelay: Float = projectile.triggerParams.delay + cast(projectile.spawnRepeat.tick, Float) * i;
                 var skillProjectile: tool.skill.SkillProjectile = new tool.skill.SkillProjectile((cast projectile : Data.Mob_newSkill_projectile).type, projectile.sprite, this, spawnDelay, projectile.triggerParams.customId, (cast projectile : Data.Mob_newSkill_projectile).trigger, projectile.triggerParams.minMaxRatio);
                 skillProjectile.setMovementParams(projectile.movement.rangeCase, ang, projectile.movement.speed, projectile.movement.spawnOffsetPixel);
                 skillProjectile.setTailParams((projectile.tail : Data.Mob_newSkill_projectile_tail).type, projectile.tail.color, projectile.tail.lineAlpha, projectile.tail.lineThickness);

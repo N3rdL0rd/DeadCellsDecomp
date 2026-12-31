@@ -1956,26 +1956,26 @@ class ThrowableMushroom extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var value: Float;
-            if (e1 == null) {
+            if (e2 == null) {
                 value = 99999.0;
             } else {
                 var value2: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value2 = 99999.0;
                 } else {
                     var value3: Float;
-                    value3 = this.cx + this.xr - (e1.cx + e1.xr);
+                    value3 = this.cx + this.xr - (e2.cx + e2.xr);
                     var value4: Float;
-                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                    value4 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
                     value2 = value3 * value3 + value4 * value4;
                 }
                 value = Math.sqrt(value2);
             }
             if (r >= value) {
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e2);
             }
         }
         for (entity in this._level.listCurrentQuadElements) {

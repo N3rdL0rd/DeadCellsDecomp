@@ -387,8 +387,8 @@ class User implements hxbit.Serializable {
     public function getPokebombBlueprintFor(k: String, invBlueprints: Array<String>): String {
         var user = this;
         var inInvMap: haxe.Constraints.IMap<Dynamic, Dynamic> = new haxe.ds.StringMap<Dynamic>();
-        for (k2 in invBlueprints) {
-            inInvMap.set(k2, true);
+        for (k in invBlueprints) {
+            inInvMap.set(k, true);
         }
         var inf: Rows.MobRow = Data.mob.byId.get(k);
         var all: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }> = ([] : Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>);
@@ -746,12 +746,12 @@ class User implements hxbit.Serializable {
         this.story = new tool.StoryManager();
         var k: { function hasNext(): Bool; function next(): String; } = this.counters.keys();
         while (k.hasNext()) {
-            var k3: String = k.next();
-            this.story.counters.set(k3, cast(this.counters.get(k3), Int));
+            var k: String = k.next();
+            this.story.counters.set(k, cast(this.counters.get(k), Int));
         }
-        var k1: { function hasNext(): Bool; function next(): NpcId; } = this.npcs.keys();
-        while (k1.hasNext()) {
-            var k2: NpcId = k1.next();
+        var k2: { function hasNext(): Bool; function next(): NpcId; } = this.npcs.keys();
+        while (k2.hasNext()) {
+            var k2: NpcId = k2.next();
             this.story.npcProgresses.set(k2, cast(this.npcs.get(k2), Int));
         }
     }

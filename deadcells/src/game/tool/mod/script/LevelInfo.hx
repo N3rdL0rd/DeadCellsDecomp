@@ -35,11 +35,11 @@ class LevelInfo {
         var levelSettings = (cast difficulty.levelSettings : Array<{ var extraAtkTiers: Null<Int>; var extraLifeTier: Null<Int>; var level: String; var mobAtkTier: Int; var mobLifeTier: Null<Int>; }>);
         var i = 0;
         while (i < levelSettings.length) {
-            var level_ = levelSettings[i++];
-            var id2: String = (cast level_ : Data.Difficulty_levelSettings).level.id;
+            var level = levelSettings[i++];
+            var id2: String = (cast level : Data.Difficulty_levelSettings).level.id;
             if (id2 == _cdbLevelInfo.id) {
-                this.baseMobTier = level_.mobAtkTier;
-                this.extraMobTier = cast(level_.extraAtkTiers, Int);
+                this.baseMobTier = level.mobAtkTier;
+                this.extraMobTier = cast(level.extraAtkTiers, Int);
             }
         }
         this.id = _cdbLevelInfo.id;

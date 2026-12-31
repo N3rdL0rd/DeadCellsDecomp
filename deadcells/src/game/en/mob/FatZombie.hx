@@ -235,33 +235,33 @@ class FatZombie extends en.Mob {
             this._level.viewport.shakeS(0.0, 1.5, 0.6);
             return;
         };
-        this.roll.dynOnTouchEntity = (this_) -> {
+        this.roll.dynOnTouchEntity = (e) -> {
             var value: Float;
             var left: Int;
-            var hit: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+            var hit: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
             if (hit.isSuccess()) {
-                this_.bump((this_ == null ? this.dir : ((this.cx + this.xr) * 24.0 > (this_.cx + this_.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float), -0.2, null);
+                e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float), -0.2, null);
             } else {
                 if (hit.hitResult == HitResult.Block) {
-                    var value2: Float = (this_ == null ? this.dir : ((this.cx + this.xr) * 24.0 > (this_.cx + this_.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float) * 0.5;
-                    if (this_.life > 0 && !this_.destroyed) {
+                    var value2: Float = (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float) * 0.5;
+                    if (e.life > 0 && !e.destroyed) {
                         var fastSpot: Int = (value2 > 0.0 ? 1 : -1);
-                        var value3: Float = 0.5 + (this_.dx + this_.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
-                        if (this_.get_pf() == null) {
+                        var value3: Float = 0.5 + (e.dx + e.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
+                        if (e.get_pf() == null) {
                             value = 0.0;
                         } else {
-                            var value4: Float = this_.cx + this_.xr;
+                            var value4: Float = e.cx + e.xr;
                             if (fastSpot == -1) {
-                                left = this_.get_pf().left;
+                                left = e.get_pf().left;
                             } else {
-                                var pf: Platform = this_.get_pf();
+                                var pf: Platform = e.get_pf();
                                 left = pf.left + pf.wid - 1 + 1;
                             }
                             var value5: Float = value4 - left;
                             value = (value5 < 0.0 ? -value5 : value5);
                         }
                         if (value3 < value) {
-                            this_.bump(value2, -0.2, true);
+                            e.bump(value2, -0.2, true);
                         }
                     }
                 }
@@ -276,14 +276,14 @@ class FatZombie extends en.Mob {
         var destX: Float = 0.0;
         var destY: Float = 0.0;
         var peakY: Float = 0.0;
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("jump");
-        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk.addFrontRect(cast(inf1.props.distance, Float), 3.0, null, null, null);
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("jump");
+        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
+        atk.addFrontRect(cast(inf3.props.distance, Float), 3.0, null, null, null);
         atk.canUse = () -> !this.moveBlocked();
         atk.dynOnChargeStart = () -> {
             var loop: AnimManager = this.spr.get_anim().play("loadAtkA", null, null).loop(null);
             if (!loop.destroyed && loop.stack.length > 0) {
-                loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+                loop.stack[loop.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
             }
             atk.playChargeSfx(null, null);
             return;
@@ -297,7 +297,7 @@ class FatZombie extends en.Mob {
             var aTarget3: Entity = this.aTarget;
             destY = (aTarget3.cy + aTarget3.yr) * 24.0;
             var aTarget4: Entity = this.aTarget;
-            peakY = (aTarget4.cy + aTarget4.yr) * 24.0 - (cast(inf1.props.height, Float) + 0.5) * 24.0;
+            peakY = (aTarget4.cy + aTarget4.yr) * 24.0 - (cast(inf3.props.height, Float) + 0.5) * 24.0;
             this.jumpX = (this.cx + this.xr) * 24.0;
             this.jumpY = (this.cy + this.yr) * 24.0;
             var value6: Float = destX / 24.0;
@@ -326,13 +326,13 @@ class FatZombie extends en.Mob {
             return;
         };
         atk.dynOnChargeComplete = function(): (Void -> Void) {
-            var play: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null);
+            var play: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null);
             if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+                play.stack[play.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
             }
             play.stopOnLastFrame();
             this.setDepth(Const.DP_FOREGROUND);
-            var duration: Null<Float> = inf1.props.duration;
+            var duration: Null<Float> = inf3.props.duration;
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(1226833920, cast(duration, Float) * this.cd.baseFps, false);
             this.jumping = true;
@@ -409,8 +409,8 @@ class FatZombie extends en.Mob {
                     this.jumping = false;
                     this._level.fx.verticalDash(this, -1, 2654423, 20);
                     this._level.fx.playEnmAnim("fxFatZombieAtkA/fxFatZombieAtkA", (this.cx + this.xr) * 24.0 + this.dir * 1.0 * 24.0, (this.cy + this.yr) * 24.0, this.dir, null, null, null);
-                    var offX: Float = -inf1.radius + 1.0;
-                    while (inf1.radius >= offX) {
+                    var offX: Float = -inf3.radius + 1.0;
+                    while (inf3.radius >= offX) {
                         this._level.fx.landDirt((((this.cx + this.xr) * 24.0) + this.dir * offX * 24.0), (this.cy + this.yr) * 24.0, true);
                         offX += 1.0;
                     }
@@ -424,29 +424,29 @@ class FatZombie extends en.Mob {
                         e = team.opponentsIterator.reset(team);
                     }
                     while (e.hasNext()) {
-                        var e1: Entity = e.next();
+                        var e: Entity = e.next();
                         var value15: Float;
-                        if (e1 == null) {
+                        if (e == null) {
                             value15 = 99999.0;
                         } else {
                             var rtX = ((this.cx + this.xr) * 24.0);
                             var rtY = (((this.cy + this.yr) * 24.0) - this.hei * 0.5);
-                            var rtEX = ((e1.cx + e1.xr) * 24.0);
-                            var rtEY = ((e1.cy + e1.yr) * 24.0) - (e1.hei * 0.5);
+                            var rtEX = ((e.cx + e.xr) * 24.0);
+                            var rtEY = ((e.cy + e.yr) * 24.0) - (e.hei * 0.5);
                             value15 = Math.sqrt((rtX - rtEX) * (rtX - rtEX) + (rtY - rtEY) * (rtY - rtEY));
                         }
                         var flag: Bool;
-                        if (inf1.radius * 24.0 >= value15) {
+                        if (inf3.radius * 24.0 >= value15) {
                             var rtOneWay:Bool = false;
                             var rtSpot:Null<Int> = null;
                             var this2: Entity = this;
                             var flag2: Bool;
-                            if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                                 var levelMap6: LevelMap = (this._level == null ? null : this._level.map);
                                 var e1Cx3: Int;
-                                e1Cx3 = e1.cx;
+                                e1Cx3 = e.cx;
                                 var e1Cy3: Int;
-                                e1Cy3 = e1.cy;
+                                e1Cy3 = e.cy;
                                 if (e1Cx3 >= 0 && e1Cx3 < levelMap6.wid && e1Cy3 >= 0 && e1Cy3 < levelMap6.hei) {
                                     flag2 = levelMap6.collisions[e1Cx3 + e1Cy3 * levelMap6.wid] & 1 != 0;
                                 } else {
@@ -454,12 +454,12 @@ class FatZombie extends en.Mob {
                                 }
                             } else { flag2 = false; }
                             if (flag2) {
-                                flag = this.sightCheckCase((e1.cx - 1), e1.cy, (null : Null<Int>)) || this.sightCheckCase((e1.cx + 1), e1.cy, (null : Null<Int>));
+                                flag = this.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>)) || this.sightCheckCase((e.cx + 1), e.cy, (null : Null<Int>));
                             } else {
                                 var value16 = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                                 var value17 = Std.int((((this.cy + this.yr) * 24.0) - this.hei * 0.5) / 24.0);
-                                var value18 = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                                var value19 = Std.int((((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) / 24.0);
+                                var value18 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                                var value19 = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
                                 if (rtSpot != null) {
                                     var value20: Int;
                                     value20 = value16;
@@ -842,19 +842,19 @@ class FatZombie extends en.Mob {
                         }
                         if (flag) {
                             var this3: en.mob.FatZombie = this;
-                            var inf2: Rows.MobSkillRow = inf1;
+                            var inf2: Rows.MobSkillRow = inf3;
                             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this3, inf2.power, null);
                             a.addTag(7);
-                            tool.atk.AttackUtils.hit(a, e1);
+                            tool.atk.AttackUtils.hit(a, e);
                             if (a.isSuccess()) {
-                                e1.bump(cast(inf1.props.bump, Float) * (e1 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1)), -0.2, null);
+                                e.bump(cast(inf3.props.bump, Float) * (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)), -0.2, null);
                             }
                         }
                     }
                     this.setDepth(Const.DP_ROOM_MAIN);
-                    var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+                    var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
                     if (!play.destroyed && play.stack.length > 0) {
-                        play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+                        play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
                     }
                     play.onEnd(() -> this.spr.get_anim().stopWithStateAnims());
                     this.queueAttack(this.roll, false, null);
@@ -885,10 +885,10 @@ class FatZombie extends en.Mob {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
-                if (this.roll.getTouchingAreaFor(e1) != null) {
-                    this.roll.dynOnTouchEntity(e1);
+                var e2: Entity;
+                e2 = e.next();
+                if (this.roll.getTouchingAreaFor(e2) != null) {
+                    this.roll.dynOnTouchEntity(e2);
                 }
             }
         }

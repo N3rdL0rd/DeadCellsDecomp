@@ -34,8 +34,8 @@ class File {
         if (entries.length == 0) {
             return;
         }
-                var readme: String = (('DEAD CELLS SAVE BACKUP\r\nTo restore this backup, disable Steam Cloud, then extract the contents of the zip file to the "save" folder.\r\n\r\nGame update...: ${Main.GAME_VERSION}\r\nMade on........: ${DateTools.format(now, "%Y-%m-%d %H:%M:%S")}\r\nReason.........: $reason') + "\r\nSteam Cloud....: " + Std.string(useCloud)) + "\r\n";
-        entries.push(zipEntry("README.TXT", haxe.io.Bytes.ofString(readme)));
+                var message: String = (('DEAD CELLS SAVE BACKUP\r\nTo restore this backup, disable Steam Cloud, then extract the contents of the zip file to the "save" folder.\r\n\r\nGame update...: ${Main.GAME_VERSION}\r\nMade on........: ${DateTools.format(now, "%Y-%m-%d %H:%M:%S")}\r\nReason.........: $reason') + "\r\nSteam Cloud....: " + Std.string(useCloud)) + "\r\n";
+        entries.push(zipEntry("README.TXT", haxe.io.Bytes.ofString(message)));
         try {
             if (!sys.FileSystem.exists(tool.File.PATH)) {
                 sys.FileSystem.createDirectory(tool.File.PATH);

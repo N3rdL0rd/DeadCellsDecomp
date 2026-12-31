@@ -204,16 +204,16 @@ class Pendulum extends en.Deco {
         var chainsLength: Int = this.chains.length;
         var c: HSpriteBE;
         for (i in 0...chainsLength) {
-            var n1: Float;
-            n1 = (i - this.chains.length * 0.5) / this.chains.length;
+            var n: Float;
+            n = (i - this.chains.length * 0.5) / this.chains.length;
             var n1_2: Float;
-            n1_2 = Math.abs(n1);
-            n1 = (n1_2 * 2.0 - 1.0) * -1.0;
+            n1_2 = Math.abs(n);
+            n = (n1_2 * 2.0 - 1.0) * -1.0;
             if (i == 0 || i == this.chains.length - 1) {
-                n1 = 0.0;
+                n = 0.0;
             }
             c = this.chains[i];
-            c.x = this.ceilX + Math.cos((Std.int(pr.Game.ME.ftime) + i) / 5.0) * this.dChain * n1;
+            c.x = this.ceilX + Math.cos((Std.int(pr.Game.ME.ftime) + i) / 5.0) * this.dChain * n;
             c.x -= Math.sin(this.cont.rotation) * (1.0 - (i + 1) / this.chains.length) * this.distToCeil;
             c.y = this.distToCeil * Math.cos(this.cont.rotation) - this.offsetY - i * this.heiTileChain + this.ceilY;
         }

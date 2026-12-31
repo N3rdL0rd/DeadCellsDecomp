@@ -79,8 +79,8 @@ class RandomWeaponSpawner extends Entity {
     public function spawnItem(inArmory: Bool): en.inter.ItemDrop {
         var rnd: Int = Std.random(999);
         this.rseed = new Rand(this.baseSeed + rnd);
-        var possible: { var map: ({ id: String } -> tool.InventItem) -> Array<tool.InventItem>; } = this.getPossibleWeapons();
-        var decisionHelper: tool.DecisionHelper<tool.InventItem> = new tool.DecisionHelper<tool.InventItem>((possible.map((i) -> tool.InventItem.fromItem(i.id, null))));
+        var possibleWeapons: { var map: ({ id: String } -> tool.InventItem) -> Array<tool.InventItem>; } = this.getPossibleWeapons();
+        var decisionHelper: tool.DecisionHelper<tool.InventItem> = new tool.DecisionHelper<tool.InventItem>((possibleWeapons.map((i) -> tool.InventItem.fromItem(i.id, null))));
         decisionHelper.remove(function(element1) return !this.isUnique(element1));
         decisionHelper.score(function(element2) {
             element2;

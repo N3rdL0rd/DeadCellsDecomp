@@ -93,10 +93,10 @@ class Viewport extends Process implements hxbit.Serializable {
         if (this.debugMarks != null) {
             var e: { function hasNext(): Bool; function next(): HSprite; } = this.debugMarks.iterator();
             while (e.hasNext()) {
-                var e1: HSprite;
-                e1 = e.next();
-                if (e1 != null && e1.parent != null) {
-                    e1.parent.removeChild(e1);
+                var e2: HSprite;
+                e2 = e.next();
+                if (e2 != null && e2.parent != null) {
+                    e2.parent.removeChild(e2);
                 }
             }
             this.debugMarks = null;
@@ -255,22 +255,22 @@ class Viewport extends Process implements hxbit.Serializable {
         this.oldRealY = this.realY;
     }
 
-    public function bumpAng(ang: Float, pow_: Null<Float> = 1.0): Void {
+    public function bumpAng(ang: Float, pow: Null<Float> = 1.0): Void {
         if (!Main.ME.options.screenShakes) {
             return;
         }
         this.bAng = ang + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-        this.bDist = cast(pow_, Float) * 15.0;
+        this.bDist = cast(pow, Float) * 15.0;
         var cd2: Cooldown = this.cd;
         cd2._setF(20971520, 0.1 * this.cd.baseFps, true, null);
     }
 
-    public function bumpDir(dir: Int, pow_: Null<Float> = 1.0): Void {
+    public function bumpDir(dir: Int, pow: Null<Float> = 1.0): Void {
         if (!Main.ME.options.screenShakes) {
             return;
         }
         this.bAng = (dir == 1 ? 0.0 : 3.14) + Math.random() * 0.1 * (Std.random(2) * 2 - 1);
-        this.bDist = cast(pow_, Float) * 15.0;
+        this.bDist = cast(pow, Float) * 15.0;
         var cd2: Cooldown = this.cd;
         cd2._setF(20971520, 0.1 * this.cd.baseFps, true, null);
     }
@@ -815,36 +815,36 @@ class Viewport extends Process implements hxbit.Serializable {
                 nPois = 0;
                 var newPoi: tool.FPoint;
                 newPoi = new tool.FPoint(0.0, 0.0);
-                for (e1 in this.level.entities) {
+                for (e in this.level.entities) {
                     var is2: Bool;
-                    is2 = Std.is(e1, en.mob.Boss);
-                    if (is2 && (cast e1 : en.mob.Boss).isReady() && !(cast e1 : en.mob.Boss).cameraTrackingDisabled) {
+                    is2 = Std.is(e, en.mob.Boss);
+                    if (is2 && (cast e : en.mob.Boss).isReady() && !(cast e : en.mob.Boss).cameraTrackingDisabled) {
                         var newPoiX: Float;
                         newPoiX = newPoi.x;
                         var e1Cx2: Float;
-                        e1Cx2 = e1.cx;
-                        var value3: Float = e1Cx2 + e1.xr;
-                        newPoi.x = newPoiX + (value3 * 24.0 + (cast e1 : en.mob.Boss).offsetCamX);
+                        e1Cx2 = e.cx;
+                        var value3: Float = e1Cx2 + e.xr;
+                        newPoi.x = newPoiX + (value3 * 24.0 + (cast e : en.mob.Boss).offsetCamX);
                         var newPoiY: Float;
                         newPoiY = newPoi.y;
                         var e1Cy2: Float;
-                        e1Cy2 = e1.cy;
-                        var value4: Float = (e1Cy2 + e1.yr) * 24.0;
-                        var value5: Float = value4 - e1.hei * 0.5;
+                        e1Cy2 = e.cy;
+                        var value4: Float = (e1Cy2 + e.yr) * 24.0;
+                        var value5: Float = value4 - e.hei * 0.5;
                         var e1_2: en.mob.Boss;
-                        e1_2 = (cast e1 : en.mob.Boss);
+                        e1_2 = (cast e : en.mob.Boss);
                         newPoi.y = newPoiY + (value5 + e1_2.offsetCamY);
                         nPois++;
                     } else {
-                        if (Std.is(e1, en.mob.boss.Queen) && (cast e1 : en.mob.boss.Queen).isReady()) {
+                        if (Std.is(e, en.mob.boss.Queen) && (cast e : en.mob.boss.Queen).isReady()) {
                             var tracked13: Entity;
                             tracked13 = this.tracked;
                             var value6: Float;
-                            if (e1 == null) {
+                            if (e == null) {
                                 value6 = 99999.0;
                             } else {
                                 var value7: Float;
-                                if (e1 == null) {
+                                if (e == null) {
                                     value7 = 99999.0;
                                 } else {
                                     var halfCell=0.020833333333333332;
@@ -852,16 +852,16 @@ class Viewport extends Process implements hxbit.Serializable {
                                     cx4 = tracked13.cx;
                                     var value8: Float = cx4 + tracked13.xr;
                                     var e1Cx4: Float;
-                                    e1Cx4 = e1.cx;
-                                    var value9: Float = value8 - (e1Cx4 + e1.xr);
+                                    e1Cx4 = e.cx;
+                                    var value9: Float = value8 - (e1Cx4 + e.xr);
                                     var cy3: Float;
                                     cy3 = tracked13.cy;
                                     var value10: Float = cy3 + tracked13.yr;
                                     var value11: Float = value10 - halfCell * tracked13.hei;
                                     var e1Cy4: Float;
-                                    e1Cy4 = e1.cy;
-                                    var value12: Float = e1Cy4 + e1.yr;
-                                    var value13: Float = value12 - halfCell * e1.hei;
+                                    e1Cy4 = e.cy;
+                                    var value12: Float = e1Cy4 + e.yr;
+                                    var value13: Float = value12 - halfCell * e.hei;
                                     var deltaY=value11 - value13;value7=value9*value9+deltaY*deltaY;
                                 }
                                 value6 = Math.sqrt(value7);
@@ -870,17 +870,17 @@ class Viewport extends Process implements hxbit.Serializable {
                             var distRatio: Float;
                             distRatio = (value14 < 0.0 ? 0.0 : (value14 > 1.0 ? 1.0 : value14));
                             var e1Cx6: Float;
-                            e1Cx6 = e1.cx;
-                            var value15: Float = (e1Cx6 + e1.xr) * 24.0;
+                            e1Cx6 = e.cx;
+                            var value15: Float = (e1Cx6 + e.xr) * 24.0;
                             var e1_3: en.mob.Boss;
-                            e1_3 = (cast e1 : en.mob.Boss);
+                            e1_3 = (cast e : en.mob.Boss);
                             x = value15 + e1_3.offsetCamX;
                             var e1Cy6: Float;
-                            e1Cy6 = e1.cy;
-                            var value16: Float = (e1Cy6 + e1.yr) * 24.0;
-                            var value17: Float = value16 - e1.hei * 0.5;
+                            e1Cy6 = e.cy;
+                            var value16: Float = (e1Cy6 + e.yr) * 24.0;
+                            var value17: Float = value16 - e.hei * 0.5;
                             var e1_4: en.mob.Boss;
-                            e1_4 = (cast e1 : en.mob.Boss);
+                            e1_4 = (cast e : en.mob.Boss);
                             y = value17 + e1_4.offsetCamY;
                             var tx2: Float;
                             tx2 = this.tx;
@@ -890,18 +890,18 @@ class Viewport extends Process implements hxbit.Serializable {
                             newPoi.y += ty2 + (y - ty2) * distRatio;
                             nPois++;
                         } else {
-                            if (Std.is(e1, en.mob.Tick) && !(cast e1 : en.mob.Tick).hidden && !game.isTraining()) {
+                            if (Std.is(e, en.mob.Tick) && !(cast e : en.mob.Tick).hidden && !game.isTraining()) {
                                 var newPoiX3: Float;
                                 newPoiX3 = newPoi.x;
                                 var e1Cx8: Float;
-                                e1Cx8 = e1.cx;
-                                newPoi.x = newPoiX3 + (e1Cx8 + e1.xr) * 24.0;
+                                e1Cx8 = e.cx;
+                                newPoi.x = newPoiX3 + (e1Cx8 + e.xr) * 24.0;
                                 var newPoiY3: Float;
                                 newPoiY3 = newPoi.y;
                                 var e1Cy8: Float;
-                                e1Cy8 = e1.cy;
-                                var value18: Float = e1Cy8 + e1.yr;
-                                newPoi.y = newPoiY3 + (value18 * 24.0 - e1.hei * 0.5);
+                                e1Cy8 = e.cy;
+                                var value18: Float = e1Cy8 + e.yr;
+                                newPoi.y = newPoiY3 + (value18 * 24.0 - e.hei * 0.5);
                                 nPois++;
                             } else {
                                 var gameHero: en.Hero;
@@ -919,7 +919,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                     roomAt = levelMap4.getRoomAt(gameHero.cx, gameHero.cy);
                                 }
                                 var flag7: Bool;
-                                if (roomAt != null && Std.is(e1, en.mob.AmazonBase)) {
+                                if (roomAt != null && Std.is(e, en.mob.AmazonBase)) {
                                     var gameHero2: en.Hero;
                                     gameHero2 = game.hero;
                                     var roomAt2: Room;
@@ -990,7 +990,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                         nPois++;
                                     }
                                 } else {
-                                    if (Std.is(e1, en.mob.boss.DookuBeast) && (cast e1 : en.mob.boss.DookuBeast).magmaBall != null) {
+                                    if (Std.is(e, en.mob.boss.DookuBeast) && (cast e : en.mob.boss.DookuBeast).magmaBall != null) {
                                         var gameHero8: en.Hero;
                                         gameHero8 = game.hero;
                                         var newPoiX6: Float;
@@ -1001,7 +1001,7 @@ class Viewport extends Process implements hxbit.Serializable {
                                         var newPoiY6: Float;
                                         newPoiY6 = newPoi.y;
                                         var e1_5: en.mob.boss.DookuBeast;
-                                        e1_5 = (cast e1 : en.mob.boss.DookuBeast);
+                                        e1_5 = (cast e : en.mob.boss.DookuBeast);
                                         newPoi.y = newPoiY6 + e1_5.cameraYFocusMagmaBall;
                                         nPois++;
                                     }
@@ -1034,19 +1034,19 @@ class Viewport extends Process implements hxbit.Serializable {
                         n4 = cellToRoom;
                     }
                     var n5: Int;
-                    if (e1._level == null) {
+                    if (e._level == null) {
                         n5 = -1;
                     } else {
                         var levelMap8: LevelMap;
-                        if (e1._level == null) {
+                        if (e._level == null) {
                             levelMap8 = null;
                         } else {
-                            levelMap8 = e1._level.map;
+                            levelMap8 = e._level.map;
                         }
                         var e1Cx9: Int;
-                        e1Cx9 = e1.cx;
+                        e1Cx9 = e.cx;
                         var e1Cy9: Int;
-                        e1Cy9 = e1.cy;
+                        e1Cy9 = e.cy;
                         var cellToRoom2: Int;
                         if (e1Cx9 >= 0 && e1Cx9 < levelMap8.wid && e1Cy9 >= 0 && e1Cy9 < levelMap8.hei) {
                             cellToRoom2 = levelMap8.cellToRoom[e1Cx9 + e1Cy9 * levelMap8.wid];
@@ -1061,15 +1061,15 @@ class Viewport extends Process implements hxbit.Serializable {
                     var is3: Bool;
                     is3 = Std.is(this.tracked, en.Hero);
                     var flag8: Bool;
-                    if (is3 && Std.is(e1, en.mob.boss.GardenerBoss)) {
+                    if (is3 && Std.is(e, en.mob.boss.GardenerBoss)) {
                         var tracked16: Entity;
                         tracked16 = this.tracked;
                         var value20: Float;
-                        if (e1 == null) {
+                        if (e == null) {
                             value20 = 99999.0;
                         } else {
                             var value21: Float;
-                            if (e1 == null) {
+                            if (e == null) {
                                 value21 = 99999.0;
                             } else {
                                 var halfCell=0.020833333333333332;
@@ -1077,16 +1077,16 @@ class Viewport extends Process implements hxbit.Serializable {
                                 cx11 = tracked16.cx;
                                 var value22: Float = cx11 + tracked16.xr;
                                 var e1Cx11: Float;
-                                e1Cx11 = e1.cx;
-                                var value23: Float = value22 - (e1Cx11 + e1.xr);
+                                e1Cx11 = e.cx;
+                                var value23: Float = value22 - (e1Cx11 + e.xr);
                                 var cy8: Float;
                                 cy8 = tracked16.cy;
                                 var value24: Float = cy8 + tracked16.yr;
                                 var value25: Float = value24 - halfCell * tracked16.hei;
                                 var e1Cy11: Float;
-                                e1Cy11 = e1.cy;
-                                var value26: Float = e1Cy11 + e1.yr;
-                                var value27: Float = value26 - halfCell * e1.hei;
+                                e1Cy11 = e.cy;
+                                var value26: Float = e1Cy11 + e.yr;
+                                var value27: Float = value26 - halfCell * e.hei;
                                 var deltaY=value25 - value27;value21=value23*value23+deltaY*deltaY;
                             }
                             value20 = Math.sqrt(value21);
@@ -1122,25 +1122,25 @@ class Viewport extends Process implements hxbit.Serializable {
                         var tr0_rtLimit0:Null<Int> = null;
                         var tr0_rtOwner0:Entity = tracked17;
                         var tr0_var13: Bool;
-                        if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                        if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                             if (tracked17._level == null) {
                                 tr0_var9 = null;
                             } else {
                                 tr0_var9 = tracked17._level.map;
                             }
-                            var tr0_eCx: Int = e1.cx;
-                            var tr0_eCy: Int = e1.cy;
+                            var tr0_eCx: Int = e.cx;
+                            var tr0_eCy: Int = e.cy;
                             tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                         } else {
                             tr0_var13 = false;
                         }
                         if (tr0_var13) {
-                            tr0_var361_2 = tracked17.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked17.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                            tr0_var361_2 = tracked17.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || tracked17.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                         } else {
                             var tr0_var95: Int = Std.int((tracked17.cx + tracked17.xr) * 24.0 / 24.0);
                             var tr0_var106: Int = Std.int(((tracked17.cy + tracked17.yr) * 24.0 - tracked17.hei * 0.5) / 24.0);
-                            var tr0_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                            var tr0_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                            var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                            var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                             if (tr0_rtLimit0 != null) {
                                 var tr0_var127: Int = tr0_var95;
                                 var tr0_var29: Int = tr0_var106;
@@ -1489,33 +1489,33 @@ class Viewport extends Process implements hxbit.Serializable {
                         var newPoiX7: Float;
                         newPoiX7 = newPoi.x;
                         var e1Cx17: Float;
-                        e1Cx17 = e1.cx;
-                        var value28: Float = e1Cx17 + e1.xr;
-                        newPoi.x = newPoiX7 + (value28 * 24.0 + (cast e1 : en.mob.Boss).offsetCamX);
+                        e1Cx17 = e.cx;
+                        var value28: Float = e1Cx17 + e.xr;
+                        newPoi.x = newPoiX7 + (value28 * 24.0 + (cast e : en.mob.Boss).offsetCamX);
                         var newPoiY7: Float;
                         newPoiY7 = newPoi.y;
                         var e1Cy17: Float;
-                        e1Cy17 = e1.cy;
-                        var value29: Float = (e1Cy17 + e1.yr) * 24.0;
-                        var value30: Float = value29 - e1.hei * 0.5;
+                        e1Cy17 = e.cy;
+                        var value29: Float = (e1Cy17 + e.yr) * 24.0;
+                        var value30: Float = value29 - e.hei * 0.5;
                         var e1_6: en.mob.Boss;
-                        e1_6 = (cast e1 : en.mob.Boss);
+                        e1_6 = (cast e : en.mob.Boss);
                         var value31: Float = value30 + e1_6.offsetCamY;
-                        newPoi.y = newPoiY7 + (value31 + 150.0 + (cast e1 : en.mob.boss.GardenerBoss).extraOffsetY);
+                        newPoi.y = newPoiY7 + (value31 + 150.0 + (cast e : en.mob.boss.GardenerBoss).extraOffsetY);
                         nPois++;
                     } else {
                         var is5: Bool;
-                        is5 = Std.is(e1, en.inter.TreasureChest);
+                        is5 = Std.is(e, en.inter.TreasureChest);
                         var flag9: Bool;
-                        if (is5 && !(cast e1 : en.inter.TreasureChest).isOpen) {
+                        if (is5 && !(cast e : en.inter.TreasureChest).isOpen) {
                             var tracked18: Entity;
                             tracked18 = this.tracked;
                             var value32: Float;
-                            if (e1 == null) {
+                            if (e == null) {
                                 value32 = 99999.0;
                             } else {
                                 var value33: Float;
-                                if (e1 == null) {
+                                if (e == null) {
                                     value33 = 99999.0;
                                 } else {
                                     var halfCell=0.020833333333333332;
@@ -1523,16 +1523,16 @@ class Viewport extends Process implements hxbit.Serializable {
                                     cx15 = tracked18.cx;
                                     var value34: Float = cx15 + tracked18.xr;
                                     var e1Cx19: Float;
-                                    e1Cx19 = e1.cx;
-                                    var value35: Float = value34 - (e1Cx19 + e1.xr);
+                                    e1Cx19 = e.cx;
+                                    var value35: Float = value34 - (e1Cx19 + e.xr);
                                     var cy12: Float;
                                     cy12 = tracked18.cy;
                                     var value36: Float = cy12 + tracked18.yr;
                                     var value37: Float = value36 - halfCell * tracked18.hei;
                                     var e1Cy19: Float;
-                                    e1Cy19 = e1.cy;
-                                    var value38: Float = e1Cy19 + e1.yr;
-                                    var value39: Float = value38 - halfCell * e1.hei;
+                                    e1Cy19 = e.cy;
+                                    var value38: Float = e1Cy19 + e.yr;
+                                    var value39: Float = value38 - halfCell * e.hei;
                                     var deltaY=value37 - value39;value33=value35*value35+deltaY*deltaY;
                                 }
                                 value32 = Math.sqrt(value33);
@@ -1568,25 +1568,25 @@ class Viewport extends Process implements hxbit.Serializable {
                             var tr1_rtLimit0:Null<Int> = null;
                             var tr1_rtOwner0:Entity = tracked19;
                             var tr1_var13: Bool;
-                            if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                                 if (tracked19._level == null) {
                                     tr1_var9 = null;
                                 } else {
                                     tr1_var9 = tracked19._level.map;
                                 }
-                                var tr1_eCx: Int = e1.cx;
-                                var tr1_eCy: Int = e1.cy;
+                                var tr1_eCx: Int = e.cx;
+                                var tr1_eCy: Int = e.cy;
                                 tr1_var13 = tr1_var9.hasColl(tr1_eCx, tr1_eCy);
                             } else {
                                 tr1_var13 = false;
                             }
                             if (tr1_var13) {
-                                tr1_var361_2 = tracked19.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked19.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                                tr1_var361_2 = tracked19.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || tracked19.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                             } else {
                                 var tr1_var95: Int = Std.int((tracked19.cx + tracked19.xr) * 24.0 / 24.0);
                                 var tr1_var106: Int = Std.int(((tracked19.cy + tracked19.yr) * 24.0 - tracked19.hei * 0.5) / 24.0);
-                                var tr1_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                                var tr1_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                                var tr1_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                                var tr1_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                                 if (tr1_rtLimit0 != null) {
                                     var tr1_var127: Int = tr1_var95;
                                     var tr1_var29: Int = tr1_var106;
@@ -1935,28 +1935,28 @@ class Viewport extends Process implements hxbit.Serializable {
                             var newPoiX8: Float;
                             newPoiX8 = newPoi.x;
                             var e1Cx25: Float;
-                            e1Cx25 = e1.cx;
-                            newPoi.x = newPoiX8 + (e1Cx25 + e1.xr) * 24.0;
+                            e1Cx25 = e.cx;
+                            newPoi.x = newPoiX8 + (e1Cx25 + e.xr) * 24.0;
                             var newPoiY8: Float;
                             newPoiY8 = newPoi.y;
                             var e1Cy25: Float;
-                            e1Cy25 = e1.cy;
-                            var value40: Float = (e1Cy25 + e1.yr) * 24.0;
-                            newPoi.y = newPoiY8 + (value40 - e1.hei * 0.5 - 100.0);
+                            e1Cy25 = e.cy;
+                            var value40: Float = (e1Cy25 + e.yr) * 24.0;
+                            newPoi.y = newPoiY8 + (value40 - e.hei * 0.5 - 100.0);
                             nPois++;
                         } else {
                             var is7: Bool;
-                            is7 = Std.is(e1, en.inter.CursedChest);
+                            is7 = Std.is(e, en.inter.CursedChest);
                             var flag10: Bool;
-                            if (is7 && !(cast e1 : en.inter.CursedChest).isOpen) {
+                            if (is7 && !(cast e : en.inter.CursedChest).isOpen) {
                                 var tracked20: Entity;
                                 tracked20 = this.tracked;
                                 var value41: Float;
-                                if (e1 == null) {
+                                if (e == null) {
                                     value41 = 99999.0;
                                 } else {
                                     var value42: Float;
-                                    if (e1 == null) {
+                                    if (e == null) {
                                         value42 = 99999.0;
                                     } else {
                                         var halfCell=0.020833333333333332;
@@ -1964,16 +1964,16 @@ class Viewport extends Process implements hxbit.Serializable {
                                         cx19 = tracked20.cx;
                                         var value43: Float = cx19 + tracked20.xr;
                                         var e1Cx27: Float;
-                                        e1Cx27 = e1.cx;
-                                        var value44: Float = value43 - (e1Cx27 + e1.xr);
+                                        e1Cx27 = e.cx;
+                                        var value44: Float = value43 - (e1Cx27 + e.xr);
                                         var cy16: Float;
                                         cy16 = tracked20.cy;
                                         var value45: Float = cy16 + tracked20.yr;
                                         var value46: Float = value45 - halfCell * tracked20.hei;
                                         var e1Cy27: Float;
-                                        e1Cy27 = e1.cy;
-                                        var value47: Float = e1Cy27 + e1.yr;
-                                        var value48: Float = value47 - halfCell * e1.hei;
+                                        e1Cy27 = e.cy;
+                                        var value47: Float = e1Cy27 + e.yr;
+                                        var value48: Float = value47 - halfCell * e.hei;
                                         var deltaY=value46 - value48;value42=value44*value44+deltaY*deltaY;
                                     }
                                     value41 = Math.sqrt(value42);
@@ -2009,25 +2009,25 @@ class Viewport extends Process implements hxbit.Serializable {
                                 var tr2_rtLimit0:Null<Int> = null;
                                 var tr2_rtOwner0:Entity = tracked21;
                                 var tr2_var13: Bool;
-                                if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                                     if (tracked21._level == null) {
                                         tr2_var9 = null;
                                     } else {
                                         tr2_var9 = tracked21._level.map;
                                     }
-                                    var tr2_eCx: Int = e1.cx;
-                                    var tr2_eCy: Int = e1.cy;
+                                    var tr2_eCx: Int = e.cx;
+                                    var tr2_eCy: Int = e.cy;
                                     tr2_var13 = tr2_var9.hasColl(tr2_eCx, tr2_eCy);
                                 } else {
                                     tr2_var13 = false;
                                 }
                                 if (tr2_var13) {
-                                    tr2_var361_2 = tracked21.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked21.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                                    tr2_var361_2 = tracked21.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || tracked21.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                                 } else {
                                     var tr2_var95: Int = Std.int((tracked21.cx + tracked21.xr) * 24.0 / 24.0);
                                     var tr2_var106: Int = Std.int(((tracked21.cy + tracked21.yr) * 24.0 - tracked21.hei * 0.5) / 24.0);
-                                    var tr2_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                                    var tr2_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                                    var tr2_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                                    var tr2_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                                     if (tr2_rtLimit0 != null) {
                                         var tr2_var127: Int = tr2_var95;
                                         var tr2_var29: Int = tr2_var106;
@@ -2376,28 +2376,28 @@ class Viewport extends Process implements hxbit.Serializable {
                                 var newPoiX9: Float;
                                 newPoiX9 = newPoi.x;
                                 var e1Cx33: Float;
-                                e1Cx33 = e1.cx;
-                                newPoi.x = newPoiX9 + (e1Cx33 + e1.xr) * 24.0;
+                                e1Cx33 = e.cx;
+                                newPoi.x = newPoiX9 + (e1Cx33 + e.xr) * 24.0;
                                 var newPoiY9: Float;
                                 newPoiY9 = newPoi.y;
                                 var e1Cy33: Float;
-                                e1Cy33 = e1.cy;
-                                var value49: Float = (e1Cy33 + e1.yr) * 24.0;
-                                newPoi.y = newPoiY9 + (value49 - e1.hei * 0.5 - 100.0);
+                                e1Cy33 = e.cy;
+                                var value49: Float = (e1Cy33 + e.yr) * 24.0;
+                                newPoi.y = newPoiY9 + (value49 - e.hei * 0.5 - 100.0);
                                 nPois++;
                             } else {
                                 var is9: Bool;
-                                is9 = Std.is(e1, en.inter.ShopBooth);
+                                is9 = Std.is(e, en.inter.ShopBooth);
                                 var flag11: Bool;
                                 if (is9) {
                                     var tracked22: Entity;
                                     tracked22 = this.tracked;
                                     var value50: Float;
-                                    if (e1 == null) {
+                                    if (e == null) {
                                         value50 = 99999.0;
                                     } else {
                                         var value51: Float;
-                                        if (e1 == null) {
+                                        if (e == null) {
                                             value51 = 99999.0;
                                         } else {
                                             var halfCell=0.020833333333333332;
@@ -2405,16 +2405,16 @@ class Viewport extends Process implements hxbit.Serializable {
                                             cx23 = tracked22.cx;
                                             var value52: Float = cx23 + tracked22.xr;
                                             var e1Cx35: Float;
-                                            e1Cx35 = e1.cx;
-                                            var value53: Float = value52 - (e1Cx35 + e1.xr);
+                                            e1Cx35 = e.cx;
+                                            var value53: Float = value52 - (e1Cx35 + e.xr);
                                             var cy20: Float;
                                             cy20 = tracked22.cy;
                                             var value54: Float = cy20 + tracked22.yr;
                                             var value55: Float = value54 - halfCell * tracked22.hei;
                                             var e1Cy35: Float;
-                                            e1Cy35 = e1.cy;
-                                            var value56: Float = e1Cy35 + e1.yr;
-                                            var value57: Float = value56 - halfCell * e1.hei;
+                                            e1Cy35 = e.cy;
+                                            var value56: Float = e1Cy35 + e.yr;
+                                            var value57: Float = value56 - halfCell * e.hei;
                                             var deltaY=value55 - value57;value51=value53*value53+deltaY*deltaY;
                                         }
                                         value50 = Math.sqrt(value51);
@@ -2450,25 +2450,25 @@ class Viewport extends Process implements hxbit.Serializable {
                                     var tr3_rtLimit0:Null<Int> = null;
                                     var tr3_rtOwner0:Entity = tracked23;
                                     var tr3_var13: Bool;
-                                    if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                                    if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                                         if (tracked23._level == null) {
                                             tr3_var9 = null;
                                         } else {
                                             tr3_var9 = tracked23._level.map;
                                         }
-                                        var tr3_eCx: Int = e1.cx;
-                                        var tr3_eCy: Int = e1.cy;
+                                        var tr3_eCx: Int = e.cx;
+                                        var tr3_eCy: Int = e.cy;
                                         tr3_var13 = tr3_var9.hasColl(tr3_eCx, tr3_eCy);
                                     } else {
                                         tr3_var13 = false;
                                     }
                                     if (tr3_var13) {
-                                        tr3_var361_2 = tracked23.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked23.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                                        tr3_var361_2 = tracked23.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || tracked23.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                                     } else {
                                         var tr3_var95: Int = Std.int((tracked23.cx + tracked23.xr) * 24.0 / 24.0);
                                         var tr3_var106: Int = Std.int(((tracked23.cy + tracked23.yr) * 24.0 - tracked23.hei * 0.5) / 24.0);
-                                        var tr3_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                                        var tr3_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                                        var tr3_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                                        var tr3_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                                         if (tr3_rtLimit0 != null) {
                                             var tr3_var127: Int = tr3_var95;
                                             var tr3_var29: Int = tr3_var106;
@@ -2817,28 +2817,28 @@ class Viewport extends Process implements hxbit.Serializable {
                                     var newPoiX10: Float;
                                     newPoiX10 = newPoi.x;
                                     var e1Cx41: Float;
-                                    e1Cx41 = e1.cx;
-                                    newPoi.x = newPoiX10 + (e1Cx41 + e1.xr) * 24.0;
+                                    e1Cx41 = e.cx;
+                                    newPoi.x = newPoiX10 + (e1Cx41 + e.xr) * 24.0;
                                     var newPoiY10: Float;
                                     newPoiY10 = newPoi.y;
                                     var e1Cy41: Float;
-                                    e1Cy41 = e1.cy;
-                                    var value58: Float = (e1Cy41 + e1.yr) * 24.0;
-                                    newPoi.y = newPoiY10 + (value58 - e1.hei * 0.5 - 125.0);
+                                    e1Cy41 = e.cy;
+                                    var value58: Float = (e1Cy41 + e.yr) * 24.0;
+                                    newPoi.y = newPoiY10 + (value58 - e.hei * 0.5 - 125.0);
                                     nPois++;
                                 } else {
                                     var is11: Bool;
                                     is11 = Std.is(this.tracked, en.Hero);
                                     var flag12: Bool;
-                                    if (is11 && Std.is(e1, en.inter.npc.Collector)) {
+                                    if (is11 && Std.is(e, en.inter.npc.Collector)) {
                                         var tracked25: Entity;
                                         tracked25 = this.tracked;
                                         var value59: Float;
-                                        if (e1 == null) {
+                                        if (e == null) {
                                             value59 = 99999.0;
                                         } else {
                                             var value60: Float;
-                                            if (e1 == null) {
+                                            if (e == null) {
                                                 value60 = 99999.0;
                                             } else {
                                                 var halfCell=0.020833333333333332;
@@ -2846,16 +2846,16 @@ class Viewport extends Process implements hxbit.Serializable {
                                                 cx27 = tracked25.cx;
                                                 var value61: Float = cx27 + tracked25.xr;
                                                 var e1Cx43: Float;
-                                                e1Cx43 = e1.cx;
-                                                var value62: Float = value61 - (e1Cx43 + e1.xr);
+                                                e1Cx43 = e.cx;
+                                                var value62: Float = value61 - (e1Cx43 + e.xr);
                                                 var cy24: Float;
                                                 cy24 = tracked25.cy;
                                                 var value63: Float = cy24 + tracked25.yr;
                                                 var value64: Float = value63 - halfCell * tracked25.hei;
                                                 var e1Cy43: Float;
-                                                e1Cy43 = e1.cy;
-                                                var value65: Float = e1Cy43 + e1.yr;
-                                                var value66: Float = value65 - halfCell * e1.hei;
+                                                e1Cy43 = e.cy;
+                                                var value65: Float = e1Cy43 + e.yr;
+                                                var value66: Float = value65 - halfCell * e.hei;
                                                 var deltaY=value64 - value66;value60=value62*value62+deltaY*deltaY;
                                             }
                                             value59 = Math.sqrt(value60);
@@ -2868,28 +2868,28 @@ class Viewport extends Process implements hxbit.Serializable {
                                         var newPoiX11: Float;
                                         newPoiX11 = newPoi.x;
                                         var e1Cx45: Float;
-                                        e1Cx45 = e1.cx;
-                                        newPoi.x = newPoiX11 + (e1Cx45 + e1.xr) * 24.0;
+                                        e1Cx45 = e.cx;
+                                        newPoi.x = newPoiX11 + (e1Cx45 + e.xr) * 24.0;
                                         var newPoiY11: Float;
                                         newPoiY11 = newPoi.y;
                                         var e1Cy45: Float;
-                                        e1Cy45 = e1.cy;
-                                        var value67: Float = (e1Cy45 + e1.yr) * 24.0;
-                                        newPoi.y = newPoiY11 + (value67 - e1.hei * 0.5 - 100.0);
+                                        e1Cy45 = e.cy;
+                                        var value67: Float = (e1Cy45 + e.yr) * 24.0;
+                                        newPoi.y = newPoiY11 + (value67 - e.hei * 0.5 - 100.0);
                                         nPois++;
                                     } else {
                                         var is12: Bool;
-                                        is12 = Std.is(e1, en.inter.npc.Blacksmith);
+                                        is12 = Std.is(e, en.inter.npc.Blacksmith);
                                         var flag13: Bool;
                                         if (is12) {
                                             var tracked26: Entity;
                                             tracked26 = this.tracked;
                                             var value68: Float;
-                                            if (e1 == null) {
+                                            if (e == null) {
                                                 value68 = 99999.0;
                                             } else {
                                                 var value69: Float;
-                                                if (e1 == null) {
+                                                if (e == null) {
                                                     value69 = 99999.0;
                                                 } else {
                                                     var halfCell=0.020833333333333332;
@@ -2897,16 +2897,16 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     cx29 = tracked26.cx;
                                                     var value70: Float = cx29 + tracked26.xr;
                                                     var e1Cx47: Float;
-                                                    e1Cx47 = e1.cx;
-                                                    var value71: Float = value70 - (e1Cx47 + e1.xr);
+                                                    e1Cx47 = e.cx;
+                                                    var value71: Float = value70 - (e1Cx47 + e.xr);
                                                     var cy26: Float;
                                                     cy26 = tracked26.cy;
                                                     var value72: Float = cy26 + tracked26.yr;
                                                     var value73: Float = value72 - halfCell * tracked26.hei;
                                                     var e1Cy47: Float;
-                                                    e1Cy47 = e1.cy;
-                                                    var value74: Float = e1Cy47 + e1.yr;
-                                                    var value75: Float = value74 - halfCell * e1.hei;
+                                                    e1Cy47 = e.cy;
+                                                    var value74: Float = e1Cy47 + e.yr;
+                                                    var value75: Float = value74 - halfCell * e.hei;
                                                     var deltaY=value73 - value75;value69=value71*value71+deltaY*deltaY;
                                                 }
                                                 value68 = Math.sqrt(value69);
@@ -2919,30 +2919,30 @@ class Viewport extends Process implements hxbit.Serializable {
                                             var newPoiX12: Float;
                                             newPoiX12 = newPoi.x;
                                             var e1Cx49: Float;
-                                            e1Cx49 = e1.cx;
-                                            newPoi.x = newPoiX12 + (e1Cx49 + e1.xr) * 24.0;
+                                            e1Cx49 = e.cx;
+                                            newPoi.x = newPoiX12 + (e1Cx49 + e.xr) * 24.0;
                                             var newPoiY12: Float;
                                             newPoiY12 = newPoi.y;
                                             var e1Cy49: Float;
-                                            e1Cy49 = e1.cy;
-                                            var value76: Float = (e1Cy49 + e1.yr) * 24.0;
-                                            newPoi.y = newPoiY12 + (value76 - e1.hei * 0.5 - 125.0);
+                                            e1Cy49 = e.cy;
+                                            var value76: Float = (e1Cy49 + e.yr) * 24.0;
+                                            newPoi.y = newPoiY12 + (value76 - e.hei * 0.5 - 125.0);
                                             nPois++;
                                         } else {
                                             var is13: Bool;
-                                            is13 = Std.is(e1, en.FocusEntity);
+                                            is13 = Std.is(e, en.FocusEntity);
                                             var flag14: Bool;
                                             if (is13) {
                                                 var trackedCx: Int;
                                                 trackedCx = this.tracked.cx;
-                                                var value77: Float = trackedCx - (e1.cx : Int);
+                                                var value77: Float = trackedCx - (e.cx : Int);
                                                 flag14 = (value77 < 0.0 ? -value77 : value77) <= 10.0;
                                             } else {
                                                 flag14 = false;
                                             }
                                             if (flag14) {
                                                 var focusEntity: en.FocusEntity;
-                                                focusEntity = (cast e1 : en.FocusEntity);
+                                                focusEntity = (cast e : en.FocusEntity);
                                                 var tr4_var361_2: Bool;
                                                 if (focusEntity.isActive) {
                                                     if (!focusEntity.focusThroughCollision) {
@@ -2971,25 +2971,25 @@ class Viewport extends Process implements hxbit.Serializable {
                                                         var tr4_rtLimit0:Null<Int> = null;
                                                         var tr4_rtOwner0:Entity = tracked28;
                                                         var tr4_var13: Bool;
-                                                        if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                                                        if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                                                             if (tracked28._level == null) {
                                                                 tr4_var9 = null;
                                                             } else {
                                                                 tr4_var9 = tracked28._level.map;
                                                             }
-                                                            var tr4_eCx: Int = e1.cx;
-                                                            var tr4_eCy: Int = e1.cy;
+                                                            var tr4_eCx: Int = e.cx;
+                                                            var tr4_eCy: Int = e.cy;
                                                             tr4_var13 = tr4_var9.hasColl(tr4_eCx, tr4_eCy);
                                                         } else {
                                                             tr4_var13 = false;
                                                         }
                                                         if (tr4_var13) {
-                                                            tr4_var361_2 = tracked28.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || tracked28.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                                                            tr4_var361_2 = tracked28.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || tracked28.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                                                         } else {
                                                             var tr4_var95: Int = Std.int((tracked28.cx + tracked28.xr) * 24.0 / 24.0);
                                                             var tr4_var106: Int = Std.int(((tracked28.cy + tracked28.yr) * 24.0 - tracked28.hei * 0.5) / 24.0);
-                                                            var tr4_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                                                            var tr4_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                                                            var tr4_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                                                            var tr4_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                                                             if (tr4_rtLimit0 != null) {
                                                                 var tr4_var127: Int = tr4_var95;
                                                                 var tr4_var29: Int = tr4_var106;
@@ -3341,14 +3341,14 @@ class Viewport extends Process implements hxbit.Serializable {
                                                     var newPoiX13: Float;
                                                     newPoiX13 = newPoi.x;
                                                     var e1Cx56: Float;
-                                                    e1Cx56 = e1.cx;
-                                                    newPoi.x = newPoiX13 + (e1Cx56 + e1.xr) * 24.0;
+                                                    e1Cx56 = e.cx;
+                                                    newPoi.x = newPoiX13 + (e1Cx56 + e.xr) * 24.0;
                                                     var newPoiY13: Float;
                                                     newPoiY13 = newPoi.y;
                                                     var e1Cy55: Float;
-                                                    e1Cy55 = e1.cy;
-                                                    var value78: Float = e1Cy55 + e1.yr;
-                                                    newPoi.y = newPoiY13 + (value78 * 24.0 - e1.hei * 0.5);
+                                                    e1Cy55 = e.cy;
+                                                    var value78: Float = e1Cy55 + e.yr;
+                                                    newPoi.y = newPoiY13 + (value78 * 24.0 - e.hei * 0.5);
                                                     nPois++;
                                                 }
                                             }
@@ -3428,10 +3428,10 @@ class Viewport extends Process implements hxbit.Serializable {
                 combat5 = this.combat;
                 combat5.y = Viewport.damp(this.combat.y, this.ty, poiDampRate, this.tmod);
             }
-            var value84: Float = 0.4 * Main.ME.options.cameraCombatInfluence;
-            var txInfluence: Float = 1.0 - value84;
-            this.tx = this.tx * txInfluence + this.combat.x * value84;
-            this.ty = this.ty * txInfluence + this.combat.y * value84;
+            var combatInfluence: Float = 0.4 * Main.ME.options.cameraCombatInfluence;
+            var txInfluence: Float = 1.0 - combatInfluence;
+            this.tx = this.tx * txInfluence + this.combat.x * combatInfluence;
+            this.ty = this.ty * txInfluence + this.combat.y * combatInfluence;
         }
         var vpRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = this.level.map.viewportRect;
         var dynVpRect: { var xMax: Int; var xMin: Int; var yMax: Int; var yMin: Int; } = this.level.map.dynamicViewportRect;

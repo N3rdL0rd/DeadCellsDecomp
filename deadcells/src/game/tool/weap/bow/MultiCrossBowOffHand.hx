@@ -45,18 +45,18 @@ class MultiCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         var shouldRoot: Bool = cast(rootDuration, Float) > 0.0;
         var baseSpeed: Null<Float> = this.itemInf.props.speed;
         var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atk.onHit = function(rtLiftedArg: Entity, rtLiftedArg1: Entity): Void {
-            if (shouldRoot && atk.isSuccess() && Std.is(rtLiftedArg1, en.Mob) && rtLiftedArg1.life > 0) {
-                rootDuration *= rtLiftedArg1.getDiminishingFactor(32, 2, 5, null);
-                rtLiftedArg1.setAffectS(15, cast(rootDuration, Float));
-                var trueRootDuration: Float = rtLiftedArg1.getHighestAffectDurationS(15);
-                if (!rtLiftedArg1.cd._hasSetF(1524629504, rtLiftedArg1.cd.baseFps, false)) {
-                    this.owner._level.fx.groundRoot((rtLiftedArg1.cx + rtLiftedArg1.xr) * 24.0, (rtLiftedArg1.cy + rtLiftedArg1.yr) * 24.0 - rtLiftedArg1.hei * 0.5, 5211568, trueRootDuration);
+        atk.onHit = function(b: Entity, e: Entity): Void {
+            if (shouldRoot && atk.isSuccess() && Std.is(e, en.Mob) && e.life > 0) {
+                rootDuration *= e.getDiminishingFactor(32, 2, 5, null);
+                e.setAffectS(15, cast(rootDuration, Float));
+                var trueRootDuration: Float = e.getHighestAffectDurationS(15);
+                if (!e.cd._hasSetF(1524629504, e.cd.baseFps, false)) {
+                    this.owner._level.fx.groundRoot((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, 5211568, trueRootDuration);
                 }
                 var dpsValue: Float = Const.scaleHeroValueToTier(this.itemInf.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
-                rtLiftedArg1.setAffectS(102, trueRootDuration, dpsValue, null);
-                rtLiftedArg1.dx *= 0.5;
-                rtLiftedArg1.dy *= 0.5;
+                e.setAffectS(102, trueRootDuration, dpsValue, null);
+                e.dx *= 0.5;
+                e.dy *= 0.5;
             }
         };
         while (i < cast(n, Int) && super.consumeAmmo()) {

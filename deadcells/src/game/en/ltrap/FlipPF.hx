@@ -14,11 +14,11 @@ class FlipPF extends en.LevelTrap {
     @:s public var xRight: Int;
     @:s public var closed: Bool;
 
-    public function new(level_: pr.Level, cx: Int, cy: Int, width: Int) {
+    public function new(level: pr.Level, cx: Int, cy: Int, width: Int) {
         this.xLeft = cx;
         this.xRight = cx + width - 1;
         var posX: Int = cx + Std.int(width / 2);
-        super(level_, posX, cy);
+        super(level, posX, cy);
         this.xr = (width % 2 == 0 ? 0.0 : 0.5);
         this.yr = 0.5;
         this.closed = true;
@@ -124,16 +124,16 @@ class FlipPF extends en.LevelTrap {
         var m:LevelMap = this._level == null ? null : this._level.map;
         var c:Int = m.collisions[this.xLeft + x + this.cy * m.wid];
         var nc:Bool = !closed;
-        var c1:Int = nc ? c | 4 : c & -5;
-        c1 = c1 | 32;
-        c1 = c1 & -9;
-        c1 = closed ? c1 | 2 : c1 & -3;
+        var c2:Int = nc ? c | 4 : c & -5;
+        c2 = c2 | 32;
+        c2 = c2 & -9;
+        c2 = closed ? c2 | 2 : c2 & -3;
         if (closed) {
-            c1 = c1 | 1;
-            c = c1;
+            c2 = c2 | 1;
+            c = c2;
         } else {
-            c1 = c1 & -2;
-            c = c1;
+            c2 = c2 & -2;
+            c = c2;
         }
         var m2:LevelMap = this._level == null ? null : this._level.map;
         m2.collisions[this.xLeft + x + this.cy * m2.wid] = c;

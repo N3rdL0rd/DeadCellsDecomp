@@ -67,7 +67,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
             var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
             var rad: ((Float) -> Float) = MLib.toRad;
-            var rtParticlePow = Math.pow;
+            var pow = Math.pow;
             var mod: ((Float, Float) -> Float) = MLib.sMod;
             var min: ((Float, Float) -> Float) = MLib.fmin;
             var max: ((Float, Float) -> Float) = MLib.fmax;
@@ -111,42 +111,42 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
             var p: HParticle = fx.allocDisk(x, y, radius, colorDisc, null);
             p.a = 0.5;
             p.set_lifeS(0.15);
-            var rtParticleValue58: HParticle = fx.allocRadius(x, y, radius - 10.0, colorDisc, null);
-            rtParticleValue58.a = 0.5;
-            rtParticleValue58.ds = 0.5;
-            rtParticleValue58.dsFrict = 0.6;
-            rtParticleValue58.set_lifeS(0.1);
+            var p2: HParticle = fx.allocRadius(x, y, radius - 10.0, colorDisc, null);
+            p2.a = 0.5;
+            p2.ds = 0.5;
+            p2.dsFrict = 0.6;
+            p2.set_lifeS(0.1);
             var n: Int = 30;
             for (i in 0...n) {
                 var a: Float = 6.28 * i / n + rnd(0.0, 0.2, true);
-                var radius1: Float = radius + rnd(0.0, 10.0, true);
-                var px: Float = x + Math.cos(a) * radius1;
-                var py: Float = y + Math.sin(a) * radius1;
-                var rtParticleValue71: HParticle = fx.allocBg(fxDotWhite, px, py, (null : { var __alloc: Int; }));
-                rtParticleValue71.colorize(((irnd(0, 1) == 0 ? colorParticles1 : colorParticles2)));
-                rtParticleValue71.alphaFlicker = 0.5;
-                rtParticleValue71.gx = rnd(0.0, 0.05, true);
-                rtParticleValue71.gy = -rnd(0.0, 0.1);
-                rtParticleValue71.frictX = rtParticleValue71.frictY = rnd(0.9, 0.96);
-                rtParticleValue71.set_lifeS(rnd(1.5, 3.0));
+                var radius: Float = radius + rnd(0.0, 10.0, true);
+                var px: Float = x + Math.cos(a) * radius;
+                var py: Float = y + Math.sin(a) * radius;
+                var p: HParticle = fx.allocBg(fxDotWhite, px, py, (null : { var __alloc: Int; }));
+                p.colorize(((irnd(0, 1) == 0 ? colorParticles1 : colorParticles2)));
+                p.alphaFlicker = 0.5;
+                p.gx = rnd(0.0, 0.05, true);
+                p.gy = -rnd(0.0, 0.1);
+                p.frictX = p.frictY = rnd(0.9, 0.96);
+                p.set_lifeS(rnd(1.5, 3.0));
                 var rnd2: Float = rnd(0.1, 0.3);
-                var pFps: Float = rtParticleValue71.fps;
+                var pFps: Float = p.fps;
                 var value: Float = rnd2 * pFps;
-                rtParticleValue71.delayF = value;
+                p.delayF = value;
             }
-            var rtParticleValue85: Int = 45;
-            for (i in 0...rtParticleValue85) {
-                var rtParticleValue87: Float = 6.28 * i / rtParticleValue85 + rnd(0.0, 0.2, true);
-                var radius2: Float = radius + rnd(0.0, 5.0, true);
-                var rtParticleValue89: Float = x + Math.cos(rtParticleValue87) * radius2;
-                var rtParticleValue90: Float = y + Math.sin(rtParticleValue87) * radius2;
-                var rtParticleValue91: HParticle = fx.allocBg(fxLightning, rtParticleValue89, rtParticleValue90, (null : { var __alloc: Int; }));
-                rtParticleValue91.colorize(((irnd(0, 1) == 0 ? colorParticles1 : colorParticles2)));
-                rtParticleValue91.scaleX = rtParticleValue91.scaleY = rnd(0.75, 1.25);
-                rtParticleValue91.alphaFlicker = 0.5;
-                rtParticleValue91.scaleMul = rnd(0.93, 0.96);
-                rtParticleValue91.rotation = rtParticleValue87 + 1.57 + rnd(0.0, 0.1, true);
-                rtParticleValue91.set_lifeS(rnd(0.8, 1.2));
+            var n2: Int = 45;
+            for (i in 0...n2) {
+                var a: Float = 6.28 * i / n2 + rnd(0.0, 0.2, true);
+                var radius: Float = radius + rnd(0.0, 5.0, true);
+                var px: Float = x + Math.cos(a) * radius;
+                var py: Float = y + Math.sin(a) * radius;
+                var p: HParticle = fx.allocBg(fxLightning, px, py, (null : { var __alloc: Int; }));
+                p.colorize(((irnd(0, 1) == 0 ? colorParticles1 : colorParticles2)));
+                p.scaleX = p.scaleY = rnd(0.75, 1.25);
+                p.alphaFlicker = 0.5;
+                p.scaleMul = rnd(0.93, 0.96);
+                p.rotation = a + 1.57 + rnd(0.0, 0.1, true);
+                p.set_lifeS(rnd(0.8, 1.2));
             }
             this.smallSoul.setActive(true);
             var cd2: tool.Cooldown = this.cd;
@@ -172,12 +172,12 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         var v: Int;
         for (l in e.loots) {
             switch ((l : LootType)) {
-                case MoneyGold(enumParam486):
-                    v = enumParam486;
-                    e.addMoneyToLoot(enumParam486, true);
-                case MoneyGem(enumParam487):
-                    v = enumParam487;
-                    e.addMoneyToLoot(enumParam487, false);
+                case MoneyGold(v2):
+                    v = v2;
+                    e.addMoneyToLoot(v2, true);
+                case MoneyGem(v2):
+                    v = v2;
+                    e.addMoneyToLoot(v2, false);
                 case GenericCell, GenericCellBonus:
                     e.addToLoot(l);
                 case Blueprint(_):
@@ -210,7 +210,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
         var randRange: ((Float, Float, (Void -> Float)) -> Float) = MLib.frandRange;
         var rand: ((Null<Int>, (Void -> Float)) -> Int) = MLib.rand;
         var rad: ((Float) -> Float) = MLib.toRad;
-        var rtParticlePow = Math.pow;
+        var pow = Math.pow;
         var mod: ((Float, Float) -> Float) = MLib.sMod;
         var min: ((Float, Float) -> Float) = MLib.fmin;
         var max: ((Float, Float) -> Float) = MLib.fmax;

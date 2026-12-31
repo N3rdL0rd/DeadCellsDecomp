@@ -10,8 +10,8 @@ class Cavern extends level.LevelStruct {
     public var branches: Array<String>;
     public var endNode: RoomNode;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -77,24 +77,24 @@ class Cavern extends level.LevelStruct {
         if (t != null) {
             super.createNode("Combat", null, 63, null).addBefore(t, null);
         }
-        var dh1: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
-        for (i2 in 0...dh1.elementsCount) {
-            if (!dh1.all[i2].out) {
-                var item3: RoomNode = dh1.all[i2].item;
+        var dh2: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
+        for (i2 in 0...dh2.elementsCount) {
+            if (!dh2.all[i2].out) {
+                var item3: RoomNode = dh2.all[i2].item;
                 flag2 = !(!item3.isInZBranch() && item3.parent != null && item3.isParentOf(self.endNode, null));
             } else {
                 flag2 = false;
             }
             if (flag2) {
-                dh1.all[i2].out = true;
+                dh2.all[i2].out = true;
             }
         }
-        dh1.score(function(element1) return element1.calcDistanceCond((var0) -> var0.group == 63, true) * 2);
-        dh1.score(function(element2) {
+        dh2.score(function(element1) return element1.calcDistanceCond((var0) -> var0.group == 63, true) * 2);
+        dh2.score(function(element2) {
             element2;
             return self.rng.rand();
         });
-        t = dh1.getBest();
+        t = dh2.getBest();
         if (t != null) {
             super.createNode("Combat", null, 63, null).addBefore(t, null);
         }
@@ -102,24 +102,24 @@ class Cavern extends level.LevelStruct {
         var n: Int = 2 + this.rng.random(2);
         while (i < n) {
             i++;
-            var dh11: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
-            for (i3 in 0...dh11.elementsCount) {
-                if (!dh11.all[i3].out) {
-                    var item4: RoomNode = dh11.all[i3].item;
+            var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast this.all : Array<RoomNode>));
+            for (i3 in 0...dh.elementsCount) {
+                if (!dh.all[i3].out) {
+                    var item4: RoomNode = dh.all[i3].item;
                     flag3 = !(!item4.isInZBranch() && item4.parent != null && !item4.isParentOf(self.endNode, null));
                 } else {
                     flag3 = false;
                 }
                 if (flag3) {
-                    dh11.all[i3].out = true;
+                    dh.all[i3].out = true;
                 }
             }
-            dh11.score(function(element1) return element1.calcDistanceCond((var0) -> var0.group == 63, true) * 2);
-            dh11.score(function(element2) {
+            dh.score(function(element1) return element1.calcDistanceCond((var0) -> var0.group == 63, true) * 2);
+            dh.score(function(element2) {
                 element2;
                 return self.rng.rand();
             });
-            t = dh11.getBest();
+            t = dh.getBest();
             if (t != null) {
                 super.createNode("Combat", null, 63, null).addBefore(t, null);
             }
@@ -196,7 +196,7 @@ class Cavern extends level.LevelStruct {
         }
         var dr: RoomNode = this.rng.arraySplice(cast targets);
         var dh: tool.DecisionHelper<RoomNode> = new tool.DecisionHelper<RoomNode>((cast targets : Array<RoomNode>));
-        dh.score(function(element) return dr.calcDistanceCond((var1) -> var1 == element, true));
+        dh.score(function(r) return dr.calcDistanceCond((var1) -> var1 == r, true));
         var kr: RoomNode = dh.getBest();
         var r: RoomNode;
         if (kr != null && dr != null) {

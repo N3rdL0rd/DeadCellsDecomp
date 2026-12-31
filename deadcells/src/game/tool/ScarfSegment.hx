@@ -81,9 +81,9 @@ class ScarfManager {
         }
     }
 
-    public function push(pow_: Float, forRigid: Bool = false): Void {
+    public function push(pow: Float, forRigid: Bool = false): Void {
         for (e in this.scarfs) {
-            e.push(pow_);
+            e.push(pow);
         }
     }
 
@@ -131,11 +131,11 @@ class Scarf {
         }
         this.segs = ([] : Array<tool.Cooldown.ScarfSegment>);
         for (i in 0...this.infos.count) {
-            var scarfSegment: tool.Cooldown.ScarfSegment = new tool.Cooldown.ScarfSegment(this.manager, this, (i > 0 ? this.segs[this.segs.length - 1] : null), i / (this.infos.count - 1), this.infos);
+            var s: tool.Cooldown.ScarfSegment = new tool.Cooldown.ScarfSegment(this.manager, this, (i > 0 ? this.segs[this.segs.length - 1] : null), i / (this.infos.count - 1), this.infos);
             if (this.linkedScarf != null) {
-                scarfSegment.linkedSeg = this.linkedScarf.segs[i];
+                s.linkedSeg = this.linkedScarf.segs[i];
             }
-            this.segs.push(scarfSegment);
+            this.segs.push(s);
         }
     }
 
@@ -176,12 +176,12 @@ class Scarf {
         }
     }
 
-    public function push(pow_: Float, forRigid: Bool = false): Void {
+    public function push(pow: Float, forRigid: Bool = false): Void {
         if (this.isRigidScarf && !forRigid) {
             return;
         }
         for (e in this.segs) {
-            e.push(pow_);
+            e.push(pow);
         }
     }
 

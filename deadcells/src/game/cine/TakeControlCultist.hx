@@ -15,7 +15,7 @@ class TakeControlCultist extends GameCinematic {
     public function new(hero: en.Hero, hom: en.Homunculus, deadCultist: en.inter.DeadCultist, onEnd: (Void -> Void)) {
         super();
         this.hero = hero;
-        var level_: pr.Level = hero._level;
+        var level: pr.Level = hero._level;
         this.blackScreen = new h2d.Bitmap(h2d.Tile.fromColor(0, 1, 1, cast 1, null), null);
         var blackScreen2: h2d.Bitmap = this.blackScreen;
         var customStageWidth: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
@@ -35,23 +35,23 @@ class TakeControlCultist extends GameCinematic {
         var info: { var cx: Int; var cy: Int; };
         deadCultist.visible = false;
         var p: { var cx: Int; var cy: Int; } = { cx: deadCultist.cx, cy: deadCultist.cy };
-        var map2: LevelMap = level_.map;
+        var map2: LevelMap = level.map;
         var pCx: Int = p.cx;
         var pCy: Int = p.cy;
         if (map2.hasColl(pCx, pCy)) {
-            var map3: LevelMap = level_.map;
+            var map3: LevelMap = level.map;
             var pCx2: Int = p.cx;
             var n3: Int = p.cy - 1;
             if (!(map3.hasColl(pCx2, n3))) {
                 p = { cx: p.cx, cy: p.cy - 1 };
             } else {
-                map4 = level_.map;
+                map4 = level.map;
                 n = p.cx - 1;
                 pCy2 = p.cy;
                 if (!(map4.hasColl(n, pCy2))) {
                     p = { cx: p.cx - 1, cy: p.cy };
                 } else {
-                    map5 = level_.map;
+                    map5 = level.map;
                     n2 = p.cx + 1;
                     pCy3 = p.cy;
                     if (!(map5.hasColl(n2, pCy3))) {
@@ -96,7 +96,7 @@ class TakeControlCultist extends GameCinematic {
         _tween.end(() -> this.cm.signal("fadeToBlack"));
     }, 0, null);
         this.cm.__add(function(): Void {
-        var audioTmp = level_.lAudio;
+        var audioTmp = level.lAudio;
         var loaderTmp = hxd.Res.get_loader();
         audioTmp.playEvent((cast loaderTmp.loadCache("sfx/cine/intro_slime_penetration.wav", hxd.res.Sound) : hxd.res.Sound), 1.0, 1.0, null);
     }, 0, null);

@@ -212,22 +212,22 @@ class PrisonRoof extends BiomeDisp {
             flag2 = false;
         }
         if (flag2) {
-            var n2: Int = z.xmax - z.xmin - 1;
-            if(n2==0) n2=1;
-            var value2: Float = (z.xmax - z.xmin) * 24 / (n2 + 1);
-            var value3: Float = (z.ymax - z.ymin) * 24 / (n2 + 1);
+            var n: Int = z.xmax - z.xmin - 1;
+            if(n==0) n=1;
+            var dx: Float = (z.xmax - z.xmin) * 24 / (n + 1);
+            var dy: Float = (z.ymax - z.ymin) * 24 / (n + 1);
             var list: Array<Int> = ([] : Array<Int>);
-            for (i1 in 0...n2) {
+            for (i in 0...n) {
                 var rng6: Rand = this.rng;
                 var seed3: Float = rng6.seed;
                 var seed6: Float = (seed3 * 16807.0) % 2147483647.0;
                 rng6.seed = seed6;
-                list.push(Std.int((i1 + 1) * value3 + ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 * 24.0));
+                list.push(Std.int((i + 1) * dy + ((Std.int(seed6) & 1073741823) : Int) % 10007 / 10007.0 * 24.0));
             }
             var heights: Array<Int> = list;
             Lib.shuffleArray((cast heights : Array<Dynamic>), this.rng.random);
-            for (i1 in 0...n2) {
-                var px: Int = Std.int(z.xmin * 24 + value2 * (i1 + 1));
+            for (i in 0...n) {
+                var px: Int = Std.int(z.xmin * 24 + dx * (i + 1));
                 this.addSuspendedCage(px, z.ymin * 24, cast(heights.pop(), Int));
             }
         }
@@ -246,9 +246,9 @@ class PrisonRoof extends BiomeDisp {
                 var n3: Int = z.xmax - z.xmin;
                 var seed8: Float = (rng8.seed * 16807.0) % 2147483647.0;
                 rng8.seed = seed8;
-                var n4: Int = z.xmin + ((Std.int(seed8) & 1073741823) : Int) % n3;
-                if (this.isTransparent(n4, z.ymax - 7, 3, 7, null) && !super.hasObjectNear("flag", n4, z.ymax, 10.0)) {
-                    super.addObject("smallFlag", n4, z.ymax);
+                var cx: Int = z.xmin + ((Std.int(seed8) & 1073741823) : Int) % n3;
+                if (this.isTransparent(cx, z.ymax - 7, 3, 7, null) && !super.hasObjectNear("flag", cx, z.ymax, 10.0)) {
+                    super.addObject("smallFlag", cx, z.ymax);
                     var get2: SpriteLib = Assets.lib.get("atlas/flag.atlas");
                     var sbFlags: HSpriteBatch = this.sbFlags;
                     if (sbFlags.tile.isDisposed() && get2.pages.length == 1) {
@@ -261,7 +261,7 @@ class PrisonRoof extends BiomeDisp {
                     bePivot.usingFactor = true;
                     bePivot.isUndefined = false;
                     be.updateTile();
-                    be.x = n4 * 24;
+                    be.x = cx * 24;
                     be.y = z.ymax * 24 - be.frameData.realHei;
                     if (be._animManager == null) {
                         be._animManager = new AnimManager(be);
@@ -357,26 +357,26 @@ class PrisonRoof extends BiomeDisp {
         } else {
             if (z.xmax - z.xmin >= 3 && z.ymax - z.ymin >= 5) {
                 var nw: Int = Std.int((z.xmax - z.xmin + 2) / 5.0);
-                var n7: Int = z.xmin + Std.int((z.xmax - z.xmin - nw * 5) * 0.5 + 1.0);
+                var sx: Int = z.xmin + Std.int((z.xmax - z.xmin - nw * 5) * 0.5 + 1.0);
                 if (z.ymax - z.ymin >= 7) {
                     var nh = Std.int((z.ymax - z.ymin + 1) / 8.0);
-                    var n8: Int = z.ymin + Std.int((z.ymax - z.ymin - 1 - nh * 8) * 0.5 + 1.0);
+                    var sy: Int = z.ymin + Std.int((z.ymax - z.ymin - 1 - nh * 8) * 0.5 + 1.0);
                     for (x in 0...nw) {
                         for (y in 0...nh) {
-                            super.addTile(this.groupBackWallProps, "windowRoof", n7 + x * 5, n8 + y * 8, 0.0, 0.0, 0.0, 0.0, 262160, 262144, null, null, null, null);
+                            super.addTile(this.groupBackWallProps, "windowRoof", sx + x * 5, sy + y * 8, 0.0, 0.0, 0.0, 0.0, 262160, 262144, null, null, null, null);
                         }
                     }
                 } else {
                     var nh = Std.int((z.ymax - z.ymin + 1) / 6.0);
-                    var n9: Int = z.ymin + Std.int((z.ymax - z.ymin - 1 - nh * 6) * 0.5 + 1.0);
+                    var sy: Int = z.ymin + Std.int((z.ymax - z.ymin - 1 - nh * 6) * 0.5 + 1.0);
                     for (x in 0...nw) {
                         for (y in 0...nh) {
-                            var t: h2d.Tile = super.addTile(this.groupBackWallProps, "windowRoofSmall", n7 + x * 5, n9 + y * 6, 0.0, 0.0, 0.0, 0.0, 262160, 262144, null, null, null, null);
+                            var t: h2d.Tile = super.addTile(this.groupBackWallProps, "windowRoofSmall", sx + x * 5, sy + y * 6, 0.0, 0.0, 0.0, 0.0, 262160, 262144, null, null, null, null);
                             if (t != null && z.hasGround) {
-                                var value4: Float = n7 + x * 5 + 3.5;
-                                var lightY: Int = n9 + y * 6 + 2;
-                                if (z.xmax >= value4) {
-                                    super.addTorch(value4 * 24.0, lightY * 24, null);
+                                var lightX: Float = sx + x * 5 + 3.5;
+                                var lightY: Int = sy + y * 6 + 2;
+                                if (z.xmax >= lightX) {
+                                    super.addTorch(lightX * 24.0, lightY * 24, null);
                                 }
                             }
                         }
@@ -543,12 +543,12 @@ class PrisonRoof extends BiomeDisp {
         if (this.isCorrupt()) {
             var rpX:Null<Float> = null; var rpY:Null<Float> = null;
             var str: String = "bg/" + "cloudTopC";
-            var tiles1: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+            var tiles2: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
             for (item in (str == null ? atlas.currentGroup : atlas.groups.get(str)).anim) {
-                tiles1.push(atlas.getTile(str, item, rpX, rpY, null));
+                tiles2.push(atlas.getTile(str, item, rpX, rpY, null));
             }
             var pC: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.25, 0.2);
-            pC.hfill(tiles1, 0.0, null, null, null, this.rng.random, null);
+            pC.hfill(tiles2, 0.0, null, null, null, this.rng.random, null);
             var rpX:Null<Float> = null; var rpY:Null<Float> = null;
             var str2: String = "bg/" + "cloudTopB";
             var tiles = ([] : Array<h2d.Tile>);
@@ -577,32 +577,32 @@ class PrisonRoof extends BiomeDisp {
         }
         p2.hfill(tiles2, horizonT3, null, null, null, this.rng.random, null);
         if (this.level.map.infos.group != 1) {
-            var p1: ParallaxBatch = super.createParallaxBatch(t, Const.DP_BACKGROUND);
-            p1.hasRotationScale = true;
-            p1.blendMode = h2d.BlendMode.None;
-            super.applyLayerConf(p1, "BackgroundFar");
-            var l: ParallaxLayer = p1.createLayer(0, 0.0, scrollY);
+            var p: ParallaxBatch = super.createParallaxBatch(t, Const.DP_BACKGROUND);
+            p.hasRotationScale = true;
+            p.blendMode = h2d.BlendMode.None;
+            super.applyLayerConf(p, "BackgroundFar");
+            var l: ParallaxLayer = p.createLayer(0, 0.0, scrollY);
             var rpKey110 = "bg/" + "water";
             var e: ParallaxElement = l.alloc(atlas.getTile(rpKey110, 0));
             var lmapBounds5: h2d.col.Bounds = this.lmap.bounds;
             var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
             e.scaleTo(lmapBounds5.xMax - lmapBounds5.xMin, lmapBounds3.yMax - lmapBounds3.yMin);
             e.setPosition(0.0, horizonT3);
-            var l = p1.createLayer(2, 0.06, scrollY);
+            var l = p.createLayer(2, 0.06, scrollY);
             var str5: String = "bg/" + "horizonB";
             var tiles3: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
             for (item2 in (str5 == null ? atlas.currentGroup : atlas.groups.get(str5)).anim) {
                 tiles3.push(atlas.getTile(str5, item2, 0.0, 1.0, null));
             }
             l.hfill(tiles3, horizonT3, null, null, null, this.rng.random, null);
-            var l = p1.createLayer(3, 0.065, scrollY);
+            var l = p.createLayer(3, 0.065, scrollY);
             var str6: String = "bg/" + "horizonA";
             var tiles4: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
             for (item2 in (str6 == null ? atlas.currentGroup : atlas.groups.get(str6)).anim) {
                 tiles4.push(atlas.getTile(str6, item2, 0.0, 1.0, null));
             }
             l.hfill(tiles4, horizonT3, null, null, null, this.rng.random, null);
-            var l = p1.createLayer(5, 0.1, scrollY);
+            var l = p.createLayer(5, 0.1, scrollY);
         var rpRock = "bg/" + "rock_d";
             var tl: h2d.Tile = atlas.getTile(rpRock, 0, 0.0, 1.0, null);
             tl.dy += 60;
@@ -613,7 +613,7 @@ class PrisonRoof extends BiomeDisp {
             el.setPosition(0.0, horizonT3);
             var lmapBounds6: h2d.col.Bounds = this.lmap.bounds;
             er.setPosition(lmapBounds6.xMax - lmapBounds6.xMin, horizonT3);
-            var l = p1.createLayer(6, 0.12, scrollY);
+            var l = p.createLayer(6, 0.12, scrollY);
             var tl = atlas.getTile("bg/" + "rock_c", 0, 0.0, 1.0, null);
             tl.dy += 60;
             var tr = tl.clone();
@@ -623,7 +623,7 @@ class PrisonRoof extends BiomeDisp {
             el.setPosition(0.0, horizonT3);
             var lmapBounds7: h2d.col.Bounds = this.lmap.bounds;
             er.setPosition(lmapBounds7.xMax - lmapBounds7.xMin, horizonT3);
-            var l = p1.createLayer(7, 0.14, scrollY);
+            var l = p.createLayer(7, 0.14, scrollY);
             var tl = atlas.getTile("bg/" + "rock_b", 0, 0.0, 1.0, null);
             tl.dy += 60;
             var tr = tl.clone();
@@ -633,7 +633,7 @@ class PrisonRoof extends BiomeDisp {
             el.setPosition(0.0, horizonT3);
             var lmapBounds8: h2d.col.Bounds = this.lmap.bounds;
             er.setPosition(lmapBounds8.xMax - lmapBounds8.xMin, horizonT3);
-            var l = p1.createLayer(8, 0.16, scrollY);
+            var l = p.createLayer(8, 0.16, scrollY);
             var tl = atlas.getTile("bg/" + "rock_a", 0, 0.0, 1.0, null);
             tl.dy += 60;
             var tr = tl.clone();
@@ -708,52 +708,52 @@ class PrisonRoof extends BiomeDisp {
         p2Color3.w = cloudColor4.w;
         this.cloudGroups.push(p2);
         p2.hfill(tiles, horizonT3, null, null, null, this.rng.random, null);
-        var e1: h2d.Bitmap;
+        var e: h2d.Bitmap;
         var vwid2: Float;
         if (this.isCorrupt()) {
             var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
             var rpKey247 = "bg/" + "linearGradientAlpha";
-            var e1 = new h2d.Bitmap(atlas.getTile(rpKey247, 0), p);
-            e1.y = -1.0;
+            var e = new h2d.Bitmap(atlas.getTile(rpKey247, 0), p);
+            e.y = -1.0;
         {
             var vwid2 = p.vwid;
             var pBounds3: h2d.col.Bounds = p.bounds;
-            e1.scaleX = ((pBounds3.xMax - pBounds3.xMin - vwid2) * p.scrollX + vwid2) / e1.tile.width;
+            e.scaleX = ((pBounds3.xMax - pBounds3.xMin - vwid2) * p.scrollX + vwid2) / e.tile.width;
         }
         {
             var vwid2 = p.vhei;
             var pBounds4: h2d.col.Bounds = p.bounds;
-            e1.scaleY = ((pBounds4.yMax - pBounds4.yMin - vwid2) * p.scrollY + vwid2) / e1.tile.height;
+            e.scaleY = ((pBounds4.yMax - pBounds4.yMin - vwid2) * p.scrollY + vwid2) / e.tile.height;
         }
-            e1.scaleY *= 0.4;
-            var e1Color: h3d.Vector = e1.color;
+            e.scaleY *= 0.4;
+            var e1Color: h3d.Vector = e.color;
             e1Color.x = 0.06666666666666667;
             e1Color.y = 0.12549019607843137;
             e1Color.z = 0.23137254901960785;
             e1Color.w = 1.0;
-            e1.alpha = 0.65;
+            e.alpha = 0.65;
         } else {
             var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
             var rpKey268 = "bg/" + "linearGradientAlpha";
-            var e1 = new h2d.Bitmap(atlas.getTile(rpKey268, 0), p);
-            e1.y = -1.0;
+            var e = new h2d.Bitmap(atlas.getTile(rpKey268, 0), p);
+            e.y = -1.0;
         {
             var vwid2 = p.vwid;
             var pBounds5: h2d.col.Bounds = p.bounds;
-            e1.scaleX = ((pBounds5.xMax - pBounds5.xMin - vwid2) * p.scrollX + vwid2) / e1.tile.width;
+            e.scaleX = ((pBounds5.xMax - pBounds5.xMin - vwid2) * p.scrollX + vwid2) / e.tile.width;
         }
         {
             var vwid2 = p.vhei;
             var pBounds6: h2d.col.Bounds = p.bounds;
-            e1.scaleY = ((pBounds6.yMax - pBounds6.yMin - vwid2) * p.scrollY + vwid2) / e1.tile.height;
+            e.scaleY = ((pBounds6.yMax - pBounds6.yMin - vwid2) * p.scrollY + vwid2) / e.tile.height;
         }
-            e1.scaleY *= 0.33;
-            var e1Color2: h3d.Vector = e1.color;
+            e.scaleY *= 0.33;
+            var e1Color2: h3d.Vector = e.color;
             e1Color2.x = 0.7843137254901961;
             e1Color2.y = 0.00784313725490196;
             e1Color2.z = 0.15294117647058825;
             e1Color2.w = 1.0;
-            e1.alpha = 0.5;
+            e.alpha = 0.5;
         }
         var p2 = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.6, 0.6);
         p2.blendMode = h2d.BlendMode.None;
@@ -834,8 +834,8 @@ class PrisonRoof extends BiomeDisp {
                 var n: Int = (plat.cy - (Std.int(cast 8) >> 1)) * 24;
                 var topTile: h2d.Tile = topTiles[0];
                 var y = n + topTile.height;
-                p2.hfill(topTiles, y, (xmin : Float), (xmax : Float), null, this.rng.random, (function(value: Float, __a1: Float, __a2: Int): Void {
-                    p2.vfill(cast botTiles, value, __a1, null, null, this.rng.random, null);
+                p2.hfill(topTiles, y, (xmin : Float), (xmax : Float), null, this.rng.random, (function(x: Float, y: Float, ti: Int): Void {
+                    p2.vfill(cast botTiles, x, y, null, null, this.rng.random, null);
                 }));
         }
         var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
@@ -847,37 +847,37 @@ class PrisonRoof extends BiomeDisp {
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);
-        var e11: h2d.Bitmap;
+        var e2: h2d.Bitmap;
         if (this.isCorrupt()) {
-            var e11 = new h2d.Bitmap(t, p);
+            var e2 = new h2d.Bitmap(t, p);
             var pVwid: Float = p.vwid;
             var pBounds8: h2d.col.Bounds = p.bounds;
-            e11.scaleX = ((pBounds8.xMax - pBounds8.xMin - pVwid) * p.scrollX + pVwid) / e11.tile.width;
+            e2.scaleX = ((pBounds8.xMax - pBounds8.xMin - pVwid) * p.scrollX + pVwid) / e2.tile.width;
             var pVhei: Float = p.vhei;
             var pBounds9: h2d.col.Bounds = p.bounds;
-            e11.scaleY = ((pBounds9.yMax - pBounds9.yMin - pVhei) * p.scrollY + pVhei) / e11.tile.height;
-            e11.scaleY *= 0.45;
-            var e11Color: h3d.Vector = e11.color;
+            e2.scaleY = ((pBounds9.yMax - pBounds9.yMin - pVhei) * p.scrollY + pVhei) / e2.tile.height;
+            e2.scaleY *= 0.45;
+            var e11Color: h3d.Vector = e2.color;
             e11Color.x = 0.6901960784313725;
             e11Color.y = 0.16862745098039217;
             e11Color.z = 0.8;
             e11Color.w = 1.0;
-            e11.alpha = 0.3;
+            e2.alpha = 0.3;
         } else {
-            var e11 = new h2d.Bitmap(t, p);
+            var e2 = new h2d.Bitmap(t, p);
             var pVwid2: Float = p.vwid;
             var pBounds10: h2d.col.Bounds = p.bounds;
-            e11.scaleX = ((pBounds10.xMax - pBounds10.xMin - pVwid2) * p.scrollX + pVwid2) / e11.tile.width;
+            e2.scaleX = ((pBounds10.xMax - pBounds10.xMin - pVwid2) * p.scrollX + pVwid2) / e2.tile.width;
             var pVhei2: Float = p.vhei;
             var pBounds11: h2d.col.Bounds = p.bounds;
-            e11.scaleY = ((pBounds11.yMax - pBounds11.yMin - pVhei2) * p.scrollY + pVhei2) / e11.tile.height;
-            e11.scaleY *= 0.33;
-            var e11Color2: h3d.Vector = e11.color;
+            e2.scaleY = ((pBounds11.yMax - pBounds11.yMin - pVhei2) * p.scrollY + pVhei2) / e2.tile.height;
+            e2.scaleY *= 0.33;
+            var e11Color2: h3d.Vector = e2.color;
             e11Color2.x = 0.0;
             e11Color2.y = 0.011764705882352941;
             e11Color2.z = 0.43137254901960786;
             e11Color2.w = 1.0;
-            e11.alpha = 0.66;
+            e2.alpha = 0.66;
         }
     }
 
@@ -900,12 +900,12 @@ class PrisonRoof extends BiomeDisp {
         Lib.shuffleArray((cast indices : Array<Dynamic>), this.rng.random);
         var spaces: Array<Float> = ([] : Array<Float>);
         var totalSpace: Float = totalWid - totalTiles;
-        var n: Int = indices.length + 1;
-        var mean: Float = totalSpace / n;
+        var nspaces: Int = indices.length + 1;
+        var mean: Float = totalSpace / nspaces;
         var std: Float = mean * 0.25;
         var t: Float = 0.0;
         i = 0;
-        while (i < n) {
+        while (i < nspaces) {
             i++;
             var rng2: Rand = this.rng;
             var flag: Null<Bool> = true;
@@ -924,12 +924,12 @@ class PrisonRoof extends BiomeDisp {
             } else {
                 n2 = 1;
             }
-            var v1: Float = mean + value * std * n2;
-            spaces.push(v1);
-            t += v1;
+            var v: Float = mean + value * std * n2;
+            spaces.push(v);
+            t += v;
         }
         var scale: Float = t / totalSpace;
-        for (i in 0...n) {
+        for (i in 0...nspaces) {
             spaces[i] = spaces[i] * scale;
         }
         var px: Float = 0.0;

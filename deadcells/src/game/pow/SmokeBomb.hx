@@ -186,8 +186,8 @@ class SmokeBomb extends Power {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var owner6: Entity = this.owner;
             var item4: tool.InventItem = this.item;
             var itemData2: Rows.ItemRow2;
@@ -238,8 +238,8 @@ class SmokeBomb extends Power {
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner6, item4, itemData2.props.power);
             a.addTag(14);
             var flag: Bool;
-            if (e1.life > 0 && !e1.destroyed) {
-                if (e1.useRectHitbox) {
+            if (e2.life > 0 && !e2.destroyed) {
+                if (e2.useRectHitbox) {
                     if (area.isCircle) {
                         var value: Float;
                         if (area.relativeTo == null) {
@@ -260,17 +260,17 @@ class SmokeBomb extends Power {
                             value = value2 + area.x * area.relativeTo.dir;
                         }
                         var e1Cx: Int;
-                        e1Cx = e1.cx;
+                        e1Cx = e2.cx;
                         var e1Cx2: Float;
-                        e1Cx2 = e1.cx;
+                        e1Cx2 = e2.cx;
                         var e1Xr: Float;
-                        e1Xr = e1.xr;
+                        e1Xr = e2.xr;
                         var value3: Float;
-                        value3 = (e1Cx2 + e1.xr) * 24.0;
+                        value3 = (e1Cx2 + e2.xr) * 24.0;
                         var e1Radius: Float;
-                        e1Radius = e1.radius;
+                        e1Radius = e2.radius;
                         var value4: Float;
-                        value4 = value3 - e1.radius;
+                        value4 = value3 - e2.radius;
                         var areaWidPx: Float;
                         areaWidPx = area.widPx;
                         var flag2: Bool;
@@ -294,17 +294,17 @@ class SmokeBomb extends Power {
                                 value5 = value6 + area.x * area.relativeTo.dir;
                             }
                             var e1Cx3: Int;
-                            e1Cx3 = e1.cx;
+                            e1Cx3 = e2.cx;
                             var e1Cx4: Float;
-                            e1Cx4 = e1.cx;
+                            e1Cx4 = e2.cx;
                             var e1Xr2: Float;
-                            e1Xr2 = e1.xr;
+                            e1Xr2 = e2.xr;
                             var value7: Float;
-                            value7 = (e1Cx4 + e1.xr) * 24.0;
+                            value7 = (e1Cx4 + e2.xr) * 24.0;
                             var e1Radius2: Float;
-                            e1Radius2 = e1.radius;
+                            e1Radius2 = e2.radius;
                             var value8: Float;
-                            value8 = value7 + e1.radius;
+                            value8 = value7 + e2.radius;
                             var areaWidPx2: Float;
                             areaWidPx2 = area.widPx;
                             flag2 = value5 < value8 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -350,21 +350,21 @@ class SmokeBomb extends Power {
                                 }
                             }
                             var e1Cy: Int;
-                            e1Cy = e1.cy;
+                            e1Cy = e2.cy;
                             var e1Cy2: Float;
-                            e1Cy2 = e1.cy;
+                            e1Cy2 = e2.cy;
                             var e1Yr: Float;
-                            e1Yr = e1.yr;
+                            e1Yr = e2.yr;
                             var value12: Float;
-                            value12 = (e1Cy2 + e1.yr) * 24.0;
+                            value12 = (e1Cy2 + e2.yr) * 24.0;
                             var e1Hei: Float;
-                            e1Hei = e1.hei;
+                            e1Hei = e2.hei;
                             var value13: Float;
-                            value13 = value12 - e1.hei * 0.5;
+                            value13 = value12 - e2.hei * 0.5;
                             var e1Hei2: Float;
-                            e1Hei2 = e1.hei;
+                            e1Hei2 = e2.hei;
                             var value14: Float;
-                            value14 = value13 - e1.hei * 0.5;
+                            value14 = value13 - e2.hei * 0.5;
                             var areaWidPx3: Float;
                             areaWidPx3 = area.widPx;
                             flag3 = value9 >= value14 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -409,21 +409,21 @@ class SmokeBomb extends Power {
                                 }
                             }
                             var e1Cy3: Int;
-                            e1Cy3 = e1.cy;
+                            e1Cy3 = e2.cy;
                             var e1Cy4: Float;
-                            e1Cy4 = e1.cy;
+                            e1Cy4 = e2.cy;
                             var e1Yr2: Float;
-                            e1Yr2 = e1.yr;
+                            e1Yr2 = e2.yr;
                             var value18: Float;
-                            value18 = (e1Cy4 + e1.yr) * 24.0;
+                            value18 = (e1Cy4 + e2.yr) * 24.0;
                             var e1Hei3: Float;
-                            e1Hei3 = e1.hei;
+                            e1Hei3 = e2.hei;
                             var value19: Float;
-                            value19 = value18 - e1.hei * 0.5;
+                            value19 = value18 - e2.hei * 0.5;
                             var e1Hei4: Float;
-                            e1Hei4 = e1.hei;
+                            e1Hei4 = e2.hei;
                             var value20: Float;
-                            value20 = value19 + e1.hei * 0.5;
+                            value20 = value19 + e2.hei * 0.5;
                             var areaWidPx4: Float;
                             areaWidPx4 = area.widPx;
                             flag = value15 < value20 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -450,17 +450,17 @@ class SmokeBomb extends Power {
                             value21 = value22 + area.x * area.relativeTo.dir;
                         }
                         var e1Cx5: Int;
-                        e1Cx5 = e1.cx;
+                        e1Cx5 = e2.cx;
                         var e1Cx6: Float;
-                        e1Cx6 = e1.cx;
+                        e1Cx6 = e2.cx;
                         var e1Xr3: Float;
-                        e1Xr3 = e1.xr;
+                        e1Xr3 = e2.xr;
                         var value23: Float;
-                        value23 = (e1Cx6 + e1.xr) * 24.0;
+                        value23 = (e1Cx6 + e2.xr) * 24.0;
                         var e1Radius3: Float;
-                        e1Radius3 = e1.radius;
+                        e1Radius3 = e2.radius;
                         var value24: Float;
-                        value24 = value23 - e1.radius;
+                        value24 = value23 - e2.radius;
                         var areaWidPx5: Float;
                         areaWidPx5 = area.widPx;
                         var flag4: Bool;
@@ -484,17 +484,17 @@ class SmokeBomb extends Power {
                                 value25 = value26 + area.x * area.relativeTo.dir;
                             }
                             var e1Cx7: Int;
-                            e1Cx7 = e1.cx;
+                            e1Cx7 = e2.cx;
                             var e1Cx8: Float;
-                            e1Cx8 = e1.cx;
+                            e1Cx8 = e2.cx;
                             var e1Xr4: Float;
-                            e1Xr4 = e1.xr;
+                            e1Xr4 = e2.xr;
                             var value27: Float;
-                            value27 = (e1Cx8 + e1.xr) * 24.0;
+                            value27 = (e1Cx8 + e2.xr) * 24.0;
                             var e1Radius4: Float;
-                            e1Radius4 = e1.radius;
+                            e1Radius4 = e2.radius;
                             var value28: Float;
-                            value28 = value27 + e1.radius;
+                            value28 = value27 + e2.radius;
                             var areaWidPx6: Float;
                             areaWidPx6 = area.widPx;
                             flag4 = value25 < value28 + area.widPx * 0.5;
@@ -540,21 +540,21 @@ class SmokeBomb extends Power {
                                 }
                             }
                             var e1Cy5: Int;
-                            e1Cy5 = e1.cy;
+                            e1Cy5 = e2.cy;
                             var e1Cy6: Float;
-                            e1Cy6 = e1.cy;
+                            e1Cy6 = e2.cy;
                             var e1Yr3: Float;
-                            e1Yr3 = e1.yr;
+                            e1Yr3 = e2.yr;
                             var value32: Float;
-                            value32 = (e1Cy6 + e1.yr) * 24.0;
+                            value32 = (e1Cy6 + e2.yr) * 24.0;
                             var e1Hei5: Float;
-                            e1Hei5 = e1.hei;
+                            e1Hei5 = e2.hei;
                             var value33: Float;
-                            value33 = value32 - e1.hei * 0.5;
+                            value33 = value32 - e2.hei * 0.5;
                             var e1Hei6: Float;
-                            e1Hei6 = e1.hei;
+                            e1Hei6 = e2.hei;
                             var value34: Float;
-                            value34 = value33 - e1.hei * 0.5;
+                            value34 = value33 - e2.hei * 0.5;
                             var areaHeiPx: Float;
                             areaHeiPx = area.heiPx;
                             flag5 = value29 >= value34 - area.heiPx * 0.5;
@@ -599,21 +599,21 @@ class SmokeBomb extends Power {
                                 }
                             }
                             var e1Cy7: Int;
-                            e1Cy7 = e1.cy;
+                            e1Cy7 = e2.cy;
                             var e1Cy8: Float;
-                            e1Cy8 = e1.cy;
+                            e1Cy8 = e2.cy;
                             var e1Yr4: Float;
-                            e1Yr4 = e1.yr;
+                            e1Yr4 = e2.yr;
                             var value38: Float;
-                            value38 = (e1Cy8 + e1.yr) * 24.0;
+                            value38 = (e1Cy8 + e2.yr) * 24.0;
                             var e1Hei7: Float;
-                            e1Hei7 = e1.hei;
+                            e1Hei7 = e2.hei;
                             var value39: Float;
-                            value39 = value38 - e1.hei * 0.5;
+                            value39 = value38 - e2.hei * 0.5;
                             var e1Hei8: Float;
-                            e1Hei8 = e1.hei;
+                            e1Hei8 = e2.hei;
                             var value40: Float;
-                            value40 = value39 + e1.hei * 0.5;
+                            value40 = value39 + e2.hei * 0.5;
                             var areaHeiPx2: Float;
                             areaHeiPx2 = area.heiPx;
                             flag = value35 < value40 + area.heiPx * 0.5;
@@ -678,29 +678,29 @@ class SmokeBomb extends Power {
                             }
                         }
                         var e1Cx9: Int;
-                        e1Cx9 = e1.cx;
+                        e1Cx9 = e2.cx;
                         var e1Cx10: Float;
-                        e1Cx10 = e1.cx;
+                        e1Cx10 = e2.cx;
                         var e1Xr5: Float;
-                        e1Xr5 = e1.xr;
+                        e1Xr5 = e2.xr;
                         var value46: Float;
-                        value46 = (e1Cx10 + e1.xr) * 24.0;
+                        value46 = (e1Cx10 + e2.xr) * 24.0;
                         var e1Cy9: Int;
-                        e1Cy9 = e1.cy;
+                        e1Cy9 = e2.cy;
                         var e1Cy10: Float;
-                        e1Cy10 = e1.cy;
+                        e1Cy10 = e2.cy;
                         var e1Yr5: Float;
-                        e1Yr5 = e1.yr;
+                        e1Yr5 = e2.yr;
                         var value47: Float;
-                        value47 = (e1Cy10 + e1.yr) * 24.0;
+                        value47 = (e1Cy10 + e2.yr) * 24.0;
                         var e1Hei9: Float;
-                        e1Hei9 = e1.hei;
+                        e1Hei9 = e2.hei;
                         var value48: Float;
-                        value48 = value47 - e1.hei * 0.5;
+                        value48 = value47 - e2.hei * 0.5;
                         var value49: Float;
                         value49 = area.widPx / 24.0 * 24.0 * 0.5;
                         var radius: Float;
-                        radius = e1.radius;
+                        radius = e2.radius;
                         var value50: Float;
                         value50 = value49 + radius;
                         radius = area.widPx;
@@ -708,8 +708,8 @@ class SmokeBomb extends Power {
                         radius *= 24.0;
                         radius *= 0.5;
                         var e1Radius5: Float;
-                        e1Radius5 = e1.radius;
-                        radius += e1.radius;
+                        e1Radius5 = e2.radius;
+                        radius += e2.radius;
                         flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * radius;
                     } else {
                         var value51: Float;
@@ -731,21 +731,21 @@ class SmokeBomb extends Power {
                             value51 = value52 * 24.0 + area.x * area.relativeTo.dir;
                         }
                         var e1Cx11: Int;
-                        e1Cx11 = e1.cx;
+                        e1Cx11 = e2.cx;
                         var e1Cx12: Float;
-                        e1Cx12 = e1.cx;
+                        e1Cx12 = e2.cx;
                         var e1Xr6: Float;
-                        e1Xr6 = e1.xr;
+                        e1Xr6 = e2.xr;
                         var value53: Float;
-                        value53 = (e1Cx12 + e1.xr) * 24.0;
+                        value53 = (e1Cx12 + e2.xr) * 24.0;
                         var areaWidPx7: Float;
                         areaWidPx7 = area.widPx;
                         var value54: Float;
                         value54 = value51 - area.widPx * 0.5;
                         var e1Radius6: Float;
-                        e1Radius6 = e1.radius;
+                        e1Radius6 = e2.radius;
                         var flag7: Bool;
-                        if (value53 >= value54 - e1.radius * 0.75) {
+                        if (value53 >= value54 - e2.radius * 0.75) {
                             var value55: Float;
                             if (area.relativeTo == null) {
                                 value55 = area.x;
@@ -765,20 +765,20 @@ class SmokeBomb extends Power {
                                 value55 = value56 * 24.0 + area.x * area.relativeTo.dir;
                             }
                             var e1Cx13: Int;
-                            e1Cx13 = e1.cx;
+                            e1Cx13 = e2.cx;
                             var e1Cx14: Float;
-                            e1Cx14 = e1.cx;
+                            e1Cx14 = e2.cx;
                             var e1Xr7: Float;
-                            e1Xr7 = e1.xr;
+                            e1Xr7 = e2.xr;
                             var value57: Float;
-                            value57 = e1Cx14 + e1.xr;
+                            value57 = e1Cx14 + e2.xr;
                             var areaWidPx8: Float;
                             areaWidPx8 = area.widPx;
                             var value58: Float;
                             value58 = value55 + area.widPx * 0.5;
                             var e1Radius7: Float;
-                            e1Radius7 = e1.radius;
-                            flag7 = value57 * 24.0 < value58 + e1.radius * 0.75;
+                            e1Radius7 = e2.radius;
+                            flag7 = value57 * 24.0 < value58 + e2.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -821,24 +821,24 @@ class SmokeBomb extends Power {
                                 }
                             }
                             var e1Cy11: Int;
-                            e1Cy11 = e1.cy;
+                            e1Cy11 = e2.cy;
                             var e1Cy12: Float;
-                            e1Cy12 = e1.cy;
+                            e1Cy12 = e2.cy;
                             var e1Yr6: Float;
-                            e1Yr6 = e1.yr;
+                            e1Yr6 = e2.yr;
                             var value62: Float;
-                            value62 = (e1Cy12 + e1.yr) * 24.0;
+                            value62 = (e1Cy12 + e2.yr) * 24.0;
                             var e1Hei10: Float;
-                            e1Hei10 = e1.hei;
+                            e1Hei10 = e2.hei;
                             var value63: Float;
-                            value63 = value62 - e1.hei * 0.5;
+                            value63 = value62 - e2.hei * 0.5;
                             var areaHeiPx3: Float;
                             areaHeiPx3 = area.heiPx;
                             var value64: Float;
                             value64 = value59 - area.heiPx * 0.5;
                             var e1Radius8: Float;
-                            e1Radius8 = e1.radius;
-                            flag8 = value63 >= value64 - e1.radius * 0.75;
+                            e1Radius8 = e2.radius;
+                            flag8 = value63 >= value64 - e2.radius * 0.75;
                         } else {
                             flag8 = false;
                         }
@@ -880,24 +880,24 @@ class SmokeBomb extends Power {
                                 }
                             }
                             var e1Cy13: Int;
-                            e1Cy13 = e1.cy;
+                            e1Cy13 = e2.cy;
                             var e1Cy14: Float;
-                            e1Cy14 = e1.cy;
+                            e1Cy14 = e2.cy;
                             var e1Yr7: Float;
-                            e1Yr7 = e1.yr;
+                            e1Yr7 = e2.yr;
                             var value68: Float;
-                            value68 = (e1Cy14 + e1.yr) * 24.0;
+                            value68 = (e1Cy14 + e2.yr) * 24.0;
                             var e1Hei11: Float;
-                            e1Hei11 = e1.hei;
+                            e1Hei11 = e2.hei;
                             var value69: Float;
-                            value69 = value68 - e1.hei * 0.5;
+                            value69 = value68 - e2.hei * 0.5;
                             var areaHeiPx4: Float;
                             areaHeiPx4 = area.heiPx;
                             var value70: Float;
                             value70 = value65 + area.heiPx * 0.5;
                             var e1Radius9: Float;
-                            e1Radius9 = e1.radius;
-                            flag = value69 < value70 + e1.radius * 0.75;
+                            e1Radius9 = e2.radius;
+                            flag = value69 < value70 + e2.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -907,18 +907,18 @@ class SmokeBomb extends Power {
                 flag = false;
             }
             var flag10: Bool;
-            if (flag && e1.life > 0 && !e1.destroyed) {
+            if (flag && e2.life > 0 && !e2.destroyed) {
                 var owner10: Entity = this.owner;
                 flag10 = owner10.life > 0 && !owner10.destroyed;
             } else {
                 flag10 = false;
             }
             var flag11: Bool;
-            if (flag10 && e1.canBeHit()) {
+            if (flag10 && e2.canBeHit()) {
                 var owner11: Entity = this.owner;
                 var map: LevelMap = this.owner._level.map;
-                var e1Cx15: Int = e1.cx;
-                var e1Cy15: Int = e1.cy;
+                var e1Cx15: Int = e2.cx;
+                var e1Cy15: Int = e2.cy;
                 var flag12: Bool;
                 if (e1Cx15 >= 0 && e1Cx15 < map.wid && e1Cy15 >= 0 && e1Cy15 < map.hei) {
                     var wid2: Int;
@@ -931,16 +931,16 @@ class SmokeBomb extends Power {
                     var owner12: Entity;
                     owner12 = this.owner;
                     var is2: Bool;
-                    is2 = Std.is(e1, en.inter.Door);
+                    is2 = Std.is(e2, en.inter.Door);
                     var flag6: Bool;
-                    if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                    if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                         flag6 = false;
                     } else {
                         var levelMap3: LevelMap = (owner12._level == null ? null : owner12._level.map);
                         var e1Cx16: Int;
-                        e1Cx16 = e1.cx;
+                        e1Cx16 = e2.cx;
                         var e1Cy16: Int;
-                        e1Cy16 = e1.cy;
+                        e1Cy16 = e2.cy;
                         if (e1Cx16 >= 0 && e1Cx16 < levelMap3.wid && e1Cy16 >= 0 && e1Cy16 < levelMap3.hei) {
                             var wid3: Int;
                             wid3 = levelMap3.wid;
@@ -951,12 +951,12 @@ class SmokeBomb extends Power {
                     }
                     if (flag6) {
                         var e1Cx17: Int;
-                        e1Cx17 = e1.cx;
+                        e1Cx17 = e2.cx;
                         var n3: Int;
-                        n3 = e1.cx - 1;
+                        n3 = e2.cx - 1;
                         var e1Cy17: Int;
-                        e1Cy17 = e1.cy;
-                        flag11 = owner12.sightCheckCase(n3, e1.cy, (null : Null<Int>)) || owner12.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                        e1Cy17 = e2.cy;
+                        flag11 = owner12.sightCheckCase(n3, e2.cy, (null : Null<Int>)) || owner12.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                     } else {
                         var cx16: Int;
                         cx16 = owner12.cx;
@@ -979,25 +979,25 @@ class SmokeBomb extends Power {
                         var n6: Int;
                         n6 = Std.int((value71 - owner12.hei * 0.5) / 24.0);
                         var e1Cx18: Int;
-                        e1Cx18 = e1.cx;
+                        e1Cx18 = e2.cx;
                         var e1Cx19: Float;
-                        e1Cx19 = e1.cx;
+                        e1Cx19 = e2.cx;
                         var e1Xr8: Float;
-                        e1Xr8 = e1.xr;
+                        e1Xr8 = e2.xr;
                         var n8: Int;
-                        n8 = Std.int((e1Cx19 + e1.xr) * 24.0 / 24.0);
+                        n8 = Std.int((e1Cx19 + e2.xr) * 24.0 / 24.0);
                         var e1Cy18: Int;
-                        e1Cy18 = e1.cy;
+                        e1Cy18 = e2.cy;
                         var e1Cy19: Float;
-                        e1Cy19 = e1.cy;
+                        e1Cy19 = e2.cy;
                         var e1Yr8: Float;
-                        e1Yr8 = e1.yr;
+                        e1Yr8 = e2.yr;
                         var value72: Float;
-                        value72 = (e1Cy19 + e1.yr) * 24.0;
+                        value72 = (e1Cy19 + e2.yr) * 24.0;
                         var e1Hei12: Float;
-                        e1Hei12 = e1.hei;
+                        e1Hei12 = e2.hei;
                         var n10: Int;
-                        n10 = Std.int((value72 - e1.hei * 0.5) / 24.0);
+                        n10 = Std.int((value72 - e2.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
                             var n11: Int;
                             n11 = n4;
@@ -1598,7 +1598,7 @@ class SmokeBomb extends Power {
                 flag11 = false;
             }
             if (flag11) {
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e2);
                 if (a.isSuccess()) {
                     var itemData3: Rows.ItemRow2;
                     if (this.item == null) {
@@ -1647,12 +1647,12 @@ class SmokeBomb extends Power {
                     }
                     var props3: Rows.ItemRowProps;
                     props3 = itemData3.props;
-                    e1.setAffectS(8, cast(itemData3.props.duration2, Float));
+                    e2.setAffectS(8, cast(itemData3.props.duration2, Float));
                     var owner13: Entity;
                     owner13 = this.owner;
-                    var cx: Int = e1.cx;
+                    var cx: Int = e2.cx;
                     var dir: Int;
-                    if (e1 == null) {
+                    if (e2 == null) {
                         dir = owner13.dir;
                     } else {
                         var cx18: Int;
@@ -1664,12 +1664,12 @@ class SmokeBomb extends Power {
                         var value73: Float;
                         value73 = cx19 + owner13.xr;
                         var e1Cx20: Int;
-                        e1Cx20 = e1.cx;
+                        e1Cx20 = e2.cx;
                         var e1Cx21: Float;
-                        e1Cx21 = e1.cx;
+                        e1Cx21 = e2.cx;
                         var e1Xr9: Float;
-                        e1Xr9 = e1.xr;
-                        if ((e1Cx21 + e1.xr) * 24.0 < value73 * 24.0) {
+                        e1Xr9 = e2.xr;
+                        if ((e1Cx21 + e2.xr) * 24.0 < value73 * 24.0) {
                             dir = -1;
                         } else {
                             dir = 1;
@@ -1724,11 +1724,11 @@ class SmokeBomb extends Power {
                     dir2 = dir;
                     var props4: Rows.ItemRowProps;
                     props4 = itemData4.props;
-                    e1.bump(dir2 * cast(itemData4.props.bump, Float), 0.0, null);
+                    e2.bump(dir2 * cast(itemData4.props.bump, Float), 0.0, null);
                 }
             }
-            if (Std.is(e1, en.Mob)) {
-                (cast e1 : en.Mob).removeAllThreatFor(this.owner);
+            if (Std.is(e2, en.Mob)) {
+                (cast e2 : en.Mob).removeAllThreatFor(this.owner);
             }
         }
         this.owner._level.viewport.bumpAng(Math.PI / 2.0, null);

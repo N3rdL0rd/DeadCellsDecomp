@@ -288,14 +288,14 @@ class Hammer extends en.Mob {
     this.spr.get_anim().play("idleAtkLoad", null, null).loop(null);
 };
         s.setTimers(inf.charge, inf.coolDown, null);
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("grenade");
-        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("grenade");
+        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
         var a: tool.Area = new tool.Area(384.0, cast 72);
         a.setRelativePos(this, 0.0, 0.0);
         atk.areas.push(a);
-        var n: Null<Int> = inf1.props.count;
+        var n: Null<Int> = inf3.props.count;
         atk.dynOnChargeStart = () -> {
-        this._level.fx.chargeStarFree(this.get_shootX(), this.get_shootY(), inf1.charge, 10108609);
+        this._level.fx.chargeStarFree(this.get_shootX(), this.get_shootY(), inf3.charge, 10108609);
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         atk.playChargeSfx(null, null);
         return;
@@ -321,7 +321,7 @@ class Hammer extends en.Mob {
         var gSpr: HSprite = g.spr;
                 gSpr.set(null, "ennemyGrenade");
         g.color = 16711680;
-        var propsTriggerDelay: Null<Float> = inf1.props.triggerDelay;
+        var propsTriggerDelay: Null<Float> = inf3.props.triggerDelay;
         var value5: Float = 1.0 + Math.random() * 0.30000000000000004;
         var gCd: tool.Cooldown = g.cd;
         gCd._setF(369098752, cast(propsTriggerDelay, Float) * value5 * g.cd.baseFps, false);
@@ -334,10 +334,10 @@ class Hammer extends en.Mob {
         var value8: Float;
         var value9: Float;
         var value10: Float;
-        var r: Float = inf1.radius;
+        var r: Float = inf3.radius;
         g._level.fx.minorDeflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r * 24.0, 16711680, null);
         g._level.viewport.shakeS(0.15, 0.25, 0.25);
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
         a.addTag(9);
         a.carrier = g;
         if (this._team == null) {
@@ -347,17 +347,17 @@ class Hammer extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (e1.canBeHitBy(g)) {
-                if (e1 == null) {
+            var e: Entity = e.next();
+            if (e.canBeHitBy(g)) {
+                if (e == null) {
                     value6 = 99999.0;
                 } else {
-                    if (e1 == null) {
+                    if (e == null) {
                         value7 = 99999.0;
                     } else {
                         var roundtripScale: Float = 0.020833333333333332;
-                        var value2: Float = g.cx + g.xr - (e1.cx + e1.xr);
-                        var value11: Float = g.cy + g.yr - roundtripScale * g.hei - (e1.cy + e1.yr - roundtripScale * e1.hei);
+                        var value2: Float = g.cx + g.xr - (e.cx + e.xr);
+                        var value11: Float = g.cy + g.yr - roundtripScale * g.hei - (e.cy + e.yr - roundtripScale * e.hei);
                         value7 = value2 * value2 + value11 * value11;
                     }
                     value6 = Math.sqrt(value7);
@@ -367,11 +367,11 @@ class Hammer extends en.Mob {
                 flag = false;
             }
             if (flag) {
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e);
             }
         }
-        var radius: Float = inf1.radius;
-        var power: Dynamic = inf1.power;
+        var radius: Float = inf3.radius;
+        var power: Dynamic = inf3.power;
         var rng: libs.Rand = null;
         var det: Bool = false;
         if (power == null) {
@@ -460,25 +460,25 @@ class Hammer extends en.Mob {
         return;
     };
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("invoke");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
-        atk1.addSurroundingCircle(inf2.radius);
-        atk1.canUse = () -> this.countChildren() <= cast(inf2.props.max, Int);
-        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
-        atk1.dynOnAttackAnim = function() {
+        var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
+        atk2.addSurroundingCircle(inf2.radius);
+        atk2.canUse = () -> this.countChildren() <= cast(inf2.props.max, Int);
+        atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null); };
+        atk2.dynOnAttackAnim = function() {
         var play: AnimManager = this.spr.get_anim().play("atk", null, null);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = 1.5;
         }
     };
-        atk1.dynOnChargeComplete = () -> {
-        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 30, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, cast 1, atk1.getCastSpeed(), null);
-        var p: HParticle = this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 - this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 10.0, -this.dir, 0.5, atk1.getCastSpeed(), null);
+        atk2.dynOnChargeComplete = () -> {
+        this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 30, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, cast 1, atk2.getCastSpeed(), null);
+        var p: HParticle = this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 - this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 10.0, -this.dir, 0.5, atk2.getCastSpeed(), null);
         p.scaleY *= -1.0;
         return;
     };
-        atk1.dynOnExecute = (inf) -> {
+        atk2.dynOnExecute = (inf) -> {
         this._level.viewport.shakeS(0.2, 0.5, 0.3);
-        atk1.playReleaseSfx(null, null);
+        atk2.playReleaseSfx(null, null);
         this._level.fx.hammerPop((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 75.6);
         var propsCount: Null<Int> = inf2.props.count;
         for (i in 0...cast(propsCount, Int)) {

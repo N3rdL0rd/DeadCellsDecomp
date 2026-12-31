@@ -699,7 +699,7 @@ class Collector extends en.mob.Boss {
         this.setAffectS(5, inf.charge * 0.9);
         return;
     };
-        this.bigStompSkill.dynOnCharging = (this_) -> {
+        this.bigStompSkill.dynOnCharging = (r) -> {
         var announced6: Float;
         var flag: Bool;
         var speed: Bool;
@@ -760,13 +760,13 @@ class Collector extends en.mob.Boss {
                 }
                 collY2 = this.get_pf().collY;
                 if (list.hasColl(tcx, collY2)) {
-                    this._level.fx.mushroomAnnounce((tcx + 0.5) * 24.0, this.get_pf().collY * 24, this_ * 1.5);
+                    this._level.fx.mushroomAnnounce((tcx + 0.5) * 24.0, this.get_pf().collY * 24, r * 1.5);
                 }
             }
         }
         return;
     };
-        this.bigStompSkill.dynOnExecute = (this_) -> {
+        this.bigStompSkill.dynOnExecute = (r) -> {
         var levelMap: LevelMap;
         var this2: en.mob.boss.Collector;
         var cx2: Int;
@@ -780,7 +780,7 @@ class Collector extends en.mob.Boss {
         var cy4: Int;
         var levelMap3: LevelMap;
         var o: tool.Team.TeamIterator;
-        var o1: Entity;
+        var o2: Entity;
         var levelMap4: LevelMap;
         var levelMap5: LevelMap;
         var o1Yr: Float;
@@ -875,26 +875,26 @@ class Collector extends en.mob.Boss {
             o = team.opponentsIterator.reset(team);
         }
         while (o.hasNext()) {
-            o1 = o.next();
+            o2 = o.next();
             var flag4: Bool;
-            if (o1.get_pf() == this.get_pf()) {
-                if (o1._level != null && (o1._level == null ? null : o1._level.map) != null) {
-                        if (o1._level == null) {
+            if (o2.get_pf() == this.get_pf()) {
+                if (o2._level != null && (o2._level == null ? null : o2._level.map) != null) {
+                        if (o2._level == null) {
                             levelMap5 = null;
                         } else {
-                            levelMap5 = o1._level.map;
+                            levelMap5 = o2._level.map;
                         }
-                        var o1Cx: Int = o1.cx;
-                        var n8: Int = o1.cy + 1;
-                        if (!((levelMap5.hasColl(o1Cx, n8)) && o1.yr >= (o1._level == null ? null : o1._level.map).getGroundYr(o1.cx, o1.cy, o1.xr, o1.yr) && o1.dy == 0.0)) {
-                            if (!o1.ignoreSlopes && Math.abs(o1.dy) < 0.1) {
-                                if (o1._level == null) {
+                        var o1Cx: Int = o2.cx;
+                        var n8: Int = o2.cy + 1;
+                        if (!((levelMap5.hasColl(o1Cx, n8)) && o2.yr >= (o2._level == null ? null : o2._level.map).getGroundYr(o2.cx, o2.cy, o2.xr, o2.yr) && o2.dy == 0.0)) {
+                            if (!o2.ignoreSlopes && Math.abs(o2.dy) < 0.1) {
+                                if (o2._level == null) {
                                     levelMap7 = null;
                                 } else {
-                                    levelMap7 = o1._level.map;
+                                    levelMap7 = o2._level.map;
                                 }
-                                var cx: Int = o1.cx;
-                                var cy: Int = o1.cy;
+                                var cx: Int = o2.cx;
+                                var cy: Int = o2.cy;
                                 flag4 = cx >= 0 && cx < levelMap7.wid && cy >= 0 && cy < levelMap7.hei && levelMap7.collisions[cx + cy * levelMap7.wid] & 512 != 0;
                             } else {
                                 flag4 = false;
@@ -913,9 +913,9 @@ class Collector extends en.mob.Boss {
                 a.addTag(7);
                 a.addTag(9);
                 a.addTag(14);
-                tool.atk.AttackUtils.hit(a, o1);
+                tool.atk.AttackUtils.hit(a, o2);
                 if (a.isSuccess()) {
-                    o1.setAffectS(8, 1.0);
+                    o2.setAffectS(8, 1.0);
                 }
             }
         }
@@ -1121,7 +1121,7 @@ class Collector extends en.mob.Boss {
         }
         return;
     };
-        this.smallDashSkill.dynOnCharging = (announced) -> {
+        this.smallDashSkill.dynOnCharging = (r) -> {
         var framesToSec2: Float;
         var flag: Bool;
         var announced7: Bool = announced1;
@@ -1313,7 +1313,7 @@ class Collector extends en.mob.Boss {
         this6.curLaser--;
         return;
     };
-        this.laserBeamSkill.dynOnCharging = (announced) -> {
+        this.laserBeamSkill.dynOnCharging = (r) -> {
         var framesToSec3: Float;
         var flag: Bool;
         var speed: Bool;
@@ -1407,7 +1407,7 @@ class Collector extends en.mob.Boss {
         this.laserBeamSkill.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.ToolCdInst;
         var o: tool.Team.TeamIterator;
-        var o1: Entity;
+        var o2: Entity;
         var frames5: Float;
         var relativeTo2: Entity;
         var value16: Float;
@@ -1474,13 +1474,13 @@ class Collector extends en.mob.Boss {
             o = n3.opponentsIterator.reset(n3);
         }
         while (o.hasNext()) {
-            var o1 = o.next();
+            var o2 = o.next();
             var laserBeamArea2: tool.Area = this.laserBeamArea;
             var flag6: Bool;
-            if (!(o1.life > 0 && !o1.destroyed)) {
+            if (!(o2.life > 0 && !o2.destroyed)) {
                 flag6 = false;
             } else {
-                if (o1.useRectHitbox) {
+                if (o2.useRectHitbox) {
                     if (laserBeamArea2.isCircle) {
                         if (laserBeamArea2.relativeTo == null) {
                             frames5 = laserBeamArea2.x;
@@ -1489,14 +1489,14 @@ class Collector extends en.mob.Boss {
                             frames5 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
                         var flag7: Bool;
-                        if (frames5 >= (o1.cx + o1.xr) * 24.0 - o1.radius - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (frames5 >= (o2.cx + o2.xr) * 24.0 - o2.radius - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             if (laserBeamArea2.relativeTo == null) {
                                 value16 = laserBeamArea2.x;
                             } else {
                                 relativeTo3 = laserBeamArea2.relativeTo;
                                 value16 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                             }
-                            flag7 = value16 < (o1.cx + o1.xr) * 24.0 + o1.radius + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag7 = value16 < (o2.cx + o2.xr) * 24.0 + o2.radius + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -1513,7 +1513,7 @@ class Collector extends en.mob.Boss {
                                     value17 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            flag5 = value17 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag5 = value17 >= (o2.cy + o2.yr) * 24.0 - o2.hei * 0.5 - o2.hei * 0.5 - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag5 = false;
                         }
@@ -1529,7 +1529,7 @@ class Collector extends en.mob.Boss {
                                     value18 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            flag6 = value18 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag6 = value18 < (o2.cy + o2.yr) * 24.0 - o2.hei * 0.5 + o2.hei * 0.5 + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -1541,14 +1541,14 @@ class Collector extends en.mob.Boss {
                             value19 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
                         var flag8: Bool;
-                        if (value19 >= (o1.cx + o1.xr) * 24.0 - o1.radius - laserBeamArea2.widPx * 0.5) {
+                        if (value19 >= (o2.cx + o2.xr) * 24.0 - o2.radius - laserBeamArea2.widPx * 0.5) {
                             if (laserBeamArea2.relativeTo == null) {
                                 value20 = laserBeamArea2.x;
                             } else {
                                 relativeTo9 = laserBeamArea2.relativeTo;
                                 value20 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                             }
-                            flag8 = value20 < (o1.cx + o1.xr) * 24.0 + o1.radius + laserBeamArea2.widPx * 0.5;
+                            flag8 = value20 < (o2.cx + o2.xr) * 24.0 + o2.radius + laserBeamArea2.widPx * 0.5;
                         } else {
                             flag8 = false;
                         }
@@ -1565,7 +1565,7 @@ class Collector extends en.mob.Boss {
                                     value21 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            flag9 = value21 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - laserBeamArea2.heiPx * 0.5;
+                            flag9 = value21 >= (o2.cy + o2.yr) * 24.0 - o2.hei * 0.5 - o2.hei * 0.5 - laserBeamArea2.heiPx * 0.5;
                         } else {
                             flag9 = false;
                         }
@@ -1581,7 +1581,7 @@ class Collector extends en.mob.Boss {
                                     value22 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            flag6 = value22 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + laserBeamArea2.heiPx * 0.5;
+                            flag6 = value22 < (o2.cy + o2.yr) * 24.0 - o2.hei * 0.5 + o2.hei * 0.5 + laserBeamArea2.heiPx * 0.5;
                         } else {
                             flag6 = false;
                         }
@@ -1605,9 +1605,9 @@ class Collector extends en.mob.Boss {
                                 value24 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + laserBeamArea2.y;
                             }
                         }
-                        var value29: Float = (o1.cx + o1.xr) * 24.0;
-                        var value30: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                        flag6 = (value23 - value29) * (value23 - value29) + (value24 - value30) * (value24 - value30) <= (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                        var value29: Float = (o2.cx + o2.xr) * 24.0;
+                        var value30: Float = (o2.cy + o2.yr) * 24.0 - o2.hei * 0.5;
+                        flag6 = (value23 - value29) * (value23 - value29) + (value24 - value30) * (value24 - value30) <= (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o2.radius) * (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o2.radius);
                     } else {
                         if (laserBeamArea2.relativeTo == null) {
                             value25 = laserBeamArea2.x;
@@ -1616,14 +1616,14 @@ class Collector extends en.mob.Boss {
                             value25 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
                         var flag10: Bool;
-                        if ((o1.cx + o1.xr) * 24.0 >= value25 - laserBeamArea2.widPx * 0.5 - o1.radius * 0.75) {
+                        if ((o2.cx + o2.xr) * 24.0 >= value25 - laserBeamArea2.widPx * 0.5 - o2.radius * 0.75) {
                             if (laserBeamArea2.relativeTo == null) {
                                 value26 = laserBeamArea2.x;
                             } else {
                                 relativeTo18 = laserBeamArea2.relativeTo;
                                 value26 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                             }
-                            flag10 = (o1.cx + o1.xr) * 24.0 < value26 + laserBeamArea2.widPx * 0.5 + o1.radius * 0.75;
+                            flag10 = (o2.cx + o2.xr) * 24.0 < value26 + laserBeamArea2.widPx * 0.5 + o2.radius * 0.75;
                         } else {
                             flag10 = false;
                         }
@@ -1640,7 +1640,7 @@ class Collector extends en.mob.Boss {
                                     value27 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            flag11 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= value27 - laserBeamArea2.heiPx * 0.5 - o1.radius * 0.75;
+                            flag11 = (o2.cy + o2.yr) * 24.0 - o2.hei * 0.5 >= value27 - laserBeamArea2.heiPx * 0.5 - o2.radius * 0.75;
                         } else {
                             flag11 = false;
                         }
@@ -1656,7 +1656,7 @@ class Collector extends en.mob.Boss {
                                     value28 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            flag6 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < value28 + laserBeamArea2.heiPx * 0.5 + o1.radius * 0.75;
+                            flag6 = (o2.cy + o2.yr) * 24.0 - o2.hei * 0.5 < value28 + laserBeamArea2.heiPx * 0.5 + o2.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -1667,10 +1667,10 @@ class Collector extends en.mob.Boss {
                 var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromCollector(this, inf3.power, null);
                 ad.addTag(14);
                 ad.addTag(7);
-                tool.atk.AttackUtils.hit(ad, o1);
+                tool.atk.AttackUtils.hit(ad, o2);
                 if (ad.isSuccess()) {
-                    o1.bumpAwayFrom(this, null, null);
-                    o1.setAffectS(8, 0.5);
+                    o2.bumpAwayFrom(this, null, null);
+                    o2.setAffectS(8, 0.5);
                 }
             }
         }
@@ -1701,7 +1701,7 @@ class Collector extends en.mob.Boss {
         var p: HParticle = this._level.fx.playEnmAnim("fxPillar", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, this.fireWallsSkill.getCastSpeed(), null);
         this.spr.get_anim().play("pillar", null, null);
     };
-        this.fireWallsSkill.dynOnCharging = (announced) -> {
+        this.fireWallsSkill.dynOnCharging = (r) -> {
         var framesToSec2: Float;
         var flag: Bool;
         var announced7: Bool = announced3;
@@ -1748,21 +1748,21 @@ class Collector extends en.mob.Boss {
         var announced4: Bool = false;
         this.throwBombSkill = super.createOldSkill("throwBomb", null);
         this.throwBombSkill.useMobSkillInfos(inf5, 1.0);
-        var rtCellX = list;
-        var rtCellY = list2;
+        var tPoint_cx2 = list;
+        var tPoint_cy = list2;
         this.throwBombSkill.dynOnChargeStart = () -> {
         var aTargetCx: Int = this.aTarget.cx;
         var announced7: LevelMap = (this._level == null ? null : this._level.map);
         var groundY: Int = announced7.getGroundY(this.aTarget.cx, this.aTarget.cy);
-        var rtCellX2: Array<Int> = rtCellX;
+        var rtCellX2: Array<Int> = tPoint_cx2;
         rtCellX2[0] = aTargetCx;
-        var this7: Array<Int> = rtCellY;
+        var this7: Array<Int> = tPoint_cy;
         this7[0] = groundY;
         this.throwBombSkill.playChargeSfx(null, null);
         announced4 = false;
         return;
     };
-        this.throwBombSkill.dynOnCharging = (announced) -> {
+        this.throwBombSkill.dynOnCharging = (r) -> {
         var framesToSec: Float;
         var flag: Bool;
         var framesToSec2: LevelMap;
@@ -1791,15 +1791,15 @@ class Collector extends en.mob.Boss {
                 framesToSec2 = this._level.map;
             }
             var groundY: Int = framesToSec2.getGroundY(this.aTarget.cx, this.aTarget.cy);
-            var speed: Array<Int> = rtCellX;
+            var speed: Array<Int> = tPoint_cx2;
             speed[0] = aTargetCx;
-            var rtCellY2: Array<Int> = rtCellY;
+            var rtCellY2: Array<Int> = tPoint_cy;
             rtCellY2[0] = groundY;
         }
         return;
     };
         this.throwBombSkill.dynOnAttackAnim = () -> {
-        var dir3: Int = (((rtCellX[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
+        var dir3: Int = (((tPoint_cx2[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != dir3) {
             this.onDirChange(dir3);
         }
@@ -1811,7 +1811,7 @@ class Collector extends en.mob.Boss {
         this.throwBombSkill.playReleaseSfx(null, null);
         var g: en.mob.boss.collector.CollectorBomb = new en.mob.boss.collector.CollectorBomb(this, this.cx, this.cy - 8);
         g.init();
-        g.throwUsingFakePhysics(rtCellX[0], rtCellY[0]);
+        g.throwUsingFakePhysics(tPoint_cx2[0], tPoint_cy[0]);
         return;
     };
         var inf5 = super.getOldSkillInfos("energyBall");
@@ -1840,14 +1840,14 @@ class Collector extends en.mob.Boss {
             var list2: Float = this.get_headY() - 72.0;
             eb.setPosPixel(this10, list2);
         };
-        this.energyBallSkill.dynOnExecute = (this_) -> {
+        this.energyBallSkill.dynOnExecute = (r) -> {
         eb.launchTo(this.nemesisTarget);
         this.energyBallSkill.playReleaseSfx(null, null);
         return;
     };
         this.energyBallSkill.dynOnInterrupt = function(_arg): Void { eb.destroy(); };
         var inf5 = super.getOldSkillInfos("switchRoom");
-        var announced: Bool = false;
+        var r: Bool = false;
         this.switchRoomSkill = super.createOldSkill("switchRoom", null);
         this.switchRoomSkill.setTimers(inf5.charge, 0.0, null);
         this.switchRoomSkill.dynOnChargeStart = () -> {
@@ -1941,7 +1941,7 @@ class Collector extends en.mob.Boss {
         }
         this.battleZone = speed.getMarker("CustomSpot", "battleZone" + this.phase);
         {
-            var rtInCinematic:Bool = false;
+            var isInCinem:Bool = false;
             var rtRoomSelf = this;
             if (this._level == null) {
                 this10 = null;
@@ -1998,7 +1998,7 @@ class Collector extends en.mob.Boss {
             }
             this._level.fx.customMask(13756415, 1.0, 0.25, 0.4, 0.2, false);
             this._level.delayer.addS(null, function() {
-                if (!rtInCinematic) {
+                if (!isInCinem) {
                     rtRoomSelf._level.viewport.track(rtRoomSelf._level.game.hero, false);
                 }
                 rtRoomSelf.set_sprAlpha(1.0);
@@ -2221,15 +2221,15 @@ class Collector extends en.mob.Boss {
             o = team.opponentsIterator.reset(team);
         }
         while (o.hasNext()) {
-            var o1: Entity = o.next();
-            if (o1.isDodgingWithoutParry()) {
+            var o: Entity = o.next();
+            if (o.isDodgingWithoutParry()) {
                 continue;
             }
             var flag: Bool;
             if (this.cd.fastCheck.exists(-1577058304)) {
                 var smallDashArea2: tool.Area = this.smallDashArea;
-                if (o1.life > 0 && !o1.destroyed) {
-                    if (o1.useRectHitbox) {
+                if (o.life > 0 && !o.destroyed) {
+                    if (o.useRectHitbox) {
                         if (smallDashArea2.isCircle) {
                             var value: Float;
                             if (smallDashArea2.relativeTo == null) {
@@ -2240,7 +2240,7 @@ class Collector extends en.mob.Boss {
                                 value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + smallDashArea2.x * smallDashArea2.relativeTo.dir;
                             }
                             var flag2: Bool;
-                            if (value >= (o1.cx + o1.xr) * 24.0 - o1.radius - smallDashArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= (o.cx + o.xr) * 24.0 - o.radius - smallDashArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (smallDashArea2.relativeTo == null) {
                                     value2 = smallDashArea2.x;
@@ -2249,7 +2249,7 @@ class Collector extends en.mob.Boss {
                                     relativeTo3 = smallDashArea2.relativeTo;
                                     value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + smallDashArea2.x * smallDashArea2.relativeTo.dir;
                                 }
-                                flag2 = value2 < (o1.cx + o1.xr) * 24.0 + o1.radius + smallDashArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value2 < (o.cx + o.xr) * 24.0 + o.radius + smallDashArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -2269,7 +2269,7 @@ class Collector extends en.mob.Boss {
                                         value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + smallDashArea2.y;
                                     }
                                 }
-                                flag3 = value3 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - smallDashArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value3 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - smallDashArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
                             }
@@ -2288,7 +2288,7 @@ class Collector extends en.mob.Boss {
                                         value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + smallDashArea2.y;
                                     }
                                 }
-                                flag = value4 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + smallDashArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value4 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + smallDashArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -2302,7 +2302,7 @@ class Collector extends en.mob.Boss {
                                 value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + smallDashArea2.x * smallDashArea2.relativeTo.dir;
                             }
                             var flag4: Bool;
-                            if (value5 >= (o1.cx + o1.xr) * 24.0 - o1.radius - smallDashArea2.widPx * 0.5) {
+                            if (value5 >= (o.cx + o.xr) * 24.0 - o.radius - smallDashArea2.widPx * 0.5) {
                                 var value6: Float;
                                 if (smallDashArea2.relativeTo == null) {
                                     value6 = smallDashArea2.x;
@@ -2311,7 +2311,7 @@ class Collector extends en.mob.Boss {
                                     relativeTo9 = smallDashArea2.relativeTo;
                                     value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + smallDashArea2.x * smallDashArea2.relativeTo.dir;
                                 }
-                                flag4 = value6 < (o1.cx + o1.xr) * 24.0 + o1.radius + smallDashArea2.widPx * 0.5;
+                                flag4 = value6 < (o.cx + o.xr) * 24.0 + o.radius + smallDashArea2.widPx * 0.5;
                             } else {
                                 flag4 = false;
                             }
@@ -2331,7 +2331,7 @@ class Collector extends en.mob.Boss {
                                         value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + smallDashArea2.y;
                                     }
                                 }
-                                flag5 = value7 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - smallDashArea2.heiPx * 0.5;
+                                flag5 = value7 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - smallDashArea2.heiPx * 0.5;
                             } else {
                                 flag5 = false;
                             }
@@ -2350,7 +2350,7 @@ class Collector extends en.mob.Boss {
                                         value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + smallDashArea2.y;
                                     }
                                 }
-                                flag = value8 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + smallDashArea2.heiPx * 0.5;
+                                flag = value8 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + smallDashArea2.heiPx * 0.5;
                             } else {
                                 flag = false;
                             }
@@ -2380,10 +2380,10 @@ class Collector extends en.mob.Boss {
                                 }
                             }
                             var value11: Float;
-                            value11 = (o1.cx + o1.xr) * 24.0;
+                            value11 = (o.cx + o.xr) * 24.0;
                             var value12: Float;
-                            value12 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                            flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (smallDashArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (smallDashArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                            value12 = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                            flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (smallDashArea2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (smallDashArea2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                         } else {
                             var value13: Float;
                             if (smallDashArea2.relativeTo == null) {
@@ -2394,7 +2394,7 @@ class Collector extends en.mob.Boss {
                                 value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + smallDashArea2.x * smallDashArea2.relativeTo.dir;
                             }
                             var flag6: Bool;
-                            if ((o1.cx + o1.xr) * 24.0 >= value13 - smallDashArea2.widPx * 0.5 - o1.radius * 0.75) {
+                            if ((o.cx + o.xr) * 24.0 >= value13 - smallDashArea2.widPx * 0.5 - o.radius * 0.75) {
                                 var value14: Float;
                                 if (smallDashArea2.relativeTo == null) {
                                     value14 = smallDashArea2.x;
@@ -2403,7 +2403,7 @@ class Collector extends en.mob.Boss {
                                     relativeTo18 = smallDashArea2.relativeTo;
                                     value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + smallDashArea2.x * smallDashArea2.relativeTo.dir;
                                 }
-                                flag6 = (o1.cx + o1.xr) * 24.0 < value14 + smallDashArea2.widPx * 0.5 + o1.radius * 0.75;
+                                flag6 = (o.cx + o.xr) * 24.0 < value14 + smallDashArea2.widPx * 0.5 + o.radius * 0.75;
                             } else {
                                 flag6 = false;
                             }
@@ -2423,7 +2423,7 @@ class Collector extends en.mob.Boss {
                                         value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + smallDashArea2.y;
                                     }
                                 }
-                                flag7 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= value15 - smallDashArea2.heiPx * 0.5 - o1.radius * 0.75;
+                                flag7 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value15 - smallDashArea2.heiPx * 0.5 - o.radius * 0.75;
                             } else {
                                 flag7 = false;
                             }
@@ -2442,7 +2442,7 @@ class Collector extends en.mob.Boss {
                                         value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + smallDashArea2.y;
                                     }
                                 }
-                                flag = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < value16 + smallDashArea2.heiPx * 0.5 + o1.radius * 0.75;
+                                flag = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value16 + smallDashArea2.heiPx * 0.5 + o.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -2454,19 +2454,19 @@ class Collector extends en.mob.Boss {
             } else {
                 flag = false;
             }
-            if (flag && !o1.cd._hasSetF(-1574961152, 0.5 * o1.cd.baseFps, false)) {
+            if (flag && !o.cd._hasSetF(-1574961152, 0.5 * o.cd.baseFps, false)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromCollector(this, super.getOldSkillInfos("smallDash").power, null);
-                tool.atk.AttackUtils.hit(atk, o1);
+                tool.atk.AttackUtils.hit(atk, o);
                 if (atk.hitResult != HitResult.Miss) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     cd2._setF(591396864, 0.5 * this.cd.baseFps, false);
-                    o1.cancelVelocities();
+                    o.cancelVelocities();
                     var dir: Float;
                     dir = this.dir;
                     var value17: Float;
                     value17 = (atk.isSuccess() ? 2.0 : 0.3);
-                    o1.bump(dir * value17, -0.2, null);
+                    o.bump(dir * value17, -0.2, null);
                 }
                 if (atk.hitResult == HitResult.Block) {
                     var cd3: tool.Cooldown;
@@ -3468,9 +3468,9 @@ class Collector extends en.mob.Boss {
                 roomAt3 = levelMap5.getRoomAt(this.cx, this.cy);
             }
             var lSpot = roomAt3.getMarker("CustomSpot", "spawnMobMiddle");
-            for (item in (cast pr.Level.inlineL41(this._level.entitiesByClass, 33199) : Array<en.deco.CollectorAddDoor>)) {
+            for (cad in (cast pr.Level.inlineL41(this._level.entitiesByClass, 33199) : Array<en.deco.CollectorAddDoor>)) {
                 var cx3: Int;
-                cx3 = item.cx;
+                cx3 = cad.cx;
                 var roomAt4: Room;
                 if (this._level == null) {
                     roomAt4 = null;
@@ -3480,7 +3480,7 @@ class Collector extends en.mob.Boss {
                 }
                 if (cx3 == roomAt4.x + lSpot.cx) {
                     var cy3: Int;
-                    cy3 = item.cy;
+                    cy3 = cad.cy;
                     var roomAt5: Room;
                     if (this._level == null) {
                         roomAt5 = null;
@@ -3489,11 +3489,11 @@ class Collector extends en.mob.Boss {
                         roomAt5 = levelMap7.getRoomAt(this.cx, this.cy);
                     }
                     if (cy3 == roomAt5.y + lSpot.cy) {
-                        item.open(function(): Void {
+                        cad.open(function(): Void {
                             var mob: String = mobs[1];
                             var level2: pr.Level = this._level;
-                            var cx2: Int = item.cx;
-                            var cy2: Int = item.cy;
+                            var cx2: Int = cad.cx;
+                            var cy2: Int = cad.cy;
                             var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                             var id2: String = levelMap4.id;
                             var user: User = (this._level == null ? null : this._level.game.user);
@@ -3518,9 +3518,9 @@ class Collector extends en.mob.Boss {
                 roomAt6 = levelMap8.getRoomAt(this.cx, this.cy);
             }
             var lSpot = roomAt6.getMarker("CustomSpot", "spawnMobRight");
-            for (item2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 33199) : Array<en.deco.CollectorAddDoor>)) {
+            for (cad in (cast pr.Level.inlineL41(this._level.entitiesByClass, 33199) : Array<en.deco.CollectorAddDoor>)) {
                 var cx4: Int;
-                cx4 = item2.cx;
+                cx4 = cad.cx;
                 var roomAt7: Room;
                 if (this._level == null) {
                     roomAt7 = null;
@@ -3530,7 +3530,7 @@ class Collector extends en.mob.Boss {
                 }
                 if (cx4 == roomAt7.x + lSpot.cx) {
                     var cy4: Int;
-                    cy4 = item2.cy;
+                    cy4 = cad.cy;
                     var roomAt8: Room;
                     if (this._level == null) {
                         roomAt8 = null;
@@ -3539,11 +3539,11 @@ class Collector extends en.mob.Boss {
                         roomAt8 = levelMap10.getRoomAt(this.cx, this.cy);
                     }
                     if (cy4 == roomAt8.y + lSpot.cy) {
-                        item2.open(function(): Void {
+                        cad.open(function(): Void {
                             var mob: String = mobs[2];
                             var level2: pr.Level = this._level;
-                            var cx2: Int = item2.cx;
-                            var cy2: Int = item2.cy;
+                            var cx2: Int = cad.cx;
+                            var cy2: Int = cad.cy;
                             var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
                             var id2: String = levelMap4.id;
                             var user: User = (this._level == null ? null : this._level.game.user);
@@ -4002,13 +4002,13 @@ class Collector extends en.mob.Boss {
                         e = team.opponentsIterator.reset(team);
                     }
                     while (e.hasNext()) {
-                        var e1: Entity;
-                        e1 = e.next();
+                        var e2: Entity;
+                        e2 = e.next();
                         var spinArea: tool.Area;
                         spinArea = this.spinArea;
                         var flag3: Bool;
-                        if (e1.life > 0 && !e1.destroyed) {
-                            if (e1.useRectHitbox) {
+                        if (e2.life > 0 && !e2.destroyed) {
+                            if (e2.useRectHitbox) {
                                 if (spinArea.isCircle) {
                                     var value8: Float;
                                     if (spinArea.relativeTo == null) {
@@ -4029,17 +4029,17 @@ class Collector extends en.mob.Boss {
                                         value8 = value9 + spinArea.x * spinArea.relativeTo.dir;
                                     }
                                     var e1Cx: Int;
-                                    e1Cx = e1.cx;
+                                    e1Cx = e2.cx;
                                     var e1Cx2: Float;
-                                    e1Cx2 = e1.cx;
+                                    e1Cx2 = e2.cx;
                                     var e1Xr: Float;
-                                    e1Xr = e1.xr;
+                                    e1Xr = e2.xr;
                                     var value10: Float;
-                                    value10 = (e1Cx2 + e1.xr) * 24.0;
+                                    value10 = (e1Cx2 + e2.xr) * 24.0;
                                     var e1Radius: Float;
-                                    e1Radius = e1.radius;
+                                    e1Radius = e2.radius;
                                     var value11: Float;
-                                    value11 = value10 - e1.radius;
+                                    value11 = value10 - e2.radius;
                                     var widPx2: Float;
                                     widPx2 = spinArea.widPx;
                                     var flag4: Bool;
@@ -4063,17 +4063,17 @@ class Collector extends en.mob.Boss {
                                             value12 = value13 + spinArea.x * spinArea.relativeTo.dir;
                                         }
                                         var e1Cx3: Int;
-                                        e1Cx3 = e1.cx;
+                                        e1Cx3 = e2.cx;
                                         var e1Cx4: Float;
-                                        e1Cx4 = e1.cx;
+                                        e1Cx4 = e2.cx;
                                         var e1Xr2: Float;
-                                        e1Xr2 = e1.xr;
+                                        e1Xr2 = e2.xr;
                                         var value14: Float;
-                                        value14 = (e1Cx4 + e1.xr) * 24.0;
+                                        value14 = (e1Cx4 + e2.xr) * 24.0;
                                         var e1Radius2: Float;
-                                        e1Radius2 = e1.radius;
+                                        e1Radius2 = e2.radius;
                                         var value15: Float;
-                                        value15 = value14 + e1.radius;
+                                        value15 = value14 + e2.radius;
                                         var widPx3: Float;
                                         widPx3 = spinArea.widPx;
                                         flag4 = value12 < value15 + spinArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -4119,21 +4119,21 @@ class Collector extends en.mob.Boss {
                                             }
                                         }
                                         var e1Cy: Int;
-                                        e1Cy = e1.cy;
+                                        e1Cy = e2.cy;
                                         var e1Cy2: Float;
-                                        e1Cy2 = e1.cy;
+                                        e1Cy2 = e2.cy;
                                         var e1Yr: Float;
-                                        e1Yr = e1.yr;
+                                        e1Yr = e2.yr;
                                         var value19: Float;
-                                        value19 = (e1Cy2 + e1.yr) * 24.0;
+                                        value19 = (e1Cy2 + e2.yr) * 24.0;
                                         var e1Hei: Float;
-                                        e1Hei = e1.hei;
+                                        e1Hei = e2.hei;
                                         var value20: Float;
-                                        value20 = value19 - e1.hei * 0.5;
+                                        value20 = value19 - e2.hei * 0.5;
                                         var e1Hei2: Float;
-                                        e1Hei2 = e1.hei;
+                                        e1Hei2 = e2.hei;
                                         var value21: Float;
-                                        value21 = value20 - e1.hei * 0.5;
+                                        value21 = value20 - e2.hei * 0.5;
                                         var widPx4: Float;
                                         widPx4 = spinArea.widPx;
                                         flag5 = value16 >= value21 - spinArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -4178,21 +4178,21 @@ class Collector extends en.mob.Boss {
                                             }
                                         }
                                         var e1Cy3: Int;
-                                        e1Cy3 = e1.cy;
+                                        e1Cy3 = e2.cy;
                                         var e1Cy4: Float;
-                                        e1Cy4 = e1.cy;
+                                        e1Cy4 = e2.cy;
                                         var e1Yr2: Float;
-                                        e1Yr2 = e1.yr;
+                                        e1Yr2 = e2.yr;
                                         var value25: Float;
-                                        value25 = (e1Cy4 + e1.yr) * 24.0;
+                                        value25 = (e1Cy4 + e2.yr) * 24.0;
                                         var e1Hei3: Float;
-                                        e1Hei3 = e1.hei;
+                                        e1Hei3 = e2.hei;
                                         var value26: Float;
-                                        value26 = value25 - e1.hei * 0.5;
+                                        value26 = value25 - e2.hei * 0.5;
                                         var e1Hei4: Float;
-                                        e1Hei4 = e1.hei;
+                                        e1Hei4 = e2.hei;
                                         var value27: Float;
-                                        value27 = value26 + e1.hei * 0.5;
+                                        value27 = value26 + e2.hei * 0.5;
                                         var widPx5: Float;
                                         widPx5 = spinArea.widPx;
                                         flag3 = value22 < value27 + spinArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -4219,17 +4219,17 @@ class Collector extends en.mob.Boss {
                                         value28 = value29 + spinArea.x * spinArea.relativeTo.dir;
                                     }
                                     var e1Cx5: Int;
-                                    e1Cx5 = e1.cx;
+                                    e1Cx5 = e2.cx;
                                     var e1Cx6: Float;
-                                    e1Cx6 = e1.cx;
+                                    e1Cx6 = e2.cx;
                                     var e1Xr3: Float;
-                                    e1Xr3 = e1.xr;
+                                    e1Xr3 = e2.xr;
                                     var value30: Float;
-                                    value30 = (e1Cx6 + e1.xr) * 24.0;
+                                    value30 = (e1Cx6 + e2.xr) * 24.0;
                                     var e1Radius3: Float;
-                                    e1Radius3 = e1.radius;
+                                    e1Radius3 = e2.radius;
                                     var value31: Float;
-                                    value31 = value30 - e1.radius;
+                                    value31 = value30 - e2.radius;
                                     var widPx6: Float;
                                     widPx6 = spinArea.widPx;
                                     var flag6: Bool;
@@ -4253,17 +4253,17 @@ class Collector extends en.mob.Boss {
                                             value32 = value33 + spinArea.x * spinArea.relativeTo.dir;
                                         }
                                         var e1Cx7: Int;
-                                        e1Cx7 = e1.cx;
+                                        e1Cx7 = e2.cx;
                                         var e1Cx8: Float;
-                                        e1Cx8 = e1.cx;
+                                        e1Cx8 = e2.cx;
                                         var e1Xr4: Float;
-                                        e1Xr4 = e1.xr;
+                                        e1Xr4 = e2.xr;
                                         var value34: Float;
-                                        value34 = (e1Cx8 + e1.xr) * 24.0;
+                                        value34 = (e1Cx8 + e2.xr) * 24.0;
                                         var e1Radius4: Float;
-                                        e1Radius4 = e1.radius;
+                                        e1Radius4 = e2.radius;
                                         var value35: Float;
-                                        value35 = value34 + e1.radius;
+                                        value35 = value34 + e2.radius;
                                         var widPx7: Float;
                                         widPx7 = spinArea.widPx;
                                         flag6 = value32 < value35 + spinArea.widPx * 0.5;
@@ -4309,21 +4309,21 @@ class Collector extends en.mob.Boss {
                                             }
                                         }
                                         var e1Cy5: Int;
-                                        e1Cy5 = e1.cy;
+                                        e1Cy5 = e2.cy;
                                         var e1Cy6: Float;
-                                        e1Cy6 = e1.cy;
+                                        e1Cy6 = e2.cy;
                                         var e1Yr3: Float;
-                                        e1Yr3 = e1.yr;
+                                        e1Yr3 = e2.yr;
                                         var value39: Float;
-                                        value39 = (e1Cy6 + e1.yr) * 24.0;
+                                        value39 = (e1Cy6 + e2.yr) * 24.0;
                                         var e1Hei5: Float;
-                                        e1Hei5 = e1.hei;
+                                        e1Hei5 = e2.hei;
                                         var value40: Float;
-                                        value40 = value39 - e1.hei * 0.5;
+                                        value40 = value39 - e2.hei * 0.5;
                                         var e1Hei6: Float;
-                                        e1Hei6 = e1.hei;
+                                        e1Hei6 = e2.hei;
                                         var value41: Float;
-                                        value41 = value40 - e1.hei * 0.5;
+                                        value41 = value40 - e2.hei * 0.5;
                                         var heiPx2: Float;
                                         heiPx2 = spinArea.heiPx;
                                         flag7 = value36 >= value41 - spinArea.heiPx * 0.5;
@@ -4368,21 +4368,21 @@ class Collector extends en.mob.Boss {
                                             }
                                         }
                                         var e1Cy7: Int;
-                                        e1Cy7 = e1.cy;
+                                        e1Cy7 = e2.cy;
                                         var e1Cy8: Float;
-                                        e1Cy8 = e1.cy;
+                                        e1Cy8 = e2.cy;
                                         var e1Yr4: Float;
-                                        e1Yr4 = e1.yr;
+                                        e1Yr4 = e2.yr;
                                         var value45: Float;
-                                        value45 = (e1Cy8 + e1.yr) * 24.0;
+                                        value45 = (e1Cy8 + e2.yr) * 24.0;
                                         var e1Hei7: Float;
-                                        e1Hei7 = e1.hei;
+                                        e1Hei7 = e2.hei;
                                         var value46: Float;
-                                        value46 = value45 - e1.hei * 0.5;
+                                        value46 = value45 - e2.hei * 0.5;
                                         var e1Hei8: Float;
-                                        e1Hei8 = e1.hei;
+                                        e1Hei8 = e2.hei;
                                         var value47: Float;
-                                        value47 = value46 + e1.hei * 0.5;
+                                        value47 = value46 + e2.hei * 0.5;
                                         var heiPx3: Float;
                                         heiPx3 = spinArea.heiPx;
                                         flag3 = value42 < value47 + spinArea.heiPx * 0.5;
@@ -4447,40 +4447,40 @@ class Collector extends en.mob.Boss {
                                         }
                                     }
                                     var e1Cx9: Int;
-                                    e1Cx9 = e1.cx;
+                                    e1Cx9 = e2.cx;
                                     var e1Cx10: Float;
-                                    e1Cx10 = e1.cx;
+                                    e1Cx10 = e2.cx;
                                     var e1Xr5: Float;
-                                    e1Xr5 = e1.xr;
+                                    e1Xr5 = e2.xr;
                                     var value53: Float;
-                                    value53 = (e1Cx10 + e1.xr) * 24.0;
+                                    value53 = (e1Cx10 + e2.xr) * 24.0;
                                     var e1Cy9: Int;
-                                    e1Cy9 = e1.cy;
+                                    e1Cy9 = e2.cy;
                                     var e1Cy10: Float;
-                                    e1Cy10 = e1.cy;
+                                    e1Cy10 = e2.cy;
                                     var e1Yr5: Float;
-                                    e1Yr5 = e1.yr;
+                                    e1Yr5 = e2.yr;
                                     var value54: Float;
-                                    value54 = (e1Cy10 + e1.yr) * 24.0;
+                                    value54 = (e1Cy10 + e2.yr) * 24.0;
                                     var e1Hei9: Float;
-                                    e1Hei9 = e1.hei;
+                                    e1Hei9 = e2.hei;
                                     var value55: Float;
-                                    value55 = value54 - e1.hei * 0.5;
+                                    value55 = value54 - e2.hei * 0.5;
                                     var widPx8: Float;
                                     widPx8 = spinArea.widPx;
                                     var value56: Float;
                                     value56 = spinArea.widPx / 24.0 * 24.0 * 0.5;
                                     var e1Radius5: Float;
-                                    e1Radius5 = e1.radius;
+                                    e1Radius5 = e2.radius;
                                     var value57: Float;
-                                    value57 = value56 + e1.radius;
+                                    value57 = value56 + e2.radius;
                                     var widPx9: Float;
                                     widPx9 = spinArea.widPx;
                                     var value58: Float;
                                     value58 = spinArea.widPx / 24.0;
                                     var e1Radius6: Float;
-                                    e1Radius6 = e1.radius;
-                                    flag3 = (value48 - value53) * (value48 - value53) + (value50 - value55) * (value50 - value55) <= value57 * (value58 * 24.0 * 0.5 + e1.radius);
+                                    e1Radius6 = e2.radius;
+                                    flag3 = (value48 - value53) * (value48 - value53) + (value50 - value55) * (value50 - value55) <= value57 * (value58 * 24.0 * 0.5 + e2.radius);
                                 } else {
                                     var value59: Float;
                                     if (spinArea.relativeTo == null) {
@@ -4501,21 +4501,21 @@ class Collector extends en.mob.Boss {
                                         value59 = value60 * 24.0 + spinArea.x * spinArea.relativeTo.dir;
                                     }
                                     var e1Cx11: Int;
-                                    e1Cx11 = e1.cx;
+                                    e1Cx11 = e2.cx;
                                     var e1Cx12: Float;
-                                    e1Cx12 = e1.cx;
+                                    e1Cx12 = e2.cx;
                                     var e1Xr6: Float;
-                                    e1Xr6 = e1.xr;
+                                    e1Xr6 = e2.xr;
                                     var value61: Float;
-                                    value61 = (e1Cx12 + e1.xr) * 24.0;
+                                    value61 = (e1Cx12 + e2.xr) * 24.0;
                                     var widPx10: Float;
                                     widPx10 = spinArea.widPx;
                                     var value62: Float;
                                     value62 = value59 - spinArea.widPx * 0.5;
                                     var e1Radius7: Float;
-                                    e1Radius7 = e1.radius;
+                                    e1Radius7 = e2.radius;
                                     var flag8: Bool;
-                                    if (value61 >= value62 - e1.radius * 0.75) {
+                                    if (value61 >= value62 - e2.radius * 0.75) {
                                         var value63: Float;
                                         if (spinArea.relativeTo == null) {
                                             value63 = spinArea.x;
@@ -4535,20 +4535,20 @@ class Collector extends en.mob.Boss {
                                             value63 = value64 * 24.0 + spinArea.x * spinArea.relativeTo.dir;
                                         }
                                         var e1Cx13: Int;
-                                        e1Cx13 = e1.cx;
+                                        e1Cx13 = e2.cx;
                                         var e1Cx14: Float;
-                                        e1Cx14 = e1.cx;
+                                        e1Cx14 = e2.cx;
                                         var e1Xr7: Float;
-                                        e1Xr7 = e1.xr;
+                                        e1Xr7 = e2.xr;
                                         var value65: Float;
-                                        value65 = e1Cx14 + e1.xr;
+                                        value65 = e1Cx14 + e2.xr;
                                         var widPx11: Float;
                                         widPx11 = spinArea.widPx;
                                         var value66: Float;
                                         value66 = value63 + spinArea.widPx * 0.5;
                                         var e1Radius8: Float;
-                                        e1Radius8 = e1.radius;
-                                        flag8 = value65 * 24.0 < value66 + e1.radius * 0.75;
+                                        e1Radius8 = e2.radius;
+                                        flag8 = value65 * 24.0 < value66 + e2.radius * 0.75;
                                     } else {
                                         flag8 = false;
                                     }
@@ -4591,24 +4591,24 @@ class Collector extends en.mob.Boss {
                                             }
                                         }
                                         var e1Cy11: Int;
-                                        e1Cy11 = e1.cy;
+                                        e1Cy11 = e2.cy;
                                         var e1Cy12: Float;
-                                        e1Cy12 = e1.cy;
+                                        e1Cy12 = e2.cy;
                                         var e1Yr6: Float;
-                                        e1Yr6 = e1.yr;
+                                        e1Yr6 = e2.yr;
                                         var value70: Float;
-                                        value70 = (e1Cy12 + e1.yr) * 24.0;
+                                        value70 = (e1Cy12 + e2.yr) * 24.0;
                                         var e1Hei10: Float;
-                                        e1Hei10 = e1.hei;
+                                        e1Hei10 = e2.hei;
                                         var value71: Float;
-                                        value71 = value70 - e1.hei * 0.5;
+                                        value71 = value70 - e2.hei * 0.5;
                                         var heiPx4: Float;
                                         heiPx4 = spinArea.heiPx;
                                         var value72: Float;
                                         value72 = value67 - spinArea.heiPx * 0.5;
                                         var e1Radius9: Float;
-                                        e1Radius9 = e1.radius;
-                                        flag9 = value71 >= value72 - e1.radius * 0.75;
+                                        e1Radius9 = e2.radius;
+                                        flag9 = value71 >= value72 - e2.radius * 0.75;
                                     } else {
                                         flag9 = false;
                                     }
@@ -4650,24 +4650,24 @@ class Collector extends en.mob.Boss {
                                             }
                                         }
                                         var e1Cy13: Int;
-                                        e1Cy13 = e1.cy;
+                                        e1Cy13 = e2.cy;
                                         var e1Cy14: Float;
-                                        e1Cy14 = e1.cy;
+                                        e1Cy14 = e2.cy;
                                         var e1Yr7: Float;
-                                        e1Yr7 = e1.yr;
+                                        e1Yr7 = e2.yr;
                                         var value76: Float;
-                                        value76 = (e1Cy14 + e1.yr) * 24.0;
+                                        value76 = (e1Cy14 + e2.yr) * 24.0;
                                         var e1Hei11: Float;
-                                        e1Hei11 = e1.hei;
+                                        e1Hei11 = e2.hei;
                                         var value77: Float;
-                                        value77 = value76 - e1.hei * 0.5;
+                                        value77 = value76 - e2.hei * 0.5;
                                         var heiPx5: Float;
                                         heiPx5 = spinArea.heiPx;
                                         var value78: Float;
                                         value78 = value73 + spinArea.heiPx * 0.5;
                                         var e1Radius10: Float;
-                                        e1Radius10 = e1.radius;
-                                        flag3 = value77 < value78 + e1.radius * 0.75;
+                                        e1Radius10 = e2.radius;
+                                        flag3 = value77 < value78 + e2.radius * 0.75;
                                     } else {
                                         flag3 = false;
                                     }
@@ -4677,18 +4677,18 @@ class Collector extends en.mob.Boss {
                             flag3 = false;
                         }
                         if (flag3) {
-                            tool.atk.AttackUtils.hit(atk, e1);
+                            tool.atk.AttackUtils.hit(atk, e2);
                             if (atk.isSuccess()) {
                                 var infProps: Rows.MobSkillRowProps;
                                 infProps = inf.props;
                                 var propsStunTime: Float;
                                 propsStunTime = cast(inf.props.stunTime, Float);
                                 var diminishingFactor: Float;
-                                diminishingFactor = e1.getDiminishingFactor(2, 1, 6, null);
-                                e1.setAffectS(8, propsStunTime * diminishingFactor);
+                                diminishingFactor = e2.getDiminishingFactor(2, 1, 6, null);
+                                e2.setAffectS(8, propsStunTime * diminishingFactor);
                                 var dir3: Int;
                                 dir3 = this.dir;
-                                e1.bump(this.dir * 0.03, 0.0, null);
+                                e2.bump(this.dir * 0.03, 0.0, null);
                             }
                         }
                     }

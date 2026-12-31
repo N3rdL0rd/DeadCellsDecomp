@@ -91,7 +91,7 @@ class PullBomb extends en.LevelTrap {
     };
     }
 
-    public function tryToApplyForce(e: Entity, pow_: Float): Bool {
+    public function tryToApplyForce(e: Entity, pow: Float): Bool {
         if (!Std.is(e, en.Mob) && (!e._targetable || !super.isOpponent(e))) {
             return false;
         }
@@ -106,7 +106,7 @@ class PullBomb extends en.LevelTrap {
             dr *= 0.1;
         }
         var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((e.cy + e.yr) * 24.0 - e.hei * 0.5), (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0);
-        var py: Float = Math.sin(a) * pow_ * dr;
+        var py: Float = Math.sin(a) * pow * dr;
         if (!e.cd._hasSetF(790626304, 3.0 * e.cd.baseFps, false)) {
             var f: Float = 0.2;
             e.dx *= f;
@@ -114,7 +114,7 @@ class PullBomb extends en.LevelTrap {
             e.bdx *= f;
             e.bdy *= f;
         }
-        var value: Float = Math.cos(a) * pow_ * dr;
+        var value: Float = Math.cos(a) * pow * dr;
         var flag: Bool;
         if (e._level != null) {
             if ((e._level == null ? null : e._level.map) != null) {
@@ -205,7 +205,7 @@ class PullBomb extends en.LevelTrap {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         this.warnLevel = 0.0;
-        var e1: Entity;
+        var e2: Entity;
         if (this.skill.isReady()) {
             var e: tool.Team.TeamIterator;
             if (this._team == null) {
@@ -216,10 +216,10 @@ class PullBomb extends en.LevelTrap {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                e1 = e.next();
+                e2 = e.next();
                 var flag: Bool;
-                if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
-                    if (e1.affects[48].length <= 0) {
+                if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this)) {
+                    if (e2.affects[48].length <= 0) {
                         var ray0Var397_2: Bool;
                         var ray0Var165: LevelMap;
                         var ray0Var27: LevelMap;
@@ -233,21 +233,21 @@ class PullBomb extends en.LevelTrap {
                         var ray0RtLimit0:Null<Int> = null;
                         var ray0RtOwner0:Entity = this;
                         var ray0Var24: Bool;
-                        if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                        if (Std.is(e2, en.inter.Door) || Std.is(e2, en.active.EtheralDoorSocle)) {
                             var ray0Var22: LevelMap = (this._level == null ? null : this._level.map);
-                            var ray0HCx: Int = e1.cx;
-                            var ray0HCy: Int = e1.cy;
+                            var ray0HCx: Int = e2.cx;
+                            var ray0HCy: Int = e2.cy;
                             ray0Var24 = ray0Var22.hasColl(ray0HCx, ray0HCy);
                         } else {
                             ray0Var24 = false;
                         }
                         if (ray0Var24) {
-                            ray0Var397_2 = super.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                            ray0Var397_2 = super.sightCheckCase(e2.cx - 1, e2.cy, (null : Null<Int>)) || super.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                         } else {
                             var ray0Var132: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                             var ray0Var140: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var ray0Var149: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                            var ray0Var162: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                            var ray0Var149: Int = Std.int((e2.cx + e2.xr) * 24.0 / 24.0);
+                            var ray0Var162: Int = Std.int(((e2.cy + e2.yr) * 24.0 - e2.hei * 0.5) / 24.0);
                             if (ray0RtLimit0 != null) {
                                 var ray0Var163: Int = ray0Var132;
                                 var ray0Var34: Int = ray0Var140;
@@ -571,14 +571,14 @@ class PullBomb extends en.LevelTrap {
                 if (flag) {
                     continue;
                 }
-                if (this.getDistIntensity(e1) > 0.0) {
+                if (this.getDistIntensity(e2) > 0.0) {
                     var skill: OldSkill;
                     skill = this.skill;
                     this.skill.prepare(null);
                     break;
                 }
                 var value: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value = 99999.0;
                 } else {
                     var cx4: Int;
@@ -602,36 +602,36 @@ class PullBomb extends en.LevelTrap {
                     var value4: Float;
                     value4 = value3 - this.hei * 0.5;
                     var e1Cx5: Int;
-                    e1Cx5 = e1.cx;
+                    e1Cx5 = e2.cx;
                     var e1Cx6: Float;
-                    e1Cx6 = e1.cx;
+                    e1Cx6 = e2.cx;
                     var e1Xr2: Float;
-                    e1Xr2 = e1.xr;
+                    e1Xr2 = e2.xr;
                     var value5: Float;
-                    value5 = (e1Cx6 + e1.xr) * 24.0;
+                    value5 = (e1Cx6 + e2.xr) * 24.0;
                     var e1Cy5: Int;
-                    e1Cy5 = e1.cy;
+                    e1Cy5 = e2.cy;
                     var e1Cy6: Float;
-                    e1Cy6 = e1.cy;
+                    e1Cy6 = e2.cy;
                     var e1Yr2: Float;
-                    e1Yr2 = e1.yr;
+                    e1Yr2 = e2.yr;
                     var value6: Float;
-                    value6 = (e1Cy6 + e1.yr) * 24.0;
+                    value6 = (e1Cy6 + e2.yr) * 24.0;
                     var e1Hei3: Float;
-                    e1Hei3 = e1.hei;
+                    e1Hei3 = e2.hei;
                     var value7: Float;
-                    value7 = value6 - e1.hei * 0.5;
+                    value7 = value6 - e2.hei * 0.5;
                     value = Math.sqrt((value2 - value5) * (value2 - value5) + (value4 - value7) * (value4 - value7));
                 }
-                if (24.0 * (cast 10) + e1.radius >= value) {
+                if (24.0 * (cast 10) + e2.radius >= value) {
                     var warnLevel: Float;
                     warnLevel = this.warnLevel;
                     var value8: Float;
-                    if (e1 == null) {
+                    if (e2 == null) {
                         value8 = 99999.0;
                     } else {
                         var value9: Float;
-                        if (e1 == null) {
+                        if (e2 == null) {
                             value9 = 99999.0;
                         } else {
                             var cx6: Int;
@@ -643,13 +643,13 @@ class PullBomb extends en.LevelTrap {
                             var value10: Float;
                             value10 = cx7 + this.xr;
                             var e1Cx7: Int;
-                            e1Cx7 = e1.cx;
+                            e1Cx7 = e2.cx;
                             var e1Cx8: Float;
-                            e1Cx8 = e1.cx;
+                            e1Cx8 = e2.cx;
                             var e1Xr3: Float;
-                            e1Xr3 = e1.xr;
+                            e1Xr3 = e2.xr;
                             var value11: Float;
-                            value11 = value10 - (e1Cx8 + e1.xr);
+                            value11 = value10 - (e1Cx8 + e2.xr);
                             var cy6: Int;
                             cy6 = this.cy;
                             var cy7: Float;
@@ -663,17 +663,17 @@ class PullBomb extends en.LevelTrap {
                             var value13: Float;
                             value13 = value12 - 0.020833333333333332 * this.hei;
                             var e1Cy7: Int;
-                            e1Cy7 = e1.cy;
+                            e1Cy7 = e2.cy;
                             var e1Cy8: Float;
-                            e1Cy8 = e1.cy;
+                            e1Cy8 = e2.cy;
                             var e1Yr3: Float;
-                            e1Yr3 = e1.yr;
+                            e1Yr3 = e2.yr;
                             var value14: Float;
-                            value14 = e1Cy8 + e1.yr;
+                            value14 = e1Cy8 + e2.yr;
                             var e1Hei: Float;
-                            e1Hei = e1.hei;
+                            e1Hei = e2.hei;
                             var value15: Float;
-                            value15 = value13 - (value14 - 0.020833333333333332 * e1.hei);
+                            value15 = value13 - (value14 - 0.020833333333333332 * e2.hei);
                             value9 = value11 * value11 + value15 * value15;
                         }
                         value8 = Math.sqrt(value9);
@@ -686,8 +686,8 @@ class PullBomb extends en.LevelTrap {
             }
         }
         if (this.skill.chargeF > 0.0) {
-            for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
-                this.tryToApplyForce(e1, 0.13);
+            for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 38538) : Array<Entity>)) {
+                this.tryToApplyForce(e2, 0.13);
             }
         }
     }

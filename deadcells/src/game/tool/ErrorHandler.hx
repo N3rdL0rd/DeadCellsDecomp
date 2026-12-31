@@ -46,17 +46,17 @@ class ErrorHandler {
                 return { type: "CFunction" };
             case Module(m):
                 return { module: m };
-            case FilePos(s1, file, line, _):
-                switch (s1) {
+            case FilePos(s, file, line, _):
+                switch (s) {
                     case Method(cname, meth):
                         return { cname: cname, method: meth, file: file, line: line };
                     default:
-                        return { s: tool.ErrorHandler.stackItemToObj(s1), file: file, line: line };
+                        return { s: tool.ErrorHandler.stackItemToObj(s), file: file, line: line };
                 }
-            case Method(enumParam25, enumParam24):
-                meth = enumParam24;
-                cname = enumParam25;
-                return { cname: enumParam25, method: enumParam24 };
+            case Method(cname2, meth2):
+                meth = meth2;
+                cname = cname2;
+                return { cname: cname2, method: meth2 };
             case LocalFunction(n):
                 return { localFunction: n };
             default:
@@ -222,17 +222,17 @@ class ErrorHandler {
         if (story.counters != null) {
             var k: { function hasNext(): Bool; function next(): String; } = story.counters.keys();
             while (k.hasNext()) {
-                var k1: String;
-                k1 = k.next();
-                Reflect.setField(obj.counters, k1, story.counters.get(k1));
+                var k2: String;
+                k2 = k.next();
+                Reflect.setField(obj.counters, k2, story.counters.get(k2));
             }
         }
         if (story.npcProgresses != null) {
             var k2: { function hasNext(): Bool; function next(): NpcId; } = story.npcProgresses.keys();
             while (k2.hasNext()) {
-                var k3: NpcId;
-                k3 = k2.next();
-                Reflect.setField(obj.npcs, Std.string(k3), story.npcProgresses.get(k3));
+                var k: NpcId;
+                k = k2.next();
+                Reflect.setField(obj.npcs, Std.string(k), story.npcProgresses.get(k));
             }
         }
         return obj;
@@ -278,10 +278,10 @@ class ErrorHandler {
         }
         try {
             if (Main.ME != null && Main.ME.user != null) {
-                var u1: User = Main.ME.user;
-                var u1UserId: Int = u1.userId;
-                var progress: Array<{ var investedCells: Int; var isUnlocked: Bool; var item: String; }> = (u1.itemMeta.itemProgress == null ? null : [for (p in (cast u1.itemMeta.itemProgress : Array<tool.ItemMetaManager.ItemProgress>)) (p == null ? null : { item: ((cast Data.item.byId.get(p.itemId) : Rows.ItemRow2) == null ? null : (Data.item.byId : haxe.Constraints.IMap<String, Rows.ItemRow2>).get(p.itemId).id), isUnlocked: p.unlocked, investedCells: p.investedCells })]);
-                obj.user = cast { userId: u1UserId, itemProgress: progress, permanentItems: u1.itemMeta.permanentItems, bossRuneActivated: u1.bossRuneActivated, flags: u1.flags, deathMoney: u1.deathMoney, maxHealings: u1.itemMeta.getHealingsCount(), story: (u1.story == null ? null : tool.ErrorHandler.prepareStoryObject(u1.story)), heroSkin: u1.heroSkin, heroHeadSkin: u1.heroHeadSkin };
+                var u: User = Main.ME.user;
+                var u1UserId: Int = u.userId;
+                var progress: Array<{ var investedCells: Int; var isUnlocked: Bool; var item: String; }> = (u.itemMeta.itemProgress == null ? null : [for (p in (cast u.itemMeta.itemProgress : Array<tool.ItemMetaManager.ItemProgress>)) (p == null ? null : { item: ((cast Data.item.byId.get(p.itemId) : Rows.ItemRow2) == null ? null : (Data.item.byId : haxe.Constraints.IMap<String, Rows.ItemRow2>).get(p.itemId).id), isUnlocked: p.unlocked, investedCells: p.investedCells })]);
+                obj.user = cast { userId: u1UserId, itemProgress: progress, permanentItems: u.itemMeta.permanentItems, bossRuneActivated: u.bossRuneActivated, flags: u.flags, deathMoney: u.deathMoney, maxHealings: u.itemMeta.getHealingsCount(), story: (u.story == null ? null : tool.ErrorHandler.prepareStoryObject(u.story)), heroSkin: u.heroSkin, heroHeadSkin: u.heroHeadSkin };
             }
         } catch (var4:Dynamic) {
         }
@@ -289,8 +289,8 @@ class ErrorHandler {
             if (Main.ME != null && Main.ME.options != null) {
                 var opt: Options = Main.ME.options;
                 obj.options = {};
-                for (field in Reflect.fields(opt)) {
-                    Reflect.setField((obj : Dynamic).options, field, Reflect.field(opt, field));
+                for (f in Reflect.fields(opt)) {
+                    Reflect.setField((obj : Dynamic).options, f, Reflect.field(opt, f));
                 }
                 obj.uniqId = opt.uniqId;
             }
@@ -385,7 +385,7 @@ class ErrorHandler {
     public static function init(): Void {
         var report: ((Dynamic) -> Void) = function(e: Dynamic): Void {
             var obj: { var error: String; } = null;
-            var str2: String = null;
+            var err2: String = null;
             var err: String = null;
             var wDisplayMode: sdl.Window.DisplayMode;
             var output: Dynamic = tool.log.LogUtils.getOutput(tool.log.BufferedFileOutput);
@@ -408,13 +408,13 @@ class ErrorHandler {
             }
             tool.ErrorHandler.sendReport(cast obj);
             try {
-                str2 = Std.string(e);
-                err = str2;
+                err2 = Std.string(e);
+                err = err2;
             } catch (var15:Dynamic) {
-                str2 = "????";
+                err2 = "????";
                 err = "????";
             }
-            Sys.println(str2 + stack);
+            Sys.println(err2 + stack);
             for (w in sdl.Window.windows) {
                 wDisplayMode = w.displayMode;
                 switch (wDisplayMode) {

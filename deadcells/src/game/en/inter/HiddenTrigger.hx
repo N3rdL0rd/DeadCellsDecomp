@@ -132,15 +132,15 @@ class HiddenTrigger extends en.Interactive {
                             all2.score += -value3;
                         }
                     }
-                    var e3: en.Interactive = dh.getBest();
-                    if (e3 != null) {
-                        switch(e3.triggerability){
+                    var e: en.Interactive = dh.getBest();
+                    if (e != null) {
+                        switch(e.triggerability){
                             case Never:
                             case Once:
-                                e3.triggerability = Triggerability.Never;
-                                e3.onDistantTrigger(this, by);
+                                e.triggerability = Triggerability.Never;
+                                e.onDistantTrigger(this, by);
                             case Always:
-                                e3.onDistantTrigger(this, by);
+                                e.onDistantTrigger(this, by);
                         }
                     }
                 }
@@ -154,7 +154,7 @@ class HiddenTrigger extends en.Interactive {
                     var ht: en.inter.HiddenTrigger;
                     var roomAt: Room;
                     var roomAt2: Room;
-                    var e1: en.inter.Examinable;
+                    var e: en.inter.Examinable;
                     var achievement: { function hasNext(): Bool; function next(): EAchievement; };
                     var survival: en.mob.AmazonSurvival;
                     var tactic: en.mob.AmazonTactic;
@@ -584,14 +584,14 @@ class HiddenTrigger extends en.Interactive {
                                 var n14: Int = 0;
                                 var inlineL41_9: Array<en.inter.Examinable> = pr.Level.inlineL41(this._level.entitiesByClass, 6498);
                                 while (n14 < inlineL41_9.length) {
-                                    e1 = inlineL41_9[n14];
+                                    e = inlineL41_9[n14];
                                     n14++;
                                     var roomAt8: Room;
-                                    if (e1._level == null) {
+                                    if (e._level == null) {
                                         roomAt8 = null;
                                     } else {
-                                        var levelMap10: LevelMap = (e1._level == null ? null : e1._level.map);
-                                        roomAt8 = levelMap10.getRoomAt(e1.cx, e1.cy);
+                                        var levelMap10: LevelMap = (e._level == null ? null : e._level.map);
+                                        roomAt8 = levelMap10.getRoomAt(e.cx, e.cy);
                                     }
                                     var roomAt9: Room;
                                     if (this._level == null) {
@@ -603,11 +603,11 @@ class HiddenTrigger extends en.Interactive {
                                     if (roomAt8 != roomAt9) {
                                         continue;
                                     }
-                                    if (e1.customId == "key") {
-                                        e1.destroy();
+                                    if (e.customId == "key") {
+                                        e.destroy();
                                     } else {
-                                        if (e1.customId == "hole") {
-                                            var e1Cd: tool.Cooldown = e1.cd;
+                                        if (e.customId == "hole") {
+                                            var e1Cd: tool.Cooldown = e.cd;
                                             var get2: Dynamic = e1Cd.fastCheck.get(811597824);
                                             var get4: tool.Cooldown.ToolCdInst = get2;
                                             if (get4 != null) {
@@ -615,7 +615,7 @@ class HiddenTrigger extends en.Interactive {
                                                 get4.frames = 0.0;
                                                 e1Cd.fastCheck.remove(get4.k);
                                             }
-                                            var e1Cd2: tool.Cooldown = e1.cd;
+                                            var e1Cd2: tool.Cooldown = e.cd;
                                             var get3: Dynamic = e1Cd2.fastCheck.get(813694976);
                                             var get5: tool.Cooldown.ToolCdInst = get3;
                                             if (get5 != null) {
@@ -685,11 +685,11 @@ class HiddenTrigger extends en.Interactive {
                             this.used = false;
                         case "introduceAmazonBrutal":
                             if (Std.is(by, en.Hero)) {
-                                var hero1: en.Hero = (cast by : en.Hero);
-                                var value13=hero1._level != null && (hero1._level == null ? null : hero1._level.map) != null && ((hero1._level == null ? null : hero1._level.map).hasColl(hero1.cx, hero1.cy + 1) && hero1.yr >= (hero1._level == null ? null : hero1._level.map).getGroundYr(hero1.cx, hero1.cy, hero1.xr, hero1.yr) && hero1.dy == 0.0 || !hero1.ignoreSlopes && Math.abs(hero1.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero1._level == null ? null : hero1._level.map); var slopeX: Int = hero1.cx; var slopeY: Int = hero1.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                                var hero: en.Hero = (cast by : en.Hero);
+                                var value13=hero._level != null && (hero._level == null ? null : hero._level.map) != null && ((hero._level == null ? null : hero._level.map).hasColl(hero.cx, hero.cy + 1) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0 || !hero.ignoreSlopes && Math.abs(hero.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero._level == null ? null : hero._level.map); var slopeX: Int = hero.cx; var slopeY: Int = hero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                                 var flag9: Bool;
-                                if (!value13 && hero1.collisionMode != CollisionMode.Ladder && hero1.collisionMode != CollisionMode.WallGrab) {
-                                    var hero1ActiveSkillsManager: tool.hero.HeroActiveSkillsManager = hero1.activeSkillsManager;
+                                if (!value13 && hero.collisionMode != CollisionMode.Ladder && hero.collisionMode != CollisionMode.WallGrab) {
+                                    var hero1ActiveSkillsManager: tool.hero.HeroActiveSkillsManager = hero.activeSkillsManager;
                                     flag9 = hero1ActiveSkillsManager.hero._level != null && hero1ActiveSkillsManager.hero._level.getRunningPowers(pow.Wings, hero1ActiveSkillsManager.hero, null, cast hero1ActiveSkillsManager.__atkRunningPowers).length > 0;
                                 } else {
                                     flag9 = true;
@@ -727,11 +727,11 @@ class HiddenTrigger extends en.Interactive {
                             }
                         case "introduceAmazonTactic":
                             if (Std.is(by, en.Hero)) {
-                                var hero2: en.Hero = (cast by : en.Hero);
-                                var value14=hero2._level != null && (hero2._level == null ? null : hero2._level.map) != null && ((hero2._level == null ? null : hero2._level.map).hasColl(hero2.cx, hero2.cy + 1) && hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx, hero2.cy, hero2.xr, hero2.yr) && hero2.dy == 0.0 || !hero2.ignoreSlopes && Math.abs(hero2.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero2._level == null ? null : hero2._level.map); var slopeX: Int = hero2.cx; var slopeY: Int = hero2.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                                var hero: en.Hero = (cast by : en.Hero);
+                                var value14=hero._level != null && (hero._level == null ? null : hero._level.map) != null && ((hero._level == null ? null : hero._level.map).hasColl(hero.cx, hero.cy + 1) && hero.yr >= (hero._level == null ? null : hero._level.map).getGroundYr(hero.cx, hero.cy, hero.xr, hero.yr) && hero.dy == 0.0 || !hero.ignoreSlopes && Math.abs(hero.dy) < 0.1 && ({ var slopeMap: LevelMap = (hero._level == null ? null : hero._level.map); var slopeX: Int = hero.cx; var slopeY: Int = hero.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                                 var flag11: Bool;
-                                if (!value14 && hero2.collisionMode != CollisionMode.Ladder && hero2.collisionMode != CollisionMode.WallGrab) {
-                                    var hero2ActiveSkillsManager: tool.hero.HeroActiveSkillsManager = hero2.activeSkillsManager;
+                                if (!value14 && hero.collisionMode != CollisionMode.Ladder && hero.collisionMode != CollisionMode.WallGrab) {
+                                    var hero2ActiveSkillsManager: tool.hero.HeroActiveSkillsManager = hero.activeSkillsManager;
                                     flag11 = hero2ActiveSkillsManager.hero._level != null && hero2ActiveSkillsManager.hero._level.getRunningPowers(pow.Wings, hero2ActiveSkillsManager.hero, null, cast hero2ActiveSkillsManager.__atkRunningPowers).length > 0;
                                 } else {
                                     flag11 = true;
@@ -797,8 +797,8 @@ class HiddenTrigger extends en.Interactive {
                                 if (!achievementHasNext) {
                                     break;
                                 }
-                                var achievement1: EAchievement = achievement.next();
-                                if (Achievements.hasAchievement(achievement1)) {
+                                var achievement: EAchievement = achievement.next();
+                                if (Achievements.hasAchievement(achievement)) {
                                     var user10: User;
                                     if (this._level == null) {
                                         user10 = null;
@@ -806,9 +806,9 @@ class HiddenTrigger extends en.Interactive {
                                         var level4: pr.Level = this._level;
                                         user10 = this._level.game.user;
                                     }
-                                    if (!user10.itemMeta.hasRevealedItemOrInCollector(blueprintsMap.get(achievement1))) {
+                                    if (!user10.itemMeta.hasRevealedItemOrInCollector(blueprintsMap.get(achievement))) {
                                         var level5: pr.Level = this._level;
-                                        this._level.game.hero.pickBlueprint(blueprintsMap.get(achievement1));
+                                        this._level.game.hero.pickBlueprint(blueprintsMap.get(achievement));
                                     }
                                 }
                             }
@@ -820,14 +820,14 @@ class HiddenTrigger extends en.Interactive {
                             var n19: Int = 0;
                             var inlineL41_14: Array<en.inter.door.TriggeredDoor> = pr.Level.inlineL41(this._level.entitiesByClass, 64804);
                             while (n19 < inlineL41_14.length) {
-                                var door1: en.inter.door.TriggeredDoor = inlineL41_14[n19];
+                                var door: en.inter.door.TriggeredDoor = inlineL41_14[n19];
                                 n19++;
                                 var roomAt14: Room;
-                                if (door1._level == null) {
+                                if (door._level == null) {
                                     roomAt14 = null;
                                 } else {
-                                    var levelMap16: LevelMap = (door1._level == null ? null : door1._level.map);
-                                    roomAt14 = levelMap16.getRoomAt(door1.cx, door1.cy);
+                                    var levelMap16: LevelMap = (door._level == null ? null : door._level.map);
+                                    roomAt14 = levelMap16.getRoomAt(door.cx, door.cy);
                                 }
                                 var roomAt15: Room;
                                 if (this._level == null) {
@@ -839,18 +839,18 @@ class HiddenTrigger extends en.Interactive {
                                 if (roomAt14 != roomAt15) {
                                     return;
                                 }
-                                if (door1._closed) {
-                                    switch(door1.triggerability){
+                                if (door._closed) {
+                                    switch(door.triggerability){
                                         case Never:
                                         case Once:
                                             var never3: Triggerability = Triggerability.Never;
-                                            door1.triggerability = never3;
-                                            door1.onDistantTrigger(this, by);
+                                            door.triggerability = never3;
+                                            door.onDistantTrigger(this, by);
                                         case Always:
-                                            door1.onDistantTrigger(this, by);
+                                            door.onDistantTrigger(this, by);
                                     }
                                 }
-                                door1.applyPermanentlyOpen();
+                                door.applyPermanentlyOpen();
                             }
                         case "paxEnd":
                             this._level.game.log.textWithTitle(Lang.t.get("A suivre...",null), Lang.t.get("Félicitations ! Vous avez atteint la fin de cette demo !",null), null, null);
@@ -866,10 +866,10 @@ class HiddenTrigger extends en.Interactive {
                             var n20: Int = 0;
                             var inlineL41_15: Array<en.inter.Door> = pr.Level.inlineL41(this._level.entitiesByClass, 30924);
                             while (n20 < inlineL41_15.length) {
-                                var door2: en.inter.Door = inlineL41_15[n20];
+                                var door: en.inter.Door = inlineL41_15[n20];
                                 n20++;
                                 var levelMap19: LevelMap = (this._level == null ? null : this._level.map);
-                                if (levelMap19.getRoomAt(door2.cx, door2.cy) == room && door2.broken) {
+                                if (levelMap19.getRoomAt(door.cx, door.cy) == room && door.broken) {
                                     worthy = false;
                                     break;
                                 }
@@ -878,20 +878,20 @@ class HiddenTrigger extends en.Interactive {
                                 var n21: Int = 0;
                                 var inlineL41_16: Array<en.inter.Examinable> = pr.Level.inlineL41(this._level.entitiesByClass, 6498);
                                 while (n21 < inlineL41_16.length) {
-                                    e1 = inlineL41_16[n21];
+                                    e = inlineL41_16[n21];
                                     n21++;
-                                    if (e1.customId == "unworthy") {
-                                        e1.destroy();
+                                    if (e.customId == "unworthy") {
+                                        e.destroy();
                                     }
                                 }
                             } else {
                                 var n22: Int = 0;
                                 var inlineL41_17: Array<en.inter.Examinable> = pr.Level.inlineL41(this._level.entitiesByClass, 6498);
                                 while (n22 < inlineL41_17.length) {
-                                    e1 = inlineL41_17[n22];
+                                    e = inlineL41_17[n22];
                                     n22++;
-                                    if (e1.customId == "worthy") {
-                                        e1.destroy();
+                                    if (e.customId == "worthy") {
+                                        e.destroy();
                                     }
                                 }
                             }
@@ -950,8 +950,8 @@ class HiddenTrigger extends en.Interactive {
                             var levelMap23: LevelMap;
                             if(flag15 && !(this._level == null ? null : this._level.game.user).itemMeta.hasUnlockedItem("KingDefault")){
                                 if (Std.is(by, en.Hero)) {
-                                    var hero3: en.Hero = (cast by : en.Hero);
-                                    new EnterTimeKeeperRoomFirst(hero3);
+                                    var hero: en.Hero = (cast by : en.Hero);
+                                    new EnterTimeKeeperRoomFirst(hero);
                                     var n24: Int = 0;
                                     var inlineL41_19: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
                                     while (n24 < inlineL41_19.length) {
@@ -1219,12 +1219,12 @@ class HiddenTrigger extends en.Interactive {
                             }
                         case "roomKingsHand":
                             if (Std.is(by, en.Hero)) {
-                                var hero4: en.Hero = (cast by : en.Hero);
+                                var hero: en.Hero = (cast by : en.Hero);
                                 if (this._level.game.isBossRush()) {
-                                    new EnterThroneBossRush(hero4);
+                                    new EnterThroneBossRush(hero);
                                 } else {
-                                    if (!hero4.hasSkin("king", null)) {
-                                        new EnterThroneRoom(hero4);
+                                    if (!hero.hasSkin("king", null)) {
+                                        new EnterThroneRoom(hero);
                                         var n28: Int = 0;
                                         var inlineL41_23: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
                                         while (n28 < inlineL41_23.length) {
@@ -1241,9 +1241,9 @@ class HiddenTrigger extends en.Interactive {
                             }
                         case "roomKingsHandAsKing":
                             if (Std.is(by, en.Hero)) {
-                                var hero5: en.Hero = (cast by : en.Hero);
-                                if (hero5.hasSkin("king", null)) {
-                                    new EnterThroneRoomAsKing(hero5);
+                                var hero: en.Hero = (cast by : en.Hero);
+                                if (hero.hasSkin("king", null)) {
+                                    new EnterThroneRoomAsKing(hero);
                                     var n29: Int = 0;
                                     var inlineL41_24: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this._level.entitiesByClass, 60264);
                                     while (n29 < inlineL41_24.length) {
@@ -1320,14 +1320,14 @@ class HiddenTrigger extends en.Interactive {
                                 var n31: Int = 0;
                                 var inlineL41_26: Array<en.mob.Medusa> = pr.Level.inlineL41(this._level.entitiesByClass, 13726);
                                 while (n31 < inlineL41_26.length) {
-                                    var e2: en.mob.Medusa = inlineL41_26[n31];
+                                    var e: en.mob.Medusa = inlineL41_26[n31];
                                     n31++;
                                     var roomAt38: Room;
-                                    if (e2._level == null) {
+                                    if (e._level == null) {
                                         roomAt38 = null;
                                     } else {
-                                        var levelMap42: LevelMap = (e2._level == null ? null : e2._level.map);
-                                        roomAt38 = levelMap42.getRoomAt(e2.cx, e2.cy);
+                                        var levelMap42: LevelMap = (e._level == null ? null : e._level.map);
+                                        roomAt38 = levelMap42.getRoomAt(e.cx, e.cy);
                                     }
                                     var roomAt39: Room;
                                     if (this._level == null) {
@@ -1337,7 +1337,7 @@ class HiddenTrigger extends en.Interactive {
                                         roomAt39 = levelMap43.getRoomAt(this.cx, this.cy);
                                     }
                                     if (roomAt38 == roomAt39) {
-                                        medusa = e2;
+                                        medusa = e;
                                         break;
                                     }
                                 }
@@ -1737,14 +1737,14 @@ class HiddenTrigger extends en.Interactive {
             defaultCheck = false;
         }
         if (defaultCheck) {
-            for (e1 in this._team.members) {
-                if ((e1.cx + e1.xr) * 24.0 >= this.r.x && (e1.cx + e1.xr) * 24.0 < this.r.x + this.r.w && (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= this.r.y && this.r.y + this.r.h >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) {
-                    this.trigger(e1);
+            for (e in this._team.members) {
+                if ((e.cx + e.xr) * 24.0 >= this.r.x && (e.cx + e.xr) * 24.0 < this.r.x + this.r.w && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= this.r.y && this.r.y + this.r.h >= (e.cy + e.yr) * 24.0 - e.hei * 0.5) {
+                    this.trigger(e);
                 }
             }
-            for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
-                if ((e2.cx + e2.xr) * 24.0 >= this.r.x && (e2.cx + e2.xr) * 24.0 < this.r.x + this.r.w && (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= this.r.y && this.r.y + this.r.h >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5) {
-                    this.trigger(e2);
+            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
+                if ((e.cx + e.xr) * 24.0 >= this.r.x && (e.cx + e.xr) * 24.0 < this.r.x + this.r.w && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= this.r.y && this.r.y + this.r.h >= (e.cy + e.yr) * 24.0 - e.hei * 0.5) {
+                    this.trigger(e);
                 }
             }
         }

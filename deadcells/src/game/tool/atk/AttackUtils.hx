@@ -313,18 +313,18 @@ class AttackUtils {
         } else {
             critMul = 1.0;
         }
-        var rawFinalDmg: Float = dmg * critMul;
-        dmg = rawFinalDmg;
+        var dmg2: Float = dmg * critMul;
+        dmg = dmg2;
         if (atk.hitResult == HitResult.Miss || atk.hitResult == HitResult.Block) {
-            missedDmg = rawFinalDmg;
-            rawFinalDmg = 0.0;
+            missedDmg = dmg2;
+            dmg2 = 0.0;
             dmg = 0.0;
         }
-        if (rawFinalDmg > 0.0 && rawFinalDmg < 1.0) {
-            rawFinalDmg = 1.0;
+        if (dmg2 > 0.0 && dmg2 < 1.0) {
+            dmg2 = 1.0;
             dmg = 1.0;
         }
-        atk.rawFinalDmg = rawFinalDmg;
+        atk.rawFinalDmg = dmg2;
         if (!atk.isSuccess()) {
             dmgScaledAdd = 0.0;
         }

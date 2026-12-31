@@ -48,9 +48,9 @@ class CliffMapBuilder extends MapBuilder {
         borders.sort(((((r1, r2) -> r1.y - r2.y) == null ? null : (r1, r2) -> r1.y - r2.y)));
         var y: Int = 0;
         var x: Int = this.getExtColl(dat, rooms[0], rooms[0].y);
-        var wid: Int = dat.wid;
+        var xMax: Int = dat.wid;
         var index: Int = 0;
-        var cy1: Int;
+        var cy: Int;
         var ratio: Float;
         while (y < dat.hei) {
             var nextY: Int = y;
@@ -85,8 +85,8 @@ class CliffMapBuilder extends MapBuilder {
             if (oldX < x) {
                 oldX = x;
             }
-            for (cy1 in y...nextY + 1) {
-                ratio = (cy1 - y) / (nextY + 1 - y);
+            for (cy in y...nextY + 1) {
+                ratio = (cy - y) / (nextY + 1 - y);
                 var value: Float = oldX + ((x : Float) - oldX) * ratio;
                 var xMin: Int;
                 if (value >= 0.0) {
@@ -95,9 +95,9 @@ class CliffMapBuilder extends MapBuilder {
                     var value2: Int = Std.int(value);
                     xMin = (value == value2 ? value2 : value2 - 1);
                 }
-                for (cx in xMin...wid) {
-                    if (!inRoomCells[cx + cy1 * dat.wid]) {
-                        dat.setCell(cx, cy1, ColType.Empty);
+                for (cx in xMin...xMax) {
+                    if (!inRoomCells[cx + cy * dat.wid]) {
+                        dat.setCell(cx, cy, ColType.Empty);
                     }
                 }
             }
@@ -123,24 +123,24 @@ class CliffMapBuilder extends MapBuilder {
         }
         var outsideRooms: Array<Room> = rooms2;
         for (room in outsideRooms) {
-            for (cx1 in room.x...room.x + room.wid) {
-                for (cy1 in room.y + room.hei...dat.hei) {
-                    if (inRoomCells[cx1 + cy1 * dat.wid]) {
+            for (cx in room.x...room.x + room.wid) {
+                for (cy in room.y + room.hei...dat.hei) {
+                    if (inRoomCells[cx + cy * dat.wid]) {
                         break;
                     }
-                    dat.setCell(cx1, cy1, ColType.Plain);
+                    dat.setCell(cx, cy, ColType.Plain);
                 }
             }
         }
         for (room in outsideRooms) {
             for (cx in room.x...room.x + room.wid) {
-                var cy2: Int = room.y - 1;
-                while (cy2 > 0) {
-                    if (inRoomCells[cx + cy2 * dat.wid]) {
+                var cy: Int = room.y - 1;
+                while (cy > 0) {
+                    if (inRoomCells[cx + cy * dat.wid]) {
                         break;
                     }
-                    dat.setCell(cx, cy2, ColType.Empty);
-                    cy2--;
+                    dat.setCell(cx, cy, ColType.Empty);
+                    cy--;
                 }
             }
         }
@@ -165,11 +165,11 @@ class CliffMapBuilder extends MapBuilder {
         outsideRooms = rooms3;
         for (room in outsideRooms) {
             for (cx in room.x...room.x + room.wid) {
-                for (cy1 in room.y + room.hei...dat.hei) {
-                    if (inRoomCells[cx + cy1 * dat.wid]) {
+                for (cy in room.y + room.hei...dat.hei) {
+                    if (inRoomCells[cx + cy * dat.wid]) {
                         break;
                     }
-                    dat.setCell(cx, cy1, ColType.Empty);
+                    dat.setCell(cx, cy, ColType.Empty);
                 }
             }
         }
@@ -194,13 +194,13 @@ class CliffMapBuilder extends MapBuilder {
         outsideRooms = rooms4;
         for (room in outsideRooms) {
             for (cx in room.x...room.x + room.wid) {
-                cy1 = room.y - 1;
-                while (cy1 > 0) {
-                    if (inRoomCells[cx + cy1 * dat.wid]) {
+                cy = room.y - 1;
+                while (cy > 0) {
+                    if (inRoomCells[cx + cy * dat.wid]) {
                         break;
                     }
-                    dat.setCell(cx, cy1, ColType.Plain);
-                    cy1--;
+                    dat.setCell(cx, cy, ColType.Plain);
+                    cy--;
                 }
             }
         }
@@ -212,10 +212,10 @@ class CliffMapBuilder extends MapBuilder {
         }
         outsideRooms = rooms5;
         for (room in outsideRooms) {
-            for (cy1 in room.y...room.y + room.hei - 1) {
+            for (cy in room.y...room.y + room.hei - 1) {
                 for (cx in 0...room.x) {
-                    if (!inRoomCells[cx + cy1 * dat.wid]) {
-                        dat.setCell(cx, cy1, ColType.Plain);
+                    if (!inRoomCells[cx + cy * dat.wid]) {
+                        dat.setCell(cx, cy, ColType.Plain);
                     }
                 }
             }
@@ -229,10 +229,10 @@ class CliffMapBuilder extends MapBuilder {
         }
         outsideRooms = rooms6;
         for (room in outsideRooms) {
-            for (cy1 in room.y...room.y + room.hei - 1) {
+            for (cy in room.y...room.y + room.hei - 1) {
                 for (cx in room.x...dat.wid) {
-                    if (!inRoomCells[cx + cy1 * dat.wid]) {
-                        dat.setCell(cx, cy1, ColType.Empty);
+                    if (!inRoomCells[cx + cy * dat.wid]) {
+                        dat.setCell(cx, cy, ColType.Empty);
                     }
                 }
             }
@@ -250,13 +250,13 @@ class CliffMapBuilder extends MapBuilder {
             var roomAbove: Room = outsideRooms[i];
             if (i % 2 != 0 && i + 1 < outsideRooms.length) {
                 var roomBelow: Room = outsideRooms[i + 1];
-                var n: Int = roomAbove.y + roomAbove.hei - 1;
+                var minY: Int = roomAbove.y + roomAbove.hei - 1;
                 var maxY: Int = roomBelow.y;
-                var aboveX: Int = this.getExtColl(dat, roomAbove, n);
+                var aboveX: Int = this.getExtColl(dat, roomAbove, minY);
                 var belowX: Int = this.getExtColl(dat, roomBelow, maxY);
-                var hei: Int = maxY - n;
-                for (cy in n...maxY) {
-                    ratio = (cy - n) / hei;
+                var hei: Int = maxY - minY;
+                for (cy in minY...maxY) {
+                    ratio = (cy - minY) / hei;
                     var value3: Float = aboveX + ((belowX : Float) - aboveX) * ratio;
                     var xBorder: Int;
                     if (value3 >= 0.0) {
@@ -291,9 +291,9 @@ class CliffMapBuilder extends MapBuilder {
             }
             for (room in outsideRooms) {
                 for (cx in room.x...room.x + room.wid - 1) {
-                    for (cy1 in room.y + room.hei...dat.hei) {
-                        if (!inRoomCells[cx + cy1 * dat.wid]) {
-                            dat.setCell(cx, cy1, ColType.Plain);
+                    for (cy in room.y + room.hei...dat.hei) {
+                        if (!inRoomCells[cx + cy * dat.wid]) {
+                            dat.setCell(cx, cy, ColType.Plain);
                         }
                     }
                 }
@@ -330,10 +330,10 @@ class CliffMapBuilder extends MapBuilder {
                 }
             }
         }
-        for (cx1 in 0...levelMap.wid) {
-            for (cy1 in 0...levelMap.hei) {
-                if (this.inRoomCells != null && !this.inRoomCells[cx1 + cy1 * levelMap.wid] && !levelMap.hasColl(cx1, cy1) && (levelMap.hasColl(cx1, cy1 + 1) || levelMap.hasColl(cx1, cy1 + 2) && !this.inRoomCells[cx1 + (cy1 + 1) * levelMap.wid] || levelMap.hasColl(cx1, cy1 + 3) && !this.inRoomCells[cx1 + (cy1 + 2) * levelMap.wid])) {
-                    levelMap.addSpot(12, cx1, cy1);
+        for (cx in 0...levelMap.wid) {
+            for (cy in 0...levelMap.hei) {
+                if (this.inRoomCells != null && !this.inRoomCells[cx + cy * levelMap.wid] && !levelMap.hasColl(cx, cy) && (levelMap.hasColl(cx, cy + 1) || levelMap.hasColl(cx, cy + 2) && !this.inRoomCells[cx + (cy + 1) * levelMap.wid] || levelMap.hasColl(cx, cy + 3) && !this.inRoomCells[cx + (cy + 2) * levelMap.wid])) {
+                    levelMap.addSpot(12, cx, cy);
                 }
             }
         }

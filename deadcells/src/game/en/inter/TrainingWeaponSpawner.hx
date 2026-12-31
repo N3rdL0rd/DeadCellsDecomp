@@ -148,8 +148,8 @@ class TrainingWeaponSpawner extends en.Interactive {
             if (this.get_weaponColorless() && !this.get_weaponLegendary()) {
                 inventItem.addAffix("Colorless");
             }
-            var n: Int = this.cy - this.spawnHeight;
-            var spawnedItem: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, n, inventItem, true, false);
+            var spawnCy: Int = this.cy - this.spawnHeight;
+            var spawnedItem: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, spawnCy, inventItem, true, false);
             spawnedItem.init();
             spawnedItem.setPosCase(spawnedItem.cx, spawnedItem.cy, this.xr, this.yr);
             this.spawnedItems.push(spawnedItem);

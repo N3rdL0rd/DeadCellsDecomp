@@ -183,12 +183,12 @@ class ParallaxGroup extends h2d.TileGroup {
         ideck.shuffle();
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Null<Float> = from;
-        var addParallax: ((Int, Float) -> Null<Float>) = function(n: Int, __lam1: Float): Null<Float> {
-            this.parallaxAdd(cast(curX, Float), y, tiles[n]);
+        var addParallax: ((Int, Float) -> Null<Float>) = function(ti: Int, space: Float): Null<Float> {
+            this.parallaxAdd(cast(curX, Float), y, tiles[ti]);
             if (onAdd != null) {
-                onAdd(cast(curX, Float), y, n);
+                onAdd(cast(curX, Float), y, ti);
             }
-            return curX += (tiles[n].width + __lam1) * dx / scale;
+            return curX += (tiles[ti].width + space) * dx / scale;
         };
         var ti: Null<Int>;
         while (true) {
@@ -204,8 +204,8 @@ class ParallaxGroup extends h2d.TileGroup {
             space = 0.0;
         }
         var ti: Null<Int>;
-        for (ti_it in indices) {
-            ti = ti_it;
+        for (ti2 in indices) {
+            ti = ti2;
             addParallax(cast(ti, Int), space);
         }
         if (scroll != 0.0) {
@@ -247,15 +247,15 @@ class ParallaxGroup extends h2d.TileGroup {
         ideck.shuffle();
         var dy: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curY: Null<Float> = from;
-        var addParallax: ((Int, Float) -> Null<Float>) = function(n: Int, __lam1: Float): Null<Float> {
+        var addParallax: ((Int, Float) -> Null<Float>) = function(ti: Int, space: Float): Null<Float> {
             var bounds: h2d.col.Bounds = this.bounds;
             var value2: Float = this.vwid / (bounds.xMax - bounds.xMin);
             x += xOffset / ((1.0 - value2) * this.scrollX + value2);
-            this.parallaxAdd(x, cast(curY, Float), tiles[n]);
+            this.parallaxAdd(x, cast(curY, Float), tiles[ti]);
             if (onAdd != null) {
-                onAdd(x, cast(curY, Float), n);
+                onAdd(x, cast(curY, Float), ti);
             }
-            return curY += (tiles[n].height + __lam1) * dy / scale;
+            return curY += (tiles[ti].height + space) * dy / scale;
         };
         var ti: Null<Int>;
         while (true) {
@@ -271,8 +271,8 @@ class ParallaxGroup extends h2d.TileGroup {
             space = 0.0;
         }
         var ti: Null<Int> = null;
-        for (ti_it in indices) {
-            ti = ti_it;
+        for (ti2 in indices) {
+            ti = ti2;
             addParallax(cast(ti, Int), space);
         }
         if (scroll != 0.0) {
@@ -314,19 +314,19 @@ class ParallaxGroup extends h2d.TileGroup {
         var randomAdditionalTileIndex: Int = -1;
         var dx: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curX: Null<Float> = from;
-        var addParallax: ((Int, Int, Int) -> Float) = function(n: Int, __lam1: Int, __lam2: Int): Float {
+        var addParallax: ((Int, Int, Int) -> Float) = function(i: Int, ti: Int, space: Int): Float {
             var tile: h2d.Tile;
-            if (n == randomAdditionalTileIndex) {
+            if (i == randomAdditionalTileIndex) {
                 tile = randomAdditionalTile;
             } else {
-                tile = tiles[__lam1];
+                tile = tiles[ti];
             }
             this.parallaxAdd(cast(curX, Float), y, tile);
             if (onAdd != null) {
-                onAdd(cast(curX, Float), y, __lam1);
+                onAdd(cast(curX, Float), y, ti);
             }
-            curX += (tiles[__lam1].width + __lam2) * dx / scale;
-            return curWid += tile.width + __lam2;
+            curX += (tiles[ti].width + space) * dx / scale;
+            return curWid += tile.width + space;
         };
         var fakeCurX: Null<Float> = curX;
         while (true) {
@@ -343,8 +343,8 @@ class ParallaxGroup extends h2d.TileGroup {
         }
         var addedParallaxesCount: Int = 0;
         var parallaxToAdd: { var space: Int; var ti: Int; };
-        for (parallaxToAdd_it in parallaxesToAdd) {
-            parallaxToAdd = parallaxToAdd_it;
+        for (parallaxToAdd2 in parallaxesToAdd) {
+            parallaxToAdd = parallaxToAdd2;
             addedParallaxesCount++;
             addParallax(addedParallaxesCount, parallaxToAdd.ti, parallaxToAdd.space);
         }
@@ -386,13 +386,13 @@ class ParallaxGroup extends h2d.TileGroup {
         var addedParallaxes: Array<{ var space: Int; var ti: Int; }> = ([] : Array<{ var space: Int; var ti: Int; }>);
         var dy: Int = (cast(from, Float) < cast(to, Float) ? 1 : -1);
         var curY: Null<Float> = from;
-        var addParallax: ((Int, Int) -> Int) = function(n: Int, __lam1: Int): Int {
-            this.parallaxAdd(x, cast(curY, Float), tiles[n]);
+        var addParallax: ((Int, Int) -> Int) = function(ti: Int, space: Int): Int {
+            this.parallaxAdd(x, cast(curY, Float), tiles[ti]);
             if (onAdd != null) {
-                onAdd(x, cast(curY, Float), n);
+                onAdd(x, cast(curY, Float), ti);
             }
-            curY += (tiles[n].height + __lam1) * dy / scale;
-            return curHeight += tiles[n].height + __lam1;
+            curY += (tiles[ti].height + space) * dy / scale;
+            return curHeight += tiles[ti].height + space;
         };
         while (true) {
             if (!(curHeight < totalHeight)) {

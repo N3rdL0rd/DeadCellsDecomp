@@ -43,8 +43,8 @@ class PiercedPolygon {
         var result: Array<Vertex> = ([] : Array<Vertex>);
         var p: PiercedPolygonIterator = this.iterator();
         while (p.hasNext()) {
-            var p1: Polygon = p.next();
-            for (v in p1.vertices) {
+            var p: Polygon = p.next();
+            for (v in p.vertices) {
                 result.push(v);
             }
         }
@@ -55,8 +55,8 @@ class PiercedPolygon {
         var result: Array<Segment> = ([] : Array<Segment>);
         var p: PiercedPolygonIterator = this.iterator();
         while (p.hasNext()) {
-            var p1: Polygon = p.next();
-            for (e in p1.getEdges()) {
+            var p: Polygon = p.next();
+            for (e in p.getEdges()) {
                 result.push(e);
             }
         }
@@ -76,7 +76,7 @@ class PiercedPolygon {
                 segments.push(edge2);
             }
         }
-        var edges1: Array<Segment> = segments;
+        var edges2: Array<Segment> = segments;
         var vertexes: Array<Vertex> = ([] : Array<Vertex>);
         for (vert in (verts : Array<Vertex>)) {
             if (PiercedPolygon.HDIAG_START_MATRIX[vert.sample]) {
@@ -91,7 +91,7 @@ class PiercedPolygon {
             }
         }
         var vEnds: Array<Vertex> = vertexes2;
-        edges1.sort(Segment.xMinSort);
+        edges2.sort(Segment.xMinSort);
         vStarts.sort(Vertex.xSort);
         vEnds.sort(Vertex.xSort);
         var iEnds: Int = 0;
@@ -103,8 +103,8 @@ class PiercedPolygon {
                 }
                 iEnds++;
             }
-            while (iEdges < edges1.length) {
-                if (edges1[iEdges].a.x > vStart.x) {
+            while (iEdges < edges2.length) {
+                if (edges2[iEdges].a.x > vStart.x) {
                     break;
                 }
                 iEdges++;
@@ -115,8 +115,8 @@ class PiercedPolygon {
                     continue;
                 }
                 var valid: Bool = true;
-                for (j in iEdges...edges1.length) {
-                    var edge: Segment = edges1[j];
+                for (j in iEdges...edges2.length) {
+                    var edge: Segment = edges2[j];
                     if (edge.a.x >= vEnd.x) {
                         break;
                     }
@@ -137,7 +137,7 @@ class PiercedPolygon {
                 segments2.push(edge3);
             }
         }
-        edges1 = segments2;
+        edges2 = segments2;
         var vertexes3: Array<Vertex> = ([] : Array<Vertex>);
         for (vert3 in (verts : Array<Vertex>)) {
             if (PiercedPolygon.VDIAG_START_MATRIX[vert3.sample]) {
@@ -152,7 +152,7 @@ class PiercedPolygon {
             }
         }
         vEnds = vertexes4;
-        edges1.sort(Segment.yMinSort);
+        edges2.sort(Segment.yMinSort);
         vStarts.sort(Vertex.ySort);
         vEnds.sort(Vertex.ySort);
         iEnds = 0;
@@ -164,8 +164,8 @@ class PiercedPolygon {
                 }
                 iEnds++;
             }
-            while (iEdges < edges1.length) {
-                if (edges1[iEdges].a.y > vStart.y) {
+            while (iEdges < edges2.length) {
+                if (edges2[iEdges].a.y > vStart.y) {
                     break;
                 }
                 iEdges++;
@@ -176,8 +176,8 @@ class PiercedPolygon {
                     continue;
                 }
                 var valid: Bool = true;
-                for (j in iEdges...edges1.length) {
-                    var edge: Segment = edges1[j];
+                for (j in iEdges...edges2.length) {
+                    var edge: Segment = edges2[j];
                     if (edge.a.y >= vEnd.y) {
                         break;
                     }

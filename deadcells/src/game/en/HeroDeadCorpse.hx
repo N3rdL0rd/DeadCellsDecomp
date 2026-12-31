@@ -50,11 +50,11 @@ class HeroDeadCorpse extends Entity {
         var n: Int = (cells > 5 ? 5 : cells);
         this.cells -= n;
         for (i in 0...n) {
-            var e1: en.loot.GenericCell;
-            e1 = new en.loot.GenericCell(this._level, this.cx, this.cy, false, 0.5 + Math.random() * 0.5, null);
-            e1.init();
-            e1.dx = -0.4 + 0.8 * i / (n - 1) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-            e1.dy = -(0.2 + Math.random() * 0.39999999999999997);
+            var e: en.loot.GenericCell;
+            e = new en.loot.GenericCell(this._level, this.cx, this.cy, false, 0.5 + Math.random() * 0.5, null);
+            e.init();
+            e.dx = -0.4 + 0.8 * i / (n - 1) + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+            e.dy = -(0.2 + Math.random() * 0.39999999999999997);
         }
     }
 

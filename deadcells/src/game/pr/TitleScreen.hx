@@ -468,10 +468,10 @@ class TitleScreen extends Pkg_ui_Process {
                     this.addMenu(inlineL113, fn, inlineL113_2, null);
                 } else {
                     if (!gameExistsOnTwitch) {
-                        var close: (((Void -> Void)) -> Void);
-                        close = this.close;
+                        var f: (((Void -> Void)) -> Void);
+                        f = this.close;
                         var inlineL113_3: String = gameExistAndIsCustom ? Lang.t.get("Continuer (mode personnalisé)",null) : Lang.t.get("Continuer (mode normal)",null);
-                        this.addMenu(inlineL113_3, () -> close(() -> Main.ME.launchGame(LaunchMode.LoadSave, false, 0.8)), null, null);
+                        this.addMenu(inlineL113_3, () -> f(() -> Main.ME.launchGame(LaunchMode.LoadSave, false, 0.8)), null, null);
                     }
                 }
             }
@@ -669,7 +669,7 @@ class TitleScreen extends Pkg_ui_Process {
             }
         }
     };
-        inter.onMove = (this_) -> {
+        inter.onMove = (e) -> {
         var controller2: tool.Controller.ControllerAccess = this.controller;
         if (!controller2.manualLock && !controller2.parent.isLocked && (controller2.parent.exclusiveId == null || controller2.parent.exclusiveId == controller2.id) && !(Sys.time() < controller2.parent.suspendTimer)) {
             var indexOf: Int = this.menuItems.indexOf(mi, null);

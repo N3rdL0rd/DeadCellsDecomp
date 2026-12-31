@@ -51,11 +51,11 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
             var team: tool.Team = owner3._team;
             e = team.opponentsIterator.reset(team);
         }
-        var e1: Entity;
+        var e2: Entity;
         while (e.hasNext()) {
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }
@@ -95,18 +95,18 @@ class MultiKickBoots extends tool.Cooldown.Weapon {
                 e = team2.opponentsIterator.reset(team2);
             }
             while (e.hasNext()) {
-                e1 = e.next();
-                if (super.canHit(e1, null)) {
-                    e1.setAffectS(17, 3.0);
-                    e1.setAffectS(104, 0.66, Const.scaleHeroValueToTier(this.itemInf.props.power2, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
+                e2 = e.next();
+                if (super.canHit(e2, null)) {
+                    e2.setAffectS(17, 3.0);
+                    e2.setAffectS(104, 0.66, Const.scaleHeroValueToTier(this.itemInf.props.power2, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), null);
                     var owner5: en.Hero;
                     owner5 = this.owner;
                     var bump2: Float;
                     bump2 = cast(bump, Float);
-                    var dir: Int = (e1 == null ? owner5.dir : ((owner5.cx + owner5.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1));
+                    var dir: Int = (e2 == null ? owner5.dir : ((owner5.cx + owner5.xr) * 24.0 > (e2.cx + e2.xr) * 24.0 ? -1 : 1));
                     var value8: Float;
-                    value8 = bump2 * dir * e1.getDiminishingFactor(42, 5, 40, null);
-                    e1.bump(value8, 0.0, null);
+                    value8 = bump2 * dir * e2.getDiminishingFactor(42, 5, 40, null);
+                    e2.bump(value8, 0.0, null);
                 }
             }
             this.owner.tryToKickGrenades((this.areas != null ? this.areas[super.get_cycle()] : null), this.item, (0.85 + Math.random() * 0.29999999999999993) * cast(bump, Float), this.owner.getRelevantTierFor(this.item), null, null);

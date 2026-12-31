@@ -24,14 +24,14 @@ class TickWall extends en.inter.ForceField {
         this.arms.push(arm);
         x = (this.cx + this.xr) * 24.0 + (Math.random() - 0.5) * 24.0;
         y = (this.cy + this.yr) * 24.0 + (Math.random() - 0.5) * 24.0;
-        var arm1: en.mob.boss.mamaTick.TickArm = new en.mob.boss.mamaTick.TickArm(null, x, y);
-        this._level.scroller.addChildAt(arm1.anim, Const.DP_ROOM_MAIN);
-        this.arms.push(arm1);
+        var arm2: en.mob.boss.mamaTick.TickArm = new en.mob.boss.mamaTick.TickArm(null, x, y);
+        this._level.scroller.addChildAt(arm2.anim, Const.DP_ROOM_MAIN);
+        this.arms.push(arm2);
         x = (this.cx + this.xr) * 24.0 + (Math.random() - 0.5) * 24.0;
         y = (this.cy + this.yr) * 24.0 + (Math.random() - 0.5) * 24.0;
-        var arm11: en.mob.boss.mamaTick.TickArm = new en.mob.boss.mamaTick.TickArm(null, x, y);
-        this._level.scroller.addChildAt(arm11.anim, Const.DP_ROOM_MAIN);
-        this.arms.push(arm11);
+        var arm3: en.mob.boss.mamaTick.TickArm = new en.mob.boss.mamaTick.TickArm(null, x, y);
+        this._level.scroller.addChildAt(arm3.anim, Const.DP_ROOM_MAIN);
+        this.arms.push(arm3);
         x = (this.cx + this.xr) * 24.0 + (Math.random() - 0.5) * 24.0;
         y = (this.cy + this.yr) * 24.0 + (Math.random() - 0.5) * 24.0;
         arm = new en.mob.boss.mamaTick.TickArm(null, x, y);
@@ -39,9 +39,9 @@ class TickWall extends en.inter.ForceField {
         this.arms.push(arm);
         x = (this.cx + this.xr) * 24.0 + (Math.random() - 0.5) * 24.0;
         y = (this.cy + this.yr) * 24.0 + (Math.random() - 0.5) * 24.0;
-        arm1 = new en.mob.boss.mamaTick.TickArm(null, x, y);
-        this._level.scroller.addChildAt(arm1.anim, Const.DP_ROOM_MAIN);
-        this.arms.push(arm1);
+        arm2 = new en.mob.boss.mamaTick.TickArm(null, x, y);
+        this._level.scroller.addChildAt(arm2.anim, Const.DP_ROOM_MAIN);
+        this.arms.push(arm2);
     }
 
     public override function fixedUpdate(): Void {

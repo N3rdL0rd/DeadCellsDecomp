@@ -39,7 +39,7 @@ class BecomeBoss extends tool.Cooldown.TwitchVote {
         var numVoter: Int = 0;
         var k: { function hasNext(): Bool; function next(): String; } = this.userVotes.keys();
         while (k.hasNext()) {
-            var k1: String = k.next();
+            var k: String = k.next();
             numVoter++;
         }
         if (this.prevNumVoter < numVoter) {
@@ -55,14 +55,14 @@ class BecomeBoss extends tool.Cooldown.TwitchVote {
         var all: Array<String> = ([] : Array<String>);
         var k: { function hasNext(): Bool; function next(): String; } = this.userVotes.keys();
         while (k.hasNext()) {
-            var k1: String;
-            k1 = k.next();
+            var k2: String;
+            k2 = k.next();
             var current: en.tpet.CaptainChicken;
             current = en.tpet.CaptainChicken.getCurrent();
-            if (current != null && current.userNick == k1) {
+            if (current != null && current.userNick == k2) {
                 continue;
             }
-            all.push(k1);
+            all.push(k2);
         }
         if (all.length > 0) {
             var u: String = all[Std.random(all.length)];

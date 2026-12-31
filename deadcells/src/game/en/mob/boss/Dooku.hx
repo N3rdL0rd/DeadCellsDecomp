@@ -881,8 +881,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var spawnOrder: Array<Int> = list;
         var i:Int=0; var propsCount=inf2.props.count;
-        while(i<cast(propsCount,Int)){var j=i++;
-            spawnOrder[j]=j;
+        while(i<cast(propsCount,Int)){var i=i++;
+            spawnOrder[i]=i;
         }
         atk2.dynOnChargeStart = () -> {
             atk2.playChargeSfx(null, null);
@@ -1285,7 +1285,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.grabbedHero = null;
             this.resetAndWait(inf6.lockAiAfter*(this.bossLevel>=3 ? this.speedMultiplier : 1.0));
         };
-        var dir6: ((Float) -> Int) = (this_) -> {
+        var dir6: ((Float) -> Int) = (r) -> {
             this.resetAndWait(inf6.lockAiAfter*(this.bossLevel>=3 ? this.speedMultiplier : 1.0));
             if (this.grabbedHero != null) {
                 this.grabbedHero.unlockControls();
@@ -1484,8 +1484,8 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.resetAndWait(inf.lockAiAfter * (this.bossLevel >= 3 ? this.speedMultiplier : 1.0), true);
             }
         };
-        atk.dynOnTouchEntity = function(this_: Entity): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(e: Entity): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
         atk.dynOnInterrupt = function(value: Float): Void {
             this.resetAndWait(inf.lockAiAfter);

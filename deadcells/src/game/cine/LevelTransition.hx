@@ -152,22 +152,22 @@ class LevelTransition extends GameCinematic {
             }, 0, null);
         } else {
             if (this.jump != null) {
-                var hero1: en.Hero = pr.Game.ME.hero;
-                hero1.onTeleportation();
+                var hero2: en.Hero = pr.Game.ME.hero;
+                hero2.onTeleportation();
                 var oldFrict: Float = 0.0;
-                var hero1Cd: tool.Cooldown = hero1.cd;
+                var hero1Cd: tool.Cooldown = hero2.cd;
                 var value2: Float;
-                hero1Cd._setF(815792128, 99999.0 * hero1.cd.baseFps, false);
+                hero1Cd._setF(815792128, 99999.0 * hero2.cd.baseFps, false);
                 var moonwalkEasterEgg: Bool = false;
                 if (pr.Game.ME.user.userStats.hasSeenMob("Queen")) {
                     moonwalkEasterEgg = Std.random(1001) <= 0;
                 }
                 var lastTw: Array<Tween> = ([] : Array<Tween>);
                 var setIsAlwaysUpdated: ((Bool) -> Void);
-                setIsAlwaysUpdated = function(value:Bool):Void { hero1.isAlwaysUpdated = value; };
+                setIsAlwaysUpdated = function(value:Bool):Void { hero2.isAlwaysUpdated = value; };
                 this.cm.__beginNewQueue();
                 this.cm.__add(function(): Void {
-                    hero1.heroHead.cineHeadMode = tool.HeadMode.Normal;
+                    hero2.heroHead.cineHeadMode = tool.HeadMode.Normal;
                 }, 0, null);
                 this.cm.__add(function(): Void {
                     pr.Game.ME.curLevel.viewport.stopTracking();
@@ -182,13 +182,13 @@ class LevelTransition extends GameCinematic {
                     curLevelViewport.oldRealY = curLevelViewport.realY;
                 }, 0, null);
                 this.cm.__add(function(): Void {
-                    hero1.hasGravity = false;
+                    hero2.hasGravity = false;
                 }, 0, null);
                 this.cm.__add(function(): Void {
                     setIsAlwaysUpdated(true);
                 }, 0, null);
                 this.cm.__add(function(): Void {
-                    hero1.setPosCase(this.jump.startCx, this.jump.startCy, null, null);
+                    hero2.setPosCase(this.jump.startCx, this.jump.startCy, null, null);
                 }, 0, null);
                 this.cm.__add(function(): Void {
                     Main.ME.fadeOut(this.multFade);
@@ -215,63 +215,63 @@ class LevelTransition extends GameCinematic {
                 }
                 if (moonwalkEasterEgg) {
                     this.cm.__add(function(): Void {
-                        hero1.spr.get_anim().playOverlap("moonwalk", 1.0);
+                        hero2.spr.get_anim().playOverlap("moonwalk", 1.0);
                     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
-                    hero1.collisionMode = CollisionMode.Normal;
+                    hero2.collisionMode = CollisionMode.Normal;
                 }, 0, null);
                 this.cm.__add(function(): Void {
-                    hero1.hasGravity = true;
+                    hero2.hasGravity = true;
                 }, 0, null);
                 this.cm.__add(function(): Void {
-                    hero1.dy = -2.0;
-                }, 0, null);
-                this.cm.__add(function(): Void {
-                    var fn2: ((Float) -> Void);
-                    var tw2: Tweenie = this.tw;
-                    var _tween: Tween = tw2.create_(function(): Dynamic { return hero1.gravity; }, function(hero: Dynamic): Void { hero1.gravity = cast(hero, Float); }, null, 0.0, TType.TLoop, cast 750);
+                    hero2.dy = -2.0;
                 }, 0, null);
                 this.cm.__add(function(): Void {
                     var fn2: ((Float) -> Void);
                     var tw2: Tweenie = this.tw;
-                    var _tween: Tween = tw2.create_(function(): Dynamic { return hero1.dx; }, function(hero: Dynamic): Void { hero1.dx = cast(hero, Float); }, cast 0, 0.35, TType.TEase, cast 500);
+                    var _tween: Tween = tw2.create_(function(): Dynamic { return hero2.gravity; }, function(hero: Dynamic): Void { hero2.gravity = cast(hero, Float); }, null, 0.0, TType.TLoop, cast 750);
+                }, 0, null);
+                this.cm.__add(function(): Void {
+                    var fn2: ((Float) -> Void);
+                    var tw2: Tweenie = this.tw;
+                    var _tween: Tween = tw2.create_(function(): Dynamic { return hero2.dx; }, function(hero: Dynamic): Void { hero2.dx = cast(hero, Float); }, cast 0, 0.35, TType.TEase, cast 500);
                 }, 0, null);
                 this.cm.__add(function(): Void {
                 }, 500, null);
                 this.cm.__add(function(): Void {
                     var fn2: ((Float) -> Void);
                     var tw2: Tweenie = this.tw;
-                    var _tween: Tween = tw2.create_(function(): Dynamic { return hero1.dx; }, function(hero: Dynamic): Void { hero1.dx = cast(hero, Float); }, 0.35, 0.0, TType.TEase, cast 1500);
+                    var _tween: Tween = tw2.create_(function(): Dynamic { return hero2.dx; }, function(hero: Dynamic): Void { hero2.dx = cast(hero, Float); }, 0.35, 0.0, TType.TEase, cast 1500);
                     lastTw[0] = _tween;
                 }, 0, null);
                 this.cm.__add(function(): Void {
                     lastTw[0].update(function() {
                         var flag: Bool;
-                        if (hero1._level != null) {
+                        if (hero2._level != null) {
                             var levelMap: LevelMap;
-                            if (hero1._level == null) {
+                            if (hero2._level == null) {
                                 levelMap = null;
                             } else {
-                                levelMap = hero1._level.map;
+                                levelMap = hero2._level.map;
                             }
                             if (levelMap != null) {
                                 var levelMap2: LevelMap;
-                                if (hero1._level == null) {
+                                if (hero2._level == null) {
                                     levelMap2 = null;
                                 } else {
-                                    levelMap2 = hero1._level.map;
+                                    levelMap2 = hero2._level.map;
                                 }
-                                var cx2: Int = hero1.cx;
-                                var n: Int = hero1.cy + 1;
+                                var cx2: Int = hero2.cx;
+                                var n: Int = hero2.cy + 1;
                                 var levelMap3: LevelMap;
                                 var n2: Int;
                                 var n3: Int;
                                 flag = (levelMap2.hasColl(cx2,n) &&
-                                hero1.yr >= (hero1._level == null ? null : hero1._level.map).getGroundYr(hero1.cx,hero1.cy,hero1.xr,hero1.yr) && hero1.dy == 0.0) || (!hero1.ignoreSlopes && Math.abs(hero1.dy)<0.1 && {
-                                    var map = hero1._level == null ? null : hero1._level.map;
-                                    var x = hero1.cx;
-                                    var y = hero1.cy;
+                                hero2.yr >= (hero2._level == null ? null : hero2._level.map).getGroundYr(hero2.cx,hero2.cy,hero2.xr,hero2.yr) && hero2.dy == 0.0) || (!hero2.ignoreSlopes && Math.abs(hero2.dy)<0.1 && {
+                                    var map = hero2._level == null ? null : hero2._level.map;
+                                    var x = hero2.cx;
+                                    var y = hero2.cy;
                                     x >= 0 && x < map.wid && y >= 0 && y < map.hei && map.collisions[x+y*map.wid] & 512 != 0;
                                 });
                             } else {
@@ -283,16 +283,16 @@ class LevelTransition extends GameCinematic {
                         if (flag) {
                             lastTw[0].endWithoutCallbacks();
                             if (moonwalkEasterEgg) {
-                                hero1.spr.get_anim().clearOverlapAnim();
+                                hero2.spr.get_anim().clearOverlapAnim();
                                 var direction = -1;
-                                if (hero1.onDirChange != null && hero1.dir != direction) {
-                                    hero1.onDirChange(direction);
+                                if (hero2.onDirChange != null && hero2.dir != direction) {
+                                    hero2.onDirChange(direction);
                                 }
-                                @:bypassAccessor hero1.dir = direction;
+                                @:bypassAccessor hero2.dir = direction;
                             }
-                            pr.Game.ME.curLevel.fx.landSmoke((hero1.cx + hero1.xr) * 24.0, (hero1.cy + hero1.yr) * 24.0, 20);
-                            hero1.spr.get_anim().play("land", null, null).stopOnLastFrame();
-                            hero1.gravity = 0.065;
+                            pr.Game.ME.curLevel.fx.landSmoke((hero2.cx + hero2.xr) * 24.0, (hero2.cy + hero2.yr) * 24.0, 20);
+                            hero2.spr.get_anim().play("land", null, null).stopOnLastFrame();
+                            hero2.gravity = 0.065;
                             pr.Game.ME.curLevel.viewport.bumpAng(-Math.PI * 0.5, cast 1);
                             pr.Game.ME.curLevel.viewport.shakeS(0.0, 0.5, 0.5);
                             this.cm.signal("touchGround");
@@ -304,7 +304,7 @@ class LevelTransition extends GameCinematic {
                 this.cm.__add(function(): Void {
                 }, 500, null);
                 this.cm.__add(function(): Void {
-                    var play: AnimManager = (hero1).spr.get_anim().play("rise", null, null);
+                    var play: AnimManager = (hero2).spr.get_anim().play("rise", null, null);
                     if (!play.destroyed && play.stack.length > 0) {
                         play.stack[play.stack.length - 1].speed = 0.75;
                     }
@@ -314,10 +314,10 @@ class LevelTransition extends GameCinematic {
                 }, 0, null);
                 this.cm.__add(function(): Void {
                     this.hideBars(function() {
-                        var cd2: tool.Cooldown = hero1.cd;
+                        var cd2: tool.Cooldown = hero2.cd;
                         cd2._unsetK(815792128);
                         pr.Game.ME.hud.show(null);
-                        pr.Game.ME.curLevel.viewport.track(hero1, null);
+                        pr.Game.ME.curLevel.viewport.track(hero2, null);
                         if (this.onEnteredLevel != null) {
                             this.onEnteredLevel();
                         }
@@ -349,9 +349,9 @@ class LevelTransition extends GameCinematic {
                         if (!play.destroyed && play.stack.length > 0) {
                             play.stack[play.stack.length - 1].speed = 0.5;
                         }
-                        var signal = this.cm.signal;
+                        var f = this.cm.signal;
                         play.onEnd(function(): Void {
-                            signal("climb");
+                            f("climb");
                         });
                         return;
                     }, 0, null);
@@ -362,9 +362,9 @@ class LevelTransition extends GameCinematic {
                         if (!play.destroyed && play.stack.length > 0) {
                             play.stack[play.stack.length - 1].speed = 0.5;
                         }
-                        var signal = this.cm.signal;
+                        var f = this.cm.signal;
                         play.onEnd(function(): Void {
-                            signal("rise");
+                            f("rise");
                         });
                         return;
                     }, 0, null);

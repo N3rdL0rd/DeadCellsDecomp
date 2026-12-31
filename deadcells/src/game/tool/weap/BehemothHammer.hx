@@ -233,11 +233,11 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             var team: tool.Team = owner6._team;
             e = team.opponentsIterator.reset(team);
         }
-        var e1: Entity;
+        var e2: Entity;
         while (e.hasNext()) {
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }
@@ -298,14 +298,14 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         } else { flag2 = false; }
         if (flag2) {
             var map2: LevelMap;
-            var shockWaveHit: ((Float, Float) -> Void) = (this_, x) -> {
+            var shockWaveHit: ((Float, Float) -> Void) = (x2, y) -> {
         var area: tool.LevelAreaAffect;
         var e: tool.Team.TeamIterator;
-        var e1: Entity;
+        var e2: Entity;
         var left: Bool;
-        this.owner._level.fx.behemothAttack(this_, x);
-        var cx: Int = Math.floor(this_ / 24.0);
-        var cy: Int = Math.floor(x / 24.0) - 1;
+        this.owner._level.fx.behemothAttack(x2, y);
+        var cx: Int = Math.floor(x2 / 24.0);
+        var cy: Int = Math.floor(y / 24.0) - 1;
         var ownerSpr: pr.Level = this.owner._level;
                 var rpMap = ownerSpr.map;
         if (cx >= 0 && cx < rpMap.wid && cy >= 0 && cy < rpMap.hei) {
@@ -324,10 +324,10 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             e = map2.opponentsIterator.reset(map2);
         }
         while (e.hasNext()) {
-            e1 = e.next();
-            var value10: Float = (e1.cx + e1.xr) * 24.0 - this_;
-            var value11: Float = (e1.cy + e1.yr) * 24.0 - x;
-            if (value10 * value10 + value11 * value11 <= 2304.0 && x >= (e1.cy + e1.yr) * 24.0 && !e1.cd._hasSetF(1461714944, 0.5 * e1.cd.baseFps, false)) {
+            e2 = e.next();
+            var value10: Float = (e2.cx + e2.xr) * 24.0 - x2;
+            var value11: Float = (e2.cy + e2.yr) * 24.0 - y;
+            if (value10 * value10 + value11 * value11 <= 2304.0 && y >= (e2.cy + e2.yr) * 24.0 && !e2.cd._hasSetF(1461714944, 0.5 * e2.cd.baseFps, false)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, this.itemInf.props.power, this.owner.getRelevantTierFor(this.item));
                 a.addTag(1);
                 a.addTag(14);
@@ -336,7 +336,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
                 a.addTag(7);
                 a.addTag(9);
                 a.addTag(14);
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e2);
             }
         }
         return;
@@ -366,9 +366,9 @@ class BehemothHammer extends tool.Cooldown.Weapon {
                 var props: Rows.StrikeRowProps;
                 if (cast(curSkillInf.props.range, Float) < value12) {
                     var rpDelayer = this.owner.delayer;
-                    var rpX = (cx + 0.5) * 24.0;
-                    var rpY: Float = (this.owner._level.map.getGroundY(cx, this.owner.cy) + 1) * 24;
-                    rpDelayer.addS(null, function(): Void { shockWaveHit(rpX, rpY); }, (d - 1) * 0.05);
+                    var x = (cx + 0.5) * 24.0;
+                    var y: Float = (this.owner._level.map.getGroundY(cx, this.owner.cy) + 1) * 24;
+                    rpDelayer.addS(null, function(): Void { shockWaveHit(x, y); }, (d - 1) * 0.05);
                 }
             }
         }
@@ -379,6 +379,6 @@ class BehemothHammer extends tool.Cooldown.Weapon {
         return anyHit;
     }
 
-    public override function dynOnAttackAnim(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnAttackAnim(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
     }
 }

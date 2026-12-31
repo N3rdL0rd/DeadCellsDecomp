@@ -89,16 +89,16 @@ class Shocker extends en.Mob {
         this.cd._setF(-2113929216, 99999.0 * this.cd.baseFps, false);
         return;
     };
-        atk.dynOnCharging = (this_) -> {
-        if (this_ >= 0.4) {
-            this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.distance, Float) * 24.0, (this_ - 0.4) / 0.6, 16711680);
+        atk.dynOnCharging = (r) -> {
+        if (r >= 0.4) {
+            this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.distance, Float) * 24.0, (r - 0.4) / 0.6, 16711680);
         }
         var fx2: Fx = this._level.fx;
         if (this._infos == null) {
             var get2: Rows.MobRow = Data.mob.byId.get(this.type);
             this._infos = get2;
         }
-        fx2.chargeCaster(this, this_, cast(this._infos.glowOuterColor, Int));
+        fx2.chargeCaster(this, r, cast(this._infos.glowOuterColor, Int));
         if (this._infos == null) {
             var get3: Rows.MobRow = Data.mob.byId.get(this.type);
             this._infos = get3;
@@ -110,11 +110,11 @@ class Shocker extends en.Mob {
         }
         var glowOuterColor: Int = cast(this._infos.glowOuterColor, Int);
         var value: Float = ((glowInnerColor >>> 16 : UInt));
-        var value2: Float = value + ((((glowOuterColor >>> 16 : UInt))) - value) * this_;
+        var value2: Float = value + ((((glowOuterColor >>> 16 : UInt))) - value) * r;
         var value3: Float = ((glowInnerColor >>> 8 & 255 : UInt));
-        var value4: Float = value3 + ((((glowOuterColor >>> 8 & 255 : UInt))) - value3) * this_;
+        var value4: Float = value3 + ((((glowOuterColor >>> 8 & 255 : UInt))) - value3) * r;
         var value5: Float = (glowInnerColor & 255 : UInt);
-        var value6: Float = value5 + (((glowOuterColor & 255 : UInt)) - value5) * this_;
+        var value6: Float = value5 + (((glowOuterColor & 255 : UInt)) - value5) * r;
         this.setGlowColor(Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0))) << 16 | Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0))) << 8 | Std.int((value6 > 0.0 ? value6 + 0.5 : (value6 < 0.0 ? value6 - 0.5 : 0.0))), null, null, null);
         return;
     };
@@ -181,11 +181,11 @@ class Shocker extends en.Mob {
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e1: Entity = e.next();
+                    var e: Entity = e.next();
                     var hitArea: tool.Area = this.hitArea;
                     var flag2: Bool;
-                    if (e1.life > 0 && !e1.destroyed) {
-                        if (e1.useRectHitbox) {
+                    if (e.life > 0 && !e.destroyed) {
+                        if (e.useRectHitbox) {
                             if (hitArea.isCircle) {
                                 var rpHit0Var17: Float;
                                 if (hitArea.relativeTo == null) {
@@ -196,7 +196,7 @@ class Shocker extends en.Mob {
                                     rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var rpHit0Var22: Bool;
-                                if (rpHit0Var17 >= (e1.cx + e1.xr) * 24.0 - e1.radius - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (rpHit0Var17 >= (e.cx + e.xr) * 24.0 - e.radius - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var rpHit0Var64: Float;
                                     if (hitArea.relativeTo == null) {
                                         rpHit0Var64 = hitArea.x;
@@ -205,7 +205,7 @@ class Shocker extends en.Mob {
                                         rpHit0Relativeto3 = hitArea.relativeTo;
                                         rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                     }
-                                    rpHit0Var22 = rpHit0Var64 < (e1.cx + e1.xr) * 24.0 + e1.radius + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     rpHit0Var22 = false;
                                 }
@@ -225,7 +225,7 @@ class Shocker extends en.Mob {
                                             rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + hitArea.y;
                                         }
                                     }
-                                    rpHit0Var26 = rpHit0Var95 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    rpHit0Var26 = rpHit0Var95 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     rpHit0Var26 = false;
                                 }
@@ -244,7 +244,7 @@ class Shocker extends en.Mob {
                                             rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + hitArea.y;
                                         }
                                     }
-                                    flag2 = rpHit0Var153 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag2 = rpHit0Var153 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag2 = false;
                                 }
@@ -258,7 +258,7 @@ class Shocker extends en.Mob {
                                     rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var rpHit0Var266: Bool;
-                                if (rpHit0Var215 >= (e1.cx + e1.xr) * 24.0 - e1.radius - hitArea.widPx * 0.5) {
+                                if (rpHit0Var215 >= (e.cx + e.xr) * 24.0 - e.radius - hitArea.widPx * 0.5) {
                                     var rpHit0Var241: Float;
                                     if (hitArea.relativeTo == null) {
                                         rpHit0Var241 = hitArea.x;
@@ -267,7 +267,7 @@ class Shocker extends en.Mob {
                                         rpHit0Relativeto9 = hitArea.relativeTo;
                                         rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                     }
-                                    rpHit0Var266 = rpHit0Var241 < (e1.cx + e1.xr) * 24.0 + e1.radius + hitArea.widPx * 0.5;
+                                    rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + hitArea.widPx * 0.5;
                                 } else {
                                     rpHit0Var266 = false;
                                 }
@@ -287,7 +287,7 @@ class Shocker extends en.Mob {
                                             rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + hitArea.y;
                                         }
                                     }
-                                    rpHit0Var321 = rpHit0Var268 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - hitArea.heiPx * 0.5;
+                                    rpHit0Var321 = rpHit0Var268 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - hitArea.heiPx * 0.5;
                                 } else {
                                     rpHit0Var321 = false;
                                 }
@@ -306,7 +306,7 @@ class Shocker extends en.Mob {
                                             rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + hitArea.y;
                                         }
                                     }
-                                    flag2 = rpHit0Var323 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + hitArea.heiPx * 0.5;
+                                    flag2 = rpHit0Var323 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + hitArea.heiPx * 0.5;
                                 } else {
                                     flag2 = false;
                                 }
@@ -336,10 +336,10 @@ class Shocker extends en.Mob {
                                     }
                                 }
                                 var rpHit0Var438: Float;
-                                rpHit0Var438 = (e1.cx + e1.xr) * 24.0;
+                                rpHit0Var438 = (e.cx + e.xr) * 24.0;
                                 var rpHit0Var448: Float;
-                                rpHit0Var448 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                                flag2 = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (hitArea.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (hitArea.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                                rpHit0Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                                flag2 = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (hitArea.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (hitArea.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                             } else {
                                 var rpHit0Var476: Float;
                                 if (hitArea.relativeTo == null) {
@@ -350,7 +350,7 @@ class Shocker extends en.Mob {
                                     rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var rpHit0Var534: Bool;
-                                if ((e1.cx + e1.xr) * 24.0 >= rpHit0Var476 - hitArea.widPx * 0.5 - e1.radius * 0.75) {
+                                if ((e.cx + e.xr) * 24.0 >= rpHit0Var476 - hitArea.widPx * 0.5 - e.radius * 0.75) {
                                     var rpHit0Var506: Float;
                                     if (hitArea.relativeTo == null) {
                                         rpHit0Var506 = hitArea.x;
@@ -359,7 +359,7 @@ class Shocker extends en.Mob {
                                         rpHit0Relativeto18 = hitArea.relativeTo;
                                         rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                     }
-                                    rpHit0Var534 = (e1.cx + e1.xr) * 24.0 < rpHit0Var506 + hitArea.widPx * 0.5 + e1.radius * 0.75;
+                                    rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + hitArea.widPx * 0.5 + e.radius * 0.75;
                                 } else {
                                     rpHit0Var534 = false;
                                 }
@@ -379,7 +379,7 @@ class Shocker extends en.Mob {
                                             rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + hitArea.y;
                                         }
                                     }
-                                    rpHit0Var592 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= rpHit0Var537 - hitArea.heiPx * 0.5 - e1.radius * 0.75;
+                                    rpHit0Var592 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= rpHit0Var537 - hitArea.heiPx * 0.5 - e.radius * 0.75;
                                 } else {
                                     rpHit0Var592 = false;
                                 }
@@ -398,7 +398,7 @@ class Shocker extends en.Mob {
                                             rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + hitArea.y;
                                         }
                                     }
-                                    flag2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < rpHit0Var595 + hitArea.heiPx * 0.5 + e1.radius * 0.75;
+                                    flag2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < rpHit0Var595 + hitArea.heiPx * 0.5 + e.radius * 0.75;
                                 } else {
                                     flag2 = false;
                                 }
@@ -420,16 +420,16 @@ class Shocker extends en.Mob {
                         var value2: Float = (cy31 + this.yr) * 24.0;
                         var hei9: Float = this.hei;
                         var value3: Float = value2 - this.hei * 0.5;
-                        var e1Cx15: Int = e1.cx;
-                        var e1Cx16: Float = e1.cx;
-                        var e1Xr8: Float = e1.xr;
-                        var value4: Float = e1Cx16 + e1.xr;
-                        var e1Cy15: Int = e1.cy;
-                        var e1Cy16: Float = e1.cy;
-                        var e1Yr8: Float = e1.yr;
-                        var value5: Float = (e1Cy16 + e1.yr) * 24.0;
-                        var e1Hei12: Float = e1.hei;
-                        fx2.lightningBolt(value * 24.0, value3, value4 * 24.0, value5 - e1.hei * 0.5, 5.0 + Math.random() * 5.0, 16762368, 16711680, 1.1, null, null);
+                        var e1Cx15: Int = e.cx;
+                        var e1Cx16: Float = e.cx;
+                        var e1Xr8: Float = e.xr;
+                        var value4: Float = e1Cx16 + e.xr;
+                        var e1Cy15: Int = e.cy;
+                        var e1Cy16: Float = e.cy;
+                        var e1Yr8: Float = e.yr;
+                        var value5: Float = (e1Cy16 + e.yr) * 24.0;
+                        var e1Hei12: Float = e.hei;
+                        fx2.lightningBolt(value * 24.0, value3, value4 * 24.0, value5 - e.hei * 0.5, 5.0 + Math.random() * 5.0, 16762368, 16711680, 1.1, null, null);
                         var rpTier = this.brutalityTier;
                             var survivalTier: Int = this.survivalTier;
                         var n: Int = rpTier + this.survivalTier;
@@ -439,7 +439,7 @@ class Shocker extends en.Mob {
                         a.addTag(14);
                         a.addTag(9);
                         a.disableOneWayProtection = true;
-                        tool.atk.AttackUtils.hit(a, e1);
+                        tool.atk.AttackUtils.hit(a, e);
                     }
                 }
             }

@@ -57,21 +57,21 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var flag: Bool;
-            if (e1 != te && e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this.owner)) {
+            if (e != te && e.life > 0 && !e.destroyed && e.canBeHitBy(this.owner)) {
                 var value: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value2 = 99999.0;
                     } else {
                         var heiScale: Float = 0.020833333333333332;
                         var value3: Float;
-                        value3 = (b.cx + b.xr) - (e1.cx + e1.xr);
-                        var dy: Float = ((b.cy + b.yr) - heiScale * b.hei) - ((e1.cy + e1.yr) - heiScale * e1.hei);
+                        value3 = (b.cx + b.xr) - (e.cx + e.xr);
+                        var dy: Float = ((b.cy + b.yr) - heiScale * b.hei) - ((e.cy + e.yr) - heiScale * e.hei);
                         value2 = value3 * value3 + dy * dy;
                     }
                     value = Math.sqrt(value2);
@@ -88,12 +88,12 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                 var pickLimit: Null<Int> = null;
                 var sightB: en.Bullet = sightSelf;
                 var flag3: Bool;
-                if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     var levelMap: LevelMap = (sightB._level == null ? null : sightB._level.map);
                     var e1Cx3: Int;
-                    e1Cx3 = e1.cx;
+                    e1Cx3 = e.cx;
                     var e1Cy3: Int;
-                    e1Cy3 = e1.cy;
+                    e1Cy3 = e.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei) {
                         var wid2: Int;
                         flag3 = levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0;
@@ -104,16 +104,16 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                     flag3 = false;
                 }
                 if (flag3) {
-                    flag2 = sightB.sightCheckCase((e1.cx - 1), e1.cy, (null : Null<Int>)) || sightB.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    flag2 = sightB.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>)) || sightB.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var n: Int;
                     n = Std.int((sightB.cx + sightB.xr) * 24.0 / 24.0);
                     var n2: Int;
                     n2 = Std.int((((sightB.cy + sightB.yr) * 24.0) - sightB.hei * 0.5) / 24.0);
                     var n3: Int;
-                    n3 = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
+                    n3 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
                     var n4: Int;
-                    n4 = Std.int((((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) / 24.0);
+                    n4 = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n5: Int;
                         n5 = n;
@@ -491,12 +491,12 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
                 a.carrier = b;
                 var curSkillInf2: Rows.StrikeRow = this.get_curSkillInf();
                 a.overrideBaseDamage(curSkillInf2.props.power2);
-                tool.atk.AttackUtils.hit(a, e1);
-                if (Std.is(e1, en.Mob)) {
-                    e1.bump((e1 == null ? b.dir : ((b.cx + b.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1)) * (0.4 + Math.random() * 0.19999999999999996) * cast(this.get_curSkillInf().props.bump, Float), -(0.1 + Math.random() * 0.1) * cast(this.get_curSkillInf().props.bump, Float), null);
+                tool.atk.AttackUtils.hit(a, e);
+                if (Std.is(e, en.Mob)) {
+                    e.bump((e == null ? b.dir : ((b.cx + b.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * (0.4 + Math.random() * 0.19999999999999996) * cast(this.get_curSkillInf().props.bump, Float), -(0.1 + Math.random() * 0.1) * cast(this.get_curSkillInf().props.bump, Float), null);
                 }
                 if (a.isSuccess()) {
-                                        e1.setAffectS(8, cast(this.get_curSkillInf().props.duration2, Float) * e1.getDiminishingFactor(26, 1, 3, null));
+                                        e.setAffectS(8, cast(this.get_curSkillInf().props.duration2, Float) * e.getDiminishingFactor(26, 1, 3, null));
                 }
             }
         }
@@ -528,13 +528,13 @@ class ExplosiveCrossBow extends tool.weap.BaseBow {
         b.removeAllLights(true);
         var value3: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(glowColor, 1.2 * cast(value2, Float), 5.0 * value3, 0.35);
-        b.onBulletHit = (this_, e) -> {
-            if (!this_.dontStopBullets) {
-                this.explode(b, this_);
+        b.onBulletHit = (e2, a) -> {
+            if (!e2.dontStopBullets) {
+                this.explode(b, e2);
             }
             return;
         };
-        b.onBlock = (__lam0: Bool) -> {
+        b.onBlock = (byEnt: Bool) -> {
             explode(b, null);
         };
         if (bulletsOut != null) {

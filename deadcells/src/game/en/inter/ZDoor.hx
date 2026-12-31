@@ -241,8 +241,8 @@ class ZDoor extends en.Interactive {
             value3 *= 0.3;
             var color: Int = (((Std.int(({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (value4 < lo) x = lo; else if (value4 > hi) x = hi; else x = value4; x; }) * 255.0 + 0.499) << 24) | Std.int(({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (value < lo) x = lo; else if (value > hi) x = hi; else x = value; x; }) * 255.0 + 0.499) << 16) | Std.int(({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (value2 < lo) x = lo; else if (value2 > hi) x = hi; else x = value2; x; }) * 255.0 + 0.499) << 8);
             var blue: Float = ({ var lo: Float = 0.0; var hi: Float = 1.0; var x: Float; if (value3 < lo) x = lo; else if (value3 > hi) x = hi; else x = value3; x; }) * 255.0 + 0.499;
-            var glowParams: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: color | Std.int(blue) }];
-            var glow: GlowKey = new GlowKey(cast glowParams);
+            var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = [{ inner: color | Std.int(blue) }];
+            var glow: GlowKey = new GlowKey(cast colorsData);
             if ((cast this.spr.getShader(GlowKey) : GlowKey) != null) {
                 this.spr.removeShader(((cast this.spr.getShader(GlowKey) : GlowKey)));
             }

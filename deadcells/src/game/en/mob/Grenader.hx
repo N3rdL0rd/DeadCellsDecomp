@@ -235,15 +235,15 @@ class Grenader extends en.Mob {
         }
         return false;
     };
-        var rtCellX = list2;
-        var rtCellY = list;
+        var tPoint_cx = list2;
+        var tPoint_cy = list;
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         tLocked = false;
         var aTargetCy: Int = this.aTarget.cy;
-        var rtCellX2: Array<Int> = rtCellX;
+        var rtCellX2: Array<Int> = tPoint_cx;
         rtCellX2[0] = this.aTarget.cx;
-        var rtCellY3: Array<Int> = rtCellY;
+        var rtCellY3: Array<Int> = tPoint_cy;
         rtCellY3[0] = aTargetCy;
         atk.playChargeSfx(null, null);
         return;
@@ -252,15 +252,15 @@ class Grenader extends en.Mob {
             var tLocked2: Bool = tLocked;
             if (!tLocked2 && atk.getTouchingAreaFor(this.aTarget) != null) {
                 var aTargetCy: Int = this.aTarget.cy;
-                var rtCellX3: Array<Int> = rtCellX;
+                var rtCellX3: Array<Int> = tPoint_cx;
                 rtCellX3[0] = this.aTarget.cx;
-                var rtCellY2: Array<Int> = rtCellY;
+                var rtCellY2: Array<Int> = tPoint_cy;
                 rtCellY2[0] = aTargetCy;
             }
         };
         atk.dynOnAnnounce = () -> {
         tLocked = true;
-        var dir: Int = (((rtCellX[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
+        var dir: Int = (((tPoint_cx[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != dir) {
             this.onDirChange(dir);
         }
@@ -277,7 +277,7 @@ class Grenader extends en.Mob {
         g.init();
         var gCd: tool.Cooldown = g.cd;
         gCd._setF(369098752, cast(inf.props.triggerDelay, Float) * (this.elite ? 0.7 : 1.0) * g.cd.baseFps, false);
-        g.throwUsingFakePhysics(rtCellX[0], rtCellY[0]);
+        g.throwUsingFakePhysics(tPoint_cx[0], tPoint_cy[0]);
         g.onTrigger = () -> this.explosion(inf, g, 1.0);
         return;
     };
@@ -291,15 +291,15 @@ class Grenader extends en.Mob {
         }
         return false;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("jump");
-        var s: OldSkill = super.createOldSkill(inf1.id, null);
-        s.setTimers(inf1.charge, inf1.coolDown, null);
-        s.useSoundsFromMob(inf1);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("jump");
+        var s: OldSkill = super.createOldSkill(inf2.id, null);
+        s.setTimers(inf2.charge, inf2.coolDown, null);
+        s.useSoundsFromMob(inf2);
         s.dynOnChargeStart = () -> {
         var play: AnimManager = this.spr.get_anim().play("backDash", null, null);
         if (!play.destroyed && play.stack.length > 0) {
             var rtCellX3: AnimInstance = play.stack[play.stack.length - 1];
-            rtCellX3.speed = cast(inf1.props.speed, Float);
+            rtCellX3.speed = cast(inf2.props.speed, Float);
         }
         return;
     };
@@ -309,7 +309,7 @@ class Grenader extends en.Mob {
         s.playReleaseSfx(null, null);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget: Entity = this.aTarget;
-        mvWalk.hJump(-(aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) * cast(inf1.props.distance, Float), 0.5, 0.75, false);
+        mvWalk.hJump(-(aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.distance, Float), 0.5, 0.75, false);
         this.cd._setF(562036736, 2.0 * this.cd.baseFps, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         return;
@@ -371,12 +371,12 @@ class Grenader extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var flag: Bool;
-            if (e1.canBeHitBy(g)) {
+            if (e2.canBeHitBy(g)) {
                 var value: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
@@ -384,9 +384,9 @@ class Grenader extends en.Mob {
                     var value3: Float;
                     value3 = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
                     var value4: Float;
-                    value4 = (e1.cx + e1.xr) * 24.0;
+                    value4 = (e2.cx + e2.xr) * 24.0;
                     var value5: Float;
-                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
                 }
                 flag = value <= r * r;
@@ -397,15 +397,15 @@ class Grenader extends en.Mob {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                 a.addTag(9);
                 a.carrier = g;
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e2);
                 if (a.isSuccess()) {
                     var dir: Int;
-                    if (e1 == null) {
+                    if (e2 == null) {
                         dir = g.dir;
                     } else {
-                        dir = ((g.cx + g.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1);
+                        dir = ((g.cx + g.xr) * 24.0 > (e2.cx + e2.xr) * 24.0 ? -1 : 1);
                     }
-                    e1.bump(dir * 0.3, -0.2);
+                    e2.bump(dir * 0.3, -0.2);
                 }
             }
         }

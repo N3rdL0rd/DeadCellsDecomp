@@ -132,11 +132,11 @@ class LevelStruct {
     public var defaultGroup: Int;
     public var addCorridorsBeforeRunicZDoors: Bool;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
         this.addCorridorsBeforeRunicZDoors = true;
         this.zLinkId = 0;
         this.user = user;
-        this.lInfos = level_;
+        this.lInfos = level;
         this.rng = rng;
         this.nodes = new haxe.ds.StringMap<RoomNode>();
         this.all = ([] : Array<RoomNode>);
@@ -410,13 +410,13 @@ class LevelStruct {
             throw "Need at least type or templateId in createNode()";
         }
         if (type != null) {
-            var n1: RoomNode = new RoomNode(type, group != null ? group : this.defaultGroup, this, id);
-            return n1;
+            var n: RoomNode = new RoomNode(type, group != null ? group : this.defaultGroup, this, id);
+            return n;
         } else {
             var t: { var active: Bool; var flags: Int; var group: Int; var id: String; var type: String; } = Data.room.byId.get(templateId);
-            var n2: RoomNode = new RoomNode(t.type, t.group, this, id);
-            n2.forceTemplate(templateId);
-            return n2;
+            var n: RoomNode = new RoomNode(t.type, t.group, this, id);
+            n.forceTemplate(templateId);
+            return n;
         }
     }
 
@@ -427,10 +427,10 @@ class LevelStruct {
             var _newId: String = "";
             var ex: { function hasNext(): Bool; function next(): String; } = _newExitMap.keys();
             while (ex.hasNext()) {
-                var ex1: String;
-                ex1 = ex.next();
-                _newLvl = ex1;
-                _newId = _newExitMap.get(ex1);
+                var ex2: String;
+                ex2 = ex.next();
+                _newLvl = ex2;
+                _newId = _newExitMap.get(ex2);
             }
             var id2: String = (_newId == "" ? id : _newId);
             _newId = id2;
@@ -457,8 +457,8 @@ class LevelStruct {
     public function listBetween(start: String, ends: Dynamic, minSpawnDist: Null<Int> = 0): Array<RoomNode> {
         var s: RoomNode = this.getId(start);
         var a: Array<RoomNode> = ([] : Array<RoomNode>);
-        var ends1: Array<Dynamic> = (Std.is(ends, String) ? [ends] : ends);
-        for (end in ends1) {
+        var ends2: Array<Dynamic> = (Std.is(ends, String) ? [ends] : ends);
+        for (end in ends2) {
             var end2: String = (end == null ? null : Std.string(end));
             var e: RoomNode;
             e = this.getId(end2);
@@ -521,17 +521,17 @@ class LevelStruct {
         if (this.lInfos.props.timedDoor != null) {
             door = this.createNode(type, templateId, group, null).addToList(doors, null);
             door.addGenData({ zDoorType: ZDoorType.Timed(cast(this.lInfos.props.timedDoor, Float)) });
-            var n1001: RoomNode = this.createNode(null, "BaseZChallengeTreasure", null, null);
-            this.createNode("MultiTreasure", null, null, null).addGenData({ timedMultiTreasure: true }).set_parent(n1001);
-            this.addZChallengeContent(door, n1001);
+            var n: RoomNode = this.createNode(null, "BaseZChallengeTreasure", null, null);
+            this.createNode("MultiTreasure", null, null, null).addGenData({ timedMultiTreasure: true }).set_parent(n);
+            this.addZChallengeContent(door, n);
         }
         if (this.lInfos.props.perfectKillsDoor != null) {
             door = this.createNode(type, templateId, group, null).addToList(doors, null);
             var n: Int = Std.int(cast(this.lInfos.props.perfectKillsDoor, Float) * Std.int(cast 60));
             door.addGenData({ zDoorType: ZDoorType.PerfectKills(n) });
-            var n1: RoomNode = this.createNode(null, "BaseZChallengeTreasure", null, null);
-            this.createNode("MultiTreasure", null, null, null).addGenData({ killsMultiTreasure: true }).set_parent(n1);
-            this.addZChallengeContent(door, n1);
+            var n2: RoomNode = this.createNode(null, "BaseZChallengeTreasure", null, null);
+            this.createNode("MultiTreasure", null, null, null).addGenData({ killsMultiTreasure: true }).set_parent(n2);
+            this.addZChallengeContent(door, n2);
         }
         if (doors.length > 0) {
             if (needCross) {
@@ -746,41 +746,41 @@ class LevelStruct {
         var rlist: RandList<Rows.LoreRoomRow> = new RandList(this.rng.random, cast null);
         var n: Int = 0;
         while (n < a.length) {
-            var n2: Int = n;
+            var proba: Int = n;
             var e: Rows.LoreRoomRow = a[n];
             n++;
             if (!tool.StoryManager.DEBUG_LORE && !this.canGenerateThisLoreRoom(e)) {
                 continue;
             }
             if (tool.StoryManager.DEBUG_LORE) {
-                n2 = e.rarity;
-                switch (n2) {
+                proba = e.rarity;
+                switch (proba) {
                     case 0:
-                        n2 = 1;
+                        proba = 1;
                     case 1:
-                        n2 = 1;
+                        proba = 1;
                     case 2:
-                        n2 = 1;
+                        proba = 1;
                     case 3:
-                        n2 = 0;
+                        proba = 0;
                     case 4:
-                        n2 = 0;
+                        proba = 0;
                 }
             } else {
                 switch (e.rarity) {
                     case 0:
-                        n2 = 100;
+                        proba = 100;
                     case 1:
-                        n2 = 25;
+                        proba = 25;
                     case 2:
-                        n2 = 3;
+                        proba = 3;
                     case 3:
-                        n2 = 0;
+                        proba = 0;
                     case 4:
-                        n2 = 0;
+                        proba = 0;
                 }
             }
-            rlist.add(cast e, n2);
+            rlist.add(cast e, proba);
         }
         return rlist.draw(null);
     }
@@ -873,8 +873,8 @@ class LevelStruct {
     public function buildLoreRooms(): Void {
         var all: Array<Rows.LoreRoomRow> = ([] : Array<Rows.LoreRoomRow>);
         var e: Rows.LoreRoomRow = null;
-        for (e_it in (cast (cast (Data.loreRoom.all)) : Array<Rows.LoreRoomRow>)) {
-            e = e_it;
+        for (e2 in (cast (cast (Data.loreRoom.all)) : Array<Rows.LoreRoomRow>)) {
+            e = e2;
             if (e.rarity != 3 && e.status == 3) {
                 for (l in (cast e.levels : Array<{ var level: String; }>)) {
                     if (this.lInfos.id == l.level) {
@@ -889,9 +889,9 @@ class LevelStruct {
             }
             this.addLoreRoom(e, null);
         }
-        var l1: Rows.LoreRoomRow = this.pickRandomLoreRoom(all);
-        if (l1 != null) {
-            this.addLoreRoom(l1, null);
+        var l: Rows.LoreRoomRow = this.pickRandomLoreRoom(all);
+        if (l != null) {
+            this.addLoreRoom(l, null);
         }
         var flag: Bool;
         if (this.user != null && this.user.game != null && this.user.game.spawnMimicInNextLevel && !this.user.game.get_isInSubMode()) {
@@ -1055,8 +1055,8 @@ class LevelStruct {
             sub = sub.children[0];
         }
         if (cast(combatRooms, Int) > 0) {
-            var sub1: RoomNode = this.createNode("EntranceTeleport", null, null, null);
-            sub1.set_parent(sub);
+            var sub2: RoomNode = this.createNode("EntranceTeleport", null, null, null);
+            sub2.set_parent(sub);
         }
         n.addZChild(start, clue);
         if (beforeTargets != null && beforeTargets.length > 0) {

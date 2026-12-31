@@ -413,8 +413,8 @@ class RotatingAxes extends en.LevelTrap {
             axe12.parent.removeChild(axe12);
         }
         var e: HSprite = null;
-        for (e_it in this.chains0) {
-            e = e_it;
+        for (e2 in this.chains0) {
+            e = e2;
             if (e != null && e.parent != null) {
                 e.parent.removeChild(e);
             }
@@ -436,24 +436,24 @@ class RotatingAxes extends en.LevelTrap {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var value: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
             var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
-            var value3: Float = (e1.cx + e1.xr) * 24.0;
-            var value4: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var value3: Float = (e2.cx + e2.xr) * 24.0;
+            var value4: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
             var value5: Float = Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2));
-            if (this.bRadius + e1.radius >= value5 && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
-                this.hitHero(e1, 0);
+            if (this.bRadius + e2.radius >= value5 && !e2.cd._hasSetF(926941184, (cast 1) * e2.cd.baseFps, false)) {
+                this.hitHero(e2, 0);
             }
             var value6: Float = (this.cx + this.xr) * 24.0 - Math.cos(this.ang) * this.radius;
             var value7: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - Math.sin(this.ang) * this.radius;
-            var value8: Float = (e1.cx + e1.xr) * 24.0;
-            var value9: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var value8: Float = (e2.cx + e2.xr) * 24.0;
+            var value9: Float = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
             var value10: Float;
             value10 = Math.sqrt((value8 - value6) * (value8 - value6) + (value9 - value7) * (value9 - value7));
-            if (this.bRadius + e1.radius >= value10 && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
-                this.hitHero(e1, 1);
+            if (this.bRadius + e2.radius >= value10 && !e2.cd._hasSetF(926941184, (cast 1) * e2.cd.baseFps, false)) {
+                this.hitHero(e2, 1);
             }
         }
     }

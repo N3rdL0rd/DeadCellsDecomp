@@ -188,17 +188,17 @@ class Shielder extends en.Mob {
                                 roomAt2 = levelMap2.getRoomAt(e.cx, e.cy);
                             }
                             if (roomAt == roomAt2 && Std.is(e, en.Mob)) {
-                                var e1: en.Mob;
-                                e1 = (cast e : en.Mob);
-                                if (e1._infos == null) {
-                                    e1._infos = Data.mob.byId.get(e1.type);
+                                var e2: en.Mob;
+                                e2 = (cast e : en.Mob);
+                                if (e2._infos == null) {
+                                    e2._infos = Data.mob.byId.get(e2.type);
                                 }
-                                if (!cast(e1._infos.props.cannotBeShield, Bool) && !e1.cd.fastCheck.exists(322961408) && !e1.hidden) {
-                                    e1.setAffectS(28, 0.4);
-                                    if (!this.isOnScreen && !e1.isOnScreen) {
+                                if (!cast(e2._infos.props.cannotBeShield, Bool) && !e2.cd.fastCheck.exists(322961408) && !e2.hidden) {
+                                    e2.setAffectS(28, 0.4);
+                                    if (!this.isOnScreen && !e2.isOnScreen) {
                                         continue;
                                     }
-                                    this._level.fx.shielderLink(super.get_headX(), super.get_headY(), (e1.cx + e1.xr) * 24.0, (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5, Math.random() * 10.0, 14436179);
+                                    this._level.fx.shielderLink(super.get_headX(), super.get_headY(), (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, Math.random() * 10.0, 14436179);
                                     this.shieldingSomeone = true;
                                 }
                             }

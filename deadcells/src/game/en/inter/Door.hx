@@ -1982,7 +1982,7 @@ class Door extends en.Interactive {
     public function applyCollisions(): Void {
         var levelMap: LevelMap;
         var c: Int;
-        var c1: Int;
+        var c2: Int;
         var levelMap2: LevelMap;
         var flag: Bool;
         var fastSpot: SpotFlags;
@@ -2010,17 +2010,17 @@ class Door extends en.Interactive {
                 levelMap = this._level.map;
             }
             c = levelMap.collisions[this.cx + (this.cy - d) * levelMap.wid];
-            c1 = c & -3;
-            c1 = (this._closed ? c1 | 1 : c1 & -2);
-            c1 = c1 & -5;
-            c1 = c1 | 32;
-            c = c1;
+            c2 = c & -3;
+            c2 = (this._closed ? c2 | 1 : c2 & -2);
+            c2 = c2 & -5;
+            c2 = c2 | 32;
+            c = c2;
             if (this._level == null) {
                 levelMap2 = null;
             } else {
                 levelMap2 = this._level.map;
             }
-            levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c1;
+            levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c2;
         }
         if (this._closed) {
             var map2: LevelMap = this._level.map;

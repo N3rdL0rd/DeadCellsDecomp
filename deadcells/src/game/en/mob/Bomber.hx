@@ -598,36 +598,36 @@ class Bomber extends en.Mob {
         atk.dynOnExecute = function(value: Float): Void {
             this.bump(this.dir * cast(inf.props.bump, Float), 0.0, null);
         };
-        atk.dynOnTouchEntity = function(this_): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(e): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("bomb");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.canUse = () -> !this.isFlying;
-        atk1.addFrontRect((cast(inf1.props.range, Int) : Int) * 2, 3.0, inf1.props.distance, null, null);
-        var list:Array<Int>;var list2:Array<Int>=[];list=[];
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("bomb");
+        var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
+        atk3.canUse = () -> !this.isFlying;
+        atk3.addFrontRect((cast(inf3.props.range, Int) : Int) * 2, 3.0, inf3.props.distance, null, null);
+        var pt_cx:Array<Int>;var pt_cy:Array<Int>=[];pt_cx=[];
         var id = (hxbit.Serializer.SEQ << 24) | ++hxbit.Serializer.UID;
-        list[0] = 0;
-        list2[0] = 0;
-        atk1.dynOnChargeStart=function():Void {    var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
+        pt_cx[0] = 0;
+        pt_cy[0] = 0;
+        atk3.dynOnChargeStart=function():Void {    var loop: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null);
             if (!loop.destroyed && loop.stack.length > 0) {
-                loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+                loop.stack[loop.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
             }
-            atk1.playChargeSfx(null, null);var y=this.aTarget.cy; list[0]=this.aTarget.cx;list2[0]=y;};
-        atk1.dynOnAttackAnim = function(): Void {
-            var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+            atk3.playChargeSfx(null, null);var y=this.aTarget.cy; pt_cx[0]=this.aTarget.cx;pt_cy[0]=y;};
+        atk3.dynOnAttackAnim = function(): Void {
+            var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
             if (!play.destroyed && play.stack.length > 0) {
-                play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+                play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
             }
-            atk1.playReleaseSfx(null, null);
+            atk3.playReleaseSfx(null, null);
         };
-        atk1.dynOnExecute = function(inf: Float): Void {
+        atk3.dynOnExecute = function(inf: Float): Void {
             var g: en.gr.EnemyGrenade = new en.gr.EnemyGrenade(this);
             g.init();
             var gCd: tool.Cooldown = g.cd;
-            gCd._setF(369098752, cast(inf1.props.triggerDelay, Float) * g.cd.baseFps, false);
+            gCd._setF(369098752, cast(inf3.props.triggerDelay, Float) * g.cd.baseFps, false);
             g.cancelVelocities();
-            g.throwUsingFakePhysics(list[0], list2[0]);
+            g.throwUsingFakePhysics(pt_cx[0], pt_cy[0]);
             g.onTrigger = () -> {
                 var e: tool.Team.TeamIterator;
                 var value2: Float;
@@ -642,7 +642,7 @@ class Bomber extends en.Mob {
                 var value8: Float;
                 var value9: Float;
                 var value10: Float;
-                var r: Float = inf1.radius * 24.0;
+                var r: Float = inf3.radius * 24.0;
                 g._level.fx.deflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, r, 16711680, 6041984);
                 g._level.viewport.shakeS(0.5, 0.5, 0.3);
                 if (this._team == null) {
@@ -652,16 +652,16 @@ class Bomber extends en.Mob {
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e1: Entity = e.next();
-                    if (e1.canBeHitBy(g)) {
+                    var e: Entity = e.next();
+                    if (e.canBeHitBy(g)) {
                         var value11: Float;
-                        if (e1 == null) {
+                        if (e == null) {
                             value11 = 99999.0;
                         } else {
                             var value12: Float = (g.cx + g.xr) * 24.0;
                             var value13: Float = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
-                            var value14: Float = (e1.cx + e1.xr) * 24.0;
-                            var value2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                            var value14: Float = (e.cx + e.xr) * 24.0;
+                            var value2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                             value11 = (value12 - value14) * (value12 - value14) + (value13 - value2) * (value13 - value2);
                         }
                         n = value11 <= r * r;
@@ -669,18 +669,18 @@ class Bomber extends en.Mob {
                         n = false;
                     }
                     if (n) {
-                        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
+                        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
                         a.addTag(9);
                         a.carrier = g;
-                        tool.atk.AttackUtils.hit(a, e1);
+                        tool.atk.AttackUtils.hit(a, e);
                         if (a.isSuccess()) {
-                            var dir = e1 == null ? g.dir : ((g.cx + g.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1);
-                            e1.bump(dir * 0.3, -0.2, null);
+                            var dir = e == null ? g.dir : ((g.cx + g.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
+                            e.bump(dir * 0.3, -0.2, null);
                         }
                     }
                 }
-                var radius: Float = inf1.radius;
-                var power: Dynamic = inf1.power;
+                var radius: Float = inf3.radius;
+                var power: Dynamic = inf3.power;
                 var trR0_var2: libs.Rand = null;
                 var trR0_var3: Bool = false;
                 var power3: Float;
@@ -1292,12 +1292,12 @@ class Bomber extends en.Mob {
                 d.kill();
             }
         };
-        var inf1=super.getOldSkillInfos("fly");
-        var s: OldSkill = super.createOldSkill(inf1.id, null);
-        this.flyInfos = inf1;
+        var inf3=super.getOldSkillInfos("fly");
+        var s: OldSkill = super.createOldSkill(inf3.id, null);
+        this.flyInfos = inf3;
         this.flySkill = s;
-        s.setTimers(inf1.charge, inf1.coolDown, null);
-        s.useSoundsFromMob(inf1);
+        s.setTimers(inf3.charge, inf3.coolDown, null);
+        s.useSoundsFromMob(inf3);
         s.dynOnChargeStart = () -> {
             var levelMap3: Float;
             var spotFlags: Float;
@@ -1327,7 +1327,7 @@ class Bomber extends en.Mob {
                 }
                 if (flag7) {
                     var eCd: tool.Cooldown = e.cd;
-                    var frames2: Float = Math.ffloor(cast(inf1.props.lock, Float) * e.cd.baseFps * 1000.0) / 1000.0;
+                    var frames2: Float = Math.ffloor(cast(inf3.props.lock, Float) * e.cd.baseFps * 1000.0) / 1000.0;
                     get2 = eCd.fastCheck.get(-2036334592);
                     if (get2 != null && frames2 < get2.frames && false) {
                     }else {
@@ -1356,8 +1356,8 @@ class Bomber extends en.Mob {
             this.startFlight();
             this._level.fx.flightStartJump((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 5674665);
             var aTarget: Entity = this.aTarget;
-            this.bump((aTarget==null?this.dir:((this.cx+this.xr)*24.0 > (aTarget.cx+aTarget.xr)*24.0 ? -1:1)) * (cast(s.data, Int) : Int) / 100.0 * cast(inf1.props.bump, Float) * 0.4, -cast(inf1.props.bump, Float), null);
-            this.lockAiS(inf1.lockAiAfter);
+            this.bump((aTarget==null?this.dir:((this.cx+this.xr)*24.0 > (aTarget.cx+aTarget.xr)*24.0 ? -1:1)) * (cast(s.data, Int) : Int) / 100.0 * cast(inf3.props.bump, Float) * 0.4, -cast(inf3.props.bump, Float), null);
+            this.lockAiS(inf3.lockAiAfter);
             s.playReleaseSfx(null, null);
             var e: Event = this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_bomber_fly.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
             e.holdWhile(function(): Bool {
@@ -1790,14 +1790,14 @@ class Bomber extends en.Mob {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var flag: Bool;
-                if (e1.life > 0 && !e1.destroyed) {
+                if (e2.life > 0 && !e2.destroyed) {
                     var diveSkillArea: tool.Area;
                     diveSkillArea = this.diveSkillArea;
-                    if (e1.life > 0 && !e1.destroyed) {
-                        if (e1.useRectHitbox) {
+                    if (e2.life > 0 && !e2.destroyed) {
+                        if (e2.useRectHitbox) {
                             if (diveSkillArea.isCircle) {
                                 var value: Float;
                                 if (diveSkillArea.relativeTo == null) {
@@ -1818,17 +1818,17 @@ class Bomber extends en.Mob {
                                     value = value2 + diveSkillArea.x * diveSkillArea.relativeTo.dir;
                                 }
                                 var e1Cx: Int;
-                                e1Cx = e1.cx;
+                                e1Cx = e2.cx;
                                 var e1Cx2: Float;
-                                e1Cx2 = e1.cx;
+                                e1Cx2 = e2.cx;
                                 var e1Xr: Float;
-                                e1Xr = e1.xr;
+                                e1Xr = e2.xr;
                                 var value3: Float;
-                                value3 = (e1Cx2 + e1.xr) * 24.0;
+                                value3 = (e1Cx2 + e2.xr) * 24.0;
                                 var e1Radius: Float;
-                                e1Radius = e1.radius;
+                                e1Radius = e2.radius;
                                 var value4: Float;
-                                value4 = value3 - e1.radius;
+                                value4 = value3 - e2.radius;
                                 var widPx2: Float;
                                 widPx2 = diveSkillArea.widPx;
                                 var flag2: Bool;
@@ -1852,17 +1852,17 @@ class Bomber extends en.Mob {
                                         value5 = value6 + diveSkillArea.x * diveSkillArea.relativeTo.dir;
                                     }
                                     var e1Cx3: Int;
-                                    e1Cx3 = e1.cx;
+                                    e1Cx3 = e2.cx;
                                     var e1Cx4: Float;
-                                    e1Cx4 = e1.cx;
+                                    e1Cx4 = e2.cx;
                                     var e1Xr2: Float;
-                                    e1Xr2 = e1.xr;
+                                    e1Xr2 = e2.xr;
                                     var value7: Float;
-                                    value7 = (e1Cx4 + e1.xr) * 24.0;
+                                    value7 = (e1Cx4 + e2.xr) * 24.0;
                                     var e1Radius2: Float;
-                                    e1Radius2 = e1.radius;
+                                    e1Radius2 = e2.radius;
                                     var value8: Float;
-                                    value8 = value7 + e1.radius;
+                                    value8 = value7 + e2.radius;
                                     var widPx3: Float;
                                     widPx3 = diveSkillArea.widPx;
                                     flag2 = value5 < value8 + diveSkillArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1908,21 +1908,21 @@ class Bomber extends en.Mob {
                                         }
                                     }
                                     var e1Cy: Int;
-                                    e1Cy = e1.cy;
+                                    e1Cy = e2.cy;
                                     var e1Cy2: Float;
-                                    e1Cy2 = e1.cy;
+                                    e1Cy2 = e2.cy;
                                     var e1Yr: Float;
-                                    e1Yr = e1.yr;
+                                    e1Yr = e2.yr;
                                     var value12: Float;
-                                    value12 = (e1Cy2 + e1.yr) * 24.0;
+                                    value12 = (e1Cy2 + e2.yr) * 24.0;
                                     var e1Hei: Float;
-                                    e1Hei = e1.hei;
+                                    e1Hei = e2.hei;
                                     var value13: Float;
-                                    value13 = value12 - e1.hei * 0.5;
+                                    value13 = value12 - e2.hei * 0.5;
                                     var e1Hei2: Float;
-                                    e1Hei2 = e1.hei;
+                                    e1Hei2 = e2.hei;
                                     var value14: Float;
-                                    value14 = value13 - e1.hei * 0.5;
+                                    value14 = value13 - e2.hei * 0.5;
                                     var widPx4: Float;
                                     widPx4 = diveSkillArea.widPx;
                                     flag3 = value9 >= value14 - diveSkillArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1967,21 +1967,21 @@ class Bomber extends en.Mob {
                                         }
                                     }
                                     var e1Cy3: Int;
-                                    e1Cy3 = e1.cy;
+                                    e1Cy3 = e2.cy;
                                     var e1Cy4: Float;
-                                    e1Cy4 = e1.cy;
+                                    e1Cy4 = e2.cy;
                                     var e1Yr2: Float;
-                                    e1Yr2 = e1.yr;
+                                    e1Yr2 = e2.yr;
                                     var value18: Float;
-                                    value18 = (e1Cy4 + e1.yr) * 24.0;
+                                    value18 = (e1Cy4 + e2.yr) * 24.0;
                                     var e1Hei3: Float;
-                                    e1Hei3 = e1.hei;
+                                    e1Hei3 = e2.hei;
                                     var value19: Float;
-                                    value19 = value18 - e1.hei * 0.5;
+                                    value19 = value18 - e2.hei * 0.5;
                                     var e1Hei4: Float;
-                                    e1Hei4 = e1.hei;
+                                    e1Hei4 = e2.hei;
                                     var value20: Float;
-                                    value20 = value19 + e1.hei * 0.5;
+                                    value20 = value19 + e2.hei * 0.5;
                                     var widPx5: Float;
                                     widPx5 = diveSkillArea.widPx;
                                     flag = value15 < value20 + diveSkillArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -2008,17 +2008,17 @@ class Bomber extends en.Mob {
                                     value21 = value22 + diveSkillArea.x * diveSkillArea.relativeTo.dir;
                                 }
                                 var e1Cx5: Int;
-                                e1Cx5 = e1.cx;
+                                e1Cx5 = e2.cx;
                                 var e1Cx6: Float;
-                                e1Cx6 = e1.cx;
+                                e1Cx6 = e2.cx;
                                 var e1Xr3: Float;
-                                e1Xr3 = e1.xr;
+                                e1Xr3 = e2.xr;
                                 var value23: Float;
-                                value23 = (e1Cx6 + e1.xr) * 24.0;
+                                value23 = (e1Cx6 + e2.xr) * 24.0;
                                 var e1Radius3: Float;
-                                e1Radius3 = e1.radius;
+                                e1Radius3 = e2.radius;
                                 var value24: Float;
-                                value24 = value23 - e1.radius;
+                                value24 = value23 - e2.radius;
                                 var widPx6: Float;
                                 widPx6 = diveSkillArea.widPx;
                                 var flag4: Bool;
@@ -2042,17 +2042,17 @@ class Bomber extends en.Mob {
                                         value25 = value26 + diveSkillArea.x * diveSkillArea.relativeTo.dir;
                                     }
                                     var e1Cx7: Int;
-                                    e1Cx7 = e1.cx;
+                                    e1Cx7 = e2.cx;
                                     var e1Cx8: Float;
-                                    e1Cx8 = e1.cx;
+                                    e1Cx8 = e2.cx;
                                     var e1Xr4: Float;
-                                    e1Xr4 = e1.xr;
+                                    e1Xr4 = e2.xr;
                                     var value27: Float;
-                                    value27 = (e1Cx8 + e1.xr) * 24.0;
+                                    value27 = (e1Cx8 + e2.xr) * 24.0;
                                     var e1Radius4: Float;
-                                    e1Radius4 = e1.radius;
+                                    e1Radius4 = e2.radius;
                                     var value28: Float;
-                                    value28 = value27 + e1.radius;
+                                    value28 = value27 + e2.radius;
                                     var widPx7: Float;
                                     widPx7 = diveSkillArea.widPx;
                                     flag4 = value25 < value28 + diveSkillArea.widPx * 0.5;
@@ -2098,21 +2098,21 @@ class Bomber extends en.Mob {
                                         }
                                     }
                                     var e1Cy5: Int;
-                                    e1Cy5 = e1.cy;
+                                    e1Cy5 = e2.cy;
                                     var e1Cy6: Float;
-                                    e1Cy6 = e1.cy;
+                                    e1Cy6 = e2.cy;
                                     var e1Yr3: Float;
-                                    e1Yr3 = e1.yr;
+                                    e1Yr3 = e2.yr;
                                     var value32: Float;
-                                    value32 = (e1Cy6 + e1.yr) * 24.0;
+                                    value32 = (e1Cy6 + e2.yr) * 24.0;
                                     var e1Hei5: Float;
-                                    e1Hei5 = e1.hei;
+                                    e1Hei5 = e2.hei;
                                     var value33: Float;
-                                    value33 = value32 - e1.hei * 0.5;
+                                    value33 = value32 - e2.hei * 0.5;
                                     var e1Hei6: Float;
-                                    e1Hei6 = e1.hei;
+                                    e1Hei6 = e2.hei;
                                     var value34: Float;
-                                    value34 = value33 - e1.hei * 0.5;
+                                    value34 = value33 - e2.hei * 0.5;
                                     var heiPx2: Float;
                                     heiPx2 = diveSkillArea.heiPx;
                                     flag5 = value29 >= value34 - diveSkillArea.heiPx * 0.5;
@@ -2157,21 +2157,21 @@ class Bomber extends en.Mob {
                                         }
                                     }
                                     var e1Cy7: Int;
-                                    e1Cy7 = e1.cy;
+                                    e1Cy7 = e2.cy;
                                     var e1Cy8: Float;
-                                    e1Cy8 = e1.cy;
+                                    e1Cy8 = e2.cy;
                                     var e1Yr4: Float;
-                                    e1Yr4 = e1.yr;
+                                    e1Yr4 = e2.yr;
                                     var value38: Float;
-                                    value38 = (e1Cy8 + e1.yr) * 24.0;
+                                    value38 = (e1Cy8 + e2.yr) * 24.0;
                                     var e1Hei7: Float;
-                                    e1Hei7 = e1.hei;
+                                    e1Hei7 = e2.hei;
                                     var value39: Float;
-                                    value39 = value38 - e1.hei * 0.5;
+                                    value39 = value38 - e2.hei * 0.5;
                                     var e1Hei8: Float;
-                                    e1Hei8 = e1.hei;
+                                    e1Hei8 = e2.hei;
                                     var value40: Float;
-                                    value40 = value39 + e1.hei * 0.5;
+                                    value40 = value39 + e2.hei * 0.5;
                                     var heiPx3: Float;
                                     heiPx3 = diveSkillArea.heiPx;
                                     flag = value35 < value40 + diveSkillArea.heiPx * 0.5;
@@ -2236,40 +2236,40 @@ class Bomber extends en.Mob {
                                     }
                                 }
                                 var e1Cx9: Int;
-                                e1Cx9 = e1.cx;
+                                e1Cx9 = e2.cx;
                                 var e1Cx10: Float;
-                                e1Cx10 = e1.cx;
+                                e1Cx10 = e2.cx;
                                 var e1Xr5: Float;
-                                e1Xr5 = e1.xr;
+                                e1Xr5 = e2.xr;
                                 var value46: Float;
-                                value46 = (e1Cx10 + e1.xr) * 24.0;
+                                value46 = (e1Cx10 + e2.xr) * 24.0;
                                 var e1Cy9: Int;
-                                e1Cy9 = e1.cy;
+                                e1Cy9 = e2.cy;
                                 var e1Cy10: Float;
-                                e1Cy10 = e1.cy;
+                                e1Cy10 = e2.cy;
                                 var e1Yr5: Float;
-                                e1Yr5 = e1.yr;
+                                e1Yr5 = e2.yr;
                                 var value47: Float;
-                                value47 = (e1Cy10 + e1.yr) * 24.0;
+                                value47 = (e1Cy10 + e2.yr) * 24.0;
                                 var e1Hei9: Float;
-                                e1Hei9 = e1.hei;
+                                e1Hei9 = e2.hei;
                                 var value48: Float;
-                                value48 = value47 - e1.hei * 0.5;
+                                value48 = value47 - e2.hei * 0.5;
                                 var widPx8: Float;
                                 widPx8 = diveSkillArea.widPx;
                                 var value49: Float;
                                 value49 = diveSkillArea.widPx / 24.0 * 24.0 * 0.5;
                                 var e1Radius5: Float;
-                                e1Radius5 = e1.radius;
+                                e1Radius5 = e2.radius;
                                 var value50: Float;
-                                value50 = value49 + e1.radius;
+                                value50 = value49 + e2.radius;
                                 var widPx9: Float;
                                 widPx9 = diveSkillArea.widPx;
                                 var value51: Float;
                                 value51 = diveSkillArea.widPx / 24.0;
                                 var e1Radius6: Float;
-                                e1Radius6 = e1.radius;
-                                flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e1.radius);
+                                e1Radius6 = e2.radius;
+                                flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value52: Float;
                                 if (diveSkillArea.relativeTo == null) {
@@ -2290,21 +2290,21 @@ class Bomber extends en.Mob {
                                     value52 = value53 * 24.0 + diveSkillArea.x * diveSkillArea.relativeTo.dir;
                                 }
                                 var e1Cx11: Int;
-                                e1Cx11 = e1.cx;
+                                e1Cx11 = e2.cx;
                                 var e1Cx12: Float;
-                                e1Cx12 = e1.cx;
+                                e1Cx12 = e2.cx;
                                 var e1Xr6: Float;
-                                e1Xr6 = e1.xr;
+                                e1Xr6 = e2.xr;
                                 var value54: Float;
-                                value54 = (e1Cx12 + e1.xr) * 24.0;
+                                value54 = (e1Cx12 + e2.xr) * 24.0;
                                 var widPx10: Float;
                                 widPx10 = diveSkillArea.widPx;
                                 var value55: Float;
                                 value55 = value52 - diveSkillArea.widPx * 0.5;
                                 var e1Radius7: Float;
-                                e1Radius7 = e1.radius;
+                                e1Radius7 = e2.radius;
                                 var flag6: Bool;
-                                if (value54 >= value55 - e1.radius * 0.75) {
+                                if (value54 >= value55 - e2.radius * 0.75) {
                                     var value56: Float;
                                     if (diveSkillArea.relativeTo == null) {
                                         value56 = diveSkillArea.x;
@@ -2324,20 +2324,20 @@ class Bomber extends en.Mob {
                                         value56 = value57 * 24.0 + diveSkillArea.x * diveSkillArea.relativeTo.dir;
                                     }
                                     var e1Cx13: Int;
-                                    e1Cx13 = e1.cx;
+                                    e1Cx13 = e2.cx;
                                     var e1Cx14: Float;
-                                    e1Cx14 = e1.cx;
+                                    e1Cx14 = e2.cx;
                                     var e1Xr7: Float;
-                                    e1Xr7 = e1.xr;
+                                    e1Xr7 = e2.xr;
                                     var value58: Float;
-                                    value58 = e1Cx14 + e1.xr;
+                                    value58 = e1Cx14 + e2.xr;
                                     var widPx11: Float;
                                     widPx11 = diveSkillArea.widPx;
                                     var value59: Float;
                                     value59 = value56 + diveSkillArea.widPx * 0.5;
                                     var e1Radius8: Float;
-                                    e1Radius8 = e1.radius;
-                                    flag6 = value58 * 24.0 < value59 + e1.radius * 0.75;
+                                    e1Radius8 = e2.radius;
+                                    flag6 = value58 * 24.0 < value59 + e2.radius * 0.75;
                                 } else {
                                     flag6 = false;
                                 }
@@ -2380,24 +2380,24 @@ class Bomber extends en.Mob {
                                         }
                                     }
                                     var e1Cy11: Int;
-                                    e1Cy11 = e1.cy;
+                                    e1Cy11 = e2.cy;
                                     var e1Cy12: Float;
-                                    e1Cy12 = e1.cy;
+                                    e1Cy12 = e2.cy;
                                     var e1Yr6: Float;
-                                    e1Yr6 = e1.yr;
+                                    e1Yr6 = e2.yr;
                                     var value63: Float;
-                                    value63 = (e1Cy12 + e1.yr) * 24.0;
+                                    value63 = (e1Cy12 + e2.yr) * 24.0;
                                     var e1Hei10: Float;
-                                    e1Hei10 = e1.hei;
+                                    e1Hei10 = e2.hei;
                                     var value64: Float;
-                                    value64 = value63 - e1.hei * 0.5;
+                                    value64 = value63 - e2.hei * 0.5;
                                     var heiPx4: Float;
                                     heiPx4 = diveSkillArea.heiPx;
                                     var value65: Float;
                                     value65 = value60 - diveSkillArea.heiPx * 0.5;
                                     var e1Radius9: Float;
-                                    e1Radius9 = e1.radius;
-                                    flag7 = value64 >= value65 - e1.radius * 0.75;
+                                    e1Radius9 = e2.radius;
+                                    flag7 = value64 >= value65 - e2.radius * 0.75;
                                 } else {
                                     flag7 = false;
                                 }
@@ -2439,24 +2439,24 @@ class Bomber extends en.Mob {
                                         }
                                     }
                                     var e1Cy13: Int;
-                                    e1Cy13 = e1.cy;
+                                    e1Cy13 = e2.cy;
                                     var e1Cy14: Float;
-                                    e1Cy14 = e1.cy;
+                                    e1Cy14 = e2.cy;
                                     var e1Yr7: Float;
-                                    e1Yr7 = e1.yr;
+                                    e1Yr7 = e2.yr;
                                     var value69: Float;
-                                    value69 = (e1Cy14 + e1.yr) * 24.0;
+                                    value69 = (e1Cy14 + e2.yr) * 24.0;
                                     var e1Hei11: Float;
-                                    e1Hei11 = e1.hei;
+                                    e1Hei11 = e2.hei;
                                     var value70: Float;
-                                    value70 = value69 - e1.hei * 0.5;
+                                    value70 = value69 - e2.hei * 0.5;
                                     var heiPx5: Float;
                                     heiPx5 = diveSkillArea.heiPx;
                                     var value71: Float;
                                     value71 = value66 + diveSkillArea.heiPx * 0.5;
                                     var e1Radius10: Float;
-                                    e1Radius10 = e1.radius;
-                                    flag = value70 < value71 + e1.radius * 0.75;
+                                    e1Radius10 = e2.radius;
+                                    flag = value70 < value71 + e2.radius * 0.75;
                                 } else {
                                     flag = false;
                                 }
@@ -2468,24 +2468,24 @@ class Bomber extends en.Mob {
                 } else {
                     flag = false;
                 }
-                if (flag && !e1.cd.fastCheck.exists(-1539309568 | (this.__uid & 2097151))) {
+                if (flag && !e2.cd.fastCheck.exists(-1539309568 | (this.__uid & 2097151))) {
                     var diveSkillInfos: Rows.MobSkillRow;
                     diveSkillInfos = this.diveSkillInfos;
                     var a: tool.atk.AttackData;
                     a = tool.atk.AttackUtils.createFromMob(this, this.diveSkillInfos.power, null);
                     a.addTag(7);
-                    tool.atk.AttackUtils.hit(a, e1);
+                    tool.atk.AttackUtils.hit(a, e2);
                     if (a.isSuccess()) {
                         var e1Cd: tool.Cooldown;
-                        e1Cd = e1.cd;
+                        e1Cd = e2.cd;
                         var uid: Int;
                         uid = this.__uid;
                         var n: Int;
                         n = -1539309568 | (this.__uid & 2097151);
                         var e1Cd2: tool.Cooldown;
-                        e1Cd2 = e1.cd;
+                        e1Cd2 = e2.cd;
                         var frames: Float;
-                        frames = Math.ffloor(e1.cd.baseFps * 1000.0) / 1000.0;
+                        frames = Math.ffloor(e2.cd.baseFps * 1000.0) / 1000.0;
                         var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                         fastCheck2 = e1Cd.fastCheck;
                         var get3: tool.Cooldown.ToolCdInst;
@@ -2529,10 +2529,10 @@ class Bomber extends en.Mob {
                 var value75: Float;
                 value75 = this.flyTo.cy + 0.5;
                 if (Math.sqrt((value72 - value74) * (value72 - value74) + (value73 - value75) * (value73 - value75)) > 0.3) {
-                    var a1: Float;
-                    a1 = Math.atan2((this.flyTo.cy + 0.5) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.flyTo.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0);
-                    this.dx += Math.cos(a1) * cast(this.flyInfos.props.speed, Float) * super.getMoveSpeedMul();
-                    this.dy += Math.sin(a1) * cast(this.flyInfos.props.speed, Float) * super.getMoveSpeedMul();
+                    var a: Float;
+                    a = Math.atan2((this.flyTo.cy + 0.5) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.flyTo.cx + 0.5) * 24.0 - (this.cx + this.xr) * 24.0);
+                    this.dx += Math.cos(a) * cast(this.flyInfos.props.speed, Float) * super.getMoveSpeedMul();
+                    this.dy += Math.sin(a) * cast(this.flyInfos.props.speed, Float) * super.getMoveSpeedMul();
                     var value76: Float;
                     value76 = this.cx + this.xr;
                     var value77: Float;

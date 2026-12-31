@@ -138,8 +138,8 @@ class Wings extends Power {
             }
             itemData = (cast item4._itemData);
         }
-        var dotV: Float = owner2.getDoTValue(item3, itemData.props.dps2, target, null);
-        target.setAffectS(91, cast 3, dotV, null);
+        var dotDmg: Float = owner2.getDoTValue(item3, itemData.props.dps2, target, null);
+        target.setAffectS(91, cast 3, dotDmg, null);
         var owner4: Entity = this.owner;
         var e: tool.Team.TeamIterator;
         if (owner4._team == null) {
@@ -149,24 +149,24 @@ class Wings extends Power {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var flag: Bool;
-            if (e1 != target && Std.is(e1, en.Mob)) {
+            if (e != target && Std.is(e, en.Mob)) {
                 var value: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value2 = 99999.0;
                     } else {
                         var footRatio: Float = 0.020833333333333332;
                         var value3: Float;
-                        value3 = (target.cx + target.xr) - (e1.cx + e1.xr);
+                        value3 = (target.cx + target.xr) - (e.cx + e.xr);
                         var value4: Float;
                         value4 = (target.cy + target.yr) - footRatio * target.hei;
                         var value5: Float;
-                        value5 = (e1.cy + e1.yr) - footRatio * e1.hei;
+                        value5 = (e.cy + e.yr) - footRatio * e.hei;
                         var dyv: Float = value4 - value5;
                         value2 = value3 * value3 + dyv * dyv;
                     }
@@ -220,14 +220,14 @@ class Wings extends Power {
             var flag2: Bool;
             if (!flag) {
                 var flag3: Bool;
-                if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag3 = false;
                 } else {
                     var levelMap: LevelMap = (target._level == null ? null : target._level.map);
                     var e1Cx3: Int;
-                    e1Cx3 = e1.cx;
+                    e1Cx3 = e.cx;
                     var e1Cy3: Int;
-                    e1Cy3 = e1.cy;
+                    e1Cy3 = e.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei) {
                         flag3 = levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0;
                     } else {
@@ -236,16 +236,16 @@ class Wings extends Power {
                 }
                 var flag4: Bool;
                 if (flag3) {
-                    flag4 = target.sightCheckCase((e1.cx - 1), e1.cy, (null : Null<Int>)) || target.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    flag4 = target.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>)) || target.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var n: Int;
                     n = Std.int((target.cx + target.xr) * 24.0 / 24.0);
                     var n2: Int;
                     n2 = Std.int((((target.cy + target.yr) * 24.0) - target.hei * 0.5) / 24.0);
                     var n3: Int;
-                    n3 = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
+                    n3 = Std.int((e.cx + e.xr) * 24.0 / 24.0);
                     var n4: Int;
-                    n4 = Std.int((((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) / 24.0);
+                    n4 = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n5: Int;
                         n5 = n;
@@ -668,21 +668,21 @@ class Wings extends Power {
             var followUpAtk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner5, item6, itemData3.props.power);
             followUpAtk.dmgType = DamageType.Electricity;
             followUpAtk.addTag(14);
-            tool.atk.AttackUtils.hit(followUpAtk, e1);
+            tool.atk.AttackUtils.hit(followUpAtk, e);
             var loader1 = hxd.Res.get_loader();
             var snd: hxd.res.Sound = (cast loader1.loadCache("sfx/weapon/weapon_electricwhip_release1.wav", hxd.res.Sound) : hxd.res.Sound);
             var loader2 = hxd.Res.get_loader();
-            var snds: Array<hxd.res.Sound> = [snd, (cast loader2.loadCache("sfx/weapon/weapon_electricwhip_release2.wav", hxd.res.Sound) : hxd.res.Sound)];
-            pr.Game.ME.curLevel.lAudio.playEventOn(snds[Std.random(2)], this.owner, 0.75, null, null);
+            var sounds: Array<hxd.res.Sound> = [snd, (cast loader2.loadCache("sfx/weapon/weapon_electricwhip_release2.wav", hxd.res.Sound) : hxd.res.Sound)];
+            pr.Game.ME.curLevel.lAudio.playEventOn(sounds[Std.random(2)], this.owner, 0.75, null, null);
             var value6: Float = ((target.cy + target.yr) * 24.0) - target.hei * 0.5;
-            var value7: Float = ((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5;
+            var value7: Float = ((e.cy + e.yr) * 24.0) - e.hei * 0.5;
             var midY: Float = ((value6 < value7 ? value6 : value7)) - 48.0;
-            var e1Cx8: Float = e1.cx;
-            var value8: Float = (e1Cx8 + e1.xr) * 24.0;
+            var e1Cx8: Float = e.cx;
+            var value8: Float = (e1Cx8 + e.xr) * 24.0;
             var targetCx: Float = target.cx;
             var midX: Float = (value8 + (targetCx + target.xr) * 24.0) / 2.0;
             var fx2: Fx = this.owner._level.fx;
-            fx2.lightningBoltWhip((e1.cx + e1.xr) * 24.0, (e1.cy + e1.yr) * 24.0 - (e1.hei * 0.5), midX, midY, (Math.random()) * 5.0, 8158428, 16770905, true);
+            fx2.lightningBoltWhip((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - (e.hei * 0.5), midX, midY, (Math.random()) * 5.0, 8158428, 16770905, true);
             var fx3: Fx = this.owner._level.fx;
             fx3.lightningBoltWhip(midX, midY, (target.cx + target.xr) * 24.0, ((target.cy + target.yr) * 24.0) - target.hei * 0.5, Math.random() * 5.0, 8158428, 16770905, true);
         }
@@ -703,18 +703,18 @@ class Wings extends Power {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            var is3: Bool = Std.is(e1, en.Mob);
+            var e: Entity = e.next();
+            var is3: Bool = Std.is(e, en.Mob);
             var enumParam: String;
             var flag: Bool;
             if (is3) {
                 var owner3: Entity = this.owner;
                 var value: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value2 = 99999.0;
                     } else {
                         var footOffset: Float = 0.020833333333333332;
@@ -723,9 +723,9 @@ class Wings extends Power {
                         var value3: Float;
                         value3 = cx2 + owner3.xr;
                         var e1Cx2: Float;
-                        e1Cx2 = e1.cx;
+                        e1Cx2 = e.cx;
                         var value4: Float;
-                        value4 = value3 - (e1Cx2 + e1.xr);
+                        value4 = value3 - (e1Cx2 + e.xr);
                         var cy3: Float;
                         cy3 = owner3.cy;
                         var value5: Float;
@@ -733,11 +733,11 @@ class Wings extends Power {
                         var value6: Float;
                         value6 = value5 - footOffset * owner3.hei;
                         var e1Cy3: Float;
-                        e1Cy3 = e1.cy;
+                        e1Cy3 = e.cy;
                         var value7: Float;
-                        value7 = e1Cy3 + e1.yr;
+                        value7 = e1Cy3 + e.yr;
                         var value8: Float;
-                        value8 = value7 - footOffset * e1.hei;
+                        value8 = value7 - footOffset * e.hei;
                         var deltaY: Float = value6 - value8;
                         value2 = value4 * value4 + deltaY * deltaY;
                     }
@@ -796,21 +796,21 @@ class Wings extends Power {
                 var pickFlag: Bool = false;
                 var pickLimit: Null<Int> = null;
                 var owner4: Entity = tmpOwner;
-                var is2: Bool = Std.is(e1, en.inter.Door);
+                var is2: Bool = Std.is(e, en.inter.Door);
                 var flag3: Bool;
-                flag3 = (is2 || Std.is(e1, en.active.EtheralDoorSocle)) && ({
+                flag3 = (is2 || Std.is(e, en.active.EtheralDoorSocle)) && ({
                     var levelMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
                     var e1Cx3: Int;
-                    e1Cx3 = e1.cx;
+                    e1Cx3 = e.cx;
                     var e1Cy: Int;
-                    e1Cy = e1.cy;
+                    e1Cy = e.cy;
                     e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei ? levelMap.collisions[e1Cx3 + e1Cy * levelMap.wid] & 1 != 0 : true;
                 });
                 var flag4: Bool;
                 if (flag3) {
                     var n: Int;
-                    n = e1.cx - 1;
-                    flag4 = owner4.sightCheckCase(n, e1.cy, (null : Null<Int>)) || owner4.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    n = e.cx - 1;
+                    flag4 = owner4.sightCheckCase(n, e.cy, (null : Null<Int>)) || owner4.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx5: Float;
                     cx5 = owner4.cx;
@@ -823,15 +823,15 @@ class Wings extends Power {
                     var n3: Int;
                     n3 = Std.int((value9 - owner4.hei * 0.5) / 24.0);
                     var e1Cx6: Float;
-                    e1Cx6 = e1.cx;
+                    e1Cx6 = e.cx;
                     var n4: Int;
-                    n4 = Std.int((e1Cx6 + e1.xr) * 24.0 / 24.0);
+                    n4 = Std.int((e1Cx6 + e.xr) * 24.0 / 24.0);
                     var e1Cy6: Float;
-                    e1Cy6 = e1.cy;
+                    e1Cy6 = e.cy;
                     var value10: Float;
-                    value10 = (e1Cy6 + e1.yr) * 24.0;
+                    value10 = (e1Cy6 + e.yr) * 24.0;
                     var n5: Int;
-                    n5 = Std.int((value10 - e1.hei * 0.5) / 24.0);
+                    n5 = Std.int((value10 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n6: Int;
                         n6 = n2;
@@ -1098,7 +1098,7 @@ class Wings extends Power {
             if (flag2) {
                 continue;
             }
-            if (e1.life > 0 && !e1.destroyed) {
+            if (e.life > 0 && !e.destroyed) {
                 var owner5: Entity = this.owner;
                 var item4: tool.InventItem = this.item;
                 var itemData2: Rows.ItemRow2;
@@ -1147,7 +1147,7 @@ class Wings extends Power {
                 var followUpAtk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner5, item4, itemData2.props.power);
                 followUpAtk.dmgType = DamageType.Electricity;
                 followUpAtk.addTag(14);
-                tool.atk.AttackUtils.hit(followUpAtk, e1);
+                tool.atk.AttackUtils.hit(followUpAtk, e);
             }
             var loader: hxd.res.Loader = hxd.Res.get_loader();
             var loadCache: hxd.res.Resource = loader.loadCache("sfx/weapon/weapon_electricwhip_release1.wav", hxd.res.Sound);
@@ -1161,11 +1161,11 @@ class Wings extends Power {
             var curLevelLAudio: LevelAudio = me.curLevel.lAudio;
             curLevelLAudio.playEventOn(sounds[(Std.random(2))], this.owner, 1.0, null, null);
             var fx2: Fx = this.owner._level.fx;
-            fx2.lightningBoltWhip((e1.cx + e1.xr) * 24.0, (((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) - 120.0, (e1.cx + e1.xr) * 24.0, (e1.cy + e1.yr) * 24.0, (Math.random()) * 5.0, 8158428, 16770905, true);
+            fx2.lightningBoltWhip((e.cx + e.xr) * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5) - 120.0, (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0, (Math.random()) * 5.0, 8158428, 16770905, true);
             var fx3: Fx = this.owner._level.fx;
-            fx3.lightningBoltWhip((e1.cx + e1.xr) * 24.0, (((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) - 120.0, (e1.cx + e1.xr) * 24.0, (((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5), (Math.random()) * 5.0, 16777215, 16777215, true);
+            fx3.lightningBoltWhip((e.cx + e.xr) * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5) - 120.0, (e.cx + e.xr) * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5), (Math.random()) * 5.0, 16777215, 16777215, true);
             var fx4: Fx = this.owner._level.fx;
-            fx4.lightningBoltWhip((e1.cx + e1.xr) * 24.0, (((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) - 120.0, (e1.cx + e1.xr) * 24.0, ((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5 - 110.0, Math.random() * 5.0, 11184895, 11184729, true);
+            fx4.lightningBoltWhip((e.cx + e.xr) * 24.0, (((e.cy + e.yr) * 24.0) - e.hei * 0.5) - 120.0, (e.cx + e.xr) * 24.0, ((e.cy + e.yr) * 24.0) - e.hei * 0.5 - 110.0, Math.random() * 5.0, 11184895, 11184729, true);
         }
     }
 

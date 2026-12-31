@@ -77,43 +77,43 @@ class RoomTemplate {
                 this.cols[ia] = cellType;
             }
         }
-        for (x1 in 0...this.wid) {
+        for (x in 0...this.wid) {
             for (y in 0...this.hei) {
-                if (this.cols[x1 + y * this.wid] == ColType.Ladder) {
+                if (this.cols[x + y * this.wid] == ColType.Ladder) {
                     if ((y == 0 || y == this.hei - 1) && dat.group != 105 && dat.group != 104) {
-                        throw 'Invalid ladder on ${dat.id}' + ' at [$x1,$y]';
+                        throw 'Invalid ladder on ${dat.id}' + ' at [$x,$y]';
                     }
-                    switch(this.cols[x1+(y-1)*this.wid]) {
+                    switch(this.cols[x+(y-1)*this.wid]) {
                         case Plain,OneWay,Ladder,Invisible:
                         default:
-                            throw 'Invalid ladder on ${dat.id}' + ' at [$x1,$y]';
+                            throw 'Invalid ladder on ${dat.id}' + ' at [$x,$y]';
                     }
                     if (y < this.hei - 1) {
-                        switch(this.cols[x1+(y+1)*this.wid]) {
+                        switch(this.cols[x+(y+1)*this.wid]) {
                             case Plain,OneWay,Ladder,Invisible:
                             default:
                                 if (dat.group != 105 && dat.group != 104) {
-                                    throw 'Invalid ladder on ${dat.id}' + ' at [$x1,$y]';
+                                    throw 'Invalid ladder on ${dat.id}' + ' at [$x,$y]';
                                 }
                         }
                     }
                 }
-                if (this.cols[x1 + y * this.wid] == ColType.Empty) {
-                    if (this.cols[x1 + (y - 1) * this.wid] == ColType.Plain) {
-                        if (this.cols[x1 + (y + 1) * this.wid] == ColType.Plain) {
-                            throw 'Missing RollZone on ${dat.id}' + ' at [$x1,$y]';
+                if (this.cols[x + y * this.wid] == ColType.Empty) {
+                    if (this.cols[x + (y - 1) * this.wid] == ColType.Plain) {
+                        if (this.cols[x + (y + 1) * this.wid] == ColType.Plain) {
+                            throw 'Missing RollZone on ${dat.id}' + ' at [$x,$y]';
                         }
                     }
                 }
             }
         }
         var lnkData: Array<Int> = ([] : Array<Int>);
-        for (y1 in 0...this.hei) {
+        for (y in 0...this.hei) {
             for (x in 0...this.wid) {
-                var cell:UInt=lnkLayer.data[y1*this.wid+x]&tiled.Tmx.CLEAR_UPPER_BITS;
+                var cell:UInt=lnkLayer.data[y*this.wid+x]&tiled.Tmx.CLEAR_UPPER_BITS;
                 if(cell>0){cell=cell-cast(lnkTilesetFirstGid,Int)+1;
-                    if(cell<1||cell>8)throw 'Illegal lnk cell! #$cell at $x,$y1 in ${dat.id}';}
-                lnkData[y1*this.wid+x]=cell;
+                    if(cell<1||cell>8)throw 'Illegal lnk cell! #$cell at $x,$y in ${dat.id}';}
+                lnkData[y*this.wid+x]=cell;
             }
         }
         var n2: Int = this.wid * this.hei;
@@ -209,29 +209,29 @@ class RoomTemplate {
                 if(mWidth!=tmxMarker.width/24.0 || mHeight!=tmxMarker.height/24.0){
                     throw "marker has non-integer dimensions";
                 }
-                var value=cast(flip,Bool)?this.wid-mWidth-mCx:mCx;
+                var x=cast(flip,Bool)?this.wid-mWidth-mCx:mCx;
                 var xr:Null<Float>=mXr==0.0?defaultXr:((cast(flip,Bool)?1.0-mXr:mXr):Float);var yr:Null<Float>=mYr==0.0?defaultYr:mYr;
                 var dir=tmxMarker.getInt("dir",1);if(cast(flip,Bool))dir=-dir;
-                var m = new Marker(markerId, value, mCy, mWidth, mHeight, cast(xr, Float), cast(yr, Float), dir, tmxMarker.getString("customId"), CdbKindsByName.getItemKind(tmxMarker.getString("item")), CdbKindsByName.getLightConfKind(tmxMarker.getString("light")), CdbKindsByName.getMobKind(tmxMarker.getString("mob")), CdbKindsByName.getLevelKind(tmxMarker.getString("level")), CdbKindsByName.getLayerKind(tmxMarker.getString("layer")), tmxMarker.getString("offset"), tmxMarker.getString("playMode"), tmxMarker.getString("playSpeed"), tmxMarker.getString("blendMode"), tmxMarker.getString("color"), tmxMarker.getString("color2"), tmxMarker.getBool("ignoreTwitch", false), tmxMarker.getString("rotation"));
+                var m = new Marker(markerId, x, mCy, mWidth, mHeight, cast(xr, Float), cast(yr, Float), dir, tmxMarker.getString("customId"), CdbKindsByName.getItemKind(tmxMarker.getString("item")), CdbKindsByName.getLightConfKind(tmxMarker.getString("light")), CdbKindsByName.getMobKind(tmxMarker.getString("mob")), CdbKindsByName.getLevelKind(tmxMarker.getString("level")), CdbKindsByName.getLayerKind(tmxMarker.getString("layer")), tmxMarker.getString("offset"), tmxMarker.getString("playMode"), tmxMarker.getString("playSpeed"), tmxMarker.getString("blendMode"), tmxMarker.getString("color"), tmxMarker.getString("color2"), tmxMarker.getBool("ignoreTwitch", false), tmxMarker.getString("rotation"));
                 if (markerId == "VineLadderUp") {
                     var y = mCy - 1;
                     while (true) {
-                        if (this.cols[value + y * this.wid] == ColType.Invisible || y < 0) {
+                        if (this.cols[x + y * this.wid] == ColType.Invisible || y < 0) {
                             break;
                         }
                         y--;
                         if (y < 0) {
                             throw "out of bounds : it must have an invisible collision above Vine Ladder";
                         }
-                        if (this.cols[value + y * this.wid] != ColType.Empty) {
-                            if (this.cols[value + y * this.wid] != ColType.Invisible) {
+                        if (this.cols[x + y * this.wid] != ColType.Empty) {
+                            if (this.cols[x + y * this.wid] != ColType.Invisible) {
                                 throw "Invisible collision missing above";
                             }
                         }
                     }
                 }
                 if (markerId == "VineLadderDown") {
-                    if (this.cols[value + (mCy + 1) * this.wid] == ColType.Plain) {
+                    if (this.cols[x + (mCy + 1) * this.wid] == ColType.Plain) {
                         throw "Invisible collision missing underneath";
                     }
                 }
@@ -693,8 +693,8 @@ class RoomTemplate {
         }
         var nMarkers: Int = 0;
         var m: Marker = null;
-        for (m_it in this.markers) {
-            m = m_it;
+        for (m2 in this.markers) {
+            m = m2;
             if (m.kind == "ZDoor") {
                 nMarkers++;
             }

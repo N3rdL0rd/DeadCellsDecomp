@@ -612,7 +612,7 @@ class BoilerRoom extends en.Mob {
             this.bodyAnimatedY = true;
             this.hasCCTarget = false;
         };
-        atk.dynOnCharging = function(animPositionY: Float): Void {
+        atk.dynOnCharging = function(r: Float): Void {
             var announced3: Bool = announced;
             if (!announced3) {
                 var chargeF2: Float = atk.chargeF;
@@ -623,7 +623,7 @@ class BoilerRoom extends en.Mob {
                 }
             }
             var propsStayDuration: Float = cast(inf.props.stayDuration, Float);
-            if (propsStayDuration < animPositionY && !this.hasCCTarget) {
+            if (propsStayDuration < r && !this.hasCCTarget) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var ceilY: Int = levelMap.getCeilY(this.cx, this.cy, null, null);
                 var extraY = (ceilY+1)*24; var targetSprPosY: Float = this.get_targetSprPosY();
@@ -631,7 +631,7 @@ class BoilerRoom extends en.Mob {
                 this2.bodyHitPositionY = Math.max(extraY, targetSprPosY - cast(inf.props.height,Float)*24.0);
                 var cd: Float = inf.charge - inf.charge * cast(inf.props.stayDuration, Float);
                 var tw2: Tweenie = this.tw;
-                var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(animPositionY: Dynamic): Void { this.animPositionY = cast(animPositionY, Float); }, null, this.bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
+                var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(r: Dynamic): Void { this.animPositionY = cast(r, Float); }, null, this.bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
                 this.hasCCTarget = true;
                 this._level.fx.boilerRoomAttackTail(this.get_targetSprPosX(), this.animPositionY, this.get_targetSprPosX(), this.bodyHitPositionY, 9109564);
                 if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
@@ -669,11 +669,11 @@ class BoilerRoom extends en.Mob {
                 o = team.opponentsIterator.reset(team);
             }
             while (o.hasNext()) {
-                var o1: Entity = o.next();
+                var o: Entity = o.next();
                 var areaVertUp: tool.Area = this.areaVertUp;
                 var flag9: Bool;
-                if (o1.life > 0 && !o1.destroyed) {
-                    if (o1.useRectHitbox) {
+                if (o.life > 0 && !o.destroyed) {
+                    if (o.useRectHitbox) {
                         if (areaVertUp.isCircle) {
                             var value6: Float;
                             if (areaVertUp.relativeTo == null) {
@@ -683,7 +683,7 @@ class BoilerRoom extends en.Mob {
                                 value6 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
                             var flag5: Bool;
-                            if (value6 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value6 >= (o.cx + o.xr) * 24.0 - o.radius - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value18: Float;
                                 if (areaVertUp.relativeTo == null) {
                                     value18 = areaVertUp.x;
@@ -691,7 +691,7 @@ class BoilerRoom extends en.Mob {
                                     var relativeTo3: Entity = areaVertUp.relativeTo;
                                     value18 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                flag5 = value18 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag5 = value18 < (o.cx + o.xr) * 24.0 + o.radius + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag5 = false;
                             }
@@ -709,7 +709,7 @@ class BoilerRoom extends en.Mob {
                                         value19 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                flag10 = value19 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag10 = value19 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag10 = false;
                             }
@@ -726,7 +726,7 @@ class BoilerRoom extends en.Mob {
                                         value20 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                flag9 = value20 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag9 = value20 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag9 = false;
                             }
@@ -739,7 +739,7 @@ class BoilerRoom extends en.Mob {
                                 value21 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
                             var flag11: Bool;
-                            if (value21 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertUp.widPx * 0.5) {
+                            if (value21 >= (o.cx + o.xr) * 24.0 - o.radius - areaVertUp.widPx * 0.5) {
                                 var value22: Float;
                                 if (areaVertUp.relativeTo == null) {
                                     value22 = areaVertUp.x;
@@ -747,7 +747,7 @@ class BoilerRoom extends en.Mob {
                                     var relativeTo9: Entity = areaVertUp.relativeTo;
                                     value22 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                flag11 = value22 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertUp.widPx * 0.5;
+                                flag11 = value22 < (o.cx + o.xr) * 24.0 + o.radius + areaVertUp.widPx * 0.5;
                             } else {
                                 flag11 = false;
                             }
@@ -765,7 +765,7 @@ class BoilerRoom extends en.Mob {
                                         value23 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                flag12 = value23 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertUp.heiPx * 0.5;
+                                flag12 = value23 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaVertUp.heiPx * 0.5;
                             } else {
                                 flag12 = false;
                             }
@@ -782,7 +782,7 @@ class BoilerRoom extends en.Mob {
                                         value24 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                flag9 = value24 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertUp.heiPx * 0.5;
+                                flag9 = value24 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaVertUp.heiPx * 0.5;
                             } else {
                                 flag9 = false;
                             }
@@ -808,9 +808,9 @@ class BoilerRoom extends en.Mob {
                                     value26 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertUp.y;
                                 }
                             }
-                            var value27: Float = (o1.cx + o1.xr) * 24.0;
-                            var value28: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                            flag9 = (value25 - value27) * (value25 - value27) + (value26 - value28) * (value26 - value28) <= (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                            var value27: Float = (o.cx + o.xr) * 24.0;
+                            var value28: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                            flag9 = (value25 - value27) * (value25 - value27) + (value26 - value28) * (value26 - value28) <= (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaVertUp.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                         } else {
                             var value29: Float;
                             if (areaVertUp.relativeTo == null) {
@@ -820,7 +820,7 @@ class BoilerRoom extends en.Mob {
                                 value29 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                             }
                             var flag13: Bool;
-                            if ((o1.cx + o1.xr) * 24.0 >= value29 - areaVertUp.widPx * 0.5 - o1.radius * 0.75) {
+                            if ((o.cx + o.xr) * 24.0 >= value29 - areaVertUp.widPx * 0.5 - o.radius * 0.75) {
                                 var value30: Float;
                                 if (areaVertUp.relativeTo == null) {
                                     value30 = areaVertUp.x;
@@ -828,7 +828,7 @@ class BoilerRoom extends en.Mob {
                                     var relativeTo18: Entity = areaVertUp.relativeTo;
                                     value30 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
-                                flag13 = (o1.cx + o1.xr) * 24.0 < value30 + areaVertUp.widPx * 0.5 + o1.radius * 0.75;
+                                flag13 = (o.cx + o.xr) * 24.0 < value30 + areaVertUp.widPx * 0.5 + o.radius * 0.75;
                             } else {
                                 flag13 = false;
                             }
@@ -846,7 +846,7 @@ class BoilerRoom extends en.Mob {
                                         value31 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                flag14 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= value31 - areaVertUp.heiPx * 0.5 - o1.radius * 0.75;
+                                flag14 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value31 - areaVertUp.heiPx * 0.5 - o.radius * 0.75;
                             } else {
                                 flag14 = false;
                             }
@@ -863,7 +863,7 @@ class BoilerRoom extends en.Mob {
                                         value32 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertUp.y;
                                     }
                                 }
-                                flag9 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < value32 + areaVertUp.heiPx * 0.5 + o1.radius * 0.75;
+                                flag9 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value32 + areaVertUp.heiPx * 0.5 + o.radius * 0.75;
                             } else {
                                 flag9 = false;
                             }
@@ -875,10 +875,10 @@ class BoilerRoom extends en.Mob {
                 if (flag9) {
                     var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                     ad.addTag(7);
-                    tool.atk.AttackUtils.hit(ad, o1);
+                    tool.atk.AttackUtils.hit(ad, o);
                     if (ad.isSuccess()) {
                         var propsBump: Float = cast(inf.props.bump, Float);
-                        o1.bump(0.0, propsBump, null);
+                        o.bump(0.0, propsBump, null);
                     }
                 }
             }
@@ -904,7 +904,7 @@ class BoilerRoom extends en.Mob {
             this.areaVertBot.setRelativePos(this, 0.0, this.areaVertBot.heiPx * 0.5);
         }
         var atk2: OldSkill = super.createOldSkill("ccBot", null);
-        var announced1: Bool = false;
+        var announced4: Bool = false;
         atk2.setTimers(inf.charge, inf.coolDown, null);
         atk2.hitFrame = inf.hitFrame * 2;
         atk2.useSoundsFromMob(inf);
@@ -916,7 +916,7 @@ class BoilerRoom extends en.Mob {
                 }
             }
             atk2.playChargeSfx(null, null);
-            announced1= false;
+            announced4= false;
             var oneWayToDestroyCandidates: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
             oneWayToDestroyCandidates.splice(0, oneWayToDestroyCandidates.length);
             for (entity in this._level.listCurrentQuadElements) {
@@ -1156,18 +1156,18 @@ class BoilerRoom extends en.Mob {
             this.bodyAnimatedY = true;
             this.hasCCTarget = false;
         };
-        atk2.dynOnCharging = function(animPositionY: Float): Void {
-            var announced3: Bool = announced1;
+        atk2.dynOnCharging = function(r: Float): Void {
+            var announced3: Bool = announced4;
             if (!announced3) {
                 var chargeF2: Float = atk2.chargeF;
                 var framesToSec3: Float = (chargeF2 > 0.0 ? atk2.framesToSec(atk2.chargeF) : 0.0);
                 if (framesToSec3 <= 0.32) {
-                    announced1= true;
+                    announced4= true;
                     this._level.fx.attackAnnounceFree(this.get_targetSprPosX(), this.get_targetSprPosY() - 10.0, null);
                 }
             }
             var propsStayDuration: Float = cast(inf.props.stayDuration, Float);
-            if (propsStayDuration < animPositionY && !this.hasCCTarget) {
+            if (propsStayDuration < r && !this.hasCCTarget) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var groundY: Int = levelMap.getGroundY(this.cx, this.cy);
                 var targetSprPosY: Float = this.get_targetSprPosY();
@@ -1176,7 +1176,7 @@ class BoilerRoom extends en.Mob {
                 this3.bodyHitPositionY = Math.min(groundY * 24, targetSprPosY + value33);
                 var cd: Float = inf.charge - inf.charge * cast(inf.props.stayDuration, Float);
                 var tw2: Tweenie = this.tw;
-                var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(animPositionY: Dynamic): Void { this.animPositionY = cast(animPositionY, Float); }, null, this.bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
+                var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionY; }, function(r: Dynamic): Void { this.animPositionY = cast(r, Float); }, null, this.bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
                 this.hasCCTarget = true;
                 this._level.fx.boilerRoomAttackTail(this.get_targetSprPosX(), this.animPositionY, this.get_targetSprPosX(), this.bodyHitPositionY, 9109564);
                 if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
@@ -1198,7 +1198,7 @@ class BoilerRoom extends en.Mob {
             var tweenieY: Tween = _tween;
             _tween.onEnd = function(): Void { this.bodyAnimatedY = false; };
         };
-        atk2.dynOnExecute = function(rtLiftedArg: Float): Void {
+        atk2.dynOnExecute = function(r: Float): Void {
             if (inf.chargeAnim != null && inf.chargeAnimSpd != null) {
                 var play: AnimManager = this.spr.get_anim().play(inf.execAnim, null, null);
                 if (!play.destroyed && play.stack.length > 0) {
@@ -1225,35 +1225,35 @@ class BoilerRoom extends en.Mob {
             }
             return;
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("ccBody");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("ccBody");
         var announced2: Bool = false;
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addFrontRect(inf1.radius, cast(inf1.props.height, Float), null, null, null);
-        atk1.setTimers(inf1.charge, inf1.coolDown, null);
-        atk1.useSoundsFromMob(inf1);
-        atk1.canUse = function(): Bool {
+        var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
+        atk3.addFrontRect(inf2.radius, cast(inf2.props.height, Float), null, null, null);
+        atk3.setTimers(inf2.charge, inf2.coolDown, null);
+        atk3.useSoundsFromMob(inf2);
+        atk3.canUse = function(): Bool {
             if (!this.isCrawling()) {
                 return !this.moveBlocked();
             }
             return false;
         };
-        atk1.dynOnChargeStart = function(): Void {
-            if (inf1.chargeAnim != null && inf1.chargeAnimSpd != null) {
-                var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
+        atk3.dynOnChargeStart = function(): Void {
+            if (inf2.chargeAnim != null && inf2.chargeAnimSpd != null) {
+                var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
                 if (!loop.destroyed && loop.stack.length > 0) {
-                    loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+                    loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
                 }
             }
-            atk1.playChargeSfx(null, null);
+            atk3.playChargeSfx(null, null);
             announced2= false;
             var oneWayToDestroyCandidates: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
             oneWayToDestroyCandidates.splice(0, oneWayToDestroyCandidates.length);
             for (entity in this._level.listCurrentQuadElements) {
-                if (atk1.getTouchingAreaFor(entity) != null && Std.is(entity, en.inter.BreakableOneWay)) {
+                if (atk3.getTouchingAreaFor(entity) != null && Std.is(entity, en.inter.BreakableOneWay)) {
                     this.oneWayToDestroyCandidates.push((cast entity : en.inter.BreakableOneWay));
                 }
             }
-            var cd: Float = inf1.charge * cast(inf1.props.delay, Float);
+            var cd: Float = inf2.charge * cast(inf2.props.delay, Float);
             this.bodyChargePositionX = (this.cx + this.xr) * 24.0 - this.dir * 48;
             this.animPositionX = (this.cx + this.xr) * 24.0;
             var tw2: Tweenie = this.tw;
@@ -1266,31 +1266,31 @@ class BoilerRoom extends en.Mob {
             this.bodyAnimatedY = true;
             this.hasCCTarget = false;
         };
-        atk1.dynOnCharging = function(inf: Float): Void {
+        atk3.dynOnCharging = function(inf: Float): Void {
             var announced3: Bool = announced2;
             if (!announced3) {
-                var chargeF2: Float = atk1.chargeF;
-                var framesToSec: Float = (chargeF2 > 0.0 ? atk1.framesToSec(atk1.chargeF) : 0.0);
+                var chargeF2: Float = atk3.chargeF;
+                var framesToSec: Float = (chargeF2 > 0.0 ? atk3.framesToSec(atk3.chargeF) : 0.0);
                 if (framesToSec <= 0.32) {
                     announced2= true;
                     this._level.fx.attackAnnounceFree(this.get_targetSprPosX(), this.get_targetSprPosY() - 10.0, null);
                 }
             }
-            var propsStayDuration: Float = cast(inf1.props.stayDuration, Float);
+            var propsStayDuration: Float = cast(inf2.props.stayDuration, Float);
             if (inf < propsStayDuration) {
-                var charge: Float = inf1.charge;
-                var propsDelay: Float = cast(inf1.props.delay, Float);
+                var charge: Float = inf2.charge;
+                var propsDelay: Float = cast(inf2.props.delay, Float);
                 if (charge * propsDelay < inf) {
                     this.animPositionX = this.get_targetSprPosX();
                     this.animPositionY = this.get_targetSprPosY();
                 }
             }
-            var propsStayDuration2: Float = cast(inf1.props.stayDuration, Float);
+            var propsStayDuration2: Float = cast(inf2.props.stayDuration, Float);
             if (propsStayDuration2 < inf && !this.hasCCTarget) {
                 this.animPositionX = this.get_targetSprPosX();
                 this.animPositionY = this.get_targetSprPosY();
-                var cd: Float = inf1.charge - inf1.charge * cast(inf1.props.stayDuration, Float);
-                this.bodyHitPositionX = (this.cx + this.xr) * 24.0 + this.dir * (inf1.radius * 0.75) * 24.0;
+                var cd: Float = inf2.charge - inf2.charge * cast(inf2.props.stayDuration, Float);
+                this.bodyHitPositionX = (this.cx + this.xr) * 24.0 + this.dir * (inf2.radius * 0.75) * 24.0;
                 var tw2: Tweenie = this.tw;
                 var _tween: Tween = tw2.create_(function(): Dynamic { return this.animPositionX; }, function(inf: Dynamic): Void { this.animPositionX = cast(inf, Float); }, null, this.bodyHitPositionX, TType.TElasticBoth, cd * 1000.0);
                 var tweenie: Tween = _tween;
@@ -1300,18 +1300,18 @@ class BoilerRoom extends en.Mob {
                 _tween = tw3.create_(function(): Dynamic { return this.animPositionY; }, function(inf: Dynamic): Void { this.animPositionY = cast(inf, Float); }, null, this.bodyHitPositionY, TType.TElasticBoth, cd * 1000.0);
                 this.hasCCTarget = true;
                 this._level.fx.boilerRoomAttackTail(this.animPositionX, this.animPositionY, this.bodyHitPositionX, this.bodyHitPositionY, 9109564);
-                if (inf1.chargeAnim != null && inf1.chargeAnimSpd != null) {
-                    var loop: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null).loop(null);
+                if (inf2.chargeAnim != null && inf2.chargeAnimSpd != null) {
+                    var loop: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null).loop(null);
                     if (!loop.destroyed && loop.stack.length > 0) {
-                        loop.stack[loop.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+                        loop.stack[loop.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
                     }
                 }
             }
         };
-        atk1.dynOnChargeComplete = function(): Void {
+        atk3.dynOnChargeComplete = function(): Void {
             this.spr.get_anim().stopWithStateAnims();
             this.hasCCTarget = false;
-            atk1.playReleaseSfx(null, null);
+            atk3.playReleaseSfx(null, null);
             this._level.viewport.shakeS(0.5, 0.3, 0.3);
             var currentCX: Int = Std.int(this.get_targetSprPosX() * 0.041666666666666664);
             var currentCY: Int = Std.int(this.get_targetSprPosY() * 0.041666666666666664);
@@ -1335,16 +1335,16 @@ class BoilerRoom extends en.Mob {
             var tweenieY: Tween = _tween;
             _tween.onEnd = function(): Void { this.bodyAnimatedY = false; };
         };
-        atk1.dynOnTouchEntity = (inf) -> {
-            var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
+        atk3.dynOnTouchEntity = (inf) -> {
+            var attackData: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
             tool.atk.AttackUtils.hit(attackData, inf);
             if (attackData.isSuccess()) {
-                inf.bump(this.dir * cast(inf1.props.bump, Float), 0.1, null);
-                inf.setAffectS(8, cast(inf1.props.duration, Float));
+                inf.bump(this.dir * cast(inf2.props.bump, Float), 0.1, null);
+                inf.setAffectS(8, cast(inf2.props.duration, Float));
             }
             return;
         };
-        atk1.dynOnExecute = (inf) -> {
+        atk3.dynOnExecute = (inf) -> {
             var oneWayToDestroyCandidatesLength: Int = this.oneWayToDestroyCandidates.length;
             if (oneWayToDestroyCandidatesLength != 0) {
                 var audioTmp = this._level.lAudio;
@@ -1356,7 +1356,7 @@ class BoilerRoom extends en.Mob {
                 var oneWayToDestroyCandidates: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
                 oneWayToDestroyCandidates.splice(0, oneWayToDestroyCandidates.length);
             }
-            this.lockAiS(inf1.lockAiAfter);
+            this.lockAiS(inf2.lockAiAfter);
             return;
         };
     }
@@ -1532,10 +1532,10 @@ class BoilerRoom extends en.Mob {
                 o = team.opponentsIterator.reset(team);
             }
             while (o.hasNext()) {
-                var o1: Entity;
-                o1 = o.next();
+                var o2: Entity;
+                o2 = o.next();
                 var inSanctuaryRoom: Bool;
-                inSanctuaryRoom = o1.inSanctuaryRoom(this);
+                inSanctuaryRoom = o2.inSanctuaryRoom(this);
                 if (inSanctuaryRoom) {
                     var roomAt: Room;
                     if (this._level == null) {
@@ -1545,17 +1545,17 @@ class BoilerRoom extends en.Mob {
                         roomAt = levelMap.getRoomAt(this.cx, this.cy);
                     }
                     var roomAt2: Room;
-                    if (o1._level == null) {
+                    if (o2._level == null) {
                         roomAt2 = null;
                     } else {
-                        var levelMap2: LevelMap = (o1._level == null ? null : o1._level.map);
-                        roomAt2 = levelMap2.getRoomAt(o1.cx, o1.cy);
+                        var levelMap2: LevelMap = (o2._level == null ? null : o2._level.map);
+                        roomAt2 = levelMap2.getRoomAt(o2.cx, o2.cy);
                     }
                     if (roomAt != roomAt2) {
                         continue;
                     }
                 }
-                if (o1.affects[76].length <= 0 && !super.moveBlocked()) {
+                if (o2.affects[76].length <= 0 && !super.moveBlocked()) {
                     var ccTopSkill: OldSkill;
                     ccTopSkill = super.getOldSkill("ccTop");
                     var ccBotSkill: OldSkill;
@@ -1566,8 +1566,8 @@ class BoilerRoom extends en.Mob {
                     if (isReady2) {
                         var areaVertUp: tool.Area;
                         areaVertUp = this.areaVertUp;
-                        if (o1.life > 0 && !o1.destroyed) {
-                            if (o1.useRectHitbox) {
+                        if (o2.life > 0 && !o2.destroyed) {
+                            if (o2.useRectHitbox) {
                                 if (areaVertUp.isCircle) {
                                     var value: Float;
                                     if (areaVertUp.relativeTo == null) {
@@ -1588,17 +1588,17 @@ class BoilerRoom extends en.Mob {
                                         value = value2 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                     }
                                     var o1Cx: Int;
-                                    o1Cx = o1.cx;
+                                    o1Cx = o2.cx;
                                     var o1Cx2: Float;
-                                    o1Cx2 = o1.cx;
+                                    o1Cx2 = o2.cx;
                                     var o1Xr: Float;
-                                    o1Xr = o1.xr;
+                                    o1Xr = o2.xr;
                                     var value3: Float;
-                                    value3 = (o1Cx2 + o1.xr) * 24.0;
+                                    value3 = (o1Cx2 + o2.xr) * 24.0;
                                     var o1Radius: Float;
-                                    o1Radius = o1.radius;
+                                    o1Radius = o2.radius;
                                     var value4: Float;
-                                    value4 = value3 - o1.radius;
+                                    value4 = value3 - o2.radius;
                                     var widPx2: Float;
                                     widPx2 = areaVertUp.widPx;
                                     var flag2: Bool;
@@ -1622,17 +1622,17 @@ class BoilerRoom extends en.Mob {
                                             value5 = value6 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                         }
                                         var o1Cx3: Int;
-                                        o1Cx3 = o1.cx;
+                                        o1Cx3 = o2.cx;
                                         var o1Cx4: Float;
-                                        o1Cx4 = o1.cx;
+                                        o1Cx4 = o2.cx;
                                         var o1Xr2: Float;
-                                        o1Xr2 = o1.xr;
+                                        o1Xr2 = o2.xr;
                                         var value7: Float;
-                                        value7 = (o1Cx4 + o1.xr) * 24.0;
+                                        value7 = (o1Cx4 + o2.xr) * 24.0;
                                         var o1Radius2: Float;
-                                        o1Radius2 = o1.radius;
+                                        o1Radius2 = o2.radius;
                                         var value8: Float;
-                                        value8 = value7 + o1.radius;
+                                        value8 = value7 + o2.radius;
                                         var widPx3: Float;
                                         widPx3 = areaVertUp.widPx;
                                         flag2 = value5 < value8 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1678,21 +1678,21 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                         var o1Cy: Int;
-                                        o1Cy = o1.cy;
+                                        o1Cy = o2.cy;
                                         var o1Cy2: Float;
-                                        o1Cy2 = o1.cy;
+                                        o1Cy2 = o2.cy;
                                         var o1Yr: Float;
-                                        o1Yr = o1.yr;
+                                        o1Yr = o2.yr;
                                         var value12: Float;
-                                        value12 = (o1Cy2 + o1.yr) * 24.0;
+                                        value12 = (o1Cy2 + o2.yr) * 24.0;
                                         var o1Hei: Float;
-                                        o1Hei = o1.hei;
+                                        o1Hei = o2.hei;
                                         var value13: Float;
-                                        value13 = value12 - o1.hei * 0.5;
+                                        value13 = value12 - o2.hei * 0.5;
                                         var o1Hei2: Float;
-                                        o1Hei2 = o1.hei;
+                                        o1Hei2 = o2.hei;
                                         var value14: Float;
-                                        value14 = value13 - o1.hei * 0.5;
+                                        value14 = value13 - o2.hei * 0.5;
                                         var widPx4: Float;
                                         widPx4 = areaVertUp.widPx;
                                         flag3 = value9 >= value14 - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1737,21 +1737,21 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                         var o1Cy3: Int;
-                                        o1Cy3 = o1.cy;
+                                        o1Cy3 = o2.cy;
                                         var o1Cy4: Float;
-                                        o1Cy4 = o1.cy;
+                                        o1Cy4 = o2.cy;
                                         var o1Yr2: Float;
-                                        o1Yr2 = o1.yr;
+                                        o1Yr2 = o2.yr;
                                         var value18: Float;
-                                        value18 = (o1Cy4 + o1.yr) * 24.0;
+                                        value18 = (o1Cy4 + o2.yr) * 24.0;
                                         var o1Hei3: Float;
-                                        o1Hei3 = o1.hei;
+                                        o1Hei3 = o2.hei;
                                         var value19: Float;
-                                        value19 = value18 - o1.hei * 0.5;
+                                        value19 = value18 - o2.hei * 0.5;
                                         var o1Hei4: Float;
-                                        o1Hei4 = o1.hei;
+                                        o1Hei4 = o2.hei;
                                         var value20: Float;
-                                        value20 = value19 + o1.hei * 0.5;
+                                        value20 = value19 + o2.hei * 0.5;
                                         var widPx5: Float;
                                         widPx5 = areaVertUp.widPx;
                                         flag = value15 < value20 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1778,17 +1778,17 @@ class BoilerRoom extends en.Mob {
                                         value21 = value22 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                     }
                                     var o1Cx5: Int;
-                                    o1Cx5 = o1.cx;
+                                    o1Cx5 = o2.cx;
                                     var o1Cx6: Float;
-                                    o1Cx6 = o1.cx;
+                                    o1Cx6 = o2.cx;
                                     var o1Xr3: Float;
-                                    o1Xr3 = o1.xr;
+                                    o1Xr3 = o2.xr;
                                     var value23: Float;
-                                    value23 = (o1Cx6 + o1.xr) * 24.0;
+                                    value23 = (o1Cx6 + o2.xr) * 24.0;
                                     var o1Radius3: Float;
-                                    o1Radius3 = o1.radius;
+                                    o1Radius3 = o2.radius;
                                     var value24: Float;
-                                    value24 = value23 - o1.radius;
+                                    value24 = value23 - o2.radius;
                                     var widPx6: Float;
                                     widPx6 = areaVertUp.widPx;
                                     var flag4: Bool;
@@ -1812,17 +1812,17 @@ class BoilerRoom extends en.Mob {
                                             value25 = value26 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                         }
                                         var o1Cx7: Int;
-                                        o1Cx7 = o1.cx;
+                                        o1Cx7 = o2.cx;
                                         var o1Cx8: Float;
-                                        o1Cx8 = o1.cx;
+                                        o1Cx8 = o2.cx;
                                         var o1Xr4: Float;
-                                        o1Xr4 = o1.xr;
+                                        o1Xr4 = o2.xr;
                                         var value27: Float;
-                                        value27 = (o1Cx8 + o1.xr) * 24.0;
+                                        value27 = (o1Cx8 + o2.xr) * 24.0;
                                         var o1Radius4: Float;
-                                        o1Radius4 = o1.radius;
+                                        o1Radius4 = o2.radius;
                                         var value28: Float;
-                                        value28 = value27 + o1.radius;
+                                        value28 = value27 + o2.radius;
                                         var widPx7: Float;
                                         widPx7 = areaVertUp.widPx;
                                         flag4 = value25 < value28 + areaVertUp.widPx * 0.5;
@@ -1868,21 +1868,21 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                         var o1Cy5: Int;
-                                        o1Cy5 = o1.cy;
+                                        o1Cy5 = o2.cy;
                                         var o1Cy6: Float;
-                                        o1Cy6 = o1.cy;
+                                        o1Cy6 = o2.cy;
                                         var o1Yr3: Float;
-                                        o1Yr3 = o1.yr;
+                                        o1Yr3 = o2.yr;
                                         var value32: Float;
-                                        value32 = (o1Cy6 + o1.yr) * 24.0;
+                                        value32 = (o1Cy6 + o2.yr) * 24.0;
                                         var o1Hei5: Float;
-                                        o1Hei5 = o1.hei;
+                                        o1Hei5 = o2.hei;
                                         var value33: Float;
-                                        value33 = value32 - o1.hei * 0.5;
+                                        value33 = value32 - o2.hei * 0.5;
                                         var o1Hei6: Float;
-                                        o1Hei6 = o1.hei;
+                                        o1Hei6 = o2.hei;
                                         var value34: Float;
-                                        value34 = value33 - o1.hei * 0.5;
+                                        value34 = value33 - o2.hei * 0.5;
                                         var heiPx2: Float;
                                         heiPx2 = areaVertUp.heiPx;
                                         flag5 = value29 >= value34 - areaVertUp.heiPx * 0.5;
@@ -1927,21 +1927,21 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                         var o1Cy7: Int;
-                                        o1Cy7 = o1.cy;
+                                        o1Cy7 = o2.cy;
                                         var o1Cy8: Float;
-                                        o1Cy8 = o1.cy;
+                                        o1Cy8 = o2.cy;
                                         var o1Yr4: Float;
-                                        o1Yr4 = o1.yr;
+                                        o1Yr4 = o2.yr;
                                         var value38: Float;
-                                        value38 = (o1Cy8 + o1.yr) * 24.0;
+                                        value38 = (o1Cy8 + o2.yr) * 24.0;
                                         var o1Hei7: Float;
-                                        o1Hei7 = o1.hei;
+                                        o1Hei7 = o2.hei;
                                         var value39: Float;
-                                        value39 = value38 - o1.hei * 0.5;
+                                        value39 = value38 - o2.hei * 0.5;
                                         var o1Hei8: Float;
-                                        o1Hei8 = o1.hei;
+                                        o1Hei8 = o2.hei;
                                         var value40: Float;
-                                        value40 = value39 + o1.hei * 0.5;
+                                        value40 = value39 + o2.hei * 0.5;
                                         var heiPx3: Float;
                                         heiPx3 = areaVertUp.heiPx;
                                         flag = value35 < value40 + areaVertUp.heiPx * 0.5;
@@ -2006,40 +2006,40 @@ class BoilerRoom extends en.Mob {
                                         }
                                     }
                                     var o1Cx9: Int;
-                                    o1Cx9 = o1.cx;
+                                    o1Cx9 = o2.cx;
                                     var o1Cx10: Float;
-                                    o1Cx10 = o1.cx;
+                                    o1Cx10 = o2.cx;
                                     var o1Xr5: Float;
-                                    o1Xr5 = o1.xr;
+                                    o1Xr5 = o2.xr;
                                     var value46: Float;
-                                    value46 = (o1Cx10 + o1.xr) * 24.0;
+                                    value46 = (o1Cx10 + o2.xr) * 24.0;
                                     var o1Cy9: Int;
-                                    o1Cy9 = o1.cy;
+                                    o1Cy9 = o2.cy;
                                     var o1Cy10: Float;
-                                    o1Cy10 = o1.cy;
+                                    o1Cy10 = o2.cy;
                                     var o1Yr5: Float;
-                                    o1Yr5 = o1.yr;
+                                    o1Yr5 = o2.yr;
                                     var value47: Float;
-                                    value47 = (o1Cy10 + o1.yr) * 24.0;
+                                    value47 = (o1Cy10 + o2.yr) * 24.0;
                                     var o1Hei9: Float;
-                                    o1Hei9 = o1.hei;
+                                    o1Hei9 = o2.hei;
                                     var value48: Float;
-                                    value48 = value47 - o1.hei * 0.5;
+                                    value48 = value47 - o2.hei * 0.5;
                                     var widPx8: Float;
                                     widPx8 = areaVertUp.widPx;
                                     var value49: Float;
                                     value49 = areaVertUp.widPx / 24.0 * 24.0 * 0.5;
                                     var o1Radius5: Float;
-                                    o1Radius5 = o1.radius;
+                                    o1Radius5 = o2.radius;
                                     var value50: Float;
-                                    value50 = value49 + o1.radius;
+                                    value50 = value49 + o2.radius;
                                     var widPx9: Float;
                                     widPx9 = areaVertUp.widPx;
                                     var value51: Float;
                                     value51 = areaVertUp.widPx / 24.0;
                                     var o1Radius6: Float;
-                                    o1Radius6 = o1.radius;
-                                    flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + o1.radius);
+                                    o1Radius6 = o2.radius;
+                                    flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + o2.radius);
                                 } else {
                                     var value52: Float;
                                     if (areaVertUp.relativeTo == null) {
@@ -2060,21 +2060,21 @@ class BoilerRoom extends en.Mob {
                                         value52 = value53 * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                     }
                                     var o1Cx11: Int;
-                                    o1Cx11 = o1.cx;
+                                    o1Cx11 = o2.cx;
                                     var o1Cx12: Float;
-                                    o1Cx12 = o1.cx;
+                                    o1Cx12 = o2.cx;
                                     var o1Xr6: Float;
-                                    o1Xr6 = o1.xr;
+                                    o1Xr6 = o2.xr;
                                     var value54: Float;
-                                    value54 = (o1Cx12 + o1.xr) * 24.0;
+                                    value54 = (o1Cx12 + o2.xr) * 24.0;
                                     var widPx10: Float;
                                     widPx10 = areaVertUp.widPx;
                                     var value55: Float;
                                     value55 = value52 - areaVertUp.widPx * 0.5;
                                     var o1Radius7: Float;
-                                    o1Radius7 = o1.radius;
+                                    o1Radius7 = o2.radius;
                                     var flag6: Bool;
-                                    if (value54 >= value55 - o1.radius * 0.75) {
+                                    if (value54 >= value55 - o2.radius * 0.75) {
                                         var value56: Float;
                                         if (areaVertUp.relativeTo == null) {
                                             value56 = areaVertUp.x;
@@ -2094,20 +2094,20 @@ class BoilerRoom extends en.Mob {
                                             value56 = value57 * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                         }
                                         var o1Cx13: Int;
-                                        o1Cx13 = o1.cx;
+                                        o1Cx13 = o2.cx;
                                         var o1Cx14: Float;
-                                        o1Cx14 = o1.cx;
+                                        o1Cx14 = o2.cx;
                                         var o1Xr7: Float;
-                                        o1Xr7 = o1.xr;
+                                        o1Xr7 = o2.xr;
                                         var value58: Float;
-                                        value58 = o1Cx14 + o1.xr;
+                                        value58 = o1Cx14 + o2.xr;
                                         var widPx11: Float;
                                         widPx11 = areaVertUp.widPx;
                                         var value59: Float;
                                         value59 = value56 + areaVertUp.widPx * 0.5;
                                         var o1Radius8: Float;
-                                        o1Radius8 = o1.radius;
-                                        flag6 = value58 * 24.0 < value59 + o1.radius * 0.75;
+                                        o1Radius8 = o2.radius;
+                                        flag6 = value58 * 24.0 < value59 + o2.radius * 0.75;
                                     } else {
                                         flag6 = false;
                                     }
@@ -2150,24 +2150,24 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                         var o1Cy11: Int;
-                                        o1Cy11 = o1.cy;
+                                        o1Cy11 = o2.cy;
                                         var o1Cy12: Float;
-                                        o1Cy12 = o1.cy;
+                                        o1Cy12 = o2.cy;
                                         var o1Yr6: Float;
-                                        o1Yr6 = o1.yr;
+                                        o1Yr6 = o2.yr;
                                         var value63: Float;
-                                        value63 = (o1Cy12 + o1.yr) * 24.0;
+                                        value63 = (o1Cy12 + o2.yr) * 24.0;
                                         var o1Hei10: Float;
-                                        o1Hei10 = o1.hei;
+                                        o1Hei10 = o2.hei;
                                         var value64: Float;
-                                        value64 = value63 - o1.hei * 0.5;
+                                        value64 = value63 - o2.hei * 0.5;
                                         var heiPx4: Float;
                                         heiPx4 = areaVertUp.heiPx;
                                         var value65: Float;
                                         value65 = value60 - areaVertUp.heiPx * 0.5;
                                         var o1Radius9: Float;
-                                        o1Radius9 = o1.radius;
-                                        flag7 = value64 >= value65 - o1.radius * 0.75;
+                                        o1Radius9 = o2.radius;
+                                        flag7 = value64 >= value65 - o2.radius * 0.75;
                                     } else {
                                         flag7 = false;
                                     }
@@ -2209,24 +2209,24 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                         var o1Cy13: Int;
-                                        o1Cy13 = o1.cy;
+                                        o1Cy13 = o2.cy;
                                         var o1Cy14: Float;
-                                        o1Cy14 = o1.cy;
+                                        o1Cy14 = o2.cy;
                                         var o1Yr7: Float;
-                                        o1Yr7 = o1.yr;
+                                        o1Yr7 = o2.yr;
                                         var value69: Float;
-                                        value69 = (o1Cy14 + o1.yr) * 24.0;
+                                        value69 = (o1Cy14 + o2.yr) * 24.0;
                                         var o1Hei11: Float;
-                                        o1Hei11 = o1.hei;
+                                        o1Hei11 = o2.hei;
                                         var value70: Float;
-                                        value70 = value69 - o1.hei * 0.5;
+                                        value70 = value69 - o2.hei * 0.5;
                                         var heiPx5: Float;
                                         heiPx5 = areaVertUp.heiPx;
                                         var value71: Float;
                                         value71 = value66 + areaVertUp.heiPx * 0.5;
                                         var o1Radius10: Float;
-                                        o1Radius10 = o1.radius;
-                                        flag = value70 < value71 + o1.radius * 0.75;
+                                        o1Radius10 = o2.radius;
+                                        flag = value70 < value71 + o2.radius * 0.75;
                                     } else {
                                         flag = false;
                                     }
@@ -2265,25 +2265,25 @@ class BoilerRoom extends en.Mob {
                         var tr0_rtLimit0:Null<Int> = null;
                         var tr0_rtOwner0:Entity = this;
                         var tr0_var13: Bool;
-                        if (Std.is(o1, en.inter.Door) || Std.is(o1, en.active.EtheralDoorSocle)) {
+                        if (Std.is(o2, en.inter.Door) || Std.is(o2, en.active.EtheralDoorSocle)) {
                             if (this._level == null) {
                                 tr0_var9 = null;
                             } else {
                                 tr0_var9 = this._level.map;
                             }
-                            var tr0_eCx: Int = o1.cx;
-                            var tr0_eCy: Int = o1.cy;
+                            var tr0_eCx: Int = o2.cx;
+                            var tr0_eCy: Int = o2.cy;
                             tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                         } else {
                             tr0_var13 = false;
                         }
                         if (tr0_var13) {
-                            tr0_var361_2 = this.sightCheckCase(o1.cx - 1, o1.cy, (null : Null<Int>)) || this.sightCheckCase(o1.cx + 1, o1.cy, (null : Null<Int>));
+                            tr0_var361_2 = this.sightCheckCase(o2.cx - 1, o2.cy, (null : Null<Int>)) || this.sightCheckCase(o2.cx + 1, o2.cy, (null : Null<Int>));
                         } else {
                             var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                             var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var tr0_var115: Int = Std.int((o1.cx + o1.xr) * 24.0 / 24.0);
-                            var tr0_var126: Int = Std.int(((o1.cy + o1.yr) * 24.0 - o1.hei * 0.5) / 24.0);
+                            var tr0_var115: Int = Std.int((o2.cx + o2.xr) * 24.0 / 24.0);
+                            var tr0_var126: Int = Std.int(((o2.cy + o2.yr) * 24.0 - o2.hei * 0.5) / 24.0);
                             if (tr0_rtLimit0 != null) {
                                 var tr0_var127: Int = tr0_var95;
                                 var tr0_var29: Int = tr0_var106;
@@ -2655,25 +2655,25 @@ class BoilerRoom extends en.Mob {
                         var tr1_rtLimit0:Null<Int> = null;
                         var tr1_rtOwner0:Entity = this;
                         var tr1_var13: Bool;
-                        if (Std.is(o1, en.inter.Door) || Std.is(o1, en.active.EtheralDoorSocle)) {
+                        if (Std.is(o2, en.inter.Door) || Std.is(o2, en.active.EtheralDoorSocle)) {
                             if (this._level == null) {
                                 tr1_var9 = null;
                             } else {
                                 tr1_var9 = this._level.map;
                             }
-                            var tr1_eCx: Int = o1.cx;
-                            var tr1_eCy: Int = o1.cy;
+                            var tr1_eCx: Int = o2.cx;
+                            var tr1_eCy: Int = o2.cy;
                             tr1_var13 = tr1_var9.hasColl(tr1_eCx, tr1_eCy);
                         } else {
                             tr1_var13 = false;
                         }
                         if (tr1_var13) {
-                            tr1_var361_2 = this.sightCheckCase(o1.cx - 1, o1.cy, (null : Null<Int>)) || this.sightCheckCase(o1.cx + 1, o1.cy, (null : Null<Int>));
+                            tr1_var361_2 = this.sightCheckCase(o2.cx - 1, o2.cy, (null : Null<Int>)) || this.sightCheckCase(o2.cx + 1, o2.cy, (null : Null<Int>));
                         } else {
                             var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                             var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var tr1_var115: Int = Std.int((o1.cx + o1.xr) * 24.0 / 24.0);
-                            var tr1_var126: Int = Std.int(((o1.cy + o1.yr) * 24.0 - o1.hei * 0.5) / 24.0);
+                            var tr1_var115: Int = Std.int((o2.cx + o2.xr) * 24.0 / 24.0);
+                            var tr1_var126: Int = Std.int(((o2.cy + o2.yr) * 24.0 - o2.hei * 0.5) / 24.0);
                             if (tr1_rtLimit0 != null) {
                                 var tr1_var127: Int = tr1_var95;
                                 var tr1_var29: Int = tr1_var106;
@@ -3018,7 +3018,7 @@ class BoilerRoom extends en.Mob {
                     } else {
                         tr1_var361_2 = false;
                     }
-                    if (tr1_var361_2 && o1.canBeHitBy(this) && o1.canBeDetected() && o1.get_pf() != null && this.checkSkillNearby("ccTop")) {
+                    if (tr1_var361_2 && o2.canBeHitBy(this) && o2.canBeDetected() && o2.get_pf() != null && this.checkSkillNearby("ccTop")) {
                         var oldSkill: OldSkill;
                         oldSkill = super.getOldSkill("ccTop");
                         oldSkill.prepare(null);
@@ -3030,8 +3030,8 @@ class BoilerRoom extends en.Mob {
                     if (isReady3) {
                         var areaVertBot: tool.Area;
                         areaVertBot = this.areaVertBot;
-                        if (o1.life > 0 && !o1.destroyed) {
-                            if (o1.useRectHitbox) {
+                        if (o2.life > 0 && !o2.destroyed) {
+                            if (o2.useRectHitbox) {
                                 if (areaVertBot.isCircle) {
                                     var value72: Float;
                                     if (areaVertBot.relativeTo == null) {
@@ -3052,17 +3052,17 @@ class BoilerRoom extends en.Mob {
                                         value72 = value73 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                     }
                                     var o1Cx23: Int;
-                                    o1Cx23 = o1.cx;
+                                    o1Cx23 = o2.cx;
                                     var o1Cx24: Float;
-                                    o1Cx24 = o1.cx;
+                                    o1Cx24 = o2.cx;
                                     var o1Xr10: Float;
-                                    o1Xr10 = o1.xr;
+                                    o1Xr10 = o2.xr;
                                     var value74: Float;
-                                    value74 = (o1Cx24 + o1.xr) * 24.0;
+                                    value74 = (o1Cx24 + o2.xr) * 24.0;
                                     var o1Radius11: Float;
-                                    o1Radius11 = o1.radius;
+                                    o1Radius11 = o2.radius;
                                     var value75: Float;
-                                    value75 = value74 - o1.radius;
+                                    value75 = value74 - o2.radius;
                                     var widPx12: Float;
                                     widPx12 = areaVertBot.widPx;
                                     var flag10: Bool;
@@ -3086,17 +3086,17 @@ class BoilerRoom extends en.Mob {
                                             value76 = value77 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                         }
                                         var o1Cx25: Int;
-                                        o1Cx25 = o1.cx;
+                                        o1Cx25 = o2.cx;
                                         var o1Cx26: Float;
-                                        o1Cx26 = o1.cx;
+                                        o1Cx26 = o2.cx;
                                         var o1Xr11: Float;
-                                        o1Xr11 = o1.xr;
+                                        o1Xr11 = o2.xr;
                                         var value78: Float;
-                                        value78 = (o1Cx26 + o1.xr) * 24.0;
+                                        value78 = (o1Cx26 + o2.xr) * 24.0;
                                         var o1Radius12: Float;
-                                        o1Radius12 = o1.radius;
+                                        o1Radius12 = o2.radius;
                                         var value79: Float;
-                                        value79 = value78 + o1.radius;
+                                        value79 = value78 + o2.radius;
                                         var widPx13: Float;
                                         widPx13 = areaVertBot.widPx;
                                         flag10 = value76 < value79 + areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -3142,21 +3142,21 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                         var o1Cy23: Int;
-                                        o1Cy23 = o1.cy;
+                                        o1Cy23 = o2.cy;
                                         var o1Cy24: Float;
-                                        o1Cy24 = o1.cy;
+                                        o1Cy24 = o2.cy;
                                         var o1Yr10: Float;
-                                        o1Yr10 = o1.yr;
+                                        o1Yr10 = o2.yr;
                                         var value83: Float;
-                                        value83 = (o1Cy24 + o1.yr) * 24.0;
+                                        value83 = (o1Cy24 + o2.yr) * 24.0;
                                         var o1Hei14: Float;
-                                        o1Hei14 = o1.hei;
+                                        o1Hei14 = o2.hei;
                                         var value84: Float;
-                                        value84 = value83 - o1.hei * 0.5;
+                                        value84 = value83 - o2.hei * 0.5;
                                         var o1Hei15: Float;
-                                        o1Hei15 = o1.hei;
+                                        o1Hei15 = o2.hei;
                                         var value85: Float;
-                                        value85 = value84 - o1.hei * 0.5;
+                                        value85 = value84 - o2.hei * 0.5;
                                         var widPx14: Float;
                                         widPx14 = areaVertBot.widPx;
                                         flag11 = value80 >= value85 - areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -3201,21 +3201,21 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                         var o1Cy25: Int;
-                                        o1Cy25 = o1.cy;
+                                        o1Cy25 = o2.cy;
                                         var o1Cy26: Float;
-                                        o1Cy26 = o1.cy;
+                                        o1Cy26 = o2.cy;
                                         var o1Yr11: Float;
-                                        o1Yr11 = o1.yr;
+                                        o1Yr11 = o2.yr;
                                         var value89: Float;
-                                        value89 = (o1Cy26 + o1.yr) * 24.0;
+                                        value89 = (o1Cy26 + o2.yr) * 24.0;
                                         var o1Hei16: Float;
-                                        o1Hei16 = o1.hei;
+                                        o1Hei16 = o2.hei;
                                         var value90: Float;
-                                        value90 = value89 - o1.hei * 0.5;
+                                        value90 = value89 - o2.hei * 0.5;
                                         var o1Hei17: Float;
-                                        o1Hei17 = o1.hei;
+                                        o1Hei17 = o2.hei;
                                         var value91: Float;
-                                        value91 = value90 + o1.hei * 0.5;
+                                        value91 = value90 + o2.hei * 0.5;
                                         var widPx15: Float;
                                         widPx15 = areaVertBot.widPx;
                                         flag9 = value86 < value91 + areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -3242,17 +3242,17 @@ class BoilerRoom extends en.Mob {
                                         value92 = value93 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                     }
                                     var o1Cx27: Int;
-                                    o1Cx27 = o1.cx;
+                                    o1Cx27 = o2.cx;
                                     var o1Cx28: Float;
-                                    o1Cx28 = o1.cx;
+                                    o1Cx28 = o2.cx;
                                     var o1Xr12: Float;
-                                    o1Xr12 = o1.xr;
+                                    o1Xr12 = o2.xr;
                                     var value94: Float;
-                                    value94 = (o1Cx28 + o1.xr) * 24.0;
+                                    value94 = (o1Cx28 + o2.xr) * 24.0;
                                     var o1Radius13: Float;
-                                    o1Radius13 = o1.radius;
+                                    o1Radius13 = o2.radius;
                                     var value95: Float;
-                                    value95 = value94 - o1.radius;
+                                    value95 = value94 - o2.radius;
                                     var widPx16: Float;
                                     widPx16 = areaVertBot.widPx;
                                     var flag12: Bool;
@@ -3276,17 +3276,17 @@ class BoilerRoom extends en.Mob {
                                             value96 = value97 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                         }
                                         var o1Cx29: Int;
-                                        o1Cx29 = o1.cx;
+                                        o1Cx29 = o2.cx;
                                         var o1Cx30: Float;
-                                        o1Cx30 = o1.cx;
+                                        o1Cx30 = o2.cx;
                                         var o1Xr13: Float;
-                                        o1Xr13 = o1.xr;
+                                        o1Xr13 = o2.xr;
                                         var value98: Float;
-                                        value98 = (o1Cx30 + o1.xr) * 24.0;
+                                        value98 = (o1Cx30 + o2.xr) * 24.0;
                                         var o1Radius14: Float;
-                                        o1Radius14 = o1.radius;
+                                        o1Radius14 = o2.radius;
                                         var value99: Float;
-                                        value99 = value98 + o1.radius;
+                                        value99 = value98 + o2.radius;
                                         var widPx17: Float;
                                         widPx17 = areaVertBot.widPx;
                                         flag12 = value96 < value99 + areaVertBot.widPx * 0.5;
@@ -3332,21 +3332,21 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                         var o1Cy27: Int;
-                                        o1Cy27 = o1.cy;
+                                        o1Cy27 = o2.cy;
                                         var o1Cy28: Float;
-                                        o1Cy28 = o1.cy;
+                                        o1Cy28 = o2.cy;
                                         var o1Yr12: Float;
-                                        o1Yr12 = o1.yr;
+                                        o1Yr12 = o2.yr;
                                         var value103: Float;
-                                        value103 = (o1Cy28 + o1.yr) * 24.0;
+                                        value103 = (o1Cy28 + o2.yr) * 24.0;
                                         var o1Hei18: Float;
-                                        o1Hei18 = o1.hei;
+                                        o1Hei18 = o2.hei;
                                         var value104: Float;
-                                        value104 = value103 - o1.hei * 0.5;
+                                        value104 = value103 - o2.hei * 0.5;
                                         var o1Hei19: Float;
-                                        o1Hei19 = o1.hei;
+                                        o1Hei19 = o2.hei;
                                         var value105: Float;
-                                        value105 = value104 - o1.hei * 0.5;
+                                        value105 = value104 - o2.hei * 0.5;
                                         var heiPx6: Float;
                                         heiPx6 = areaVertBot.heiPx;
                                         flag13 = value100 >= value105 - areaVertBot.heiPx * 0.5;
@@ -3391,21 +3391,21 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                         var o1Cy29: Int;
-                                        o1Cy29 = o1.cy;
+                                        o1Cy29 = o2.cy;
                                         var o1Cy30: Float;
-                                        o1Cy30 = o1.cy;
+                                        o1Cy30 = o2.cy;
                                         var o1Yr13: Float;
-                                        o1Yr13 = o1.yr;
+                                        o1Yr13 = o2.yr;
                                         var value109: Float;
-                                        value109 = (o1Cy30 + o1.yr) * 24.0;
+                                        value109 = (o1Cy30 + o2.yr) * 24.0;
                                         var o1Hei20: Float;
-                                        o1Hei20 = o1.hei;
+                                        o1Hei20 = o2.hei;
                                         var value110: Float;
-                                        value110 = value109 - o1.hei * 0.5;
+                                        value110 = value109 - o2.hei * 0.5;
                                         var o1Hei21: Float;
-                                        o1Hei21 = o1.hei;
+                                        o1Hei21 = o2.hei;
                                         var value111: Float;
-                                        value111 = value110 + o1.hei * 0.5;
+                                        value111 = value110 + o2.hei * 0.5;
                                         var heiPx7: Float;
                                         heiPx7 = areaVertBot.heiPx;
                                         flag9 = value106 < value111 + areaVertBot.heiPx * 0.5;
@@ -3470,40 +3470,40 @@ class BoilerRoom extends en.Mob {
                                         }
                                     }
                                     var o1Cx31: Int;
-                                    o1Cx31 = o1.cx;
+                                    o1Cx31 = o2.cx;
                                     var o1Cx32: Float;
-                                    o1Cx32 = o1.cx;
+                                    o1Cx32 = o2.cx;
                                     var o1Xr14: Float;
-                                    o1Xr14 = o1.xr;
+                                    o1Xr14 = o2.xr;
                                     var value117: Float;
-                                    value117 = (o1Cx32 + o1.xr) * 24.0;
+                                    value117 = (o1Cx32 + o2.xr) * 24.0;
                                     var o1Cy31: Int;
-                                    o1Cy31 = o1.cy;
+                                    o1Cy31 = o2.cy;
                                     var o1Cy32: Float;
-                                    o1Cy32 = o1.cy;
+                                    o1Cy32 = o2.cy;
                                     var o1Yr14: Float;
-                                    o1Yr14 = o1.yr;
+                                    o1Yr14 = o2.yr;
                                     var value118: Float;
-                                    value118 = (o1Cy32 + o1.yr) * 24.0;
+                                    value118 = (o1Cy32 + o2.yr) * 24.0;
                                     var o1Hei22: Float;
-                                    o1Hei22 = o1.hei;
+                                    o1Hei22 = o2.hei;
                                     var value119: Float;
-                                    value119 = value118 - o1.hei * 0.5;
+                                    value119 = value118 - o2.hei * 0.5;
                                     var widPx18: Float;
                                     widPx18 = areaVertBot.widPx;
                                     var value120: Float;
                                     value120 = areaVertBot.widPx / 24.0 * 24.0 * 0.5;
                                     var o1Radius15: Float;
-                                    o1Radius15 = o1.radius;
+                                    o1Radius15 = o2.radius;
                                     var value121: Float;
-                                    value121 = value120 + o1.radius;
+                                    value121 = value120 + o2.radius;
                                     var widPx19: Float;
                                     widPx19 = areaVertBot.widPx;
                                     var value122: Float;
                                     value122 = areaVertBot.widPx / 24.0;
                                     var o1Radius16: Float;
-                                    o1Radius16 = o1.radius;
-                                    flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (value122 * 24.0 * 0.5 + o1.radius);
+                                    o1Radius16 = o2.radius;
+                                    flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (value122 * 24.0 * 0.5 + o2.radius);
                                 } else {
                                     var value123: Float;
                                     if (areaVertBot.relativeTo == null) {
@@ -3524,21 +3524,21 @@ class BoilerRoom extends en.Mob {
                                         value123 = value124 * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                     }
                                     var o1Cx33: Int;
-                                    o1Cx33 = o1.cx;
+                                    o1Cx33 = o2.cx;
                                     var o1Cx34: Float;
-                                    o1Cx34 = o1.cx;
+                                    o1Cx34 = o2.cx;
                                     var o1Xr15: Float;
-                                    o1Xr15 = o1.xr;
+                                    o1Xr15 = o2.xr;
                                     var value125: Float;
-                                    value125 = (o1Cx34 + o1.xr) * 24.0;
+                                    value125 = (o1Cx34 + o2.xr) * 24.0;
                                     var widPx20: Float;
                                     widPx20 = areaVertBot.widPx;
                                     var value126: Float;
                                     value126 = value123 - areaVertBot.widPx * 0.5;
                                     var o1Radius17: Float;
-                                    o1Radius17 = o1.radius;
+                                    o1Radius17 = o2.radius;
                                     var flag14: Bool;
-                                    if (value125 >= value126 - o1.radius * 0.75) {
+                                    if (value125 >= value126 - o2.radius * 0.75) {
                                         var value127: Float;
                                         if (areaVertBot.relativeTo == null) {
                                             value127 = areaVertBot.x;
@@ -3558,20 +3558,20 @@ class BoilerRoom extends en.Mob {
                                             value127 = value128 * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                         }
                                         var o1Cx35: Int;
-                                        o1Cx35 = o1.cx;
+                                        o1Cx35 = o2.cx;
                                         var o1Cx36: Float;
-                                        o1Cx36 = o1.cx;
+                                        o1Cx36 = o2.cx;
                                         var o1Xr16: Float;
-                                        o1Xr16 = o1.xr;
+                                        o1Xr16 = o2.xr;
                                         var value129: Float;
-                                        value129 = o1Cx36 + o1.xr;
+                                        value129 = o1Cx36 + o2.xr;
                                         var widPx21: Float;
                                         widPx21 = areaVertBot.widPx;
                                         var value130: Float;
                                         value130 = value127 + areaVertBot.widPx * 0.5;
                                         var o1Radius18: Float;
-                                        o1Radius18 = o1.radius;
-                                        flag14 = value129 * 24.0 < value130 + o1.radius * 0.75;
+                                        o1Radius18 = o2.radius;
+                                        flag14 = value129 * 24.0 < value130 + o2.radius * 0.75;
                                     } else {
                                         flag14 = false;
                                     }
@@ -3614,24 +3614,24 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                         var o1Cy33: Int;
-                                        o1Cy33 = o1.cy;
+                                        o1Cy33 = o2.cy;
                                         var o1Cy34: Float;
-                                        o1Cy34 = o1.cy;
+                                        o1Cy34 = o2.cy;
                                         var o1Yr15: Float;
-                                        o1Yr15 = o1.yr;
+                                        o1Yr15 = o2.yr;
                                         var value134: Float;
-                                        value134 = (o1Cy34 + o1.yr) * 24.0;
+                                        value134 = (o1Cy34 + o2.yr) * 24.0;
                                         var o1Hei23: Float;
-                                        o1Hei23 = o1.hei;
+                                        o1Hei23 = o2.hei;
                                         var value135: Float;
-                                        value135 = value134 - o1.hei * 0.5;
+                                        value135 = value134 - o2.hei * 0.5;
                                         var heiPx8: Float;
                                         heiPx8 = areaVertBot.heiPx;
                                         var value136: Float;
                                         value136 = value131 - areaVertBot.heiPx * 0.5;
                                         var o1Radius19: Float;
-                                        o1Radius19 = o1.radius;
-                                        flag15 = value135 >= value136 - o1.radius * 0.75;
+                                        o1Radius19 = o2.radius;
+                                        flag15 = value135 >= value136 - o2.radius * 0.75;
                                     } else {
                                         flag15 = false;
                                     }
@@ -3673,24 +3673,24 @@ class BoilerRoom extends en.Mob {
                                             }
                                         }
                                         var o1Cy35: Int;
-                                        o1Cy35 = o1.cy;
+                                        o1Cy35 = o2.cy;
                                         var o1Cy36: Float;
-                                        o1Cy36 = o1.cy;
+                                        o1Cy36 = o2.cy;
                                         var o1Yr16: Float;
-                                        o1Yr16 = o1.yr;
+                                        o1Yr16 = o2.yr;
                                         var value140: Float;
-                                        value140 = (o1Cy36 + o1.yr) * 24.0;
+                                        value140 = (o1Cy36 + o2.yr) * 24.0;
                                         var o1Hei24: Float;
-                                        o1Hei24 = o1.hei;
+                                        o1Hei24 = o2.hei;
                                         var value141: Float;
-                                        value141 = value140 - o1.hei * 0.5;
+                                        value141 = value140 - o2.hei * 0.5;
                                         var heiPx9: Float;
                                         heiPx9 = areaVertBot.heiPx;
                                         var value142: Float;
                                         value142 = value137 + areaVertBot.heiPx * 0.5;
                                         var o1Radius20: Float;
-                                        o1Radius20 = o1.radius;
-                                        flag9 = value141 < value142 + o1.radius * 0.75;
+                                        o1Radius20 = o2.radius;
+                                        flag9 = value141 < value142 + o2.radius * 0.75;
                                     } else {
                                         flag9 = false;
                                     }
@@ -3729,25 +3729,25 @@ class BoilerRoom extends en.Mob {
                         var tr2_rtLimit0:Null<Int> = null;
                         var tr2_rtOwner0:Entity = this;
                         var tr2_var13: Bool;
-                        if (Std.is(o1, en.inter.Door) || Std.is(o1, en.active.EtheralDoorSocle)) {
+                        if (Std.is(o2, en.inter.Door) || Std.is(o2, en.active.EtheralDoorSocle)) {
                             if (this._level == null) {
                                 tr2_var9 = null;
                             } else {
                                 tr2_var9 = this._level.map;
                             }
-                            var tr2_eCx: Int = o1.cx;
-                            var tr2_eCy: Int = o1.cy;
+                            var tr2_eCx: Int = o2.cx;
+                            var tr2_eCy: Int = o2.cy;
                             tr2_var13 = tr2_var9.hasColl(tr2_eCx, tr2_eCy);
                         } else {
                             tr2_var13 = false;
                         }
                         if (tr2_var13) {
-                            tr2_var361_2 = this.sightCheckCase(o1.cx - 1, o1.cy, (null : Null<Int>)) || this.sightCheckCase(o1.cx + 1, o1.cy, (null : Null<Int>));
+                            tr2_var361_2 = this.sightCheckCase(o2.cx - 1, o2.cy, (null : Null<Int>)) || this.sightCheckCase(o2.cx + 1, o2.cy, (null : Null<Int>));
                         } else {
                             var tr2_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                             var tr2_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var tr2_var115: Int = Std.int((o1.cx + o1.xr) * 24.0 / 24.0);
-                            var tr2_var126: Int = Std.int(((o1.cy + o1.yr) * 24.0 - o1.hei * 0.5) / 24.0);
+                            var tr2_var115: Int = Std.int((o2.cx + o2.xr) * 24.0 / 24.0);
+                            var tr2_var126: Int = Std.int(((o2.cy + o2.yr) * 24.0 - o2.hei * 0.5) / 24.0);
                             if (tr2_rtLimit0 != null) {
                                 var tr2_var127: Int = tr2_var95;
                                 var tr2_var29: Int = tr2_var106;
@@ -4120,25 +4120,25 @@ class BoilerRoom extends en.Mob {
                         var tr3_rtLimit0:Null<Int> = null;
                         var tr3_rtOwner0:Entity = this;
                         var tr3_var13: Bool;
-                        if (Std.is(o1, en.inter.Door) || Std.is(o1, en.active.EtheralDoorSocle)) {
+                        if (Std.is(o2, en.inter.Door) || Std.is(o2, en.active.EtheralDoorSocle)) {
                             if (this._level == null) {
                                 tr3_var9 = null;
                             } else {
                                 tr3_var9 = this._level.map;
                             }
-                            var tr3_eCx: Int = o1.cx;
-                            var tr3_eCy: Int = o1.cy;
+                            var tr3_eCx: Int = o2.cx;
+                            var tr3_eCy: Int = o2.cy;
                             tr3_var13 = tr3_var9.hasColl(tr3_eCx, tr3_eCy);
                         } else {
                             tr3_var13 = false;
                         }
                         if (tr3_var13) {
-                            tr3_var361_2 = this.sightCheckCase(o1.cx - 1, o1.cy, (null : Null<Int>)) || this.sightCheckCase(o1.cx + 1, o1.cy, (null : Null<Int>));
+                            tr3_var361_2 = this.sightCheckCase(o2.cx - 1, o2.cy, (null : Null<Int>)) || this.sightCheckCase(o2.cx + 1, o2.cy, (null : Null<Int>));
                         } else {
                             var tr3_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                             var tr3_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var tr3_var115: Int = Std.int((o1.cx + o1.xr) * 24.0 / 24.0);
-                            var tr3_var126: Int = Std.int(((o1.cy + o1.yr) * 24.0 - o1.hei * 0.5) / 24.0);
+                            var tr3_var115: Int = Std.int((o2.cx + o2.xr) * 24.0 / 24.0);
+                            var tr3_var126: Int = Std.int(((o2.cy + o2.yr) * 24.0 - o2.hei * 0.5) / 24.0);
                             if (tr3_rtLimit0 != null) {
                                 var tr3_var127: Int = tr3_var95;
                                 var tr3_var29: Int = tr3_var106;
@@ -4484,7 +4484,7 @@ class BoilerRoom extends en.Mob {
                     } else {
                         flag17 = false;
                     }
-                    if (flag17 && o1.canBeHitBy(this) && o1.canBeDetected() && o1.get_pf() != null && this.checkSkillNearby("ccBot")) {
+                    if (flag17 && o2.canBeHitBy(this) && o2.canBeDetected() && o2.get_pf() != null && this.checkSkillNearby("ccBot")) {
                         var oldSkill2: OldSkill;
                         oldSkill2 = super.getOldSkill("ccBot");
                         oldSkill2.prepare(null);

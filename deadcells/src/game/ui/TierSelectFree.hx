@@ -55,8 +55,8 @@ class TierInfoFree extends TierInfo {
         var scaleFactor: Float = 1.15;
         var totalScale: Array<Float> = ([] : Array<Float>);
         var scaledLife: Array<Int> = ([] : Array<Int>);
-        var calculateScale: ((Int) -> Void) = function(totalScale2: Int): Void {
-            var value: Float = 100.0 * (Math.pow(scaleFactor, totalScale2 - 1) - 1.0);
+        var calculateScale: ((Int) -> Void) = function(curTier: Int): Void {
+            var value: Float = 100.0 * (Math.pow(scaleFactor, curTier - 1) - 1.0);
             var n: Int = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
             totalScale[0] = n;
             var heroInventory: tool.Inventory = this.hero.inventory;
@@ -282,7 +282,7 @@ class TierSelectFree extends TierSelect {
 
     public override function addTier(wid: Int, hei: Int, ii: tool.InventItem, mainTier: String): Void {
         var tierInfo: Pkg_ui_TierSelectFree_TierInfoFree = new Pkg_ui_TierSelectFree_TierInfoFree(this.fTier, this.hero, wid, hei, ii, mainTier, this);
-        tierInfo.inter.onMove = (this_) -> {
+        tierInfo.inter.onMove = (e) -> {
         var curTierId: Int = this.curTierId;
         if (curTierId != this.tiers.indexOf(tierInfo, null)) {
             var indexOf: Int = this.tiers.indexOf(tierInfo, null);

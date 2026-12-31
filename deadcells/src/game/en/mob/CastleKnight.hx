@@ -274,22 +274,22 @@ class CastleKnight extends en.Mob {
             atk.canUse = () -> this.aTarget != null;
         }
         {
-            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("cc");
-            var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-            atk1.addFrontCircle(inf1.radius, false, null);
-            atk1.dynOnChargeStart = () -> {
+            var inf2: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+            var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
+            atk.addFrontCircle(inf2.radius, false, null);
+            atk.dynOnChargeStart = () -> {
             this.spr.get_anim().play("atkLoad", null, null).loop(null);
-            atk1.playChargeSfx(null, null);
+            atk.playChargeSfx(null, null);
             return;
         };
-            atk1.dynOnAttackAnim = () -> {
+            atk.dynOnAttackAnim = () -> {
             this.spr.get_anim().play("atk", null, null);
-            atk1.playReleaseSfx(null, null);
-            this._level.fx.playEnmAnim("basherFxAtk/basherFxAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atk1.getCastSpeed(), null);
+            atk.playReleaseSfx(null, null);
+            this._level.fx.playEnmAnim("basherFxAtk/basherFxAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atk.getCastSpeed(), null);
             return;
         };
-            atk1.dynOnTouchEntity = function(inf): Void {
-                tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
+            atk.dynOnTouchEntity = function(inf): Void {
+                tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf);
             };
         }
     }
@@ -317,13 +317,13 @@ class CastleKnight extends en.Mob {
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e1: Entity;
-                    e1 = e.next();
+                    var e2: Entity;
+                    e2 = e.next();
                     var detectArea: tool.Area;
                     detectArea = this.detectArea;
                     var flag: Bool;
-                    if (e1.life > 0 && !e1.destroyed) {
-                        if (e1.useRectHitbox) {
+                    if (e2.life > 0 && !e2.destroyed) {
+                        if (e2.useRectHitbox) {
                             if (detectArea.isCircle) {
                                 var value: Float;
                                 if (detectArea.relativeTo == null) {
@@ -344,17 +344,17 @@ class CastleKnight extends en.Mob {
                                     value = value2 + detectArea.x * detectArea.relativeTo.dir;
                                 }
                                 var e1Cx: Int;
-                                e1Cx = e1.cx;
+                                e1Cx = e2.cx;
                                 var e1Cx2: Float;
-                                e1Cx2 = e1.cx;
+                                e1Cx2 = e2.cx;
                                 var e1Xr: Float;
-                                e1Xr = e1.xr;
+                                e1Xr = e2.xr;
                                 var value3: Float;
-                                value3 = (e1Cx2 + e1.xr) * 24.0;
+                                value3 = (e1Cx2 + e2.xr) * 24.0;
                                 var e1Radius: Float;
-                                e1Radius = e1.radius;
+                                e1Radius = e2.radius;
                                 var value4: Float;
-                                value4 = value3 - e1.radius;
+                                value4 = value3 - e2.radius;
                                 var widPx2: Float;
                                 widPx2 = detectArea.widPx;
                                 var flag2: Bool;
@@ -378,17 +378,17 @@ class CastleKnight extends en.Mob {
                                         value5 = value6 + detectArea.x * detectArea.relativeTo.dir;
                                     }
                                     var e1Cx3: Int;
-                                    e1Cx3 = e1.cx;
+                                    e1Cx3 = e2.cx;
                                     var e1Cx4: Float;
-                                    e1Cx4 = e1.cx;
+                                    e1Cx4 = e2.cx;
                                     var e1Xr2: Float;
-                                    e1Xr2 = e1.xr;
+                                    e1Xr2 = e2.xr;
                                     var value7: Float;
-                                    value7 = (e1Cx4 + e1.xr) * 24.0;
+                                    value7 = (e1Cx4 + e2.xr) * 24.0;
                                     var e1Radius2: Float;
-                                    e1Radius2 = e1.radius;
+                                    e1Radius2 = e2.radius;
                                     var value8: Float;
-                                    value8 = value7 + e1.radius;
+                                    value8 = value7 + e2.radius;
                                     var widPx3: Float;
                                     widPx3 = detectArea.widPx;
                                     flag2 = value5 < value8 + detectArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -434,21 +434,21 @@ class CastleKnight extends en.Mob {
                                         }
                                     }
                                     var e1Cy: Int;
-                                    e1Cy = e1.cy;
+                                    e1Cy = e2.cy;
                                     var e1Cy2: Float;
-                                    e1Cy2 = e1.cy;
+                                    e1Cy2 = e2.cy;
                                     var e1Yr: Float;
-                                    e1Yr = e1.yr;
+                                    e1Yr = e2.yr;
                                     var value12: Float;
-                                    value12 = (e1Cy2 + e1.yr) * 24.0;
+                                    value12 = (e1Cy2 + e2.yr) * 24.0;
                                     var e1Hei2: Float;
-                                    e1Hei2 = e1.hei;
+                                    e1Hei2 = e2.hei;
                                     var value13: Float;
-                                    value13 = value12 - e1.hei * 0.5;
+                                    value13 = value12 - e2.hei * 0.5;
                                     var e1Hei3: Float;
-                                    e1Hei3 = e1.hei;
+                                    e1Hei3 = e2.hei;
                                     var value14: Float;
-                                    value14 = value13 - e1.hei * 0.5;
+                                    value14 = value13 - e2.hei * 0.5;
                                     var widPx4: Float;
                                     widPx4 = detectArea.widPx;
                                     flag3 = value9 >= value14 - detectArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -493,21 +493,21 @@ class CastleKnight extends en.Mob {
                                         }
                                     }
                                     var e1Cy3: Int;
-                                    e1Cy3 = e1.cy;
+                                    e1Cy3 = e2.cy;
                                     var e1Cy4: Float;
-                                    e1Cy4 = e1.cy;
+                                    e1Cy4 = e2.cy;
                                     var e1Yr2: Float;
-                                    e1Yr2 = e1.yr;
+                                    e1Yr2 = e2.yr;
                                     var value18: Float;
-                                    value18 = (e1Cy4 + e1.yr) * 24.0;
+                                    value18 = (e1Cy4 + e2.yr) * 24.0;
                                     var e1Hei4: Float;
-                                    e1Hei4 = e1.hei;
+                                    e1Hei4 = e2.hei;
                                     var value20: Float;
-                                    value20 = value18 - e1.hei * 0.5;
+                                    value20 = value18 - e2.hei * 0.5;
                                     var e1Hei5: Float;
-                                    e1Hei5 = e1.hei;
+                                    e1Hei5 = e2.hei;
                                     var value21: Float;
-                                    value21 = value20 + e1.hei * 0.5;
+                                    value21 = value20 + e2.hei * 0.5;
                                     var widPx5: Float;
                                     widPx5 = detectArea.widPx;
                                     flag = value15 < value21 + detectArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -534,17 +534,17 @@ class CastleKnight extends en.Mob {
                                     value22 = value23 + detectArea.x * detectArea.relativeTo.dir;
                                 }
                                 var e1Cx5: Int;
-                                e1Cx5 = e1.cx;
+                                e1Cx5 = e2.cx;
                                 var e1Cx6: Float;
-                                e1Cx6 = e1.cx;
+                                e1Cx6 = e2.cx;
                                 var e1Xr3: Float;
-                                e1Xr3 = e1.xr;
+                                e1Xr3 = e2.xr;
                                 var value24: Float;
-                                value24 = (e1Cx6 + e1.xr) * 24.0;
+                                value24 = (e1Cx6 + e2.xr) * 24.0;
                                 var e1Radius3: Float;
-                                e1Radius3 = e1.radius;
+                                e1Radius3 = e2.radius;
                                 var value25: Float;
-                                value25 = value24 - e1.radius;
+                                value25 = value24 - e2.radius;
                                 var widPx6: Float;
                                 widPx6 = detectArea.widPx;
                                 var flag4: Bool;
@@ -568,17 +568,17 @@ class CastleKnight extends en.Mob {
                                         value26 = value27 + detectArea.x * detectArea.relativeTo.dir;
                                     }
                                     var e1Cx7: Int;
-                                    e1Cx7 = e1.cx;
+                                    e1Cx7 = e2.cx;
                                     var e1Cx8: Float;
-                                    e1Cx8 = e1.cx;
+                                    e1Cx8 = e2.cx;
                                     var e1Xr4: Float;
-                                    e1Xr4 = e1.xr;
+                                    e1Xr4 = e2.xr;
                                     var value28: Float;
-                                    value28 = (e1Cx8 + e1.xr) * 24.0;
+                                    value28 = (e1Cx8 + e2.xr) * 24.0;
                                     var e1Radius4: Float;
-                                    e1Radius4 = e1.radius;
+                                    e1Radius4 = e2.radius;
                                     var value29: Float;
-                                    value29 = value28 + e1.radius;
+                                    value29 = value28 + e2.radius;
                                     var widPx7: Float;
                                     widPx7 = detectArea.widPx;
                                     flag4 = value26 < value29 + detectArea.widPx * 0.5;
@@ -624,21 +624,21 @@ class CastleKnight extends en.Mob {
                                         }
                                     }
                                     var e1Cy5: Int;
-                                    e1Cy5 = e1.cy;
+                                    e1Cy5 = e2.cy;
                                     var e1Cy6: Float;
-                                    e1Cy6 = e1.cy;
+                                    e1Cy6 = e2.cy;
                                     var e1Yr3: Float;
-                                    e1Yr3 = e1.yr;
+                                    e1Yr3 = e2.yr;
                                     var value33: Float;
-                                    value33 = (e1Cy6 + e1.yr) * 24.0;
+                                    value33 = (e1Cy6 + e2.yr) * 24.0;
                                     var e1Hei6: Float;
-                                    e1Hei6 = e1.hei;
+                                    e1Hei6 = e2.hei;
                                     var value34: Float;
-                                    value34 = value33 - e1.hei * 0.5;
+                                    value34 = value33 - e2.hei * 0.5;
                                     var e1Hei7: Float;
-                                    e1Hei7 = e1.hei;
+                                    e1Hei7 = e2.hei;
                                     var value35: Float;
-                                    value35 = value34 - e1.hei * 0.5;
+                                    value35 = value34 - e2.hei * 0.5;
                                     var heiPx2: Float;
                                     heiPx2 = detectArea.heiPx;
                                     flag5 = value30 >= value35 - detectArea.heiPx * 0.5;
@@ -683,21 +683,21 @@ class CastleKnight extends en.Mob {
                                         }
                                     }
                                     var e1Cy7: Int;
-                                    e1Cy7 = e1.cy;
+                                    e1Cy7 = e2.cy;
                                     var e1Cy8: Float;
-                                    e1Cy8 = e1.cy;
+                                    e1Cy8 = e2.cy;
                                     var e1Yr4: Float;
-                                    e1Yr4 = e1.yr;
+                                    e1Yr4 = e2.yr;
                                     var value39: Float;
-                                    value39 = (e1Cy8 + e1.yr) * 24.0;
+                                    value39 = (e1Cy8 + e2.yr) * 24.0;
                                     var e1Hei8: Float;
-                                    e1Hei8 = e1.hei;
+                                    e1Hei8 = e2.hei;
                                     var value40: Float;
-                                    value40 = value39 - e1.hei * 0.5;
+                                    value40 = value39 - e2.hei * 0.5;
                                     var e1Hei9: Float;
-                                    e1Hei9 = e1.hei;
+                                    e1Hei9 = e2.hei;
                                     var value41: Float;
-                                    value41 = value40 + e1.hei * 0.5;
+                                    value41 = value40 + e2.hei * 0.5;
                                     var heiPx3: Float;
                                     heiPx3 = detectArea.heiPx;
                                     flag = value36 < value41 + detectArea.heiPx * 0.5;
@@ -762,40 +762,40 @@ class CastleKnight extends en.Mob {
                                     }
                                 }
                                 var e1Cx9: Int;
-                                e1Cx9 = e1.cx;
+                                e1Cx9 = e2.cx;
                                 var e1Cx10: Float;
-                                e1Cx10 = e1.cx;
+                                e1Cx10 = e2.cx;
                                 var e1Xr5: Float;
-                                e1Xr5 = e1.xr;
+                                e1Xr5 = e2.xr;
                                 var value46: Float;
-                                value46 = (e1Cx10 + e1.xr) * 24.0;
+                                value46 = (e1Cx10 + e2.xr) * 24.0;
                                 var e1Cy9: Int;
-                                e1Cy9 = e1.cy;
+                                e1Cy9 = e2.cy;
                                 var e1Cy10: Float;
-                                e1Cy10 = e1.cy;
+                                e1Cy10 = e2.cy;
                                 var e1Yr5: Float;
-                                e1Yr5 = e1.yr;
+                                e1Yr5 = e2.yr;
                                 var value47: Float;
-                                value47 = (e1Cy10 + e1.yr) * 24.0;
+                                value47 = (e1Cy10 + e2.yr) * 24.0;
                                 var e1Hei10: Float;
-                                e1Hei10 = e1.hei;
+                                e1Hei10 = e2.hei;
                                 var value48: Float;
-                                value48 = value47 - e1.hei * 0.5;
+                                value48 = value47 - e2.hei * 0.5;
                                 var widPx8: Float;
                                 widPx8 = detectArea.widPx;
                                 var value49: Float;
                                 value49 = detectArea.widPx / 24.0 * 24.0 * 0.5;
                                 var e1Radius5: Float;
-                                e1Radius5 = e1.radius;
+                                e1Radius5 = e2.radius;
                                 var value50: Float;
-                                value50 = value49 + e1.radius;
+                                value50 = value49 + e2.radius;
                                 var widPx9: Float;
                                 widPx9 = detectArea.widPx;
                                 var value51: Float;
                                 value51 = detectArea.widPx / 24.0;
                                 var e1Radius6: Float;
-                                e1Radius6 = e1.radius;
-                                flag = (value19 - value46) * (value19 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e1.radius);
+                                e1Radius6 = e2.radius;
+                                flag = (value19 - value46) * (value19 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value52: Float;
                                 if (detectArea.relativeTo == null) {
@@ -816,21 +816,21 @@ class CastleKnight extends en.Mob {
                                     value52 = value53 * 24.0 + detectArea.x * detectArea.relativeTo.dir;
                                 }
                                 var e1Cx11: Int;
-                                e1Cx11 = e1.cx;
+                                e1Cx11 = e2.cx;
                                 var e1Cx12: Float;
-                                e1Cx12 = e1.cx;
+                                e1Cx12 = e2.cx;
                                 var e1Xr6: Float;
-                                e1Xr6 = e1.xr;
+                                e1Xr6 = e2.xr;
                                 var value54: Float;
-                                value54 = (e1Cx12 + e1.xr) * 24.0;
+                                value54 = (e1Cx12 + e2.xr) * 24.0;
                                 var widPx10: Float;
                                 widPx10 = detectArea.widPx;
                                 var value55: Float;
                                 value55 = value52 - detectArea.widPx * 0.5;
                                 var e1Radius7: Float;
-                                e1Radius7 = e1.radius;
+                                e1Radius7 = e2.radius;
                                 var flag6: Bool;
-                                if (value54 >= value55 - e1.radius * 0.75) {
+                                if (value54 >= value55 - e2.radius * 0.75) {
                                     var value56: Float;
                                     if (detectArea.relativeTo == null) {
                                         value56 = detectArea.x;
@@ -850,20 +850,20 @@ class CastleKnight extends en.Mob {
                                         value56 = value57 * 24.0 + detectArea.x * detectArea.relativeTo.dir;
                                     }
                                     var e1Cx13: Int;
-                                    e1Cx13 = e1.cx;
+                                    e1Cx13 = e2.cx;
                                     var e1Cx14: Float;
-                                    e1Cx14 = e1.cx;
+                                    e1Cx14 = e2.cx;
                                     var e1Xr7: Float;
-                                    e1Xr7 = e1.xr;
+                                    e1Xr7 = e2.xr;
                                     var value58: Float;
-                                    value58 = e1Cx14 + e1.xr;
+                                    value58 = e1Cx14 + e2.xr;
                                     var widPx11: Float;
                                     widPx11 = detectArea.widPx;
                                     var value59: Float;
                                     value59 = value56 + detectArea.widPx * 0.5;
                                     var e1Radius8: Float;
-                                    e1Radius8 = e1.radius;
-                                    flag6 = value58 * 24.0 < value59 + e1.radius * 0.75;
+                                    e1Radius8 = e2.radius;
+                                    flag6 = value58 * 24.0 < value59 + e2.radius * 0.75;
                                 } else {
                                     flag6 = false;
                                 }
@@ -906,24 +906,24 @@ class CastleKnight extends en.Mob {
                                         }
                                     }
                                     var e1Cy11: Int;
-                                    e1Cy11 = e1.cy;
+                                    e1Cy11 = e2.cy;
                                     var e1Cy12: Float;
-                                    e1Cy12 = e1.cy;
+                                    e1Cy12 = e2.cy;
                                     var e1Yr6: Float;
-                                    e1Yr6 = e1.yr;
+                                    e1Yr6 = e2.yr;
                                     var value63: Float;
-                                    value63 = (e1Cy12 + e1.yr) * 24.0;
+                                    value63 = (e1Cy12 + e2.yr) * 24.0;
                                     var e1Hei11: Float;
-                                    e1Hei11 = e1.hei;
+                                    e1Hei11 = e2.hei;
                                     var value64: Float;
-                                    value64 = value63 - e1.hei * 0.5;
+                                    value64 = value63 - e2.hei * 0.5;
                                     var heiPx4: Float;
                                     heiPx4 = detectArea.heiPx;
                                     var value65: Float;
                                     value65 = value60 - detectArea.heiPx * 0.5;
                                     var e1Radius9: Float;
-                                    e1Radius9 = e1.radius;
-                                    flag9 = value64 >= value65 - e1.radius * 0.75;
+                                    e1Radius9 = e2.radius;
+                                    flag9 = value64 >= value65 - e2.radius * 0.75;
                                 } else {
                                     flag9 = false;
                                 }
@@ -965,24 +965,24 @@ class CastleKnight extends en.Mob {
                                         }
                                     }
                                     var e1Cy13: Int;
-                                    e1Cy13 = e1.cy;
+                                    e1Cy13 = e2.cy;
                                     var e1Cy14: Float;
-                                    e1Cy14 = e1.cy;
+                                    e1Cy14 = e2.cy;
                                     var e1Yr7: Float;
-                                    e1Yr7 = e1.yr;
+                                    e1Yr7 = e2.yr;
                                     var value69: Float;
-                                    value69 = (e1Cy14 + e1.yr) * 24.0;
+                                    value69 = (e1Cy14 + e2.yr) * 24.0;
                                     var e1Hei12: Float;
-                                    e1Hei12 = e1.hei;
+                                    e1Hei12 = e2.hei;
                                     var value70: Float;
-                                    value70 = value69 - e1.hei * 0.5;
+                                    value70 = value69 - e2.hei * 0.5;
                                     var heiPx5: Float;
                                     heiPx5 = detectArea.heiPx;
                                     var value71: Float;
                                     value71 = value66 + detectArea.heiPx * 0.5;
                                     var e1Radius10: Float;
-                                    e1Radius10 = e1.radius;
-                                    flag = value70 < value71 + e1.radius * 0.75;
+                                    e1Radius10 = e2.radius;
+                                    flag = value70 < value71 + e2.radius * 0.75;
                                 } else {
                                     flag = false;
                                 }
@@ -994,16 +994,16 @@ class CastleKnight extends en.Mob {
                     var flag11: Bool;
                     if (flag) {
                         var is2: Bool;
-                        is2 = Std.is(e1, en.inter.Door);
+                        is2 = Std.is(e2, en.inter.Door);
                         var flag12: Bool;
-                        if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                        if (!is2 && !Std.is(e2, en.active.EtheralDoorSocle)) {
                             flag12 = false;
                         } else {
                             var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                             var e1Cx15: Int;
-                            e1Cx15 = e1.cx;
+                            e1Cx15 = e2.cx;
                             var e1Cy15: Int;
-                            e1Cy15 = e1.cy;
+                            e1Cy15 = e2.cy;
                             if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
                                 var wid2: Int;
                                 wid2 = levelMap.wid;
@@ -1015,12 +1015,12 @@ class CastleKnight extends en.Mob {
                         var flag13: Bool;
                         if (flag12) {
                             var e1Cx16: Int;
-                            e1Cx16 = e1.cx;
+                            e1Cx16 = e2.cx;
                             var n7: Int;
-                            n7 = e1.cx - 1;
+                            n7 = e2.cx - 1;
                             var e1Cy16: Int;
-                            e1Cy16 = e1.cy;
-                            flag13 = super.sightCheckCase(n7, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                            e1Cy16 = e2.cy;
+                            flag13 = super.sightCheckCase(n7, e2.cy, (null : Null<Int>)) || super.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                         } else {
                             var cx16: Int;
                             cx16 = this.cx;
@@ -1043,25 +1043,25 @@ class CastleKnight extends en.Mob {
                             var n9: Int;
                             n9 = Std.int((value72 - this.hei * 0.5) / 24.0);
                             var e1Cx17: Int;
-                            e1Cx17 = e1.cx;
+                            e1Cx17 = e2.cx;
                             var e1Cx18: Float;
-                            e1Cx18 = e1.cx;
+                            e1Cx18 = e2.cx;
                             var e1Xr8: Float;
-                            e1Xr8 = e1.xr;
+                            e1Xr8 = e2.xr;
                             var n10: Int;
-                            n10 = Std.int((e1Cx18 + e1.xr) * 24.0 / 24.0);
+                            n10 = Std.int((e1Cx18 + e2.xr) * 24.0 / 24.0);
                             var e1Cy17: Int;
-                            e1Cy17 = e1.cy;
+                            e1Cy17 = e2.cy;
                             var e1Cy18: Float;
-                            e1Cy18 = e1.cy;
+                            e1Cy18 = e2.cy;
                             var e1Yr8: Float;
-                            e1Yr8 = e1.yr;
+                            e1Yr8 = e2.yr;
                             var value73: Float;
-                            value73 = (e1Cy18 + e1.yr) * 24.0;
+                            value73 = (e1Cy18 + e2.yr) * 24.0;
                             var e1Hei13: Float;
-                            e1Hei13 = e1.hei;
+                            e1Hei13 = e2.hei;
                             var n11: Int;
-                            n11 = Std.int((value73 - e1.hei * 0.5) / 24.0);
+                            n11 = Std.int((value73 - e2.hei * 0.5) / 24.0);
                             if (pickLimit != null) {
                                 var n12: Int;
                                 n12 = n8;
@@ -1662,17 +1662,17 @@ class CastleKnight extends en.Mob {
                     if (flag11) {
                         continue;
                     }
-                    e1.setAffectS(68, 0.1);
+                    e2.setAffectS(68, 0.1);
                     var e1Dx: Float;
-                    e1Dx = e1.dx;
+                    e1Dx = e2.dx;
                     var e1Cx19: Int;
-                    e1Cx19 = e1.cx;
+                    e1Cx19 = e2.cx;
                     var e1Cx20: Float;
-                    e1Cx20 = e1.cx;
+                    e1Cx20 = e2.cx;
                     var e1Xr9: Float;
-                    e1Xr9 = e1.xr;
+                    e1Xr9 = e2.xr;
                     var value74: Float;
-                    value74 = e1Cx20 + e1.xr;
+                    value74 = e1Cx20 + e2.xr;
                     var cx18: Int;
                     cx18 = this.cx;
                     var cx19: Float;
@@ -1682,13 +1682,13 @@ class CastleKnight extends en.Mob {
                     var n56: Int;
                     n56 = ((cx19 + this.xr) * 24.0 < value74 * 24.0 ? -1 : 1);
                     var e1Cx21: Int;
-                    e1Cx21 = e1.cx;
+                    e1Cx21 = e2.cx;
                     var e1Cx22: Float;
-                    e1Cx22 = e1.cx;
+                    e1Cx22 = e2.cx;
                     var e1Xr10: Float;
-                    e1Xr10 = e1.xr;
+                    e1Xr10 = e2.xr;
                     var value75: Float;
-                    value75 = e1Cx22 + e1.xr;
+                    value75 = e1Cx22 + e2.xr;
                     var cx20: Int;
                     cx20 = this.cx;
                     var cx21: Float;
@@ -1698,17 +1698,17 @@ class CastleKnight extends en.Mob {
                     var value76: Float;
                     value76 = value75 - (cx21 + this.xr);
                     var e1Cy19: Int;
-                    e1Cy19 = e1.cy;
+                    e1Cy19 = e2.cy;
                     var e1Cy20: Float;
-                    e1Cy20 = e1.cy;
+                    e1Cy20 = e2.cy;
                     var e1Yr9: Float;
-                    e1Yr9 = e1.yr;
+                    e1Yr9 = e2.yr;
                     var value77: Float;
-                    value77 = e1Cy20 + e1.yr;
+                    value77 = e1Cy20 + e2.yr;
                     var e1Hei14: Float;
-                    e1Hei14 = e1.hei;
+                    e1Hei14 = e2.hei;
                     var value78: Float;
-                    value78 = value77 - 0.020833333333333332 * e1.hei;
+                    value78 = value77 - 0.020833333333333332 * e2.hei;
                     var cy32: Int;
                     cy32 = this.cy;
                     var cy33: Float;
@@ -1727,19 +1727,19 @@ class CastleKnight extends en.Mob {
                     infProps = inf.props;
                     var value82: Float;
                     value82 = 1.0 - value81 / cast(inf.props.range, Int);
-                    e1.dx = e1Dx + 0.3 * n56 * (value82 < 0.0 ? 0.0 : value82);
+                    e2.dx = e1Dx + 0.3 * n56 * (value82 < 0.0 ? 0.0 : value82);
                     var is3: Bool;
-                    is3 = Std.is(e1, en.Hero);
+                    is3 = Std.is(e2, en.Hero);
                     var flag30: Bool;
                     if (is3) {
                         var e1Cx23: Int;
-                        e1Cx23 = e1.cx;
+                        e1Cx23 = e2.cx;
                         var e1Cx24: Float;
-                        e1Cx24 = e1.cx;
+                        e1Cx24 = e2.cx;
                         var e1Xr11: Float;
-                        e1Xr11 = e1.xr;
+                        e1Xr11 = e2.xr;
                         var value83: Float;
-                        value83 = e1Cx24 + e1.xr;
+                        value83 = e1Cx24 + e2.xr;
                         var cx22: Int;
                         cx22 = this.cx;
                         var cx23: Float;
@@ -1749,17 +1749,17 @@ class CastleKnight extends en.Mob {
                         var value84: Float;
                         value84 = value83 - (cx23 + this.xr);
                         var e1Cy21: Int;
-                        e1Cy21 = e1.cy;
+                        e1Cy21 = e2.cy;
                         var e1Cy22: Float;
-                        e1Cy22 = e1.cy;
+                        e1Cy22 = e2.cy;
                         var e1Yr10: Float;
-                        e1Yr10 = e1.yr;
+                        e1Yr10 = e2.yr;
                         var value85: Float;
-                        value85 = e1Cy22 + e1.yr;
+                        value85 = e1Cy22 + e2.yr;
                         var e1Hei: Float;
-                        e1Hei = e1.hei;
+                        e1Hei = e2.hei;
                         var value86: Float;
-                        value86 = value85 - 0.020833333333333332 * e1.hei;
+                        value86 = value85 - 0.020833333333333332 * e2.hei;
                         var cy34: Int;
                         cy34 = this.cy;
                         var cy35: Float;
@@ -1782,7 +1782,7 @@ class CastleKnight extends en.Mob {
                     }
                     if (flag30) {
                         var e1_2: en.Hero;
-                        e1_2 = (cast e1 : en.Hero);
+                        e1_2 = (cast e2 : en.Hero);
                         var cd4: tool.Cooldown;
                         cd4 = e1_2.cd;
                         var exists: Bool;
@@ -1857,8 +1857,8 @@ class CastleKnight extends en.Mob {
                     var hitArea: tool.Area;
                     hitArea = this.hitArea;
                     var flag32: Bool;
-                    if (e1.life > 0 && !e1.destroyed) {
-                        if (e1.useRectHitbox) {
+                    if (e2.life > 0 && !e2.destroyed) {
+                        if (e2.useRectHitbox) {
                             if (hitArea.isCircle) {
                                 var value91: Float;
                                 if (hitArea.relativeTo == null) {
@@ -1879,17 +1879,17 @@ class CastleKnight extends en.Mob {
                                     value91 = value92 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx25: Int;
-                                e1Cx25 = e1.cx;
+                                e1Cx25 = e2.cx;
                                 var e1Cx26: Float;
-                                e1Cx26 = e1.cx;
+                                e1Cx26 = e2.cx;
                                 var e1Xr12: Float;
-                                e1Xr12 = e1.xr;
+                                e1Xr12 = e2.xr;
                                 var value93: Float;
-                                value93 = (e1Cx26 + e1.xr) * 24.0;
+                                value93 = (e1Cx26 + e2.xr) * 24.0;
                                 var e1Radius11: Float;
-                                e1Radius11 = e1.radius;
+                                e1Radius11 = e2.radius;
                                 var value94: Float;
-                                value94 = value93 - e1.radius;
+                                value94 = value93 - e2.radius;
                                 var widPx12: Float;
                                 widPx12 = hitArea.widPx;
                                 var flag33: Bool;
@@ -1913,17 +1913,17 @@ class CastleKnight extends en.Mob {
                                         value95 = value96 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     var e1Cx27: Int;
-                                    e1Cx27 = e1.cx;
+                                    e1Cx27 = e2.cx;
                                     var e1Cx28: Float;
-                                    e1Cx28 = e1.cx;
+                                    e1Cx28 = e2.cx;
                                     var e1Xr13: Float;
-                                    e1Xr13 = e1.xr;
+                                    e1Xr13 = e2.xr;
                                     var value97: Float;
-                                    value97 = (e1Cx28 + e1.xr) * 24.0;
+                                    value97 = (e1Cx28 + e2.xr) * 24.0;
                                     var e1Radius12: Float;
-                                    e1Radius12 = e1.radius;
+                                    e1Radius12 = e2.radius;
                                     var value98: Float;
-                                    value98 = value97 + e1.radius;
+                                    value98 = value97 + e2.radius;
                                     var widPx13: Float;
                                     widPx13 = hitArea.widPx;
                                     flag33 = value95 < value98 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1969,21 +1969,21 @@ class CastleKnight extends en.Mob {
                                         }
                                     }
                                     var e1Cy23: Int;
-                                    e1Cy23 = e1.cy;
+                                    e1Cy23 = e2.cy;
                                     var e1Cy24: Float;
-                                    e1Cy24 = e1.cy;
+                                    e1Cy24 = e2.cy;
                                     var e1Yr11: Float;
-                                    e1Yr11 = e1.yr;
+                                    e1Yr11 = e2.yr;
                                     var value102: Float;
-                                    value102 = (e1Cy24 + e1.yr) * 24.0;
+                                    value102 = (e1Cy24 + e2.yr) * 24.0;
                                     var e1Hei15: Float;
-                                    e1Hei15 = e1.hei;
+                                    e1Hei15 = e2.hei;
                                     var value103: Float;
-                                    value103 = value102 - e1.hei * 0.5;
+                                    value103 = value102 - e2.hei * 0.5;
                                     var e1Hei16: Float;
-                                    e1Hei16 = e1.hei;
+                                    e1Hei16 = e2.hei;
                                     var value104: Float;
-                                    value104 = value103 - e1.hei * 0.5;
+                                    value104 = value103 - e2.hei * 0.5;
                                     var widPx14: Float;
                                     widPx14 = hitArea.widPx;
                                     flag34 = value99 >= value104 - hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -2028,21 +2028,21 @@ class CastleKnight extends en.Mob {
                                         }
                                     }
                                     var e1Cy25: Int;
-                                    e1Cy25 = e1.cy;
+                                    e1Cy25 = e2.cy;
                                     var e1Cy26: Float;
-                                    e1Cy26 = e1.cy;
+                                    e1Cy26 = e2.cy;
                                     var e1Yr12: Float;
-                                    e1Yr12 = e1.yr;
+                                    e1Yr12 = e2.yr;
                                     var value108: Float;
-                                    value108 = (e1Cy26 + e1.yr) * 24.0;
+                                    value108 = (e1Cy26 + e2.yr) * 24.0;
                                     var e1Hei17: Float;
-                                    e1Hei17 = e1.hei;
+                                    e1Hei17 = e2.hei;
                                     var value109: Float;
-                                    value109 = value108 - e1.hei * 0.5;
+                                    value109 = value108 - e2.hei * 0.5;
                                     var e1Hei18: Float;
-                                    e1Hei18 = e1.hei;
+                                    e1Hei18 = e2.hei;
                                     var value110: Float;
-                                    value110 = value109 + e1.hei * 0.5;
+                                    value110 = value109 + e2.hei * 0.5;
                                     var widPx15: Float;
                                     widPx15 = hitArea.widPx;
                                     flag32 = value105 < value110 + hitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -2069,17 +2069,17 @@ class CastleKnight extends en.Mob {
                                     value111 = value112 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx29: Int;
-                                e1Cx29 = e1.cx;
+                                e1Cx29 = e2.cx;
                                 var e1Cx30: Float;
-                                e1Cx30 = e1.cx;
+                                e1Cx30 = e2.cx;
                                 var e1Xr14: Float;
-                                e1Xr14 = e1.xr;
+                                e1Xr14 = e2.xr;
                                 var value113: Float;
-                                value113 = (e1Cx30 + e1.xr) * 24.0;
+                                value113 = (e1Cx30 + e2.xr) * 24.0;
                                 var e1Radius13: Float;
-                                e1Radius13 = e1.radius;
+                                e1Radius13 = e2.radius;
                                 var value114: Float;
-                                value114 = value113 - e1.radius;
+                                value114 = value113 - e2.radius;
                                 var widPx16: Float;
                                 widPx16 = hitArea.widPx;
                                 var flag35: Bool;
@@ -2103,17 +2103,17 @@ class CastleKnight extends en.Mob {
                                         value115 = value116 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     var e1Cx31: Int;
-                                    e1Cx31 = e1.cx;
+                                    e1Cx31 = e2.cx;
                                     var e1Cx32: Float;
-                                    e1Cx32 = e1.cx;
+                                    e1Cx32 = e2.cx;
                                     var e1Xr15: Float;
-                                    e1Xr15 = e1.xr;
+                                    e1Xr15 = e2.xr;
                                     var value117: Float;
-                                    value117 = (e1Cx32 + e1.xr) * 24.0;
+                                    value117 = (e1Cx32 + e2.xr) * 24.0;
                                     var e1Radius14: Float;
-                                    e1Radius14 = e1.radius;
+                                    e1Radius14 = e2.radius;
                                     var value118: Float;
-                                    value118 = value117 + e1.radius;
+                                    value118 = value117 + e2.radius;
                                     var widPx17: Float;
                                     widPx17 = hitArea.widPx;
                                     flag35 = value115 < value118 + hitArea.widPx * 0.5;
@@ -2159,21 +2159,21 @@ class CastleKnight extends en.Mob {
                                         }
                                     }
                                     var e1Cy27: Int;
-                                    e1Cy27 = e1.cy;
+                                    e1Cy27 = e2.cy;
                                     var e1Cy28: Float;
-                                    e1Cy28 = e1.cy;
+                                    e1Cy28 = e2.cy;
                                     var e1Yr13: Float;
-                                    e1Yr13 = e1.yr;
+                                    e1Yr13 = e2.yr;
                                     var value122: Float;
-                                    value122 = (e1Cy28 + e1.yr) * 24.0;
+                                    value122 = (e1Cy28 + e2.yr) * 24.0;
                                     var e1Hei19: Float;
-                                    e1Hei19 = e1.hei;
+                                    e1Hei19 = e2.hei;
                                     var value123: Float;
-                                    value123 = value122 - e1.hei * 0.5;
+                                    value123 = value122 - e2.hei * 0.5;
                                     var e1Hei20: Float;
-                                    e1Hei20 = e1.hei;
+                                    e1Hei20 = e2.hei;
                                     var value124: Float;
-                                    value124 = value123 - e1.hei * 0.5;
+                                    value124 = value123 - e2.hei * 0.5;
                                     var heiPx6: Float;
                                     heiPx6 = hitArea.heiPx;
                                     flag36 = value119 >= value124 - hitArea.heiPx * 0.5;
@@ -2218,21 +2218,21 @@ class CastleKnight extends en.Mob {
                                         }
                                     }
                                     var e1Cy29: Int;
-                                    e1Cy29 = e1.cy;
+                                    e1Cy29 = e2.cy;
                                     var e1Cy30: Float;
-                                    e1Cy30 = e1.cy;
+                                    e1Cy30 = e2.cy;
                                     var e1Yr14: Float;
-                                    e1Yr14 = e1.yr;
+                                    e1Yr14 = e2.yr;
                                     var value128: Float;
-                                    value128 = (e1Cy30 + e1.yr) * 24.0;
+                                    value128 = (e1Cy30 + e2.yr) * 24.0;
                                     var e1Hei21: Float;
-                                    e1Hei21 = e1.hei;
+                                    e1Hei21 = e2.hei;
                                     var value129: Float;
-                                    value129 = value128 - e1.hei * 0.5;
+                                    value129 = value128 - e2.hei * 0.5;
                                     var e1Hei22: Float;
-                                    e1Hei22 = e1.hei;
+                                    e1Hei22 = e2.hei;
                                     var value130: Float;
-                                    value130 = value129 + e1.hei * 0.5;
+                                    value130 = value129 + e2.hei * 0.5;
                                     var heiPx7: Float;
                                     heiPx7 = hitArea.heiPx;
                                     flag32 = value125 < value130 + hitArea.heiPx * 0.5;
@@ -2297,40 +2297,40 @@ class CastleKnight extends en.Mob {
                                     }
                                 }
                                 var e1Cx33: Int;
-                                e1Cx33 = e1.cx;
+                                e1Cx33 = e2.cx;
                                 var e1Cx34: Float;
-                                e1Cx34 = e1.cx;
+                                e1Cx34 = e2.cx;
                                 var e1Xr16: Float;
-                                e1Xr16 = e1.xr;
+                                e1Xr16 = e2.xr;
                                 var value136: Float;
-                                value136 = (e1Cx34 + e1.xr) * 24.0;
+                                value136 = (e1Cx34 + e2.xr) * 24.0;
                                 var e1Cy31: Int;
-                                e1Cy31 = e1.cy;
+                                e1Cy31 = e2.cy;
                                 var e1Cy32: Float;
-                                e1Cy32 = e1.cy;
+                                e1Cy32 = e2.cy;
                                 var e1Yr15: Float;
-                                e1Yr15 = e1.yr;
+                                e1Yr15 = e2.yr;
                                 var value137: Float;
-                                value137 = (e1Cy32 + e1.yr) * 24.0;
+                                value137 = (e1Cy32 + e2.yr) * 24.0;
                                 var e1Hei23: Float;
-                                e1Hei23 = e1.hei;
+                                e1Hei23 = e2.hei;
                                 var value138: Float;
-                                value138 = value137 - e1.hei * 0.5;
+                                value138 = value137 - e2.hei * 0.5;
                                 var widPx18: Float;
                                 widPx18 = hitArea.widPx;
                                 var value139: Float;
                                 value139 = hitArea.widPx / 24.0 * 24.0 * 0.5;
                                 var e1Radius15: Float;
-                                e1Radius15 = e1.radius;
+                                e1Radius15 = e2.radius;
                                 var value140: Float;
-                                value140 = value139 + e1.radius;
+                                value140 = value139 + e2.radius;
                                 var widPx19: Float;
                                 widPx19 = hitArea.widPx;
                                 var value141: Float;
                                 value141 = hitArea.widPx / 24.0;
                                 var e1Radius16: Float;
-                                e1Radius16 = e1.radius;
-                                flag32 = (value131 - value136) * (value131 - value136) + (value133 - value138) * (value133 - value138) <= value140 * (value141 * 24.0 * 0.5 + e1.radius);
+                                e1Radius16 = e2.radius;
+                                flag32 = (value131 - value136) * (value131 - value136) + (value133 - value138) * (value133 - value138) <= value140 * (value141 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value142: Float;
                                 if (hitArea.relativeTo == null) {
@@ -2351,21 +2351,21 @@ class CastleKnight extends en.Mob {
                                     value142 = value143 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                 }
                                 var e1Cx35: Int;
-                                e1Cx35 = e1.cx;
+                                e1Cx35 = e2.cx;
                                 var e1Cx36: Float;
-                                e1Cx36 = e1.cx;
+                                e1Cx36 = e2.cx;
                                 var e1Xr17: Float;
-                                e1Xr17 = e1.xr;
+                                e1Xr17 = e2.xr;
                                 var value144: Float;
-                                value144 = (e1Cx36 + e1.xr) * 24.0;
+                                value144 = (e1Cx36 + e2.xr) * 24.0;
                                 var widPx20: Float;
                                 widPx20 = hitArea.widPx;
                                 var value145: Float;
                                 value145 = value142 - hitArea.widPx * 0.5;
                                 var e1Radius17: Float;
-                                e1Radius17 = e1.radius;
+                                e1Radius17 = e2.radius;
                                 var flag37: Bool;
-                                if (value144 >= value145 - e1.radius * 0.75) {
+                                if (value144 >= value145 - e2.radius * 0.75) {
                                     var value146: Float;
                                     if (hitArea.relativeTo == null) {
                                         value146 = hitArea.x;
@@ -2385,20 +2385,20 @@ class CastleKnight extends en.Mob {
                                         value146 = value147 * 24.0 + hitArea.x * hitArea.relativeTo.dir;
                                     }
                                     var e1Cx37: Int;
-                                    e1Cx37 = e1.cx;
+                                    e1Cx37 = e2.cx;
                                     var e1Cx38: Float;
-                                    e1Cx38 = e1.cx;
+                                    e1Cx38 = e2.cx;
                                     var e1Xr18: Float;
-                                    e1Xr18 = e1.xr;
+                                    e1Xr18 = e2.xr;
                                     var value148: Float;
-                                    value148 = e1Cx38 + e1.xr;
+                                    value148 = e1Cx38 + e2.xr;
                                     var widPx21: Float;
                                     widPx21 = hitArea.widPx;
                                     var value149: Float;
                                     value149 = value146 + hitArea.widPx * 0.5;
                                     var e1Radius18: Float;
-                                    e1Radius18 = e1.radius;
-                                    flag37 = value148 * 24.0 < value149 + e1.radius * 0.75;
+                                    e1Radius18 = e2.radius;
+                                    flag37 = value148 * 24.0 < value149 + e2.radius * 0.75;
                                 } else {
                                     flag37 = false;
                                 }
@@ -2441,24 +2441,24 @@ class CastleKnight extends en.Mob {
                                         }
                                     }
                                     var e1Cy33: Int;
-                                    e1Cy33 = e1.cy;
+                                    e1Cy33 = e2.cy;
                                     var e1Cy34: Float;
-                                    e1Cy34 = e1.cy;
+                                    e1Cy34 = e2.cy;
                                     var e1Yr16: Float;
-                                    e1Yr16 = e1.yr;
+                                    e1Yr16 = e2.yr;
                                     var value153: Float;
-                                    value153 = (e1Cy34 + e1.yr) * 24.0;
+                                    value153 = (e1Cy34 + e2.yr) * 24.0;
                                     var e1Hei24: Float;
-                                    e1Hei24 = e1.hei;
+                                    e1Hei24 = e2.hei;
                                     var value154: Float;
-                                    value154 = value153 - e1.hei * 0.5;
+                                    value154 = value153 - e2.hei * 0.5;
                                     var heiPx8: Float;
                                     heiPx8 = hitArea.heiPx;
                                     var value155: Float;
                                     value155 = value150 - hitArea.heiPx * 0.5;
                                     var e1Radius19: Float;
-                                    e1Radius19 = e1.radius;
-                                    flag38 = value154 >= value155 - e1.radius * 0.75;
+                                    e1Radius19 = e2.radius;
+                                    flag38 = value154 >= value155 - e2.radius * 0.75;
                                 } else {
                                     flag38 = false;
                                 }
@@ -2500,24 +2500,24 @@ class CastleKnight extends en.Mob {
                                         }
                                     }
                                     var e1Cy35: Int;
-                                    e1Cy35 = e1.cy;
+                                    e1Cy35 = e2.cy;
                                     var e1Cy36: Float;
-                                    e1Cy36 = e1.cy;
+                                    e1Cy36 = e2.cy;
                                     var e1Yr17: Float;
-                                    e1Yr17 = e1.yr;
+                                    e1Yr17 = e2.yr;
                                     var value159: Float;
-                                    value159 = (e1Cy36 + e1.yr) * 24.0;
+                                    value159 = (e1Cy36 + e2.yr) * 24.0;
                                     var e1Hei25: Float;
-                                    e1Hei25 = e1.hei;
+                                    e1Hei25 = e2.hei;
                                     var value160: Float;
-                                    value160 = value159 - e1.hei * 0.5;
+                                    value160 = value159 - e2.hei * 0.5;
                                     var heiPx9: Float;
                                     heiPx9 = hitArea.heiPx;
                                     var value161: Float;
                                     value161 = value156 + hitArea.heiPx * 0.5;
                                     var e1Radius20: Float;
-                                    e1Radius20 = e1.radius;
-                                    flag32 = value160 < value161 + e1.radius * 0.75;
+                                    e1Radius20 = e2.radius;
+                                    flag32 = value160 < value161 + e2.radius * 0.75;
                                 } else {
                                     flag32 = false;
                                 }
@@ -2567,11 +2567,11 @@ class CastleKnight extends en.Mob {
                                 }
                             }
                         }
-                        tool.atk.AttackUtils.hit(atk, e1);
+                        tool.atk.AttackUtils.hit(atk, e2);
                         if (atk.isSuccess()) {
                             var dir: Int;
                             dir = this.dir;
-                            e1.bump(this.dir * 0.05, 0.0, null);
+                            e2.bump(this.dir * 0.05, 0.0, null);
                         }
                     }
                 }

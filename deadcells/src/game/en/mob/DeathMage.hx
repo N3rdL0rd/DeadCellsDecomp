@@ -295,8 +295,8 @@ class DeathMage extends en.Mob {
         this.atk = atk;
         atk.canUse = () -> !this.cd.fastCheck.exists(-2143289344);
         atk.addSurroundingCircle((cast 11) * 1.5);
-        atk.canUseOn = (this_) -> {
-        var dir: Float = this.cx - this_.cx;
+        atk.canUseOn = (e) -> {
+        var dir: Float = this.cx - e.cx;
         return (dir < 0.0 ? -dir : dir) >= cast(inf.props.triggerDistance, Float);
     };
         atk.dynOnChargeStart = () -> {
@@ -369,7 +369,7 @@ class DeathMage extends en.Mob {
         }
         return;
     };
-        atk.dynOnExecute = (this_) -> {
+        atk.dynOnExecute = (e) -> {
         var cdInst: tool.Cooldown.ToolCdInst;
         atk.playReleaseSfx(null, null);
         this.createSkull(this.dir);
@@ -378,12 +378,12 @@ class DeathMage extends en.Mob {
         this.cd._setF(-2136997888, 0.7 * this.cd.baseFps, false);
         return;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("blink");
-        var s: OldSkill = super.createOldSkill(inf1.id, null);
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("blink");
+        var s: OldSkill = super.createOldSkill(inf3.id, null);
         this.blink = s;
-        this.blinkInfos = inf1;
-        s.setTimers(inf1.charge, inf1.coolDown, null);
-        s.useSoundsFromMob(inf1);
+        this.blinkInfos = inf3;
+        s.setTimers(inf3.charge, inf3.coolDown, null);
+        s.useSoundsFromMob(inf3);
         s.dynOnChargeStart = () -> {
         var dir2: Int;
         var value2: Float;
@@ -399,9 +399,9 @@ class DeathMage extends en.Mob {
         var left3: Int;
         var pf3: Platform;
         var propsDistance2: Float;
-        var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
+        var loop: AnimManager = this.spr.get_anim().play(inf3.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+            loop.stack[loop.stack.length - 1].speed = cast(inf3.chargeAnimSpd, Float);
         }
         var aTarget2: Entity = this.aTarget;
         if (aTarget2 == null) {
@@ -424,7 +424,7 @@ class DeathMage extends en.Mob {
             var value10: Float = value9 - left;
             value2 = (value10 < 0.0 ? -value10 : value10);
         }
-        var propsRange: Float = cast(inf1.props.range, Int);
+        var propsRange: Float = cast(inf3.props.range, Int);
         if (propsRange >= value2) {
             if (this.get_pf() == null) {
                 value4 = 0.0;
@@ -439,7 +439,7 @@ class DeathMage extends en.Mob {
                 var value11 = value5 - left2;
                 value4 = (value11 < 0.0 ? -value11 : value11);
             }
-            flag2 = value4 >= cast(inf1.props.distance, Float);
+            flag2 = value4 >= cast(inf3.props.distance, Float);
         } else {
             flag2 = false;
         }
@@ -461,7 +461,7 @@ class DeathMage extends en.Mob {
             value7 = (value13 < 0.0 ? -value13 : value13);
         }
         var value14: Float = value7 - 1.0;
-        var propsDistance: Float = cast(inf1.props.distance, Float);
+        var propsDistance: Float = cast(inf3.props.distance, Float);
         var cx2_2: Float = cx2;
         var bdir2: Float = bdir;
         if (value14 < propsDistance) {
@@ -471,14 +471,14 @@ class DeathMage extends en.Mob {
         }
         var blinkTcx: Int = Std.int(cx2_2 + bdir2 * propsDistance2);
         this.blinkTcx = blinkTcx;
-        this._level.fx.chargeStarFree((this.blinkTcx + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - 5.0, inf1.charge, 1282002);
+        this._level.fx.chargeStarFree((this.blinkTcx + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - 5.0, inf3.charge, 1282002);
         s.playChargeSfx(null, null);
         return;
     };
         s.dynOnAttackAnim = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null).loop(null);
+        var loop: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+            loop.stack[loop.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
         }
         s.playReleaseSfx(null, null);
         return;
@@ -495,29 +495,29 @@ class DeathMage extends en.Mob {
         tool.OnionSkin.fromEntity(this, null, 16711680, 0.6, false);
     };
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
-        var s1: OldSkill = super.createOldSkill(inf2.id, null);
-        this.dodge = s1;
+        var s2: OldSkill = super.createOldSkill(inf2.id, null);
+        this.dodge = s2;
         this.dodgeInfos = inf2;
-        s1.setTimers(inf2.charge, inf2.coolDown, inf2.lockAiAfter);
-        s1.useSoundsFromMob(inf2);
-        s1.dynOnChargeStart = () -> {
+        s2.setTimers(inf2.charge, inf2.coolDown, inf2.lockAiAfter);
+        s2.useSoundsFromMob(inf2);
+        s2.dynOnChargeStart = () -> {
         var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
             loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
-        s1.playChargeSfx(null, null);
+        s2.playChargeSfx(null, null);
         return;
     };
-        s1.dynOnAttackAnim = () -> {
+        s2.dynOnAttackAnim = () -> {
         var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
-        s1.playReleaseSfx(null, null);
+        s2.playReleaseSfx(null, null);
         return;
     };
-        s1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 3569090); };
-        s1.dynOnExecute = (inf) -> {
+        s2.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 3569090); };
+        s2.dynOnExecute = (inf) -> {
         var dir: Int;
         var dir2: Int;
         var left4: Int;

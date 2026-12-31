@@ -79,7 +79,7 @@ class AlchemicGun extends tool.weap.BaseBow {
         this.owner._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 24.0 * cast(super.get_curSkillInf().props.range, Float), 9749053, 5404333);
         this.owner._level.fx.slimeExplosion((b.lastStablePt.cx + 0.5) * 24.0, (b.lastStablePt.cy + 0.5) * 24.0, 24.0, -b.dir, 5353062, 9520745);
         this.owner._level.viewport.shakeS(0.6, 0.2, 0.5);
-        Bresenham.iterateDisc(b.cx, b.cy, Std.int(cast(super.get_curSkillInf().props.range, Float)), (this_, x) -> {
+        Bresenham.iterateDisc(b.cx, b.cy, Std.int(cast(super.get_curSkillInf().props.range, Float)), (x2, y) -> {
         var flag: Bool;
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
@@ -121,8 +121,8 @@ class AlchemicGun extends tool.weap.BaseBow {
         var entity: Entity = b;
         var cx: Int = b.lastStablePt.cx;
         var cy: Int = b.lastStablePt.cy;
-        var this2: Int = this_;
-        var n5: Int = x;
+        var this2: Int = x2;
+        var n5: Int = y;
         var sightA: Bool;
         var sightAMap: LevelMap = (entity._level == null ? null : entity._level.map);
         if (sightAMap == null) {
@@ -416,7 +416,7 @@ class AlchemicGun extends tool.weap.BaseBow {
                 }
                 item3._itemData = dataItem2.byId.get(enumParam);
             }
-            level2.addAreaAffectS(this_, x, cast(propsAoeDuration, Float), 90, cast(propsDuration, Float), Const.scaleHeroValueToTier(item3._itemData.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
+            level2.addAreaAffectS(x2, y, cast(propsAoeDuration, Float), 90, cast(propsDuration, Float), Const.scaleHeroValueToTier(item3._itemData.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
         }
         return;
     });
@@ -523,7 +523,7 @@ class AlchemicGun extends tool.weap.BaseBow {
 				level.addAreaAffectS(cx, cy, aoe, 90, duration * 0.33, Const.scaleHeroValueToTier(propsDps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
 			}
 		};
-		b.onBlock = (__lam0: Bool) -> this.explode(b, null);
+		b.onBlock = (byEnt: Bool) -> this.explode(b, null);
 		if (bulletsOut != null) bulletsOut.push(b);
 		this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, b.getTailColor());
 		FlashLight.create(this.owner._level, super.get_shootX(), this.get_shootY(), 33023, 48.0, 0.8, null, null);

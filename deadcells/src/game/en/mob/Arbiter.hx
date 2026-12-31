@@ -449,29 +449,29 @@ class Arbiter extends en.Mob {
         }
         return (value25 < 0.0 ? -value25 : value25) < this.distAngMax * 3.0;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("shoot1");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addSurroundingCircle(cast 11);
-        atk1.dynOnChargeStart = () -> {
-        atk1.playChargeSfx(null, null);
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("shoot1");
+        var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
+        atk3.addSurroundingCircle(cast 11);
+        atk3.dynOnChargeStart = () -> {
+        atk3.playChargeSfx(null, null);
         var value26: Float = 0.5 * cast(this.getOldSkillInfos("shoot0").props.ang, Float) * shootId / ((cast(this.getOldSkillInfos("shoot0").props.count, Int) : Int) - 1);
         angDelta = value26;
         return;
     };
-        atk1.dynOnAttackAnim = () -> {
+        atk3.dynOnAttackAnim = () -> {
         var vShootDir: Int = this.vShootDir;
-        var execAnim: String = (vShootDir == 0 ? inf1.execAnim : (this.vShootDir == -1 ? "atkUpB" : "atkDownB"));
+        var execAnim: String = (vShootDir == 0 ? inf4.execAnim : (this.vShootDir == -1 ? "atkUpB" : "atkDownB"));
         var play: AnimManager = this.spr.get_anim().play(execAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+            play.stack[play.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
         }
         play.stopOnLastFrame();
         return;
     };
-        atk1.dynOnExecute = function(value22: Float) {
-            atk1.playReleaseSfx(null, null);
-            this.shoot(inf1, cast(baseAng, Float), cast(baseAng, Float) - angDelta);
-            this.shoot(inf1, cast(baseAng, Float), cast(baseAng, Float) + angDelta);
+        atk3.dynOnExecute = function(value22: Float) {
+            atk3.playReleaseSfx(null, null);
+            this.shoot(inf4, cast(baseAng, Float), cast(baseAng, Float) - angDelta);
+            this.shoot(inf4, cast(baseAng, Float), cast(baseAng, Float) + angDelta);
             var value19: Int = ++shootId;
             var propsCount: Int = cast(this.getOldSkillInfos("shoot0").props.count, Int);
             if (value19 < propsCount) {

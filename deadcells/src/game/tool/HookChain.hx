@@ -443,10 +443,10 @@ class HookChain extends Process {
                 sp.alpha = 0.5;
                 sp.rotation = this.grappling.rotation;
             }
-            for (o1 in this.onions) {
-                o1.alpha -= 0.03 * this.tmod;
-                if (o1.alpha < 0.0) {
-                    o1.alpha = 0.0;
+            for (o in this.onions) {
+                o.alpha -= 0.03 * this.tmod;
+                if (o.alpha < 0.0) {
+                    o.alpha = 0.0;
                 }
             }
             return;
@@ -561,8 +561,8 @@ class HookChain extends Process {
                 var loadCache: hxd.res.Sound = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/active/active_hookpull.wav", hxd.res.Sound); }) : hxd.res.Sound);
                 var owner5: Entity = this.owner;
                 var owner2: Entity = this.owner;
-                var e1: Event = lAudio.playEventAt(loadCache, (owner5.cx + owner5.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
-                e1.holdWhile(this.isRetracting, false, 0.1, null);
+                var e: Event = lAudio.playEventAt(loadCache, (owner5.cx + owner5.xr) * 24.0, (owner2.cy + owner2.yr) * 24.0 - owner2.hei * 0.5, null, null, null);
+                e.holdWhile(this.isRetracting, false, 0.1, null);
             }
             this.onRetractStart();
         }

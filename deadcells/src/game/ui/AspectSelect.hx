@@ -639,12 +639,12 @@ class AspectSelect extends Process {
         fbAspect.interactive.propagateEvents = true;
         var aspect: { var fb: FlowBox; var ii: tool.InventItem; } = { fb: fbAspect, ii: ii };
         this.aspects.push(aspect);
-        fbAspect.interactive.onMove = (this_) -> {
+        fbAspect.interactive.onMove = (e) -> {
         var indexOf: Int = this.aspects.indexOf(aspect, null);
         this.select(indexOf, false, false);
         return;
     };
-        fbAspect.interactive.onClick = (this_) -> {
+        fbAspect.interactive.onClick = (e) -> {
         var indexOf: Int = this.aspects.indexOf(aspect, null);
         this.select(indexOf, false, false);
         this.onValidate();

@@ -134,11 +134,11 @@ class BaseShield extends tool.Cooldown.Weapon {
         this.onShieldChargeStart();
         return;
     };
-        s.dynOnCharging = function(rtElapsed:Float): Void {
+        s.dynOnCharging = function(r:Float): Void {
             if (this.canBeHeld) {
-                this.onShieldHolding(rtElapsed);
+                this.onShieldHolding(r);
             }
-            if (this.canBeHeld && rtElapsed >= 1.0) {
+            if (this.canBeHeld && r >= 1.0) {
                 this.executeAffixes();
                 this.owner.spr.get_anim().play(this.holdAnimId, null, null).stopOnLastFrame();
                 this.owner.setAffectS(98, 0.3, partialPct, null);
@@ -146,10 +146,10 @@ class BaseShield extends tool.Cooldown.Weapon {
                     this.owner.setAffectS(99, 0.3, (cast Data.affix.byId.get("ShieldBulletAbsorb") : Rows.AffixRow).props.prct, null);
                 }
             }
-            if (!this.canBeHeld && rtElapsed >= 0.5) {
+            if (!this.canBeHeld && r >= 0.5) {
                 this.executeAffixes();
             }
-            if (!this.canBeHeld && rtElapsed >= 0.5) {
+            if (!this.canBeHeld && r >= 0.5) {
                 var playedNonHeldParryAnim2: Bool = playedNonHeldParryAnim;
                 if (!playedNonHeldParryAnim2) {
                     playedNonHeldParryAnim = true;
@@ -195,8 +195,8 @@ class BaseShield extends tool.Cooldown.Weapon {
         }
         return;
     };
-        s.dynOnInterrupt = function(rtElapsed:Float): Void {
-            onShortPress(rtElapsed);
+        s.dynOnInterrupt = function(r:Float): Void {
+            onShortPress(r);
             var permanentId: Int = this.item.permanentId;
             var ownerCd: tool.Cooldown = this.owner.cd;
             ownerCd._unsetK(1344274432);

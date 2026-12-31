@@ -367,7 +367,7 @@ class QueenArena extends BiomeDisp {
         var fx: Fx;
 
         var p: HParticle;
-        var i1: Int;
+        var i: Int;
         var x: Float;
         var y: Float;
         if (!exists && this.sbFireFront != null) {
@@ -381,7 +381,7 @@ class QueenArena extends BiomeDisp {
             randRange = MLib.frandRange;
             rand = MLib.rand;
             rad = MLib.toRad;
-            var rpPower = Math.pow;
+            var pow = Math.pow;
             mod = MLib.sMod;
             min = MLib.fmin;
             max = MLib.fmax;
@@ -422,12 +422,12 @@ class QueenArena extends BiomeDisp {
             var frontInf = rpfrontInf;
             var parallaxFireFront = rpparallaxFireFront;
             var viewport: Viewport = levelViewport;
-            var rpWidth = 23;
-            for (cx in -rpWidth...rpWidth) {
-                var x1: Int = cx * 24;
-                var y1: Int = 0;
-                var rx: Float = parallaxFireFront.x + x1;
-                var ry: Float = parallaxFireFront.y + y1;
+            var width = 23;
+            for (cx in -width...width) {
+                var x: Int = cx * 24;
+                var y: Int = 0;
+                var rx: Float = parallaxFireFront.x + x;
+                var ry: Float = parallaxFireFront.y + y;
                 var rpMargin = 100;
                 var rpX = rx - viewport.x;
                 var flag: Bool;
@@ -443,7 +443,7 @@ class QueenArena extends BiomeDisp {
                 var n = 3;
                 var flag2: Bool;
                 for (i in 0...n) {
-                    var p = fx.allocExternal(sbFireFront, fx.getTile("fxDotLarge"), x1 + rnd(0.0, 15.0, true), y1 - rnd(30.0, 35.0), (null : { var __alloc: Int; }));
+                    var p = fx.allocExternal(sbFireFront, fx.getTile("fxDotLarge"), x + rnd(0.0, 15.0, true), y - rnd(30.0, 35.0), (null : { var __alloc: Int; }));
                     var frontInfColor: Int = cast(frontInf.color, Int);
                     {
                         var rtChannelWeight: Float = 1.0;
@@ -473,9 +473,9 @@ class QueenArena extends BiomeDisp {
                     p.set_lifeS(rnd(0.2, 0.6));
                 }
                 var n = 2;
-                i1 = 0;
-                while (i1 < n) {
-                    i1++;
+                i = 0;
+                while (i < n) {
+                    i++;
                     t = fx.getDisplaceTile("dispFire");
                     var fxBgDisplaceSb: HSpriteBatch = fx.bgDisplaceSb;
 
@@ -505,7 +505,7 @@ class QueenArena extends BiomeDisp {
                 randRange = MLib.frandRange;
                 rand = MLib.rand;
                 rad = MLib.toRad;
-                var rpPower2 = Math.pow;
+                var pow = Math.pow;
                 mod = MLib.sMod;
                 min = MLib.fmin;
                 max = MLib.fmax;
@@ -543,7 +543,7 @@ class QueenArena extends BiomeDisp {
                 var width = 300;
                 var height: Int = 150;
                 var n = irnd(1, 3);
-                for (i1 in 0...n) {
+                for (i in 0...n) {
                     var x = rnd(0.0, width * 0.5, true);
                     var y = rnd(0.0, height);
                     var id: String = inf.tileName;
@@ -552,7 +552,7 @@ class QueenArena extends BiomeDisp {
                     p.scaleX = p.scaleY = rnd(0.5, 1.0);
                     p.a = rnd(0.4, 0.7);
                     p.playAnimAndKill(fxCommon, id, rnd(0.5, 1.5));
-                    var value11: Float = i1 * rnd(0.5, 0.5);
+                    var value11: Float = i * rnd(0.5, 0.5);
 
                     var value12: Float = value11 * p.fps;
                     p.delayF = value12;

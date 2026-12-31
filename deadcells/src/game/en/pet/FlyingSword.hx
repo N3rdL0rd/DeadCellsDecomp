@@ -667,7 +667,7 @@ class FlyingSword extends en.Pet {
         @:bypassAccessor this.dir = dir4;
         return;
     };
-        attack.dynOnCharging = function(value3: Float): Void {
+        attack.dynOnCharging = function(t: Float): Void {
             var enumParam: String;
             var itemData: Rows.ItemRow2;
             var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
@@ -725,7 +725,7 @@ class FlyingSword extends en.Pet {
                 itemData = this._baseInfCache;
             }
             var newX2: Array<Float> = newX;
-            newX2[0] = value4 + (value5 * 24.0 + dir2 * cast(itemData.props.offsetX, Float) * 24.0 - value4) * value3;
+            newX2[0] = value4 + (value5 * 24.0 + dir2 * cast(itemData.props.offsetX, Float) * 24.0 - value4) * t;
             var value6: Float = (this.cy + this.yr) * 24.0;
             var target2: Entity = this.target;
             var value7: Float = (target2.cy + target2.yr) * 24.0 - target2.hei * 0.5;
@@ -772,10 +772,10 @@ class FlyingSword extends en.Pet {
                 itemData2 = this._baseInfCache;
             }
             var newY2: Array<Float> = newY;
-            newY2[0] = value6 + (value7 + dir3 * cast(itemData2.props.offsetY, Float) * 24.0 - value6) * value3;
+            newY2[0] = value6 + (value7 + dir3 * cast(itemData2.props.offsetY, Float) * 24.0 - value6) * t;
             this.setPosPixel(newX[0], newY[0]);
         };
-        attack.dynOnExecute = function(value3: Float): Void {
+        attack.dynOnExecute = function(t: Float): Void {
             this.hitCurrentTarget(attackLengthS[0], (cast this.compositeAreas : Array<Array<tool.Area>>)[indexStrike]);
             attack.playReleaseSfx(0.3, null);
             this._level.fx.playWeaponAnim(this, info, 1.0, null, null, null);
@@ -911,14 +911,14 @@ class FlyingSword extends en.Pet {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1 = e.next();
+            var e = e.next();
             var touched = false;
             for (area in areas) {
                 if (!touched) {
-                    if (e1.life <= 0 || e1.destroyed) {
+                    if (e.life <= 0 || e.destroyed) {
                     touched = false;
                 } else {
-                        if (e1.useRectHitbox) {
+                        if (e.useRectHitbox) {
                             if (area.isCircle) {
                                 var rpHit0Var17: Float;
                                 if (area.relativeTo == null) {
@@ -929,7 +929,7 @@ class FlyingSword extends en.Pet {
                                     rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit0Var22: Bool;
-                                if (rpHit0Var17 >= (e1.cx + e1.xr) * 24.0 - e1.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (rpHit0Var17 >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var rpHit0Var64: Float;
                                     if (area.relativeTo == null) {
                                         rpHit0Var64 = area.x;
@@ -938,7 +938,7 @@ class FlyingSword extends en.Pet {
                                         rpHit0Relativeto3 = area.relativeTo;
                                         rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
-                                    rpHit0Var22 = rpHit0Var64 < (e1.cx + e1.xr) * 24.0 + e1.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    rpHit0Var22 = rpHit0Var64 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     rpHit0Var22 = false;
                                 }
@@ -958,7 +958,7 @@ class FlyingSword extends en.Pet {
                                             rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + area.y;
                                         }
                                     }
-                                    rpHit0Var26 = rpHit0Var95 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    rpHit0Var26 = rpHit0Var95 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     rpHit0Var26 = false;
                                 }
@@ -977,7 +977,7 @@ class FlyingSword extends en.Pet {
                                             rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + area.y;
                                         }
                                     }
-                                    touched = rpHit0Var153 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    touched = rpHit0Var153 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     touched = false;
                                 }
@@ -991,7 +991,7 @@ class FlyingSword extends en.Pet {
                                     rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit0Var266: Bool;
-                                if (rpHit0Var215 >= (e1.cx + e1.xr) * 24.0 - e1.radius - area.widPx * 0.5) {
+                                if (rpHit0Var215 >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx * 0.5) {
                                     var rpHit0Var241: Float;
                                     if (area.relativeTo == null) {
                                         rpHit0Var241 = area.x;
@@ -1000,7 +1000,7 @@ class FlyingSword extends en.Pet {
                                         rpHit0Relativeto9 = area.relativeTo;
                                         rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
-                                    rpHit0Var266 = rpHit0Var241 < (e1.cx + e1.xr) * 24.0 + e1.radius + area.widPx * 0.5;
+                                    rpHit0Var266 = rpHit0Var241 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx * 0.5;
                                 } else {
                                     rpHit0Var266 = false;
                                 }
@@ -1020,7 +1020,7 @@ class FlyingSword extends en.Pet {
                                             rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + area.y;
                                         }
                                     }
-                                    rpHit0Var321 = rpHit0Var268 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - area.heiPx * 0.5;
+                                    rpHit0Var321 = rpHit0Var268 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.heiPx * 0.5;
                                 } else {
                                     rpHit0Var321 = false;
                                 }
@@ -1039,7 +1039,7 @@ class FlyingSword extends en.Pet {
                                             rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + area.y;
                                         }
                                     }
-                                    touched = rpHit0Var323 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + area.heiPx * 0.5;
+                                    touched = rpHit0Var323 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.heiPx * 0.5;
                                 } else {
                                     touched = false;
                                 }
@@ -1069,10 +1069,10 @@ class FlyingSword extends en.Pet {
                                     }
                                 }
                                 var rpHit0Var438: Float;
-                                rpHit0Var438 = (e1.cx + e1.xr) * 24.0;
+                                rpHit0Var438 = (e.cx + e.xr) * 24.0;
                                 var rpHit0Var448: Float;
-                                rpHit0Var448 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                                touched = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (area.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                                rpHit0Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                                touched = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                             } else {
                                 var rpHit0Var476: Float;
                                 if (area.relativeTo == null) {
@@ -1083,7 +1083,7 @@ class FlyingSword extends en.Pet {
                                     rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit0Var534: Bool;
-                                if ((e1.cx + e1.xr) * 24.0 >= rpHit0Var476 - area.widPx * 0.5 - e1.radius * 0.75) {
+                                if ((e.cx + e.xr) * 24.0 >= rpHit0Var476 - area.widPx * 0.5 - e.radius * 0.75) {
                                     var rpHit0Var506: Float;
                                     if (area.relativeTo == null) {
                                         rpHit0Var506 = area.x;
@@ -1092,7 +1092,7 @@ class FlyingSword extends en.Pet {
                                         rpHit0Relativeto18 = area.relativeTo;
                                         rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
-                                    rpHit0Var534 = (e1.cx + e1.xr) * 24.0 < rpHit0Var506 + area.widPx * 0.5 + e1.radius * 0.75;
+                                    rpHit0Var534 = (e.cx + e.xr) * 24.0 < rpHit0Var506 + area.widPx * 0.5 + e.radius * 0.75;
                                 } else {
                                     rpHit0Var534 = false;
                                 }
@@ -1112,7 +1112,7 @@ class FlyingSword extends en.Pet {
                                             rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + area.y;
                                         }
                                     }
-                                    rpHit0Var592 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= rpHit0Var537 - area.heiPx * 0.5 - e1.radius * 0.75;
+                                    rpHit0Var592 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= rpHit0Var537 - area.heiPx * 0.5 - e.radius * 0.75;
                                 } else {
                                     rpHit0Var592 = false;
                                 }
@@ -1131,7 +1131,7 @@ class FlyingSword extends en.Pet {
                                             rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + area.y;
                                         }
                                     }
-                                    touched = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < rpHit0Var595 + area.heiPx * 0.5 + e1.radius * 0.75;
+                                    touched = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < rpHit0Var595 + area.heiPx * 0.5 + e.radius * 0.75;
                                 } else {
                                     touched = false;
                                 }
@@ -1146,7 +1146,7 @@ class FlyingSword extends en.Pet {
                 continue;
             }
             var atk = tool.atk.AttackUtils.createFromHeroItem(this, this.item, damage);
-            atk.setTag(2, e1.affects[127].length > 0);
+            atk.setTag(2, e.affects[127].length > 0);
             if (this._baseInfCache == null) {
                 var item4: tool.InventItem = this.item;
                 if (item4._itemData == null) {
@@ -1190,7 +1190,7 @@ class FlyingSword extends en.Pet {
                 itemData2 = this._baseInfCache;
             }
             atk.critMul = cast(itemData2.props.bonus, Float);
-            tool.atk.AttackUtils.hit(atk, e1);
+            tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {
                 if (this._baseInfCache == null) {
                     var item5: tool.InventItem = this.item;
@@ -1234,14 +1234,14 @@ class FlyingSword extends en.Pet {
                 } else {
                     itemData3 = this._baseInfCache;
                 }
-                e1.bump(cast(itemData3.props.bump, Float) * this.dir, 0.0, null);
+                e.bump(cast(itemData3.props.bump, Float) * this.dir, 0.0, null);
                 var level2: pr.Level = this._level;
-                level2.fx.bloodHit(atk, e1);
+                level2.fx.bloodHit(atk, e);
                 var hasTag: Bool = atk.hasTag(2);
                 if (hasTag) {
-                    affectInfoToRemove = e1.getShortestAffect(127, null);
+                    affectInfoToRemove = e.getShortestAffect(127, null);
                     if (affectInfoToRemove != null) {
-                        e1.removeAffects(affectInfoToRemove);
+                        e.removeAffects(affectInfoToRemove);
                     }
                     if (!this.item.hasAffix("DurabilityUp")) {
                         if (this._baseInfCache == null) {
@@ -1290,7 +1290,7 @@ class FlyingSword extends en.Pet {
                         this.setDepopTimer(cast(props4.duration2, Float));
                     }
                 }
-                var countAffect: Int = e1.countAffect(126);
+                var countAffect: Int = e.countAffect(126);
                 if (this._baseInfCache == null) {
                     var item8: tool.InventItem = this.item;
                     if (item8._itemData == null) {
@@ -1376,7 +1376,7 @@ class FlyingSword extends en.Pet {
                     } else {
                         itemData6 = this._baseInfCache;
                     }
-                    e1.setAffectS(126, cast(itemData6.props.duration, Float), 0.0, null);
+                    e.setAffectS(126, cast(itemData6.props.duration, Float), 0.0, null);
                 }
                 var cd2 = this.cd;
             var rpCD = this.cd;
@@ -1417,14 +1417,14 @@ class FlyingSword extends en.Pet {
         }
         if (flag) {
             for (entity in this._level.listCurrentQuadElements) {
-                var e1: Entity = entity;
+                var e: Entity = entity;
                 var touched = false;
                 for (area in areas) {
                     var flag2: Bool;
-                    if (e1.life <= 0 || e1.destroyed) {
+                    if (e.life <= 0 || e.destroyed) {
                     flag2 = false;
                 } else {
-                        if (e1.useRectHitbox) {
+                        if (e.useRectHitbox) {
                             if (area.isCircle) {
                                 var rpHit1Var17: Float;
                                 if (area.relativeTo == null) {
@@ -1435,7 +1435,7 @@ class FlyingSword extends en.Pet {
                                     rpHit1Var17 = (rpHit1Relativeto2.cx + rpHit1Relativeto2.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit1Var22: Bool;
-                                if (rpHit1Var17 >= (e1.cx + e1.xr) * 24.0 - e1.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (rpHit1Var17 >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var rpHit1Var64: Float;
                                     if (area.relativeTo == null) {
                                         rpHit1Var64 = area.x;
@@ -1444,7 +1444,7 @@ class FlyingSword extends en.Pet {
                                         rpHit1Relativeto3 = area.relativeTo;
                                         rpHit1Var64 = (rpHit1Relativeto3.cx + rpHit1Relativeto3.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
-                                    rpHit1Var22 = rpHit1Var64 < (e1.cx + e1.xr) * 24.0 + e1.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    rpHit1Var22 = rpHit1Var64 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     rpHit1Var22 = false;
                                 }
@@ -1464,7 +1464,7 @@ class FlyingSword extends en.Pet {
                                             rpHit1Var95 = (rpHit1Relativeto5.cy + rpHit1Relativeto5.yr) * 24.0 - rpHit1Relativeto5.hei * 0.5 + area.y;
                                         }
                                     }
-                                    rpHit1Var26 = rpHit1Var95 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    rpHit1Var26 = rpHit1Var95 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     rpHit1Var26 = false;
                                 }
@@ -1483,7 +1483,7 @@ class FlyingSword extends en.Pet {
                                             rpHit1Var153 = (rpHit1Relativeto7.cy + rpHit1Relativeto7.yr) * 24.0 - rpHit1Relativeto7.hei * 0.5 + area.y;
                                         }
                                     }
-                                    flag2 = rpHit1Var153 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag2 = rpHit1Var153 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag2 = false;
                                 }
@@ -1497,7 +1497,7 @@ class FlyingSword extends en.Pet {
                                     rpHit1Var215 = (rpHit1Relativeto8.cx + rpHit1Relativeto8.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit1Var266: Bool;
-                                if (rpHit1Var215 >= (e1.cx + e1.xr) * 24.0 - e1.radius - area.widPx * 0.5) {
+                                if (rpHit1Var215 >= (e.cx + e.xr) * 24.0 - e.radius - area.widPx * 0.5) {
                                     var rpHit1Var241: Float;
                                     if (area.relativeTo == null) {
                                         rpHit1Var241 = area.x;
@@ -1506,7 +1506,7 @@ class FlyingSword extends en.Pet {
                                         rpHit1Relativeto9 = area.relativeTo;
                                         rpHit1Var241 = (rpHit1Relativeto9.cx + rpHit1Relativeto9.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
-                                    rpHit1Var266 = rpHit1Var241 < (e1.cx + e1.xr) * 24.0 + e1.radius + area.widPx * 0.5;
+                                    rpHit1Var266 = rpHit1Var241 < (e.cx + e.xr) * 24.0 + e.radius + area.widPx * 0.5;
                                 } else {
                                     rpHit1Var266 = false;
                                 }
@@ -1526,7 +1526,7 @@ class FlyingSword extends en.Pet {
                                             rpHit1Var268 = (rpHit1Relativeto11.cy + rpHit1Relativeto11.yr) * 24.0 - rpHit1Relativeto11.hei * 0.5 + area.y;
                                         }
                                     }
-                                    rpHit1Var321 = rpHit1Var268 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - area.heiPx * 0.5;
+                                    rpHit1Var321 = rpHit1Var268 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - e.hei * 0.5 - area.heiPx * 0.5;
                                 } else {
                                     rpHit1Var321 = false;
                                 }
@@ -1545,7 +1545,7 @@ class FlyingSword extends en.Pet {
                                             rpHit1Var323 = (rpHit1Relativeto13.cy + rpHit1Relativeto13.yr) * 24.0 - rpHit1Relativeto13.hei * 0.5 + area.y;
                                         }
                                     }
-                                    flag2 = rpHit1Var323 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + area.heiPx * 0.5;
+                                    flag2 = rpHit1Var323 < (e.cy + e.yr) * 24.0 - e.hei * 0.5 + e.hei * 0.5 + area.heiPx * 0.5;
                                 } else {
                                     flag2 = false;
                                 }
@@ -1575,10 +1575,10 @@ class FlyingSword extends en.Pet {
                                     }
                                 }
                                 var rpHit1Var438: Float;
-                                rpHit1Var438 = (e1.cx + e1.xr) * 24.0;
+                                rpHit1Var438 = (e.cx + e.xr) * 24.0;
                                 var rpHit1Var448: Float;
-                                rpHit1Var448 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                                flag2 = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (area.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                                rpHit1Var448 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                                flag2 = (rpHit1Var16 - rpHit1Var438) * (rpHit1Var16 - rpHit1Var438) + (rpHit1Var396 - rpHit1Var448) * (rpHit1Var396 - rpHit1Var448) <= (area.widPx / 24.0 * 24.0 * 0.5 + e.radius) * (area.widPx / 24.0 * 24.0 * 0.5 + e.radius);
                             } else {
                                 var rpHit1Var476: Float;
                                 if (area.relativeTo == null) {
@@ -1589,7 +1589,7 @@ class FlyingSword extends en.Pet {
                                     rpHit1Var476 = (rpHit1Relativeto17.cx + rpHit1Relativeto17.xr) * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var rpHit1Var534: Bool;
-                                if ((e1.cx + e1.xr) * 24.0 >= rpHit1Var476 - area.widPx * 0.5 - e1.radius * 0.75) {
+                                if ((e.cx + e.xr) * 24.0 >= rpHit1Var476 - area.widPx * 0.5 - e.radius * 0.75) {
                                     var rpHit1Var506: Float;
                                     if (area.relativeTo == null) {
                                         rpHit1Var506 = area.x;
@@ -1598,7 +1598,7 @@ class FlyingSword extends en.Pet {
                                         rpHit1Relativeto18 = area.relativeTo;
                                         rpHit1Var506 = (rpHit1Relativeto18.cx + rpHit1Relativeto18.xr) * 24.0 + area.x * area.relativeTo.dir;
                                     }
-                                    rpHit1Var534 = (e1.cx + e1.xr) * 24.0 < rpHit1Var506 + area.widPx * 0.5 + e1.radius * 0.75;
+                                    rpHit1Var534 = (e.cx + e.xr) * 24.0 < rpHit1Var506 + area.widPx * 0.5 + e.radius * 0.75;
                                 } else {
                                     rpHit1Var534 = false;
                                 }
@@ -1618,7 +1618,7 @@ class FlyingSword extends en.Pet {
                                             rpHit1Var537 = (rpHit1Relativeto20.cy + rpHit1Relativeto20.yr) * 24.0 - rpHit1Relativeto20.hei * 0.5 + area.y;
                                         }
                                     }
-                                    rpHit1Var592 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= rpHit1Var537 - area.heiPx * 0.5 - e1.radius * 0.75;
+                                    rpHit1Var592 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= rpHit1Var537 - area.heiPx * 0.5 - e.radius * 0.75;
                                 } else {
                                     rpHit1Var592 = false;
                                 }
@@ -1637,7 +1637,7 @@ class FlyingSword extends en.Pet {
                                             rpHit1Var595 = (rpHit1Relativeto22.cy + rpHit1Relativeto22.yr) * 24.0 - rpHit1Relativeto22.hei * 0.5 + area.y;
                                         }
                                     }
-                                    flag2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < rpHit1Var595 + area.heiPx * 0.5 + e1.radius * 0.75;
+                                    flag2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5 < rpHit1Var595 + area.heiPx * 0.5 + e.radius * 0.75;
                                 } else {
                                     flag2 = false;
                                 }

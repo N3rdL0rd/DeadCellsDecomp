@@ -58,7 +58,7 @@ class CGWidget extends h2d.Flow {
         super.set_paddingLeft(Std.int(value * customStageWidth * 1.5));
         super.set_verticalAlign(h2d.Flow.FlowAlign.Top);
         super.set_enableInteractive(true);
-        this.interactive.onMove = (this_) -> {
+        this.interactive.onMove = (e) -> {
         var mainFlow2: h2d.Flow;
         var value2: Float;
         var value3: Float;
@@ -93,7 +93,7 @@ class CGWidget extends h2d.Flow {
         }
         return;
     };
-        this.interactive.onClick = (this_) -> {
+        this.interactive.onClick = (e) -> {
         var controller: tool.Controller.ControllerAccess = cg.controller;
         if (controller.parent.exclusiveId != controller.id) {
             return;
@@ -532,8 +532,8 @@ class CustomGame extends Process {
             var allEnums: Array<CGPreset> = Type.allEnums(CGPreset);
             while (n < allEnums.length) {
                 var length: Int;
-                var i1: CGPreset;
-                i1 = allEnums[n];
+                var i: CGPreset;
+                i = allEnums[n];
                 n++;
                 var user2: User;
                 var presetOnlyTier2: ((String) -> Void);
@@ -598,33 +598,33 @@ class CustomGame extends Process {
                 var customPresetNameCache11: Array<String>;
                 var untranslated19: String;
                 var untranslated20: String;
-                switch (i1) {
+                switch (i) {
                     case SpeedRun:
                         if (this.cgData.canUseSpeedRunPreset(this.user)) {
-                            this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), Lang.t.get("Timer permanent, tous les éléments débloqués... Ferez vous le meilleur temps ?",null), this.presetSpeedRun, null);
+                            this.createPresetRadioWidget(i, Lang.getCustomPresetName(i), Lang.t.get("Timer permanent, tous les éléments débloqués... Ferez vous le meilleur temps ?",null), this.presetSpeedRun, null);
                         }
                     case FullBrut:
                         bind = this.presetOnlyTier.bind("Brutality");
-                        this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), Lang.t.get("Que des armes et des compétences de type Brutalité",null), bind, null);
+                        this.createPresetRadioWidget(i, Lang.getCustomPresetName(i), Lang.t.get("Que des armes et des compétences de type Brutalité",null), bind, null);
                     case FullTact:
                         bind2 = this.presetOnlyTier.bind("Tactic");
-                        this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), Lang.t.get("Que des armes et des compétences de type Tactique",null), bind2, null);
+                        this.createPresetRadioWidget(i, Lang.getCustomPresetName(i), Lang.t.get("Que des armes et des compétences de type Tactique",null), bind2, null);
                     case FullSurv:
                         bind3 = this.presetOnlyTier.bind("Survival");
-                        this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), Lang.t.get("Que des armes et des compétences de type Survie",null), bind3, null);
+                        this.createPresetRadioWidget(i, Lang.getCustomPresetName(i), Lang.t.get("Que des armes et des compétences de type Survie",null), bind3, null);
                     case FullCaC:
-                        this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), Lang.t.get("Que des armes et des compétences au corps à corps",null), this.presetFullCloseCombat, null);
+                        this.createPresetRadioWidget(i, Lang.getCustomPresetName(i), Lang.t.get("Que des armes et des compétences au corps à corps",null), this.presetFullCloseCombat, null);
                     case FullDistance:
-                        this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), Lang.t.get("Que des armes et des compétences à distance, sans limite de munitions !",null), this.presetFullDistance, null);
+                        this.createPresetRadioWidget(i, Lang.getCustomPresetName(i), Lang.t.get("Que des armes et des compétences à distance, sans limite de munitions !",null), this.presetFullDistance, null);
                     case GlassNinja:
                         if (this.cgData.canUseGlassNinjaPreset(this.user)) {
-                            this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), Lang.t.get("Soyez un ninja surpuissant, mais terriblement fragile !",null), this.presetGlassNinja, null);
+                            this.createPresetRadioWidget(i, Lang.getCustomPresetName(i), Lang.t.get("Soyez un ninja surpuissant, mais terriblement fragile !",null), this.presetGlassNinja, null);
                         }
                     case Megafection:
-                        this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), Lang.t.get("Tout est fait pour vous octroyer une mort rapide : pas de potion, infection décuplée, monstres et portes explosives...",null), this.presetMegafection, null);
+                        this.createPresetRadioWidget(i, Lang.getCustomPresetName(i), Lang.t.get("Tout est fait pour vous octroyer une mort rapide : pas de potion, infection décuplée, monstres et portes explosives...",null), this.presetMegafection, null);
                     case FireAndFlame:
                         if (this.cgData.canUseFireAndFlame(this.user)) {
-                            this.createPresetRadioWidget(i1, Lang.getCustomPresetName(i1), Lang.t.get("Seul le feu les purifieras tous !",null), this.presetFireAndFlame, null);
+                            this.createPresetRadioWidget(i, Lang.getCustomPresetName(i), Lang.t.get("Seul le feu les purifieras tous !",null), this.presetFireAndFlame, null);
                         }
                     case CustomPreset1:
                         this.createSimpleText(null, Lang.t.get("Présélections personnalisées",null));
@@ -643,9 +643,9 @@ class CustomGame extends Process {
                                 untranslated2 = Lang.t.untranslated(this.customPresetNameCache[0]);
                             }
                         } else {
-                            untranslated2 = Lang.getCustomPresetName(i1);
+                            untranslated2 = Lang.getCustomPresetName(i);
                         }
-                        this.createPresetRadioWidget(i1, untranslated2, Lang.t.get("Vos paramètres, vos règles !",null), bind4, 1).hasAlt = true;
+                        this.createPresetRadioWidget(i, untranslated2, Lang.t.get("Vos paramètres, vos règles !",null), bind4, 1).hasAlt = true;
                     case CustomPreset2:
                         bind5 = this.presetCustom.bind(2);
                         customPresetNameCache3 = cast this.customPresetNameCache;
@@ -661,9 +661,9 @@ class CustomGame extends Process {
                                 untranslated4 = Lang.t.untranslated(this.customPresetNameCache[1]);
                             }
                         } else {
-                            untranslated4 = Lang.getCustomPresetName(i1);
+                            untranslated4 = Lang.getCustomPresetName(i);
                         }
-                        this.createPresetRadioWidget(i1, untranslated4, Lang.t.get("Vos paramètres, vos règles !",null), bind5, 2).hasAlt = true;
+                        this.createPresetRadioWidget(i, untranslated4, Lang.t.get("Vos paramètres, vos règles !",null), bind5, 2).hasAlt = true;
                     case CustomPreset3:
                         bind6 = this.presetCustom.bind(3);
                         customPresetNameCache4 = cast this.customPresetNameCache;
@@ -679,9 +679,9 @@ class CustomGame extends Process {
                                 untranslated6 = Lang.t.untranslated(this.customPresetNameCache[2]);
                             }
                         } else {
-                            untranslated6 = Lang.getCustomPresetName(i1);
+                            untranslated6 = Lang.getCustomPresetName(i);
                         }
-                        this.createPresetRadioWidget(i1, untranslated6, Lang.t.get("Vos paramètres, vos règles !",null), bind6, 3).hasAlt = true;
+                        this.createPresetRadioWidget(i, untranslated6, Lang.t.get("Vos paramètres, vos règles !",null), bind6, 3).hasAlt = true;
                     case CustomPreset4:
                         bind7 = this.presetCustom.bind(4);
                         customPresetNameCache5 = cast this.customPresetNameCache;
@@ -697,9 +697,9 @@ class CustomGame extends Process {
                                 untranslated8 = Lang.t.untranslated(this.customPresetNameCache[3]);
                             }
                         } else {
-                            untranslated8 = Lang.getCustomPresetName(i1);
+                            untranslated8 = Lang.getCustomPresetName(i);
                         }
-                        this.createPresetRadioWidget(i1, untranslated8, Lang.t.get("Vos paramètres, vos règles !",null), bind7, 4).hasAlt = true;
+                        this.createPresetRadioWidget(i, untranslated8, Lang.t.get("Vos paramètres, vos règles !",null), bind7, 4).hasAlt = true;
                     case CustomPreset5:
                         bind8 = this.presetCustom.bind(5);
                         customPresetNameCache6 = cast this.customPresetNameCache;
@@ -715,9 +715,9 @@ class CustomGame extends Process {
                                 untranslated10 = Lang.t.untranslated(this.customPresetNameCache[4]);
                             }
                         } else {
-                            untranslated10 = Lang.getCustomPresetName(i1);
+                            untranslated10 = Lang.getCustomPresetName(i);
                         }
-                        this.createPresetRadioWidget(i1, untranslated10, Lang.t.get("Vos paramètres, vos règles !",null), bind8, 5).hasAlt = true;
+                        this.createPresetRadioWidget(i, untranslated10, Lang.t.get("Vos paramètres, vos règles !",null), bind8, 5).hasAlt = true;
                     case CustomPreset6:
                         bind9 = this.presetCustom.bind(6);
                         customPresetNameCache7 = cast this.customPresetNameCache;
@@ -733,9 +733,9 @@ class CustomGame extends Process {
                                 untranslated12 = Lang.t.untranslated(this.customPresetNameCache[5]);
                             }
                         } else {
-                            untranslated12 = Lang.getCustomPresetName(i1);
+                            untranslated12 = Lang.getCustomPresetName(i);
                         }
-                        this.createPresetRadioWidget(i1, untranslated12, Lang.t.get("Vos paramètres, vos règles !",null), bind9, 6).hasAlt = true;
+                        this.createPresetRadioWidget(i, untranslated12, Lang.t.get("Vos paramètres, vos règles !",null), bind9, 6).hasAlt = true;
                     case CustomPreset7:
                         bind10 = this.presetCustom.bind(7);
                         customPresetNameCache8 = cast this.customPresetNameCache;
@@ -751,9 +751,9 @@ class CustomGame extends Process {
                                 untranslated14 = Lang.t.untranslated(this.customPresetNameCache[6]);
                             }
                         } else {
-                            untranslated14 = Lang.getCustomPresetName(i1);
+                            untranslated14 = Lang.getCustomPresetName(i);
                         }
-                        this.createPresetRadioWidget(i1, untranslated14, Lang.t.get("Vos paramètres, vos règles !",null), bind10, 7).hasAlt = true;
+                        this.createPresetRadioWidget(i, untranslated14, Lang.t.get("Vos paramètres, vos règles !",null), bind10, 7).hasAlt = true;
                     case CustomPreset8:
                         bind11 = this.presetCustom.bind(8);
                         customPresetNameCache9 = cast this.customPresetNameCache;
@@ -769,9 +769,9 @@ class CustomGame extends Process {
                                 untranslated16 = Lang.t.untranslated(this.customPresetNameCache[7]);
                             }
                         } else {
-                            untranslated16 = Lang.getCustomPresetName(i1);
+                            untranslated16 = Lang.getCustomPresetName(i);
                         }
-                        this.createPresetRadioWidget(i1, untranslated16, Lang.t.get("Vos paramètres, vos règles !",null), bind11, 8).hasAlt = true;
+                        this.createPresetRadioWidget(i, untranslated16, Lang.t.get("Vos paramètres, vos règles !",null), bind11, 8).hasAlt = true;
                     case CustomPreset9:
                         bind12 = this.presetCustom.bind(9);
                         customPresetNameCache10 = cast this.customPresetNameCache;
@@ -787,9 +787,9 @@ class CustomGame extends Process {
                                 untranslated18 = Lang.t.untranslated(this.customPresetNameCache[8]);
                             }
                         } else {
-                            untranslated18 = Lang.getCustomPresetName(i1);
+                            untranslated18 = Lang.getCustomPresetName(i);
                         }
-                        this.createPresetRadioWidget(i1, untranslated18, Lang.t.get("Vos paramètres, vos règles !",null), bind12, 9).hasAlt = true;
+                        this.createPresetRadioWidget(i, untranslated18, Lang.t.get("Vos paramètres, vos règles !",null), bind12, 9).hasAlt = true;
                     case CustomPreset10:
                         bind13 = this.presetCustom.bind(10);
                         customPresetNameCache11 = cast this.customPresetNameCache;
@@ -805,9 +805,9 @@ class CustomGame extends Process {
                                 untranslated20 = Lang.t.untranslated(this.customPresetNameCache[9]);
                             }
                         } else {
-                            untranslated20 = Lang.getCustomPresetName(i1);
+                            untranslated20 = Lang.getCustomPresetName(i);
                         }
-                        this.createPresetRadioWidget(i1, untranslated20, Lang.t.get("Vos paramètres, vos règles !",null), bind13, 10).hasAlt = true;
+                        this.createPresetRadioWidget(i, untranslated20, Lang.t.get("Vos paramètres, vos règles !",null), bind13, 10).hasAlt = true;
                 }
             }
         } else {
@@ -1513,12 +1513,12 @@ class CustomGame extends Process {
         new CustomItemManager(this, this.arItemGroups[id > 0 ? id - 1 : this.arItemGroups.length - 1], null);
     }
 
-    public function createPresetRadioWidget(pr_: CGPreset, str: String, subStr: String, onValidate: (Void -> Void), slotCustom: Null<Int>): Pkg_ui_CustomGame_CGWidget {
+    public function createPresetRadioWidget(pr: CGPreset, str: String, subStr: String, onValidate: (Void -> Void), slotCustom: Null<Int>): Pkg_ui_CustomGame_CGWidget {
         var cgw: Pkg_ui_CustomGame_CGWidget = new Pkg_ui_CustomGame_CGWidget(this, true, this.mainFlow);
         this.widgets.push(cgw);
-        if (pr_ != null) {
+        if (pr != null) {
             var zzSmooth: Null<Bool> = null;
-            var bmp: HSprite = new HSprite(Assets.ui, (this.cgData.getPreset() == pr_ ? "radioButtonOn" : "radioButtonOff"), 0, null);
+            var bmp: HSprite = new HSprite(Assets.ui, (this.cgData.getPreset() == pr ? "radioButtonOn" : "radioButtonOff"), 0, null);
             if (cgw != null) {
                 cgw.addChild(bmp);
             }
@@ -1537,7 +1537,7 @@ class CustomGame extends Process {
         var subFlow: h2d.Flow = new h2d.Flow(cgw);
         subFlow.set_isVertical(true);
         subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
-        if (pr_ == null) {
+        if (pr == null) {
             subFlow.set_paddingLeft(Std.int(this.get_pixelScale() * 24.0));
         }
         var text: Text = Assets.makeText(str, null, true, subFlow);
@@ -1551,7 +1551,7 @@ class CustomGame extends Process {
         subText.onResize();
         cgw.onValidate = () -> {
         onValidate();
-        this.cgData.setPreset(pr_);
+        this.cgData.setPreset(pr);
         this.redraw();
         this.flash();
         return;
@@ -1592,7 +1592,7 @@ class CustomGame extends Process {
                     if (isPressed) {
                         this.customPresetNameCache[(cast(slotCustom, Int) : Int) - 1] = this.cgData.customName;
                         this.cgData.save(slotCustom);
-                        this.cgData.setPreset(pr_);
+                        this.cgData.setPreset(pr);
                         this.redraw();
                         this.flash();
                     } else {
@@ -1633,16 +1633,16 @@ class CustomGame extends Process {
                             var inlineL113_2: String;
                             inlineL113_2 = Lang.t.get("Laissez le champ vide pour réinitialiser le nom.",null);
                             var ti: TextInput;
-                            ti = new TextInput(this, inlineL113, inlineL113_2, this.cgData.customName, function(slotCustom_: String) {
-                    this.cgData.customName = slotCustom_;
-                    this.customPresetNameCache[(cast(slotCustom, Int) : Int) - 1] = slotCustom_;
+                            ti = new TextInput(this, inlineL113, inlineL113_2, this.cgData.customName, function(newName: String) {
+                    this.cgData.customName = newName;
+                    this.customPresetNameCache[(cast(slotCustom, Int) : Int) - 1] = newName;
                     this.cgData.save(slotCustom);
                 }, null, null, null);
                         }
                     }
             };
         }
-        if (pr_ != null && this.cgData.getPreset() == pr_) {
+        if (pr != null && this.cgData.getPreset() == pr) {
             this.curWidgetId = this.widgets.indexOf(cgw, null);
         }
         return cgw;
@@ -1804,20 +1804,20 @@ class CustomGame extends Process {
         iconFlow.set_visible(isEnable);
         text.set_textColor((cgw.isEnable ? 16777215 : 7829367));
         for (i in 0...tiles.length) {
-            var bitmap: h2d.Bitmap = new h2d.Bitmap(tiles[i], iconFlow);
+            var bmp: h2d.Bitmap = new h2d.Bitmap(tiles[i], iconFlow);
             var pixelScale4: Float = this.get_pixelScale();
-            bitmap.scaleX = pixelScale4;
-            bitmap.scaleY = pixelScale4;
-            nums.push(bitmap);
-            var inter: h2d.Interactive = new h2d.Interactive(bitmap.tile.width, bitmap.tile.height, bitmap, null);
-            inter.onClick = function(rtLiftedArg: hxd.Event): Void {
+            bmp.scaleX = pixelScale4;
+            bmp.scaleY = pixelScale4;
+            nums.push(bmp);
+            var inter: h2d.Interactive = new h2d.Interactive(bmp.tile.width, bmp.tile.height, bmp, null);
+            inter.onClick = function(e: hxd.Event): Void {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
                 if (controller2.parent.exclusiveId != controller2.id) {
                     return;
                 }
-                var indexOf2: Int = nums.indexOf(bitmap, null);
+                var indexOf2: Int = nums.indexOf(bmp, null);
                 if (userMetaValue >= indexOf2 && !this.waitingForSeed) {
-                    var indexOf3: Int = nums.indexOf(bitmap, null);
+                    var indexOf3: Int = nums.indexOf(bmp, null);
                     curNum = indexOf3;
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     for (i in 0...nums.length) {
@@ -2027,8 +2027,8 @@ class CustomGame extends Process {
         this.select(indexOf2);
         return;
     };
-        cgw.getGlobalY = function(rtLiftedArg: h2d.Object): Float {
-            return rtLiftedArg.globalToLocal(cgw.localToGlobal(null)).y + bmp.y;
+        cgw.getGlobalY = function(e: h2d.Object): Float {
+            return e.globalToLocal(cgw.localToGlobal(null)).y + bmp.y;
         };
         return cgw;
     }
@@ -2424,16 +2424,16 @@ class CustomGame extends Process {
         return;
     };
         var mouseIsDown: Bool = false;
-        inter.onMove = function(rtLiftedArg: hxd.Event): Void {
+        inter.onMove = function(e: hxd.Event): Void {
             var groupName: Bool = mouseIsDown;
             if (groupName) {
-                var n2: Int = Std.int(rtLiftedArg.relX / 50.0 * (max - min) / step) * step;
+                var n2: Int = Std.int(e.relX / 50.0 * (max - min) / step) * step;
                 v = min + n2;
                 updatePos();
             }
         };
-        inter.onPush = function(rtLiftedArg: hxd.Event): Void {
-            var n3: Int = Std.int(rtLiftedArg.relX / 50.0 * (max - min) / step) * step;
+        inter.onPush = function(e: hxd.Event): Void {
+            var n3: Int = Std.int(e.relX / 50.0 * (max - min) / step) * step;
             v = min + n3;
             updatePos();
             mouseIsDown = true;
@@ -2777,7 +2777,7 @@ class CustomGame extends Process {
             nText.set_text(valueText.charAt(i));
             nums.push(nText);
             var inter: h2d.Interactive = new h2d.Interactive(nText.maxWidthWanted, nText.get_textHeight(), nText, null);
-            inter.onClick = function(rtLiftedArg: hxd.Event): Void {
+            inter.onClick = function(e: hxd.Event): Void {
                 var controller2: tool.Controller.ControllerAccess = this.controller;
                 if (controller2.parent.exclusiveId != controller2.id) {
                     return;

@@ -81,13 +81,13 @@ class MedusaHead extends tool.Cooldown.Weapon {
     public override function onExecute(): Bool {
         super.onExecute();
         var atkRoll: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-        atkRoll.onHit = (this_, b) -> {
+        atkRoll.onHit = (b2, e) -> {
         if (!atkRoll.isSuccess()) {
             return;
         }
-        b.bump(this_.dir * cast(this.get_curSkillInf().props.bump, Float), 0.0, null);
-        b.setAffectS(46, cast(this.get_curSkillInf().props.duration, Float));
-        this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/purpleDLC_MedusaHead_Petrification.wav", hxd.res.Sound); }) : hxd.res.Sound), (b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, null, null, null);
+        e.bump(b2.dir * cast(this.get_curSkillInf().props.bump, Float), 0.0, null);
+        e.setAffectS(46, cast(this.get_curSkillInf().props.duration, Float));
+        this.owner._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/purpleDLC_MedusaHead_Petrification.wav", hxd.res.Sound); }) : hxd.res.Sound), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
         return;
     };
         var aoeSkillInf: Rows.StrikeRow = this.wInfos.strikeChain[1];

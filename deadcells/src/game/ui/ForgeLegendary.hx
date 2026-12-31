@@ -164,7 +164,7 @@ class ForgeLegendary extends Process {
             f.set_enableInteractive(true);
             var fInteractive: h2d.Interactive = f.interactive;
             fInteractive.set_cursor(hxd.Cursor.Button);
-            f.interactive.onPush = (this_) -> {
+            f.interactive.onPush = (e) -> {
                 var indexOf: Int = this.choices.indexOf(ch, null);
                 this.updateCursor(indexOf);
                 this.isPush = true;
@@ -173,7 +173,7 @@ class ForgeLegendary extends Process {
             var fInteractive3: h2d.Interactive = f.interactive;
             var fInteractive2: h2d.Interactive = fInteractive3;
             fInteractive3.onRelease = f.interactive.onOut = function(e) { this.isPush = false; };
-            f.interactive.onMove = (this_) -> {
+            f.interactive.onMove = (e) -> {
                 var indexOf: Int = this.choices.indexOf(ch, null);
                 this.updateCursor(indexOf);
                 return;

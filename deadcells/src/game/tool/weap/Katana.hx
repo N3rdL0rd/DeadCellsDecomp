@@ -101,7 +101,7 @@ class Katana extends tool.Cooldown.Weapon {
         }
         var anyHit: Bool = false;
         var e: tool.Team.TeamIterator;
-        var e1: Entity;
+        var e2: Entity;
         if (tpAtk) {
             this.atkTpDmgMul = 0.0;
             var value: Float = this.katanaChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float);
@@ -117,49 +117,49 @@ class Katana extends tool.Cooldown.Weapon {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                e1 = e.next();
+                e2 = e.next();
                 var flag: Bool;
-                if (Std.is(e1, en.inter.Door) && !this.destroyed) {
+                if (Std.is(e2, en.inter.Door) && !this.destroyed) {
                     var owner10: en.Hero;
                     owner10 = this.owner;
                     flag = owner10.life > 0 && !owner10.destroyed;
                 } else {
                     flag = false;
                 }
-                if (flag && e1.canBeHit() && super.canHit(e1, null)) {
+                if (flag && e2.canBeHit() && super.canHit(e2, null)) {
                     var atkTp: tool.atk.AttackData;
                     atkTp = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
-                    tool.atk.AttackUtils.hit(atkTp, e1);
+                    tool.atk.AttackUtils.hit(atkTp, e2);
                 }
                 var flag2: Bool;
-                if (!this.destroyed && e1.life > 0 && !e1.destroyed) {
+                if (!this.destroyed && e2.life > 0 && !e2.destroyed) {
                     var owner11: en.Hero;
                     owner11 = this.owner;
                     flag2 = owner11.life > 0 && !owner11.destroyed;
                 } else {
                     flag2 = false;
                 }
-                if (flag2 && e1.canBeHit()) {
+                if (flag2 && e2.canBeHit()) {
                     var owner12: en.Hero;
                     owner12 = this.owner;
                     var value3: Float;
-                    value3 = e1.cy + e1.yr - (owner12.cy + owner12.yr);
-                    if ((value3 < 0.0 ? -value3 : value3) < 3.0 && e1.cx >= Math.min(this.currentStart - 1, this.currentEnd - 1)) {
+                    value3 = e2.cy + e2.yr - (owner12.cy + owner12.yr);
+                    if ((value3 < 0.0 ? -value3 : value3) < 3.0 && e2.cx >= Math.min(this.currentStart - 1, this.currentEnd - 1)) {
                         var e1Cx: Float;
-                        e1Cx = e1.cx;
+                        e1Cx = e2.cx;
                         if (Math.max(this.currentEnd + 1, this.currentStart + 1) >= e1Cx) {
                             this.atkTpDmgMul += { var value4 = this.katanaChargeF / 30.0 / cast(super.get_curSkillInf().props.threshold, Float); (value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4)); };
-                            if (Std.is(e1, en.Mob)) {
+                            if (Std.is(e2, en.Mob)) {
                                 var e1_2: en.Mob;
-                                e1_2 = (cast e1 : en.Mob);
+                                e1_2 = (cast e2 : en.Mob);
                                 if (e1_2._infos == null) {
                                     e1_2._infos = Data.mob.byId.get(e1_2.type);
                                 }
-                                if (e1_2._infos.genTags & 1 << 2 == 0 && !Std.is(e1, en.mob.AmazonBase)) {
-                                    (cast e1 : en.Mob).lockAiS(0.7);
-                                    (cast e1 : en.Mob).spr.get_anim().pauseCurrentAnim();
+                                if (e1_2._infos.genTags & 1 << 2 == 0 && !Std.is(e2, en.mob.AmazonBase)) {
+                                    (cast e2 : en.Mob).lockAiS(0.7);
+                                    (cast e2 : en.Mob).spr.get_anim().pauseCurrentAnim();
                                 }
-                                this.mobsToHit.push((cast e1 : en.Mob));
+                                this.mobsToHit.push((cast e2 : en.Mob));
                                 this.hitMobEveryF = (this.owner.hasSkin(null, "KatanaZero") ? 0 : 10);
                             }
                             this.owner.setAffectS(5, cast(super.get_curSkillInf().props.duration, Float));
@@ -202,10 +202,10 @@ class Katana extends tool.Cooldown.Weapon {
                 e = team2.opponentsIterator.reset(team2);
             }
             while (e.hasNext()) {
-                e1 = e.next();
-                if (super.canHit(e1, null)) {
+                e2 = e.next();
+                if (super.canHit(e2, null)) {
                     super.playHitSfx(null, null);
-                    this.hitFromWeapon(e1);
+                    this.hitFromWeapon(e2);
                     anyHit = true;
                 }
             }
@@ -271,37 +271,37 @@ class Katana extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var owner2: en.Hero = this.owner;
-            var e1Cx2: Float = e1.cx;
-            var value2: Float = e1Cx2 + e1.xr;
+            var e1Cx2: Float = e2.cx;
+            var value2: Float = e1Cx2 + e2.xr;
             var cx3: Float = owner2.cx;
             var value3: Float = value2 - (cx3 + owner2.xr);
             var distMobX: Float;
             distMobX = (value3 < 0.0 ? -value3 : value3);
             var flag: Bool;
-            if (!this.destroyed && Std.is(e1, en.Mob) && e1.life > 0 && !e1.destroyed) {
+            if (!this.destroyed && Std.is(e2, en.Mob) && e2.life > 0 && !e2.destroyed) {
                 var owner3: en.Hero = this.owner;
                 flag = owner3.life > 0 && !owner3.destroyed;
             } else {
                 flag = false;
             }
             var flag2: Bool;
-            if (flag && e1.canBeHit()) {
+            if (flag && e2.canBeHit()) {
                 var pickFlag: Bool = false;
                 var pickLimit: Null<Int> = null;
                 var owner7: en.Hero = this.owner;
                 flag = false;
                 var flag3: Bool;
-                if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (!Std.is(e2, en.inter.Door) && !Std.is(e2, en.active.EtheralDoorSocle)) {
                     flag3 = false;
                 } else {
                     var levelMap: LevelMap = (owner7._level == null ? null : owner7._level.map);
                     var e1Cx3: Int;
-                    e1Cx3 = e1.cx;
+                    e1Cx3 = e2.cx;
                     var e1Cy: Int;
-                    e1Cy = e1.cy;
+                    e1Cy = e2.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei) {
                         var wid2: Int;
                         flag3 = levelMap.collisions[e1Cx3 + e1Cy * levelMap.wid] & 1 != 0;
@@ -311,8 +311,8 @@ class Katana extends tool.Cooldown.Weapon {
                 }
                 if (flag3) {
                     var n: Int;
-                    n = e1.cx - 1;
-                    flag2 = owner7.sightCheckCase(n, e1.cy, (null : Null<Int>)) || owner7.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    n = e2.cx - 1;
+                    flag2 = owner7.sightCheckCase(n, e2.cy, (null : Null<Int>)) || owner7.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                 } else {
                     var cx5: Float;
                     cx5 = owner7.cx;
@@ -325,15 +325,15 @@ class Katana extends tool.Cooldown.Weapon {
                     var n3: Int;
                     n3 = Std.int((value4 - owner7.hei * 0.5) / 24.0);
                     var e1Cx6: Float;
-                    e1Cx6 = e1.cx;
+                    e1Cx6 = e2.cx;
                     var n4: Int;
-                    n4 = Std.int((e1Cx6 + e1.xr) * 24.0 / 24.0);
+                    n4 = Std.int((e1Cx6 + e2.xr) * 24.0 / 24.0);
                     var e1Cy4: Float;
-                    e1Cy4 = e1.cy;
+                    e1Cy4 = e2.cy;
                     var value5: Float;
-                    value5 = (e1Cy4 + e1.yr) * 24.0;
+                    value5 = (e1Cy4 + e2.yr) * 24.0;
                     var n5: Int;
-                    n5 = Std.int((value5 - e1.hei * 0.5) / 24.0);
+                    n5 = Std.int((value5 - e2.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n6: Int;
                         n6 = n2;

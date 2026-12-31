@@ -556,9 +556,9 @@ class SnakeFang extends tool.Cooldown.Weapon {
                     entitys.push(value28.e);
                 }
             }
-            for (e1001 in entitys) {
-                if (Std.is(e1001, en.Mob) && !(cast e1001 : en.Mob).hidden) {
-                    this.teleportTo(e1001);
+            for (e in entitys) {
+                if (Std.is(e, en.Mob) && !(cast e : en.Mob).hidden) {
+                    this.teleportTo(e);
                     break;
                 }
             }
@@ -571,11 +571,11 @@ class SnakeFang extends tool.Cooldown.Weapon {
             e = team2.opponentsIterator.reset(team2);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (!super.canHit(e1, null)) {
+            var e: Entity = e.next();
+            if (!super.canHit(e, null)) {
                 continue;
             }
-            this.hitFromWeapon(e1);
+            this.hitFromWeapon(e);
             anyHit = true;
         }
         if (anyHit) {

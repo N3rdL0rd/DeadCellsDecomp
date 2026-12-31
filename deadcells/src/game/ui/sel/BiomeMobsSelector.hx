@@ -43,8 +43,8 @@ class BiomeMobsSelector extends BiomeSelector {
         var row: Rows.LevelRow2 = cast dataLevel.byId.get(biomeId);
         var biomeMobs: Array<Rows.LevelMobsRow> = cast row.mobs;
         var icon: Icon;
-        for (icon_it in this.mobsIcons) {
-            icon = icon_it;
+        for (icon2 in this.mobsIcons) {
+            icon = icon2;
             this.rightFlow.removeChild(icon);
         }
         this.mobs = ([] : Array<String>);

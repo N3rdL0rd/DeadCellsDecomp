@@ -165,7 +165,7 @@ class Screamer extends en.Mob {
                 this.spr.get_anim().play("atk", null, null);
                 atk.playReleaseSfx(null, null);
             };
-            atk.dynOnExecute = (this_) -> {
+            atk.dynOnExecute = (r) -> {
             var levelMap: LevelMap;
             var n: Int;
             var cy2: Int;
@@ -241,41 +241,41 @@ class Screamer extends en.Mob {
             atk.canUse = () -> this.isAwake;
         }
         {
-            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("shove");
-            var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-            atk2.addFrontCircle(inf1.radius, false, null);
-            atk2.dynOnChargeStart = () -> {
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("shove");
+            var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+            atk.addFrontCircle(inf.radius, false, null);
+            atk.dynOnChargeStart = () -> {
             this.spr.get_anim().play("atkLoadA", null, null).loop(null);
-            atk2.playChargeSfx(null, null);
+            atk.playChargeSfx(null, null);
             return;
         };
-            atk2.dynOnAttackAnim = () -> {
+            atk.dynOnAttackAnim = () -> {
             this.spr.get_anim().play("atkA", null, null);
-            atk2.playReleaseSfx(null, null);
+            atk.playReleaseSfx(null, null);
             return;
         };
-            atk2.dynOnChargeComplete = function(): Void {
-                this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk2.getCastSpeed(), null);
+            atk.dynOnChargeComplete = function(): Void {
+                this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
             };
-            atk2.dynOnTouchEntity = function(e: Entity): Void {
-                var ad = tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, e);
+            atk.dynOnTouchEntity = function(e: Entity): Void {
+                var ad = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
                 if (ad.isSuccess()) {
-                    e.bump(cast(inf1.props.bump, Float) * (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)), 0.0, null);
+                    e.bump(cast(inf.props.bump, Float) * (e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)), 0.0, null);
                 }
             };
-            atk2.canUse = () -> this.isAwake;
+            atk.canUse = () -> this.isAwake;
         }
         {
-            var inf2: Rows.MobSkillRow = super.getOldSkillInfos("scream");
-            var atk1: OldSkill = super.createOldSkill("scream", null);
-            atk1.setTimers(this.chargescreamS, inf2.coolDown, inf2.lockAiAfter);
-            atk1.dynOnChargeStart = () -> {};
-            atk1.dynOnAttackAnim = () -> {};
-            atk1.dynOnCharging = function(r: Float) {
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("scream");
+            var atk: OldSkill = super.createOldSkill("scream", null);
+            atk.setTimers(this.chargescreamS, inf.coolDown, inf.lockAiAfter);
+            atk.dynOnChargeStart = () -> {};
+            atk.dynOnAttackAnim = () -> {};
+            atk.dynOnCharging = function(r: Float) {
             this._level.fx.chargeCircle((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 72.0 * (1.0 - r), r, null);
             this._level.fx.chargeCaster(this, r, 16762368);
         };
-            atk1.dynOnChargeComplete = function() {
+            atk.dynOnChargeComplete = function() {
             var cdInst: tool.Cooldown.ToolCdInst;
             var lifeRatio: Float = this.getLifeRatio();
             this.setElite(false);
@@ -328,21 +328,21 @@ class Screamer extends en.Mob {
                 }
             }
         };
-            atk1.dynOnInterrupt = (this_) -> {
+            atk.dynOnInterrupt = (r) -> {
             var this2: en.mob.Screamer = this;
             this2.chargescreamS *= 0.75;
-            atk1.setTimers(this.chargescreamS, inf2.coolDown, inf2.lockAiAfter);
-            atk1.startCooldown(null);
+            atk.setTimers(this.chargescreamS, inf.coolDown, inf.lockAiAfter);
+            atk.startCooldown(null);
             return;
         };
         }
         {
-            var inf3: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
-            var atk11: OldSkill = super.createOldSkill("teleport", null);
-            atk11.setTimers(inf3.charge, inf3.coolDown, inf3.lockAiAfter);
-            atk11.dynOnChargeStart = function(): Void { atk11.playChargeSfx(null, null); };
-            atk11.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
-            atk11.dynOnChargeComplete = () -> {
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+            var atk: OldSkill = super.createOldSkill("teleport", null);
+            atk.setTimers(inf.charge, inf.coolDown, inf.lockAiAfter);
+            atk.dynOnChargeStart = function(): Void { atk.playChargeSfx(null, null); };
+            atk.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16745984); };
+            atk.dynOnChargeComplete = () -> {
             var dir: Int;
             var cdInst: tool.Cooldown.ToolCdInst;
             this._level.fx.entityTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast(this.tcx, Int) + 0.5) * 24.0, (cast(this.tcy, Int) + 0.5) * 24.0, 16737792);
@@ -363,7 +363,7 @@ class Screamer extends en.Mob {
             }
             @:bypassAccessor this.dir = dir2;
             this.setPosCase(cast(this.tcx, Int), cast(this.tcy, Int), null, null);
-            atk11.playReleaseSfx(null, null);
+            atk.playReleaseSfx(null, null);
             this.tcx = this.tcy = null;
             var this3: en.mob.Screamer = this;
             this3.tpCounter--;
@@ -382,8 +382,8 @@ class Screamer extends en.Mob {
     public function getDisabledSword(): en.mob.ScreamerSword {
         var s: en.mob.ScreamerSword;
         var s: en.mob.ScreamerSword;
-        for (s_it in this.swords) {
-            s = s_it;
+        for (s2 in this.swords) {
+            s = s2;
             if (!s.isActivated) {
                 return s;
             }

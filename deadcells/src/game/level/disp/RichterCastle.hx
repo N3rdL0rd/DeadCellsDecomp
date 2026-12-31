@@ -41,13 +41,13 @@ class RichterCastle extends DookuCastle {
         if (decoGrid4 & 16384 != 0) {
             return;
         }
-        var px1: Int = Std.int(px);
-        var py1: Int = Std.int(py);
-        (new en.VaniaTorch(this.level, px1, py1, customId)).init();
+        var px2: Int = Std.int(px);
+        var py2: Int = Std.int(py);
+        (new en.VaniaTorch(this.level, px2, py2, customId)).init();
         var lmap4: LevelMap = this.lmap;
         var wallUsed: DecoFlag = DecoFlag.WallUsed;
-        var n5: Int = Std.int(px1 / 24) - 1;
-        var n6: Int = Std.int(py1 / 24) - 3;
+        var n5: Int = Std.int(px2 / 24) - 1;
+        var n6: Int = Std.int(py2 / 24) - 3;
         var ctlLimitvar26 = 5;
         for (i in 0...ctlLimitvar26) {
             var ctlLimitvar29 = 3;
@@ -64,8 +64,8 @@ class RichterCastle extends DookuCastle {
         }
         var lmap5: LevelMap = this.lmap;
         var noDeco: DecoFlag = DecoFlag.NoDeco;
-        var n9: Int = Std.int(px1 / 24) - 1;
-        var n10: Int = Std.int(py1 / 24) - 3;
+        var n9: Int = Std.int(px2 / 24) - 1;
+        var n10: Int = Std.int(py2 / 24) - 3;
         var ctlLimitvar113 = 5;
         for (i3 in 0...ctlLimitvar113) {
             var ctlLimitvar116 = 3;
@@ -80,7 +80,7 @@ class RichterCastle extends DookuCastle {
                 decoGrid3[n11] = ctlCell2032 | n12;
             }
         }
-        this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), px1, py1, 0.1);
+        this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), px2, py2, 0.1);
     }
 
     public override function renderCustomDeco(r: Room): Void {
@@ -88,8 +88,8 @@ class RichterCastle extends DookuCastle {
         var m: Marker = null;
         var mcx: Int;
         var mcy: Int;
-        for (m_it in r.getMarkersOfType("CustomDeco")) {
-            m = m_it;
+        for (m2 in r.getMarkersOfType("CustomDeco")) {
+            m = m2;
             mcx = r.x + m.cx;
             mcy = r.y + m.cy;
             if (StringTools.startsWith(m.customId, "torch")) {

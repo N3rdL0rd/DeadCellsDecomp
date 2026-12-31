@@ -216,20 +216,20 @@ class MIChallengeRoom extends Entity {
             }
             if (this.retryCount > 2) {
                 this.hero.spr.get_anim().stopWithStateAnims();
-                var gc1: GameCinematic;
-                gc1 = new GameCinematic();
-                gc1.cm.__beginNewQueue();
-                gc1.cm.__add(function() {}, 1000, null);
-                gc1.cm.__add(function() {
+                var gc: GameCinematic;
+                gc = new GameCinematic();
+                gc.cm.__beginNewQueue();
+                gc.cm.__add(function() {}, 1000, null);
+                gc.cm.__add(function() {
                     var arg0Hero: en.Hero = this.hero;
                     if (arg0Hero.onDirChange != null && arg0Hero.dir != 1) {
                         arg0Hero.onDirChange(1);
                     }
                     @:bypassAccessor arg0Hero.dir = 1;
                 }, 0, null);
-                gc1.cm.__add(function() { this.hero.spr.get_anim().play("fuckOff", null, null).stopOnLastFrame(); }, 0, null);
-                gc1.cm.__add(function() {}, 1500, null);
-                gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
+                gc.cm.__add(function() { this.hero.spr.get_anim().play("fuckOff", null, null).stopOnLastFrame(); }, 0, null);
+                gc.cm.__add(function() {}, 1500, null);
+                gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
             }
         }
         this.hero.setPauseInfection(false);

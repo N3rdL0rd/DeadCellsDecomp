@@ -98,7 +98,7 @@ class Spiker extends en.Mob {
         var inf: Rows.MobSkillRow = super.getOldSkillInfos("spikes");
         var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
         atk.addSurroundingCircle(inf.radius);
-        atk.canUseOn = (this_) -> {
+        atk.canUseOn = (e) -> {
         var value: Float;
         var this2: Float;
         var eFrame2: Bool;
@@ -116,16 +116,16 @@ class Spiker extends en.Mob {
         var diffLayer: Int = this.diffLayer;
         var flag: Bool;
         if (diffLayer >= 1) {
-            if (this_ == null) {
+            if (e == null) {
                 value = 99999.0;
             } else {
                 var value3: Float;
-                if (this_ == null) {
+                if (e == null) {
                     value3 = 99999.0;
                 } else {
                     var rpHalf = 0.020833333333333332;
-                    this2 = this.cx + this.xr - (this_.cx + this_.xr);
-                    var value4: Float = this.cy + this.yr - rpHalf * this.hei - (this_.cy + this_.yr - rpHalf * this_.hei);
+                    this2 = this.cx + this.xr - (e.cx + e.xr);
+                    var value4: Float = this.cy + this.yr - rpHalf * this.hei - (e.cy + e.yr - rpHalf * e.hei);
                     value3 = this2 * this2 + value4 * value4;
                 }
                 value = Math.sqrt(value3);
@@ -156,25 +156,25 @@ class Spiker extends en.Mob {
                 var tr0_rtLimit0:Null<Int> = null;
                 var tr0_rtOwner0:Entity = this;
                 var tr0_var13: Bool;
-                if (Std.is(this_, en.inter.Door) || Std.is(this_, en.active.EtheralDoorSocle)) {
+                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     if (this._level == null) {
                         tr0_var9 = null;
                     } else {
                         tr0_var9 = this._level.map;
                     }
-                    var tr0_eCx: Int = this_.cx;
-                    var tr0_eCy: Int = this_.cy;
+                    var tr0_eCx: Int = e.cx;
+                    var tr0_eCy: Int = e.cy;
                     tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                 } else {
                     tr0_var13 = false;
                 }
                 if (tr0_var13) {
-                    tr0_var361_2 = this.sightCheckCase(this_.cx - 1, this_.cy, (null : Null<Int>)) || this.sightCheckCase(this_.cx + 1, this_.cy, (null : Null<Int>));
+                    tr0_var361_2 = this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    var tr0_var115: Int = Std.int((this_.cx + this_.xr) * 24.0 / 24.0);
-                    var tr0_var126: Int = Std.int(((this_.cy + this_.yr) * 24.0 - this_.hei * 0.5) / 24.0);
+                    var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (tr0_rtLimit0 != null) {
                         var tr0_var127: Int = tr0_var95;
                         var tr0_var29: Int = tr0_var106;
@@ -526,7 +526,7 @@ class Spiker extends en.Mob {
         if (flag) {
             return false;
         }
-        if (this_.distToGroundCase() > 3.0) {
+        if (e.distToGroundCase() > 3.0) {
             return false;
         }
         var levelMap: LevelMap;
@@ -535,14 +535,14 @@ class Spiker extends en.Mob {
         } else {
             levelMap = this._level.map;
         }
-        var this_Cx: Int = this_.cx;
+        var this_Cx: Int = e.cx;
         var levelMap2: LevelMap;
         if (this._level == null) {
             levelMap2 = null;
         } else {
             levelMap2 = this._level.map;
         }
-        var groundY: Int = levelMap2.getGroundY(this_.cx, this_.cy);
+        var groundY: Int = levelMap2.getGroundY(e.cx, e.cy);
         var pf: Platform = levelMap.platformGrid[this_Cx + groundY * levelMap.wid];
         if (pf == null) {
             return false;
@@ -799,17 +799,17 @@ class Spiker extends en.Mob {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         a.addTag(7);
         a.addTag(9);
-        var e1: tool.Team.TeamIterator;
+        var e: tool.Team.TeamIterator;
         if (this._team == null) {
-            e1 = null;
+            e = null;
         } else {
             var team: tool.Team = this._team;
-            e1 = team.opponentsIterator.reset(team);
+            e = team.opponentsIterator.reset(team);
         }
-        while (e1.hasNext()) {
-            var e2: Entity = e1.next();
-            if (e2.cx >= this.left && e2.cx <= this.right && (e2.cy == this.tcy || e2.cy == this.tcy - 1 && e2.yr >= 0.33)) {
-                tool.atk.AttackUtils.hit(a, e2);
+        while (e.hasNext()) {
+            var e: Entity = e.next();
+            if (e.cx >= this.left && e.cx <= this.right && (e.cy == this.tcy || e.cy == this.tcy - 1 && e.yr >= 0.33)) {
+                tool.atk.AttackUtils.hit(a, e);
             }
         }
         atk.playReleaseSfx(null, null);

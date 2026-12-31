@@ -585,19 +585,19 @@ class MedusaHeadBullet extends en.Bullet {
     }
 
     public function tweenDisappear(): Void {
-        var vec: h3d.Vector = new h3d.Vector(1.0, 1.0, 1.0, 1.0);
+        var vec3: h3d.Vector = new h3d.Vector(1.0, 1.0, 1.0, 1.0);
         this.spr.blendMode = h2d.BlendMode.Add;
         var tween = this.tw.create_(
-            function(): Dynamic { return vec.w; },
-            function(value: Dynamic): Void { vec.w = cast(value, Float); },
+            function(): Dynamic { return vec3.w; },
+            function(value: Dynamic): Void { vec3.w = cast(value, Float); },
             null, 0.0, null, this.DEATH_FX_DISAPPEAR_TWEEN_DURATION * 1000.0
         );
         tween.onUpdate = () -> {
             if (this.outlineShader != null) {
-                this.outlineShader.color.w = vec.w;
+                this.outlineShader.color.w = vec3.w;
             }
         };
-        this.spr.color = vec;
+        this.spr.color = vec3;
     }
 
     public function tryToResetWeapon(): Void {

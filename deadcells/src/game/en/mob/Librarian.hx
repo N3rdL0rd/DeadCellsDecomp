@@ -95,7 +95,7 @@ class Librarian extends en.Mob {
         this2.curLaser--;
         return;
     };
-        this.laserBeamSkill.dynOnCharging = (this_) -> {
+        this.laserBeamSkill.dynOnCharging = (r) -> {
         var framesToSec: Float;
         var flag: Bool;
         var flag2: Bool;
@@ -180,7 +180,7 @@ class Librarian extends en.Mob {
         this.spr.get_anim().play("atk", null, null);
         this._level.fx.attachToEntity(p, this, null, null);
     };
-        this.laserBeamSkill.dynOnExecute = (this_) -> {
+        this.laserBeamSkill.dynOnExecute = (r) -> {
         var cdInst: tool.Cooldown.ToolCdInst;
         var o: tool.Team.TeamIterator;
 
@@ -243,11 +243,11 @@ class Librarian extends en.Mob {
             o = team.opponentsIterator.reset(team);
         }
         while (o.hasNext()) {
-            var o1 = o.next();
+            var o = o.next();
             var laserBeamArea2: tool.Area = this.laserBeamArea;
             var flag3: Bool;
-            if (o1.life <= 0 || o1.destroyed) { flag3 = false; } else {
-                if (o1.useRectHitbox) {
+            if (o.life <= 0 || o.destroyed) { flag3 = false; } else {
+                if (o.useRectHitbox) {
                     if (laserBeamArea2.isCircle) {
                         if (laserBeamArea2.relativeTo == null) {
                             value6 = laserBeamArea2.x;
@@ -256,14 +256,14 @@ class Librarian extends en.Mob {
                             value6 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value6 >= (o1.cx + o1.xr) * 24.0 - o1.radius - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value6 >= (o.cx + o.xr) * 24.0 - o.radius - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             if (laserBeamArea2.relativeTo == null) {
                                 value7 = laserBeamArea2.x;
                             } else {
                                 relativeTo3 = laserBeamArea2.relativeTo;
                                 value7 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                             }
-                            flag4 = value7 < (o1.cx + o1.xr) * 24.0 + o1.radius + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag4 = value7 < (o.cx + o.xr) * 24.0 + o.radius + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag4 = false;
                         }
@@ -280,7 +280,7 @@ class Librarian extends en.Mob {
                                     value8 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            flag5 = value8 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag5 = value8 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag5 = false;
                         }
@@ -296,7 +296,7 @@ class Librarian extends en.Mob {
                                     value9 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            flag3 = value9 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value9 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -308,14 +308,14 @@ class Librarian extends en.Mob {
                             value10 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if (value10 >= (o1.cx + o1.xr) * 24.0 - o1.radius - laserBeamArea2.widPx * 0.5) {
+                        if (value10 >= (o.cx + o.xr) * 24.0 - o.radius - laserBeamArea2.widPx * 0.5) {
                             if (laserBeamArea2.relativeTo == null) {
                                 value11 = laserBeamArea2.x;
                             } else {
                                 relativeTo9 = laserBeamArea2.relativeTo;
                                 value11 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                             }
-                            flag6 = value11 < (o1.cx + o1.xr) * 24.0 + o1.radius + laserBeamArea2.widPx * 0.5;
+                            flag6 = value11 < (o.cx + o.xr) * 24.0 + o.radius + laserBeamArea2.widPx * 0.5;
                         } else {
                             flag6 = false;
                         }
@@ -332,7 +332,7 @@ class Librarian extends en.Mob {
                                     value12 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            flag7 = value12 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - laserBeamArea2.heiPx * 0.5;
+                            flag7 = value12 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - laserBeamArea2.heiPx * 0.5;
                         } else {
                             flag7 = false;
                         }
@@ -348,7 +348,7 @@ class Librarian extends en.Mob {
                                     value13 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            flag3 = value13 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + laserBeamArea2.heiPx * 0.5;
+                            flag3 = value13 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + laserBeamArea2.heiPx * 0.5;
                         } else {
                             flag3 = false;
                         }
@@ -372,9 +372,9 @@ class Librarian extends en.Mob {
                                 value15 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + laserBeamArea2.y;
                             }
                         }
-                        var value20 = (o1.cx + o1.xr) * 24.0;
-                        var value21 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                        flag3 = (value14 - value20) * (value14 - value20) + (value15 - value21) * (value15 - value21) <= (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                        var value20 = (o.cx + o.xr) * 24.0;
+                        var value21 = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                        flag3 = (value14 - value20) * (value14 - value20) + (value15 - value21) * (value15 - value21) <= (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (laserBeamArea2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                     } else {
                         if (laserBeamArea2.relativeTo == null) {
                             value16 = laserBeamArea2.x;
@@ -383,14 +383,14 @@ class Librarian extends en.Mob {
                             value16 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                         }
                         var flag8: Bool;
-                        if ((o1.cx + o1.xr) * 24.0 >= value16 - laserBeamArea2.widPx * 0.5 - o1.radius * 0.75) {
+                        if ((o.cx + o.xr) * 24.0 >= value16 - laserBeamArea2.widPx * 0.5 - o.radius * 0.75) {
                             if (laserBeamArea2.relativeTo == null) {
                                 value17 = laserBeamArea2.x;
                             } else {
                                 relativeTo18 = laserBeamArea2.relativeTo;
                                 value17 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + laserBeamArea2.x * laserBeamArea2.relativeTo.dir;
                             }
-                            flag8 = (o1.cx + o1.xr) * 24.0 < value17 + laserBeamArea2.widPx * 0.5 + o1.radius * 0.75;
+                            flag8 = (o.cx + o.xr) * 24.0 < value17 + laserBeamArea2.widPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag8 = false;
                         }
@@ -407,7 +407,7 @@ class Librarian extends en.Mob {
                                     value18 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            flag9 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= value18 - laserBeamArea2.heiPx * 0.5 - o1.radius * 0.75;
+                            flag9 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value18 - laserBeamArea2.heiPx * 0.5 - o.radius * 0.75;
                         } else {
                             flag9 = false;
                         }
@@ -423,7 +423,7 @@ class Librarian extends en.Mob {
                                     value19 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + laserBeamArea2.y;
                                 }
                             }
-                            flag3 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < value19 + laserBeamArea2.heiPx * 0.5 + o1.radius * 0.75;
+                            flag3 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value19 + laserBeamArea2.heiPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -434,10 +434,10 @@ class Librarian extends en.Mob {
                 var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                 ad.addTag(14);
                 ad.addTag(7);
-                tool.atk.AttackUtils.hit(ad, o1);
+                tool.atk.AttackUtils.hit(ad, o);
                 if (ad.isSuccess()) {
-                    o1.bumpAwayFrom(this, null, null);
-                    o1.setAffectS(8, 0.5);
+                    o.bumpAwayFrom(this, null, null);
+                    o.setAffectS(8, 0.5);
                 }
             }
         }

@@ -62,13 +62,13 @@ class ShopMimicManager extends Entity {
                 e.destroy();
             }
         }
-        for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32699) : Array<en.inter.ShopReroll>)) {
+        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32699) : Array<en.inter.ShopReroll>)) {
             var roomAt3: Room;
-            if (e1._level == null) {
+            if (e._level == null) {
                 roomAt3 = null;
             } else {
-                var levelMap3: LevelMap = (e1._level == null ? null : e1._level.map);
-                roomAt3 = levelMap3.getRoomAt(e1.cx, e1.cy);
+                var levelMap3: LevelMap = (e._level == null ? null : e._level.map);
+                roomAt3 = levelMap3.getRoomAt(e.cx, e.cy);
             }
             var roomAt4: Room;
             if (this._level == null) {
@@ -78,17 +78,17 @@ class ShopMimicManager extends Entity {
                 roomAt4 = levelMap4.getRoomAt(this.cx, this.cy);
             }
             if (roomAt3 == roomAt4) {
-                e1.destroyWithFx();
+                e.destroyWithFx();
             }
         }
         var t: Float = 0.6 + 0.6 / 60.0;
-        for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43886) : Array<en.inter.Merchant>)) {
+        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43886) : Array<en.inter.Merchant>)) {
             var roomAt5: Room;
-            if (e2._level == null) {
+            if (e._level == null) {
                 roomAt5 = null;
             } else {
-                var levelMap5: LevelMap = (e2._level == null ? null : e2._level.map);
-                roomAt5 = levelMap5.getRoomAt(e2.cx, e2.cy);
+                var levelMap5: LevelMap = (e._level == null ? null : e._level.map);
+                roomAt5 = levelMap5.getRoomAt(e.cx, e.cy);
             }
             var roomAt6: Room;
             if (this._level == null) {
@@ -100,15 +100,15 @@ class ShopMimicManager extends Entity {
             if (roomAt5 == roomAt6) {
                 var audioRecv = this._level.lAudio;
                 var loader: hxd.res.Loader = hxd.Res.get_loader();
-                audioRecv.playEventAt((cast loader.loadCache("sfx/enm/enm_shopmimic_transform.wav", hxd.res.Sound) : hxd.res.Sound), (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, null, null, null);
+                audioRecv.playEventAt((cast loader.loadCache("sfx/enm/enm_shopmimic_transform.wav", hxd.res.Sound) : hxd.res.Sound), (e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5, null, null, null);
                 var e2Cd: tool.Cooldown;
-                e2Cd = e2.cd;
-                e2Cd._setF(616562688, 99999.0 * e2.cd.baseFps, false);
-                this._level.fx.attackAnnounceFree(e2.cx * 24, e2.cy * 24, null);
-                this._level.fx.dispShockWave(e2.cx * 24, e2.cy * 24, 36.0, cast 1, 0.15);
+                e2Cd = e.cd;
+                e2Cd._setF(616562688, 99999.0 * e.cd.baseFps, false);
+                this._level.fx.attackAnnounceFree(e.cx * 24, e.cy * 24, null);
+                this._level.fx.dispShockWave(e.cx * 24, e.cy * 24, 36.0, cast 1, 0.15);
                 this.delayer.addS(null, () -> {
-        this.initMob(e2.cx, e2.cy);
-        e2.destroy();
+        this.initMob(e.cx, e.cy);
+        e.destroy();
         return;
     }, t);
             }

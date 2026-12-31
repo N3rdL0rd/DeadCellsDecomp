@@ -409,7 +409,7 @@ class Blowgunner extends en.Mob {
             this.shoot.playChargeSfx(null, null);
             announced = false;
         };
-        this.shoot.dynOnCharging = function(rtLiftedArg: Float): Void {
+        this.shoot.dynOnCharging = function(r: Float): Void {
             var announced2: Bool = announced;
             if (!announced2) {
                 var aTarget2: Entity = this.aTarget;
@@ -1411,15 +1411,15 @@ class Blowgunner extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var flag: Bool;
-            if (e1.canBeHitBy(this)) {
+            if (e.canBeHitBy(this)) {
                 var value6: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value6 = 99999.0;
                 } else {
                     var value7: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value7 = 99999.0;
                     } else {
                         var cx2: Int;
@@ -1431,13 +1431,13 @@ class Blowgunner extends en.Mob {
                         var value8: Float;
                         value8 = cx3 + this.xr;
                         var e1Cx: Int;
-                        e1Cx = e1.cx;
+                        e1Cx = e.cx;
                         var e1Cx2: Float;
-                        e1Cx2 = e1.cx;
+                        e1Cx2 = e.cx;
                         var e1Xr: Float;
-                        e1Xr = e1.xr;
+                        e1Xr = e.xr;
                         var value9: Float;
-                        value9 = value8 - (e1Cx2 + e1.xr);
+                        value9 = value8 - (e1Cx2 + e.xr);
                         var cy2: Int;
                         cy2 = this.cy;
                         var cy3: Float;
@@ -1451,17 +1451,17 @@ class Blowgunner extends en.Mob {
                         var value11: Float;
                         value11 = value10 - 0.020833333333333332 * this.hei;
                         var e1Cy: Int;
-                        e1Cy = e1.cy;
+                        e1Cy = e.cy;
                         var e1Cy2: Float;
-                        e1Cy2 = e1.cy;
+                        e1Cy2 = e.cy;
                         var e1Yr: Float;
-                        e1Yr = e1.yr;
+                        e1Yr = e.yr;
                         var value12: Float;
-                        value12 = e1Cy2 + e1.yr;
+                        value12 = e1Cy2 + e.yr;
                         var e1Hei: Float;
-                        e1Hei = e1.hei;
+                        e1Hei = e.hei;
                         var value13: Float;
-                        value13 = value11 - (value12 - 0.020833333333333332 * e1.hei);
+                        value13 = value11 - (value12 - 0.020833333333333332 * e.hei);
                         value7 = value9 * value9 + value13 * value13;
                     }
                     value6 = Math.sqrt(value7);
@@ -1473,14 +1473,14 @@ class Blowgunner extends en.Mob {
             var flag2: Bool;
             if (flag) {
                 var flag3: Bool;
-                if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag3 = false;
                 } else {
                     var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                     var e1Cx3: Int;
-                    e1Cx3 = e1.cx;
+                    e1Cx3 = e.cx;
                     var e1Cy3: Int;
-                    e1Cy3 = e1.cy;
+                    e1Cy3 = e.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei) {
                         var wid2: Int;
                         wid2 = levelMap.wid;
@@ -1491,12 +1491,12 @@ class Blowgunner extends en.Mob {
                 }
                 if (flag3) {
                     var e1Cx4: Int;
-                    e1Cx4 = e1.cx;
+                    e1Cx4 = e.cx;
                     var n2: Int;
-                    n2 = e1.cx - 1;
+                    n2 = e.cx - 1;
                     var e1Cy4: Int;
-                    e1Cy4 = e1.cy;
-                    flag2 = super.sightCheckCase(n2, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    e1Cy4 = e.cy;
+                    flag2 = super.sightCheckCase(n2, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx4: Int;
                     cx4 = this.cx;
@@ -1519,25 +1519,25 @@ class Blowgunner extends en.Mob {
                     var n4: Int;
                     n4 = Std.int((value14 - this.hei * 0.5) / 24.0);
                     var e1Cx5: Int;
-                    e1Cx5 = e1.cx;
+                    e1Cx5 = e.cx;
                     var e1Cx6: Float;
-                    e1Cx6 = e1.cx;
+                    e1Cx6 = e.cx;
                     var e1Xr2: Float;
-                    e1Xr2 = e1.xr;
+                    e1Xr2 = e.xr;
                     var n5: Int;
-                    n5 = Std.int((e1Cx6 + e1.xr) * 24.0 / 24.0);
+                    n5 = Std.int((e1Cx6 + e.xr) * 24.0 / 24.0);
                     var e1Cy5: Int;
-                    e1Cy5 = e1.cy;
+                    e1Cy5 = e.cy;
                     var e1Cy6: Float;
-                    e1Cy6 = e1.cy;
+                    e1Cy6 = e.cy;
                     var e1Yr2: Float;
-                    e1Yr2 = e1.yr;
+                    e1Yr2 = e.yr;
                     var value15: Float;
-                    value15 = (e1Cy6 + e1.yr) * 24.0;
+                    value15 = (e1Cy6 + e.yr) * 24.0;
                     var e1Hei2: Float;
-                    e1Hei2 = e1.hei;
+                    e1Hei2 = e.hei;
                     var n6: Int;
-                    n6 = Std.int((value15 - e1.hei * 0.5) / 24.0);
+                    n6 = Std.int((value15 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n7: Int;
                         n7 = n3;
@@ -2043,7 +2043,7 @@ class Blowgunner extends en.Mob {
                 flag2 = false;
             }
             if (flag2) {
-                if (e1.affects[3].length <= 0) {
+                if (e.affects[3].length <= 0) {
                     var teleJumpInf: Rows.MobSkillRow;
                     teleJumpInf = this.teleJumpInf;
                     var teleJumpInfProps: Rows.MobSkillRowProps;
@@ -2052,9 +2052,9 @@ class Blowgunner extends en.Mob {
                     bump2 = teleJumpInfProps.bump;
                     var bump3: Float;
                     bump3 = cast(teleJumpInfProps.bump, Float);
-                    var cx: Int = e1.cx;
+                    var cx: Int = e.cx;
                     var dir: Int;
-                    if (e1 == null) {
+                    if (e == null) {
                         dir = this.dir;
                     } else {
                         var cx6: Int;
@@ -2066,18 +2066,18 @@ class Blowgunner extends en.Mob {
                         var value16: Float;
                         value16 = cx7 + this.xr;
                         var e1Cx7: Int;
-                        e1Cx7 = e1.cx;
+                        e1Cx7 = e.cx;
                         var e1Cx8: Float;
-                        e1Cx8 = e1.cx;
+                        e1Cx8 = e.cx;
                         var e1Xr3: Float;
-                        e1Xr3 = e1.xr;
-                        if ((e1Cx8 + e1.xr) * 24.0 < value16 * 24.0) {
+                        e1Xr3 = e.xr;
+                        if ((e1Cx8 + e.xr) * 24.0 < value16 * 24.0) {
                             dir = -1;
                         } else {
                             dir = 1;
                         }
                     }
-                    e1.bump(bump3 * dir, -0.1, null);
+                    e.bump(bump3 * dir, -0.1, null);
                 }
             }
         }

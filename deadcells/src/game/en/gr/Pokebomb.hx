@@ -107,11 +107,11 @@ class Pokebomb extends en.gr.GrenadeSkill {
         th.filterBySight(null, (null : Null<Int>));
         th.filterByGrenadeDistance(cast(range, Float), null);
         th.canBeElite(cast 10000);
-        var t1: Entity = th.getBest();
-        if (t1 == null) {
+        var t: Entity = th.getBest();
+        if (t == null) {
             this.dropItem(this.item);
         } else {
-            var t: en.Mob = (cast t1 : en.Mob);
+            var t: en.Mob = (cast t : en.Mob);
             if (!t.elite) {
                 if (t._infos == null) {
                     t._infos = Data.mob.byId.get(t.type);

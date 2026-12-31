@@ -40,15 +40,15 @@ class ParallaxBatch extends HSpriteBatch {
             return;
         }
         var l: ParallaxLayer = null;
-        for (l_it in this.layers) {
-            l = l_it;
+        for (l2 in this.layers) {
+            l = l2;
             l.update();
         }
         this.first = null;
         this.last = null;
         var l: ParallaxLayer = null;
-        for (l_it in this.layers) {
-            l = l_it;
+        for (l2 in this.layers) {
+            l = l2;
             if (l.first == null) {
                 continue;
             }
@@ -339,7 +339,7 @@ class ParallaxLayer {
             var ePx: Float = e.px0;
             var x0: Float = e.px0 + pvx;
             var y1: Float = e.py;
-            var ePy: Float = e.py0;
+            var y12: Float = e.py0;
             var y0: Float = e.py0 + pvy;
             e.x = Math.round(x0 + sx * (x1 - x0) + ox);
             e.y = Math.round(y0 + sy * (y1 - y0) + oy);

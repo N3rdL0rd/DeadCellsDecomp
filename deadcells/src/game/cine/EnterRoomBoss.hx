@@ -80,25 +80,25 @@ class EnterRoomBoss extends GameCinematic {
         }, null, 1.3, null, 300.0).update(viewport.updateSizes);
     }, 0, null);
             if (skipCine) {
-                for (e2 in bossDoors) {
+                for (e in bossDoors) {
                     this.cm.__add(function(): Void {
-        e2.closeAndLock(function(): Void {
+        e.closeAndLock(function(): Void {
         });
     }, 0, null);
                 }
-                for (e1 in forceFields) {
+                for (e in forceFields) {
                     this.cm.__add(function(): Void {
-        e1.close(null);
+        e.close(null);
     }, 0, null);
                 }
             } else {
                 if (bossDoors.length > 0) {
-                    for (bossDoor in bossDoors) {
+                    for (e in bossDoors) {
                         this.cm.__add(function(): Void {
-        bossDoor.closeAndLock(function() {
-        if (bossDoor.isMain) {
+        e.closeAndLock(function() {
+        if (e.isMain) {
             pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-            hero.lookAt(bossDoor);
+            hero.lookAt(e);
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
         }
     });
@@ -134,9 +134,9 @@ class EnterRoomBoss extends GameCinematic {
                 }
                 this.cm.__add(function(): Void {
         }, 2000, null);
-                for (forceField in forceFields) {
+                for (e in forceFields) {
                     this.cm.__add(function(): Void {
-        forceField.close(null);
+        e.close(null);
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {

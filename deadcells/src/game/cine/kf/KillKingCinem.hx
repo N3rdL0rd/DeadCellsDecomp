@@ -497,11 +497,11 @@ class KillKingCinem extends KeyframesCinematic {
         p.dx = (0.1 + Math.random() * 0.30000000000000004) * (0.3 + 0.7 * z);
         p.dy = (0.06 + Math.random() * 0.24) * (0.3 + 0.7 * z);
         p.set_lifeS(1.0 + Math.random() * 2.0);
-        var rtParticleValue50: Int = 300;
-        var rtParticleValue51: Float = Math.random() * 0.9;
+        var padding2: Int = 300;
+        var z2: Float = Math.random() * 0.9;
         var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
         var fxParallaxDust: tool.FxTileCache.FxTile = assetsFxTile2._fxParallaxDust[Std.random(assetsFxTile2._fxParallaxDust.length)];
-        var value10: Float = -rtParticleValue50;
+        var value10: Float = -padding2;
         var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var value11: Float = customStageWidth2 / this.fxSbAdd.scaleX;
         var n7: Int;
@@ -516,9 +516,9 @@ class KillKingCinem extends KeyframesCinematic {
                 n7 = 0;
             }
         }
-        var value12: Float = (n7 : Float) + rtParticleValue50;
+        var value12: Float = (n7 : Float) + padding2;
         var value13: Float = value10 + Math.random() * (value12 - value10);
-        var value14: Float = -rtParticleValue50;
+        var value14: Float = -padding2;
         var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var value15: Float = customStageHeight2 / this.fxSbAdd.scaleY;
         var n10: Int;
@@ -533,32 +533,32 @@ class KillKingCinem extends KeyframesCinematic {
                 n10 = 0;
             }
         }
-        var value16: Float = (n10 : Float) + rtParticleValue50;
+        var value16: Float = (n10 : Float) + padding2;
         var value17: Float = value14 + Math.random() * (value16 - value14);
-        var rtParticleValue88: HParticle = this.fxPool.alloc(this.fxSbAdd, fxParallaxDust, value13, value17, (null : { var __alloc: Int; }), null);
+        var p2: HParticle = this.fxPool.alloc(this.fxSbAdd, fxParallaxDust, value13, value17, (null : { var __alloc: Int; }), null);
         var ratio2: Float = 1.0;
         var rBase2: Float = cast(16777215, UInt) >>> 16;
         var rMix2: Float = rBase2 + (((c >>> 16 : UInt) : Float) - rBase2) * ratio2;
-        rtParticleValue88.r = Std.int((rMix2 > 0.0 ? rMix2 + 0.5 : (rMix2 < 0.0 ? rMix2 - 0.5 : 0.0))) / 255.0;
+        p2.r = Std.int((rMix2 > 0.0 ? rMix2 + 0.5 : (rMix2 < 0.0 ? rMix2 - 0.5 : 0.0))) / 255.0;
         var gBase2: Float = ((cast(16777215, Int) >>> 8 & 255) : UInt);
         var gMix2: Float = gBase2 + ((((c >>> 8 & 255) : UInt) : Float) - gBase2) * ratio2;
-        rtParticleValue88.g = Std.int((gMix2 > 0.0 ? gMix2 + 0.5 : (gMix2 < 0.0 ? gMix2 - 0.5 : 0.0))) / 255.0;
+        p2.g = Std.int((gMix2 > 0.0 ? gMix2 + 0.5 : (gMix2 < 0.0 ? gMix2 - 0.5 : 0.0))) / 255.0;
         var bBase2: Float = ((cast(16777215, Int) & 255) : UInt);
         var bMix2: Float = bBase2 + ((((c & 255) : UInt) : Float) - bBase2) * ratio2;
-        rtParticleValue88.b = Std.int((bMix2 > 0.0 ? bMix2 + 0.5 : (bMix2 < 0.0 ? bMix2 - 0.5 : 0.0))) / 255.0;
-        rtParticleValue88.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - rtParticleValue51)) * a, 0.0, 1.0);
-        var value18: Float = 0.4 + rtParticleValue51 * (0.2 + Math.random() * 0.2);
+        p2.b = Std.int((bMix2 > 0.0 ? bMix2 + 0.5 : (bMix2 < 0.0 ? bMix2 - 0.5 : 0.0))) / 255.0;
+        p2.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - z2)) * a, 0.0, 1.0);
+        var value18: Float = 0.4 + z2 * (0.2 + Math.random() * 0.2);
         var scale3: Float = cast(scale, Float);
-        rtParticleValue88.scaleX = rtParticleValue88.scaleY = value18 * scale3;
-        rtParticleValue88.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
-        rtParticleValue88.dx = 0.7 + 3.0 * (0.1 + Math.random() * 0.30000000000000004) * (0.3 + 0.7 * rtParticleValue51);
-        rtParticleValue88.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * rtParticleValue51);
-        rtParticleValue88.set_lifeS(1.0 + Math.random() * 2.0);
-        var rtParticleValue98: Int = 300;
-        var rtParticleValue99: Float = Math.random() * 0.9;
+        p2.scaleX = p2.scaleY = value18 * scale3;
+        p2.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
+        p2.dx = 0.7 + 3.0 * (0.1 + Math.random() * 0.30000000000000004) * (0.3 + 0.7 * z2);
+        p2.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * z2);
+        p2.set_lifeS(1.0 + Math.random() * 2.0);
+        var padding3: Int = 300;
+        var z3: Float = Math.random() * 0.9;
         var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
         var fxParallaxDust2: tool.FxTileCache.FxTile = assetsFxTile3._fxParallaxDust[Std.random(assetsFxTile3._fxParallaxDust.length)];
-        var value19: Float = -rtParticleValue98;
+        var value19: Float = -padding3;
         var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
         var value20: Float = customStageWidth3 / this.fxSbAdd.scaleX;
         var n13: Int;
@@ -573,9 +573,9 @@ class KillKingCinem extends KeyframesCinematic {
                 n13 = 0;
             }
         }
-        var value21: Float = (n13 : Float) + rtParticleValue98;
+        var value21: Float = (n13 : Float) + padding3;
         var value22: Float = value19 + Math.random() * (value21 - value19);
-        var value23: Float = -rtParticleValue98;
+        var value23: Float = -padding3;
         var customStageHeight3: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
         var value24: Float = customStageHeight3 / this.fxSbAdd.scaleY;
         var n16: Int;
@@ -590,26 +590,26 @@ class KillKingCinem extends KeyframesCinematic {
                 n16 = 0;
             }
         }
-        var value25: Float = (n16 : Float) + rtParticleValue98;
+        var value25: Float = (n16 : Float) + padding3;
         var value26: Float = value23 + Math.random() * (value25 - value23);
-        var rtParticleValue136: HParticle = this.fxPool.alloc(this.fxSbAdd, fxParallaxDust2, value22, value26, (null : { var __alloc: Int; }), null);
+        var p3: HParticle = this.fxPool.alloc(this.fxSbAdd, fxParallaxDust2, value22, value26, (null : { var __alloc: Int; }), null);
         var ratio3: Float = 1.0;
         var rBase3: Float = cast(16777215, UInt) >>> 16;
         var rMix3: Float = rBase3 + (((c >>> 16 : UInt) : Float) - rBase3) * ratio3;
-        rtParticleValue136.r = Std.int((rMix3 > 0.0 ? rMix3 + 0.5 : (rMix3 < 0.0 ? rMix3 - 0.5 : 0.0))) / 255.0;
+        p3.r = Std.int((rMix3 > 0.0 ? rMix3 + 0.5 : (rMix3 < 0.0 ? rMix3 - 0.5 : 0.0))) / 255.0;
         var gBase3: Float = ((cast(16777215, Int) >>> 8 & 255) : UInt);
         var gMix3: Float = gBase3 + ((((c >>> 8 & 255) : UInt) : Float) - gBase3) * ratio3;
-        rtParticleValue136.g = Std.int((gMix3 > 0.0 ? gMix3 + 0.5 : (gMix3 < 0.0 ? gMix3 - 0.5 : 0.0))) / 255.0;
+        p3.g = Std.int((gMix3 > 0.0 ? gMix3 + 0.5 : (gMix3 < 0.0 ? gMix3 - 0.5 : 0.0))) / 255.0;
         var bBase3: Float = ((cast(16777215, Int) & 255) : UInt);
         var bMix3: Float = bBase3 + ((((c & 255) : UInt) : Float) - bBase3) * ratio3;
-        rtParticleValue136.b = Std.int((bMix3 > 0.0 ? bMix3 + 0.5 : (bMix3 < 0.0 ? bMix3 - 0.5 : 0.0))) / 255.0;
-        rtParticleValue136.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - rtParticleValue99)) * a, 0.0, 1.0);
-        var value27: Float = 0.4 + rtParticleValue99 * (0.2 + Math.random() * 0.2);
+        p3.b = Std.int((bMix3 > 0.0 ? bMix3 + 0.5 : (bMix3 < 0.0 ? bMix3 - 0.5 : 0.0))) / 255.0;
+        p3.setFadeS((0.4 + Math.random() * 0.35) * (0.2 + 0.8 * (1.0 - z3)) * a, 0.0, 1.0);
+        var value27: Float = 0.4 + z3 * (0.2 + Math.random() * 0.2);
         var scale4: Float = cast(scale, Float);
-        rtParticleValue136.scaleX = rtParticleValue136.scaleY = value27 * scale4;
-        rtParticleValue136.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
-        rtParticleValue136.dx = 0.7 + 3.0 * (0.1 + Math.random() * 0.30000000000000004) * (0.3 + 0.7 * rtParticleValue99);
-        rtParticleValue136.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * rtParticleValue99);
-        rtParticleValue136.set_lifeS(1.0 + Math.random() * 2.0);
+        p3.scaleX = p3.scaleY = value27 * scale4;
+        p3.dr = (0.01 + Math.random() * 0.04) * (Std.random(2) * 2 - 1);
+        p3.dx = 0.7 + 3.0 * (0.1 + Math.random() * 0.30000000000000004) * (0.3 + 0.7 * z3);
+        p3.dy = (0.15 + Math.random() * 0.5499999999999999) * (0.3 + 0.7 * z3);
+        p3.set_lifeS(1.0 + Math.random() * 2.0);
     }
 }

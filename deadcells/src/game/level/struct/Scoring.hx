@@ -8,9 +8,9 @@ import libs.RandList;
 class Scoring extends level.LevelStruct {
     public var exits: Array<String>;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
         this.exits = ([] : Array<String>);
-        super(user, level_, rng);
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -58,9 +58,9 @@ class Scoring extends level.LevelStruct {
             }
         }
         this.exits = ([] : Array<String>);
-        for (n1 in this.all) {
-            if (n1.parent != null && n1.children.length == 0) {
-                this.exits.push(n1.uid);
+        for (n in this.all) {
+            if (n.parent != null && n.children.length == 0) {
+                this.exits.push(n.uid);
             }
         }
         return this.nodes.get("start");
@@ -92,10 +92,10 @@ class Scoring extends level.LevelStruct {
         }
         var e: { function hasNext(): Bool; function next(): RoomNode; } = this.nodes.iterator();
         while (e.hasNext()) {
-            var e1: RoomNode;
-            e1 = e.next();
-            if (e1.uid != "endScoreBoss" && e1.rType != "Teleport" && e1.calcTypeDistance("Teleport", true) > 1 && e1.children.length == 0) {
-                super.createTeleportAfter(e1, null);
+            var e2: RoomNode;
+            e2 = e.next();
+            if (e2.uid != "endScoreBoss" && e2.rType != "Teleport" && e2.calcTypeDistance("Teleport", true) > 1 && e2.children.length == 0) {
+                super.createTeleportAfter(e2, null);
             }
         }
     }

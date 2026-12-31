@@ -58,13 +58,13 @@ class ScriptInterpreter extends hscript.Interp {
 
     public function dumpVariables(): Void {
         var key: { function hasNext(): Bool; function next(): String; } = this.variables.keys();
-        var key1: String;
+        var key2: String;
         while (key.hasNext()) {
-            key1 = key.next();
+            key2 = key.next();
         }
         key = this.locals.keys();
         while (key.hasNext()) {
-            key1 = key.next();
+            key2 = key.next();
         }
     }
 

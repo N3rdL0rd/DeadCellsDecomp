@@ -379,7 +379,7 @@ class S_LilStaphy extends en.pet.PetMob {
                 if (this._infos == null) {
                     this._infos = Data.mob.byId.get(this.type);
                 }
-                var flesh: Int = cast(this._infos.flesh1, Int);
+                var col: Int = cast(this._infos.flesh1, Int);
                 var arg0Cd: tool.Cooldown = this.cd;
                 var frames: Float = Math.ffloor(99999.0 * this.cd.baseFps * 1000.0) / 1000.0;
                 var get2: tool.Cooldown.ToolCdInst = arg0Cd.fastCheck.get(377487360);
@@ -407,7 +407,7 @@ class S_LilStaphy extends en.pet.PetMob {
                     if(!pet.cd.fastCheck.exists(377487360) || pet.cd.fastCheck.exists(494927872))return;
                     var fx2: Fx = pet._level.fx;
                     var value7: Float = 0.1 + 0.9 * pet.cd._getRatio(377487360);
-                    fx2.tailLine(pet, flesh, value7, 0.5, null);
+                    fx2.tailLine(pet, col, value7, 0.5, null);
                     return;
                 };
                 this.setPawsForJumping();
@@ -434,7 +434,7 @@ class S_LilStaphy extends en.pet.PetMob {
             this.superbite1.playReleaseSfx(null, null);
             return;
         };
-        this.superbite1.dynOnExecute = function(value8: Float): Void {
+        this.superbite1.dynOnExecute = function(r: Float): Void {
             this.playCustomAnimFx("fxStaphy_1_atkB", inf);
             var opponent: tool.Team.TeamIterator;
             if (this._team == null) {
@@ -445,14 +445,14 @@ class S_LilStaphy extends en.pet.PetMob {
             }
             var atk: tool.atk.AttackData;
             while (opponent.hasNext()) {
-                var opponent1: Entity;
-                opponent1 = opponent.next();
+                var opponent2: Entity;
+                opponent2 = opponent.next();
                 var this2: en.mob.S_LilStaphy = this;
                 var superbite1Area2: tool.Area = this2.superbite1Area;
                 var value9: Float;
                 var flag: Bool;
-                if(opponent1.life<=0 || opponent1.destroyed) flag=false; else {
-                    if (opponent1.useRectHitbox) {
+                if(opponent2.life<=0 || opponent2.destroyed) flag=false; else {
+                    if (opponent2.useRectHitbox) {
                         if (superbite1Area2.isCircle) {
                             var rpHit0Var17: Float;
                             if (superbite1Area2.relativeTo == null) {
@@ -463,7 +463,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                             }
                             var rpHit0Var22: Bool;
-                            if (rpHit0Var17 >= (opponent1.cx + opponent1.xr) * 24.0 - opponent1.radius - superbite1Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (rpHit0Var17 >= (opponent2.cx + opponent2.xr) * 24.0 - opponent2.radius - superbite1Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var rpHit0Var64: Float;
                                 if (superbite1Area2.relativeTo == null) {
                                     rpHit0Var64 = superbite1Area2.x;
@@ -472,7 +472,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Relativeto3 = superbite1Area2.relativeTo;
                                     rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                                 }
-                                rpHit0Var22 = rpHit0Var64 < (opponent1.cx + opponent1.xr) * 24.0 + opponent1.radius + superbite1Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                rpHit0Var22 = rpHit0Var64 < (opponent2.cx + opponent2.xr) * 24.0 + opponent2.radius + superbite1Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 rpHit0Var22 = false;
                             }
@@ -492,7 +492,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
-                                rpHit0Var26 = rpHit0Var95 >= (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 - opponent1.hei * 0.5 - superbite1Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                rpHit0Var26 = rpHit0Var95 >= (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 - opponent2.hei * 0.5 - superbite1Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 rpHit0Var26 = false;
                             }
@@ -511,7 +511,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
-                                flag = rpHit0Var153 < (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 + opponent1.hei * 0.5 + superbite1Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = rpHit0Var153 < (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 + opponent2.hei * 0.5 + superbite1Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -525,7 +525,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                             }
                             var rpHit0Var266: Bool;
-                            if (rpHit0Var215 >= (opponent1.cx + opponent1.xr) * 24.0 - opponent1.radius - superbite1Area2.widPx * 0.5) {
+                            if (rpHit0Var215 >= (opponent2.cx + opponent2.xr) * 24.0 - opponent2.radius - superbite1Area2.widPx * 0.5) {
                                 var rpHit0Var241: Float;
                                 if (superbite1Area2.relativeTo == null) {
                                     rpHit0Var241 = superbite1Area2.x;
@@ -534,7 +534,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Relativeto9 = superbite1Area2.relativeTo;
                                     rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                                 }
-                                rpHit0Var266 = rpHit0Var241 < (opponent1.cx + opponent1.xr) * 24.0 + opponent1.radius + superbite1Area2.widPx * 0.5;
+                                rpHit0Var266 = rpHit0Var241 < (opponent2.cx + opponent2.xr) * 24.0 + opponent2.radius + superbite1Area2.widPx * 0.5;
                             } else {
                                 rpHit0Var266 = false;
                             }
@@ -554,7 +554,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
-                                rpHit0Var321 = rpHit0Var268 >= (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 - opponent1.hei * 0.5 - superbite1Area2.heiPx * 0.5;
+                                rpHit0Var321 = rpHit0Var268 >= (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 - opponent2.hei * 0.5 - superbite1Area2.heiPx * 0.5;
                             } else {
                                 rpHit0Var321 = false;
                             }
@@ -573,7 +573,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
-                                flag = rpHit0Var323 < (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 + opponent1.hei * 0.5 + superbite1Area2.heiPx * 0.5;
+                                flag = rpHit0Var323 < (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 + opponent2.hei * 0.5 + superbite1Area2.heiPx * 0.5;
                             } else {
                                 flag = false;
                             }
@@ -603,10 +603,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                 }
                             }
                             var rpHit0Var438: Float;
-                            rpHit0Var438 = (opponent1.cx + opponent1.xr) * 24.0;
+                            rpHit0Var438 = (opponent2.cx + opponent2.xr) * 24.0;
                             var rpHit0Var448: Float;
-                            rpHit0Var448 = (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5;
-                            flag = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (superbite1Area2.widPx / 24.0 * 24.0 * 0.5 + opponent1.radius) * (superbite1Area2.widPx / 24.0 * 24.0 * 0.5 + opponent1.radius);
+                            rpHit0Var448 = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5;
+                            flag = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (superbite1Area2.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius) * (superbite1Area2.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius);
                         } else {
                             var rpHit0Var476: Float;
                             if (superbite1Area2.relativeTo == null) {
@@ -617,7 +617,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                             }
                             var rpHit0Var534: Bool;
-                            if ((opponent1.cx + opponent1.xr) * 24.0 >= rpHit0Var476 - superbite1Area2.widPx * 0.5 - opponent1.radius * 0.75) {
+                            if ((opponent2.cx + opponent2.xr) * 24.0 >= rpHit0Var476 - superbite1Area2.widPx * 0.5 - opponent2.radius * 0.75) {
                                 var rpHit0Var506: Float;
                                 if (superbite1Area2.relativeTo == null) {
                                     rpHit0Var506 = superbite1Area2.x;
@@ -626,7 +626,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Relativeto18 = superbite1Area2.relativeTo;
                                     rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + superbite1Area2.x * superbite1Area2.relativeTo.dir;
                                 }
-                                rpHit0Var534 = (opponent1.cx + opponent1.xr) * 24.0 < rpHit0Var506 + superbite1Area2.widPx * 0.5 + opponent1.radius * 0.75;
+                                rpHit0Var534 = (opponent2.cx + opponent2.xr) * 24.0 < rpHit0Var506 + superbite1Area2.widPx * 0.5 + opponent2.radius * 0.75;
                             } else {
                                 rpHit0Var534 = false;
                             }
@@ -646,7 +646,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
-                                rpHit0Var592 = (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 >= rpHit0Var537 - superbite1Area2.heiPx * 0.5 - opponent1.radius * 0.75;
+                                rpHit0Var592 = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 >= rpHit0Var537 - superbite1Area2.heiPx * 0.5 - opponent2.radius * 0.75;
                             } else {
                                 rpHit0Var592 = false;
                             }
@@ -665,7 +665,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + superbite1Area2.y;
                                     }
                                 }
-                                flag = (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 < rpHit0Var595 + superbite1Area2.heiPx * 0.5 + opponent1.radius * 0.75;
+                                flag = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 < rpHit0Var595 + superbite1Area2.heiPx * 0.5 + opponent2.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -732,12 +732,12 @@ class S_LilStaphy extends en.pet.PetMob {
                     }
                     var this4: en.mob.S_LilStaphy = this;
                     atk = tool.atk.AttackUtils.createFromHeroItem(this4, item2, power);
-                    if (opponent1.affects[89].length > 0) {
+                    if (opponent2.affects[89].length > 0) {
                         atk.addTag(2);
                     }
-                    tool.atk.AttackUtils.hit(atk, opponent1);
+                    tool.atk.AttackUtils.hit(atk, opponent2);
                     if (atk.isSuccess()) {
-                        opponent1.setAffectS(89,cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps,this.parent.getRelevantTierFor(this.item)),null);
+                        opponent2.setAffectS(89,cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps,this.parent.getRelevantTierFor(this.item)),null);
                     }
                 }
             }
@@ -1077,7 +1077,7 @@ class S_LilStaphy extends en.pet.PetMob {
             this.superbite2.playReleaseSfx(null, null);
             return;
         };
-        this.superbite2.dynOnExecute = function(value8: Float): Void {
+        this.superbite2.dynOnExecute = function(r: Float): Void {
             this.playCustomAnimFx("fxStaphy_2_atkB", inf1);
             var opponent: tool.Team.TeamIterator;
             if (this._team == null) {
@@ -1088,14 +1088,14 @@ class S_LilStaphy extends en.pet.PetMob {
             }
             var atk: tool.atk.AttackData;
             while (opponent.hasNext()) {
-                var opponent1: Entity;
-                opponent1 = opponent.next();
+                var opponent2: Entity;
+                opponent2 = opponent.next();
                 var this2: en.mob.S_LilStaphy = this;
                 var superbite2Area2: tool.Area = this2.superbite2Area;
                 var value9: Float;
                 var flag: Bool;
-                if(opponent1.life<=0 || opponent1.destroyed) flag=false; else {
-                    if (opponent1.useRectHitbox) {
+                if(opponent2.life<=0 || opponent2.destroyed) flag=false; else {
+                    if (opponent2.useRectHitbox) {
                         if (superbite2Area2.isCircle) {
                             var rpHit0Var17: Float;
                             if (superbite2Area2.relativeTo == null) {
@@ -1106,7 +1106,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 rpHit0Var17 = (rpHit0Relativeto2.cx + rpHit0Relativeto2.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                             }
                             var rpHit0Var22: Bool;
-                            if (rpHit0Var17 >= (opponent1.cx + opponent1.xr) * 24.0 - opponent1.radius - superbite2Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (rpHit0Var17 >= (opponent2.cx + opponent2.xr) * 24.0 - opponent2.radius - superbite2Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var rpHit0Var64: Float;
                                 if (superbite2Area2.relativeTo == null) {
                                     rpHit0Var64 = superbite2Area2.x;
@@ -1115,7 +1115,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Relativeto3 = superbite2Area2.relativeTo;
                                     rpHit0Var64 = (rpHit0Relativeto3.cx + rpHit0Relativeto3.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                                 }
-                                rpHit0Var22 = rpHit0Var64 < (opponent1.cx + opponent1.xr) * 24.0 + opponent1.radius + superbite2Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                rpHit0Var22 = rpHit0Var64 < (opponent2.cx + opponent2.xr) * 24.0 + opponent2.radius + superbite2Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 rpHit0Var22 = false;
                             }
@@ -1135,7 +1135,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit0Var95 = (rpHit0Relativeto5.cy + rpHit0Relativeto5.yr) * 24.0 - rpHit0Relativeto5.hei * 0.5 + superbite2Area2.y;
                                     }
                                 }
-                                rpHit0Var26 = rpHit0Var95 >= (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 - opponent1.hei * 0.5 - superbite2Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                rpHit0Var26 = rpHit0Var95 >= (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 - opponent2.hei * 0.5 - superbite2Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 rpHit0Var26 = false;
                             }
@@ -1154,7 +1154,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit0Var153 = (rpHit0Relativeto7.cy + rpHit0Relativeto7.yr) * 24.0 - rpHit0Relativeto7.hei * 0.5 + superbite2Area2.y;
                                     }
                                 }
-                                flag = rpHit0Var153 < (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 + opponent1.hei * 0.5 + superbite2Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = rpHit0Var153 < (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 + opponent2.hei * 0.5 + superbite2Area2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -1168,7 +1168,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 rpHit0Var215 = (rpHit0Relativeto8.cx + rpHit0Relativeto8.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                             }
                             var rpHit0Var266: Bool;
-                            if (rpHit0Var215 >= (opponent1.cx + opponent1.xr) * 24.0 - opponent1.radius - superbite2Area2.widPx * 0.5) {
+                            if (rpHit0Var215 >= (opponent2.cx + opponent2.xr) * 24.0 - opponent2.radius - superbite2Area2.widPx * 0.5) {
                                 var rpHit0Var241: Float;
                                 if (superbite2Area2.relativeTo == null) {
                                     rpHit0Var241 = superbite2Area2.x;
@@ -1177,7 +1177,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Relativeto9 = superbite2Area2.relativeTo;
                                     rpHit0Var241 = (rpHit0Relativeto9.cx + rpHit0Relativeto9.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                                 }
-                                rpHit0Var266 = rpHit0Var241 < (opponent1.cx + opponent1.xr) * 24.0 + opponent1.radius + superbite2Area2.widPx * 0.5;
+                                rpHit0Var266 = rpHit0Var241 < (opponent2.cx + opponent2.xr) * 24.0 + opponent2.radius + superbite2Area2.widPx * 0.5;
                             } else {
                                 rpHit0Var266 = false;
                             }
@@ -1197,7 +1197,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit0Var268 = (rpHit0Relativeto11.cy + rpHit0Relativeto11.yr) * 24.0 - rpHit0Relativeto11.hei * 0.5 + superbite2Area2.y;
                                     }
                                 }
-                                rpHit0Var321 = rpHit0Var268 >= (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 - opponent1.hei * 0.5 - superbite2Area2.heiPx * 0.5;
+                                rpHit0Var321 = rpHit0Var268 >= (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 - opponent2.hei * 0.5 - superbite2Area2.heiPx * 0.5;
                             } else {
                                 rpHit0Var321 = false;
                             }
@@ -1216,7 +1216,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit0Var323 = (rpHit0Relativeto13.cy + rpHit0Relativeto13.yr) * 24.0 - rpHit0Relativeto13.hei * 0.5 + superbite2Area2.y;
                                     }
                                 }
-                                flag = rpHit0Var323 < (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 + opponent1.hei * 0.5 + superbite2Area2.heiPx * 0.5;
+                                flag = rpHit0Var323 < (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 + opponent2.hei * 0.5 + superbite2Area2.heiPx * 0.5;
                             } else {
                                 flag = false;
                             }
@@ -1246,10 +1246,10 @@ class S_LilStaphy extends en.pet.PetMob {
                                 }
                             }
                             var rpHit0Var438: Float;
-                            rpHit0Var438 = (opponent1.cx + opponent1.xr) * 24.0;
+                            rpHit0Var438 = (opponent2.cx + opponent2.xr) * 24.0;
                             var rpHit0Var448: Float;
-                            rpHit0Var448 = (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5;
-                            flag = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (superbite2Area2.widPx / 24.0 * 24.0 * 0.5 + opponent1.radius) * (superbite2Area2.widPx / 24.0 * 24.0 * 0.5 + opponent1.radius);
+                            rpHit0Var448 = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5;
+                            flag = (rpHit0Var16 - rpHit0Var438) * (rpHit0Var16 - rpHit0Var438) + (rpHit0Var396 - rpHit0Var448) * (rpHit0Var396 - rpHit0Var448) <= (superbite2Area2.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius) * (superbite2Area2.widPx / 24.0 * 24.0 * 0.5 + opponent2.radius);
                         } else {
                             var rpHit0Var476: Float;
                             if (superbite2Area2.relativeTo == null) {
@@ -1260,7 +1260,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                 rpHit0Var476 = (rpHit0Relativeto17.cx + rpHit0Relativeto17.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                             }
                             var rpHit0Var534: Bool;
-                            if ((opponent1.cx + opponent1.xr) * 24.0 >= rpHit0Var476 - superbite2Area2.widPx * 0.5 - opponent1.radius * 0.75) {
+                            if ((opponent2.cx + opponent2.xr) * 24.0 >= rpHit0Var476 - superbite2Area2.widPx * 0.5 - opponent2.radius * 0.75) {
                                 var rpHit0Var506: Float;
                                 if (superbite2Area2.relativeTo == null) {
                                     rpHit0Var506 = superbite2Area2.x;
@@ -1269,7 +1269,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                     rpHit0Relativeto18 = superbite2Area2.relativeTo;
                                     rpHit0Var506 = (rpHit0Relativeto18.cx + rpHit0Relativeto18.xr) * 24.0 + superbite2Area2.x * superbite2Area2.relativeTo.dir;
                                 }
-                                rpHit0Var534 = (opponent1.cx + opponent1.xr) * 24.0 < rpHit0Var506 + superbite2Area2.widPx * 0.5 + opponent1.radius * 0.75;
+                                rpHit0Var534 = (opponent2.cx + opponent2.xr) * 24.0 < rpHit0Var506 + superbite2Area2.widPx * 0.5 + opponent2.radius * 0.75;
                             } else {
                                 rpHit0Var534 = false;
                             }
@@ -1289,7 +1289,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit0Var537 = (rpHit0Relativeto20.cy + rpHit0Relativeto20.yr) * 24.0 - rpHit0Relativeto20.hei * 0.5 + superbite2Area2.y;
                                     }
                                 }
-                                rpHit0Var592 = (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 >= rpHit0Var537 - superbite2Area2.heiPx * 0.5 - opponent1.radius * 0.75;
+                                rpHit0Var592 = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 >= rpHit0Var537 - superbite2Area2.heiPx * 0.5 - opponent2.radius * 0.75;
                             } else {
                                 rpHit0Var592 = false;
                             }
@@ -1308,7 +1308,7 @@ class S_LilStaphy extends en.pet.PetMob {
                                         rpHit0Var595 = (rpHit0Relativeto22.cy + rpHit0Relativeto22.yr) * 24.0 - rpHit0Relativeto22.hei * 0.5 + superbite2Area2.y;
                                     }
                                 }
-                                flag = (opponent1.cy + opponent1.yr) * 24.0 - opponent1.hei * 0.5 < rpHit0Var595 + superbite2Area2.heiPx * 0.5 + opponent1.radius * 0.75;
+                                flag = (opponent2.cy + opponent2.yr) * 24.0 - opponent2.hei * 0.5 < rpHit0Var595 + superbite2Area2.heiPx * 0.5 + opponent2.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -1375,12 +1375,12 @@ class S_LilStaphy extends en.pet.PetMob {
                     }
                     var this4: en.mob.S_LilStaphy = this;
                     atk = tool.atk.AttackUtils.createFromHeroItem(this4, item2, power);
-                    if (opponent1.affects[89].length > 0) {
+                    if (opponent2.affects[89].length > 0) {
                         atk.addTag(2);
                     }
-                    tool.atk.AttackUtils.hit(atk, opponent1);
+                    tool.atk.AttackUtils.hit(atk, opponent2);
                     if (atk.isSuccess()) {
-                        var ii=0;var cn = inf1.props.count;while(ii<cast(cn,Int)){ii++;opponent1.setAffectS(89,cast(inf1.props.duration, Float), Const.scaleHeroValueToTier(inf1.props.dps,this.parent.getRelevantTierFor(this.item)),null);}
+                        var i=0;var cn = inf1.props.count;while(i<cast(cn,Int)){i++;opponent2.setAffectS(89,cast(inf1.props.duration, Float), Const.scaleHeroValueToTier(inf1.props.dps,this.parent.getRelevantTierFor(this.item)),null);}
                     }
                 }
             }
@@ -1805,24 +1805,24 @@ class S_LilStaphy extends en.pet.PetMob {
             return;
         };
         var inf3: Rows.MobSkillRow = super.getOldSkillInfos("bite2");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
-        atk1.addFrontCircle(inf3.radius, false, null);
-        atk1.canUse = function(): Bool {
+        var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
+        atk2.addFrontCircle(inf3.radius, false, null);
+        atk2.canUse = function(): Bool {
             if (this.get_isGrownUp()) {
                 return !this.superbite;
             }
             return false;
         };
-        atk1.dynOnChargeStart = function(): Void { atk1.playChargeSfx(null, null); };
-        atk1.dynOnAttackAnim = () -> {
+        atk2.dynOnChargeStart = function(): Void { atk2.playChargeSfx(null, null); };
+        atk2.dynOnAttackAnim = () -> {
             var play: AnimManager = this.spr.get_anim().play(inf3.execAnim, null, null);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = cast(inf3.execAnimSpd, Float);
             }
-            atk1.playReleaseSfx(null, null);
+            atk2.playReleaseSfx(null, null);
             return;
         };
-        atk1.dynOnTouchEntity = (inf) -> {
+        atk2.dynOnTouchEntity = (inf) -> {
             var power6: Float;
             var typeof: Type.ValueType;
             var str: String;
@@ -2567,7 +2567,7 @@ class S_LilStaphy extends en.pet.PetMob {
             flag = true;
         }
         if (flag && !super.hasSkillCharging() && !super.aiLocked()) {
-            var fPoint: tool.FPoint = new tool.FPoint((this.cx + this.xr) * 24.0 + (this.get_isGrownUp() ? 4 : 2) * 24 * (this.dx + this.bdx), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (this.get_isGrownUp() ? 4 : 2) * 24 * (this.dy + this.bdy));
+            var offset: tool.FPoint = new tool.FPoint((this.cx + this.xr) * 24.0 + (this.get_isGrownUp() ? 4 : 2) * 24 * (this.dx + this.bdx), (this.cy + this.yr) * 24.0 - this.hei * 0.5 + (this.get_isGrownUp() ? 4 : 2) * 24 * (this.dy + this.bdy));
             for (i in 0...((this.get_isGrownUp() ? 8 : 4))) {
                 var paw: en.mob.AnimatedPaw;
                 paw = this.paws[i];
@@ -2581,7 +2581,7 @@ class S_LilStaphy extends en.pet.PetMob {
                             continue;
                         }
                     }
-                    paw.moveTo = super.chooseAnchoredPoint((this.get_isGrownUp() ? 4 : 2), null, fPoint);
+                    paw.moveTo = super.chooseAnchoredPoint((this.get_isGrownUp() ? 4 : 2), null, offset);
                     var pawMoveTo: tool.FPoint;
                     pawMoveTo = paw.moveTo;
                     pawMoveTo.x += Std.random(13) * (Std.random(2) * 2 - 1);
@@ -2695,18 +2695,18 @@ class S_LilStaphy extends en.pet.PetMob {
             o = team.opponentsIterator.reset(team);
         }
         while (o.hasNext()) {
-            var o1: Entity;
-            o1 = o.next();
+            var o2: Entity;
+            o2 = o.next();
             var value: Float;
-            if (o1 == null) {
+            if (o2 == null) {
                 value = 99999.0;
             } else {
-                var value2: Float = this.cx + this.xr - (o1.cx + o1.xr);
-                var value3: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (o1.cy + o1.yr - 0.020833333333333332 * o1.hei);
+                var value2: Float = this.cx + this.xr - (o2.cx + o2.xr);
+                var value3: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (o2.cy + o2.yr - 0.020833333333333332 * o2.hei);
                 value = value2 * value2 + value3 * value3;
             }
             if (radius * radius >= value) {
-                o1.setAffectS(8, animLengthS + 0.1);
+                o2.setAffectS(8, animLengthS + 0.1);
             }
         }
         this.initPaws(true);

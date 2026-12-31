@@ -437,8 +437,8 @@ class Skill extends h2d.Layers {
             var ammoIconsLength: Int = this.ammoIcons.length;
             if (ammoIconsLength != 2) {
                 var e: h2d.Bitmap;
-                for (e_it in this.ammoIcons) {
-                    e = e_it;
+                for (e2 in this.ammoIcons) {
+                    e = e2;
                     if (e != null && e.parent != null) {
                         e.parent.removeChild(e);
                     }
@@ -477,8 +477,8 @@ class Skill extends h2d.Layers {
             var j: Int;
             if (this.ammoIcons.length != this.getMaxAmmo()) {
                 var e: h2d.Bitmap;
-                for (e_it in this.ammoIcons) {
-                    e = e_it;
+                for (e2 in this.ammoIcons) {
+                    e = e2;
                     if (e != null && e.parent != null) {
                         e.parent.removeChild(e);
                     }
@@ -516,10 +516,10 @@ class Skill extends h2d.Layers {
             if (this.partialAmmoIcon != null) {
                 this.partialAmmoIcon.alpha = 0.0;
             }
-            for (e1 in this.ammoIcons) {
+            for (e in this.ammoIcons) {
                 var curAmmoIsUnavailable: Bool;
                 curAmmoIsUnavailable = ammo < this.ammoIcons.length - j;
-                e1.alpha = (curAmmoIsUnavailable ? 0.2 : 1.0);
+                e.alpha = (curAmmoIsUnavailable ? 0.2 : 1.0);
                 color = 8635452;
                 if (r < 1.0) {
                     if (r >= 0.5) {
@@ -529,7 +529,7 @@ class Skill extends h2d.Layers {
                     }
                 }
                 var e1Color: h3d.Vector;
-                e1Color = e1.color;
+                e1Color = e.color;
                 var n3: Int;
                 n3 = Std.int(255.0) << 24 | color;
                 e1Color.x = (n3 >> 16 & 255) / 255.0;
@@ -543,16 +543,16 @@ class Skill extends h2d.Layers {
                         this.partialAmmoIcon.alpha = 1.0;
                         var partialAmmoIcon3: h2d.Bitmap;
                         partialAmmoIcon3 = this.partialAmmoIcon;
-                        partialAmmoIcon3.x = e1.x;
+                        partialAmmoIcon3.x = e.x;
                         var partialAmmoIcon4: h2d.Bitmap;
                         partialAmmoIcon4 = this.partialAmmoIcon;
-                        partialAmmoIcon4.y = e1.y + e1.scaleY;
+                        partialAmmoIcon4.y = e.y + e.scaleY;
                         var partialAmmoIcon5: h2d.Bitmap;
                         partialAmmoIcon5 = this.partialAmmoIcon;
-                        partialAmmoIcon5.scaleY = e1.scaleY * leftOver * -1.0;
+                        partialAmmoIcon5.scaleY = e.scaleY * leftOver * -1.0;
                         var partialAmmoIcon6: h2d.Bitmap;
                         partialAmmoIcon6 = this.partialAmmoIcon;
-                        partialAmmoIcon6.scaleX = e1.scaleX;
+                        partialAmmoIcon6.scaleX = e.scaleX;
                         var partialAmmoIconColor: h3d.Vector;
                         partialAmmoIconColor = this.partialAmmoIcon.color;
                         var n4: Int;

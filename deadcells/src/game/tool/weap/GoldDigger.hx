@@ -150,10 +150,10 @@ class GoldDigger extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }
@@ -279,8 +279,8 @@ class GoldDigger extends tool.Cooldown.Weapon {
         tool.atk.AttackUtils.hit(atk, e);
         e.bump(cast(((super.isLastCycle() ? this.itemInf.props.bump : 0.2) : Null<Float>), Float) * this.owner.dir * e.getDiminishingFactor(52, 2, 10, null), 0.0, null);
         if (atk.inflictedDmg > 0 && Std.is(e, en.Mob) && !(cast e : en.Mob).isTrashMob()) {
-            var value7: Float = 1.0 + Math.random() * cast(this.itemInf.props.prct, Float);
-            this.dropGold(Std.int(cast(this.itemInf.props.count, Int) * value7), Std.int(cast(this.itemInf.props.size, Float) * value7), e);
+            var variance: Float = 1.0 + Math.random() * cast(this.itemInf.props.prct, Float);
+            this.dropGold(Std.int(cast(this.itemInf.props.count, Int) * variance), Std.int(cast(this.itemInf.props.size, Float) * variance), e);
         }
     }
 

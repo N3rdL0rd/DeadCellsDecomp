@@ -360,8 +360,8 @@ class GreenhouseFountainBig extends en.Deco {
         spr3.rawTile.dy = iPoint2.y;
         var baseY: Float = value2 - pivotCenterFactorY * spr3.rawTile.height;
         var w: { var cont: h2d.Object; var hei: Float; var spec: HSprite; var speed: Float; var water: h2d.Bitmap; var wid: Float; var x: Float; var y: Float; } = null;
-        for (w_it in this.waterfalls) {
-            w = w_it;
+        for (w2 in this.waterfalls) {
+            w = w2;
             var me: pr.Game;
             me = pr.Game.ME;
             var ftime: Float;

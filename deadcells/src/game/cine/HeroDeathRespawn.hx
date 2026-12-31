@@ -32,9 +32,9 @@ class HeroDeathRespawn extends GameCinematic {
         var heroCd: tool.Cooldown = this.hero.cd;
         heroCd._setF(769654784, 99999.0 * this.hero.cd.baseFps, false);
         var mob: en.Mob;
-        for (e1 in this.hero._level.entities) {
-            e1.setAffectS(22, 99999.0);
-            mob = Std.downcast(e1, en.Mob);
+        for (e in this.hero._level.entities) {
+            e.setAffectS(22, 99999.0);
+            mob = Std.downcast(e, en.Mob);
             if (mob != null) {
                 mob.hideUI();
             }

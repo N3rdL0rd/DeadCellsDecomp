@@ -34,9 +34,9 @@ class Paw extends tool.Chain {
         return new tool.Chain.ChainSegment(this, this.segmentLength, this.lib, "paw");
     }
 
-    public override function init(level_: pr.Level, nbInitSegments: Int = 30, _attachedEntity: Entity, layer: Null<Int>): Void {
-        super.init(level_, nbInitSegments, _attachedEntity, layer);
-        level_.scroller.over(this.chainSpriteBatch);
+    public override function init(level: pr.Level, nbInitSegments: Int = 30, _attachedEntity: Entity, layer: Null<Int>): Void {
+        super.init(level, nbInitSegments, _attachedEntity, layer);
+        level.scroller.over(this.chainSpriteBatch);
     }
 
     public override function tense(): Void {

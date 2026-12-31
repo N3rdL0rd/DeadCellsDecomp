@@ -86,8 +86,8 @@ class BigBell extends en.Interactive {
             var nextBellId: Int = 99;
             var bells: Array<en.inter.BigBell> = pr.Level.inlineL41(this._level.entitiesByClass, 55333);
             var e: en.inter.BigBell = null;
-            for (e_it in bells) {
-                e = e_it;
+            for (e2 in bells) {
+                e = e2;
                 if (!e.bellActive) {
                     var eBellId: Int;
                     eBellId = e.bellId;

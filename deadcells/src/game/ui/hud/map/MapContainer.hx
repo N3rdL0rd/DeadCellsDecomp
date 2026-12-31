@@ -107,8 +107,8 @@ class CachedBitmap extends h2d.Drawable {
             this.absX = 0.0;
             this.absY = 0.0;
             var c: h2d.Object = null;
-            for (c_it in this.children) {
-                c = c_it;
+            for (c2 in this.children) {
+                c = c2;
                 this.syncPosRec(c);
             }
             ctx.pushTarget(tile.innerTex);

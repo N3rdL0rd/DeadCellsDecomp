@@ -35,7 +35,7 @@ class MultiFloorElevator extends en.inter.Elevator {
     public var elevatorButtons: Array<HSprite> = ([] : Array<HSprite>);
 
     public function new(lvl: pr.Level, x: Int, y: Int, w: Int, h: Int, initAtTop: Bool) {
-        var flag: Bool;
+        var alreadyVisitBank2: Bool;
         var alreadyVisitBank: Bool;
         if (pr.Game.ME.user != null && pr.Game.ME.user.userStats != null && pr.Game.ME.user.userStats.biomes != null) {
             var biomeStats: Array<BiomeStat> = ([] : Array<BiomeStat>);
@@ -50,13 +50,13 @@ class MultiFloorElevator extends en.inter.Elevator {
                     biomeStats.push(biome);
                 }
             }
-            flag = biomeStats.length > 0;
-            alreadyVisitBank = flag;
+            alreadyVisitBank2 = biomeStats.length > 0;
+            alreadyVisitBank = alreadyVisitBank2;
         } else {
-            flag = false;
+            alreadyVisitBank2 = false;
             alreadyVisitBank = false;
         }
-        if (flag) {
+        if (alreadyVisitBank2) {
             initAtTop = true;
         }
         super(lvl, x, y, w, h, initAtTop);
@@ -1059,8 +1059,8 @@ class MultiFloorElevator extends en.inter.Elevator {
             }
         }
         if (this.lastMusicPos > 0.0 && this.musicSet == false) {
-            var rtElapsed = this._level.game.data.gameTimeS - this.oldTime;
-            this.lastMusicPos += rtElapsed;
+            var dt = this._level.game.data.gameTimeS - this.oldTime;
+            this.lastMusicPos += dt;
         }
         this.oldTime = this._level.game.data.gameTimeS;
         if (this.focused) {

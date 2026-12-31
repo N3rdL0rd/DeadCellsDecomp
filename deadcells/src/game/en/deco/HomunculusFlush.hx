@@ -54,32 +54,32 @@ class HomunculusFlush extends en.Deco {
         var ex: Null<Float> = null;
         var ey: Null<Float> = null;
         var etick: Null<Float> = null;
-        var emitter: Emitter = new Emitter("hflush" + this.__uid, 60);
+        var e: Emitter = new Emitter("hflush" + this.__uid, 60);
         if (ex != null) {
-            emitter.x = ex;
+            e.x = ex;
         }
         if (ey != null) {
-            emitter.y = ey;
+            e.y = ey;
         }
         if (etick != null) {
-            emitter.tickS = etick;
+            e.tickS = etick;
         }
-        emitter.padding = 100;
-        fx2.emitters.push(emitter);
-        emitter.activeCond = () -> {
+        e.padding = 100;
+        fx2.emitters.push(e);
+        e.activeCond = () -> {
             var viewport: Viewport = fx2.viewport;
-            var x2: Float = emitter.x;
-            var y2: Float = emitter.y;
-            var padding: Int = emitter.padding;
-            if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + emitter.wid) {
+            var x2: Float = e.x;
+            var y2: Float = e.y;
+            var padding: Int = e.padding;
+            if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e.wid) {
                 return false;
             }
-            if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + emitter.hei) {
+            if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e.hei) {
                 return false;
             }
             return true;
         };
-        this.emit = emitter;
+        this.emit = e;
         var emit: Emitter = this.emit;
         var x: Float = (this.cx + this.xr) * 24.0;
         var value: Float = (this.cy + this.yr) * 24.0;
@@ -212,16 +212,16 @@ class HomunculusFlush extends en.Deco {
                 break;
             }
         }
-        for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
+        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
             var n3: Int;
-            if (e1._level == null) {
+            if (e._level == null) {
                 n3 = -1;
             } else {
-                var levelMap3: LevelMap = (e1._level == null ? null : e1._level.map);
+                var levelMap3: LevelMap = (e._level == null ? null : e._level.map);
                 var e1Cx: Int;
-                e1Cx = e1.cx;
+                e1Cx = e.cx;
                 var e1Cy: Int;
-                e1Cy = e1.cy;
+                e1Cy = e.cy;
                 var cellToRoom3: Int = (e1Cx >= 0 && e1Cx < levelMap3.wid && e1Cy >= 0 && e1Cy < levelMap3.hei ? levelMap3.cellToRoom[e1Cx + e1Cy * levelMap3.wid] : -1);
                 n3 = cellToRoom3;
             }
@@ -264,13 +264,13 @@ class HomunculusFlush extends en.Deco {
                 if (n6 == null) {
                     n6 = 7278867;
                 }
-                var e2: en.BodyPart;
-                e2 = new en.BodyPart(level2, value * 24.0 + value2, value3 * 24.0 + value4, ([] : Array<{ var k: String; var t: Float; }>), 5715735, n6, false, true, null, null);
-                e2.init();
+                var e: en.BodyPart;
+                e = new en.BodyPart(level2, value * 24.0 + value2, value3 * 24.0 + value4, ([] : Array<{ var k: String; var t: Float; }>), 5715735, n6, false, true, null, null);
+                e.init();
                 var e2Cd: tool.Cooldown;
-                e2Cd = e2.cd;
+                e2Cd = e.cd;
                 var e2Cd2: tool.Cooldown;
-                e2Cd2 = e2.cd;
+                e2Cd2 = e.cd;
                 var value5: Float;
                 value5 = 2.0 + Math.random() * 4.0;
                 var baseFps: Float;
@@ -303,7 +303,7 @@ class HomunculusFlush extends en.Deco {
                         }
                     }
                 }
-                e2.isAlwaysUpdated = true;
+                e.isAlwaysUpdated = true;
             }
         }
     }

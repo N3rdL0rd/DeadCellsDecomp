@@ -178,7 +178,7 @@ class Pitcher extends en.Mob {
         return plants.length > 0;
     };
         var value: LevelMap;
-        var countEnnemiesNearby: ((tool.CPoint) -> Int) = (this_) -> {
+        var countEnnemiesNearby: ((tool.CPoint) -> Int) = (pt) -> {
         var count: Int = 0;
         var aTarget: Entity = this.aTarget;
         var o: tool.Team.TeamIterator;
@@ -189,11 +189,11 @@ class Pitcher extends en.Mob {
             o = propsHeight.opponentsIterator.reset(propsHeight);
         }
         while (o.hasNext()) {
-            var o1: Entity = o.next();
-            var value2: Float = o1.cx + o1.xr;
-            var value3: Float = o1.cy + o1.yr - 0.020833333333333332 * o1.hei;
-            var value: Float = this_.cx + 0.5;
-            var value4: Float = this_.cy + 0.5;
+            var o: Entity = o.next();
+            var value2: Float = o.cx + o.xr;
+            var value3: Float = o.cy + o.yr - 0.020833333333333332 * o.hei;
+            var value: Float = pt.cx + 0.5;
+            var value4: Float = pt.cy + 0.5;
             var value5: Float = Math.sqrt((value2 - value) * (value2 - value) + (value3 - value4) * (value3 - value4));
             var propsDistance: Float = cast(inf.props.distance, Float);
             if (propsDistance >= value5) {
@@ -203,9 +203,9 @@ class Pitcher extends en.Mob {
         return count;
     };
         var hasSpikerZone: ((tool.CPoint) -> Bool) = function(pt: tool.CPoint): Bool {
-        var cPoint: tool.CPoint = new tool.CPoint(pt.cx, (this._level == null ? null : this._level.map).getGroundY(pt.cx, pt.cy));
+        var pt2: tool.CPoint = new tool.CPoint(pt.cx, (this._level == null ? null : this._level.map).getGroundY(pt.cx, pt.cy));
         for (spiker in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43653) : Array<en.mob.Spiker>)) {
-            if (spiker.willSpikeAtPoint(cPoint)) {
+            if (spiker.willSpikeAtPoint(pt2)) {
                 return true;
             }
         }
@@ -418,36 +418,36 @@ class Pitcher extends en.Mob {
         atk.playReleaseSfx(null, null);
         return;
     };
-        atk.dynOnTouchEntity = (this_) -> {
+        atk.dynOnTouchEntity = (e) -> {
         var dir5: Int;
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
-        if (a.isSuccess() && this_.life > 0 && !this_.destroyed) {
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
+        if (a.isSuccess() && e.life > 0 && !e.destroyed) {
             var dis: Float = this.dis;
             if (dis > 0.0) {
                 dir5 = (this.dir >= 0 ? 1 : -1);
-                if (this_.onDirChange != null && this_.dir != dir5) {
-                    this_.onDirChange(dir5);
+                if (e.onDirChange != null && e.dir != dir5) {
+                    e.onDirChange(dir5);
                 }
-                @:bypassAccessor this_.dir = dir5;
-                this_.cancelVelocities();
+                @:bypassAccessor e.dir = dir5;
+                e.cancelVelocities();
                 var n: Int = this.cx + this.dir;
                 var cy2: Int = this.cy;
                 var value7: Float = 0.5 + 0.25 * this.dir;
-                this_.setPosCase(n, cy2, value7, 1.0);
+                e.setPosCase(n, cy2, value7, 1.0);
                 var propsStunTime: Float = cast(inf.props.stunTime, Float);
-                this_.setAffectS(8, propsStunTime);
-                this_.disableRepellingForS(cast(inf.props.stunTime, Float), null);
+                e.setAffectS(8, propsStunTime);
+                e.disableRepellingForS(cast(inf.props.stunTime, Float), null);
                 this.lastThrownDir = this.dir;
                 var bumpX: Float = Math.log(this.dis) * cast(inf.props.bump, Float) * Math.cos(this.ang);
                 var bumpY: Float = Math.log(this.dis) * cast(inf.props.bump, Float) * Math.sin(this.ang);
-                this_.bump(bumpX, bumpY, null);
+                e.bump(bumpX, bumpY, null);
             }
         }
         return;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("grabHardy");
-        this.grabHardyAtk = super.createOldMobSkill(inf1);
-        this.grabHardyAtk.addSurroundingCircle(inf1.radius);
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("grabHardy");
+        this.grabHardyAtk = super.createOldMobSkill(inf3);
+        this.grabHardyAtk.addSurroundingCircle(inf3.radius);
         this.grabHardyAtk.canUse = function(): Bool {
         var dir6: Float;
         var value8: Float;
@@ -602,11 +602,11 @@ class Pitcher extends en.Mob {
         list[0] = -1;
         list2[0] = -1;
         var tLocked = false;
-        var rpInfo = super.getOldSkillInfos("throwHardy");
-        var rpX = list;
-        var rpY = list2;
-        this.throwHardyAtk = super.createOldMobSkill(rpInfo);
-        this.throwHardyAtk.addSurroundingCircle(rpInfo.radius);
+        var inf4 = super.getOldSkillInfos("throwHardy");
+        var tPoint_cx = list;
+        var tPoint_cy = list2;
+        this.throwHardyAtk = super.createOldMobSkill(inf4);
+        this.throwHardyAtk.addSurroundingCircle(inf4.radius);
         this.throwHardyAtk.interruptIfCannotUseAnymore = true;
         this.throwHardyAtk.canUse = function(): Bool {
         var levelMap3: LevelMap;
@@ -622,16 +622,16 @@ class Pitcher extends en.Mob {
         return false;
     };
         this.throwHardyAtk.dynOnChargeStart = () -> {
-        var play: AnimManager = this.spr.get_anim().play(rpInfo.chargeAnim, null, null);
+        var play: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(rpInfo.chargeAnimSpd, Float);
+            play.stack[play.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
         }
         play.stopOnLastFrame();
         tLocked = false;
         var aTargetCy: Int = this.aTarget.cy;
-        var rpX3: Array<Int> = rpX;
+        var rpX3: Array<Int> = tPoint_cx;
         rpX3[0] = this.aTarget.cx;
-        var rpY2: Array<Int> = rpY;
+        var rpY2: Array<Int> = tPoint_cy;
         rpY2[0] = aTargetCy;
         this.throwHardyAtk.playChargeSfx(null, null);
         return;
@@ -640,15 +640,15 @@ class Pitcher extends en.Mob {
             var tLocked2: Bool = tLocked;
             if (!tLocked2 && this.throwHardyAtk.getTouchingAreaFor(this.aTarget) != null) {
                 var aTargetCy: Int = this.aTarget.cy;
-                var rpX2: Array<Int> = rpX;
+                var rpX2: Array<Int> = tPoint_cx;
                 rpX2[0] = this.aTarget.cx;
-                var rpY3: Array<Int> = rpY;
+                var rpY3: Array<Int> = tPoint_cy;
                 rpY3[0] = aTargetCy;
             }
         };
         this.throwHardyAtk.dynOnAnnounce = () -> {
         tLocked = true;
-        var dir6: Int = (((rpX[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
+        var dir6: Int = (((tPoint_cx[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != dir6) {
             this.onDirChange(dir6);
         }
@@ -656,18 +656,18 @@ class Pitcher extends en.Mob {
         return;
     };
         this.throwHardyAtk.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(rpInfo.execAnim, null, null);
+        var play: AnimManager = this.spr.get_anim().play(inf4.execAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(rpInfo.execAnimSpd, Float);
+            play.stack[play.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
         }
         play.play("throwIdle", 1, true);
         this.throwHardyAtk.playReleaseSfx(null, null);
         return;
     };
         this.throwHardyAtk.dynOnChargeComplete = () -> {
-        var g: en.gr.EnemyGrenadeHardy = new en.gr.EnemyGrenadeHardy(this, this.tHardy, this.aTarget, rpInfo);
+        var g: en.gr.EnemyGrenadeHardy = new en.gr.EnemyGrenadeHardy(this, this.tHardy, this.aTarget, inf4);
         g.init();
-        g.throwUsingFakePhysics(rpX[0], rpY[0]);
+        g.throwUsingFakePhysics(tPoint_cx[0], tPoint_cy[0]);
         g.traceFakePhysicsTrajectory(16712021);
         this.tHardy.startLaunch();
         this.tHardy = null;
@@ -762,9 +762,9 @@ class Pitcher extends en.Mob {
         b.maxDist = cast(inf2.props.distance, Float) * 24.0;
         b.tail = en.BulletTail.Line(16758801, 0.4, null);
         b.isHeavy = true;
-        b.onBulletHit = function(inf: Entity, rtLiftedArg1: tool.atk.AttackData): Void {
+        b.onBulletHit = function(inf: Entity, atk: tool.atk.AttackData): Void {
             this._level.fx.dirtExplosion((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 24.0, 6507316, 6451334);
-            if (rtLiftedArg1.isSuccess()) {
+            if (atk.isSuccess()) {
                 inf.bump(this.dir * cast(inf2.props.bump, Float), 0.0, null);
                 inf.setAffectS(8, cast(inf2.props.duration, Float));
             }

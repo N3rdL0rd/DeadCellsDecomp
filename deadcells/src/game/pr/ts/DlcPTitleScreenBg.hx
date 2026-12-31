@@ -566,24 +566,24 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             if (sb_frontGrass.tile.isDisposed() && titleLib2.pages.length == 1) {
                 sb_frontGrass.tile.setTexture(titleLib2.pages[0].innerTex);
             }
-            var hSpriteBE: HSpriteBE;
-            hSpriteBE = new HSpriteBE(sb_frontGrass, titleLib2, "DLCP_titleFrontGrass", n);
+            var e: HSpriteBE;
+            e = new HSpriteBE(sb_frontGrass, titleLib2, "DLCP_titleFrontGrass", n);
             var pivot2: SpritePivot;
-            pivot2 = hSpriteBE.pivot;
+            pivot2 = e.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            hSpriteBE.updateTile();
+            e.updateTile();
             var pivot3: SpritePivot;
-            pivot3 = hSpriteBE.pivot;
+            pivot3 = e.pivot;
             pivot3.centerFactorX = 0.5;
             pivot3.centerFactorY = 0.5;
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            hSpriteBE.updateTile();
-            hSpriteBE.a = 0.9 + Math.random() * 0.09999999999999998;
-            this.grass.push({ e: hSpriteBE, ox: Math.random() * 25.0 * (Std.random(2) * 2 - 1) + 300 * i / grassCount, oy: -36.0 + Math.random() * 4.0 + 40 * i / grassCount, s: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1), r: Math.random() * 0.3 * (Std.random(2) * 2 - 1), dr: 0.04 + Math.random() * 0.07999999999999999, alpha: hSpriteBE.a });
+            e.updateTile();
+            e.a = 0.9 + Math.random() * 0.09999999999999998;
+            this.grass.push({ e: e, ox: Math.random() * 25.0 * (Std.random(2) * 2 - 1) + 300 * i / grassCount, oy: -36.0 + Math.random() * 4.0 + 40 * i / grassCount, s: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1), r: Math.random() * 0.3 * (Std.random(2) * 2 - 1), dr: 0.04 + Math.random() * 0.07999999999999999, alpha: e.a });
         }
         this.windInfluenceObj.push({ e: this.front, rotPow: 0.05, sXPow: 0.001, sYPow: 0.001, r: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1) });
         this.windInfluenceObj.push({ e: this.pineTreeFront1, rotPow: 0.27, sXPow: 0.007, sYPow: 0.003, r: (0.7 + Math.random() * 0.6000000000000001) * (Std.random(2) * 2 - 1) });
@@ -1205,14 +1205,14 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             i++;
         }
         for (l in this.windInfluenceObj) {
-            var pow_: Float;
-            pow_ = l.r;
+            var pow: Float;
+            pow = l.r;
             var lE: HSprite;
             lE = l.e;
             var lRotPow: Float;
             lRotPow = l.rotPow;
             var value5: Float;
-            value5 = l.rotPow * pow_;
+            value5 = l.rotPow * pow;
             var ftime4: Float;
             ftime4 = this.ftime;
             var value6: Float;
@@ -1227,7 +1227,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var lSXPow: Float;
             lSXPow = l.sXPow;
             var value8: Float;
-            value8 = l.sXPow * pow_;
+            value8 = l.sXPow * pow;
             var ftime6: Float;
             ftime6 = this.ftime;
             var value9: Float;
@@ -1238,7 +1238,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var lSYPow: Float;
             lSYPow = l.sYPow;
             var value10: Float;
-            value10 = l.sYPow * pow_;
+            value10 = l.sYPow * pow;
             var ftime7: Float;
             ftime7 = this.ftime;
             var value11: Float;
@@ -1251,8 +1251,8 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             value12 = 6.28 * i;
             var grass: Array<{ var alpha: Float; var dr: Float; var e: HSpriteBE; var ox: Float; var oy: Float; var r: Float; var s: Float; }>;
             grass = cast this.grass;
-            var value13: Float;
-            value13 = value12 / this.grass.length;
+            var off: Float;
+            off = value12 / this.grass.length;
             var eR: Float;
             eR = e.r;
             var eDr: Float;
@@ -1260,20 +1260,20 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var ftime8: Float;
             ftime8 = this.ftime;
             var value14: Float;
-            value14 = Math.cos(value13 + this.ftime * 0.04);
+            value14 = Math.cos(off + this.ftime * 0.04);
             var value15: Float;
             value15 = eR + eDr * value14;
             var ftime9: Float;
             ftime9 = this.ftime;
             var value16: Float;
-            value16 = Math.sin(value13 + this.ftime * 0.01);
+            value16 = Math.sin(off + this.ftime * 0.01);
             var eE: HSpriteBE;
             eE = e.e;
             eE.rotation = value15 + 0.1 * value16;
             var eS: Float;
             eS = e.s;
             var value17: Float;
-            value17 = i * 0.3 + value13;
+            value17 = i * 0.3 + off;
             var ftime10: Float;
             ftime10 = this.ftime;
             var value18: Float;
@@ -1284,7 +1284,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var eS2: Float;
             eS2 = e.s;
             var value19: Float;
-            value19 = i * 0.3 + value13;
+            value19 = i * 0.3 + off;
             var ftime11: Float;
             ftime11 = this.ftime;
             var value20: Float;
@@ -1295,7 +1295,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
             var ftime12: Float;
             ftime12 = this.ftime;
             var value21: Float;
-            value21 = Math.cos(value13 + this.ftime * 0.1 + i * 0.2);
+            value21 = Math.cos(off + this.ftime * 0.1 + i * 0.2);
             var eE3: HSpriteBE;
             eE3 = e.e;
             eE3.x = eOx + 0.66 * value21;
@@ -1467,7 +1467,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg2.rawTile.dx = iPoint.x;
         bg2.rawTile.dy = iPoint.y;
-        var x: Float = bg2.rawTile.width;
+        var baseX: Float = bg2.rawTile.width;
         var bg3: HSprite = this.bg;
         if (!bg3.destroyed && bg3.lib != null && bg3.groupName != null && bg3.frameData != null) {
             var frameData3: FrameData = bg3.frameData;
@@ -1507,21 +1507,21 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         }
         bg3.rawTile.dx = iPoint.x;
         bg3.rawTile.dy = iPoint.y;
-        var y: Float = bg3.rawTile.height;
+        var baseY: Float = bg3.rawTile.height;
         var count: Int = 1;
         if (this.gameOverVersion) {
             count = 3000;
-            this.createBatPack(x, y, Std.int(count * 0.1));
-            var n1: Int = Std.int(count * 0.3);
-            var n2: Int = Std.int(count * 0.6);
+            this.createBatPack(baseX, baseY, Std.int(count * 0.1));
+            var count2: Int = Std.int(count * 0.3);
+            var count: Int = Std.int(count * 0.6);
             this.delayer.addS(null, function(): Void {
-                f(x, y, n1);
+                f(baseX, baseY, count2);
             }, 0.4);
             this.delayer.addS(null, function(): Void {
-                f(x, y, n2);
+                f(baseX, baseY, count);
             }, 0.8);
         } else {
-            this.createBatPack(x, y, 3 + Std.random(4));
+            this.createBatPack(baseX, baseY, 3 + Std.random(4));
         }
     }
 
@@ -1661,7 +1661,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         e.y = y;
         var dx: Float = dir * (5.0 + (Math.random() * 2.0)) * spd;
         var dy: Float = -(dx < 0.0 ? -dx : dx) * vy * (0.9 + Math.random() * 0.20000000000000007) * spd;
-        this.createChildProcess(function(e_p: Process): Void {
+        this.createChildProcess(function(p: Process): Void {
         var sprite: HSprite = e;
         var x3: Float = sprite.x + spdMul * dx * (0.9 + 0.1 * Math.cos(this.ftime * 0.03)) * this.tmod;
         sprite.x = x3;
@@ -1676,7 +1676,7 @@ class DlcPTitleScreenBg extends pr.TitleScreenBgBase {
         spdMul += (1.0 - spdMul) * 0.025 * this.tmod;
         var x2: Float = e.x;
         if (x2 <= -20.0) {
-            e_p.destroyed = true;
+            p.destroyed = true;
         }
         }, function(p: Process) {
         if (e != null && e.parent != null) {

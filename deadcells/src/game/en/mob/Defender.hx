@@ -189,16 +189,16 @@ class Defender extends en.Mob {
             }
             atk.playReleaseSfx(null, null);
         };
-        atk.dynOnTouchEntity = function(target: Entity): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, target);
+        atk.dynOnTouchEntity = function(e: Entity): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
-        var run = super.getOldSkillInfos("run");
-        var s: OldSkill = super.createOldSkill(run.id, null);
-        s.setTimers(run.charge, run.coolDown, run.lockAiAfter);
-        s.useSoundsFromMob(run);
+        var inf2 = super.getOldSkillInfos("run");
+        var s: OldSkill = super.createOldSkill(inf2.id, null);
+        s.setTimers(inf2.charge, inf2.coolDown, inf2.lockAiAfter);
+        s.useSoundsFromMob(inf2);
         s.dynOnExecute = function(ratio: Float): Void {
             var cd2: tool.Cooldown = this.cd;
-            cd2._setF(199229440, cast(run.props.duration, Float) * this.cd.baseFps, false);
+            cd2._setF(199229440, cast(inf2.props.duration, Float) * this.cd.baseFps, false);
             s.playReleaseSfx(null, null);
             this.disableRepellingForS(0.1, true);
         };

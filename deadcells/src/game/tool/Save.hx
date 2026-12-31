@@ -216,15 +216,15 @@ class Save {
                 newSlot.lastChange = Date.fromTime(timestamp * 1000.0);
             }
             if (h.flags & 128 != 0) {
-                var chunkPos2: Int = tool.Save.getPosition(data, h, tool.SaveContent.S_VersionNumber);
-                newSlot.versionNumber = data.getFloat(chunkPos2);
+                var chunkPos: Int = tool.Save.getPosition(data, h, tool.SaveContent.S_VersionNumber);
+                newSlot.versionNumber = data.getFloat(chunkPos);
             }
             if (newSlot.versionNumber == null) {
                 newSlot.versionNumber = tool.Save.guessVersionNumber(h);
             }
             if (h.flags & 256 != 0) {
-                var chunkPos3: Int = tool.Save.getPosition(data, h, tool.SaveContent.S_DLCMask);
-                newSlot.dlcMask = data.getInt32(chunkPos3);
+                var chunkPos: Int = tool.Save.getPosition(data, h, tool.SaveContent.S_DLCMask);
+                newSlot.dlcMask = data.getInt32(chunkPos);
             }
             if (includeUser && h.flags & 1 != 0 && tool.Save.shouldLoadUser(h)) {
                 var s: hxbit.Serializer = new hxbit.Serializer();
@@ -280,24 +280,24 @@ class Save {
         s.addKnownRef(user);
         var endSave2: haxe.io.Bytes = s.endSave();
         chunks.set(tool.SaveContent.S_User, endSave2);
-        var s1: hxbit.Serializer;
+        var s2: hxbit.Serializer;
         if (user.mainGame != null && !onlyGameData) {
-            s1 = new hxbit.Serializer();
-            s1.beginSave();
-            s1.addKnownRef(user.mainGame);
-            var endSave3: haxe.io.Bytes = s1.endSave();
+            s2 = new hxbit.Serializer();
+            s2.beginSave();
+            s2.addKnownRef(user.mainGame);
+            var endSave3: haxe.io.Bytes = s2.endSave();
             chunks.set(tool.SaveContent.S_Game, endSave3);
         }
         if (user.mainGameData != null) {
-            s1 = new hxbit.Serializer();
-            s1.beginSave();
+            s2 = new hxbit.Serializer();
+            s2.beginSave();
             if (user.mainGameData.sUser != null) {
-                s1.addKnownRef(user.mainGameData.sUser);
+                s2.addKnownRef(user.mainGameData.sUser);
             } else {
-                s1.addKnownRef(user);
+                s2.addKnownRef(user);
             }
-            s1.addKnownRef(user.mainGameData);
-            var endSave4: haxe.io.Bytes = s1.endSave();
+            s2.addKnownRef(user.mainGameData);
+            var endSave4: haxe.io.Bytes = s2.endSave();
             chunks.set(tool.SaveContent.S_UserAndGameData, endSave4);
         }
         var bdate: haxe.io.BytesBuffer = new haxe.io.BytesBuffer();
@@ -473,13 +473,13 @@ class Save {
         if (format_ != tool.Save.CURRENT_FORMAT) {
             return null;
         }
-        var sha: haxe.io.Bytes = bytes.sub(p, 20);
+        var sha1: haxe.io.Bytes = bytes.sub(p, 20);
         p += 20;
         bytes.blit(5, haxe.io.Bytes.alloc(20), 0, 20);
-        if (haxe.crypto.Sha1.make(bytes).compare(sha) != 0) {
+        if (haxe.crypto.Sha1.make(bytes).compare(sha1) != 0) {
             return null;
         }
-        bytes.blit(5, sha, 0, 20);
+        bytes.blit(5, sha1, 0, 20);
         var bhash: haxe.io.Bytes = bytes.sub(p, 20);
         p += 20;
         var bc: haxe.crypto.BaseCode = new haxe.crypto.BaseCode(haxe.io.Bytes.ofString("0123456789abcdef", null));
@@ -543,16 +543,16 @@ class Save {
                 user.mainGame.user = user;
             }
             if (header.flags & 4 != 0 && tool.Save.shouldLoadGameData(header)) {
-                var s2: hxbit.Serializer = new hxbit.Serializer();
-                s2.refs = new haxe.ds.IntMap<Dynamic>();
-                s2.beginLoad(data, tool.Save.getPosition(data, header, tool.SaveContent.S_UserAndGameData));
+                var s: hxbit.Serializer = new hxbit.Serializer();
+                s.refs = new haxe.ds.IntMap<Dynamic>();
+                s.beginLoad(data, tool.Save.getPosition(data, header, tool.SaveContent.S_UserAndGameData));
                 var c2: Class<Dynamic> = User;
-                var u2: User = s2.getKnownRef(c2);
+                var u2: User = s.getKnownRef(c2);
                 var c3: Class<Dynamic> = tool.GameData;
-                var ref3: tool.GameData = s2.getKnownRef(c3);
+                var ref3: tool.GameData = s.getKnownRef(c3);
                 user.mainGameData = ref3;
                 user.mainGameData.sUser = u2;
-                s2.endLoad();
+                s.endLoad();
             }
             user.onReload();
             return user;

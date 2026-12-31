@@ -112,7 +112,7 @@ class S_HeroWorm extends en.Mob {
             var p: HParticle = this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.35, null, null);
             p.a = 0.5;
         };
-            atk.dynOnTouchEntity = (this_) -> {
+            atk.dynOnTouchEntity = (e) -> {
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, inf.power, null);
             if (this.sourceItem != null) {
                 a.useItemAffixes(this.sourceItem);
@@ -120,13 +120,13 @@ class S_HeroWorm extends en.Mob {
             a.addTag(5);
             a.addTag(4);
             a.breachBonus = -1.0;
-            tool.atk.AttackUtils.hit(a, this_);
+            tool.atk.AttackUtils.hit(a, e);
             return;
         };
         }
         {
-            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
-            this.teleport = new OldSkill(inf1.id, this, function(_arg: Float) {
+            var inf: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
+            this.teleport = new OldSkill(inf.id, this, function(_arg: Float) {
             var dir2: Int = ((this.tcx > this.cx ? 1 : this.tcx < this.cx ? -1 : this.dir) >= 0 ? 1 : -1);
             if (this.onDirChange != null && this.dir != dir2) {
                 this.onDirChange(dir2);
@@ -136,12 +136,12 @@ class S_HeroWorm extends en.Mob {
             this.setPosCase(this.tcx, this.tcy, null, null);
             this.teleport.playReleaseSfx(0.1, null);
         });
-            this.teleport.useSoundsFromMob(inf1);
-            this.teleport.setTimers(inf1.charge + Math.random() * 0.3, inf1.coolDown, null);
+            this.teleport.useSoundsFromMob(inf);
+            this.teleport.setTimers(inf.charge + Math.random() * 0.3, inf.coolDown, null);
             this.teleport.dynOnChargeStart = function(): Void { this.teleport.playChargeSfx(0.2, null); };
             this.teleport.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 16528240); };
             var teleport: OldSkill = this.teleport;
-            var secToFrames: Float = teleport.secToFrames(inf1.coolDown * 2.0);
+            var secToFrames: Float = teleport.secToFrames(inf.coolDown * 2.0);
             teleport.coolDownF = secToFrames;
             teleport.onSetCooldown(secToFrames);
         }
@@ -257,7 +257,7 @@ class S_HeroWorm extends en.Mob {
         if (t == null) {
             super.behaviour_platformPatrol();
         } else {
-            var range: Int = cast 4;
+            var d: Int = cast 4;
             if (t == this.parent) {
                 if (t.get_pf() != null && t.get_pf() != super.get_pf() && super.canTeleportNow() && this.teleport.isReady() && !super.moveBlocked()) {
                     var h: tool.DecisionHelper<tool.CPoint> = new tool.DecisionHelper<tool.CPoint>((cast t.get_pf().getPoints() : Array<tool.CPoint>));
@@ -280,7 +280,7 @@ class S_HeroWorm extends en.Mob {
                     if (t.get_pf() != null && t.get_pf() == super.get_pf()) {
                         if (!this.cd._hasSetF(1732247552, ({ var cdFps: tool.Cooldown = this.cd; (1.0 + Math.random()) * cdFps.baseFps; }), false)) {
                             var move2: tool.AutoMove = this.move;
-                            var n: Int = t.cx + Std.random(range + 1) * (Std.random(2) * 2 - 1);
+                            var n: Int = t.cx + Std.random(d + 1) * (Std.random(2) * 2 - 1);
                             var left2: Int = super.get_pf().left;
                             var pf: Platform = super.get_pf();
                             var n2: Int = pf.left + pf.wid - 1;

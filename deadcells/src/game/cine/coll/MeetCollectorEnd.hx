@@ -40,7 +40,7 @@ class MeetCollectorEnd extends GameCinematic {
         var posCureMachineHole: tool.FPoint = new tool.FPoint(cureMachine.hole.x, cureMachine.hole.y);
         var cells: Array<UpgradeCell> = ([] : Array<UpgradeCell>);
         var c: UpgradeCell;
-        for (_ in 0...100) {
+        for (i in 0...100) {
             c = new UpgradeCell(pr.Game.ME, true, cast 0, null);
             var me: pr.Game = pr.Game.ME;
             me.curLevel.scroller.addChildAt(c, Const.DP_ROOM_MAIN);

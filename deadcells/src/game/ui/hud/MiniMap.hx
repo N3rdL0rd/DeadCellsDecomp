@@ -781,14 +781,14 @@ class MiniMap extends Process {
         var lMapWid3: Int;
         var lMapHei3: Int;
         var lMapWid4: Int;
-        var bitmap: h2d.Bitmap;
-        var drawSlope: ((Int, Int, Bool) -> Void) = (this_, x, y) -> {
+        var bmp: h2d.Bitmap;
+        var drawSlope: ((Int, Int, Bool) -> Void) = (x2, x, y) -> {
         var lMapWid3: Int;
         var lMapHei3: Int;
         var lMapWid4: Float;
-        var bitmap: Float;
+        var bmp: Float;
         this.cells.setDefaultColor(-7711);
-        var offsetX: Int = this_ + (y ? -1 : 1);
+        var offsetX: Int = x2 + (y ? -1 : 1);
         var offsetY: Int = x + 1;
         for (px in 0...cellsScale) {
             var tpx: Int = px;
@@ -799,7 +799,7 @@ class MiniMap extends Process {
                 var py: Int = cellsScale - 1 - ipy;
                 var cells3: h2d.TileGroup = this.cells;
                 var content2 = cells3.content;
-                lMapWid3 = this_ * cellsScale + px;
+                lMapWid3 = x2 * cellsScale + px;
                 lMapHei3 = x * cellsScale + py;
                 lMapWid4 = 1.0 / cellsScale;
                 var value: Float = 1.0 / cellsScale;
@@ -812,11 +812,11 @@ class MiniMap extends Process {
                 var n: Int = offsetX * cellsScale + (cellsScale - 1 - px);
                 var n2: Int = offsetY * cellsScale + ipy;
                 var value2: Float = 1.0 / cellsScale;
-                bitmap = 1.0 / cellsScale;
+                bmp = 1.0 / cellsScale;
                 var curColor3: h3d.Vector = cells4.curColor;
                 var this3: MiniMap = this;
                 var cells5: h2d.TileGroup = this3.cells;
-                content3.addTransform(n, n2, value2, bitmap, 0.0, curColor3, cells5.tile);
+                content3.addTransform(n, n2, value2, bmp, 0.0, curColor3, cells5.tile);
             }
         }
         this.cells.setDefaultColor(9279725);
@@ -968,12 +968,12 @@ class MiniMap extends Process {
                 if (n9 == null) {
                     n9 = 0;
                 }
-                bitmap = new h2d.Bitmap(Assets.gameElements.getTile("minimapBoss", n9, value4, value5, null), fgIcons3);
+                bmp = new h2d.Bitmap(Assets.gameElements.getTile("minimapBoss", n9, value4, value5, null), fgIcons3);
                 var iconScale: Float = MiniMap.ICON_SCALE;
-                bitmap.scaleX = iconScale;
-                bitmap.scaleY = iconScale;
-                bitmap.x = m.cx + room.x;
-                bitmap.y = m.cy + room.y;
+                bmp.scaleX = iconScale;
+                bmp.scaleY = iconScale;
+                bmp.x = m.cx + room.x;
+                bmp.y = m.cy + room.y;
             }
         }
     }
@@ -1618,8 +1618,8 @@ class MiniMap extends Process {
                         movementSticks2 = controller8.getMovementSticks(true);
                         var leftDeadZone3: Null<Float>;
                         leftDeadZone3 = controller8.leftDeadZone;
-                        var axisValue4: Float = controller8.axisValue(12, 10, movementSticks2, leftDeadZone3, n4);
-                        ly = axisValue4;
+                        var ly2: Float = controller8.axisValue(12, 10, movementSticks2, leftDeadZone3, n4);
+                        ly = ly2;
                     }
                     var isPressed3: Bool;
                     if (!(0.5 < Math.abs(rx)) && !(0.5 < Math.abs(ry)) && !(0.5 < Math.abs(lx)) && !(0.5 < Math.abs(ly))) {
@@ -1802,15 +1802,15 @@ class MiniMap extends Process {
             this.onResize();
         }
         this.fgContainer.set_visible(this.isFullscreen && this.baseScale > 1.2);
-        var i1: Int = 0;
+        var i: Int = 0;
         this.fow.circle.set_visible(false);
-        while (i1 < this.trackers.length) {
-            var e: MMTracker = this.trackers[i1];
+        while (i < this.trackers.length) {
+            var e: MMTracker = this.trackers[i];
             if (e.e.destroyed) {
                 this.disposeTracker(e);
-                this.trackers.splice(i1, 1);
+                this.trackers.splice(i, 1);
             } else {
-                i1++;
+                i++;
                 var ecx: Int = e.e.cx;
                 var ecy: Int = e.e.cy;
                 if (Std.is(e.e, en.inter.BreakableGround)) {
@@ -2053,11 +2053,11 @@ class MiniMap extends Process {
         var baseScale: Float = this.baseScale;
         var minScale: Float = this.minScale;
         this.baseScale = (baseScale < minScale ? minScale : (baseScale > 3.5 ? 3.5 : baseScale));
-        var value7: Float = this.innerWid - this.level.map.wid * (this.baseScale * this.get_pixelScale());
+        var dx: Float = this.innerWid - this.level.map.wid * (this.baseScale * this.get_pixelScale());
         var dy: Float = this.innerHei - this.level.map.hei * (this.baseScale * this.get_pixelScale());
         var vpX3: Float = this.vpX;
-        var value8: Float = ((value7 > 0.0 ? value7 * 0.5 : 0.0) - this.innerWid * 0.5) / -(this.baseScale * this.get_pixelScale());
-        var value9: Float = ((value7 > 0.0 ? value7 * 0.5 : value7) - this.innerWid * 0.5) / -(this.baseScale * this.get_pixelScale());
+        var value8: Float = ((dx > 0.0 ? dx * 0.5 : 0.0) - this.innerWid * 0.5) / -(this.baseScale * this.get_pixelScale());
+        var value9: Float = ((dx > 0.0 ? dx * 0.5 : dx) - this.innerWid * 0.5) / -(this.baseScale * this.get_pixelScale());
         var value10: Float;
         if (vpX3 < value8) {
             value10 = value8;

@@ -140,7 +140,7 @@ class StatsPanel extends Process {
             for (i in 0...this.stats.length) {
                 var s: Text = this.stats[i];
                 var inter: h2d.Interactive = new h2d.Interactive(cast(fCategory.minWidth, Int) / s.scaleX, s.get_textHeight(), s, null);
-                inter.onMove = (this_) -> this.select(i);
+                inter.onMove = (e) -> this.select(i);
             }
             return;
         };
@@ -1637,30 +1637,30 @@ class StatsPanel extends Process {
             makeText.onResize();
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
-        var total = pr.Game.ME.user.userStats.challengeSucceded + pr.Game.ME.user.userStats.challengeFailed;
-        var suc: Float;
-        if (total == 0) {
-            suc = 0.0;
+        var npk = pr.Game.ME.user.userStats.challengeSucceded + pr.Game.ME.user.userStats.challengeFailed;
+        var npkS: Float;
+        if (npk == 0) {
+            npkS = 0.0;
         } else {
-            var value: Float = pr.Game.ME.user.userStats.challengeSucceded / total * 100.0;
+            var value: Float = pr.Game.ME.user.userStats.challengeSucceded / npk * 100.0;
             var precision: Null<Int> = 1;
             if (precision == null) precision = 2;
             var digits = cast(precision,Int);
             if (0 >= digits) {
                 var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
                 var value3: Float = value2;
-                suc = value3;
+                npkS = value3;
             } else {
                 var value4: Float = Math.pow(10.0, digits);
                 var value5: Float = value * value4;
                 var value2 = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0)));
                 var value6: Float = value2;
-                suc = value6 / value4;
+                npkS = value6 / value4;
             }
         }
         {
             var inlineL113_4: String = Lang.t.get("Défis de portail secret réussis",null);
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.challengeSucceded + " (" + suc + "%)";
+            var rpValue: Dynamic = pr.Game.ME.user.userStats.challengeSucceded + " (" + npkS + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
@@ -1680,29 +1680,29 @@ class StatsPanel extends Process {
             makeText.onResize();
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
-        var fail: Float;
-        if (total == 0) {
-            fail = 0.0;
+        var npkF: Float;
+        if (npk == 0) {
+            npkF = 0.0;
         } else {
-            var value: Float = pr.Game.ME.user.userStats.challengeFailed / total * 100.0;
+            var value: Float = pr.Game.ME.user.userStats.challengeFailed / npk * 100.0;
             var precision: Null<Int> = 1;
             if (precision == null) precision = 2;
             var digits = cast(precision,Int);
             if (0 >= digits) {
                 var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
                 var value3: Float = value2;
-                fail = value3;
+                npkF = value3;
             } else {
                 var value4: Float = Math.pow(10.0, digits);
                 var value5: Float = value * value4;
                 var value2 = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0)));
                 var value6: Float = value2;
-                fail = value6 / value4;
+                npkF = value6 / value4;
             }
         }
         {
             var inlineL113_5: String = Lang.t.get("Défis de portail secret ratés",null);
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.challengeFailed + " (" + fail + "%)";
+            var rpValue: Dynamic = pr.Game.ME.user.userStats.challengeFailed + " (" + npkF + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
@@ -1747,50 +1747,50 @@ class StatsPanel extends Process {
             }
             hSprite.alpha = cast(v08, Float);
         }
-        var total = pr.Game.ME.user.userStats.timedDoorChallSucceeded + pr.Game.ME.user.userStats.timedDoorChallFailed;
-        var suc: Float;
-        if (total == 0) {
-            suc = 0.0;
+        var npk = pr.Game.ME.user.userStats.timedDoorChallSucceeded + pr.Game.ME.user.userStats.timedDoorChallFailed;
+        var npkS: Float;
+        if (npk == 0) {
+            npkS = 0.0;
         } else {
-            var value: Float = pr.Game.ME.user.userStats.timedDoorChallSucceeded / total * 100.0;
+            var value: Float = pr.Game.ME.user.userStats.timedDoorChallSucceeded / npk * 100.0;
             var precision: Null<Int> = 1;
             if (precision == null) precision = 2;
             var digits = cast(precision,Int);
             if (0 >= digits) {
                 var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
                 var value3: Float = value2;
-                suc = value3;
+                npkS = value3;
             } else {
                 var value4: Float = Math.pow(10.0, digits);
                 var value5: Float = value * value4;
                 var value2 = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0)));
                 var value6: Float = value2;
-                suc = value6 / value4;
+                npkS = value6 / value4;
             }
         }
-        var fail: Float;
-        if (total == 0) {
-            fail = 0.0;
+        var npkF: Float;
+        if (npk == 0) {
+            npkF = 0.0;
         } else {
-            var value: Float = pr.Game.ME.user.userStats.timedDoorChallFailed / total * 100.0;
+            var value: Float = pr.Game.ME.user.userStats.timedDoorChallFailed / npk * 100.0;
             var precision: Null<Int> = 1;
             if (precision == null) precision = 2;
             var digits = cast(precision,Int);
             if (0 >= digits) {
                 var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
                 var value3: Float = value2;
-                fail = value3;
+                npkF = value3;
             } else {
                 var value4: Float = Math.pow(10.0, digits);
                 var value5: Float = value * value4;
                 var value2 = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0)));
                 var value6: Float = value2;
-                fail = value6 / value4;
+                npkF = value6 / value4;
             }
         }
         {
             var inlineL113_6: String = Lang.t.get("Défis de porte chronométré réussis",null);
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.timedDoorChallSucceeded + " (" + suc + "%)";
+            var rpValue: Dynamic = pr.Game.ME.user.userStats.timedDoorChallSucceeded + " (" + npkS + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
@@ -1812,7 +1812,7 @@ class StatsPanel extends Process {
         }
         {
             var inlineL113_7: String = Lang.t.get("Défis de porte chronométré ratés",null);
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.timedDoorChallFailed + " (" + fail + "%)";
+            var rpValue: Dynamic = pr.Game.ME.user.userStats.timedDoorChallFailed + " (" + npkF + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
@@ -1857,50 +1857,50 @@ class StatsPanel extends Process {
             }
             hSprite.alpha = cast(v08, Float);
         }
-        var total = pr.Game.ME.user.userStats.perfectKillsChallSucceeded + pr.Game.ME.user.userStats.perfectKillsChallFailed;
-        var suc: Float;
-        if (total == 0) {
-            suc = 0.0;
+        var npk = pr.Game.ME.user.userStats.perfectKillsChallSucceeded + pr.Game.ME.user.userStats.perfectKillsChallFailed;
+        var npkS: Float;
+        if (npk == 0) {
+            npkS = 0.0;
         } else {
-            var value: Float = pr.Game.ME.user.userStats.perfectKillsChallSucceeded / total * 100.0;
+            var value: Float = pr.Game.ME.user.userStats.perfectKillsChallSucceeded / npk * 100.0;
             var precision: Null<Int> = 1;
             if (precision == null) precision = 2;
             var digits = cast(precision,Int);
             if (0 >= digits) {
                 var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
                 var value3: Float = value2;
-                suc = value3;
+                npkS = value3;
             } else {
                 var value4: Float = Math.pow(10.0, digits);
                 var value5: Float = value * value4;
                 var value2 = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0)));
                 var value6: Float = value2;
-                suc = value6 / value4;
+                npkS = value6 / value4;
             }
         }
-        var fail: Float;
-        if (total == 0) {
-            fail = 0.0;
+        var npkF: Float;
+        if (npk == 0) {
+            npkF = 0.0;
         } else {
-            var value: Float = pr.Game.ME.user.userStats.perfectKillsChallFailed / total * 100.0;
+            var value: Float = pr.Game.ME.user.userStats.perfectKillsChallFailed / npk * 100.0;
             var precision: Null<Int> = 1;
             if (precision == null) precision = 2;
             var digits = cast(precision,Int);
             if (0 >= digits) {
                 var value2 = Std.int((value > 0.0 ? value + 0.5 : (value < 0.0 ? value - 0.5 : 0.0)));
                 var value3: Float = value2;
-                fail = value3;
+                npkF = value3;
             } else {
                 var value4: Float = Math.pow(10.0, digits);
                 var value5: Float = value * value4;
                 var value2 = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0)));
                 var value6: Float = value2;
-                fail = value6 / value4;
+                npkF = value6 / value4;
             }
         }
         {
             var inlineL113_8: String = Lang.t.get("Défis de porte de perfection réussis",null);
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.perfectKillsChallSucceeded + " (" + suc + "%)";
+            var rpValue: Dynamic = pr.Game.ME.user.userStats.perfectKillsChallSucceeded + " (" + npkS + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
@@ -1922,7 +1922,7 @@ class StatsPanel extends Process {
         }
         {
             var inlineL113_9: String = Lang.t.get("Défis de porte de perfection ratés",null);
-            var rpValue: Dynamic = pr.Game.ME.user.userStats.perfectKillsChallFailed + " (" + fail + "%)";
+            var rpValue: Dynamic = pr.Game.ME.user.userStats.perfectKillsChallFailed + " (" + npkF + "%)";
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
@@ -1981,8 +1981,8 @@ class StatsPanel extends Process {
         var hSprite: HSprite = null;
         var pivot2: SpritePivot = null;
         var n: Int = 0;
-        for (m1 in pr.Game.ME.user.userStats.monsters) {
-            n += m1.killed;
+        for (m in pr.Game.ME.user.userStats.monsters) {
+            n += m.killed;
         }
         {
         var totalLabel: String = Lang.t.get("Total de monstres occis",null);
@@ -2127,7 +2127,7 @@ class StatsPanel extends Process {
     public function showDeath(): Void {
         {
             var inlineL113: String = Lang.t.get("Morts",null);
-            var rpValue: Int = ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (mob in userUserStats.monsters) deaths += mob.killedBy; deaths; });
+            var rpValue: Int = ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; });
             var flow: h2d.Flow = new h2d.Flow(this.fContent);
             if (this.fContent.children.length > 1) {
                 var rpGuiKey12 = "st_counterReducing";
@@ -2147,9 +2147,9 @@ class StatsPanel extends Process {
             makeText.onResize();
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
-        var n = 0; for (mob in pr.Game.ME.user.userStats.monsters) n += mob.killedBy;
+        var n = 0; for (m in pr.Game.ME.user.userStats.monsters) n += m.killedBy;
         var prct: Float;
-        var value = (({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (mob in userUserStats.monsters) deaths += mob.killedBy; deaths; }) == 0 ? 0.0 : n / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (mob in userUserStats.monsters) deaths += mob.killedBy; deaths; })) * 100.0;
+        var value = (({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; }) == 0 ? 0.0 : n / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; })) * 100.0;
         var precision: Null<Int> = 1;
         if (precision == null) precision = 2;
         var digits = cast(precision,Int);
@@ -2186,7 +2186,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(n + " (" + prct + "%)") + "@PE}"), null, true, flow);
         }
         var prct: Float;
-        var value = (({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (mob in userUserStats.monsters) deaths += mob.killedBy; deaths; }) == 0 ? 0.0 : pr.Game.ME.user.userStats.deathByTrap / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (mob in userUserStats.monsters) deaths += mob.killedBy; deaths; })) * 100.0;
+        var value = (({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; }) == 0 ? 0.0 : pr.Game.ME.user.userStats.deathByTrap / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; })) * 100.0;
         var precision: Null<Int> = 1;
         if (precision == null) precision = 2;
         var digits = cast(precision,Int);
@@ -2224,7 +2224,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
         var prct: Float;
-        var value = (({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (mob in userUserStats.monsters) deaths += mob.killedBy; deaths; }) == 0 ? 0.0 : pr.Game.ME.user.userStats.deathByTrapCL / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (mob in userUserStats.monsters) deaths += mob.killedBy; deaths; })) * 100.0;
+        var value = (({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; }) == 0 ? 0.0 : pr.Game.ME.user.userStats.deathByTrapCL / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; })) * 100.0;
         var precision: Null<Int> = 1;
         if (precision == null) precision = 2;
         var digits = cast(precision,Int);
@@ -2262,7 +2262,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
         var prct: Float;
-        var value = (({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (mob in userUserStats.monsters) deaths += mob.killedBy; deaths; }) == 0 ? 0.0 : pr.Game.ME.user.userStats.deathByFatalFall / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (mob in userUserStats.monsters) deaths += mob.killedBy; deaths; })) * 100.0;
+        var value = (({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; }) == 0 ? 0.0 : pr.Game.ME.user.userStats.deathByFatalFall / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; })) * 100.0;
         var precision: Null<Int> = 1;
         if (precision == null) precision = 2;
         var digits = cast(precision,Int);
@@ -2300,7 +2300,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
         var prct: Float;
-        var value = pr.Game.ME.user.userStats.deathByInfection / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (mob in userUserStats.monsters) deaths += mob.killedBy; deaths; }) * 100.0;
+        var value = pr.Game.ME.user.userStats.deathByInfection / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; }) * 100.0;
         var precision: Null<Int> = 1;
         if (precision == null) precision = 2;
         var digits = cast(precision,Int);
@@ -2338,7 +2338,7 @@ class StatsPanel extends Process {
             Assets.makeText(Lang.t.untranslated("{" + Std.string(rpValue) + "@PE}"), null, true, flow);
         }
         var prct: Float;
-        var value = (({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (mob in userUserStats.monsters) deaths += mob.killedBy; deaths; }) == 0 ? 0.0 : pr.Game.ME.user.userStats.deathBySuicide / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (mob in userUserStats.monsters) deaths += mob.killedBy; deaths; })) * 100.0;
+        var value = (({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; }) == 0 ? 0.0 : pr.Game.ME.user.userStats.deathBySuicide / ({ var userUserStats: UserStats = pr.Game.ME.user.userStats; var deaths = 0; deaths += userUserStats.deathByTrapCL; deaths +=  userUserStats.deathByTrap; deaths += userUserStats.deathByFatalFall; deaths += userUserStats.deathByInfection; deaths += userUserStats.deathBySuicide; for (m in userUserStats.monsters) deaths += m.killedBy; deaths; })) * 100.0;
         var precision: Null<Int> = 1;
         if (precision == null) precision = 2;
         var digits = cast(precision,Int);

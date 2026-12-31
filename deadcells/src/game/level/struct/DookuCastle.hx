@@ -29,7 +29,7 @@ class DookuCastle extends level.LevelStruct {
     public var bigRoomCount: Int;
     public var crossGroup: Int;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
         this.bigRoomCount = 0;
         this.exitRoom = "DookuCastleExit";
         this.bcDoor4Type = "Treasure";
@@ -50,7 +50,7 @@ class DookuCastle extends level.LevelStruct {
         enumValueMap2.set(SpecialRoomFloor.Second, (["exitDeath"] : Array<String>));
         enumValueMap2.set(SpecialRoomFloor.Both, (["shop", "ram rune", "vine rune", "exitBlackBridge", ""] : Array<String>));
         this.wantedSpecialRooms = enumValueMap2;
-        super(user, level_, rng);
+        super(user, level, rng);
         this.chosenSpecialRooms = this.wantedSpecialRooms;
     }
 
@@ -83,43 +83,43 @@ class DookuCastle extends level.LevelStruct {
 
     public override function buildSecondaryRooms(): Void {
         var room: RoomNode = null;
-        for (room_it in super.addRooms("Combat", null, 119, this.combatRoomCountBeforeCross, "bigRoom0-ExitTop0", "cross0", null)) {
-            room = room_it;
+        for (room2 in super.addRooms("Combat", null, 119, this.combatRoomCountBeforeCross, "bigRoom0-ExitTop0", "cross0", null)) {
+            room = room2;
             room.setConstraint(LinkConstraint.LeftOnly);
         }
         super.addRooms("Combat", null, 119, this.combatRoomCountBeforeSpecialRoom, "cross0", "specialRoom0", null);
         super.addRooms("Combat", null, 126, this.combatRoomCountBeforeBigRoom, "cross0", "bigRoom1-Entrance", null);
         var room: RoomNode = null;
-        for (room_it in super.addRooms("Combat", null, 119, this.combatRoomCountBeforeCross, "bigRoom0-ExitTop1", "cross1", null)) {
-            room = room_it;
+        for (room2 in super.addRooms("Combat", null, 119, this.combatRoomCountBeforeCross, "bigRoom0-ExitTop1", "cross1", null)) {
+            room = room2;
             room.setConstraint(LinkConstraint.RightOnly);
         }
         super.addRooms("Combat", null, 119, this.combatRoomCountBeforeSpecialRoom, "cross1", "specialRoom1", null);
         super.addRooms("Combat", null, 126, this.combatRoomCountBeforeBigRoom, "cross1", "bigRoom1-Extension", null);
         super.addRooms("Combat", null, 119, this.combatRoomCountBeforeSpecialRoom, "bigRoom0-ExitEnd", "specialRoom2", null);
         var room: RoomNode = null;
-        for (room_it in super.addRooms("Combat", null, 119, this.combatRoomCountBeforeCross, "bigRoom1-ExitTop0", "cross2", null)) {
-            room = room_it;
+        for (room2 in super.addRooms("Combat", null, 119, this.combatRoomCountBeforeCross, "bigRoom1-ExitTop0", "cross2", null)) {
+            room = room2;
             room.setConstraint(LinkConstraint.LeftOnly);
         }
         var room: RoomNode = null;
-        for (room_it in super.addRooms("Combat", null, 121, this.combatRoomCountBeforeSpecialRoom, "cross2", "specialRoom3", null)) {
-            room = room_it;
+        for (room2 in super.addRooms("Combat", null, 121, this.combatRoomCountBeforeSpecialRoom, "cross2", "specialRoom3", null)) {
+            room = room2;
             room.addFlag(RoomFlag.Outside);
         }
         var room: RoomNode = null;
-        for (room_it in super.addRooms("Combat", null, 121, this.combatRoomCountBeforeSpecialRoom, "cross2", "specialRoom4", null)) {
-            room = room_it;
+        for (room2 in super.addRooms("Combat", null, 121, this.combatRoomCountBeforeSpecialRoom, "cross2", "specialRoom4", null)) {
+            room = room2;
             room.addFlag(RoomFlag.Outside);
         }
         var room: RoomNode = null;
-        for (room_it in super.addRooms("Combat", null, 119, this.combatRoomCountBeforeCross, "bigRoom1-ExitTop1", "cross3", null)) {
-            room = room_it;
+        for (room2 in super.addRooms("Combat", null, 119, this.combatRoomCountBeforeCross, "bigRoom1-ExitTop1", "cross3", null)) {
+            room = room2;
             room.setConstraint(LinkConstraint.RightOnly);
         }
         var room: RoomNode = null;
-        for (room_it in super.addRooms("Combat", null, 121, this.combatRoomCountBeforeSpecialRoom, "cross3", "specialRoom5", null)) {
-            room = room_it;
+        for (room2 in super.addRooms("Combat", null, 121, this.combatRoomCountBeforeSpecialRoom, "cross3", "specialRoom5", null)) {
+            room = room2;
             room.addFlag(RoomFlag.Outside);
         }
         for (room in super.addRooms("Combat", null, 121, this.combatRoomCountBeforeSpecialRoom, "cross3", "specialRoom6", null)) {
@@ -160,19 +160,19 @@ class DookuCastle extends level.LevelStruct {
     public function computeChosenSpecialRooms(): Void {
         var floor: { function hasNext(): Bool; function next(): SpecialRoomFloor; } = this.specialRoomsCount.keys();
         while (floor.hasNext()) {
-            var floor1: SpecialRoomFloor = floor.next();
-            var roomCount: Int = (cast(this.specialRoomsCount.get(floor1), Int) : Int) - (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(floor1).length;
+            var floor: SpecialRoomFloor = floor.next();
+            var roomCount: Int = (cast(this.specialRoomsCount.get(floor), Int) : Int) - (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(floor).length;
             if (roomCount == 0) {
                 continue;
             }
             Lib.shuffleArray((cast ((cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(SpecialRoomFloor.Both)) : Array<Dynamic>), this.rng.random);
             var chosenSpecialRooms2: haxe.Constraints.IMap<Dynamic, Dynamic> = this.chosenSpecialRooms;
-            var concat: hl.types.ArrayObj<Dynamic> = (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(floor1).concat((cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(SpecialRoomFloor.Both).slice(0, roomCount));
-            (cast chosenSpecialRooms2 : haxe.ds.EnumValueMap<Dynamic,Dynamic>).set(floor1, concat);
+            var concat: hl.types.ArrayObj<Dynamic> = (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(floor).concat((cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(SpecialRoomFloor.Both).slice(0, roomCount));
+            (cast chosenSpecialRooms2 : haxe.ds.EnumValueMap<Dynamic,Dynamic>).set(floor, concat);
             var chosenSpecialRooms3: haxe.Constraints.IMap<Dynamic, Dynamic> = this.chosenSpecialRooms;
             var slice: hl.types.ArrayObj<Dynamic> = (cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(SpecialRoomFloor.Both).slice(roomCount, null);
             (cast chosenSpecialRooms3 : haxe.ds.EnumValueMap<Dynamic,Dynamic>).set(SpecialRoomFloor.Both, slice);
-            Lib.shuffleArray((cast ((cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(floor1)) : Array<Dynamic>), this.rng.random);
+            Lib.shuffleArray((cast ((cast this.chosenSpecialRooms : haxe.ds.EnumValueMap<Dynamic, hl.types.ArrayObj<Dynamic>>).get(floor)) : Array<Dynamic>), this.rng.random);
         }
     }
 

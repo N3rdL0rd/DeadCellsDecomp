@@ -264,23 +264,23 @@ class LevelAudio extends Process {
             }
             this.newEvents = null;
         }
-        var e1: Event = this.onHoldEvents;
+        var e: Event = this.onHoldEvents;
         this.onHoldEvents = null;
-        while (e1 != null) {
-            var next: Event = e1.nextOnHold;
-            if (e1.channel.manager == null) {
-                e1 = next;
+        while (e != null) {
+            var next: Event = e.nextOnHold;
+            if (e.channel.manager == null) {
+                e = next;
             } else {
                 var flag: Bool;
-                if (e1.target != null) {
-                    var e1Target2: Entity = e1.target;
+                if (e.target != null) {
+                    var e1Target2: Entity = e.target;
                     flag = !(e1Target2.life > 0 && !e1Target2.destroyed);
                 } else {
                     flag = false;
                 }
-                if(flag || (e1.holdCond != null && !e1.holdCond())) {                if (e1.fadeOutTime <= 0.0) {                    e1.channel.stop();                } else {                    e1.channel.fadeTo(0.0, e1.fadeOutTime, e1.channel.stop);                }} else {                e1.channel.priority = Std.int(this.ftime);                e1.nextOnHold = this.onHoldEvents;                this.onHoldEvents = e1;                if (e1.target != null) {                    var s1: hxd.snd.effect.Spatialization = (cast e1.channel.getEffect(hxd.snd.effect.Spatialization) : hxd.snd.effect.Spatialization);                    var e1Target3: Entity = e1.target;                    s1.position.x = (e1Target3.cx + e1Target3.xr) * 24.0 / 24.0;                    var e1Target: Entity = e1.target;                    s1.position.y = ((e1Target.cy + e1Target.yr) * 24.0 - e1Target.hei * 0.5) / 24.0;                }                if (e1.update != null) {                    e1.update(e1.channel);                }
+                if(flag || (e.holdCond != null && !e.holdCond())) {                if (e.fadeOutTime <= 0.0) {                    e.channel.stop();                } else {                    e.channel.fadeTo(0.0, e.fadeOutTime, e.channel.stop);                }} else {                e.channel.priority = Std.int(this.ftime);                e.nextOnHold = this.onHoldEvents;                this.onHoldEvents = e;                if (e.target != null) {                    var s: hxd.snd.effect.Spatialization = (cast e.channel.getEffect(hxd.snd.effect.Spatialization) : hxd.snd.effect.Spatialization);                    var e1Target3: Entity = e.target;                    s.position.x = (e1Target3.cx + e1Target3.xr) * 24.0 / 24.0;                    var e1Target: Entity = e.target;                    s.position.y = ((e1Target.cy + e1Target.yr) * 24.0 - e1Target.hei * 0.5) / 24.0;                }                if (e.update != null) {                    e.update(e.channel);                }
                 }
-                e1 = next;
+                e = next;
             }
         }
     }

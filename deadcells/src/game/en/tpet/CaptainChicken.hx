@@ -394,9 +394,9 @@ class CaptainChicken extends en.TwitchPet {
                 var d: Float = Math.sqrt((value5 - tx2) * (value5 - tx2) + (value6 - ty2) * (value6 - ty2));
                 if (d > 5.0) {
                     var spd: Float = 0.1 * (d > 144.0 ? 1.5 : 1.0);
-                    var a1: Float = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
-                    this.dx += Math.cos(a1) * spd;
-                    this.dy += Math.sin(a1) * spd;
+                    var a: Float = Math.atan2(this.ty - (this.cy + this.yr) * 24.0, this.tx - (this.cx + this.xr) * 24.0);
+                    this.dx += Math.cos(a) * spd;
+                    this.dy += Math.sin(a) * spd;
                 }
                 if (d <= 20.0) {
                     this.dx *= 0.75;
@@ -449,24 +449,24 @@ class CaptainChicken extends en.TwitchPet {
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e1: Entity = e.next();
-                    var is3: Bool = Std.is(e1, en.Mob);
-                    if (!is3 && !Std.is(e1, en.inter.door.BasicDoor)) {
+                    var e: Entity = e.next();
+                    var is3: Bool = Std.is(e, en.Mob);
+                    if (!is3 && !Std.is(e, en.inter.door.BasicDoor)) {
                         continue;
                     }
                     var flag5: Bool;
-                    if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
+                    if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
                         var value8: Float;
-                        if (e1 == null) {
+                        if (e == null) {
                             value8 = 99999.0;
                         } else {
                             var value9: Float;
-                            if (e1 == null) {
+                            if (e == null) {
                                 value9 = 99999.0;
                             } else {
                                 var rpHalf194 = 0.020833333333333332;
-                                var dx194 = this.cx + this.xr - (e1.cx + e1.xr);
-                                var dy194 = this.cy + this.yr - rpHalf194 * this.hei - (e1.cy + e1.yr - rpHalf194 * e1.hei);
+                                var dx194 = this.cx + this.xr - (e.cx + e.xr);
+                                var dy194 = this.cy + this.yr - rpHalf194 * this.hei - (e.cy + e.yr - rpHalf194 * e.hei);
                                 value9 = dx194 * dx194 + dy194 * dy194;
                             }
                             value8 = Math.sqrt(value9);
@@ -483,26 +483,26 @@ class CaptainChicken extends en.TwitchPet {
                         var tr0_rtLimit0:Null<Int> = null;
                         var tr0_rtOwner0:Entity = gameHero;
                         var tr0_var13: Bool;
-                        if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                        if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                             var tr0_var9: level.LevelMap;
                             if (gameHero._level == null) {
                                 tr0_var9 = null;
                             } else {
                                 tr0_var9 = gameHero._level.map;
                             }
-                            var tr0_eCx: Int = e1.cx;
-                            var tr0_eCy: Int = e1.cy;
+                            var tr0_eCx: Int = e.cx;
+                            var tr0_eCy: Int = e.cy;
                             tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                         } else {
                             tr0_var13 = false;
                         }
                         if (tr0_var13) {
-                            tr0_var361_2 = gameHero.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || gameHero.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                            tr0_var361_2 = gameHero.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || gameHero.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                         } else {
                             var tr0_var95: Int = Std.int((gameHero.cx + gameHero.xr) * 24.0 / 24.0);
                             var tr0_var106: Int = Std.int(((gameHero.cy + gameHero.yr) * 24.0 - gameHero.hei * 0.5) / 24.0);
-                            var tr0_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                            var tr0_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                            var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                            var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                             if (tr0_rtLimit0 != null) {
                                 var tr0_var127: Int = tr0_var95;
                                 var tr0_var29: Int = tr0_var106;
@@ -867,16 +867,16 @@ class CaptainChicken extends en.TwitchPet {
                             var level3: pr.Level = this._level;
                             var gameHero5: en.Hero = level3.game.hero;
                             var value10: Float;
-                            if (e1 == null) {
+                            if (e == null) {
                                 value10 = 99999.0;
                             } else {
                                 var value11: Float;
-                                if (e1 == null) {
+                                if (e == null) {
                                     value11 = 99999.0;
                                 } else {
                                     var rpHalf783 = 0.020833333333333332;
-                                    var dx783 = gameHero5.cx + gameHero5.xr - (e1.cx + e1.xr);
-                                    var dy783 = gameHero5.cy + gameHero5.yr - rpHalf783 * gameHero5.hei - (e1.cy + e1.yr - rpHalf783 * e1.hei);
+                                    var dx783 = gameHero5.cx + gameHero5.xr - (e.cx + e.xr);
+                                    var dy783 = gameHero5.cy + gameHero5.yr - rpHalf783 * gameHero5.hei - (e.cy + e.yr - rpHalf783 * e.hei);
                                     value11 = dx783 * dx783 + dy783 * dy783;
                                 }
                                 value10 = Math.sqrt(value11);
@@ -906,7 +906,7 @@ class CaptainChicken extends en.TwitchPet {
                         flag6 = false;
                     }
                     if (flag6) {
-                        target = e1;
+                        target = e;
                     }
                 }
                 if (target != null) {

@@ -113,8 +113,8 @@ class Throne extends BiomeDisp {
             throw "Cannot access tile when there is multiple pages";
         }
         var atlasPages = atlas.pages;
-        var p1: ParallaxBatch = super.createParallaxBatch(atlasPages[0], Const.DP_BACKGROUND);
-        var l: ParallaxLayer = p1.createLayer(1, 0.6, 1.0);
+        var p2: ParallaxBatch = super.createParallaxBatch(atlasPages[0], Const.DP_BACKGROUND);
+        var l: ParallaxLayer = p2.createLayer(1, 0.6, 1.0);
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (length in (atlas.groups.get("cloudTile") : LibGroup).anim) {
             tiles.push(atlas.getTile("cloudTile", length, 0.0, 1.0, null));
@@ -135,21 +135,21 @@ class Throne extends BiomeDisp {
         var tr: h2d.Tile = atlas.getTile("cloudR", n2, 1.0, 1.0, null);
         var er: ParallaxElement = l.alloc(tr);
         er.setPosition(vpX + vpW, this.horizonY);
-        l = p1.createLayer(1, 0.7, 1.0);
+        l = p2.createLayer(1, 0.7, 1.0);
         var n3: Null<Int> = 0;
         if (n3 == null) {
             n3 = 0;
         }
         var e: ParallaxElement = l.alloc(atlas.getTile("observatory", n3, 0.5, 1.0, null));
         e.setPosition(this.centerX - 180, this.horizonY);
-        l = p1.createLayer(1, 0.8, 1.0);
+        l = p2.createLayer(1, 0.8, 1.0);
         e = l.alloc(atlas.getTile("arc", 0, cast 0, 1.0, null));
         e.setPosition(vpX + 192, this.horizonY);
         var t: h2d.Tile = atlas.getTile("arc", 0, cast 0, 1.0, null);
         t.flipX();
         e = l.alloc(t);
         e.setPosition(vpX + vpW - 72, this.horizonY);
-        l = p1.createLayer(1, 0.9, 1.0);
+        l = p2.createLayer(1, 0.9, 1.0);
         var n4: Null<Int> = 1;
         if (n4 == null) {
             n4 = 0;
@@ -163,13 +163,13 @@ class Throne extends BiomeDisp {
         e = l.alloc(atlas.getTile("castle", 0, cast 0, 1.0, null));
         e.setPosition(x, this.horizonY - 288);
         x = vpX + vpW - 120;
-        var t1: h2d.Tile = atlas.getTile("castle", 0, 1.0, 1.0, null);
-        t1.flipX();
-        e = l.alloc(t1);
+        var t2: h2d.Tile = atlas.getTile("castle", 0, 1.0, 1.0, null);
+        t2.flipX();
+        e = l.alloc(t2);
         e.setPosition(x, this.horizonY);
-        e = l.alloc(t1);
+        e = l.alloc(t2);
         e.setPosition(x, this.horizonY - 288);
-        l = p1.createLayer(1, 0.95, 1.0);
+        l = p2.createLayer(1, 0.95, 1.0);
         var tiles2: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (item in (atlas.groups.get("bush") : LibGroup).anim) {
             tiles2.push(atlas.getTile("bush", item, 0.0, 1.0, null));

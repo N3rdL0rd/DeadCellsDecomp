@@ -277,23 +277,23 @@ class BulletKiller extends Power {
                     }
                 }
             }
-            for (e1 in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
+            for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
                 var flag3: Bool;
-                if (this.owner.isOpponent(e1)) {
+                if (this.owner.isOpponent(e)) {
                     var owner3: Entity;
                     owner3 = this.owner;
                     var value6: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value6 = 99999.0;
                     } else {
                         var value7: Float;
-                        if (e1 == null) {
+                        if (e == null) {
                             value7 = 99999.0;
                         } else {
                             var value8: Float;
-                            value8 = owner3.cx + owner3.xr - (e1.cx + e1.xr);
+                            value8 = owner3.cx + owner3.xr - (e.cx + e.xr);
                             var value9: Float;
-                            value9 = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                            value9 = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                             value7 = value8 * value8 + value9 * value9;
                         }
                         value6 = Math.sqrt(value7);
@@ -346,10 +346,10 @@ class BulletKiller extends Power {
                     flag3 = false;
                 }
                 if (flag3) {
-                    this.owner._level.fx.projectileBlocked(e1, this.owner, cast(e1.color, Int));
-                    e1.block(this.owner);
-                    if (e1.parent != null) {
-                        this.counter(e1.parent);
+                    this.owner._level.fx.projectileBlocked(e, this.owner, cast(e.color, Int));
+                    e.block(this.owner);
+                    if (e.parent != null) {
+                        this.counter(e.parent);
                     }
                 }
             }

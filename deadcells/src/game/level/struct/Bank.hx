@@ -15,13 +15,13 @@ class Bank extends level.LevelStruct {
     public var combatRoomCount: Int;
     public var firstFloorAdditionalRooms: Int;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
         this.firstFloorAdditionalRooms = 3;
         this.combatRoomCount = 10;
         this.outsideRoomChance = 0.7;
         this.uniqueRoomChance = 0.0;
         this.uniqueSpecialRooms = ([] : Array<String>);
-        super(user, level_, rng);
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -81,11 +81,11 @@ class Bank extends level.LevelStruct {
         } else {
             super.createTeleportAfter(r, null);
         }
-        var roll: Int = this.rng.random(4);
-        var n2: Int = this.firstFloorAdditionalRooms - roll;
+        var rand: Int = this.rng.random(4);
+        var n2: Int = this.firstFloorAdditionalRooms - rand;
         this.firstFloorAdditionalRooms = (n2 < 0 ? 0 : (n2 > 3 ? 3 : n2));
         i = 0;
-        var n3: Int = roll + 1;
+        var n3: Int = rand + 1;
         while (i < n3) {
             i++;
             var outsideRoomChance3: Float = this.outsideRoomChance;
@@ -166,8 +166,8 @@ class Bank extends level.LevelStruct {
             r = super.createNode("Combat", null, 107, null).addAfter(null, "startFloor4");
             this.tryAddUniqueRoom("startFloor4", null, true);
         }
-        var n9: Int = 2 + this.rng.random(3);
-        super.createNode("Combat", null, 11, null).addBetween("startFloor" + n9, "floor" + n9 + "End", null);
+        var randFloor: Int = 2 + this.rng.random(3);
+        super.createNode("Combat", null, 11, null).addBetween("startFloor" + randFloor, "floor" + randFloor + "End", null);
         var shopRand: Float = this.rng.rand();
         if (shopRand < 0.33) {
             super.createNode("ShopMimic", null, null, "shopFloor1").addBefore(null, "floor1End");

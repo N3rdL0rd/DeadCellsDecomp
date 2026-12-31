@@ -97,9 +97,9 @@ class FastBow extends tool.weap.BaseBow {
         var glowColor: Int = cast(super.get_curSkillInf().glowColor, Int);
         b.removeAllLights(true);
         b.createLight(glowColor, 1.2, 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
-        b.beforeHit = (this_, e) -> {
+        b.beforeHit = (e2, a) -> {
         var enumParam: String;
-        var countOnEntity: Int = en.loot.Ammo.countOnEntity(this_);
+        var countOnEntity: Int = en.loot.Ammo.countOnEntity(e2);
         var item: tool.InventItem = this.item;
         if (item._itemData == null) {
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
@@ -137,7 +137,7 @@ class FastBow extends tool.weap.BaseBow {
         atk.setTag(2, countOnEntity >= cast(item._itemData.props.count, Int));
         return;
     };
-        b.onBulletHit = (this_, e) -> {
+        b.onBulletHit = (e2, a) -> {
         var item: tool.InventItem;
         var n: Int;
         var flag: Bool;

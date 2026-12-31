@@ -383,11 +383,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
     };
         atk.dynOnInterrupt = function(_arg): Void { this.tpResistance(false); };
         var dynOnChargeComplete: (Void -> Void);
-        atk.dynOnCharging = (this_) -> {
-        if (this_ > 0.3) {
+        atk.dynOnCharging = (r) -> {
+        if (r > 0.3) {
             this.spr.get_anim().play(inf.execAnim, null, null);
         }
-        if (this_ >= 0.4 && !this.cd._hasSetF(-1740636160, this.cd.baseFps, false)) {
+        if (r >= 0.4 && !this.cd._hasSetF(-1740636160, this.cd.baseFps, false)) {
             var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this, null, 16776960, cast 1, inf.charge * 0.8, false);
             var x2: Float = (this.teleportTo.cx + 0.5) * 24.0;
             var y2: Float = (this.teleportTo.cy + 1) * 24;
@@ -395,7 +395,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             o.y = y2;
             this._level.fx.dust_effect((this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 1) * 24 - 15.0, 1.0, 12299659);
         }
-        this._level.fx.chargeCaster(this, this_, 15286550);
+        this._level.fx.chargeCaster(this, r, 15286550);
         return;
     };
         var fn: (Void -> Int) = () -> {
@@ -464,7 +464,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         }
         return result;
     };
-        var onTouchEntityCC: ((Rows.MobSkillRow, tool.skill.OldMobSkill, Bool, Entity) -> Void) = function(inf, atk: tool.skill.OldMobSkill, cc2: Bool, e: Entity) {
+        var f: ((Rows.MobSkillRow, tool.skill.OldMobSkill, Bool, Entity) -> Void) = function(inf, atk: tool.skill.OldMobSkill, cc2: Bool, e: Entity) {
         if (this.ccTouched && Std.is(e, en.Hero)) {
             return;
         }
@@ -477,7 +477,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             }
         }
     };
-        var onBeforePrepareCC: ((Rows.MobSkillRow, tool.skill.OldMobSkill, Bool) -> Void) = function(inf, atk: tool.skill.OldMobSkill, cc2: Bool) {
+        var f2: ((Rows.MobSkillRow, tool.skill.OldMobSkill, Bool) -> Void) = function(inf, atk: tool.skill.OldMobSkill, cc2: Bool) {
         var dir: Int;
         if (atk.isReady()) {
             var arg0ATarget: Entity = this.aTarget;
@@ -493,7 +493,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             @:bypassAccessor this.dir = dir4;
         }
     };
-        var onChargeStartCC: ((Rows.MobSkillRow, tool.skill.OldMobSkill, Bool) -> Void) = function(inf, atk: tool.skill.OldMobSkill, cc2: Bool) {
+        var f3: ((Rows.MobSkillRow, tool.skill.OldMobSkill, Bool) -> Void) = function(inf, atk: tool.skill.OldMobSkill, cc2: Bool) {
         var ccChargeMultiplier: Float;
         this.spr.get_anim().play(inf.chargeAnim, null, null);
         var anim: AnimManager = this.spr.get_anim();
@@ -510,7 +510,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
         this.ccTouched = false;
         this.move.stop();
     };
-        var onChargingCC: ((Rows.MobSkillRow, tool.skill.OldMobSkill, Bool, Float) -> Void) = function(rtInf: Rows.MobSkillRow, inf: tool.skill.OldMobSkill, atk: Bool, cc2: Float):Void {
+        var f4: ((Rows.MobSkillRow, tool.skill.OldMobSkill, Bool, Float) -> Void) = function(inf2: Rows.MobSkillRow, inf: tool.skill.OldMobSkill, atk: Bool, cc2: Float):Void {
             var anim: AnimManager = this.spr.get_anim();
             var currentFrame: Int;
             if (!anim.destroyed && anim.stack.length > 0 || anim.spr.frame != anim.spr.totalFrames() - 1) {
@@ -522,7 +522,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
             } else {
                 currentFrame = anim.spr.totalFrames() - 1;
             }
-            if (currentFrame >= Std.int(cast(rtInf.props.delay, Float)) && !this.ccTouched) {
+            if (currentFrame >= Std.int(cast(inf2.props.delay, Float)) && !this.ccTouched) {
                 var targets: Array<{ var x: Float; var y: Float; }> = ([] : Array<{ var x: Float; var y: Float; }>);
                 targets.push({ x: this.get_ballLeftX(), y: this.get_ballLeftY() });
                 if (atk) {
@@ -555,8 +555,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
                         value4 = (targetHero.cy + targetHero.yr) * 24.0 - targetHero.hei * 0.5;
                         var value5: Float;
                         value5 = Math.sqrt((value3 - targetX) * (value3 - targetX) + (value4 - targetY) * (value4 - targetY));
-                        if ((cast(rtInf.props.range, Int) : Int) * 24 + targetHero.radius >= value5) {
-                            onTouchEntityCC(rtInf, inf, atk, targetHero);
+                        if ((cast(inf2.props.range, Int) : Int) * 24 + targetHero.radius >= value5) {
+                            f(inf2, inf, atk, targetHero);
                         }
                     } else {
                         break;
@@ -600,13 +600,13 @@ class AmazonSurvival extends en.mob.AmazonBase {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            levelMap = (e1.cx + e1.xr) * 24.0;
-            value7 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var e: Entity = e.next();
+            levelMap = (e.cx + e.xr) * 24.0;
+            value7 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             if ((levelMap - x) * (levelMap - x) + (value7 - y) * (value7 - y) <= 2304.0) {
-                var e1Cd: tool.Cooldown = e1.cd;
+                var e1Cd: tool.Cooldown = e.cd;
                 var n: Int = 1835008000 | (this.__uid & 2097151);
-                var value8: Float = 0.5 * e1.cd.baseFps;
+                var value8: Float = 0.5 * e.cd.baseFps;
                 if (e1Cd.fastCheck.exists(n)) {
                     flag = true;
                 } else {
@@ -640,11 +640,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 a.addTag(7);
                 a.addTag(9);
                 a.addTag(14);
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e);
             }
         }
     };
-        var onExecuteCC: ((Rows.MobSkillRow, tool.skill.OldMobSkill, Bool, Float) -> Void) = function(rtInf: Rows.MobSkillRow, inf: tool.skill.OldMobSkill, atk: Bool, cc2: Float):Void {
+        var onExecuteCC: ((Rows.MobSkillRow, tool.skill.OldMobSkill, Bool, Float) -> Void) = function(inf2: Rows.MobSkillRow, inf: tool.skill.OldMobSkill, atk: Bool, cc2: Float):Void {
             inf.playReleaseSfx(null, null);
             this._level.viewport.shakeS(1.0, 1.0, 1.0);
             var cx: Int;
@@ -666,8 +666,8 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 cd3._setF(-1694498816, 0.1 * this.cd.baseFps, false);
                 return;
             }
-            var frontDist: Int = Std.int(cast(rtInf.props.distance, Float));
-            var frameOneShockWavesDist: Int = Std.int(cast(rtInf.props.triggerDelay, Float));
+            var frontDist: Int = Std.int(cast(inf2.props.distance, Float));
+            var frameOneShockWavesDist: Int = Std.int(cast(inf2.props.triggerDelay, Float));
 
             var delay: Float;
             for (d in 2...(frontDist + 1)) {
@@ -695,7 +695,7 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 var rtWaveY:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
                 rtDelayer.addS(null, rtWave.bind(rtWaveX,rtWaveY), delay);
             }
-            var backDist: Int = Std.int(cast(rtInf.props.distance, Float));
+            var backDist: Int = Std.int(cast(inf2.props.distance, Float));
 
             for (d in 2...(backDist + 1)) {
                 cx = this.cx - d * shockDir;
@@ -723,21 +723,21 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 rtDelayer.addS(null, rtWave.bind(rtWaveX,rtWaveY), delay);
             }
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("cc");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addFrontCircle(inf1.radius, false, cast 1);
-        atk1.lockControlsAfterUseS *= (this.bossRushModifiers.modifiersEnabled ? 0.1 : 1.0);
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
+        atk3.addFrontCircle(inf4.radius, false, cast 1);
+        atk3.lockControlsAfterUseS *= (this.bossRushModifiers.modifiersEnabled ? 0.1 : 1.0);
         if (this.bossRushModifiers.modifiersEnabled) {
-            atk1.coolDownMaxF *= this.survivalBossRushModifiers.ccChargeMultiplier;
+            atk3.coolDownMaxF *= this.survivalBossRushModifiers.ccChargeMultiplier;
         }
-        atk1.dynOnBeforePrepare = function(): Void { onBeforePrepareCC(inf1, atk1, false); };
-        atk1.dynOnChargeStart = function(): Void { onChargeStartCC(inf1, atk1, false); };
-        atk1.dynOnCharging = function(inf): Void { onChargingCC(inf1, atk1, false, inf); };
-        atk1.dynOnAttackAnim = function(): Void { onAttackAnimCC(inf1, atk1, false); };
-        atk1.fxStartFrame = 18;
-        atk1.dynOnFxFrame = function(): Void { onFxFrameCC(inf1, atk1, false); };
-        atk1.dynOnExecute = function(inf): Void { onExecuteCC(inf1, atk1, false, inf); };
-        atk1.dynOnTouchEntity = function(inf): Void { onTouchEntityCC(inf1, atk1, false, inf); };
+        atk3.dynOnBeforePrepare = function(): Void { f2(inf4, atk3, false); };
+        atk3.dynOnChargeStart = function(): Void { f3(inf4, atk3, false); };
+        atk3.dynOnCharging = function(inf): Void { f4(inf4, atk3, false, inf); };
+        atk3.dynOnAttackAnim = function(): Void { onAttackAnimCC(inf4, atk3, false); };
+        atk3.fxStartFrame = 18;
+        atk3.dynOnFxFrame = function(): Void { onFxFrameCC(inf4, atk3, false); };
+        atk3.dynOnExecute = function(inf): Void { onExecuteCC(inf4, atk3, false, inf); };
+        atk3.dynOnTouchEntity = function(inf): Void { f(inf4, atk3, false, inf); };
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("cc2");
         var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
         var atk2LockControlsAfterUseS: Float = atk2.lockControlsAfterUseS;
@@ -751,14 +751,14 @@ class AmazonSurvival extends en.mob.AmazonBase {
         var area: tool.Area = new tool.Area(w, h);
         area.setRelativePos(this, 0.0, -h * 0.5 + ((this.cy + this.yr) * 24.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)));
         atk2.areas.push(area);
-        atk2.dynOnBeforePrepare = function(): Void { onBeforePrepareCC(inf2, atk2, true); };
-        atk2.dynOnChargeStart = function(): Void { onChargeStartCC(inf2, atk2, true); };
-        atk2.dynOnCharging = function(inf): Void { onChargingCC(inf2, atk2, true, inf); };
+        atk2.dynOnBeforePrepare = function(): Void { f2(inf2, atk2, true); };
+        atk2.dynOnChargeStart = function(): Void { f3(inf2, atk2, true); };
+        atk2.dynOnCharging = function(inf): Void { f4(inf2, atk2, true, inf); };
         atk2.dynOnAttackAnim = function(): Void { onAttackAnimCC(inf2, atk2, true); };
         atk2.fxStartFrame = 20;
         atk2.dynOnFxFrame = function(): Void { onFxFrameCC(inf2, atk2, true); };
         atk2.dynOnExecute = function(inf): Void { onExecuteCC(inf2, atk2, true, inf); };
-        atk2.dynOnTouchEntity = function(inf): Void { onTouchEntityCC(inf2, atk2, true, inf); };
+        atk2.dynOnTouchEntity = function(inf): Void { f(inf2, atk2, true, inf); };
         this.ccMissedToCc2 = cast(inf2.props.count, Int);
         var inf3: Rows.MobSkillRow = super.getOldSkillInfos("wreckingBallThrow");
         var a: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);

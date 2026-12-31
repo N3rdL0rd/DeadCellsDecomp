@@ -60,14 +60,14 @@ class FrostBow extends tool.weap.BaseBow {
         b.removeAllLights(true);
         var value4: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(c, 1.2 * cast(value3, Float), 5.0 * value4, 0.35);
-        b.onBulletHit = function(entity: Entity, __lam1: tool.atk.AttackData): Void {
+        b.onBulletHit = function(e: Entity, a: tool.atk.AttackData): Void {
     var pickFlag: Bool = false;
     var pickLimit: Null<Int> = null;
                 this.owner._level.fx.bulletHit((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor(), null);
                 this.owner._level.fx.smallIceExplosion((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, b.getTailColor());
-                if (__lam1.isSuccess()) {
-                    var f: Float = entity.getDiminishingFactor(27, 5, 30, null);
-                    entity.setAffectS(23, cast(this.get_curSkillInf().props.duration, Float) * f);
+                if (a.isSuccess()) {
+                    var f: Float = e.getDiminishingFactor(27, 5, 30, null);
+                    e.setAffectS(23, cast(this.get_curSkillInf().props.duration, Float) * f);
                     var owner: en.Hero = this.owner;
                     var ee: tool.Team.TeamIterator;
                     if (owner._team == null) {
@@ -78,16 +78,16 @@ class FrostBow extends tool.weap.BaseBow {
                         ee = team.opponentsIterator.reset(team);
                     }
                     while (ee.hasNext()) {
-                        var ee1: Entity;
-                        ee1 = ee.next();
+                        var ee2: Entity;
+                        ee2 = ee.next();
                         var flag: Bool;
-                        if (ee1 != entity) {
+                        if (ee2 != e) {
                             var value5: Float;
-                            if (ee1 == null) {
+                            if (ee2 == null) {
                                 value5 = 99999.0;
                             } else {
                                 var value6: Float;
-                                if (ee1 == null) {
+                                if (ee2 == null) {
                                     value6 = 99999.0;
                                 } else {
                                     var bullet: en.Bullet;
@@ -99,9 +99,9 @@ class FrostBow extends tool.weap.BaseBow {
                                     var value7: Float;
                                     value7 = cx3 + bullet2.xr;
                                     var ee1Cx2: Float;
-                                    ee1Cx2 = ee1.cx;
+                                    ee1Cx2 = ee2.cx;
                                     var value8: Float;
-                                    value8 = value7 - (ee1Cx2 + ee1.xr);
+                                    value8 = value7 - (ee1Cx2 + ee2.xr);
                                     var bullet3: en.Bullet;
                                     bullet3 = b;
                                     var cy3: Float;
@@ -115,11 +115,11 @@ class FrostBow extends tool.weap.BaseBow {
                                     var value3: Float;
                                     value3 = value9 - 0.020833333333333332 * bullet5.hei;
                                     var ee1Cy2: Float;
-                                    ee1Cy2 = ee1.cy;
+                                    ee1Cy2 = ee2.cy;
                                     var value10: Float;
-                                    value10 = ee1Cy2 + ee1.yr;
+                                    value10 = ee1Cy2 + ee2.yr;
                                     var value4: Float;
-                                    value4 = value3 - (value10 - 0.020833333333333332 * ee1.hei);
+                                    value4 = value3 - (value10 - 0.020833333333333332 * ee2.hei);
                                     value6 = value8 * value8 + value4 * value4;
                                 }
                                 value5 = Math.sqrt(value6);
@@ -133,14 +133,14 @@ class FrostBow extends tool.weap.BaseBow {
                             var entity2: Entity;
                             entity2 = b;
                             var flag2: Bool;
-                            if (!Std.is(ee1, en.inter.Door) && !Std.is(ee1, en.active.EtheralDoorSocle)) {
+                            if (!Std.is(ee2, en.inter.Door) && !Std.is(ee2, en.active.EtheralDoorSocle)) {
                                 flag2 = false;
                             } else {
                                 var levelMap: LevelMap = (b._level == null ? null : b._level.map);
                                 var ee1Cx3: Int;
-                                ee1Cx3 = ee1.cx;
+                                ee1Cx3 = ee2.cx;
                                 var ee1Cy3: Int;
-                                ee1Cy3 = ee1.cy;
+                                ee1Cy3 = ee2.cy;
                                 if (ee1Cx3 >= 0 && ee1Cx3 < levelMap.wid && ee1Cy3 >= 0 && ee1Cy3 < levelMap.hei) {
                                     var wid2: Int;
                                     flag2 = levelMap.collisions[ee1Cx3 + ee1Cy3 * levelMap.wid] & 1 != 0;
@@ -149,7 +149,7 @@ class FrostBow extends tool.weap.BaseBow {
                                 }
                             }
                             if (flag2) {
-                                sightCheckCase = (!b.sightCheckCase(ee1.cx - 1, ee1.cy, (null : Null<Int>)) ? b.sightCheckCase(ee1.cx + 1, ee1.cy, (null : Null<Int>)) : true);
+                                sightCheckCase = (!b.sightCheckCase(ee2.cx - 1, ee2.cy, (null : Null<Int>)) ? b.sightCheckCase(ee2.cx + 1, ee2.cy, (null : Null<Int>)) : true);
                             } else {
                                 var bullet6: en.Bullet;
                                 bullet6 = b;
@@ -172,15 +172,15 @@ class FrostBow extends tool.weap.BaseBow {
                                 var n3: Int;
                                 n3 = Std.int((value11 - bullet10.hei * 0.5) / 24.0);
                                 var ee1Cx7: Float;
-                                ee1Cx7 = ee1.cx;
+                                ee1Cx7 = ee2.cx;
                                 var n4: Int;
-                                n4 = Std.int((ee1Cx7 + ee1.xr) * 24.0 / 24.0);
+                                n4 = Std.int((ee1Cx7 + ee2.xr) * 24.0 / 24.0);
                                 var ee1Cy7: Float;
-                                ee1Cy7 = ee1.cy;
+                                ee1Cy7 = ee2.cy;
                                 var value12: Float;
-                                value12 = (ee1Cy7 + ee1.yr) * 24.0;
+                                value12 = (ee1Cy7 + ee2.yr) * 24.0;
                                 var n5: Int;
-                                n5 = Std.int((value12 - ee1.hei * 0.5) / 24.0);
+                                n5 = Std.int((value12 - ee2.hei * 0.5) / 24.0);
                                 if (pickLimit != null) {
                                     var n6: Int;
                                     n6 = n2;
@@ -554,18 +554,18 @@ class FrostBow extends tool.weap.BaseBow {
                             sightCheckCase = false;
                         }
                         if (sightCheckCase) {
-                            f = ee1.getDiminishingFactor(27, 5, 30, null);
-                            ee1.setAffectS(23, cast(this.get_curSkillInf().props.duration, Float) * f);
+                            f = ee2.getDiminishingFactor(27, 5, 30, null);
+                            ee2.setAffectS(23, cast(this.get_curSkillInf().props.duration, Float) * f);
                         }
                     }
-                    Bresenham.iterateDisc(b.cx, b.cy, 2, function(this__in: Int, x: Int) {
-                if (b.sightCheckCase(this__in, x, (null : Null<Int>))) {
-                    this.owner._level.addTickAreaAffectS(this__in, x, 92, 4.0, 0.0);
+                    Bresenham.iterateDisc(b.cx, b.cy, 2, function(x2: Int, y: Int) {
+                if (b.sightCheckCase(x2, y, (null : Null<Int>))) {
+                    this.owner._level.addTickAreaAffectS(x2, y, 92, 4.0, 0.0);
                 }
             });
                 }
         };
-        b.onBlock = function(entity: Bool): Void {
+        b.onBlock = function(e: Bool): Void {
             this.owner._level.fx.bulletHit((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), b.getTailColor(), null);
             this.owner._level.fx.smallIceExplosion((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, b.getTailColor());
         };

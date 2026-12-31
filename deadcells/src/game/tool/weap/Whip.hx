@@ -33,9 +33,9 @@ class Whip extends tool.Cooldown.Weapon {
         var owner5:en.Hero = this.owner;
         var e:tool.Team.TeamIterator = owner5._team == null ? null : owner5._team.opponentsIterator.reset(owner5._team);
         while (e.hasNext()) {
-            var e1:Entity = e.next();
-            if (super.canHit(e1, null) || this.canHitWith(e1, this.perfectArea)) {
-                this.hitFromWeapon(e1);
+            var e:Entity = e.next();
+            if (super.canHit(e, null) || this.canHitWith(e, this.perfectArea)) {
+                this.hitFromWeapon(e);
                 anyHit = true;
             }
         }

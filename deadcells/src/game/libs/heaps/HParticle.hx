@@ -197,13 +197,13 @@ class ParticlePool {
 		this.nalloc = 0;
 	}
 
-	public function update(tmod:Float, ?updateCb:HParticle->Void) {
+	public function update(dt:Float, ?updateCb:HParticle->Void) {
 		var l = busyList_DontKillEarly;
 		var node = l.first();
 		while( node != l.tail ) {
 			var next = node.next;
 			var p = node.p;
-			@:privateAccess p.updatePart(tmod);
+			@:privateAccess p.updatePart(dt);
 			if( !p.killed && updateCb!=null )
 				updateCb( p );
 			node = next;
@@ -214,7 +214,7 @@ class ParticlePool {
 		while( node != l.tail ) {
 			var next = node.next;
 			var p = node.p;
-			@:privateAccess p.updatePart(tmod);
+			@:privateAccess p.updatePart(dt);
 			if( !p.killed && updateCb!=null )
 				updateCb( p );
 			node = next;
@@ -306,15 +306,15 @@ class Emitter {
 		cd = null;
 	}
 
-	public function update(tmod:Float) {
+	public function update(dt2:Float) {
 		if( activeCond!=null )
 			active = activeCond();
 		if( !active || destroyed )
 			return;
 
-		dt = tmod;
-		cd.update(tmod);
-		delayer.update(tmod);
+		dt = dt2;
+		cd.update(dt2);
+		delayer.update(dt2);
 
 		if( tickS<=0 || !cd.hasSetS("emitterTick", tickS) )
 			onUpdate();
@@ -722,8 +722,8 @@ class HParticle extends BatchElement {
 		return (p==1||v==0||v==1) ? v : Math.pow(v,p);
 	}
 
-	inline function updatePart(tmod:Float) {
-		delayF -= tmod;
+	inline function updatePart(dt:Float) {
+		delayF -= dt;
 		if( delayF<=0 && !killed ) {
 			if( onStart!=null ) {
 				var cb = onStart;
@@ -734,7 +734,7 @@ class HParticle extends BatchElement {
 			// Anim
 			if( animId!=null ) {
 				applyAnimFrame();
-				animCursor+=animSpd*tmod;
+				animCursor+=animSpd*dt;
 				if( animCursor>=animLib.getAnim(animId).length ) {
 					if( animLoop )
 						animCursor-=animLib.getAnim(animId).length;
@@ -752,21 +752,21 @@ class HParticle extends BatchElement {
 
 			if( !killed ) {
 				// gravité
-				dx += gx * tmod;
-				dy += gy * tmod * gravityFactor;
+				dx += gx * dt;
+				dy += gy * dt * gravityFactor;
 
 				// mouvement
-				x += dx * tmod;
-				y += dy * tmod;
+				x += dx * dt;
+				y += dy * dt;
 
 				// friction
 				if( frictX==frictY ){
-					var frictTmod = optimPow(frictX, tmod);
-					dx *= frictTmod;
-					dy *= frictTmod;
+					var frictDT = optimPow(frictX, dt);
+					dx *= frictDT;
+					dy *= frictDT;
 				}else{
-					dx *= optimPow(frictX, tmod);
-					dy *= optimPow(frictY, tmod);
+					dx *= optimPow(frictX, dt);
+					dy *= optimPow(frictY, dt);
 				}
 
 				// Ground
@@ -778,38 +778,38 @@ class HParticle extends BatchElement {
 				}
 
 				if( !killed ) { // can be killed in onBounce
-					rotation += dr * tmod;
-					scaleX += (ds+dsX) * tmod;
-					scaleY += (ds+dsY) * tmod;
-					var scaleMulTmod = optimPow(scaleMul, tmod);
-					scaleX *= scaleMulTmod;
-					scaleX *= optimPow(scaleXMul, tmod);
-					scaleY *= scaleMulTmod;
-					scaleY *= optimPow(scaleYMul, tmod);
-					ds     *= optimPow(dsFrict, tmod);
-					dsX    *= optimPow(dsFrict, tmod);
-					dsY    *= optimPow(dsFrict, tmod);
+					rotation += dr * dt;
+					scaleX += (ds+dsX) * dt;
+					scaleY += (ds+dsY) * dt;
+					var scaleMulDT = optimPow(scaleMul, dt);
+					scaleX *= scaleMulDT;
+					scaleX *= optimPow(scaleXMul, dt);
+					scaleY *= scaleMulDT;
+					scaleY *= optimPow(scaleYMul, dt);
+					ds     *= optimPow(dsFrict, dt);
+					dsX    *= optimPow(dsFrict, dt);
+					dsY    *= optimPow(dsFrict, dt);
 
 					// Color animation
 					if( !Math.isNaN(rColor) ) {
-						rColor = MLib.fclamp(rColor+dColor*tmod, 0, 1);
+						rColor = MLib.fclamp(rColor+dColor*dt, 0, 1);
 						colorize( libs.misc.Color.interpolateInt(fromColor, toColor, rColor) );
 					}
 
 					// Fade in
 					if ( rLifeF > 0 && da != 0 ) {
-						alpha += da * tmod;
+						alpha += da * dt;
 						if( alpha>maxAlpha ) {
 							da = 0;
 							alpha = maxAlpha;
 						}
 					}
 
-					rLifeF -= tmod;
+					rLifeF -= dt;
 
 					// Fade out (life)
 					if( rLifeF <= 0 )
-						alpha -= fadeOutSpeed * tmod;
+						alpha -= fadeOutSpeed * dt;
 					else if( alphaFlicker>0 )
 						alpha = MLib.fclamp( alpha + rnd(0, alphaFlicker, true), 0, maxAlpha );
 

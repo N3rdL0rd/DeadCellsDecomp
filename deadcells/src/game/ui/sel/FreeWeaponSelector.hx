@@ -11,14 +11,14 @@ class FreeWeaponSelector extends TieredItemSelector {
     public var colorless: Bool;
     public var weaponSpawner: en.inter.TrainingWeaponSpawner;
 
-    public function new(validateCb: ((String) -> Void), tier: String, level_: Int = 1, quality: Int = 0, colorless: Bool = false, legendary: Bool = false, weaponSpawner: en.inter.TrainingWeaponSpawner) {
+    public function new(validateCb: ((String) -> Void), tier: String, level: Int = 1, quality: Int = 0, colorless: Bool = false, legendary: Bool = false, weaponSpawner: en.inter.TrainingWeaponSpawner) {
         this.colorless = false;
         this.maxQuality = 3;
         this.quality = 0;
         this.maxLevel = 15;
         this.level = 1;
         super([4, 5, 6, 0, 1, 3], validateCb, tier);
-        this.level = level_;
+        this.level = level;
         this.colorless = colorless;
         var quality2: Int = (legendary ? this.maxQuality + 1 : quality);
         this.quality = quality2;

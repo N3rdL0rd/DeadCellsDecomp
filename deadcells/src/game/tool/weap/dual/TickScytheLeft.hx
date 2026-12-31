@@ -102,45 +102,45 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (!super.canHit(e1, null) && !super.canHitBis(e1)) {
+            var e: Entity = e.next();
+            if (!super.canHit(e, null) && !super.canHitBis(e)) {
                 continue;
             }
             anyHit = true;
-            if (Std.is(e1, en.Mob)) {
+            if (Std.is(e, en.Mob)) {
                 var ownerCd: tool.Cooldown = this.owner.cd;
                 ownerCd._setF(1300234240, cast(this.itemInf.props.duration2, Float) * this.owner.cd.baseFps, false);
             }
             var atk: tool.atk.AttackData;
             atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
             atk.setTag(2, this.owner.cd.fastCheck.exists(1298137088));
-            tool.atk.AttackUtils.hit(atk, e1);
+            tool.atk.AttackUtils.hit(atk, e);
             if (atk.isSuccess()) {
                 if (super.get_cycle() == 0) {
-                    e1.bump(0.2 * this.owner.dir, -cast(this.itemInf.props.height, Float), null);
+                    e.bump(0.2 * this.owner.dir, -cast(this.itemInf.props.height, Float), null);
                 } else {
                     if (super.get_cycle() == 1) {
                         var dirBump: Int;
-                        dirBump = (this.owner.cx + 4 * this.owner.dir < e1.cx ? 1 : -1);
+                        dirBump = (this.owner.cx + 4 * this.owner.dir < e.cx ? 1 : -1);
                         var value2: Float;
                         value2 = 0.1 * dirBump;
-                        if (e1.life > 0 && !e1.destroyed) {
+                        if (e.life > 0 && !e.destroyed) {
                             var n2: Int;
                             n2 = (value2 > 0.0 ? 1 : -1);
                             var value3: Float;
-                            value3 = 0.5 + (e1.dx + e1.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
+                            value3 = 0.5 + (e.dx + e.bdx + (value2 < 0.0 ? -value2 : value2)) * 5.0;
                             var value4: Float;
-                            if (e1.get_pf() == null) {
+                            if (e.get_pf() == null) {
                                 value4 = 0.0;
                             } else {
                                 var value5: Float;
-                                value5 = e1.cx + e1.xr;
+                                value5 = e.cx + e.xr;
                                 var left: Int;
                                 if (n2 == -1) {
-                                    left = e1.get_pf().left;
+                                    left = e.get_pf().left;
                                 } else {
                                     var pf: Platform;
-                                    pf = e1.get_pf();
+                                    pf = e.get_pf();
                                     left = pf.left + pf.wid - 1 + 1;
                                 }
                                 var value6: Float;
@@ -148,13 +148,13 @@ class TickScytheLeft extends tool.weap.dual.TickScythe {
                                 value4 = (value6 < 0.0 ? -value6 : value6);
                             }
                             if (value3 < value4) {
-                                e1.bump(value2, 0.0, true);
+                                e.bump(value2, 0.0, true);
                             }
                         }
                     }
                 }
-                if (e1.life <= 0) {
-                    super.deathWave(e1, atk.finalDmg);
+                if (e.life <= 0) {
+                    super.deathWave(e, atk.finalDmg);
                 }
             }
         }

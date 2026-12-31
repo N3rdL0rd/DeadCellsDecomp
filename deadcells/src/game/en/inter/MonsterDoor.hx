@@ -311,80 +311,80 @@ class MonsterDoor extends en.inter.ZDoor {
                 var fx3: Fx = this._level.fx;
                 var x6: Null<Float> = (this.cx + this.xr) * 24.0 - 48.0;
                 var y3: Null<Float> = (this.cy + this.yr) * 24.0;
-                var e1 = new Emitter("monsterDoorFire0", 60);
+                var e2 = new Emitter("monsterDoorFire0", 60);
                 if (x6 != null) {
-                    e1.x = cast(x6, Float);
+                    e2.x = cast(x6, Float);
                 }
                 if (y3 != null) {
-                    e1.y = cast(y3, Float);
+                    e2.y = cast(y3, Float);
                 }
-                e1.tickS = 0.06;
-                e1.padding = 100;
-                fx3.emitters.push(e1);
-                e1.activeCond = () -> {
+                e2.tickS = 0.06;
+                e2.padding = 100;
+                fx3.emitters.push(e2);
+                e2.activeCond = () -> {
                     var viewport = fx3.viewport;
-                    var x2 = e1.x;
-                    var y2 = e1.y;
-                    var padding = e1.padding;
-                    if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e1.wid) return false;
-                    if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e1.hei) return false;
+                    var x2 = e2.x;
+                    var y2 = e2.y;
+                    var padding = e2.padding;
+                    if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e2.wid) return false;
+                    if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e2.hei) return false;
                     return true;
                 };
-                e1.onUpdate = function(): Void {
-                    this._level.fx.aoeFire(e1.x + Math.random() * 50.0 * (Std.random(2) * 2 - 1), e1.y, false);
+                e2.onUpdate = function(): Void {
+                    this._level.fx.aoeFire(e2.x + Math.random() * 50.0 * (Std.random(2) * 2 - 1), e2.y, false);
                 };
             } else {
                 var fx4: Fx = this._level.fx;
                 var x7: Null<Float> = (this.cx + this.xr) * 24.0;
                 var y4: Null<Float> = (this.cy + this.yr) * 24.0;
-                var e1 = new Emitter("monsterDoorSmoke0", 60);
+                var e2 = new Emitter("monsterDoorSmoke0", 60);
                 if (x7 != null) {
-                    e1.x = cast(x7, Float);
+                    e2.x = cast(x7, Float);
                 }
                 if (y4 != null) {
-                    e1.y = cast(y4, Float);
+                    e2.y = cast(y4, Float);
                 }
-                e1.tickS = 0.12;
-                e1.padding = 100;
-                fx4.emitters.push(e1);
-                e1.activeCond = () -> {
+                e2.tickS = 0.12;
+                e2.padding = 100;
+                fx4.emitters.push(e2);
+                e2.activeCond = () -> {
                     var viewport = fx4.viewport;
-                    var x2 = e1.x;
-                    var y2 = e1.y;
-                    var padding = e1.padding;
-                    if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e1.wid) return false;
-                    if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e1.hei) return false;
+                    var x2 = e2.x;
+                    var y2 = e2.y;
+                    var padding = e2.padding;
+                    if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e2.wid) return false;
+                    if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e2.hei) return false;
                     return true;
                 };
-                e1.onUpdate = function(): Void {
-                    this._level.fx.dustSmoke(e1.x - 144.0 + Math.random() * 40.0 * (Std.random(2) * 2 - 1), e1.y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1);
-                    this._level.fx.dustSmoke(e1.x + 120.0 + Math.random() * 40.0 * (Std.random(2) * 2 - 1), e1.y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1);
+                e2.onUpdate = function(): Void {
+                    this._level.fx.dustSmoke(e2.x - 144.0 + Math.random() * 40.0 * (Std.random(2) * 2 - 1), e2.y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1);
+                    this._level.fx.dustSmoke(e2.x + 120.0 + Math.random() * 40.0 * (Std.random(2) * 2 - 1), e2.y + Math.random() * 10.0 * (Std.random(2) * 2 - 1), 24.0 * (1.5 + Math.random() * 0.5), 0, cast 1);
                 };
                 var fx5: Fx = this._level.fx;
                 var x8: Null<Float> = (this.cx + this.xr) * 24.0;
                 var y5: Null<Float> = (this.cy + this.yr) * 24.0;
-                var e11: Emitter = new Emitter("monsterDoorFire0", 60);
+                var e: Emitter = new Emitter("monsterDoorFire0", 60);
                 if (x8 != null) {
-                    e11.x = cast(x8, Float);
+                    e.x = cast(x8, Float);
                 }
                 if (y5 != null) {
-                    e11.y = cast(y5, Float);
+                    e.y = cast(y5, Float);
                 }
-                e11.tickS = 0.06;
-                e11.padding = 100;
-                fx5.emitters.push(e11);
-                e11.activeCond = () -> {
+                e.tickS = 0.06;
+                e.padding = 100;
+                fx5.emitters.push(e);
+                e.activeCond = () -> {
                     var viewport = fx5.viewport;
-                    var x2 = e11.x;
-                    var y2 = e11.y;
-                    var padding = e11.padding;
-                    if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e11.wid) return false;
-                    if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e11.hei) return false;
+                    var x2 = e.x;
+                    var y2 = e.y;
+                    var padding = e.padding;
+                    if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e.wid) return false;
+                    if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e.hei) return false;
                     return true;
                 };
-                e11.onUpdate = () -> {
-                    this._level.fx.aoeFire(e11.x - 144.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), e11.y, false);
-                    this._level.fx.aoeFire(e11.x + 120.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), e11.y, false);
+                e.onUpdate = () -> {
+                    this._level.fx.aoeFire(e.x - 144.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), e.y, false);
+                    this._level.fx.aoeFire(e.x + 120.0 + Math.random() * 50.0 * (Std.random(2) * 2 - 1), e.y, false);
                     return;
                 };
             }
@@ -410,8 +410,8 @@ class MonsterDoor extends en.inter.ZDoor {
         this.shadow.set_visible(!this.isBroken);
     }
 
-    public function shake(pow_: Float, t: Float, push: Bool): Void {
-        this.shakePow = pow_;
+    public function shake(pow: Float, t: Float, push: Bool): Void {
+        this.shakePow = pow;
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(413138944, t * this.cd.baseFps, false);
         if (push) {
@@ -428,7 +428,7 @@ class MonsterDoor extends en.inter.ZDoor {
         by.cancelMainSkills(null);
         by.cancelVelocities();
         if (this.isBroken) {
-            var riseOfTheGiant: tool.DLCId = tool.DLCId.RiseOfTheGiant;
+            var id: tool.DLCId = tool.DLCId.RiseOfTheGiant;
             tool.DLC.installMaskCacheDirty = true;
             var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
             if (installMaskCacheDirty) {
@@ -446,7 +446,7 @@ class MonsterDoor extends en.inter.ZDoor {
                 installMaskCacheDirty = false;
                 tool.DLC.installMaskCacheDirty = false;
             }
-            switch (riseOfTheGiant) {
+            switch (id) {
                 case RiseOfTheGiant:
                     installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                 case BadSeed:
@@ -463,18 +463,18 @@ class MonsterDoor extends en.inter.ZDoor {
                 flag = true;
             } else {
                 var get2: String;
-                get2 = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(riseOfTheGiant) });
+                get2 = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(id) });
                 var get3: String;
                 get3 = Lang.t.get("Aller sur la boutique || PC terminology for Shop", null);
-                var me: pr.Game;
-                me = pr.Game.ME;
-                if (me != null && tool.DLC.canShowStore()) {
-                    me.modalPause();
+                var game: pr.Game;
+                game = pr.Game.ME;
+                if (game != null && tool.DLC.canShowStore()) {
+                    game.modalPause();
                     new Confirmation(null, get2, () -> {
-        me.resume();
-        tool.DLC.showStore(riseOfTheGiant);
+        game.resume();
+        tool.DLC.showStore(id);
         return;
-    }, () -> me.resume(), get3, Lang.t.get("Annuler", null), null);
+    }, () -> game.resume(), get3, Lang.t.get("Annuler", null), null);
                 } else {
                     super.popError(get2, null);
                 }

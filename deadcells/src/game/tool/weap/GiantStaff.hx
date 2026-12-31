@@ -67,14 +67,14 @@ class GiantStaff extends tool.Cooldown.Weapon {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
-                if (super.canHit(e1, null)) {
+                var e2: Entity;
+                e2 = e.next();
+                if (super.canHit(e2, null)) {
                     var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                     atk.addTag(13);
                     atk.setTag(25, true);
-                    tool.atk.AttackUtils.hit(atk, e1);
+                    tool.atk.AttackUtils.hit(atk, e2);
                 }
             }
             this.owner.setAffectS(9, cast(this.itemInf.props.frict, Float));
@@ -171,10 +171,10 @@ class GiantStaff extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }

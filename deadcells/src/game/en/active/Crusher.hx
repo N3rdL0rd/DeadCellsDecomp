@@ -144,19 +144,19 @@ class Crusher extends en.Active {
         this._level.viewport.shakeS(0.2, 0.75, 0.5);
         var c: { function hasNext(): Bool; function next(): en.Active.DeltaCell; } = this.activeCells.iterator();
         while (c.hasNext()) {
-            var c1: en.Active.DeltaCell;
-            c1 = c.next();
+            var c2: en.Active.DeltaCell;
+            c2 = c.next();
             var hasColl: Bool;
-            if (c1.dy == 0 && super.sightCheckCase(c1.dx + c1.e.cx, c1.dy + c1.e.cy, false, null)) {
+            if (c2.dy == 0 && super.sightCheckCase(c2.dx + c2.e.cx, c2.dy + c2.e.cy, false, null)) {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
-                var n: Int = c1.dx + c1.e.cx;
-                var n2: Int = c1.dy + c1.e.cy + 1;
+                var n: Int = c2.dx + c2.e.cx;
+                var n2: Int = c2.dy + c2.e.cy + 1;
                 hasColl = levelMap.hasColl(n, n2);
             } else {
                 hasColl = false;
             }
             if (hasColl) {
-                this._level.fx.crush((this.cx + this.xr) * 24.0 + c1.dx * 24, (this.cy + this.yr) * 24.0 + c1.dy * 24, 6439167, null);
+                this._level.fx.crush((this.cx + this.xr) * 24.0 + c2.dx * 24, (this.cy + this.yr) * 24.0 + c2.dy * 24, 6439167, null);
             }
         }
         var itemData: Rows.ItemRow2;
@@ -588,12 +588,12 @@ class Crusher extends en.Active {
             var team: tool.Team = parent2._team;
             e = team.opponentsIterator.reset(team);
         }
-        var e1: Entity;
+        var e2: Entity;
         while (e.hasNext()) {
-            e1 = e.next();
-            if (this.canAttack(e1)) {
-                var e1Cd2: tool.Cooldown = e1.cd;
-                var e1Cd: tool.Cooldown = e1.cd;
+            e2 = e.next();
+            if (this.canAttack(e2)) {
+                var e1Cd2: tool.Cooldown = e2.cd;
+                var e1Cd: tool.Cooldown = e2.cd;
                 var itemData5: Rows.ItemRow2;
                 if (this.item == null) {
                     itemData5 = null;
@@ -718,7 +718,7 @@ class Crusher extends en.Active {
                     }
                     itemData2 = (cast item5._itemData);
                 }
-                e1.setAffectS(133, cast(propsDuration, Float), itemData2.props.count, null);
+                e2.setAffectS(133, cast(propsDuration, Float), itemData2.props.count, null);
             }
         }
         if (!this.cd.fastCheck.exists(2101346304) && !({ var cdRecv = this.cd; cdRecv._hasSetF(1463812096, 0.25 * this.cd.baseFps, false); })) {
@@ -731,8 +731,8 @@ class Crusher extends en.Active {
                     e = team2.opponentsIterator.reset(team2);
                 }
                 while (e.hasNext()) {
-                    e1 = e.next();
-                    if (this.canAttack(e1)) {
+                    e2 = e.next();
+                    if (this.canAttack(e2)) {
                         var cd4: tool.Cooldown = this.cd;
                         var cd5: tool.Cooldown = this.cd;
                         if (this.item == null) {
@@ -833,21 +833,21 @@ class Crusher extends en.Active {
             if (this.affects[37].length <= 0) {
                 c = this.activeCells.iterator();
                 while (c.hasNext()) {
-                    var c1: en.Active.DeltaCell = c.next();
-                    if (c1.dy == 0 && super.sightCheckCase(c1.dx + c1.e.cx, c1.dy + c1.e.cy, (null : Null<Int>))) {
+                    var c: en.Active.DeltaCell = c.next();
+                    if (c.dy == 0 && super.sightCheckCase(c.dx + c.e.cx, c.dy + c.e.cy, (null : Null<Int>))) {
                         if (this._level == null) {
                             levelMap = null;
                         } else {
                             levelMap = this._level.map;
                         }
-                        var n: Int = c1.dx + c1.e.cx;
-                        var n2: Int = c1.dy + c1.e.cy + 1;
+                        var n: Int = c.dx + c.e.cx;
+                        var n2: Int = c.dy + c.e.cy + 1;
                         hasColl = levelMap.hasColl(n, n2);
                     } else {
                         hasColl = false;
                     }
                     if (hasColl) {
-                        this._level.fx.electricGround((c1.dx + c1.e.cx + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - 3.0, 6439167);
+                        this._level.fx.electricGround((c.dx + c.e.cx + 0.5) * 24.0, (this.cy + this.yr) * 24.0 - 3.0, 6439167);
                     }
                 }
             }

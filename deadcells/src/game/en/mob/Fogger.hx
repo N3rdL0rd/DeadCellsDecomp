@@ -133,13 +133,13 @@ class Fogger extends en.Mob {
                             flag = true;
                         }
                         if (!flag && Std.is(e, en.Mob)) {
-                            var e1: en.Mob;
-                            e1 = (cast e : en.Mob);
-                            if (e1._infos == null) {
-                                e1._infos = Data.mob.byId.get(e1.type);
+                            var e2: en.Mob;
+                            e2 = (cast e : en.Mob);
+                            if (e2._infos == null) {
+                                e2._infos = Data.mob.byId.get(e2.type);
                             }
-                            if (!cast(e1._infos.props.cannotBeShield, Bool) && !e1.cd.fastCheck.exists(322961408)) {
-                                e1.setAffectS(48, 0.3);
+                            if (!cast(e2._infos.props.cannotBeShield, Bool) && !e2.cd.fastCheck.exists(322961408)) {
+                                e2.setAffectS(48, 0.3);
                             }
                         }
                     }

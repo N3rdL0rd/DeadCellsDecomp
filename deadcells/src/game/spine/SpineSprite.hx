@@ -74,7 +74,7 @@ class SpineSprite extends h2d.Drawable {
     public function renderTriangles(): Void {
         var drawOrder: Array<spine.Slot> = cast this.skeleton.drawOrder;
         var n: Int = drawOrder.length;
-        var slotColor: spine.support.graphics.Color = null;
+        var regionColor2: spine.support.graphics.Color = null;
         var regionColor: spine.support.graphics.Color = null;
         var r: Float = 0.0;
         var g: Float = 0.0;
@@ -94,7 +94,7 @@ class SpineSprite extends h2d.Drawable {
         var indexLength: Int = 0;
         var slot: spine.Slot;
         var region: spine.attachments.RegionAttachment;
-        var region1: spine.attachments.MeshAttachment;
+        var region2: spine.attachments.MeshAttachment;
         for (i in 0...n) {
             slot = drawOrder[i];
             if (slot.attachment != null) {
@@ -109,13 +109,13 @@ class SpineSprite extends h2d.Drawable {
                     }
                 } else {
                     if (Std.is(slot.attachment, spine.attachments.MeshAttachment)) {
-                        region1 = (cast slot.attachment : spine.attachments.MeshAttachment);
-                        if (region1.region == null) {
-                            throw new spine.support.error.IllegalStateException("Region has not been set: " + Std.string(region1));
+                        region2 = (cast slot.attachment : spine.attachments.MeshAttachment);
+                        if (region2.region == null) {
+                            throw new spine.support.error.IllegalStateException("Region has not been set: " + Std.string(region2));
                         }
-                        if (region1.region != null) {
-                            vertexLength += region1.worldVerticesLength * 4;
-                            indexLength += region1.triangles.length;
+                        if (region2.region != null) {
+                            vertexLength += region2.worldVerticesLength * 4;
+                            indexLength += region2.triangles.length;
                         }
                     }
                 }
@@ -126,7 +126,7 @@ class SpineSprite extends h2d.Drawable {
         vertex2.grow(vertexLength);
         var index2: hxd.IndexBuffer = content3.index;
         index2.grow(indexLength);
-        var startIndex: Int = 0;
+        var verticesLength2: Int = 0;
         var verticesLength: Int = 0;
         var indicesLength: Int = 0;
         for (i in 0...n) {
@@ -180,14 +180,14 @@ class SpineSprite extends h2d.Drawable {
                     triangles = this._quadTriangles;
                 } else {
                     if (Std.is(drawOrder2.attachment, spine.attachments.MeshAttachment)) {
-                        var region1 = (cast drawOrder2.attachment : spine.attachments.MeshAttachment);
-                        var regionVertices: Int = region1.worldVerticesLength;
+                        var region2 = (cast drawOrder2.attachment : spine.attachments.MeshAttachment);
+                        var regionVertices: Int = region2.worldVerticesLength;
                         var tempVerticesArray2: Array<Float> = this._tempVerticesArray;
                         var n2: Int; n2 = (regionVertices >> 1) * 2;
                         var boneSkeleton: spine.Skeleton = drawOrder2.bone.skeleton;
                         var attachmentVertices: Array<Float> = drawOrder2.attachmentVertices;
-                        var vertices: Array<Float> = region1.vertices;
-                        var region1Bones: Array<Int> = region1.bones;
+                        var vertices: Array<Float> = region2.vertices;
+                        var region1Bones: Array<Int> = region2.bones;
                         if (region1Bones == null) {
                             if (attachmentVertices.length > 0) {
                                 vertices = attachmentVertices;
@@ -267,26 +267,26 @@ class SpineSprite extends h2d.Drawable {
                                 }
                             }
                         }
-                        uvs = region1.uvs;
-                        triangles = region1.triangles;
+                        uvs = region2.uvs;
+                        triangles = region2.triangles;
                         verticesLength = regionVertices >> 1;
                         indicesLength = triangles.length;
-                        if (region1.region == null) {
-                            throw new spine.support.error.IllegalStateException("Region has not been set: " + Std.string(region1));
+                        if (region2.region == null) {
+                            throw new spine.support.error.IllegalStateException("Region has not been set: " + Std.string(region2));
                         }
-                        atlasRegion = cast region1.region;
-                        regionColor = region1.color;
+                        atlasRegion = cast region2.region;
+                        regionColor = region2.color;
                     }
                 }
                 if (atlasRegion != null) {
                     if (atlasRegion.page.rendererObject != this.tile) {
                         this.tile = atlasRegion.page.rendererObject;
                     }
-                    slotColor = slot.color;
-                    r = regionColor.r * skeletonR * slotColor.r;
-                    g = regionColor.g * skeletonG * slotColor.g;
-                    b = regionColor.b * skeletonB * slotColor.b;
-                    a = regionColor.a * skeletonA * slotColor.a;
+                    regionColor2 = slot.color;
+                    r = regionColor.r * skeletonR * regionColor2.r;
+                    g = regionColor.g * skeletonG * regionColor2.g;
+                    b = regionColor.b * skeletonB * regionColor2.b;
+                    a = regionColor.a * skeletonA * regionColor2.a;
                     for (v in 0...verticesLength) {
                         var v1: Int = v * 2;
                         var v2: Int = v1 + 1;
@@ -330,10 +330,10 @@ class SpineSprite extends h2d.Drawable {
                     }
                     for (ind in 0...indicesLength) {
                         var content5: SpineContent = this.content;
-                        content5.index[content5.indexCount] = triangles[ind] + startIndex;
+                        content5.index[content5.indexCount] = triangles[ind] + verticesLength2;
                         content5.indexCount++;
                     }
-                    startIndex += verticesLength;
+                    verticesLength2 += verticesLength;
                 }
             }
         }

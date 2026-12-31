@@ -537,14 +537,14 @@ class Bat extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var flag: Bool;
-            if (e1 == null) {
+            if (e2 == null) {
                 flag = false;
             } else {
                 var value: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
@@ -552,17 +552,17 @@ class Bat extends en.Mob {
                     var value3: Float;
                     value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     var value4: Float;
-                    value4 = (e1.cx + e1.xr) * 24.0;
+                    value4 = (e2.cx + e2.xr) * 24.0;
                     var value5: Float;
-                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
                 }
-                flag = value <= (this.radius + e1.radius) * (this.radius + e1.radius);
+                flag = value <= (this.radius + e2.radius) * (this.radius + e2.radius);
             }
             var flag2: Bool;
             if (flag) {
                 var cd2: tool.Cooldown = this.cd;
-                var n: Int = 1721761792 | (e1.__uid & 2097151);
+                var n: Int = 1721761792 | (e2.__uid & 2097151);
                 var cdBaseFps: Float = this.cd.baseFps;
                 var flag3: Bool;
                 if (cd2.fastCheck.exists(n)) {
@@ -575,7 +575,7 @@ class Bat extends en.Mob {
             } else {
                 flag2 = false;
             }
-            if (flag2 && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("charge").power, null, e1).hitResult == HitResult.Block) {
+            if (flag2 && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("charge").power, null, e2).hitResult == HitResult.Block) {
                 var cd3: tool.Cooldown = this.cd;
                 cd3._unsetK(134217728);
                 var cd4: tool.Cooldown = this.cd;

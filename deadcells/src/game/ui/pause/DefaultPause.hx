@@ -125,7 +125,7 @@ class DefaultPause extends Pause {
         var makeText5: Text = Assets.makeText(Lang.t.get("Retour",null), null, true, this.botMenu);
         makeText5.set_textAlign(h2d.Text.Align.Center);
         var interactive: h2d.Interactive = new h2d.Interactive(makeText5.get_textWidth(), makeText5.get_textHeight(), makeText5, null);
-        var menuBack: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText5, inter: interactive, cb: function() {
+        var op2: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText5, inter: interactive, cb: function() {
                 var controller: (Void -> Float);
                 var fn2: ((Float) -> Void);
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
@@ -140,7 +140,7 @@ class DefaultPause extends Pause {
                     pr.Game.ME.hud.refresh();
                 }
             } };
-        this.options.push(menuBack);
+        this.options.push(op2);
         interactive.onClick = function(alpha: hxd.Event) {
             if (this.locked) {
                 return;
@@ -155,7 +155,7 @@ class DefaultPause extends Pause {
             if (this.locked) {
                 return;
             }
-            var index: Int = this.options.indexOf(menuBack, null);
+            var index: Int = this.options.indexOf(op2, null);
             var options = this.options;
             if (index == options.length) {
                 index = 0;
@@ -205,11 +205,11 @@ class DefaultPause extends Pause {
         var makeText2: Text = Assets.makeText(Lang.t.get("Infos",null), null, true, this.botMenu);
         makeText2.set_textAlign(h2d.Text.Align.Center);
         var interactive2: h2d.Interactive = new h2d.Interactive(makeText2.get_textWidth(), makeText2.get_textHeight(), makeText2, null);
-        var info: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText2, inter: interactive2, cb: function() {
+        var op3: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText2, inter: interactive2, cb: function() {
                 this.root.set_visible(false);
                 new GameInfos(this);
             } };
-        this.options.push(info);
+        this.options.push(op3);
         interactive2.onClick = function(alpha: hxd.Event) {
             if (this.locked) {
                 return;
@@ -223,7 +223,7 @@ class DefaultPause extends Pause {
             if (this.locked) {
                 return;
             }
-            var index: Int = this.options.indexOf(info, null);
+            var index: Int = this.options.indexOf(op3, null);
             var options = this.options;
             if (index == options.length) {
                 index = 0;
@@ -273,11 +273,11 @@ class DefaultPause extends Pause {
         var makeText3: Text = Assets.makeText(Lang.t.get("Options",null), null, true, this.botMenu);
         makeText3.set_textAlign(h2d.Text.Align.Center);
         var interactive3: h2d.Interactive = new h2d.Interactive(makeText3.get_textWidth(), makeText3.get_textHeight(), makeText3, null);
-        var info2: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText3, inter: interactive3, cb: function() {
+        var op4: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText3, inter: interactive3, cb: function() {
                 this.root.set_visible(false);
                 new Options(this, null, null);
             } };
-        this.options.push(info2);
+        this.options.push(op4);
         interactive3.onClick = function(alpha: hxd.Event) {
             if (this.locked) {
                 return;
@@ -291,7 +291,7 @@ class DefaultPause extends Pause {
             if (this.locked) {
                 return;
             }
-            var index: Int = this.options.indexOf(info2, null);
+            var index: Int = this.options.indexOf(op4, null);
             var options = this.options;
             if (index == options.length) {
                 index = 0;
@@ -342,11 +342,11 @@ class DefaultPause extends Pause {
             var makeText4: Text = Assets.makeText(Lang.t.get("U29_ASSIST_MODE",null), null, true, this.botMenu);
             makeText4.set_textAlign(h2d.Text.Align.Center);
             var interactive4: h2d.Interactive = new h2d.Interactive(makeText4.get_textWidth(), makeText4.get_textHeight(), makeText4, null);
-            var info3: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText4, inter: interactive4, cb: function() {
+            var op2: { var cb: (Void -> Void); var inter: h2d.Interactive; var t: Text; } = { t: makeText4, inter: interactive4, cb: function() {
                     this.root.set_visible(false);
                     new AssistMode(this);
                 } };
-            this.options.push(info3);
+            this.options.push(op2);
             interactive4.onClick = function(alpha: hxd.Event) {
                 if (this.locked) {
                     return;
@@ -360,7 +360,7 @@ class DefaultPause extends Pause {
                 if (this.locked) {
                     return;
                 }
-                var index: Int = this.options.indexOf(info3, null);
+                var index: Int = this.options.indexOf(op2, null);
                 var options = this.options;
                 if (index == options.length) {
                     index = 0;
@@ -424,7 +424,7 @@ class DefaultPause extends Pause {
                 new Confirmation(this, confirmText, () -> {
                     var cd2: LaunchMode;
                     if (isScoring) {
-                        var baseFlags = 0; var ef = baseFlags | 2;
+                        var ef2 = 0; var ef = ef2 | 2;
                         tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, function(_arg: tool.Result): Void {
                         });
                     }
@@ -504,7 +504,7 @@ class DefaultPause extends Pause {
                 new Confirmation(this, Lang.t.get("Voulez vous retourner à l'écran titre ?",null), function() {
                     Main.ME.writeSave();
                     if (pr.Game.ME.isScoring()) {
-                        var baseFlags = 0; var ef = baseFlags | 2;
+                        var ef2 = 0; var ef = ef2 | 2;
                         tool.ServerApi.saveScore(Main.ME.dailyParam, -2, false, Math.round(pr.Game.ME.data.gameTimeS), ef, function(_arg: tool.Result): Void {
                         });
                     }
@@ -2609,7 +2609,7 @@ class DefaultPause extends Pause {
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var itemKind2: tool.InventItemKind;
         var enumParam2: String;
-        var t1: String;
+        var t2: String;
         var tt: Text;
         var me: Main;
         var options: std.Options;
@@ -2773,8 +2773,8 @@ class DefaultPause extends Pause {
                 }
             }
             enumParam2 = item.getGameplayDesc(null);
-            t1 = t + enumParam2;
-            tt = Assets.makeText(Lang.t.untranslated(t1), null, false, flow);
+            t2 = t + enumParam2;
+            tt = Assets.makeText(Lang.t.untranslated(t2), null, false, flow);
             me = Main.ME;
             options = me.options;
             tt.customScale = me.options.itemDescTextScale;

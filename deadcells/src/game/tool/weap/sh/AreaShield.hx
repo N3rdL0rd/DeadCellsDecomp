@@ -37,19 +37,19 @@ class AreaShield extends tool.weap.BaseShield {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (!Std.is(e1, en.Mob)) {
+            var e: Entity = e.next();
+            if (!Std.is(e, en.Mob)) {
                 continue;
             }
             var flag: Bool;
-            if (e1 != excluded && e1.canBeHitBy(this.owner)) {
+            if (e != excluded && e.canBeHitBy(this.owner)) {
                 var owner5: en.Hero = this.owner;
                 var value: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value2 = 99999.0;
                     } else {
                         var cx2: Int;
@@ -61,13 +61,13 @@ class AreaShield extends tool.weap.BaseShield {
                         var value3: Float;
                         value3 = cx3 + owner5.xr;
                         var e1Cx: Int;
-                        e1Cx = e1.cx;
+                        e1Cx = e.cx;
                         var e1Cx2: Float;
-                        e1Cx2 = e1.cx;
+                        e1Cx2 = e.cx;
                         var e1Xr: Float;
-                        e1Xr = e1.xr;
+                        e1Xr = e.xr;
                         var value4: Float;
-                        value4 = value3 - (e1Cx2 + e1.xr);
+                        value4 = value3 - (e1Cx2 + e.xr);
                         var cy2: Int;
                         cy2 = owner5.cy;
                         var cy3: Float;
@@ -81,17 +81,17 @@ class AreaShield extends tool.weap.BaseShield {
                         var value6: Float;
                         value6 = value5 - 0.020833333333333332 * owner5.hei;
                         var e1Cy2: Int;
-                        e1Cy2 = e1.cy;
+                        e1Cy2 = e.cy;
                         var e1Cy3: Float;
-                        e1Cy3 = e1.cy;
+                        e1Cy3 = e.cy;
                         var e1Yr: Float;
-                        e1Yr = e1.yr;
+                        e1Yr = e.yr;
                         var value7: Float;
-                        value7 = e1Cy3 + e1.yr;
+                        value7 = e1Cy3 + e.yr;
                         var e1Hei: Float;
-                        e1Hei = e1.hei;
+                        e1Hei = e.hei;
                         var value8: Float;
-                        value8 = value7 - 0.020833333333333332 * e1.hei;
+                        value8 = value7 - 0.020833333333333332 * e.hei;
                         value2 = value4 * value4 + (value6 - value8) * (value6 - value8);
                     }
                     value = Math.sqrt(value2);
@@ -106,14 +106,14 @@ class AreaShield extends tool.weap.BaseShield {
             if (flag) {
                 var owner6: en.Hero = this.owner;
                 var flag3: Bool;
-                if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag3 = false;
                 } else {
                     var levelMap: LevelMap = (owner6._level == null ? null : owner6._level.map);
                     var e1Cx3: Int;
-                    e1Cx3 = e1.cx;
+                    e1Cx3 = e.cx;
                     var e1Cy: Int;
-                    e1Cy = e1.cy;
+                    e1Cy = e.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei) {
                         var wid2: Int;
                         wid2 = levelMap.wid;
@@ -124,12 +124,12 @@ class AreaShield extends tool.weap.BaseShield {
                 }
                 if (flag3) {
                     var e1Cx4: Int;
-                    e1Cx4 = e1.cx;
+                    e1Cx4 = e.cx;
                     var n: Int;
-                    n = e1.cx - 1;
+                    n = e.cx - 1;
                     var e1Cy4: Int;
-                    e1Cy4 = e1.cy;
-                    flag2 = owner6.sightCheckCase(n, e1.cy, (null : Null<Int>)) || owner6.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    e1Cy4 = e.cy;
+                    flag2 = owner6.sightCheckCase(n, e.cy, (null : Null<Int>)) || owner6.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx4: Int;
                     cx4 = owner6.cx;
@@ -152,25 +152,25 @@ class AreaShield extends tool.weap.BaseShield {
                     var n3: Int;
                     n3 = Std.int((value9 - owner6.hei * 0.5) / 24.0);
                     var e1Cx5: Int;
-                    e1Cx5 = e1.cx;
+                    e1Cx5 = e.cx;
                     var e1Cx6: Float;
-                    e1Cx6 = e1.cx;
+                    e1Cx6 = e.cx;
                     var e1Xr2: Float;
-                    e1Xr2 = e1.xr;
+                    e1Xr2 = e.xr;
                     var n4: Int;
-                    n4 = Std.int((e1Cx6 + e1.xr) * 24.0 / 24.0);
+                    n4 = Std.int((e1Cx6 + e.xr) * 24.0 / 24.0);
                     var e1Cy5: Int;
-                    e1Cy5 = e1.cy;
+                    e1Cy5 = e.cy;
                     var e1Cy6: Float;
-                    e1Cy6 = e1.cy;
+                    e1Cy6 = e.cy;
                     var e1Yr2: Float;
-                    e1Yr2 = e1.yr;
+                    e1Yr2 = e.yr;
                     var value10: Float;
-                    value10 = (e1Cy6 + e1.yr) * 24.0;
+                    value10 = (e1Cy6 + e.yr) * 24.0;
                     var e1Hei2: Float;
-                    e1Hei2 = e1.hei;
+                    e1Hei2 = e.hei;
                     var n5: Int;
-                    n5 = Std.int((value10 - e1.hei * 0.5) / 24.0);
+                    n5 = Std.int((value10 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n6: Int;
                         n6 = n2;
@@ -690,51 +690,51 @@ class AreaShield extends tool.weap.BaseShield {
                 a.setTag(2, crit);
                 a.addTag(7);
                 a.addTag(12);
-                tool.atk.AttackUtils.hit(a, e1);
-                var d: Float = e1.distToCeilCase(null);
+                tool.atk.AttackUtils.hit(a, e);
+                var d: Float = e.distToCeilCase(null);
                 if (d <= 16.0) {
                     var owner7: en.Hero;
                     owner7 = this.owner;
                     var fx2: Fx;
                     fx2 = this.owner._level.fx;
                     var e1Cx7: Int;
-                    e1Cx7 = e1.cx;
+                    e1Cx7 = e.cx;
                     var e1Cx8: Float;
-                    e1Cx8 = e1.cx;
+                    e1Cx8 = e.cx;
                     var e1Xr3: Float;
-                    e1Xr3 = e1.xr;
+                    e1Xr3 = e.xr;
                     var value11: Float;
-                    value11 = e1Cx8 + e1.xr;
+                    value11 = e1Cx8 + e.xr;
                     var e1Cy7: Int;
-                    e1Cy7 = e1.cy;
+                    e1Cy7 = e.cy;
                     var e1Cy8: Float;
-                    e1Cy8 = e1.cy;
+                    e1Cy8 = e.cy;
                     var e1Yr3: Float;
-                    e1Yr3 = e1.yr;
+                    e1Yr3 = e.yr;
                     var value12: Float;
-                    value12 = e1Cy8 + e1.yr;
+                    value12 = e1Cy8 + e.yr;
                     var e1Cx9: Int;
-                    e1Cx9 = e1.cx;
+                    e1Cx9 = e.cx;
                     var e1Cx10: Float;
-                    e1Cx10 = e1.cx;
+                    e1Cx10 = e.cx;
                     var e1Xr4: Float;
-                    e1Xr4 = e1.xr;
+                    e1Xr4 = e.xr;
                     var value13: Float;
-                    value13 = e1Cx10 + e1.xr;
+                    value13 = e1Cx10 + e.xr;
                     var e1Cy9: Int;
-                    e1Cy9 = e1.cy;
+                    e1Cy9 = e.cy;
                     var e1Cy10: Float;
-                    e1Cy10 = e1.cy;
+                    e1Cy10 = e.cy;
                     var e1Yr4: Float;
-                    e1Yr4 = e1.yr;
-                    fx2.ceilLightningBolt(value11 * 24.0, value12 * 24.0 - d * 24.0, value13 * 24.0, (e1Cy10 + e1.yr) * 24.0, 0.5 + Math.random() * 0.5, 33023, 8214950, 0.66, true, null);
+                    e1Yr4 = e.yr;
+                    fx2.ceilLightningBolt(value11 * 24.0, value12 * 24.0 - d * 24.0, value13 * 24.0, (e1Cy10 + e.yr) * 24.0, 0.5 + Math.random() * 0.5, 33023, 8214950, 0.66, true, null);
                 }
                 if (a.isSuccess()) {
                     var owner8: en.Hero;
                     owner8 = this.owner;
-                    var cx: Int = e1.cx;
+                    var cx: Int = e.cx;
                     var dir: Int;
-                    if (e1 == null) {
+                    if (e == null) {
                         dir = owner8.dir;
                     } else {
                         var cx6: Int;
@@ -746,12 +746,12 @@ class AreaShield extends tool.weap.BaseShield {
                         var value14: Float;
                         value14 = cx7 + owner8.xr;
                         var e1Cx11: Int;
-                        e1Cx11 = e1.cx;
+                        e1Cx11 = e.cx;
                         var e1Cx12: Float;
-                        e1Cx12 = e1.cx;
+                        e1Cx12 = e.cx;
                         var e1Xr5: Float;
-                        e1Xr5 = e1.xr;
-                        if ((e1Cx12 + e1.xr) * 24.0 < value14 * 24.0) {
+                        e1Xr5 = e.xr;
+                        if ((e1Cx12 + e.xr) * 24.0 < value14 * 24.0) {
                             dir = -1;
                         } else {
                             dir = 1;
@@ -765,17 +765,17 @@ class AreaShield extends tool.weap.BaseShield {
                     value15 = dir * cast(curSkillInf2.props.bump, Float) * (0.8 + Math.random() * 0.3999999999999999);
                     var random: Float;
                     random = Math.random();
-                    e1.bump(value15, -(0.2 + random * 0.09999999999999998), null);
+                    e.bump(value15, -(0.2 + random * 0.09999999999999998), null);
                     var f: Float;
-                    f = e1.getDiminishingFactor(44, 5, 15, null);
+                    f = e.getDiminishingFactor(44, 5, 15, null);
                     if (f > 0.0) {
                         var curSkillInf3: Rows.StrikeRow;
                         curSkillInf3 = super.get_curSkillInf();
                         var props4: Rows.StrikeRowProps;
                         props4 = curSkillInf3.props;
-                        e1.setAffectS(8, f * cast(curSkillInf3.props.duration2, Float));
+                        e.setAffectS(8, f * cast(curSkillInf3.props.duration2, Float));
                     }
-                    if (e1.life <= 0) {
+                    if (e.life <= 0) {
                         areaEffectHasKilled = true;
                     }
                 }

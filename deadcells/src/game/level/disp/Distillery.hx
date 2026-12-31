@@ -55,8 +55,8 @@ class Distillery extends BiomeDisp {
         var glowAnimationMask: h3d.mat.Texture = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("rgbCloud.png", hxd.res.Image); }) : hxd.res.Image).toTexture();
         var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         nativeArray[0] = cast { inner: 15554833, outer: (16756224 : Null<Int>), animationTextureMask: glowAnimationMask };
-        var colorsData1: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
-        this.glowShader = new GlowKey(colorsData1);
+        var colorsData2: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray);
+        this.glowShader = new GlowKey(colorsData2);
         var nativeArray2: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
         nativeArray2[0] = cast { inner: 15554833, outer: (16756224 : Null<Int>), animationTextureMask: glowAnimationMask, animationSpeed: (0.049999999999999996 : Null<Float>), animationScale: new h3d.Vector(5.0 / glowAnimationMask.width, 5.0 / glowAnimationMask.height) };
         var colorsData: Array<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }> = cast hl.types.ArrayObj.alloc(nativeArray2);
@@ -139,7 +139,7 @@ class Distillery extends BiomeDisp {
             var subFrames: Array<Int> = [1, 2, 2, 1, 2];
             var frontFrame = -1;
             var rpSelf = this;
-            var addScroller = function(n:Int, __a1:Int):Void {
+            var addScroller = function(xmin:Int, xmax:Int):Void {
             for (i in 0...5) {
                 var subFrame: Int;
                 if (i == 4) {
@@ -160,7 +160,7 @@ class Distillery extends BiomeDisp {
                 var tile: h2d.Tile;
                 tile = hxd.Res.load('scroller/distillery/corridorArches_${frame}_$subFrame.png').toImage().toTile();
                 var bg: h2d.Bitmap;
-                bg = rpSelf.addBgScroller(n, __a1, ymin, ymax, tile, xSpeed, 1.0, (null:Null<Float>), null);
+                bg = rpSelf.addBgScroller(xmin, xmax, ymin, ymax, tile, xSpeed, 1.0, (null:Null<Float>), null);
                 bg.blendMode = h2d.BlendMode.Alpha;
             }
                 };
@@ -176,9 +176,9 @@ class Distillery extends BiomeDisp {
                 addScroller(xmin, xmax);
                 x += middleTile.width;
             }
-            var xmin1: Int = Std.int((x - middleTile.width * 0.5) / 24.0);
-            var xmax1: Int = Std.int((x + middleTile.width * 0.5) / 24.0);
-            addScroller(xmin1, xmax1);
+            var xmin: Int = Std.int((x - middleTile.width * 0.5) / 24.0);
+            var xmax: Int = Std.int((x + middleTile.width * 0.5) / 24.0);
+            addScroller(xmin, xmax);
             super.addPixelTile(this.groupBackWallProps, endTile, x, y, setFlags, null, null, null, null, null);
             super.addPixelTile(this.groupArchesAdd, endLight, x, y, null, null, null, null, null, null);
             var flameY: Int = y + 115 - startTile.height;
@@ -378,7 +378,7 @@ class Distillery extends BiomeDisp {
                 }
                 var perlin: hxd.Perlin = new hxd.Perlin();
                 var threshold: Float = 0.65;
-            var addBottles = function(front:Bool):Void {
+            var addBottles = function(broken:Bool):Void {
                 for (dx in 0...Math.floor(rect.wid / 2.0)) {
                     var p = (perlin.perlin(this.level.map.seed, (rect.x + dx) * 0.3, 0.0, 4) + 1.0) * 0.5;
                     if (p >= threshold) continue;
@@ -393,7 +393,7 @@ class Distillery extends BiomeDisp {
                     var rpSeed2 = (rng3.seed * 16807.0) % 2147483647.0;
                     rng3.seed = rpSeed2;
                     var height = Std.int(48.0 + ((Std.int(rpSeed2) & 1073741823) : Int) % 10007 / 10007.0 * (rpMax - 48.0));
-                    this.addSuspendedBottle(px, py, height, front);
+                    this.addSuspendedBottle(px, py, height, broken);
                 }
             };
                 addBottles(true);
@@ -401,20 +401,20 @@ class Distillery extends BiomeDisp {
         }
         var selector = new Selector(8, 278554, Compare.Equal, null, null);
         var rects = this.lmap.parser.getCoveringRectangles(selector, SplitMode.Vertical);
-        for (rect2 in rects) {
-            if (!(rect2.hei >= 5 && rect2.hei <= 15 && rect2.wid >= 3)) { continue; }
-                var hasCeiling: Bool = this.lmap.hasZoneDecoFlag(DecoFlag.Ceiling, rect2.x, rect2.y, rect2.wid, 1, true);
-                var hasGround: Bool = this.lmap.hasZoneDecoFlag(DecoFlag.OnGround, rect2.x, rect2.y + rect2.hei - 1, rect2.wid, 1, true);
+        for (rect in rects) {
+            if (!(rect.hei >= 5 && rect.hei <= 15 && rect.wid >= 3)) { continue; }
+                var hasCeiling: Bool = this.lmap.hasZoneDecoFlag(DecoFlag.Ceiling, rect.x, rect.y, rect.wid, 1, true);
+                var hasGround: Bool = this.lmap.hasZoneDecoFlag(DecoFlag.OnGround, rect.x, rect.y + rect.hei - 1, rect.wid, 1, true);
                 if (!(hasCeiling && hasGround)) { continue; }
-                    var value: Float = (rect2.x + rect2.wid * 0.5) * 24.0;
-            var py = rect2.y * 24;
+                    var px2: Float = (rect.x + rect.wid * 0.5) * 24.0;
+            var py = rect.y * 24;
             var placeTile = function(px: String):Int {
                 var t = this.level.slib.getTileRandom(px, 0.5, cast 0, this.rng.random, null);
-                this.addPixelTile(this.groupBackWallProps, t, value, py, 262144, null, null, null, null, null);
+                this.addPixelTile(this.groupBackWallProps, t, px2, py, 262144, null, null, null, null, null);
                 return py += t.height;
             };
-                    var count: Int = Math.floor((rect2.hei - 2) / 3.0);
-                    var diff: Int = rect2.hei - 2 - count * 3;
+                    var count: Int = Math.floor((rect.hei - 2) / 3.0);
+                    var diff: Int = rect.hei - 2 - count * 3;
                     placeTile("columnTileTop");
                     if (diff > 0) {
                         placeTile("columnTile1");
@@ -451,14 +451,14 @@ class Distillery extends BiomeDisp {
         var minHeight: Int = 99999;
         var group: { function hasNext(): Bool; function next(): String; } = groups.keys();
         while (group.hasNext()) {
-            var group1: String = group.next();
-            if (group1.indexOf("floorWallJunk/", null) < 0) {
+            var group: String = group.next();
+            if (group.indexOf("floorWallJunk/", null) < 0) {
                 continue;
             }
-            var frames: Array<libs.heaps.slib.SpriteLib.FrameData> = (groups.get(group1) : LibGroup).frames;
+            var frames: Array<libs.heaps.slib.SpriteLib.FrameData> = (groups.get(group) : LibGroup).frames;
             for (i in 0...frames.length) {
                 if (frames[i] != null) {
-                    tile = this.level.slib.getTile(group1, i, 0.5, cast 1, null);
+                    tile = this.level.slib.getTile(group, i, 0.5, cast 1, null);
                     tiles.push(tile);
                     if (tile.width < minWidth) {
                         minWidth = tile.width;
@@ -529,29 +529,29 @@ class Distillery extends BiomeDisp {
             }
         }
         while (highest >= minHeight) {
-            var i1: Int = 0;
-            while (i1 < heights.length) {
-                if (heights[i1] < highest) {
-                    i1++;
+            var i: Int = 0;
+            while (i < heights.length) {
+                if (heights[i] < highest) {
+                    i++;
                 } else {
                     var subWidth: Int = 1;
-                    while (i1 + subWidth < width) {
-                        if (heights[i1 + subWidth] < highest) {
+                    while (i + subWidth < width) {
+                        if (heights[i + subWidth] < highest) {
                             break;
                         }
                         subWidth++;
                     }
                     if (subWidth >= minWidth) {
-                        this.zones.push({ x: cx + i1, y: cy, w: subWidth, h: highest });
-                        if (i1 > 0) {
-                            this.parsePlatform(cx, cy, i1, minWidth, minHeight);
+                        this.zones.push({ x: cx + i, y: cy, w: subWidth, h: highest });
+                        if (i > 0) {
+                            this.parsePlatform(cx, cy, i, minWidth, minHeight);
                         }
-                        if (i1 + subWidth < width) {
-                            this.parsePlatform(cx + i1 + subWidth, cy, width - (i1 + subWidth), minWidth, minHeight);
+                        if (i + subWidth < width) {
+                            this.parsePlatform(cx + i + subWidth, cy, width - (i + subWidth), minWidth, minHeight);
                         }
                         return;
                     }
-                    i1 += subWidth;
+                    i += subWidth;
                 }
             }
             highest--;
@@ -695,56 +695,56 @@ class Distillery extends BiomeDisp {
             if (sbLampFx.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
                 sbLampFx.tile.setTexture(fxLevelCandle.pages[0].innerTex);
             }
-            var light_: HSpriteBE = new HSpriteBE(sbLampFx, fxLevelCandle, "fxDistilleryTorches", 0);
-            var light_Pivot: SpritePivot = light_.pivot;
+            var light: HSpriteBE = new HSpriteBE(sbLampFx, fxLevelCandle, "fxDistilleryTorches", 0);
+            var light_Pivot: SpritePivot = light.pivot;
             light_Pivot.centerFactorX = 0.0;
             light_Pivot.centerFactorY = 0.0;
             light_Pivot.usingFactor = true;
             light_Pivot.isUndefined = false;
-            light_.updateTile();
-            if (light_._animManager == null) {
-                light_._animManager = new AnimManager(light_);
-                if (light_.batch != null) {
-                    light_.batch.hasUpdate = true;
+            light.updateTile();
+            if (light._animManager == null) {
+                light._animManager = new AnimManager(light);
+                if (light.batch != null) {
+                    light.batch.hasUpdate = true;
                 }
-                if (light_.onAnimManAlloc != null) {
-                    light_.onAnimManAlloc(light_._animManager);
+                if (light.onAnimManAlloc != null) {
+                    light.onAnimManAlloc(light._animManager);
                 }
             }
-            light_._animManager.play("fxDistilleryTorches", 99999, null);
-            this.lightFX.push(light_);
-            var light_Pivot2: SpritePivot = light_.pivot;
+            light._animManager.play("fxDistilleryTorches", 99999, null);
+            this.lightFX.push(light);
+            var light_Pivot2: SpritePivot = light.pivot;
             light_Pivot2.centerFactorX = 0.5;
             light_Pivot2.centerFactorY = 1.0;
             light_Pivot2.usingFactor = true;
             light_Pivot2.isUndefined = false;
-            light_.updateTile();
-            light_.x = px;
-            light_.y = py + 48.0 - 2.0;
-            if (light_._animManager == null) {
-                light_._animManager = new AnimManager(light_);
-                if (light_.batch != null) {
-                    light_.batch.hasUpdate = true;
+            light.updateTile();
+            light.x = px;
+            light.y = py + 48.0 - 2.0;
+            if (light._animManager == null) {
+                light._animManager = new AnimManager(light);
+                if (light.batch != null) {
+                    light.batch.hasUpdate = true;
                 }
-                if (light_.onAnimManAlloc != null) {
-                    light_.onAnimManAlloc(light_._animManager);
+                if (light.onAnimManAlloc != null) {
+                    light.onAnimManAlloc(light._animManager);
                 }
             }
-            var animManager: AnimManager = light_._animManager;
+            var animManager: AnimManager = light._animManager;
             if (!animManager.destroyed && animManager.stack.length > 0) {
                 animManager.stack[animManager.stack.length - 1].speed = 0.5;
             }
-            light_.a = 0.75;
-            if (light_._animManager == null) {
-                light_._animManager = new AnimManager(light_);
-                if (light_.batch != null) {
-                    light_.batch.hasUpdate = true;
+            light.a = 0.75;
+            if (light._animManager == null) {
+                light._animManager = new AnimManager(light);
+                if (light.batch != null) {
+                    light.batch.hasUpdate = true;
                 }
-                if (light_.onAnimManAlloc != null) {
-                    light_.onAnimManAlloc(light_._animManager);
+                if (light.onAnimManAlloc != null) {
+                    light.onAnimManAlloc(light._animManager);
                 }
             }
-            light_._animManager.unsync();
+            light._animManager.unsync();
         }
         super.addDecoLight(px, py, "DistilleryLamp");
         var fx: Fx = this.level.fx;
@@ -796,10 +796,10 @@ class Distillery extends BiomeDisp {
         }
         e.padding = 20;
         e.tickS = 0.5;
-        var torchFlame: ((Float, Float, Int) -> Void) = fx.torchFlame;
-        var ex: Float = e.x;
-        var ey: Float = e.y;
-        e.onUpdate = () -> torchFlame(ex, ey, 255);
+        var f: ((Float, Float, Int) -> Void) = fx.torchFlame;
+        var x: Float = e.x;
+        var y: Float = e.y;
+        e.onUpdate = () -> f(x, y, 255);
         this.lightPoints.push(new tool.CPoint(Std.int(px), Std.int(py)));
         if (!flamesOnly) {
             var tile: h2d.Tile = this.level.slib.getTile("lamp1", (null : Null<Int>), 0.5, 0.77, null);
@@ -808,15 +808,15 @@ class Distillery extends BiomeDisp {
     }
 
     public function archParallaxCallback(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): Void {
-        var addToScroller = function(rtName: String, rtIndex: Int, rtSpeed: Float, rtFrame: Int = -1): h2d.Bitmap {
+        var addToScroller = function(path: String, index: Int, speedX: Float, frame: Int = -1): h2d.Bitmap {
             var archHeight: Int = (ymax - ymin) * 24;
             var delta: Int = Std.int(((512 - archHeight) : Int) / 2);
-            var filename: String = rtName + rtIndex + "_" + delta;
-            if (rtFrame >= 0) {
-                filename = filename + "_" + rtFrame;
+            var filename: String = path + index + "_" + delta;
+            if (frame >= 0) {
+                filename = filename + "_" + frame;
             }
             var tile: h2d.Tile = hxd.Res.load(filename + ".png").toImage().toTile();
-            return this.addBgScroller(xmin, xmax, ymin, ymax, tile, rtSpeed, 1.0, true, null, null);
+            return this.addBgScroller(xmin, xmax, ymin, ymax, tile, speedX, 1.0, true, null, null);
         };
         var addFogToScroller: ((Int, Float) -> h2d.Bitmap) = (index, speedX) -> addToScroller("scroller/distillery/fog", index, speedX);
         var addArchToScroller = function(index: Int, speedX: Float, frame: Int = -1): h2d.Bitmap {
@@ -1127,11 +1127,11 @@ class Distillery extends BiomeDisp {
         if (assetsFx.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
-        var hSpriteBatch: HSpriteBatch = new HSpriteBatch(assetsFx.pages[0], bgAddMask);
-        hSpriteBatch.hasRotationScale = true;
-        hSpriteBatch.blendMode = h2d.BlendMode.Add;
-        hSpriteBatch.x = -px;
-        hSpriteBatch.y = -py;
+        var bgAddBatch: HSpriteBatch = new HSpriteBatch(assetsFx.pages[0], bgAddMask);
+        bgAddBatch.hasRotationScale = true;
+        bgAddBatch.blendMode = h2d.BlendMode.Add;
+        bgAddBatch.x = -px;
+        bgAddBatch.y = -py;
         this.level.scroller.addChildAt(bgAddMask, Const.DP_BACKGROUND);
         var addColor: Int = -15033612;
         var assetsFx2: SpriteLib = Assets.fx;
@@ -1143,10 +1143,10 @@ class Distillery extends BiomeDisp {
         if (centerFactorX == null) {
             centerFactorX = 0.0;
         }
-        if (hSpriteBatch.tile.isDisposed() && assetsFx2.pages.length == 1) {
-            hSpriteBatch.tile.setTexture(assetsFx2.pages[0].innerTex);
+        if (bgAddBatch.tile.isDisposed() && assetsFx2.pages.length == 1) {
+            bgAddBatch.tile.setTexture(assetsFx2.pages[0].innerTex);
         }
-        var be: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsFx2, "fxRadial", 0);
+        var be: HSpriteBE = new HSpriteBE(bgAddBatch, assetsFx2, "fxRadial", 0);
         var bePivot: SpritePivot = be.pivot;
         bePivot.centerFactorX = cast(centerFactorX, Float);
         bePivot.centerFactorY = cast(centerFactorY, Float);
@@ -1178,10 +1178,10 @@ class Distillery extends BiomeDisp {
             if (centerFactorX2 == null) {
                 centerFactorX2 = 0.0;
             }
-            if (hSpriteBatch.tile.isDisposed() && assetsFx3.pages.length == 1) {
-                hSpriteBatch.tile.setTexture(assetsFx3.pages[0].innerTex);
+            if (bgAddBatch.tile.isDisposed() && assetsFx3.pages.length == 1) {
+                bgAddBatch.tile.setTexture(assetsFx3.pages[0].innerTex);
             }
-            be = new HSpriteBE(hSpriteBatch, assetsFx3, "fxGodray", 0);
+            be = new HSpriteBE(bgAddBatch, assetsFx3, "fxGodray", 0);
             var bePivot2: SpritePivot = be.pivot;
             bePivot2.centerFactorX = cast(centerFactorX2, Float);
             bePivot2.centerFactorY = cast(centerFactorY2, Float);

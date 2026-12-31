@@ -85,61 +85,61 @@ class NunchuckPan extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var checkAreahit: ((Entity, Int, Null<Int>, ?Bool) -> Void) = this.checkAreahit;
-            var e1: Entity = e.next();
+            var f: ((Entity, Int, Null<Int>, ?Bool) -> Void) = this.checkAreahit;
+            var e: Entity = e.next();
             if (super.get_cycle() == 7) {
                 var n2: Int = cast(super.get_curSkillInf().props.count, Int) + 1;
                 for (i in 1...n2) {
                     var delayer2: Delayer = this.owner._level.delayer;
-                    var cycle: Int = super.get_cycle();
+                    var previousCycle: Int = super.get_cycle();
                     var str: String = "nunchuck_atk" + i;
-                    delayer2.addF(str, () -> checkAreahit(e1, cycle, 3, true), i * cast(super.get_curSkillInf().props.tick, Float));
+                    delayer2.addF(str, () -> f(e, previousCycle, 3, true), i * cast(super.get_curSkillInf().props.tick, Float));
                 }
             } else if (super.get_cycle() == 8) {
                 {
                     var delayer: Delayer = this.owner._level.delayer;
-                    var cycle: Int = super.get_cycle();
-                    delayer.addF("nunchuck_atk1", () -> checkAreahit(e1, cycle, 0), 2.0);
+                    var previousCycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk1", () -> f(e, previousCycle, 0), 2.0);
                 }
                 {
                     var delayer: Delayer = this.owner._level.delayer;
-                    var cycle: Int = super.get_cycle();
-                    delayer.addF("nunchuck_atk2", () -> checkAreahit(e1, cycle, 1), 6.0);
+                    var previousCycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk2", () -> f(e, previousCycle, 1), 6.0);
                 }
                 {
                     var delayer: Delayer = this.owner._level.delayer;
-                    var cycle: Int = super.get_cycle();
-                    delayer.addF("nunchuck_atk3", () -> checkAreahit(e1, cycle, 2), 11.0);
+                    var previousCycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk3", () -> f(e, previousCycle, 2), 11.0);
                 }
                 {
                     var delayer: Delayer = this.owner._level.delayer;
-                    var cycle: Int = super.get_cycle();
-                    delayer.addF("nunchuck_atk4", () -> checkAreahit(e1, cycle, 0), 15.0);
+                    var previousCycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk4", () -> f(e, previousCycle, 0), 15.0);
                 }
                 {
                     var delayer: Delayer = this.owner._level.delayer;
-                    var cycle: Int = super.get_cycle();
-                    delayer.addF("nunchuck_atk5", () -> checkAreahit(e1, cycle, 1), 18.0);
+                    var previousCycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk5", () -> f(e, previousCycle, 1), 18.0);
                 }
                 {
                     var delayer: Delayer = this.owner._level.delayer;
-                    var cycle: Int = super.get_cycle();
-                    delayer.addF("nunchuck_atk6", () -> checkAreahit(e1, cycle, 2), 21.0);
+                    var previousCycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk6", () -> f(e, previousCycle, 2), 21.0);
                 }
                 {
                     var delayer: Delayer = this.owner._level.delayer;
-                    var cycle: Int = super.get_cycle();
-                    delayer.addF("nunchuck_atk7", () -> checkAreahit(e1, cycle, 0), 25.0);
+                    var previousCycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_atk7", () -> f(e, previousCycle, 0), 25.0);
                 }
             } else {
                 if (super.get_curSkillInf().props.tick != null && cast(super.get_curSkillInf().props.tick, Float) > 0.0) {
                     var delayer: Delayer = this.owner._level.delayer;
-                    var cycle: Int = super.get_cycle();
-                    delayer.addF("nunchuck_delayedhit", () -> checkAreahit(e1, cycle, null), cast(super.get_curSkillInf().props.tick, Float));
+                    var previousCycle: Int = super.get_cycle();
+                    delayer.addF("nunchuck_delayedhit", () -> f(e, previousCycle, null), cast(super.get_curSkillInf().props.tick, Float));
                 }
             }
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            if (super.canHit(e, null)) {
+                this.hitFromWeapon(e);
                 anyHit = true;
             }
         }

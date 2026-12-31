@@ -221,10 +221,10 @@ class Pointer extends Process {
         setArrowX(this.arrow, Math.cos(this.arrow.rotation) * ({ var v: Float = 12.0 * Math.cos(this.ftime * 0.2); v < 0.0 ? -v : v; }));
         setArrowY(this.arrow, Math.sin(this.arrow.rotation) * ({ var v: Float = 12.0 * Math.cos(this.ftime * 0.2); v < 0.0 ? -v : v; }));
         if (this.label != null) {
-            var value10: Float = this.label.get_textWidth() * this.label.scaleX;
-            var value11: Float = this.label.get_textHeight() * this.label.scaleY;
-            setX(this.label, -Math.cos(this.arrow.rotation) * (20.0 + value10 * 0.5) - value10 * 0.5);
-            setY(this.label, -Math.sin(this.arrow.rotation) * (20.0 + value11 * 0.5) - value11 * 0.5);
+            var w: Float = this.label.get_textWidth() * this.label.scaleX;
+            var h: Float = this.label.get_textHeight() * this.label.scaleY;
+            setX(this.label, -Math.cos(this.arrow.rotation) * (20.0 + w * 0.5) - w * 0.5);
+            setY(this.label, -Math.sin(this.arrow.rotation) * (20.0 + h * 0.5) - h * 0.5);
         }
         var cd2: Cooldown = this.cd;
         var value12: Float = 0.06 * this.cd.baseFps;

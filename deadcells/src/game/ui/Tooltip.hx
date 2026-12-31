@@ -24,16 +24,16 @@ class Tooltip extends Window {
     public var itemDesc: NewItemDesc;
     public var level: pr.Level;
 
-    public function new(level_: pr.Level, plan: Null<Int> = 0) {
-        super(level_, false);
-        this.level = level_;
-        level_.root.addChildAt(this.root, cast(plan, Int));
-        level_.uiProcesses.push(this);
+    public function new(level: pr.Level, plan: Null<Int> = 0) {
+        super(level, false);
+        this.level = level;
+        level.root.addChildAt(this.root, cast(plan, Int));
+        level.uiProcesses.push(this);
         this.pos = Position.Bottom;
         this.paused = true;
         this.visible = true;
         this.clampInScreen = false;
-        if (level_.isBlur) {
+        if (level.isBlur) {
             super.blur();
         }
     }

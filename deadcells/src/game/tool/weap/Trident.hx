@@ -169,10 +169,10 @@ class Trident extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }
@@ -240,7 +240,7 @@ class Trident extends tool.Cooldown.Weapon {
                     a.stack[a.stack.length - 1].speed = speed;
                 }
             }
-            this.owner.spr.get_anim().onEnterFrame = (this_) -> {
+            this.owner.spr.get_anim().onEnterFrame = (indexFrame) -> {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var cx2: Int;
@@ -252,7 +252,7 @@ class Trident extends tool.Cooldown.Weapon {
         var n2: Int;
         var sprGroupName: String = this.owner.spr.groupName;
         var flag: Bool;
-        if (sprGroupName == inf.animId && (this_ == 3 || this_ == 11)) {
+        if (sprGroupName == inf.animId && (indexFrame == 3 || indexFrame == 11)) {
             var owner3: en.Hero = this.owner;
             var flag2: Bool = owner3._level != null && (owner3._level == null ? null : owner3._level.map) != null && ((owner3._level == null ? null : owner3._level.map).hasColl(owner3.cx, owner3.cy + 1) && owner3.yr >= (owner3._level == null ? null : owner3._level.map).getGroundYr(owner3.cx, owner3.cy, owner3.xr, owner3.yr) && owner3.dy == 0.0 || !owner3.ignoreSlopes && Math.abs(owner3.dy) < 0.1 && ({ var slopeMap: LevelMap = (owner3._level == null ? null : owner3._level.map); var slopeX: Int = owner3.cx; var slopeY: Int = owner3.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
             flag = !flag2;
@@ -525,14 +525,14 @@ class Trident extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var flag10: Bool;
-            if (super.canHit(e1, null)) {
+            if (super.canHit(e, null)) {
                 var e1Cd: Int;
-                var e1Cd: tool.Cooldown = e1.cd;
+                var e1Cd: tool.Cooldown = e.cd;
                 var infProps: Rows.StrikeRowProps = inf.props;
                 var propsTick: Float = cast(infProps.tick, Float);
-                var e1Cd2: tool.Cooldown = e1.cd;
+                var e1Cd2: tool.Cooldown = e.cd;
                 var value26: Float = propsTick * e1Cd2.baseFps;
                 var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst> = e1Cd.fastCheck;
                 var flag11: Bool;
@@ -605,19 +605,19 @@ class Trident extends tool.Cooldown.Weapon {
                 if (this.isCrit) {
                     atk.setTag(2, true);
                 }
-                tool.atk.AttackUtils.hit(atk, e1);
+                tool.atk.AttackUtils.hit(atk, e);
                 if (atk.isSuccess()) {
-                    e1.bump(cast(inf.props.bump, Float) * this.owner.dir, 0.0, null);
-                    e1.setAffectS(9, cast(inf.props.tick, Float));
-                    var value27: Float = Math.abs(e1.bdx + e1.dx) * 0.9;
+                    e.bump(cast(inf.props.bump, Float) * this.owner.dir, 0.0, null);
+                    e.setAffectS(9, cast(inf.props.tick, Float));
+                    var value27: Float = Math.abs(e.bdx + e.dx) * 0.9;
                     var owner9: en.Hero = this.owner;
                     var ownerDx: Float = owner9.dx;
                     var owner10: en.Hero = this.owner;
                     var value28: Float = Math.abs(ownerDx + owner10.bdx);
                     if (value27 < value28) {
-                        this.stabbedEntity = e1;
-                        var rpKnockback = e1.bdx + e1.dx;
-                        this.owner.dx = rpKnockback;
+                        this.stabbedEntity = e;
+                        var newSpeed = e.bdx + e.dx;
+                        this.owner.dx = newSpeed;
                     }
                     var flag12: Bool;
                     if (this.isCrit) {

@@ -27,8 +27,8 @@ class ServerApi {
             return;
         }
         var ticket: { var toHex(default, never): (Void -> String); } = null;
-        ticket = Api.getAuthTicket(function(flag: Bool): Void {
-            if (flag) {
+        ticket = Api.getAuthTicket(function(b: Bool): Void {
+            if (b) {
                 var toHex2: String = ticket.toHex();
                 tool.ServerApi.pfId = toHex2;
                 var name: String = Api.getUser().get_name();
@@ -59,13 +59,13 @@ class ServerApi {
                 var k: { function hasNext(): Bool; function next(): String; };
                 k = params.keys();
                 while (k.hasNext()) {
-                    var k1: String;
-                    k1 = k.next();
-                    if (k1 == "key_payload") {
+                    var k2: String;
+                    k2 = k.next();
+                    if (k2 == "key_payload") {
                         continue;
                     }
                     var req: AsyncHttp = h;
-                    req.setParameter(k1, params.get(k1));
+                    req.setParameter(k2, params.get(k2));
                 }
             }
         h.onData = function(b: haxe.io.Bytes) {
@@ -90,20 +90,20 @@ class ServerApi {
             h.setParameter("pfId", "");
             h.request(true);
         } else {
-            tool.ServerApi.getPfUser(function(str: String, __lam1: String): Void {
-                if (str == null && cast(userRequired, Bool)) {
+            tool.ServerApi.getPfUser(function(pfId: String, name: String): Void {
+                if (pfId == null && cast(userRequired, Bool)) {
                     haxe.Timer.delay(() -> onData(tool.Result.Error("Unable to retrieve userId")), 1);
                     return;
                 }
-                if (str == null) {
+                if (pfId == null) {
                     h.setParameter("uname", "");
                     h.setParameter("pfId", "");
                 } else {
-                    h.setParameter("uname", __lam1);
-                    h.setParameter("pfId", str);
+                    h.setParameter("uname", name);
+                    h.setParameter("pfId", pfId);
                     if (params != null && params.exists("key_payload")) {
                         var payload: String;
-                        payload = params.get("key_payload") + ":" + str;
+                        payload = params.get("key_payload") + ":" + pfId;
                         var hash: String;
                         hash = sys.ssl.Digest.make(haxe.io.Bytes.ofString(payload, null), cast "SHA256").toHex();
                         h.setParameter("key", hash);
@@ -211,6 +211,6 @@ class ServerApi {
             Sys.println(haxe.format.JsonPrinter.print(runStats, null, "\t"));
             params.set("runStats", haxe.crypto.Base64.encode(haxe.io.Bytes.ofString(haxe.format.JsonPrinter.print(runStats, null, null), null)));
         }
-        tool.ServerApi.request("/stats/collect", params, false, (r) -> {});
+        tool.ServerApi.request("/stats/collect", params, false, (d) -> {});
     }
 }

@@ -256,19 +256,19 @@ class Skull extends en.Mob {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
-                if (e1.cx != this.cx) {
+                var e2: Entity;
+                e2 = e.next();
+                if (e2.cx != this.cx) {
                     continue;
                 }
-                if (e1.affects[3].length > 0) {
+                if (e2.affects[3].length > 0) {
                     continue;
                 }
-                if (this.ceilY >= 0.0 && (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= this.ceilY && (this.cy + this.yr) * 24.0 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) {
-                    this.wallHit(e1);
+                if (this.ceilY >= 0.0 && (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= this.ceilY && (this.cy + this.yr) * 24.0 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5) {
+                    this.wallHit(e2);
                 }
-                if (this.groundY >= 0.0 && (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= this.get_headY() && this.groundY >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) {
-                    this.wallHit(e1);
+                if (this.groundY >= 0.0 && (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= this.get_headY() && this.groundY >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5) {
+                    this.wallHit(e2);
                 }
             }
         }

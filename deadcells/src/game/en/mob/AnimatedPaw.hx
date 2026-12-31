@@ -60,7 +60,7 @@ class AnimatedPaw {
         this.paw.setVisible(visible);
     }
 
-    public function init(level_: pr.Level, minSegmentCount: Int, pawRadius: Int, m: en.mob.PawMode, startingCD: Float, ang: Float): Void {
+    public function init(level: pr.Level, minSegmentCount: Int, pawRadius: Int, m: en.mob.PawMode, startingCD: Float, ang: Float): Void {
         this.setMode(m);
         this.comfortAng = ang;
         this.anchoredPoint = this.parentMob.chooseRandomAnchoredPoint(pawRadius);
@@ -68,7 +68,7 @@ class AnimatedPaw {
         cd2._setF(148897792, startingCD * this.cd.baseFps, false);
         this.lastParentPos = new tool.FPoint(0.0, 0.0);
         this.relativeToParent = false;
-        this.paw.init(level_, minSegmentCount, null, Const.DP_ROOM_MAIN);
+        this.paw.init(level, minSegmentCount, null, Const.DP_ROOM_MAIN);
         this.paw.minSegmentCount = minSegmentCount;
         this.paw.getEndX = () -> this.anchoredPoint.x;
         this.paw.getEndY = () -> this.anchoredPoint.y;

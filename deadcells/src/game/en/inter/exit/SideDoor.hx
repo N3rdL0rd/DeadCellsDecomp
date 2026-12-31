@@ -110,10 +110,10 @@ class SideDoor extends en.inter.Exit {
         this.grid.blendMode = h2d.BlendMode.None;
         this._level.lDisp.applyLayerConf(this.grid, "MainBackWalls");
         if (this.destColor != null) {
-            var light_: tool.EntityLight = super.createConfLight("Exit");
+            var light: tool.EntityLight = super.createConfLight("Exit");
             var destColor2: Int = cast(this.destColor, Int);
-            light_.invalidateDebug = true;
-            light_.l.setColor(destColor2);
+            light.invalidateDebug = true;
+            light.l.setColor(destColor2);
             var destColor3: Int = cast(this.destColor, Int);
             var rtChannelScale: Float = 0.00392156862745098;
             var value: Float = (destColor3 >> 16 & 255) * rtChannelScale;

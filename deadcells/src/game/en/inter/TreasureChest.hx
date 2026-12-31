@@ -522,10 +522,10 @@ class TreasureChest extends en.Interactive {
                         enumParam = enumParam389;
                 }
                 if (enumParam == "Cell") {
-                    var e1: en.loot.GenericCell = new en.loot.GenericCell(this._level, this.cx, this.cy - 1, true, 0.75 + Math.random() * 0.25, null);
-                    e1.init();
-                    e1.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
-                    e1.dy = -(0.3 + Math.random() * 0.3);
+                    var e: en.loot.GenericCell = new en.loot.GenericCell(this._level, this.cx, this.cy - 1, true, 0.75 + Math.random() * 0.25, null);
+                    e.init();
+                    e.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
+                    e.dy = -(0.3 + Math.random() * 0.3);
                 } else {
                     var e2: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy - 1, c, this.popIdx == 0, false);
                     e2.init();

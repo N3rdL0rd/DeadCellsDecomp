@@ -277,21 +277,21 @@ class TriggerTrap extends en.LevelTrap {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var value: Float;
                 value = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
                 var value2: Float;
                 value2 = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
                 var value3: Float;
-                value3 = (e1.cx + e1.xr) * 24.0;
+                value3 = (e2.cx + e2.xr) * 24.0;
                 var value4: Float;
-                value4 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                if (Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2)) <= this.bRadius + e1.radius && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
+                value4 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                if (Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2)) <= this.bRadius + e2.radius && !e2.cd._hasSetF(926941184, (cast 1) * e2.cd.baseFps, false)) {
                     var value5: Float;
                     var a: tool.atk.AttackData;
                     var dir: Int;
-                    if (Std.is(e1, en.Hero)) {
+                    if (Std.is(e2, en.Hero)) {
                         var hero: en.Hero;
                         hero = this._level.game.hero;
                         var values: Array<Float> = [15.0];
@@ -330,9 +330,9 @@ class TriggerTrap extends en.LevelTrap {
                             anyHit = true;
                         }
                     } else {
-                        if (Std.is(e1, en.Mob)) {
+                        if (Std.is(e2, en.Mob)) {
                             var mob: en.Mob;
-                            mob = (cast e1 : en.Mob);
+                            mob = (cast e2 : en.Mob);
                             var values2: Array<Float> = [30.0];
                         var rng: libs.Rand = null;
                         var value7: Float;

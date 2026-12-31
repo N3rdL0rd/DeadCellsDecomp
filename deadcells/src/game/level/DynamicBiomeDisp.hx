@@ -19,9 +19,9 @@ class DynamicBiomeDisp extends BiomeDisp {
     public var mainCamFogConf: { var botAlpha: Float; var botColor: Int; var topAlpha: Float; var topColor: Int; };
     public var otherCamFogConf: { var botAlpha: Float; var botColor: Int; var topAlpha: Float; var topColor: Int; };
 
-    public function new(level_: pr.Level, map: LevelMap, mainBiomeKind: String, otherBiomeKind: String, blendConfiguration: { var blendAmbient: Bool; var blendAmbientFog: Bool; var blendCamDust: Bool; var blendCamFog: Bool; var blendGroundSmoke: Bool; var blendLights: Bool; var blendShadows: Bool; }, parallaxInfo: Array<DynElem>) {
+    public function new(level: pr.Level, map: LevelMap, mainBiomeKind: String, otherBiomeKind: String, blendConfiguration: { var blendAmbient: Bool; var blendAmbientFog: Bool; var blendCamDust: Bool; var blendCamFog: Bool; var blendGroundSmoke: Bool; var blendLights: Bool; var blendShadows: Bool; }, parallaxInfo: Array<DynElem>) {
         this.config = blendConfiguration;
-        super(level_, map, cast parallaxInfo);
+        super(level, map, cast parallaxInfo);
         this.mainBiome = Data.biome.byId.get(mainBiomeKind);
         this.otherBiome = Data.biome.byId.get(otherBiomeKind);
         this.cachedLightConfs = new haxe.ds.StringMap<Dynamic>();
@@ -459,15 +459,15 @@ class DynamicBiomeDisp extends BiomeDisp {
         return (cast this.cachedLightConfs.get(biomeKind) : haxe.Constraints.IMap<Dynamic, Dynamic>).get(lightKind);
     }
 
-    public override function applyLightConf(light_: PointLight, lightKind: String, radius: Float = -1.0): Void {
+    public override function applyLightConf(light: PointLight, lightKind: String, radius: Float = -1.0): Void {
         if (!this.config.blendLights) {
-            super.applyLightConf(light_, lightKind);
+            super.applyLightConf(light, lightKind);
             return;
         }
         var baseConf: { var animated: Bool; var color: Int; var decayPower: Dynamic; var decayStart: Dynamic; var depth: Dynamic; var disableWallShadows: Bool; var intensity: Dynamic; var name: String; var radius: Dynamic; } = Data.lightConf.byId.get(lightKind);
         var conf: { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } = this.readOrCacheLightConf(lightKind, this.mainBiome.id);
         var conf2: { var color: Int; var decayPower: Float; var decayStart: Float; var depth: Float; @:optional var intensity: Null<Float>; @:optional var radius: Null<Float>; } = this.readOrCacheLightConf(lightKind, this.otherBiome.id);
-        var ratio: Float = this.getBlendRatioAt(light_.x, light_.y);
+        var ratio: Float = this.getBlendRatioAt(light.x, light.y);
         var confColor: Int = conf.color;
         var conf2Color: Int = conf2.color;
         var value: Float = ((confColor >>> 16 & 255) : UInt) / (255 : UInt);
@@ -477,42 +477,42 @@ class DynamicBiomeDisp extends BiomeDisp {
         var value5: Float = ((conf2Color >>> 8 & 255) : UInt) / (255 : UInt);
         var value6: Float = ((conf2Color & 255) : UInt) / (255 : UInt);
         var min: Float = Math.min(1.0, Math.max(0.0, ratio));
-        light_.setColor(Std.int((value + (value4 - value) * min) * 255.0) << 16 | Std.int((value2 + (value5 - value2) * min) * 255.0) << 8 | Std.int((value3 + (value6 - value3) * min) * 255.0));
+        light.setColor(Std.int((value + (value4 - value) * min) * 255.0) << 16 | Std.int((value2 + (value5 - value2) * min) * 255.0) << 8 | Std.int((value3 + (value6 - value3) * min) * 255.0));
         var confIntensity: Float = cast(conf.intensity, Float);
-        light_.shader.intensity = confIntensity + (cast(conf2.intensity, Float) - confIntensity) * ratio;
+        light.shader.intensity = confIntensity + (cast(conf2.intensity, Float) - confIntensity) * ratio;
         var confDecayStart: Float = conf.decayStart;
-        light_.shader.decayStart = confDecayStart + (conf2.decayStart - confDecayStart) * ratio;
+        light.shader.decayStart = confDecayStart + (conf2.decayStart - confDecayStart) * ratio;
         var confDecayPower: Float = conf.decayPower;
-        light_.shader.decayPower = confDecayPower + (conf2.decayPower - confDecayPower) * ratio;
+        light.shader.decayPower = confDecayPower + (conf2.decayPower - confDecayPower) * ratio;
         var confRadius: Float = cast(conf.radius, Float);
-        light_.set_range(confRadius + (cast(conf2.radius, Float) - confRadius) * ratio);
+        light.set_range(confRadius + (cast(conf2.radius, Float) - confRadius) * ratio);
         var confDepth: Float = conf.depth;
         var value7: Float = (conf2.depth - confDepth) * ratio;
-        light_.depth = confDepth + value7;
+        light.depth = confDepth + value7;
         if (baseConf.disableWallShadows) {
-            light_.visibilityGroup = 2;
+            light.visibilityGroup = 2;
         }
         for (al in this.animatedLights) {
-            if (al.light == light_) {
+            if (al.light == light) {
                 this.animatedLights.remove(al);
                 break;
             }
         }
         if (baseConf.animated) {
-            this.animatedLights.push(new AnimatedLight(light_));
+            this.animatedLights.push(new AnimatedLight(light));
         }
-        this.lightConfs.set(light_, lightKind);
+        this.lightConfs.set(light, lightKind);
     }
 
     public function reloadLightConfs(): Void {
         if (this.lightConfs != null) {
-            var light_: { function hasNext(): Bool; function next(): PointLight; } = this.lightConfs.keys();
-            while (light_.hasNext()) {
-                var light_1: PointLight;
-                light_1 = light_.next();
+            var light: { function hasNext(): Bool; function next(): PointLight; } = this.lightConfs.keys();
+            while (light.hasNext()) {
+                var light2: PointLight;
+                light2 = light.next();
                 var get2: String;
-                get2 = this.lightConfs.get(light_1);
-                this.applyLightConf(light_1, get2);
+                get2 = this.lightConfs.get(light2);
+                this.applyLightConf(light2, get2);
             }
         }
     }

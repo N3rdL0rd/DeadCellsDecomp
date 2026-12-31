@@ -25,7 +25,7 @@ class Decoy extends en.Mob {
         var probeFlag: Bool = false;
         var omitted: Null<Int> = null;
         var enumParam: String;
-        var e1: tool.Team.TeamIterator;
+        var e: tool.Team.TeamIterator;
         var flag: Bool;
         var levelMap: LevelMap;
         var flag2: Bool;
@@ -183,25 +183,25 @@ class Decoy extends en.Mob {
             }
         }
         if (owner._team == null) {
-            e1 = null;
+            e = null;
         } else {
             var team: tool.Team = owner._team;
-            e1 = team.opponentsIterator.reset(team);
+            e = team.opponentsIterator.reset(team);
         }
-        while (e1.hasNext()) {
-            var e2: Entity = e1.next();
-            if (!Std.is(e2, en.Mob)) {
+        while (e.hasNext()) {
+            var e: Entity = e.next();
+            if (!Std.is(e, en.Mob)) {
                 continue;
             }
-            var e3: en.Mob = (cast e2 : en.Mob);
-            if (e3.aTarget != owner) {
+            var e2: en.Mob = (cast e : en.Mob);
+            if (e2.aTarget != owner) {
                 if (!Std.is(this, en.inter.Door) && !Std.is(this, en.active.EtheralDoorSocle)) {
                     flag = false;
                 } else {
-                    if (e3._level == null) {
+                    if (e2._level == null) {
                         levelMap = null;
                     } else {
-                        levelMap = e3._level.map;
+                        levelMap = e2._level.map;
                     }
                     var cx2: Int = this.cx;
                     var cy2: Int = this.cy;
@@ -213,13 +213,13 @@ class Decoy extends en.Mob {
                 }
                 if (flag) {
                     var n12: Int = this.cx - 1;
-                    flag2 = e3.sightCheckCase(n12, this.cy, (null : Null<Int>)) || e3.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
+                    flag2 = e2.sightCheckCase(n12, this.cy, (null : Null<Int>)) || e2.sightCheckCase(this.cx + 1, this.cy, (null : Null<Int>));
                 } else {
-                    var e3Cx2: Float = e3.cx;
-                    var n13: Int = Std.int((e3Cx2 + e3.xr) * 24.0 / 24.0);
-                    var e3Cy2: Float = e3.cy;
-                    var value3: Float = (e3Cy2 + e3.yr) * 24.0;
-                    var n14: Int = Std.int((value3 - e3.hei * 0.5) / 24.0);
+                    var e3Cx2: Float = e2.cx;
+                    var n13: Int = Std.int((e3Cx2 + e2.xr) * 24.0 / 24.0);
+                    var e3Cy2: Float = e2.cy;
+                    var value3: Float = (e3Cy2 + e2.yr) * 24.0;
+                    var n14: Int = Std.int((value3 - e2.hei * 0.5) / 24.0);
                     var cx5: Float = this.cx;
                     var n15: Int = Std.int((cx5 + this.xr) * 24.0 / 24.0);
                     var cy5: Float = this.cy;
@@ -230,17 +230,17 @@ class Decoy extends en.Mob {
                         var n6: Int = n14;
                         var n18: Int = n15;
                         var n7: Int = n16;
-                        if (e3._level == null) {
+                        if (e2._level == null) {
                             levelMap2 = null;
                         } else {
-                            levelMap2 = e3._level.map;
+                            levelMap2 = e2._level.map;
                         }
                         if (!(n13 >= 0 && n13 < levelMap2.wid && n14 >= 0 && n14 < levelMap2.hei) || (n13 >= 0 && n13 < levelMap2.wid && n14 >= 0 && n14 < levelMap2.hei ? levelMap2.collisions[n13 + n14 * levelMap2.wid] & 1 != 0 : true) && levelMap2.collisions[n13 + n14 * levelMap2.wid] & 4 == 0) {
                             if (probeFlag) {
-                                if (e3._level == null) {
+                                if (e2._level == null) {
                                     levelMap3 = null;
                                 } else {
-                                    levelMap3 = e3._level.map;
+                                    levelMap3 = e2._level.map;
                                 }
                                 if (n13 >= 0 && n13 < levelMap3.wid && n14 >= 0 && n14 < levelMap3.hei) {
                                     if (levelMap3.collisions[n13 + n14 * levelMap3.wid] & 8 != 0) {
@@ -263,10 +263,10 @@ class Decoy extends en.Mob {
                             flag4 = true;
                         }
                         if (!flag4) {
-                            if (e3._level == null) {
+                            if (e2._level == null) {
                                 levelMap4 = null;
                             } else {
-                                levelMap4 = e3._level.map;
+                                levelMap4 = e2._level.map;
                             }
                             var omitted2: Int = cast(omitted, Int);
                             var n19: Int = n13 + n14 * levelMap4.wid;
@@ -280,17 +280,17 @@ class Decoy extends en.Mob {
                             flag5 = true;
                         }
                         if (flag5) {
-                            if (e3._level == null) {
+                            if (e2._level == null) {
                                 levelMap5 = null;
                             } else {
-                                levelMap5 = e3._level.map;
+                                levelMap5 = e2._level.map;
                             }
                             if (!(n15 >= 0 && n15 < levelMap5.wid && n16 >= 0 && n16 < levelMap5.hei) || (n15 >= 0 && n15 < levelMap5.wid && n16 >= 0 && n16 < levelMap5.hei ? levelMap5.collisions[n15 + n16 * levelMap5.wid] & 1 != 0 : true) && levelMap5.collisions[n15 + n16 * levelMap5.wid] & 4 == 0) {
                                 if (probeFlag) {
-                                    if (e3._level == null) {
+                                    if (e2._level == null) {
                                         levelMap6 = null;
                                     } else {
-                                        levelMap6 = e3._level.map;
+                                        levelMap6 = e2._level.map;
                                     }
                                     if (n15 >= 0 && n15 < levelMap6.wid && n16 >= 0 && n16 < levelMap6.hei) {
                                         if (levelMap6.collisions[n15 + n16 * levelMap6.wid] & 8 != 0) {
@@ -313,10 +313,10 @@ class Decoy extends en.Mob {
                                 flag7 = true;
                             }
                             if (!flag7) {
-                                if (e3._level == null) {
+                                if (e2._level == null) {
                                     levelMap7 = null;
                                 } else {
-                                    levelMap7 = e3._level.map;
+                                    levelMap7 = e2._level.map;
                                 }
                                 var omitted3: Int = cast(omitted, Int);
                                 var n20: Int = n15 + n16 * levelMap7.wid;
@@ -364,17 +364,17 @@ class Decoy extends en.Mob {
                             var flag17: Bool = true;
                             if (flag16) {
                                 for (i2 in n17...(n18 + 1)) {
-                                    if (e3._level == null) {
+                                    if (e2._level == null) {
                                         levelMap8 = null;
                                     } else {
-                                        levelMap8 = e3._level.map;
+                                        levelMap8 = e2._level.map;
                                     }
                                     if (!(n11 >= 0 && n11 < levelMap8.wid && i2 >= 0 && i2 < levelMap8.hei) || (n11 >= 0 && n11 < levelMap8.wid && i2 >= 0 && i2 < levelMap8.hei ? levelMap8.collisions[n11 + i2 * levelMap8.wid] & 1 != 0 : true) && levelMap8.collisions[n11 + i2 * levelMap8.wid] & 4 == 0) {
                                         if (probeFlag) {
-                                            if (e3._level == null) {
+                                            if (e2._level == null) {
                                                 levelMap9 = null;
                                             } else {
-                                                levelMap9 = e3._level.map;
+                                                levelMap9 = e2._level.map;
                                             }
                                             if (n11 >= 0 && n11 < levelMap9.wid && i2 >= 0 && i2 < levelMap9.hei) {
                                                 if (levelMap9.collisions[n11 + i2 * levelMap9.wid] & 8 != 0) {
@@ -397,10 +397,10 @@ class Decoy extends en.Mob {
                                         flag11 = true;
                                     }
                                     if (!flag11) {
-                                        if (e3._level == null) {
+                                        if (e2._level == null) {
                                             levelMap10 = null;
                                         } else {
-                                            levelMap10 = e3._level.map;
+                                            levelMap10 = e2._level.map;
                                         }
                                         var omitted4: Int = cast(omitted, Int);
                                         var n32: Int = n11 + i2 * levelMap10.wid;
@@ -426,17 +426,17 @@ class Decoy extends en.Mob {
                                 }
                             } else {
                                 for (i3 in n17...(n18 + 1)) {
-                                    if (e3._level == null) {
+                                    if (e2._level == null) {
                                         levelMap11 = null;
                                     } else {
-                                        levelMap11 = e3._level.map;
+                                        levelMap11 = e2._level.map;
                                     }
                                     if (!(i3 >= 0 && i3 < levelMap11.wid && n11 >= 0 && n11 < levelMap11.hei) || (i3 >= 0 && i3 < levelMap11.wid && n11 >= 0 && n11 < levelMap11.hei ? levelMap11.collisions[i3 + n11 * levelMap11.wid] & 1 != 0 : true) && levelMap11.collisions[i3 + n11 * levelMap11.wid] & 4 == 0) {
                                         if (probeFlag) {
-                                            if (e3._level == null) {
+                                            if (e2._level == null) {
                                                 levelMap12 = null;
                                             } else {
-                                                levelMap12 = e3._level.map;
+                                                levelMap12 = e2._level.map;
                                             }
                                             if (i3 >= 0 && i3 < levelMap12.wid && n11 >= 0 && n11 < levelMap12.hei) {
                                                 if (levelMap12.collisions[i3 + n11 * levelMap12.wid] & 8 != 0) {
@@ -459,10 +459,10 @@ class Decoy extends en.Mob {
                                         flag14 = true;
                                     }
                                     if (!flag14) {
-                                        if (e3._level == null) {
+                                        if (e2._level == null) {
                                             levelMap13 = null;
                                         } else {
-                                            levelMap13 = e3._level.map;
+                                            levelMap13 = e2._level.map;
                                         }
                                         var omitted5: Int = cast(omitted, Int);
                                         var n34: Int = i3 + n11 * levelMap13.wid;
@@ -495,9 +495,9 @@ class Decoy extends en.Mob {
                         var n38: Int = n15;
                         var n39: Int = n16;
                         if (probeFlag) {
-                            isPositionEmptyWithoutOneWay = e3.isPositionEmptyWithoutOneWay;
+                            isPositionEmptyWithoutOneWay = e2.isPositionEmptyWithoutOneWay;
                         } else {
-                            isPositionEmptyWithoutOneWay = e3.isPositionEmpty;
+                            isPositionEmptyWithoutOneWay = e2.isPositionEmpty;
                         }
                         if (!(isPositionEmptyWithoutOneWay(n13, n14) && isPositionEmptyWithoutOneWay(n15, n16))) {
                             flag2 = false;
@@ -563,14 +563,14 @@ class Decoy extends en.Mob {
                 flag2 = true;
             }
             if (flag2) {
-                e3.removeAllThreatFor(owner);
-                e3.addThreat(owner, 1.0);
-                e3.addThreat(this, 50.0);
+                e2.removeAllThreatFor(owner);
+                e2.addThreat(owner, 1.0);
+                e2.addThreat(this, 50.0);
                 if (owner == null) {
-                    dir = e3.dir;
+                    dir = e2.dir;
                 } else {
-                    var e3Cx4: Float = e3.cx;
-                    var value5: Float = (e3Cx4 + e3.xr) * 24.0;
+                    var e3Cx4: Float = e2.cx;
+                    var value5: Float = (e3Cx4 + e2.xr) * 24.0;
                     var ownerCx: Float = owner.cx;
                     if ((ownerCx + owner.xr) * 24.0 < value5) {
                         dir = -1;
@@ -578,7 +578,7 @@ class Decoy extends en.Mob {
                         dir = 1;
                     }
                 }
-                e3.bump(dir * 0.3, 0.0, null);
+                e2.bump(dir * 0.3, 0.0, null);
             }
         }
     }
@@ -699,7 +699,7 @@ class Decoy extends en.Mob {
     public function detonate(): Void {
         var enumParam: String;
         var downcast: en.Hero;
-        var e1: tool.Team.TeamIterator;
+        var e: tool.Team.TeamIterator;
         var value: Float;
         var cx4: Int;
         var cx5: Float;
@@ -1094,15 +1094,15 @@ class Decoy extends en.Mob {
         }
         var hasHitSomething: Bool = false;
         if (this._team == null) {
-            e1 = null;
+            e = null;
         } else {
             var team: tool.Team = this._team;
-            e1 = team.opponentsIterator.reset(team);
+            e = team.opponentsIterator.reset(team);
         }
-        while (e1.hasNext()) {
-            var e2: Entity = e1.next();
-            if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this)) {
-                if (e2 == null) {
+        while (e.hasNext()) {
+            var e: Entity = e.next();
+            if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
+                if (e == null) {
                     value = 99999.0;
                 } else {
                     cx4 = this.cx;
@@ -1115,16 +1115,16 @@ class Decoy extends en.Mob {
                     value3 = (cy5 + this.yr) * 24.0;
                     hei2 = this.hei;
                     value4 = value3 - this.hei * 0.5;
-                    e2Cx = e2.cx;
-                    e2Cx2 = e2.cx;
-                    e2Xr = e2.xr;
-                    value5 = (e2Cx2 + e2.xr) * 24.0;
-                    e2Cy = e2.cy;
-                    e2Cy2 = e2.cy;
-                    e2Yr = e2.yr;
-                    value6 = (e2Cy2 + e2.yr) * 24.0;
-                    e2Hei = e2.hei;
-                    value7 = e2.hei * 0.5;
+                    e2Cx = e.cx;
+                    e2Cx2 = e.cx;
+                    e2Xr = e.xr;
+                    value5 = (e2Cx2 + e.xr) * 24.0;
+                    e2Cy = e.cy;
+                    e2Cy2 = e.cy;
+                    e2Yr = e.yr;
+                    value6 = (e2Cy2 + e.yr) * 24.0;
+                    e2Hei = e.hei;
+                    value7 = e.hei * 0.5;
                     value = Math.sqrt((value2 - value5) * (value2 - value5) + (value4 - (value6 - value7)) * (value4 - (value6 - value7)));
                 }
                 flag = value <= r;
@@ -1155,25 +1155,25 @@ class Decoy extends en.Mob {
                 var tr0_rtLimit0:Null<Int> = null;
                 var tr0_rtOwner0:Entity = this;
                 var tr0_var13: Bool;
-                if (Std.is(e2, en.inter.Door) || Std.is(e2, en.active.EtheralDoorSocle)) {
+                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     if (this._level == null) {
                         tr0_var9 = null;
                     } else {
                         tr0_var9 = this._level.map;
                     }
-                    var tr0_eCx: Int = e2.cx;
-                    var tr0_eCy: Int = e2.cy;
+                    var tr0_eCx: Int = e.cx;
+                    var tr0_eCy: Int = e.cy;
                     tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                 } else {
                     tr0_var13 = false;
                 }
                 if (tr0_var13) {
-                    tr0_var361_2 = super.sightCheckCase(e2.cx - 1, e2.cy, (null : Null<Int>)) || super.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
+                    tr0_var361_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    var tr0_var115: Int = Std.int((e2.cx + e2.xr) * 24.0 / 24.0);
-                    var tr0_var126: Int = Std.int(((e2.cy + e2.yr) * 24.0 - e2.hei * 0.5) / 24.0);
+                    var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (tr0_rtLimit0 != null) {
                         var tr0_var127: Int = tr0_var95;
                         var tr0_var29: Int = tr0_var106;
@@ -1559,7 +1559,7 @@ class Decoy extends en.Mob {
                 var props3: Rows.ItemRowProps = item10._itemData.props;
                 var power: Dynamic = props3.power2;
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this, item9, props3.power2);
-                tool.atk.AttackUtils.hit(a, e2);
+                tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
                     item8 = this.item;
                     if (item8._itemData == null) {
@@ -1599,7 +1599,7 @@ class Decoy extends en.Mob {
                     itemData = (cast item8._itemData);
                     props4 = item8._itemData.props;
                     debuff = props4.debuff;
-                    e2.setAffectS(8, cast(props4.debuff, Float));
+                    e.setAffectS(8, cast(props4.debuff, Float));
                     hasHitSomething = true;
                 }
             }

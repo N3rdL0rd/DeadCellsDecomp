@@ -81,7 +81,7 @@ class Confirmation extends Process {
         this.clYes = new ControlLabel([14], validateStr == null ? Lang.t.get("Oui",null) : validateStr, null, null, null, null);
         this.clYes.set_enableInteractive(true);
         this.clYes.interactive.set_cursor(hxd.Cursor.Button);
-        this.clYes.interactive.onClick = function(event: hxd.Event) {
+        this.clYes.interactive.onClick = function(e: hxd.Event) {
             if (!this.closing) {
                 Audio.ME.playUIEvent(this.validSfx, null);
                 this.close();
@@ -94,7 +94,7 @@ class Confirmation extends Process {
             this.fControl.addChild(this.clNo);
             this.clNo.set_enableInteractive(true);
             this.clNo.interactive.set_cursor(hxd.Cursor.Button);
-            this.clNo.interactive.onClick = (this_) -> {
+            this.clNo.interactive.onClick = (e) -> {
                 if (!this.closing) {
                     Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_back.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
                     this.close();

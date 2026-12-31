@@ -80,12 +80,12 @@ class Fly extends en.Mob {
             }
             atk.playReleaseSfx(null, null);
         };
-        atk.dynOnTouchEntity = function(this_) {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(e) {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("flee");
-        this.flee = new OldSkill(inf1.id, this, this.onFlee);
-        this.flee.setTimers(inf1.charge, inf1.coolDown, null);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("flee");
+        this.flee = new OldSkill(inf2.id, this, this.onFlee);
+        this.flee.setTimers(inf2.charge, inf2.coolDown, null);
     }
 
     public override function reduceThreat(source: Entity, loss: Float): Void {

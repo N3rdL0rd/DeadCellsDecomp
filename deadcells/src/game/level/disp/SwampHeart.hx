@@ -266,32 +266,32 @@ class SwampHeart extends BiomeDisp {
         var x4: Null<Float> = null;
         var y6: Null<Float> = null;
         var tickS2: Null<Float> = null;
-        var e1: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterHalo", 60);
+        var e2: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterHalo", 60);
         if (x4 != null) {
-            e1.x = cast(x4, Float);
+            e2.x = cast(x4, Float);
         }
         if (y6 != null) {
-            e1.y = cast(y6, Float);
+            e2.y = cast(y6, Float);
         }
         if (tickS2 != null) {
-            e1.tickS = cast(tickS2, Float);
+            e2.tickS = cast(tickS2, Float);
         }
-        e1.padding = 100;
-        levelFx2.emitters.push(e1);
-        e1.activeCond = () -> {
+        e2.padding = 100;
+        levelFx2.emitters.push(e2);
+        e2.activeCond = () -> {
         var viewport: Viewport = levelFx2.viewport;
-        var x2: Float = e1.x;
-        var y2: Float = e1.y;
-        var padding: Int = e1.padding;
+        var x2: Float = e2.x;
+        var y2: Float = e2.y;
+        var padding: Int = e2.padding;
         if (!(viewport.x + (viewport.wid >> 1) + padding < x2)) {
             var value: Float = viewport.x - (viewport.wid >> 1) - padding;
-            var wid2: Float = e1.wid;
+            var wid2: Float = e2.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
                     var wid: Float;
                     wid = viewport.y - (viewport.hei >> 1) - padding;
                     var hei2: Float;
-                    hei2 = e1.hei;
+                    hei2 = e2.hei;
                     if (!(y2 + hei2 < wid)) {
                         return true;
                     }
@@ -304,28 +304,28 @@ class SwampHeart extends BiomeDisp {
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
         var wid: Null<Float> = lmapBounds4.xMax - lmapBounds4.xMin;
         var hei4: Null<Float> = this.frontY - this.horizonY;
-        e1.x = 0.0;
-        e1.y = this.horizonY;
+        e2.x = 0.0;
+        e2.y = this.horizonY;
         if (wid != null) {
-            e1.wid = cast(wid, Float);
+            e2.wid = cast(wid, Float);
         }
         if (hei4 != null) {
-            e1.hei = cast(hei4, Float);
+            e2.hei = cast(hei4, Float);
         }
         if (hei4 == null && wid != null) {
-            e1.hei = cast(wid, Float);
+            e2.hei = cast(wid, Float);
         }
-        e1.tickS = 0.25;
-        e1.onUpdate = () -> {
+        e2.tickS = 0.25;
+        e2.onUpdate = () -> {
         var levelViewport: Viewport = _capturedThis.level.viewport;
         var value4: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
         var levelViewport2: Viewport = _capturedThis.level.viewport;
         var levelFx: Float = levelViewport2.realX + levelViewport2.wid * 0.5 + 100.0;
         var x: Float = value4 + Math.random() * (levelFx - value4);
-        var y2: Float = e1.y;
-        var emitter: Float = e1.y + e1.hei;
+        var y2: Float = e2.y;
+        var emitter: Float = e2.y + e2.hei;
         var y: Float = y2 + Math.random() * (emitter - 1.0 - y2);
-        var z: Float = (y - e1.y) / e1.hei;
+        var z: Float = (y - e2.y) / e2.hei;
         _capturedThis.level.fx.waterHalo(_capturedThis.sbWaterFx, x, y, z, null);
     };
     }
@@ -553,15 +553,15 @@ class SwampHeart extends BiomeDisp {
     }
 
     public override function getParallaxOnAddCallback(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow): ((Float, Null<Float>, Int) -> Void) {
-        var fn: ((Float, Float, Int) -> Void) = (function(value: Float, __a1: Float, __a2: Int): Void {
+        var fn: ((Float, Float, Int) -> Void) = (function(x: Float, y: Float, ti: Int): Void {
             var vTiles: Array<h2d.Tile> = cast tiles;
             var props2: Rows.LevelParallaxRowProps = inf.props;
             if (props2.vFillAngle != null) {
-                vTiles = [this.level.slib.getTile(this.parallaxVFillName, __a2, 0.0, 1.0, null)];
+                vTiles = [this.level.slib.getTile(this.parallaxVFillName, ti, 0.0, 1.0, null)];
             } else {
                 if (this.parallaxVFillName != null) {
                     var str: String;
-                    str = '${this.parallaxVFillName}_${__a2}_Top';
+                    str = '${this.parallaxVFillName}_${ti}_Top';
                     var this2: SwampHeart;
                     this2 = this;
                     var levelSlib: SpriteLib;
@@ -575,8 +575,8 @@ class SwampHeart extends BiomeDisp {
                 }
             }
             var props3: Rows.LevelParallaxRowProps = inf.props;
-            var xOffset: Float = (props3.vFillAngle != null ? -tiles[__a2].height * Math.tan(cast(inf.props.vFillAngle, Float) * 0.01745329238) : 0.0);
-            p.vfill(vTiles, value, __a1 - tiles[__a2].height, p.bounds.yMin, null, this.rng.random, null, xOffset);
+            var xOffset: Float = (props3.vFillAngle != null ? -tiles[ti].height * Math.tan(cast(inf.props.vFillAngle, Float) * 0.01745329238) : 0.0);
+            p.vfill(vTiles, x, y - tiles[ti].height, p.bounds.yMin, null, this.rng.random, null, xOffset);
         });
         var fn2: ((Float, Null<Float>, Int) -> Void);
         fn2 = fn;
@@ -789,8 +789,8 @@ class SwampHeart extends BiomeDisp {
         for (rect in rects) {
             for (x in 0...rect.wid) {
                 for (y in 0...rect.hei) {
-                    var perlin2: Float = (perlin.perlin(this.level.map.seed, x * scale, y * scale, 4) + 1.0) * 0.5;
-                    if (perlin2 < threshold) {
+                    var p: Float = (perlin.perlin(this.level.map.seed, x * scale, y * scale, 4) + 1.0) * 0.5;
+                    if (p < threshold) {
                         var px: Int;
                         px = (rect.x + x) * 24;
                         var py: Int;
@@ -853,8 +853,8 @@ class SwampHeart extends BiomeDisp {
             str = "Cannot access tile when there is multiple pages";
             throw "Cannot access tile when there is multiple pages";
         }
-        var hSpriteBatch: HSpriteBatch = new HSpriteBatch(levelSlib.pages[0], null);
-        hSpriteBatch.hasRotationScale = true;
+        var sbInsects: HSpriteBatch = new HSpriteBatch(levelSlib.pages[0], null);
+        sbInsects.hasRotationScale = true;
         var levelScroller: LightedLayers = this.level.scroller;
         var enumIndex: Int = Type.enumIndex(type);
         switch (enumIndex) {
@@ -865,7 +865,7 @@ class SwampHeart extends BiomeDisp {
             case 2:
                 enumIndex = Const.DP_BACKGROUND;
         }
-        levelScroller.addChildAt(hSpriteBatch, enumIndex);
+        levelScroller.addChildAt(sbInsects, enumIndex);
         var i: Int = 0;
         while (i < count) {
             i++;
@@ -883,10 +883,10 @@ class SwampHeart extends BiomeDisp {
                     group2 = str;
             }
             var levelSlib2: SpriteLib = this.level.slib;
-            if (hSpriteBatch.tile.isDisposed() && levelSlib2.pages.length == 1) {
-                hSpriteBatch.tile.setTexture(levelSlib2.pages[0].innerTex);
+            if (sbInsects.tile.isDisposed() && levelSlib2.pages.length == 1) {
+                sbInsects.tile.setTexture(levelSlib2.pages[0].innerTex);
             }
-            var hbe: HSpriteBE = new HSpriteBE(hSpriteBatch, levelSlib2, group2, 0);
+            var hbe: HSpriteBE = new HSpriteBE(sbInsects, levelSlib2, group2, 0);
             var hbePivot: SpritePivot = hbe.pivot;
             hbePivot.centerFactorX = 0.0;
             hbePivot.centerFactorY = 0.0;

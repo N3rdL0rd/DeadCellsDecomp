@@ -300,12 +300,12 @@ class EndScoreMode extends Process {
                 _tween = tw2.create_(function(): Dynamic { return rankText1.alpha; },function(_setV: Dynamic): Void { rankText1.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
             }
             if (t2 != null) {
-                var rankText11: Text;
-                rankText11 = Assets.makeText(t2, null, true, this.fb);
+                var rankText1: Text;
+                rankText1 = Assets.makeText(t2, null, true, this.fb);
                 var tw3: Tweenie;
                 tw3 = this.tw;
 
-                _tween = tw3.create_(function(): Dynamic { return rankText11.alpha; },function(_setV: Dynamic): Void { rankText11.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
+                _tween = tw3.create_(function(): Dynamic { return rankText1.alpha; },function(_setV: Dynamic): Void { rankText1.alpha = cast(_setV, Float); },cast 0,1.0, null,200.0);
             }
         }
     }

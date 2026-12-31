@@ -131,8 +131,8 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var leftSpikes: Array<en.ltrap.RetractableSpikes> = retractableSpikeses;
         var spike: en.ltrap.RetractableSpikes = null;
-        for (spike_it in leftSpikes) {
-            spike = spike_it;
+        for (spike2 in leftSpikes) {
+            spike = spike2;
             spike.onOut = function() {
         var sCd: tool.Cooldown;
         var get2: tool.Cooldown.ToolCdInst;
@@ -187,9 +187,9 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             for (x in 0...m.width) {
                 for (y in 0...m.height) {
-                    var px: Int = m.cx + x + (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x;
-                    var py: Int = m.cy + y + (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y;
-                    this.availableSquares.push(new tool.CPoint(px, py));
+                    var x: Int = m.cx + x + (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).x;
+                    var y2: Int = m.cy + y + (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).y;
+                    this.availableSquares.push(new tool.CPoint(x, y2));
                 }
             }
         }
@@ -395,28 +395,28 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (centerFactorX == null) {
             centerFactorX = 0.0;
         }
-        var hSprite: HSprite = new HSprite(get2, "giggle", 0);
+        var mandible: HSprite = new HSprite(get2, "giggle", 0);
         if (contMandible2 != null) {
-            contMandible2.addChild(hSprite);
+            contMandible2.addChild(mandible);
         }
-        var pivot2: SpritePivot = hSprite.pivot;
+        var pivot2: SpritePivot = mandible.pivot;
         pivot2.centerFactorX = cast(centerFactorX, Float);
         pivot2.centerFactorY = cast(centerFactorY, Float);
         pivot2.usingFactor = true;
         pivot2.isUndefined = false;
         if (rpSofthSprite != null) {
-            hSprite.smooth = rpSofthSprite;
+            mandible.smooth = rpSofthSprite;
         }
-        (cast hSprite.addShader(new DirLighted()) : DirLighted);
-        (cast hSprite.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
-        hSprite.get_anim().unsync();
-        hSprite.scaleX = 0.8;
-        hSprite.scaleY = 0.8;
-        hSprite.x = x;
-        hSprite.y = y;
-        this.arMandible.push(hSprite);
-        hSprite.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
-        var anim: AnimManager = hSprite.get_anim();
+        (cast mandible.addShader(new DirLighted()) : DirLighted);
+        (cast mandible.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
+        mandible.get_anim().unsync();
+        mandible.scaleX = 0.8;
+        mandible.scaleY = 0.8;
+        mandible.x = x;
+        mandible.y = y;
+        this.arMandible.push(mandible);
+        mandible.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
+        var anim: AnimManager = mandible.get_anim();
         var rseed: Rand = rpOwner.rseed;
         var centerFactorY: Float = (rseed.seed * 16807.0) % 2147483647.0;
         rseed.seed = centerFactorY;
@@ -426,7 +426,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     });
-        this.leftMandible1 = hSprite;
+        this.leftMandible1 = mandible;
         var x2: Float = -this.radius * 0.75;
         var y2: Float = this.radius * 0.25;
         var get3: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
@@ -440,28 +440,28 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (centerFactorX2 == null) {
             centerFactorX2 = 0.0;
         }
-        var hSprite2: HSprite = new HSprite(get3, "giggle", 0);
+        var mandible2: HSprite = new HSprite(get3, "giggle", 0);
         if (contMandible3 != null) {
-            contMandible3.addChild(hSprite2);
+            contMandible3.addChild(mandible2);
         }
-        var pivot3: SpritePivot = hSprite2.pivot;
+        var pivot3: SpritePivot = mandible2.pivot;
         pivot3.centerFactorX = cast(centerFactorX2, Float);
         pivot3.centerFactorY = cast(centerFactorY2, Float);
         pivot3.usingFactor = true;
         pivot3.isUndefined = false;
         if (rpSofthSprite2 != null) {
-            hSprite2.smooth = rpSofthSprite2;
+            mandible2.smooth = rpSofthSprite2;
         }
-        (cast hSprite2.addShader(new DirLighted()) : DirLighted);
-        (cast hSprite2.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
-        hSprite2.get_anim().unsync();
-        hSprite2.scaleX = 1.0;
-        hSprite2.scaleY = 1.0;
-        hSprite2.x = x2;
-        hSprite2.y = y2;
-        this.arMandible.push(hSprite2);
-        hSprite2.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
-        var anim: AnimManager = hSprite2.get_anim();
+        (cast mandible2.addShader(new DirLighted()) : DirLighted);
+        (cast mandible2.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
+        mandible2.get_anim().unsync();
+        mandible2.scaleX = 1.0;
+        mandible2.scaleY = 1.0;
+        mandible2.x = x2;
+        mandible2.y = y2;
+        this.arMandible.push(mandible2);
+        mandible2.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
+        var anim: AnimManager = mandible2.get_anim();
         var rseed: Rand = rpOwner.rseed;
         var centerFactorY: Float = (rseed.seed * 16807.0) % 2147483647.0;
         rseed.seed = centerFactorY;
@@ -471,7 +471,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     });
-        this.leftMandible2 = hSprite2;
+        this.leftMandible2 = mandible2;
         var x3: Float = -this.radius * 0.55;
         var y3: Float = this.radius * 0.5;
         var get4: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
@@ -485,28 +485,28 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (centerFactorX3 == null) {
             centerFactorX3 = 0.0;
         }
-        var hSprite3: HSprite = new HSprite(get4, "giggle", 0);
+        var mandible3: HSprite = new HSprite(get4, "giggle", 0);
         if (contMandible4 != null) {
-            contMandible4.addChild(hSprite3);
+            contMandible4.addChild(mandible3);
         }
-        var pivot4: SpritePivot = hSprite3.pivot;
+        var pivot4: SpritePivot = mandible3.pivot;
         pivot4.centerFactorX = cast(centerFactorX3, Float);
         pivot4.centerFactorY = cast(centerFactorY3, Float);
         pivot4.usingFactor = true;
         pivot4.isUndefined = false;
         if (rpSofthSprite3 != null) {
-            hSprite3.smooth = rpSofthSprite3;
+            mandible3.smooth = rpSofthSprite3;
         }
-        (cast hSprite3.addShader(new DirLighted()) : DirLighted);
-        (cast hSprite3.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
-        hSprite3.get_anim().unsync();
-        hSprite3.scaleX = 0.6;
-        hSprite3.scaleY = 0.6;
-        hSprite3.x = x3;
-        hSprite3.y = y3;
-        this.arMandible.push(hSprite3);
-        hSprite3.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
-        var anim: AnimManager = hSprite3.get_anim();
+        (cast mandible3.addShader(new DirLighted()) : DirLighted);
+        (cast mandible3.addShader(new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)))) : NormalMap);
+        mandible3.get_anim().unsync();
+        mandible3.scaleX = 0.6;
+        mandible3.scaleY = 0.6;
+        mandible3.x = x3;
+        mandible3.y = y3;
+        this.arMandible.push(mandible3);
+        mandible3.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
+        var anim: AnimManager = mandible3.get_anim();
         var rseed: Rand = rpOwner.rseed;
         var centerFactorY: Float = (rseed.seed * 16807.0) % 2147483647.0;
         rseed.seed = centerFactorY;
@@ -516,7 +516,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     });
-        this.leftMandible3 = hSprite3;
+        this.leftMandible3 = mandible3;
         var x4: Float = this.radius * 0.9;
         var y4: Float = this.radius * 0.15;
         var get5: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
@@ -530,36 +530,36 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (centerFactorX4 == null) {
             centerFactorX4 = 0.0;
         }
-        var hSprite4: HSprite = new HSprite(get5, "giggle", 0);
+        var mandible4: HSprite = new HSprite(get5, "giggle", 0);
         if (contMandible5 != null) {
-            contMandible5.addChild(hSprite4);
+            contMandible5.addChild(mandible4);
         }
-        var pivot5: SpritePivot = hSprite4.pivot;
+        var pivot5: SpritePivot = mandible4.pivot;
         pivot5.centerFactorX = cast(centerFactorX4, Float);
         pivot5.centerFactorY = cast(centerFactorY4, Float);
         pivot5.usingFactor = true;
         pivot5.isUndefined = false;
         if (rpSofthSprite4 != null) {
-            hSprite4.smooth = rpSofthSprite4;
+            mandible4.smooth = rpSofthSprite4;
         }
-        (cast hSprite4.addShader(new DirLighted()) : DirLighted);
+        (cast mandible4.addShader(new DirLighted()) : DirLighted);
         var normalMap: NormalMap = new NormalMap(ImageExtender.toNormalMap((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("atlas/beholder_n.png", hxd.res.Image); }) : hxd.res.Image)));
-        (cast hSprite4.addShader(normalMap) : NormalMap);
-        hSprite4.get_anim().unsync();
-        hSprite4.scaleX = 0.8;
-        hSprite4.scaleY = 0.8;
-        hSprite4.x = x4;
-        hSprite4.y = y4;
-        this.arMandible.push(hSprite4);
-        var scaleX: Float = -hSprite4.scaleX;
-        hSprite4.scaleX = scaleX;
+        (cast mandible4.addShader(normalMap) : NormalMap);
+        mandible4.get_anim().unsync();
+        mandible4.scaleX = 0.8;
+        mandible4.scaleY = 0.8;
+        mandible4.x = x4;
+        mandible4.y = y4;
+        this.arMandible.push(mandible4);
+        var scaleX: Float = -mandible4.scaleX;
+        mandible4.scaleX = scaleX;
         var scale__2: h3d.Vector = normalMap.scale;
         scale__2.x = -1.0;
         scale__2.y = 1.0;
         scale__2.z = 1.0;
         scale__2.w = 1.0;
-        hSprite4.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
-        var anim: AnimManager = hSprite4.get_anim();
+        mandible4.get_anim().play("giggle", null, null).loop(null).onEachLoop(() -> {
+        var anim: AnimManager = mandible4.get_anim();
         var rseed: Rand = rpOwner.rseed;
         var centerFactorY: Float = (rseed.seed * 16807.0) % 2147483647.0;
         rseed.seed = centerFactorY;
@@ -569,7 +569,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         return;
     });
-        this.rightMandible1 = hSprite4;
+        this.rightMandible1 = mandible4;
         var x5: Float = this.radius * 0.75;
         var y5: Float = this.radius * 0.25;
         var get6: SpriteLib = Assets.lib.get("atlas/beholder.atlas");
@@ -991,7 +991,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.dashAtk.playChargeSfx(null, null);
         return;
     };
-        this.dashAtk.dynOnCharging = function(rtLiftedArg: Float): Void {
+        this.dashAtk.dynOnCharging = function(r: Float): Void {
             var ang: Float = Math.atan2(destY - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), destX - (this.cx + this.xr) * 24.0);
             var cd2: tool.Cooldown = this.cd;
             var flag2: Bool;
@@ -1002,13 +1002,13 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 flag2 = false;
             }
             if (!flag2) {
-                this._level.fx.chargeDashBeholder(this, rtLiftedArg, this.radius * 2.0, 16711680);
+                this._level.fx.chargeDashBeholder(this, r, this.radius * 2.0, 16711680);
                 var value3: Float = (this.cx + this.xr) * 24.0;
                 var value4: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                 this._level.fx.linePreview((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, ang, Math.sqrt((value3 - destX) * (value3 - destX) + (value4 - destY) * (value4 - destY)), 0.2, 16711680, null);
             }
         };
-        this.dashAtk.dynOnExecute = function(rtLiftedArg: Float): Void {
+        this.dashAtk.dynOnExecute = function(r: Float): Void {
                 this.hasSpikesOut = true;
                 var spr: HSprite = this.spr;
                         spr.set(null, "body");
@@ -1019,10 +1019,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             });
                 this._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_beholder_charge1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5, null, null);
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("spikesShoot");
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("spikesShoot");
         this.shootSpikesAtk = super.createOldSkill("spikesShoot", null);
-        this.shootSpikesAtk.setTimers(inf1.charge, inf1.coolDown, null);
-        this.shootSpikesAtk.useSoundsFromMob(inf1);
+        this.shootSpikesAtk.setTimers(inf2.charge, inf2.coolDown, null);
+        this.shootSpikesAtk.useSoundsFromMob(inf2);
         this.shootSpikesAtk.dynOnChargeStart = function() {
         this.move.stop();
         this.lastSkillUsed = this.shootSpikesAtk;
@@ -1054,7 +1054,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.megaShootSpikesAtk = super.createOldSkill("megaSpikesShoot", null);
         this.megaShootSpikesAtk.setTimers(inf.charge, inf.coolDown, null);
         this.megaShootSpikesAtk.useSoundsFromMob(inf);
-        this.megaShootSpikesAtk.dynOnExecute = function(rtLiftedArg: Float): Void {
+        this.megaShootSpikesAtk.dynOnExecute = function(r: Float): Void {
             this.move.stop();
             this.lastSkillUsed = this.megaShootSpikesAtk;
             var eye2: HSprite = this.eye;
@@ -1091,7 +1091,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this._level.fx.warningShockBeholder((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.radius + inf.radius * 1.1 * 24.0, 15466502);
         return;
     };
-        this.shockAtk.dynOnExecute = function(rtLiftedArg: Float): Void {
+        this.shockAtk.dynOnExecute = function(r: Float): Void {
             var cd2: tool.Cooldown = this.cd;
             cd2._setF(-1654652928, cast(inf.props.duration, Float) * this.cd.baseFps, false);
             this.shockAtk.playReleaseSfx(null, null);
@@ -1108,12 +1108,12 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var shockArea: tool.Area = this.shockArea;
             var flag: Bool;
-            if (e1.life > 0 && !e1.destroyed) {
-                if (e1.useRectHitbox) {
+            if (e2.life > 0 && !e2.destroyed) {
+                if (e2.useRectHitbox) {
                     if (shockArea.isCircle) {
                         var value: Float;
                         if (shockArea.relativeTo == null) {
@@ -1124,7 +1124,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + shockArea.x * shockArea.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value >= (e1.cx + e1.xr) * 24.0 - e1.radius - shockArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value >= (e2.cx + e2.xr) * 24.0 - e2.radius - shockArea.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value2: Float;
                             if (shockArea.relativeTo == null) {
                                 value2 = shockArea.x;
@@ -1133,7 +1133,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 relativeTo3 = shockArea.relativeTo;
                                 value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + shockArea.x * shockArea.relativeTo.dir;
                             }
-                            flag2 = value2 < (e1.cx + e1.xr) * 24.0 + e1.radius + shockArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value2 < (e2.cx + e2.xr) * 24.0 + e2.radius + shockArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -1153,7 +1153,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + shockArea.y;
                                 }
                             }
-                            flag3 = value3 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - shockArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value3 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - shockArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -1172,7 +1172,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + shockArea.y;
                                 }
                             }
-                            flag = value4 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + shockArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value4 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + shockArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
                         }
@@ -1186,7 +1186,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + shockArea.x * shockArea.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value5 >= (e1.cx + e1.xr) * 24.0 - e1.radius - shockArea.widPx * 0.5) {
+                        if (value5 >= (e2.cx + e2.xr) * 24.0 - e2.radius - shockArea.widPx * 0.5) {
                             var value6: Float;
                             if (shockArea.relativeTo == null) {
                                 value6 = shockArea.x;
@@ -1195,7 +1195,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 relativeTo9 = shockArea.relativeTo;
                                 value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + shockArea.x * shockArea.relativeTo.dir;
                             }
-                            flag4 = value6 < (e1.cx + e1.xr) * 24.0 + e1.radius + shockArea.widPx * 0.5;
+                            flag4 = value6 < (e2.cx + e2.xr) * 24.0 + e2.radius + shockArea.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -1215,7 +1215,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + shockArea.y;
                                 }
                             }
-                            flag5 = value7 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - shockArea.heiPx * 0.5;
+                            flag5 = value7 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - shockArea.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -1234,7 +1234,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + shockArea.y;
                                 }
                             }
-                            flag = value8 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + shockArea.heiPx * 0.5;
+                            flag = value8 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + shockArea.heiPx * 0.5;
                         } else {
                             flag = false;
                         }
@@ -1264,10 +1264,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             }
                         }
                         var value11: Float;
-                        value11 = (e1.cx + e1.xr) * 24.0;
+                        value11 = (e2.cx + e2.xr) * 24.0;
                         var value12: Float;
-                        value12 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (shockArea.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (shockArea.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                        value12 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                        flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (shockArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (shockArea.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                     } else {
                         var value13: Float;
                         if (shockArea.relativeTo == null) {
@@ -1278,7 +1278,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + shockArea.x * shockArea.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if ((e1.cx + e1.xr) * 24.0 >= value13 - shockArea.widPx * 0.5 - e1.radius * 0.75) {
+                        if ((e2.cx + e2.xr) * 24.0 >= value13 - shockArea.widPx * 0.5 - e2.radius * 0.75) {
                             var value14: Float;
                             if (shockArea.relativeTo == null) {
                                 value14 = shockArea.x;
@@ -1287,7 +1287,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                 relativeTo18 = shockArea.relativeTo;
                                 value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + shockArea.x * shockArea.relativeTo.dir;
                             }
-                            flag6 = (e1.cx + e1.xr) * 24.0 < value14 + shockArea.widPx * 0.5 + e1.radius * 0.75;
+                            flag6 = (e2.cx + e2.xr) * 24.0 < value14 + shockArea.widPx * 0.5 + e2.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -1307,7 +1307,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + shockArea.y;
                                 }
                             }
-                            flag7 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= value15 - shockArea.heiPx * 0.5 - e1.radius * 0.75;
+                            flag7 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= value15 - shockArea.heiPx * 0.5 - e2.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -1326,7 +1326,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                                     value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + shockArea.y;
                                 }
                             }
-                            flag = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < value16 + shockArea.heiPx * 0.5 + e1.radius * 0.75;
+                            flag = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 < value16 + shockArea.heiPx * 0.5 + e2.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -1336,7 +1336,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 flag = false;
             }
             if (flag) {
-                ar.push(e1);
+                ar.push(e2);
             }
         }
         return ar;
@@ -1706,10 +1706,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         var flag2: Bool = (this.bossRushModifiers.enabled ? this.bossLevel == 4 : this.bossLevel == 2 || this.bossLevel == 4 || this.bossLevel == 6);
         if (flag2) {
-            for (ttcl2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<en.mob.boss.BeholderTtcl>)) {
-                if (ttcl2.life > 0 && !ttcl2.destroyed) {
+            for (ttcl in (cast pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<en.mob.boss.BeholderTtcl>)) {
+                if (ttcl.life > 0 && !ttcl.destroyed) {
                     alive++;
-                    ttcl2.levelUp();
+                    ttcl.levelUp();
                 }
             }
             if (alive == 0) {
@@ -1894,9 +1894,9 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             beholderTtcl.init();
             tentacle = beholderTtcl;
             tentacle.bldr = this;
-            var i1: Int = 0;
-            while (i1 < carriedInfectionNumber) {
-                i1++;
+            var i: Int = 0;
+            while (i < carriedInfectionNumber) {
+                i++;
                 tentacle.setAffectS(115, 99999.0, cast 0, null);
             }
         }
@@ -1930,10 +1930,10 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var value: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
@@ -1941,14 +1941,14 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     var value3: Float;
                     value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     var value4: Float;
-                    value4 = (e1.cx + e1.xr) * 24.0;
+                    value4 = (e2.cx + e2.xr) * 24.0;
                     var value5: Float;
-                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
                 }
-                if ((e1.radius + this.radius * 0.75) * (e1.radius + this.radius * 0.75) >= value && !e1.cd._hasSetF(-1646264320, 0.25 * e1.cd.baseFps, false) && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("dash").power, null, e1).isSuccess()) {
-                    e1.bumpAwayFrom(this, null, null);
-                    if (Std.is(e1, en.Hero)) {
+                if ((e2.radius + this.radius * 0.75) * (e2.radius + this.radius * 0.75) >= value && !e2.cd._hasSetF(-1646264320, 0.25 * e2.cd.baseFps, false) && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("dash").power, null, e2).isSuccess()) {
+                    e2.bumpAwayFrom(this, null, null);
+                    if (Std.is(e2, en.Hero)) {
                         Boot.ME.slowMo(0.35, 0.3, true, null);
                         this.endDash(true);
                     }
@@ -2015,9 +2015,9 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             super.giveAchievements();
         }
-        for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<en.mob.boss.BeholderTtcl>)) {
-            if (e1.life > 0 && !e1.destroyed) {
-                e1.destroy();
+        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 31357) : Array<en.mob.boss.BeholderTtcl>)) {
+            if (e.life > 0 && !e.destroyed) {
+                e.destroy();
             }
         }
         this._level.game.hero.noDamageDuringBossBattle = null;

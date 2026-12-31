@@ -55,8 +55,8 @@ class FakeHeroDeath extends GameCinematic {
             this.queen.prepareLevelUp();
         }
         this.queen.lockAiS(99999.0);
-        for (e1 in this.hero._level.entities) {
-            e1.hideUI();
+        for (e in this.hero._level.entities) {
+            e.hideUI();
         }
         this.container = new TopFx(null);
         this.hero._level.scroller.addChildAt(this.container, Const.DP_FOREGROUND);
@@ -777,36 +777,36 @@ class FakeHeroDeath extends GameCinematic {
             p.set_delayS(value13);
             p.onBounce = this._fxHomunculusExit.bind(p);
         }
-        var p1: HParticle = this.pool.alloc(this.fxSb, pr.Game.ME.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxSmokeWhite", (null : ((Int) -> Int)), null), null), x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
-        p1.colorize(c);
+        var p: HParticle = this.pool.alloc(this.fxSb, pr.Game.ME.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxSmokeWhite", (null : ((Int) -> Int)), null), null), x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        p.colorize(c);
         var value14: Float = Math.random() * 0.15;
-        p1.scaleX = p1.scaleY = 0.1 + value14;
-        p1.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);
-        p1.ds = 0.1;
-        p1.dsFrict = 0.6;
-        p1.scaleMul = 0.95;
+        p.scaleX = p.scaleY = 0.1 + value14;
+        p.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);
+        p.ds = 0.1;
+        p.dsFrict = 0.6;
+        p.scaleMul = 0.95;
         var random2: Float = Math.random();
-        p1.dx = dir * random2;
-        p1.gy = -(0.01 + Math.random() * 0.04);
-        p1.frictX = p1.frictY = 0.92;
-        p1.rotation = Math.random() * 6.28;
-        p1.dr = 0.03 + Math.random() * 0.03;
-        p1.set_lifeS(0.3 + Math.random() * 0.2);
-        p1 = this.pool.alloc(this.fxSb, pr.Game.ME.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxSmokeWhite", (null : ((Int) -> Int)), null), null), x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
-        p1.colorize(c);
+        p.dx = dir * random2;
+        p.gy = -(0.01 + Math.random() * 0.04);
+        p.frictX = p.frictY = 0.92;
+        p.rotation = Math.random() * 6.28;
+        p.dr = 0.03 + Math.random() * 0.03;
+        p.set_lifeS(0.3 + Math.random() * 0.2);
+        p = this.pool.alloc(this.fxSb, pr.Game.ME.curLevel.fx.makeFxTile(Assets.fx.getTileRandom("fxSmokeWhite", (null : ((Int) -> Int)), null), null), x + Math.random() * 3.0 * (Std.random(2) * 2 - 1), y + Math.random() * 2.0 * (Std.random(2) * 2 - 1), (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+        p.colorize(c);
         var value15: Float = Math.random() * 0.15;
-        p1.scaleX = p1.scaleY = 0.1 + value15;
-        p1.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);
-        p1.ds = 0.1;
-        p1.dsFrict = 0.6;
-        p1.scaleMul = 0.95;
+        p.scaleX = p.scaleY = 0.1 + value15;
+        p.setFadeS(0.1 + Math.random() * 0.1, 0.1, 1.5);
+        p.ds = 0.1;
+        p.dsFrict = 0.6;
+        p.scaleMul = 0.95;
         var random3: Float = Math.random();
-        p1.dx = dir * random3;
-        p1.gy = -(0.01 + Math.random() * 0.04);
-        p1.frictX = p1.frictY = 0.92;
-        p1.rotation = Math.random() * 6.28;
-        p1.dr = 0.03 + Math.random() * 0.03;
-        p1.set_lifeS(0.3 + Math.random() * 0.2);
+        p.dx = dir * random3;
+        p.gy = -(0.01 + Math.random() * 0.04);
+        p.frictX = p.frictY = 0.92;
+        p.rotation = Math.random() * 6.28;
+        p.dr = 0.03 + Math.random() * 0.03;
+        p.set_lifeS(0.3 + Math.random() * 0.2);
     }
 
     public function gameOverTitle(): GameOver {

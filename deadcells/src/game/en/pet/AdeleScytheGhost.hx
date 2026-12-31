@@ -564,7 +564,7 @@ class AdeleScytheGhost extends en.Mob {
         var fullDamageDist: Null<Int> = this.explosionInf.props.range;
         var minMul: Float = 0.6;
         var entitiesToHit: Array<Entity> = ([] : Array<Entity>);
-        var canHitEntity: ((Entity) -> Bool) = (this_) -> {
+        var canHitEntity: ((Entity) -> Bool) = (e) -> {
         var value: Float;
         var value4: Float;
         var flag2: Bool;
@@ -613,32 +613,32 @@ class AdeleScytheGhost extends en.Mob {
         var n17: Int;
         var n18: Int;
         var n19: Int;
-        if (this_ == null) {
+        if (e == null) {
             value = 99999.0;
         } else {
-            if (this_ == null) {
+            if (e == null) {
                 value4 = 99999.0;
             } else {
                 var hk0: Float = 0.020833333333333332;
-                var value5: Float = this.cx + this.xr - (this_.cx + this_.xr);
-                var value6: Float = this.cy + this.yr - hk0 * this.hei - (this_.cy + this_.yr - hk0 * this_.hei);
+                var value5: Float = this.cx + this.xr - (e.cx + e.xr);
+                var value6: Float = this.cy + this.yr - hk0 * this.hei - (e.cy + e.yr - hk0 * e.hei);
                 value4 = value5 * value5 + value6 * value6;
             }
             value = Math.sqrt(value4);
         }
         var closeEnough: Bool = value <= range;
-        var canHit: Bool = this_.canBeHitBy(this) && !Std.is(this_, en.inter.door.MoneyDoor);
-        if (this_ != this.chargeTarget) {
+        var canHit: Bool = e.canBeHitBy(this) && !Std.is(e, en.inter.door.MoneyDoor);
+        if (e != this.chargeTarget) {
             var rtLimit0:Null<Int> = null;
             var this2: Entity = this;
             var rtOwner0:Entity = this;
-            if ((Std.is(this_, en.inter.Door) || Std.is(this_, en.active.EtheralDoorSocle) ? (this._level == null ? null : this._level.map).hasColl(this_.cx, this_.cy) : false)) {
-                flag2 = this.sightCheckCase(this_.cx - 1, this_.cy, (null : Null<Int>)) || this.sightCheckCase(this_.cx + 1, this_.cy, (null : Null<Int>));
+            if ((Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle) ? (this._level == null ? null : this._level.map).hasColl(e.cx, e.cy) : false)) {
+                flag2 = this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
                 var n20: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                 var n21: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var n22: Int = Std.int((this_.cx + this_.xr) * 24.0 / 24.0);
-                var n23: Int = Std.int(((this_.cy + this_.yr) * 24.0 - this_.hei * 0.5) / 24.0);
+                var n22: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var n23: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (rtLimit0 != null) {
                     var n24: Int = n20;
                     var n25: Int = n21;
@@ -909,13 +909,13 @@ class AdeleScytheGhost extends en.Mob {
                 var chargeTarget: en.Mob = this.chargeTarget;
                 var rtLimit1:Null<Int> = null;
                 var rtOwner1:Entity = chargeTarget;
-                if ((Std.is(this_, en.inter.Door) || Std.is(this_, en.active.EtheralDoorSocle) ? (chargeTarget._level == null ? null : chargeTarget._level.map).hasColl(this_.cx, this_.cy) : false)) {
-                    sightCheck = chargeTarget.sightCheckCase(this_.cx - 1, this_.cy, (null : Null<Int>)) || chargeTarget.sightCheckCase(this_.cx + 1, this_.cy, (null : Null<Int>));
+                if ((Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle) ? (chargeTarget._level == null ? null : chargeTarget._level.map).hasColl(e.cx, e.cy) : false)) {
+                    sightCheck = chargeTarget.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || chargeTarget.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var n58: Int = Std.int((chargeTarget.cx + chargeTarget.xr) * 24.0 / 24.0);
                     var n59: Int = Std.int(((chargeTarget.cy + chargeTarget.yr) * 24.0 - chargeTarget.hei * 0.5) / 24.0);
-                    var n60: Int = Std.int((this_.cx + this_.xr) * 24.0 / 24.0);
-                    var n61: Int = Std.int(((this_.cy + this_.yr) * 24.0 - this_.hei * 0.5) / 24.0);
+                    var n60: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var n61: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (rtLimit1 != null) {
                         var n62: Int = n58;
                         var n63: Int = n59;
@@ -1193,9 +1193,9 @@ class AdeleScytheGhost extends en.Mob {
             opponent = team.opponentsIterator.reset(team);
         }
         while (opponent.hasNext()) {
-            var opponent1: Entity = opponent.next();
-            if (canHitEntity(opponent1)) {
-                entitiesToHit.push(opponent1);
+            var opponent: Entity = opponent.next();
+            if (canHitEntity(opponent)) {
+                entitiesToHit.push(opponent);
             }
         }
         if (this._level != null) {

@@ -215,7 +215,7 @@ class GenericCell extends en.Loot {
         super.startMagnet(by);
     }
 
-    public override function updateMagnet(pow_: Float): Void {
+    public override function updateMagnet(pow: Float): Void {
         var headX: Float = (cast this.magnetedTo : en.Hero).get_headX();
         var magnetedTo2: en.Hero = (cast this.magnetedTo : en.Hero);
         var tx: Float = headX + (magnetedTo2.dx + magnetedTo2.bdx) * 24.0 * 2.0;
@@ -223,9 +223,9 @@ class GenericCell extends en.Loot {
         var magnetedTo3: en.Hero = (cast this.magnetedTo : en.Hero);
         var ty: Float = headY + (magnetedTo3.dy + magnetedTo3.bdy) * 24.0 * 2.0;
         if (!this.stuckToHead) {
-            this.frict = 0.92 - 0.6 * pow_;
+            this.frict = 0.92 - 0.6 * pow;
             var a: Float = Math.atan2(ty - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), tx - (this.cx + this.xr) * 24.0);
-            var s: Float = 0.1 + 0.4 * pow_;
+            var s: Float = 0.1 + 0.4 * pow;
             this.dx += Math.cos(a) * s;
             this.dy += Math.sin(a) * s;
             this.scale *= 0.98;

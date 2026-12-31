@@ -132,21 +132,21 @@ class S_Worm extends en.Mob {
         atk.dynOnTouchEntity = function(this_): Void {
             tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("jump");
-        var jump: OldSkill = super.createOldSkill(inf1.id, null);
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("jump");
+        var jump: OldSkill = super.createOldSkill(inf4.id, null);
         jump.dynOnExecute = (this_) -> {
         this.spr.get_anim().play(this.atkLoadAnim, null, null);
-        this.get_mvWalk().hJump(this.dir * (cast(inf1.props.distance, Float) + 1.0), 0.7 + Math.random() * 0.30000000000000004, 0.4, true);
+        this.get_mvWalk().hJump(this.dir * (cast(inf4.props.distance, Float) + 1.0), 0.7 + Math.random() * 0.30000000000000004, 0.4, true);
         jump.playReleaseSfx(null, null);
         return;
     };
-        jump.useSoundsFromMob(inf1);
+        jump.useSoundsFromMob(inf4);
         jump.dynOnChargeStart = function(): Void {
     this.spr.get_anim().play(this.atkAnim, null, null).loop(null);
 };
         jump.dynOnChargeComplete = function(): Void { this.spr.get_anim().stopWithStateAnims(); };
         jump.dynOnInterrupt = function(_arg): Void { this.spr.get_anim().stopWithStateAnims(); };
-        jump.setTimers(inf1.charge, inf1.coolDown, null);
+        jump.setTimers(inf4.charge, inf4.coolDown, null);
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("jumpAbove");
         var s: OldSkill = super.createOldSkill(inf2.id, null);
         s.dynOnExecute = (this_) -> {
@@ -163,7 +163,7 @@ class S_Worm extends en.Mob {
         s.dynOnInterrupt = function(_arg): Void { this.spr.get_anim().stopWithStateAnims(); };
         s.setTimers(inf2.charge, inf2.coolDown, null);
         var inf3: Rows.MobSkillRow = super.getOldSkillInfos("teleport");
-        var s1: OldSkill = super.createOldSkill(inf3.id, function(_arg: Float) {
+        var s2: OldSkill = super.createOldSkill(inf3.id, function(_arg: Float) {
         var dir: Int;
         this._level.fx.dirtTeleport((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 0.5) * 24.0, 5222535);
         if (this.teleportTo.cx > this.cx) {
@@ -183,9 +183,9 @@ class S_Worm extends en.Mob {
         this.setPosCase(this.teleportTo.cx, this.teleportTo.cy, null, null);
         this._level.lAudio.playEventAt((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_tp.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     });
-        s1.setTimers(inf3.charge, inf3.coolDown, null);
-        s1.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
-        s1.dynOnChargeStart = () -> {
+        s2.setTimers(inf3.charge, inf3.coolDown, null);
+        s2.dynOnCharging = function(r): Void { this._level.fx.chargeCaster(this, r, 9711313); };
+        s2.dynOnChargeStart = () -> {
         var value: Float;
         var value2: Float;
         var value3: Float;
@@ -427,8 +427,8 @@ class S_Worm extends en.Mob {
                     var x: { function hasNext(): Bool; function next(): Int; };
                     x = new IntIterator(pf2.left, pf2.left + pf2.wid - 1 + 1);
                     while (x.hasNext()) {
-                        var x2: Int = x.next();
-                        pfCells.push(x2);
+                        var x: Int = x.next();
+                        pfCells.push(x);
                     }
                     var dh: tool.DecisionHelper<Dynamic> = new tool.DecisionHelper((cast pfCells : Array<Dynamic>));
                     for (i in 0...dh.elementsCount) {
@@ -488,14 +488,14 @@ class S_Worm extends en.Mob {
                             all7.score += -(n2 < 0 ? -n2 : n2);
                         }
                     }
-                var x1: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
-                    if (x1 != null) {
+                var x2: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
+                    if (x2 != null) {
                         if (this.teleportTo == null) {
                             this.teleportTo = new tool.CPoint(0, 0);
                         }
                         var teleportTo: tool.CPoint = this.teleportTo;
                         var walkY2: Int = this.aTarget.get_pf().walkY;
-                        teleportTo.cx = cast(x1, Int);
+                        teleportTo.cx = cast(x2, Int);
                         teleportTo.cy = walkY2;
                         super.getOldSkill("teleport").prepare(null);
                         return;

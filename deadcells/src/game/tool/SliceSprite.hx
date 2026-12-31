@@ -10,12 +10,12 @@ class SliceSprite {
         if (e.spr == null) {
             return ([] : Array<en.SlicePart>);
         }
-        var level_: pr.Level = pr.Game.ME.curLevel;
+        var level: pr.Level = pr.Game.ME.curLevel;
         var slicedPart: Array<en.SlicePart> = ([] : Array<en.SlicePart>);
         var randConst: Float = en.SlicePart.SLICE_MASK_WID * (-0.1 + (Math.random() * 0.4 : Float));
         var randXMul: Float = 0.4 + Math.random() * 0.6;
-        var isUnderSliceLine: ((Int, Int) -> Bool) = function(n: Int, __lam1: Int): Bool {
-            return n <= (__lam1 * (randXMul : Float) : Float) + (randConst : Float);
+        var isUnderSliceLine: ((Int, Int) -> Bool) = function(y: Int, x: Int): Bool {
+            return y <= (x * (randXMul : Float) : Float) + (randConst : Float);
         };
         for (i in 0...sliceCount) {
             var sprX: Float = e.spr.x;
@@ -60,10 +60,10 @@ class SliceSprite {
             }
             eSpr.rawTile.dx = iPoint.x;
             eSpr.rawTile.dy = iPoint.y;
-            var slicePart: en.SlicePart = new en.SlicePart(level_, sprX, sprY - eSpr.rawTile.height * 0.5, e, false, Const.DP_ROOM_MAIN_BACK, isUnderSliceLine);
+            var slicePart: en.SlicePart = new en.SlicePart(level, sprX, sprY - eSpr.rawTile.height * 0.5, e, false, Const.DP_ROOM_MAIN_BACK, isUnderSliceLine);
             slicePart.init();
             slicedPart.push(slicePart);
-            var slicePart2: en.SlicePart = new en.SlicePart(level_, e.spr.x, e.spr.y, e, true, Const.DP_ROOM_MAIN, isUnderSliceLine);
+            var slicePart2: en.SlicePart = new en.SlicePart(level, e.spr.x, e.spr.y, e, true, Const.DP_ROOM_MAIN, isUnderSliceLine);
             slicePart2.init();
             slicedPart.push(slicePart2);
         }

@@ -15,9 +15,9 @@ class Vertex {
         this.sample = sample;
         if (libs.tilemap.Vertex.CONCAVE_MATRIX == null) {
             var o: Bool = false;
-            var x1: Bool = true;
-            libs.tilemap.Vertex.CONCAVE_MATRIX = [o, o, o, o, o, o, o, x1, o, o, o, x1, o, x1, x1, o];
-            libs.tilemap.Vertex.CONVEX_MATRIX = [o, x1, x1, o, x1, x1, o, o, x1, o, x1, o, o, o, o, o];
+            var x: Bool = true;
+            libs.tilemap.Vertex.CONCAVE_MATRIX = [o, o, o, o, o, o, o, x, o, o, o, x, o, x, x, o];
+            libs.tilemap.Vertex.CONVEX_MATRIX = [o, x, x, o, x, x, o, o, x, o, x, o, o, o, o, o];
         }
     }
 

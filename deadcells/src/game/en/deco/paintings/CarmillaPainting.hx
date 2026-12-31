@@ -76,7 +76,7 @@ class CarmillaEye {
     public var lastSprPosX: Float;
     public var lastSprPosY: Float;
 
-    public function new(level_: pr.Level) {
+    public function new(level: pr.Level) {
         var __dcNp: Null<h2d.Object> = null;
         var __dcNs: Null<Bool> = null;
         var n: Null<Int> = 0;
@@ -105,8 +105,8 @@ class CarmillaEye {
         }
         this.spr = hSprite;
         this.spr.set_colorAdd(new h3d.Vector(153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 153.0 * 0.00392156862745098, 255.0 * 0.00392156862745098));
-        level_.scroller.addChildAt(this.spr, Const.DP_ROOM_WALLS);
-        level_.lDisp.applyLayerConf(this.spr, "MainBackWalls");
+        level.scroller.addChildAt(this.spr, Const.DP_ROOM_WALLS);
+        level.lDisp.applyLayerConf(this.spr, "MainBackWalls");
         this.lastSprPosX = this.posX;
         this.lastSprPosY = this.posY;
     }

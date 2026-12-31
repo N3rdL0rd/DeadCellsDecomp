@@ -8,7 +8,7 @@ class BootlegRandom {
     public static var variantHistory: Array<en.mob.Variant> = [];
     public static var rand: Rand = new Rand(Std.random(99999));
 
-    public static function create(level_: pr.Level, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int = -1, preventReveal: Bool = false): en.Mob {
+    public static function create(level: pr.Level, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int = -1, preventReveal: Bool = false): en.Mob {
         var createFunc: ((pr.Level, Int, Int, Int, Int, Bool) -> en.Mob);
         if (lifeTier < 0) {
             lifeTier = dmgTier;
@@ -30,7 +30,7 @@ class BootlegRandom {
         var pick: Float = ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0;
         var shouldWake: Bool = pick < cast((cast Data.mob.byId.get("BootlegRandom") : Rows.MobRow).props.prct, Float);
         var reveal: Bool = !preventReveal && shouldWake;
-        return createFunc(level_, cx, cy, dmgTier, lifeTier, reveal);
+        return createFunc(level, cx, cy, dmgTier, lifeTier, reveal);
     }
 
     public static function chooseVariant(historySize: Null<Int> = 5): en.mob.Variant {

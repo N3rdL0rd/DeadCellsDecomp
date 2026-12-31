@@ -249,16 +249,16 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = cast(inf.chargeAnimSpd, Float);
             }
-            atkFx.onUpdate = function(this_: HParticle) {
+            atkFx.onUpdate = function(p: HParticle) {
                 var scytheComboChargeF: Float = this.scytheCombo.chargeF;
                 if (!(0.0 < scytheComboChargeF)) {
-                    this_.kill();
+                    p.kill();
                 }
             };
         };
-        this.scytheCombo.dynOnCharging = (this_) -> {
+        this.scytheCombo.dynOnCharging = (p) -> {
             var gameHero: en.Hero;
-            if (this.moveDest == null && this_ > 0.95) {
+            if (this.moveDest == null && p > 0.95) {
                 var dir: Int = this.dir;
                 if (dir == -1) {
                     gameHero = this._level.game.hero;
@@ -310,12 +310,12 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.moveSpeed = cast(inf.props.speed, Float);
             this.scytheCombo.playReleaseSfx(null, null);
         };
-        this.scytheCombo.dynOnTouchEntity = (this_) -> {
+        this.scytheCombo.dynOnTouchEntity = (p) -> {
             var cdInst: tool.Cooldown.ToolCdInst;
             var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-            tool.atk.AttackUtils.hit(a, this_);
+            tool.atk.AttackUtils.hit(a, p);
             var cd2: tool.Cooldown = this.cd;
-            var dir3: Int = 754974720 | (this_.__uid & 2097151);
+            var dir3: Int = 754974720 | (p.__uid & 2097151);
             var frames2: Float = Math.ffloor(this.cd.baseFps * 1000.0) / 1000.0;
             var get2: tool.Cooldown.ToolCdInst = cd2.fastCheck.get(dir3);
             if (get2 != null && frames2 < get2.frames && false) {} else {
@@ -335,7 +335,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                 }
             }
-            if (Std.is(this_, en.Hero) && (a.hitResult == HitResult.Normal || a.hitResult == HitResult.Critical)) {
+            if (Std.is(p, en.Hero) && (a.hitResult == HitResult.Normal || a.hitResult == HitResult.Critical)) {
                 var stealSoulCount: Int = this.getStealSoulCount();
                 this.stealSoul(stealSoulCount);
             }
@@ -672,12 +672,12 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.scytheThrow.dynOnExecute = function(inf: Float): Void {
             this.scytheThrow.playReleaseSfx(null, null);
             var gameHero: en.Hero = this._level.game.hero;
-            var fPoint = new tool.FPoint((this.dir==-1?this.arenaLeft.cx:this.arenaRight.cx)*24,(gameHero.cy+gameHero.yr)*24.0-gameHero.hei*0.5-24.0);
-            var deathScythe: en.mob.boss.death.DeathScythe = new en.mob.boss.death.DeathScythe(this._level, (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 24.0, this, fPoint, inf3.power, this.speedMul);
+            var scytheTarget = new tool.FPoint((this.dir==-1?this.arenaLeft.cx:this.arenaRight.cx)*24,(gameHero.cy+gameHero.yr)*24.0-gameHero.hei*0.5-24.0);
+            var deathScythe: en.mob.boss.death.DeathScythe = new en.mob.boss.death.DeathScythe(this._level, (this.cx + this.xr) * 24.0 + this.dir * 25, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 24.0, this, scytheTarget, inf3.power, this.speedMul);
             deathScythe.init();
             this.scythe = deathScythe;
-            this.scythe.onHit = function(inf: Entity, e: tool.atk.AttackData) {
-                if (Std.is(inf, en.Hero) && (e.hitResult == HitResult.Normal || e.hitResult == HitResult.Critical)) {
+            this.scythe.onHit = function(inf: Entity, a: tool.atk.AttackData) {
+                if (Std.is(inf, en.Hero) && (a.hitResult == HitResult.Normal || a.hitResult == HitResult.Critical)) {
                     var stealSoulCount: Int = this.getStealSoulCount();
                     this.stealSoul(stealSoulCount);
                 }
@@ -1107,9 +1107,9 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 pet.depop();
                 this._level.game.hero.startCooldownForItem(pet.item, null);
             }
-            for (pet1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
-                pet1.depop();
-                this._level.game.hero.startCooldownForItem(pet1.item, null);
+            for (pet in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
+                pet.depop();
+                this._level.game.hero.startCooldownForItem(pet.item, null);
             }
             for (active in (cast pr.Level.inlineL41(this._level.entitiesByClass, 30318) : Array<en.Active>)) {
                 if (active != null && !active.destroyed) {
@@ -1225,50 +1225,50 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
 		preshotFx0.fadeOutSpeed = 99.0;
 		preshotFx0.x = (this.cx + this.xr) * 24.0 + this.dir * preshotFxOffsetX;
 		preshotFx0.y = this.groundY + preshotFxOffsetY;
-		preshotFx0.onUpdate = function(fx0: HParticle) {
+		preshotFx0.onUpdate = function(p: HParticle) {
 			if (!(0.0 < mobAttack.chargeF)) {
-				fx0.kill();
+				p.kill();
 				return;
 			}
-			fx0.x = (this.cx + this.xr) * 24.0 + this.dir * preshotFxOffsetX;
-			fx0.y = this.groundY + preshotFxOffsetY;
+			p.x = (this.cx + this.xr) * 24.0 + this.dir * preshotFxOffsetX;
+			p.y = this.groundY + preshotFxOffsetY;
 		};
 		var preshotFx1: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot_loop", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, true, Std.int(this._level.fx.secToFrames(duration)), 1.0, 0.8 + Math.random() * 0.3999999999999999);
 		preshotFx1.fadeOutSpeed = 99.0;
 		preshotFx1.x = preshotFx0.x + this.dir * preshotFxOffsetX * 1.5;
 		preshotFx1.y = this.groundY + preshotFxOffsetY;
-		preshotFx1.onUpdate = function(fx1: HParticle) {
+		preshotFx1.onUpdate = function(p: HParticle) {
 			if (!(0.0 < mobAttack.chargeF)) {
-				fx1.kill();
+				p.kill();
 				return;
 			}
-			fx1.x = preshotFx0.x + this.dir * preshotFxOffsetX * 1.5;
-			fx1.y = this.groundY + preshotFxOffsetY;
+			p.x = preshotFx0.x + this.dir * preshotFxOffsetX * 1.5;
+			p.y = this.groundY + preshotFxOffsetY;
 		};
 		var preshotFx2: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot_loop", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, true, Std.int(this._level.fx.secToFrames(duration)), 1.0, 0.8 + Math.random() * 0.3999999999999999);
 		preshotFx2.fadeOutSpeed = 99.0;
 		preshotFx2.x = preshotFx1.x + this.dir * preshotFxOffsetX * 1.5;
 		preshotFx2.y = this.groundY + preshotFxOffsetY;
-		preshotFx2.onUpdate = function(fx2: HParticle) {
+		preshotFx2.onUpdate = function(p: HParticle) {
 			if (!(0.0 < mobAttack.chargeF)) {
-				fx2.kill();
+				p.kill();
 				return;
 			}
-			fx2.x = preshotFx1.x + this.dir * preshotFxOffsetX * 1.5;
-			fx2.y = this.groundY + preshotFxOffsetY;
+			p.x = preshotFx1.x + this.dir * preshotFxOffsetX * 1.5;
+			p.y = this.groundY + preshotFxOffsetY;
 		};
 	}
 
     public function scythePreshotFx_exec(preshotFxOffsetX: Int, preshotFxOffsetY: Int, inf: Rows.MobSkillRow): Void {
         var preshotFx0: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 0, 1.0, 1.0);
         preshotFx0.x = (this.cx + this.xr) * 24.0 + this.dir * preshotFxOffsetX;
-        preshotFx0.onUpdate = function(this_) { this_.y = this.groundY + preshotFxOffsetY; };
+        preshotFx0.onUpdate = function(p) { p.y = this.groundY + preshotFxOffsetY; };
         var preshotFx1: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 0, 1.0, 0.6);
         preshotFx1.x = preshotFx0.x + this.dir * preshotFxOffsetX * 1.5;
-        preshotFx1.onUpdate = function(this_) { this_.y = this.groundY + preshotFxOffsetY; };
+        preshotFx1.onUpdate = function(p) { p.y = this.groundY + preshotFxOffsetY; };
         var preshotFx2: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, 0, 1.0, 0.3);
         preshotFx2.x = preshotFx1.x + this.dir * preshotFxOffsetX * 1.5;
-        preshotFx2.onUpdate = function(this_) { this_.y = this.groundY + preshotFxOffsetY; };
+        preshotFx2.onUpdate = function(p) { p.y = this.groundY + preshotFxOffsetY; };
         var gradientHei: Int = 960;
         var preshotFx_gradient: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxDeath, "FXAtkfauchagePreshot_gradient", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir);
         preshotFx_gradient.x = (this.cx + this.xr) * 24.0 + this.dir * inf.radius * 24.0 * 0.5;
@@ -1447,14 +1447,14 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e1: Entity;
-                    e1 = e.next();
+                    var e2: Entity;
+                    e2 = e.next();
                     var flag3: Bool;
-                    if (this.scytheCombo.getTouchingAreaFor(e1) != null) {
+                    if (this.scytheCombo.getTouchingAreaFor(e2) != null) {
                         var cd8: tool.Cooldown;
                         cd8 = this.cd;
                         var n: Int;
-                        n = 754974720 | (e1.__uid & 2097151);
+                        n = 754974720 | (e2.__uid & 2097151);
                         var cdBaseFps: Float;
                         cdBaseFps = this.cd.baseFps;
                         var flag4: Bool;
@@ -1470,8 +1470,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     }
                     if (flag3) {
                         a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-                        tool.atk.AttackUtils.hit(a, e1);
-                        if (Std.is(e1, en.Hero) && (a.hitResult == HitResult.Normal || a.hitResult == HitResult.Critical)) {
+                        tool.atk.AttackUtils.hit(a, e2);
+                        if (Std.is(e2, en.Hero) && (a.hitResult == HitResult.Normal || a.hitResult == HitResult.Critical)) {
                             this.stealSoul(this.getStealSoulCount());
                         }
                     }
@@ -2340,15 +2340,15 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.moveSpeed = 0.7;
             case 2:
                 var gameHeroB: en.Hero = this._level.game.hero;
-                var dirToHeroB: Int = gameHeroB == null ? this.dir : ((gameHeroB.cx + gameHeroB.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                var dirToHero: Int = gameHeroB == null ? this.dir : ((gameHeroB.cx + gameHeroB.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 var gameHeroC: en.Hero = this._level.game.hero;
-                var xDestB: Float = (gameHeroC.cx + gameHeroC.xr) * 24.0 - dirToHeroB * 3 * 24;
-                if (dirToHeroB < 0 && (this.arenaRight.cx + 1) * 24 < xDestB || dirToHeroB > 0 && xDestB < this.arenaLeft.cx * 24) {
+                var xDest: Float = (gameHeroC.cx + gameHeroC.xr) * 24.0 - dirToHero * 3 * 24;
+                if (dirToHero < 0 && (this.arenaRight.cx + 1) * 24 < xDest || dirToHero > 0 && xDest < this.arenaLeft.cx * 24) {
                     var gameHeroD: en.Hero = this._level.game.hero;
-                    xDestB = (gameHeroD.cx + gameHeroD.xr) * 24.0 + dirToHeroB * 3 * 24;
+                    xDest = (gameHeroD.cx + gameHeroD.xr) * 24.0 + dirToHero * 3 * 24;
                 }
                 var gameHeroE: en.Hero = this._level.game.hero;
-                this.moveDest = new tool.FPoint(xDestB, (gameHeroE.cy + gameHeroE.yr) * 24.0 - this.hei / 2.0 - 12.0);
+                this.moveDest = new tool.FPoint(xDest, (gameHeroE.cy + gameHeroE.yr) * 24.0 - this.hei / 2.0 - 12.0);
                 this.moveMode = en.mob.boss.death.DeathMoveMode.Distance;
                 this.moveSpeed = 0.7;
             case 4:
@@ -2358,15 +2358,15 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.resetMove();
             case 5:
                 var gameHeroF: en.Hero = this._level.game.hero;
-                var dirToHeroF: Int = gameHeroF == null ? this.dir : ((gameHeroF.cx + gameHeroF.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
+                var dirToHero2: Int = gameHeroF == null ? this.dir : ((gameHeroF.cx + gameHeroF.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1);
                 var gameHeroG: en.Hero = this._level.game.hero;
-                var xDestF: Float = (gameHeroG.cx + gameHeroG.xr) * 24.0 - dirToHeroF * 24;
-                if (dirToHeroF < 0 && (this.arenaRight.cx + 1) * 24 < xDestF || dirToHeroF > 0 && xDestF < this.arenaLeft.cx * 24) {
+                var xDest2: Float = (gameHeroG.cx + gameHeroG.xr) * 24.0 - dirToHero2 * 24;
+                if (dirToHero2 < 0 && (this.arenaRight.cx + 1) * 24 < xDest2 || dirToHero2 > 0 && xDest2 < this.arenaLeft.cx * 24) {
                     var gameHeroH: en.Hero = this._level.game.hero;
-                    xDestF = (gameHeroH.cx + gameHeroH.xr) * 24.0 + dirToHeroF * 24;
+                    xDest2 = (gameHeroH.cx + gameHeroH.xr) * 24.0 + dirToHero2 * 24;
                 }
                 var gameHeroI: en.Hero = this._level.game.hero;
-                this.moveDest = new tool.FPoint(xDestF, (gameHeroI.cy + gameHeroI.yr) * 24.0 - this.hei / 2.0 - 5.0);
+                this.moveDest = new tool.FPoint(xDest2, (gameHeroI.cy + gameHeroI.yr) * 24.0 - this.hei / 2.0 - 5.0);
                 this.moveMode = en.mob.boss.death.DeathMoveMode.Distance;
                 this.moveSpeed = 0.7;
         }

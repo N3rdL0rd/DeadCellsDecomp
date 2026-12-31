@@ -79,9 +79,9 @@ class Chain {
         this.gravity = 0.065;
     }
 
-    public function init(level_: pr.Level, nbInitSegments: Int = 30, _attachedEntity: Entity, layer: Null<Int>): Void {
+    public function init(level: pr.Level, nbInitSegments: Int = 30, _attachedEntity: Entity, layer: Null<Int>): Void {
         this.resetChainSegments();
-        this.changeLevel(level_, layer);
+        this.changeLevel(level, layer);
         for (i in 0...nbInitSegments) {
             this.chainSegments[i] = this.createSegment(null);
         }
@@ -89,9 +89,9 @@ class Chain {
         this.attachedEntity = _attachedEntity;
     }
 
-    public function changeLevel(level_: pr.Level, layer: Null<Int>): Void {
-        this.lMap = level_.map;
-        level_.scroller.addChildAt(this.chainSpriteBatch, layer != null ? cast(layer, Int) : Const.DP_ROOM_MAIN_BACK);
+    public function changeLevel(level: pr.Level, layer: Null<Int>): Void {
+        this.lMap = level.map;
+        level.scroller.addChildAt(this.chainSpriteBatch, layer != null ? cast(layer, Int) : Const.DP_ROOM_MAIN_BACK);
     }
 
     public function createSegment(_lastSegmentLength: Null<Int>): tool.Chain.ChainSegment {

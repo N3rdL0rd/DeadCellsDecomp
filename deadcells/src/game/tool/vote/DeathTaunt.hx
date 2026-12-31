@@ -26,8 +26,8 @@ class DeathTaunt extends tool.Cooldown.TwitchVote {
         this.words.set("boy", { s: "Boi!", c: 6456272 });
         var k: { function hasNext(): Bool; function next(): String; } = this.words.keys();
         while (k.hasNext()) {
-            var k1: String = k.next();
-            super.addVoteOption(k1, null, null);
+            var k: String = k.next();
+            super.addVoteOption(k, null, null);
         }
         super.addAlias("booo", "boo");
         super.addAlias("boooo", "boo");

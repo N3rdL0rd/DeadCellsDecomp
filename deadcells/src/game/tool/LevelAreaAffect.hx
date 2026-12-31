@@ -7,12 +7,12 @@ import libs.Cooldown as Pkg_libs_Cooldown;
 import libs.Cooldown.CdInst;
 
 class LevelAreaAffect implements hxbit.Serializable {
-    public static function isValidPosFor(level_: pr.Level, a: Int, cx: Int, cy: Int): Bool {
-        var level_Map: LevelMap = level_.map;
+    public static function isValidPosFor(level: pr.Level, a: Int, cx: Int, cy: Int): Bool {
+        var level_Map: LevelMap = level.map;
         if (level_Map.hasColl(cx, cy)) {
             return false;
         }
-        var level_Map2: LevelMap = level_.map;
+        var level_Map2: LevelMap = level.map;
         var rpBitvar49: Int = 5;
         var n: Int = cx + cy * level_Map2.wid;
         var flag: Bool;
@@ -24,7 +24,7 @@ class LevelAreaAffect implements hxbit.Serializable {
         }
         var isWaterSurface: Bool;
         if (flag) {
-            var level_Map3: LevelMap = level_.map;
+            var level_Map3: LevelMap = level.map;
             var rpBitvar66: Int = 5;
             var n2: Int = cx + (cy - 1) * level_Map3.wid;
             var flag2: Bool;
@@ -41,16 +41,16 @@ class LevelAreaAffect implements hxbit.Serializable {
         switch (a) {
             case 88:
                 var areaAffect: tool.LevelAreaAffect;
-                var rpMap = level_.map;
+                var rpMap = level.map;
                 if (cx >= 0 && cx < rpMap.wid && cy >= 0 && cy < rpMap.hei) {
-                    areaAffect = level_.fastAoeAccess[cx + cy * level_.map.wid];
+                    areaAffect = level.fastAoeAccess[cx + cy * level.map.wid];
                 } else {
                     areaAffect = null;
                 }
-                var level_Map5: LevelMap = level_.map;
+                var level_Map5: LevelMap = level.map;
                 var flag3: Bool;
                 if (level_Map5.hasColl(cx, cy + 1)) {
-                    var level_Map4: LevelMap = level_.map;
+                    var level_Map4: LevelMap = level.map;
                     var rpBitvar116: Int = 5;
                     var n3: Int = cx + cy * level_Map4.wid;
                     var flag4: Bool;
@@ -68,7 +68,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                     return false;
                 }
             case 90:
-                var level_Map6: LevelMap = level_.map;
+                var level_Map6: LevelMap = level.map;
                 var rpBitvar143: Int = 5;
                 var n4: Int = cx + cy * level_Map6.wid;
                 var flag5: Bool;
@@ -82,10 +82,10 @@ class LevelAreaAffect implements hxbit.Serializable {
                     return false;
                 }
             case 92:
-                var level_Map7: LevelMap = level_.map;
+                var level_Map7: LevelMap = level.map;
                 var flag6: Bool;
                 if (!(level_Map7.hasColl(cx, cy + 1))) {
-                    var level_Map8: LevelMap = level_.map;
+                    var level_Map8: LevelMap = level.map;
                     var rpBitvar185: Int = 5;
                     var n5: Int = cx + (cy + 1) * level_Map8.wid;
                     var flag7: Bool;
@@ -103,10 +103,10 @@ class LevelAreaAffect implements hxbit.Serializable {
                     return false;
                 }
             case 93:
-                var level_Map9: LevelMap = level_.map;
+                var level_Map9: LevelMap = level.map;
                 var flag8: Bool;
                 if (!(level_Map9.hasColl(cx, cy + 1))) {
-                    var level_Map10: LevelMap = level_.map;
+                    var level_Map10: LevelMap = level.map;
                     var rpBitvar230: Int = 5;
                     var n6: Int = cx + (cy + 1) * level_Map10.wid;
                     var flag9: Bool;
@@ -124,10 +124,10 @@ class LevelAreaAffect implements hxbit.Serializable {
                     return false;
                 }
             case 94:
-                var level_Map11: LevelMap = level_.map;
+                var level_Map11: LevelMap = level.map;
                 var flag10: Bool;
                 if (level_Map11.hasColl(cx, cy + 1)) {
-                    var level_Map12: LevelMap = level_.map;
+                    var level_Map12: LevelMap = level.map;
                     var rpBitvar273: Int = 5;
                     var n7: Int = cx + cy * level_Map12.wid;
                     var flag11: Bool;
@@ -145,7 +145,7 @@ class LevelAreaAffect implements hxbit.Serializable {
                     return false;
                 }
             case 119:
-                var level_Map13: LevelMap = level_.map;
+                var level_Map13: LevelMap = level.map;
                 var rpBitvar296: Int = 5;
                 var n8: Int = cx + cy * level_Map13.wid;
                 var flag12: Bool;
@@ -182,14 +182,14 @@ class LevelAreaAffect implements hxbit.Serializable {
         this.frames = 0.0;
     }
 
-    public static function waterPropagation(level_: pr.Level, affect: Int, cx: Int, cy: Int, aoeMinS: Float, aoeMaxS: Float, aDurationS: Float, aValue: Float): Void {
-        if (!tool.LevelAreaAffect.isValidPosFor(level_, affect, cx, cy)) {
+    public static function waterPropagation(level: pr.Level, affect: Int, cx: Int, cy: Int, aoeMinS: Float, aoeMaxS: Float, aDurationS: Float, aValue: Float): Void {
+        if (!tool.LevelAreaAffect.isValidPosFor(level, affect, cx, cy)) {
             return;
         }
-        var level_Map: LevelMap = level_.map;
+        var level_Map: LevelMap = level.map;
         var fastAoeAcces: tool.LevelAreaAffect;
         if (cx >= 0 && cx < level_Map.wid && cy >= 0 && cy < level_Map.hei) {
-            fastAoeAcces = level_.fastAoeAccess[cx + cy * level_.map.wid];
+            fastAoeAcces = level.fastAoeAccess[cx + cy * level.map.wid];
         } else {
             fastAoeAcces = null;
         }
@@ -199,7 +199,7 @@ class LevelAreaAffect implements hxbit.Serializable {
         var left: Int = cx;
         var right: Int = cx;
         while (true) {
-            var level_Map2: LevelMap = level_.map;
+            var level_Map2: LevelMap = level.map;
             var spotK9: Int = 5;
             var n: Int = left - 1 + cy * level_Map2.wid;
             var flag: Bool;
@@ -211,7 +211,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             }
             var flag2: Bool;
             if (flag) {
-                var level_Map3: LevelMap = level_.map;
+                var level_Map3: LevelMap = level.map;
                 flag2 = !(level_Map3.hasColl(left - 1, cy));
             } else {
                 flag2 = false;
@@ -222,7 +222,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             left--;
         }
         while (true) {
-            var level_Map4: LevelMap = level_.map;
+            var level_Map4: LevelMap = level.map;
             var spotK10: Int = 5;
             var n2: Int = left + 1 + cy * level_Map4.wid;
             var flag3: Bool;
@@ -234,7 +234,7 @@ class LevelAreaAffect implements hxbit.Serializable {
             }
             var flag4: Bool;
             if (flag3) {
-                var level_Map5: LevelMap = level_.map;
+                var level_Map5: LevelMap = level.map;
                 flag4 = !(level_Map5.hasColl(right + 1, cy));
             } else {
                 flag4 = false;
@@ -248,17 +248,17 @@ class LevelAreaAffect implements hxbit.Serializable {
             var value: Float;
             value = cx - ax;
             if (Math.random() < 1.0 - (value < 0.0 ? -value : value) / 16.0) {
-                level_.addAreaAffectS(ax, cy, aoeMinS + Math.random() * (aoeMaxS - aoeMinS), affect, aDurationS, aValue, null);
+                level.addAreaAffectS(ax, cy, aoeMinS + Math.random() * (aoeMaxS - aoeMinS), affect, aDurationS, aValue, null);
             }
         }
     }
 
-    public static function electricityWaterPropagation(level_: pr.Level, cx: Int, cy: Int, aDurationS: Float, aValue: Float): Void {
-        tool.LevelAreaAffect.waterPropagation(level_, 93, cx, cy, 2.0, 6.0, aDurationS, aValue);
+    public static function electricityWaterPropagation(level: pr.Level, cx: Int, cy: Int, aDurationS: Float, aValue: Float): Void {
+        tool.LevelAreaAffect.waterPropagation(level, 93, cx, cy, 2.0, 6.0, aDurationS, aValue);
     }
 
-    public static function iceWaterPropagation(level_: pr.Level, cx: Int, cy: Int, aDurationS: Float, aValue: Float): Void {
-        tool.LevelAreaAffect.waterPropagation(level_, 92, cx, cy, 9.0, 12.0, aDurationS, aValue);
+    public static function iceWaterPropagation(level: pr.Level, cx: Int, cy: Int, aDurationS: Float, aValue: Float): Void {
+        tool.LevelAreaAffect.waterPropagation(level, 92, cx, cy, 9.0, 12.0, aDurationS, aValue);
     }
 
     public function init(x: Int, y: Int, durationS: Float, a: Int, aDurationS: Float, aValue: Float, affixes: Array<String>): Void {

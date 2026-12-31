@@ -537,7 +537,7 @@ class GroundSaw extends en.Active {
                 }
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroActive(this, propsDps2 * cast(itemData2.props.effectCD, Float));
                 atk.addTag(7);
-                for (e1 in ({
+                for (e in ({
                     var entitys: Array<Entity> = ([] : Array<Entity>);
                     for (current in tf.currents) {
                         if (!current.out) {
@@ -546,8 +546,8 @@ class GroundSaw extends en.Active {
                     }
                     entitys;
                 } : Array<Entity>)) {
-                    tool.atk.AttackUtils.hit(atk, e1);
-                    if (atk.isSuccess() && Std.is(e1, en.Mob)) {
+                    tool.atk.AttackUtils.hit(atk, e);
+                    if (atk.isSuccess() && Std.is(e, en.Mob)) {
                         var parent: en.Hero = (cast this.parent : en.Hero);
                         var item6: tool.InventItem = this.item;
                         if (this.item == null) {
@@ -588,7 +588,7 @@ class GroundSaw extends en.Active {
                             }
                             itemData3 = (cast item7._itemData);
                         }
-                        var dotDmg: Float = parent.getDoTValue(item6, itemData3.props.dotDps, e1, null);
+                        var dotDmg: Float = parent.getDoTValue(item6, itemData3.props.dotDps, e, null);
                         if (this.item == null) {
                             itemData4 = null;
                         } else {
@@ -627,8 +627,8 @@ class GroundSaw extends en.Active {
                             }
                             itemData4 = (cast item8._itemData);
                         }
-                        e1.setAffectS(89, cast(itemData4.props.duration, Float), dotDmg, null);
-                        (cast e1 : en.Mob).addThreat(this.parent, 100.0);
+                        e.setAffectS(89, cast(itemData4.props.duration, Float), dotDmg, null);
+                        (cast e : en.Mob).addThreat(this.parent, 100.0);
                     }
                     tool.atk.AttackUtils.createFromHeroAndHit(null, 1, 1, this);
                 }

@@ -130,32 +130,32 @@ class FlyZombie extends en.Mob {
         atk.dynOnChargeComplete = function(): Void {
             this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
         };
-        atk.dynOnTouchEntity = function(this_): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(e): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
         if (this.children == null) {
             this.children = new Array();
         }
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("birdCage");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addSurroundingCircle(inf1.radius * 2.0);
-        atk1.canUse = () -> this.children.length < cast(inf1.props.count, Int);
-        this.birdCageSkillInfo = inf1;
-        atk1.dynOnChargeStart = () -> {
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("birdCage");
+        var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
+        atk3.addSurroundingCircle(inf4.radius * 2.0);
+        atk3.canUse = () -> this.children.length < cast(inf4.props.count, Int);
+        this.birdCageSkillInfo = inf4;
+        atk3.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoadA", null, null).loop(null);
-        atk1.playChargeSfx(null, null);
+        atk3.playChargeSfx(null, null);
         return;
     };
-        atk1.dynOnAttackAnim = () -> {
+        atk3.dynOnAttackAnim = () -> {
         this.spr.get_anim().play("atkA", null, null);
-        atk1.playReleaseSfx(null, null);
+        atk3.playReleaseSfx(null, null);
         return;
     };
-        atk1.dynOnExecute = (inf) -> {
+        atk3.dynOnExecute = (inf) -> {
         var cdInst: tool.Cooldown.ToolCdInst;
         var p: Float;
         var i: Int = 0;
-        var n: Int = (cast(inf1.props.count, Int) : Int) - this.children.length;
+        var n: Int = (cast(inf4.props.count, Int) : Int) - this.children.length;
         while (i < n) {
             i++;
             var level2: pr.Level = this._level;
@@ -180,10 +180,10 @@ class FlyZombie extends en.Mob {
             e.init();
             e.parent = this;
             e.angle = 0.0;
-            var inf3: Rows.MobSkillRow = inf1;
+            var inf3: Rows.MobSkillRow = inf4;
             var radius: Float = inf3.radius;
             e.distance = radius * 24.0;
-            var inf4: Rows.MobSkillRow = inf1;
+            var inf4: Rows.MobSkillRow = inf4;
             var props: Rows.MobSkillRowProps = inf4.props;
             e.angSpeedFctr = cast(props.speed, Float);
             e.setAffectS(5, 0.4);

@@ -785,12 +785,12 @@ class PerkSelect extends Process {
         fbPerk.interactive.propagateEvents = true;
         var perk: { var canBeSelected: (Void -> Bool); var fb: FlowBox; var ii: tool.InventItem; } = { fb: fbPerk, ii: ii, canBeSelected: null };
         this.perks.push(perk);
-        fbPerk.interactive.onMove = (this_) -> {
+        fbPerk.interactive.onMove = (e) -> {
         var indexOf: Int = this.perks.indexOf(perk, null);
         this.select(indexOf, false, false);
         return;
     };
-        fbPerk.interactive.onClick = (this_) -> {
+        fbPerk.interactive.onClick = (e) -> {
         var indexOf: Int = this.perks.indexOf(perk, null);
         this.select(indexOf, false, false);
         this.onValidate();

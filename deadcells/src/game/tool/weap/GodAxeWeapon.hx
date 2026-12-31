@@ -121,9 +121,9 @@ class GodAxeWeapon extends tool.Cooldown.Weapon {
         b.removeAllLights(true);
         var value2: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(cast(c, Int), 1.2 * cast(value, Float), 5.0 * value2, 0.35);
-        b.onBulletHit = (this_, e) -> {
-        if (e.isSuccess()) {
-            this_.bump(b.dir * cast(this.get_curSkillInf().props.bump, Float), 0.0, null);
+        b.onBulletHit = (e2, a) -> {
+        if (a.isSuccess()) {
+            e2.bump(b.dir * cast(this.get_curSkillInf().props.bump, Float), 0.0, null);
         }
         return;
     };

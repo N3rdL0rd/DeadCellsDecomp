@@ -260,13 +260,13 @@ class HeroWeaponsManager extends tool.HeroManager {
             id = 0;
             var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.weaponControlLocks.iterator();
             while (lock.hasNext()) {
-                var lock1: Array<String>;
-                lock1 = cast lock.next();
+                var lock2: Array<String>;
+                lock2 = cast lock.next();
                 var n: Int;
                 n = -1;
                 var n2: Int;
                 n2 = -1;
-                for (item in lock1) {
+                for (item in lock2) {
                     n2++;
                     if (item == str) {
                         n = n2;
@@ -274,7 +274,7 @@ class HeroWeaponsManager extends tool.HeroManager {
                     }
                 }
                 if (n < 0) {
-                    lock1.push(str);
+                    lock2.push(str);
                     HUD.ME.setWeaponFade(id, true);
                 }
                 id++;
@@ -301,9 +301,9 @@ class HeroWeaponsManager extends tool.HeroManager {
             id = 0;
             var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.weaponControlLocks.iterator();
             while (lock.hasNext()) {
-                var lock1: Array<String>;
-                lock1 = lock.next();
-                lock1.remove(str);
+                var lock2: Array<String>;
+                lock2 = lock.next();
+                lock2.remove(str);
                 HUD.ME.setWeaponFade(id, false);
                 id++;
             }
@@ -962,8 +962,8 @@ class HeroWeaponsManager extends tool.HeroManager {
     public override function preUpdate(): Void {
         super.preUpdate();
         var weapon: tool.Cooldown.Weapon = null;
-        for (weapon_it in this.mainWeapons) {
-            weapon = weapon_it;
+        for (weapon2 in this.mainWeapons) {
+            weapon = weapon2;
             if (weapon != null) {
                 weapon.cd.update(pr.Game.ME.tmod * (this.hero.affects[24].length > 0 ? 0.05 : 1.0));
             }
@@ -984,8 +984,8 @@ class HeroWeaponsManager extends tool.HeroManager {
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
         var weapon: tool.Cooldown.Weapon = null;
-        for (weapon_it in this.mainWeapons) {
-            weapon = weapon_it;
+        for (weapon2 in this.mainWeapons) {
+            weapon = weapon2;
             if (weapon != null && !weapon.destroyed) {
                 weapon.fixedUpdate();
             }

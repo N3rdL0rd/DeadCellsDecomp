@@ -63,36 +63,36 @@ class ChallengeGuy extends en.inter.Npc {
         this.speechSfxDeck.shuffle();
     }
 
-    public override function onActivate(by: en.Hero, lp: Bool): Void {
-        super.onActivate(by, lp);
+    public override function onActivate(hero: en.Hero, lp: Bool): Void {
+        super.onActivate(hero, lp);
         if (this.progress > 0) {
             return;
         }
         var gc: GameCinematic = new GameCinematic();
         gc.cm.__beginNewQueue();
         gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-        gc.cm.__add(() -> this.setPosCase(by.cx - 2, by.cy, null, null), 0, null);
+        gc.cm.__add(() -> this.setPosCase(hero.cx - 2, hero.cy, null, null), 0, null);
         gc.cm.__add(function(): Void {
             this.tw.create_(function(): Dynamic { return this.sprAlpha; }, function(this_: Dynamic): Void { this.set_sprAlpha(cast(this_, Float)); }, null, 1.0, null, 100.0).end(() -> gc.cm.signal("twAlpha"));
         }, 0, null);
         gc.cm.__add(function() {}, 0, "twAlpha");
         gc.cm.__add(() -> this.say(Lang.t.get("BOUH !",null), 12589080, null, null), 0, null);
-        gc.cm.__add(() -> this._level.fx.attackAnnounce(by), 0, null);
-        gc.cm.__add(() -> by.lookAt(this), 0, null);
+        gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
+        gc.cm.__add(() -> hero.lookAt(this), 0, null);
         gc.cm.__add(function() {}, 100, null);
         gc.cm.__add(function(): Void {
             gc.cm.__addParallel(() -> this.closeAllSays(), 600, null);
         }, 0, null);
-        gc.cm.__add(() -> by.bumpAwayFrom(this, 1.2, null), 0, null);
+        gc.cm.__add(() -> hero.bumpAwayFrom(this, 1.2, null), 0, null);
         gc.cm.__add(function() {}, 800, null);
         gc.cm.__add(() -> this.say(Lang.t.get("NYAH AH AH AH AH AH AH AH AH AH AH AH",null), 12589080, null, null), 0, null);
         gc.cm.__add(function() {}, 1500, null);
         gc.cm.__add(() -> this.say(Lang.t.get("Alors comme ça, tu as réussi à trouver cet endroit...",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
-        gc.cm.__add(function() { by.spr.get_anim().play("yes", null, null); }, 0, null);
+        gc.cm.__add(function() { hero.spr.get_anim().play("yes", null, null); }, 0, null);
         gc.cm.__add(function() {}, 1000, null);
-        gc.cm.__add(() -> this._level.fx.attackAnnounce(by), 0, null);
+        gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
         gc.cm.__add(function(): Void {
             var tw2: Tweenie = this.tw;
 
@@ -100,10 +100,10 @@ class ChallengeGuy extends en.inter.Npc {
         }, 0, null);
         gc.cm.__add(function() {}, 0, "twAlpha");
         gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(function(): Void { by.spr.get_anim().play("remain", null, null).loop(null); }, 300, null);
+            gc.cm.__addParallel(function(): Void { hero.spr.get_anim().play("remain", null, null).loop(null); }, 300, null);
         }, 0, null);
-        gc.cm.__add(() -> this.setPosCase(by.cx + 7, by.cy, null, null), 0, null);
-        gc.cm.__add(() -> this.lookAt(by), 0, null);
+        gc.cm.__add(() -> this.setPosCase(hero.cx + 7, hero.cy, null, null), 0, null);
+        gc.cm.__add(() -> this.lookAt(hero), 0, null);
         gc.cm.__add(function(): Void {
             var tw2: Tweenie = this.tw;
 
@@ -111,14 +111,14 @@ class ChallengeGuy extends en.inter.Npc {
         }, 0, null);
         gc.cm.__add(function() {}, 0, "twAlpha");
         gc.cm.__add(function() {}, 1500, null);
-        gc.cm.__add(() -> by.lookAt(this), 0, null);
-        gc.cm.__add(() -> this._level.fx.attackAnnounce(by), 0, null);
-        gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
+        gc.cm.__add(() -> hero.lookAt(this), 0, null);
+        gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
+        gc.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
         gc.cm.__add(() -> this.say(Lang.t.get("Et tu aimerais bien prendre ces trésors, hein ?",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
         gc.cm.__add(function() {}, 300, null);
-        gc.cm.__add(function() { by.spr.get_anim().play("ohYes", null, null); }, 0, null);
+        gc.cm.__add(function() { hero.spr.get_anim().play("ohYes", null, null); }, 0, null);
         gc.cm.__add(function() {}, 1000, null);
         gc.cm.__add(function(): Void {
             var tw2: Tweenie = this.tw;
@@ -127,23 +127,23 @@ class ChallengeGuy extends en.inter.Npc {
         }, 0, null);
         gc.cm.__add(function() {}, 0, "twAlpha");
         gc.cm.__add(function(): Void {
-            gc.cm.__addParallel(function(): Void { by.spr.get_anim().play("remain", null, null).loop(null); }, 300, null);
+            gc.cm.__addParallel(function(): Void { hero.spr.get_anim().play("remain", null, null).loop(null); }, 300, null);
         }, 0, null);
-        gc.cm.__add(() -> this.setPosCase(by.cx - 4, by.cy, null, null), 0, null);
-        gc.cm.__add(() -> this.lookAt(by), 0, null);
+        gc.cm.__add(() -> this.setPosCase(hero.cx - 4, hero.cy, null, null), 0, null);
+        gc.cm.__add(() -> this.lookAt(hero), 0, null);
         gc.cm.__add(function(): Void {
             var tw2: Tweenie = this.tw;
             tw2.create_(function(): Dynamic { return this.sprAlpha; }, function(this_: Dynamic): Void { this.set_sprAlpha(cast(this_, Float)); }, null, 1.0, null, 300.0).end(() -> gc.cm.signal("twAlpha"));
         }, 0, null);
         gc.cm.__add(function() {}, 0, "twAlpha");
         gc.cm.__add(function() {}, 1000, null);
-        gc.cm.__add(() -> by.lookAt(this), 0, null);
-        gc.cm.__add(() -> this._level.fx.attackAnnounce(by), 0, null);
-        gc.cm.__add(() -> by.spr.get_anim().stopWithStateAnims(), 0, null);
+        gc.cm.__add(() -> hero.lookAt(this), 0, null);
+        gc.cm.__add(() -> this._level.fx.attackAnnounce(hero), 0, null);
+        gc.cm.__add(() -> hero.spr.get_anim().stopWithStateAnims(), 0, null);
         gc.cm.__add(() -> this.closeAllSays(), 0, null);
         gc.cm.__add(() -> this.say(Lang.t.get("Et bien sache que si tu décides de les prendre, sortir d'ici sera beaucoup moins aisé que d'y entrer...",null), null, null, null), 0, null);
         gc.cm.__add(function() {}, 0, "");
-        gc.cm.__add(function() { by.spr.get_anim().play("what", null, null); }, 0, null);
+        gc.cm.__add(function() { hero.spr.get_anim().play("what", null, null); }, 0, null);
         gc.cm.__add(() -> this.say(Lang.t.get("Bonne chance... NYAH AH AH AH AH AH AH",null), 12589080, null, null), 0, null);
         gc.cm.__add(function(): Void {
         var arg0Tw: Tweenie = this.tw;

@@ -134,8 +134,8 @@ class TwitchIrc {
         this.buf = null;
         var k: { function hasNext(): Bool; function next(): String; } = this.channels.keys();
         while (k.hasNext()) {
-            var k1: String = k.next();
-            (cast this.channels.get(k1) : { var joined: Bool; var queue: Array<String>; }).joined = false;
+            var k: String = k.next();
+            (cast this.channels.get(k) : { var joined: Bool; var queue: Array<String>; }).joined = false;
         }
     }
 
@@ -227,10 +227,10 @@ class TwitchIrc {
         if (this.buf == null || this.sock == null) {
             return false;
         }
-        var p1: Int;
+        var p: Int;
         if (this.bufpos < this.buf.length) {
-            p1 = this.sock.input.readBytes(this.buf, this.bufpos, this.buf.length - this.bufpos);
-            this.bufpos += p1;
+            p = this.sock.input.readBytes(this.buf, this.bufpos, this.buf.length - this.bufpos);
+            this.bufpos += p;
         }
         var ret: Bool = false;
         while (this.bufpos > 0) {
@@ -265,15 +265,15 @@ class TwitchIrc {
                 var charCodeAt2: Null<Int> = cmd.charCodeAt(0);
                 if (charCodeAt2 == 64) {
                     tags = new haxe.ds.StringMap<String>();
-                    p1 = 1;
+                    p = 1;
                     while (true) {
                         var kp: Int;
-                        kp = cmd.indexOf("=", p1);
-                        if (p1 >= kp) {
+                        kp = cmd.indexOf("=", p);
+                        if (p >= kp) {
                             break;
                         }
                         var k: String;
-                        k = cmd.substr(p1, kp - p1);
+                        k = cmd.substr(p, kp - p);
                         var vp: Int;
                         vp = cmd.indexOf(";", kp);
                         var v: String = (vp < 0 ? cmd.substr(kp + 1, null) : cmd.substr(kp + 1, vp - kp - 1));
@@ -281,7 +281,7 @@ class TwitchIrc {
                         if (vp < 0) {
                             break;
                         }
-                        p1 = vp + 1;
+                        p = vp + 1;
                     }
                     cmd = parts.shift();
                 }
@@ -342,15 +342,15 @@ class TwitchIrc {
             case "PING":
                 this.send("PONG", params);
             case "PRIVMSG", "WHISPER":
-                var p1: Int = prefix.indexOf(tool.TwitchIrc.CMD_PREFIX, null);
-                if (p1 < 0) {
+                var p: Int = prefix.indexOf(tool.TwitchIrc.CMD_PREFIX, null);
+                if (p < 0) {
                     from = null;
                 } else {
-                    from = prefix.substr(0, p1);
+                    from = prefix.substr(0, p);
                 }
-                var twitchMessage: tool.TwitchMessage = new tool.TwitchMessage(params[0], from, params[1], tags, cmd == "WHISPER");
-                this.recentMessages.set(twitchMessage.user, Sys.time());
-                this.onMessage(twitchMessage);
+                var m: tool.TwitchMessage = new tool.TwitchMessage(params[0], from, params[1], tags, cmd == "WHISPER");
+                this.recentMessages.set(m.user, Sys.time());
+                this.onMessage(m);
             case "USERNOTICE":
                 var msgId: String = tags.get("msg-id");
                 switch (msgId) {
@@ -385,12 +385,12 @@ class TwitchIrc {
         var t: Float = Sys.time() - (cast 60);
         var k: { function hasNext(): Bool; function next(): String; } = this.recentMessages.keys();
         while (k.hasNext()) {
-            var k1: String;
-            k1 = k.next();
-            if (cast(this.recentMessages.get(k1), Float) >= t) {
+            var k2: String;
+            k2 = k.next();
+            if (cast(this.recentMessages.get(k2), Float) >= t) {
                 n++;
             } else {
-                this.recentMessages.remove(k1);
+                this.recentMessages.remove(k2);
             }
         }
         return n;
@@ -404,8 +404,8 @@ class TwitchIrc {
         var chans: Array<String> = ([] : Array<String>);
         var k: { function hasNext(): Bool; function next(): String; } = this.channels.keys();
         while (k.hasNext()) {
-            var k1: String = k.next();
-            chans.push(k1);
+            var k: String = k.next();
+            chans.push(k);
         }
         if (chans.length > 0) {
             this.send("JOIN", [chans.join(",")]);

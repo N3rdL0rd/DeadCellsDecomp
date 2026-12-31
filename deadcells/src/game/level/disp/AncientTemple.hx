@@ -49,13 +49,13 @@ class AncientTemple extends BiomeDisp {
         var groups: haxe.ds.StringMap<LibGroup> = this.level.slib.groups;
         var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
         while (k.hasNext()) {
-            var k1: String;
-            k1 = k.next();
-            var frames: Array<FrameData> = (groups.get(k1) : LibGroup).frames;
-            if (k1.indexOf("foliageGround", null) == 0) {
+            var k2: String;
+            k2 = k.next();
+            var frames: Array<FrameData> = (groups.get(k2) : LibGroup).frames;
+            if (k2.indexOf("foliageGround", null) == 0) {
                 for (i in 0...frames.length) {
                     if (frames[i] != null) {
-                        this.groundFoliageDeck.push(this.level.slib.getTile(k1, i, 0.0, 1.0, null));
+                        this.groundFoliageDeck.push(this.level.slib.getTile(k2, i, 0.0, 1.0, null));
                     }
                 }
             }
@@ -101,8 +101,8 @@ class AncientTemple extends BiomeDisp {
                     continue;
                 }
                 if (this.lmap.hasCollEq(cx, cy, 225, 1) && !isFlagged(this.lmap, cx, cy) && this.lmap.hasCollEq(cx + 1, cy, 225, 1) && !isFlagged(this.lmap, cx + 1, cy) && this.lmap.hasCollEq(cx, cy + 1, 225, 1) && !isFlagged(this.lmap, cx, cy + 1) && this.lmap.hasCollEq(cx + 1, cy + 1, 225, 1) && !isFlagged(this.lmap, cx + 1, cy + 1)) {
-                    var noise: Float = (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5;
-                    if (threshold < noise) {
+                    var p: Float = (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.5;
+                    if (threshold < p) {
                     var t: h2d.Tile = this.level.slib.getTileRandom("stampWallFront", cast 0, cast 0, this.rng.random, null);
                     var rng: Rand = this.rng;
                     if (rng.random(2) == 0) {
@@ -169,8 +169,8 @@ class AncientTemple extends BiomeDisp {
                     str = 'rockLeft${(z.flags & 16 != 0 ? "Hole" : "")}${(min2 > 2 ? "Big" : "Medium")}';
                     super.addTile((this : level.LevelDisp).groupBackProps, str, z.xmin, z.ymax - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmin + 1) * 24, (z.ymax - 1) * 24, "BodyStack");
-                    var xmin1: Int;
-                    xmin1 = xmin + min2;
+                    var xmin2: Int;
+                    xmin2 = xmin + min2;
                     remainingWid -= min2 + 1;
                 }
                 var min3: Int;
@@ -206,8 +206,8 @@ class AncientTemple extends BiomeDisp {
                     str2 = 'rockRight${(z.flags & 16 != 0 ? "Hole" : "")}${(min3 > 2 ? "Big" : "Medium")}';
                     super.addTile((this : level.LevelDisp).groupBackProps, str2, z.xmax - 1, z.ymax - 1, 1.0, 1.0, 1.0, 1.0, null, null, null, null, null, null);
                     super.addDecoLight((z.xmax - 1) * 24, (z.ymax - 1) * 24, "BodyStack");
-                    var xmax1: Int;
-                    xmax1 = xmax - min3;
+                    var xmax2: Int;
+                    xmax2 = xmax - min3;
                     remainingWid -= min3 + 1;
                 }
             } else {
@@ -374,12 +374,12 @@ class AncientTemple extends BiomeDisp {
         if (decoGrid2 & 64 != 0) {
             return;
         }
-        var px1: Int = Std.int(px);
-        var py1: Int = Std.int(py);
-        this.lightPoints.push(new tool.CPoint(px1, py1));
+        var px2: Int = Std.int(px);
+        var py2: Int = Std.int(py);
+        this.lightPoints.push(new tool.CPoint(px2, py2));
         var t: h2d.Tile = this.level.slib.getTile("torchAT", 0, 0.5, 0.5, null);
-        super.addPixelTile(this.groupBackWallProps, t, px1, py1, 262144, null, null, null, null, null);
-        var l: PointLight = super.addDecoLight(px1, py1, "Torch");
+        super.addPixelTile(this.groupBackWallProps, t, px2, py2, 262144, null, null, null, null, null);
+        var l: PointLight = super.addDecoLight(px2, py2, "Torch");
         var assetsFx: SpriteLib = Assets.fx;
         var sbAddProps: HSpriteBatch = this.sbAddProps;
         var n5: Null<Int> = 0;
@@ -397,19 +397,19 @@ class AncientTemple extends BiomeDisp {
         if (sbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
             sbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
         }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(sbAddProps, assetsFx, "torchATFxBlue", n5);
-        var pivot: SpritePivot = hSpriteBE.pivot;
+        var fx: HSpriteBE = new HSpriteBE(sbAddProps, assetsFx, "torchATFxBlue", n5);
+        var pivot: SpritePivot = fx.pivot;
         pivot.centerFactorX = cast(centerFactorX, Float);
         pivot.centerFactorY = cast(centerFactorY, Float);
         pivot.usingFactor = true;
         pivot.isUndefined = false;
-        hSpriteBE.updateTile();
-        hSpriteBE.x = px1;
-        hSpriteBE.y = py1;
-        hSpriteBE.a = 0.5;
-        this.lightFxs.push(hSpriteBE);
+        fx.updateTile();
+        fx.x = px2;
+        fx.y = py2;
+        fx.a = 0.5;
+        this.lightFxs.push(fx);
         this.torchLights.push(l);
-        this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/temple_lightloop.wav", hxd.res.Sound); }) : hxd.res.Sound), px1, py1, 0.1);
+        this.level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/temple_lightloop.wav", hxd.res.Sound); }) : hxd.res.Sound), px2, py2, 0.1);
     }
 
     public override function createHoleGrid(r: Room, rGrid: Array<Bool>): Array<Bool> {
@@ -455,11 +455,11 @@ class AncientTemple extends BiomeDisp {
         if (assetsFx.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
-        var hSpriteBatch: HSpriteBatch = new HSpriteBatch(assetsFx.pages[0], bgAddMask);
-        hSpriteBatch.hasRotationScale = true;
-        hSpriteBatch.blendMode = h2d.BlendMode.Add;
-        hSpriteBatch.x = -r.x * 24;
-        hSpriteBatch.y = -r.y * 24;
+        var bgAddBatch: HSpriteBatch = new HSpriteBatch(assetsFx.pages[0], bgAddMask);
+        bgAddBatch.hasRotationScale = true;
+        bgAddBatch.blendMode = h2d.BlendMode.Add;
+        bgAddBatch.x = -r.x * 24;
+        bgAddBatch.y = -r.y * 24;
         this.level.scroller.addChildAt(bgAddMask, Const.DP_BACKGROUND);
         var addColor: Int = -15033612;
         var assetsFx2: SpriteLib = Assets.fx;
@@ -471,10 +471,10 @@ class AncientTemple extends BiomeDisp {
         if (centerFactorX == null) {
             centerFactorX = 0.0;
         }
-        if (hSpriteBatch.tile.isDisposed() && assetsFx2.pages.length == 1) {
-            hSpriteBatch.tile.setTexture(assetsFx2.pages[0].innerTex);
+        if (bgAddBatch.tile.isDisposed() && assetsFx2.pages.length == 1) {
+            bgAddBatch.tile.setTexture(assetsFx2.pages[0].innerTex);
         }
-        var be: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsFx2, "fxRadial", 0);
+        var be: HSpriteBE = new HSpriteBE(bgAddBatch, assetsFx2, "fxRadial", 0);
         var bePivot: SpritePivot = be.pivot;
         bePivot.centerFactorX = cast(centerFactorX, Float);
         bePivot.centerFactorY = cast(centerFactorY, Float);
@@ -504,45 +504,45 @@ class AncientTemple extends BiomeDisp {
             if (centerFactorX2 == null) {
                 centerFactorX2 = 0.0;
             }
-            if (hSpriteBatch.tile.isDisposed() && assetsFx3.pages.length == 1) {
-                hSpriteBatch.tile.setTexture(assetsFx3.pages[0].innerTex);
+            if (bgAddBatch.tile.isDisposed() && assetsFx3.pages.length == 1) {
+                bgAddBatch.tile.setTexture(assetsFx3.pages[0].innerTex);
             }
-            var be1: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsFx3, "fxGodray", 0);
-            var be1Pivot: SpritePivot = be1.pivot;
+            var be: HSpriteBE = new HSpriteBE(bgAddBatch, assetsFx3, "fxGodray", 0);
+            var be1Pivot: SpritePivot = be.pivot;
             be1Pivot.centerFactorX = cast(centerFactorX2, Float);
             be1Pivot.centerFactorY = cast(centerFactorY2, Float);
             be1Pivot.usingFactor = true;
             be1Pivot.isUndefined = false;
-            be1.updateTile();
+            be.updateTile();
             var rng2: Rand = this.rng;
             var cx: Float = (xmin : Float) + rng2.rand() * ((xmax : Float) - (xmin : Float));
             var rng3: Rand = this.rng;
             var z: Float = 0.65 + rng3.rand() * 0.25;
             var cy: Float = ymin - (ymax - ymin) * (1.0 - z);
-            be1.x = cx * 24.0;
-            be1.y = cy * 24.0;
+            be.x = cx * 24.0;
+            be.y = cy * 24.0;
             var rng4: Rand = this.rng;
-            be1.scaleX = (z + 0.1) * (0.5 + rng4.rand() * 0.5);
+            be.scaleX = (z + 0.1) * (0.5 + rng4.rand() * 0.5);
             var rng5: Rand = this.rng;
             var seed: Float = (rng5.seed * 16807.0) % 2147483647.0;
             rng5.seed = seed;
             var value4: Float = (ymax - cy) * 24.0;
-            be1.scaleY = value4 / be1.t.height * (0.5 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.25);
+            be.scaleY = value4 / be.t.height * (0.5 + ((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 * 0.25);
             var rtChannelWeight129: Float = 1.0;
             var value5: Float = (((16777215 : UInt) >>> 16) : UInt);
             var value6: Float = (((addColor >>> 16) : UInt) - value5) * rtChannelWeight129;
-            be1.r = libs.MLib.round(value5 + value6) / 255.0;
+            be.r = libs.MLib.round(value5 + value6) / 255.0;
             var value7: Float = (((16777215 : UInt) >>> 8 & 255) : UInt);
-            be1.g = libs.MLib.round(value7 + (((addColor >>> 8 & 255) : UInt) - value7) * rtChannelWeight129) / 255.0;
+            be.g = libs.MLib.round(value7 + (((addColor >>> 8 & 255) : UInt) - value7) * rtChannelWeight129) / 255.0;
             var value8: Float = (((16777215 : UInt) & 255) : UInt);
             var value9: Float = (((addColor & 255) : UInt) - value8) * rtChannelWeight129;
-            be1.b = libs.MLib.round(value8 + value9) / 255.0;
+            be.b = libs.MLib.round(value8 + value9) / 255.0;
             var rng6: Rand = this.rng;
             var rand: Float = rng6.rand();
             var rng7: Rand = this.rng;
             var seed2: Float = (rng7.seed * 16807.0) % 2147483647.0;
             rng7.seed = seed2;
-            rays.push({ be: be1, t: rand * 6.28, x: be1.x, y: be1.y, z: z, speed: 1.0 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 });
+            rays.push({ be: be, t: rand * 6.28, x: be.x, y: be.y, z: z, speed: 1.0 + ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 });
         }
         this.godRays.push(cast { room: r, mask: bgAddMask, rays: rays });
     }
@@ -704,20 +704,20 @@ class AncientTemple extends BiomeDisp {
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);
-        var e1: h2d.Bitmap = new h2d.Bitmap(t, p);
+        var e2: h2d.Bitmap = new h2d.Bitmap(t, p);
         var pVwid2: Float = p.vwid;
         var pBounds4: h2d.col.Bounds = p.bounds;
-        e1.scaleX = ((pBounds4.xMax - pBounds4.xMin - pVwid2) * p.scrollX + pVwid2) / e1.tile.width;
+        e2.scaleX = ((pBounds4.xMax - pBounds4.xMin - pVwid2) * p.scrollX + pVwid2) / e2.tile.width;
         var pVhei2: Float = p.vhei;
         var pBounds5: h2d.col.Bounds = p.bounds;
-        e1.scaleY = ((pBounds5.yMax - pBounds5.yMin - pVhei2) * p.scrollY + pVhei2) / e1.tile.height;
-        e1.scaleY *= 0.33;
-        var e1Color: h3d.Vector = e1.color;
+        e2.scaleY = ((pBounds5.yMax - pBounds5.yMin - pVhei2) * p.scrollY + pVhei2) / e2.tile.height;
+        e2.scaleY *= 0.33;
+        var e1Color: h3d.Vector = e2.color;
         e1Color.x = 0.9568627450980393;
         e1Color.y = 0.054901960784313725;
         e1Color.z = 0.30980392156862746;
         e1Color.w = 1.0;
-        e1.alpha = 0.0;
+        e2.alpha = 0.0;
     }
 
     public function switchColors(isAltColors: Bool): Void {

@@ -312,20 +312,20 @@ class Mimic extends en.Mob {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity = e.next();
+                var e: Entity = e.next();
                 var flag: Bool;
-                if (e1.canBeHitBy(this)) {
+                if (e.canBeHitBy(this)) {
                     var value2: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value2 = 99999.0;
                     } else {
                         var value3: Float;
-                        if (e1 == null) {
+                        if (e == null) {
                             value3 = 99999.0;
                         } else {
                             var footK: Float = 0.020833333333333332;
-                            var dxx: Float = this.cx + this.xr - (e1.cx + e1.xr);
-                            var dyy: Float = this.cy + this.yr - footK * this.hei - (e1.cy + e1.yr - footK * e1.hei);
+                            var dxx: Float = this.cx + this.xr - (e.cx + e.xr);
+                            var dyy: Float = this.cy + this.yr - footK * this.hei - (e.cy + e.yr - footK * e.hei);
                             value3 = dxx * dxx + dyy * dyy;
                         }
                         value2 = Math.sqrt(value3);
@@ -340,13 +340,13 @@ class Mimic extends en.Mob {
                     var pickFlag: Bool = false;
                     var pickLimit: Null<Int> = null;
                     var this2: Entity = this;
-                    if ((Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) && ((this._level == null ? null : this._level.map)).hasColl(e1.cx, e1.cy)) {
-                        sightCheckCase = (!(this.sightCheckCase((e1.cx - 1), e1.cy, (null : Null<Int>))) ? this.sightCheckCase((e1.cx + 1), e1.cy, (null : Null<Int>)) : true);
+                    if ((Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) && ((this._level == null ? null : this._level.map)).hasColl(e.cx, e.cy)) {
+                        sightCheckCase = (!(this.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>))) ? this.sightCheckCase((e.cx + 1), e.cy, (null : Null<Int>)) : true);
                     } else {
                         var n: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                         var n2: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var n3: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                        var n4: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                        var n3: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                        var n4: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                         if (pickLimit != null) {
                             var n5: Int;
                             n5 = n;
@@ -611,14 +611,14 @@ class Mimic extends en.Mob {
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
                     a.addTag(9);
                     a.addTag(21);
-                    tool.atk.AttackUtils.hit(a, e1);
-                    e1.bump((e1 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e1.cx + e1.xr) * 24.0 ? -1 : 1)) * (0.5 + Math.random() * 0.19999999999999996), (((this.cy + this.yr) * 24.0 - this.hei * 0.5) < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 ? 1 : -1) * (0.2 + Math.random() * 0.09999999999999998), null);
+                    tool.atk.AttackUtils.hit(a, e);
+                    e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * (0.5 + Math.random() * 0.19999999999999996), (((this.cy + this.yr) * 24.0 - this.hei * 0.5) < (e.cy + e.yr) * 24.0 - e.hei * 0.5 ? 1 : -1) * (0.2 + Math.random() * 0.09999999999999998), null);
                     if (a.isSuccess()) {
                         var inf4: Rows.MobSkillRow;
                         inf4 = inf;
                         var props: Rows.MobSkillRowProps;
                         props = inf4.props;
-                        e1.setAffectS(8, cast(inf4.props.stunTime, Float));
+                        e.setAffectS(8, cast(inf4.props.stunTime, Float));
                     }
                 }
             }
@@ -626,10 +626,10 @@ class Mimic extends en.Mob {
         };
         this.explode = atk;
         this.explodeInf = inf;
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("spikes");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addSurroundingCircle(inf1.radius);
-        atk1.canUse = function(): Bool {
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("spikes");
+        var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
+        atk2.addSurroundingCircle(inf2.radius);
+        atk2.canUse = function(): Bool {
         var lifeRatio: Float = this.getLifeRatio();
         if (this._infos == null) {
             this._infos = Data.mob.byId.get(this.type);
@@ -637,25 +637,25 @@ class Mimic extends en.Mob {
         return lifeRatio > cast(this._infos.props.prct, Float);
     };
         var dynOnChargeStart: (Void -> AnimManager) = () -> {
-        atk1.playChargeSfx(null, null);
-        var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
+        atk2.playChargeSfx(null, null);
+        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
         return loop;
     };
-        atk1.dynOnChargeStart = dynOnChargeStart;
+        atk2.dynOnChargeStart = dynOnChargeStart;
         var dynOnAttackAnim: (Void -> AnimManager) = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
         return play;
     };
-        atk1.dynOnAttackAnim = dynOnAttackAnim;
-        atk1.dynOnExecute = function(_arg): Void { this.shootSpikes(); };
-        this.spikes = atk1;
-        this.spikesInf = inf1;
+        atk2.dynOnAttackAnim = dynOnAttackAnim;
+        atk2.dynOnExecute = function(_arg): Void { this.shootSpikes(); };
+        this.spikes = atk2;
+        this.spikesInf = inf2;
         this.jumpData = new tool.skill.mobSkill.TeleJump.TeleJumpData();
         this.teleJump = super.addAttack_tool_skill_mobSkill_TeleJump(tool.skill.mobSkill.TeleJump, "teleportJump");
         this.teleJump.setTeleJumpData(this.jumpData);

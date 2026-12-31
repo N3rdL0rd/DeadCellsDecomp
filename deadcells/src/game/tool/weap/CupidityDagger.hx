@@ -49,10 +49,10 @@ class CupidityDagger extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }
@@ -79,10 +79,10 @@ class CupidityDagger extends tool.Cooldown.Weapon {
             return;
         }
         var inf: Rows.AffixRow = Data.affix.byId.get("GoldRain");
-        var doDrop: ((Int, Float) -> Void) = (this_, amount) -> {
-        var droppedGold: en.Loot = en.Loot.create(LootType.MoneyGoldCombo(this_), this.owner._level, m.cx, m.cy);
-        droppedGold.dy = Math.random() * amount * (Std.random(2) * 2 - 1);
-        droppedGold.dx = Math.random() * amount * (Std.random(2) * 2 - 1);
+        var doDrop: ((Int, Float) -> Void) = (amount2, speed) -> {
+        var droppedGold: en.Loot = en.Loot.create(LootType.MoneyGoldCombo(amount2), this.owner._level, m.cx, m.cy);
+        droppedGold.dy = Math.random() * speed * (Std.random(2) * 2 - 1);
+        droppedGold.dx = Math.random() * speed * (Std.random(2) * 2 - 1);
         return;
     };
         var goldAmount: Null<Int> = inf.props.count;

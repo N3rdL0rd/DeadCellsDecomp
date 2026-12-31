@@ -444,11 +444,11 @@ class DookuCastle extends BiomeDisp {
             toFill -= curWid;
             curX += curWid;
         }
-        var value: Float = toFill / 2.0 * 24.0;
+        var centerOffset: Float = toFill / 2.0 * 24.0;
         var alcovesToPlaceLength: Int = alcovesToPlace.length;
         for (i in 0...alcovesToPlaceLength) {
             alcove = alcovesToPlace[i];
-            x = alcove.x + value;
+            x = alcove.x + centerOffset;
             y = alcove.y;
             var flag: Bool;
             if (!outside) {
@@ -666,17 +666,17 @@ class DookuCastle extends BiomeDisp {
             var ymax: Int = z.ymin * 24 + cast(heights.pop(), Int);
             var cx: Int = Std.int(px / 24);
             var cymax: Int = Std.int(ymax / 24);
-            var dy1: Int = 0;
+            var dy: Int = 0;
             while (true) {
-                if (!(z.ymin < cymax + dy1 && (this.lmap.hasColl(cx, cymax + dy1) || this.lmap.hasColl(cx, cymax + dy1 + 1) || this.lmap.hasColl(cx, cymax + dy1 + 2) || this.lmap.hasColl(cx, cymax + dy1 + 3) || this.lmap.hasColl(cx, cymax + dy1 + 4)))) {
+                if (!(z.ymin < cymax + dy && (this.lmap.hasColl(cx, cymax + dy) || this.lmap.hasColl(cx, cymax + dy + 1) || this.lmap.hasColl(cx, cymax + dy + 2) || this.lmap.hasColl(cx, cymax + dy + 3) || this.lmap.hasColl(cx, cymax + dy + 4)))) {
                     break;
                 }
-                dy1--;
+                dy--;
             }
-            if (z.ymin >= cymax + dy1) {
+            if (z.ymin >= cymax + dy) {
                 continue;
             }
-            ymax += dy1 * 24;
+            ymax += dy * 24;
             var lightConf: String = null;
             var levelSlib: SpriteLib = this.level.slib;
             var rngRandom: ((Int) -> Int) = this.rng.random;
@@ -723,30 +723,30 @@ class DookuCastle extends BiomeDisp {
         var speed: Float;
         var group: String;
         switch (painting) {
-            case LoopAnim(enumParam272, enumParam271, enumParam270):
-                hasNorm = enumParam270;
-                speed = enumParam271;
-                group = enumParam272;
-                var en_: en.deco.paintings.LoopPainting = new en.deco.paintings.LoopPainting(this.level, 0, 0, enumParam272, enumParam271, enumParam270);
-                en_.init();
-                en_.setPosPixel(x, y);
-            case RandomLoopAnim(enumParam275, minDelayS, maxDelayS, enumParam274, enumParam273):
-                hasNorm = enumParam273;
-                speed = enumParam274;
-                group = enumParam275;
-                var en_1: en.deco.paintings.RandomLoopPainting = new en.deco.paintings.RandomLoopPainting(this.level, 0, 0, enumParam275, minDelayS, maxDelayS, enumParam274, enumParam273);
-                en_1.init();
-                en_1.setPosPixel(x, y);
-            case Medusa(enumParam276, resetDistCase):
-                speed = enumParam276;
-                var en_2: en.deco.paintings.MedusaPainting = new en.deco.paintings.MedusaPainting(this.level, 0, 0, enumParam276, resetDistCase);
-                en_2.init();
-                en_2.setPosPixel(x, y);
-            case Carmilla(enumParam277):
-                speed = enumParam277;
-                var en_3: en.deco.paintings.CarmillaPainting = new en.deco.paintings.CarmillaPainting(this.level, 0, 0, enumParam277);
-                en_3.init();
-                en_3.setPosPixel(x, y);
+            case LoopAnim(group2, speed2, hasNorm2):
+                hasNorm = hasNorm2;
+                speed = speed2;
+                group = group2;
+                var en2: en.deco.paintings.LoopPainting = new en.deco.paintings.LoopPainting(this.level, 0, 0, group2, speed2, hasNorm2);
+                en2.init();
+                en2.setPosPixel(x, y);
+            case RandomLoopAnim(group2, minDelayS, maxDelayS, speed2, hasNorm2):
+                hasNorm = hasNorm2;
+                speed = speed2;
+                group = group2;
+                var en3: en.deco.paintings.RandomLoopPainting = new en.deco.paintings.RandomLoopPainting(this.level, 0, 0, group2, minDelayS, maxDelayS, speed2, hasNorm2);
+                en3.init();
+                en3.setPosPixel(x, y);
+            case Medusa(speed2, resetDistCase):
+                speed = speed2;
+                var en4: en.deco.paintings.MedusaPainting = new en.deco.paintings.MedusaPainting(this.level, 0, 0, speed2, resetDistCase);
+                en4.init();
+                en4.setPosPixel(x, y);
+            case Carmilla(speed2):
+                speed = speed2;
+                var en: en.deco.paintings.CarmillaPainting = new en.deco.paintings.CarmillaPainting(this.level, 0, 0, speed2);
+                en.init();
+                en.setPosPixel(x, y);
         }
         var cx: Int = Std.int(x / 24.0);
         var cy: Int = Std.int(y / 24.0);
@@ -1390,13 +1390,13 @@ class DookuCastle extends BiomeDisp {
         }
         var offsetCx: Int = 0;
         offsetCy = hei - 1;
-        var newCy1: Int = cy - offsetCy;
+        var newCy: Int = cy - offsetCy;
         var tileWid: Int = 2;
-        super.addTile(group, "roofLeft", cx + tileWid, newCy1, 0.0, 0.0, 1.0, 1.0, 262144, null, null, null, null, null);
+        super.addTile(group, "roofLeft", cx + tileWid, newCy, 0.0, 0.0, 1.0, 1.0, 262144, null, null, null, null, null);
         remainingWid = wid - tileWid;
         offsetCx += tileWid;
         tileWid = 2;
-        super.addTile(group, "roofRight", cx + wid - tileWid, newCy1, 0.0, 0.0, 0.0, 1.0, 262144, null, null, null, null, null);
+        super.addTile(group, "roofRight", cx + wid - tileWid, newCy, 0.0, 0.0, 0.0, 1.0, 262144, null, null, null, null, null);
         remainingWid -= tileWid;
         if (remainingWid <= 0) {
             return;
@@ -1414,7 +1414,7 @@ class DookuCastle extends BiomeDisp {
         }
         var shuffled: Array<{ var name: String; var wid: Int; }> = cast ArrayStd.shuffle((cast middleTiles : Array<Dynamic>), null);
             for (tile in middleTiles) {
-            super.addTile(group, tile.name, cx + offsetCx, newCy1, 0.0, 0.0, 0.0, 1.0, 262144, null, null, null, null, null);
+            super.addTile(group, tile.name, cx + offsetCx, newCy, 0.0, 0.0, 0.0, 1.0, 262144, null, null, null, null, null);
             offsetCx += tile.wid;
         }
     }

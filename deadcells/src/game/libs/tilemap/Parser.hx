@@ -89,13 +89,13 @@ class Parser {
             var first: { var id: Int; var x: Int; var y: Int; } = startCoords[0];
             var gc: Array<Int> = ([] : Array<Int>);
             var prevDir: Int = 1;
-            var x1: Int = first.x;
+            var x: Int = first.x;
             var y: Int = first.y;
             var id: Int = first.id;
-            var sample: Int = (test(s, ({ var n5: Int = x1 - 1; var n6: Int = y - 1; var outside: Int = s.outsideVal; (n5 < 0 || n5 >= this.wid) ? outside : ((n6 < 0 || n6 >= this.hei) ? outside : this.grid[n6 * this.wid + n5]); })) ? 1 : 0)
-                | (test(s, ({ var n7: Int = y - 1; var outside: Int = s.outsideVal; (x1 < 0 || x1 >= this.wid) ? outside : ((n7 < 0 || n7 >= this.hei) ? outside : this.grid[n7 * this.wid + x1]); })) ? 1 : 0) << 1
-                | (test(s, ({ var outside: Int = s.outsideVal; (x1 < 0 || x1 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x1]); })) ? 1 : 0) << 2
-                | (test(s, ({ var n8: Int = x1 - 1; var outside: Int = s.outsideVal; (n8 < 0 || n8 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + n8]); })) ? 1 : 0) << 3;
+            var sample: Int = (test(s, ({ var n5: Int = x - 1; var n6: Int = y - 1; var outside: Int = s.outsideVal; (n5 < 0 || n5 >= this.wid) ? outside : ((n6 < 0 || n6 >= this.hei) ? outside : this.grid[n6 * this.wid + n5]); })) ? 1 : 0)
+                | (test(s, ({ var n7: Int = y - 1; var outside: Int = s.outsideVal; (x < 0 || x >= this.wid) ? outside : ((n7 < 0 || n7 >= this.hei) ? outside : this.grid[n7 * this.wid + x]); })) ? 1 : 0) << 1
+                | (test(s, ({ var outside: Int = s.outsideVal; (x < 0 || x >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x]); })) ? 1 : 0) << 2
+                | (test(s, ({ var n8: Int = x - 1; var outside: Int = s.outsideVal; (n8 < 0 || n8 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + n8]); })) ? 1 : 0) << 3;
             var points: Array<Vertex> = ([] : Array<Vertex>);
             var dir: Int = Parser.STEP_MATRIX[prevDir][sample];
             while (true) {
@@ -103,26 +103,26 @@ class Parser {
                     gc.push(id);
                 }
                 if (dir != prevDir) {
-                    points.push(new Vertex(x1, y, sample));
+                    points.push(new Vertex(x, y, sample));
                 }
                 switch (dir) {
                     case 0:
                         y--;
                     case 1:
-                        x1++;
+                        x++;
                     case 2:
                         y++;
                     case 3:
-                        x1--;
+                        x--;
                     default:
                         throw "error while stepping a polygon";
                 }
                 prevDir = dir;
-                id = x1 & 65535 | y << 16;
-                sample = (test(s, ({ var n9: Int = x1 - 1; var n10: Int = y - 1; var outside: Int = s.outsideVal; (n9 < 0 || n9 >= this.wid) ? outside : ((n10 < 0 || n10 >= this.hei) ? outside : this.grid[n10 * this.wid + n9]); })) ? 1 : 0)
-                    | (test(s, ({ var n11: Int = y - 1; var outside: Int = s.outsideVal; (x1 < 0 || x1 >= this.wid) ? outside : ((n11 < 0 || n11 >= this.hei) ? outside : this.grid[n11 * this.wid + x1]); })) ? 1 : 0) << 1
-                    | (test(s, ({ var outside: Int = s.outsideVal; (x1 < 0 || x1 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x1]); })) ? 1 : 0) << 2
-                    | (test(s, ({ var n12: Int = x1 - 1; var outside: Int = s.outsideVal; (n12 < 0 || n12 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + n12]); })) ? 1 : 0) << 3;
+                id = x & 65535 | y << 16;
+                sample = (test(s, ({ var n9: Int = x - 1; var n10: Int = y - 1; var outside: Int = s.outsideVal; (n9 < 0 || n9 >= this.wid) ? outside : ((n10 < 0 || n10 >= this.hei) ? outside : this.grid[n10 * this.wid + n9]); })) ? 1 : 0)
+                    | (test(s, ({ var n11: Int = y - 1; var outside: Int = s.outsideVal; (x < 0 || x >= this.wid) ? outside : ((n11 < 0 || n11 >= this.hei) ? outside : this.grid[n11 * this.wid + x]); })) ? 1 : 0) << 1
+                    | (test(s, ({ var outside: Int = s.outsideVal; (x < 0 || x >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x]); })) ? 1 : 0) << 2
+                    | (test(s, ({ var n12: Int = x - 1; var outside: Int = s.outsideVal; (n12 < 0 || n12 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + n12]); })) ? 1 : 0) << 3;
                 var stepMatrix: Array<Int> = Parser.STEP_MATRIX[dir];
                 dir = stepMatrix[sample];
                 if (id == first.id) {
@@ -224,13 +224,13 @@ class Parser {
         var flag2: Bool;
         var n2: Int;
         var valid: Bool;
-        var flag3: Bool;
+        var valid2: Bool;
         var segment3: Segment;
         var segment4: Segment;
         var sA3: Selector;
         var n3: Int;
         var n4: Int;
-        var flag4: Bool;
+        var valid3: Bool;
         var segment: Segment;
         var segment2: Segment;
         if (nrm == -1) {
@@ -246,16 +246,16 @@ class Parser {
             for (y in 0...this.hei + 1) {
                 var start: Int = -1;
                 for (x in 0...this.wid) {
-                                        flag4 = test(sA, ({ var n5: Int = y - 1; var outside: Int = sA.outsideVal; (x < 0 || x >= this.wid) ? outside : ((n5 < 0 || n5 >= this.hei) ? outside : this.grid[n5 * this.wid + x]); })) && test(sB, ({ var outside: Int = sB.outsideVal; (x < 0 || x >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x]); }));
-                    if (start < 0 && flag4) {
+                                        valid3 = test(sA, ({ var n5: Int = y - 1; var outside: Int = sA.outsideVal; (x < 0 || x >= this.wid) ? outside : ((n5 < 0 || n5 >= this.hei) ? outside : this.grid[n5 * this.wid + x]); })) && test(sB, ({ var outside: Int = sB.outsideVal; (x < 0 || x >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x]); }));
+                    if (start < 0 && valid3) {
                         start = x;
                     }
-                    if (start >= 0 && !flag4) {
+                    if (start >= 0 && !valid3) {
                         segment = new Segment(new Vertex(start, y, 0), new Vertex(x, y, 0));
                         segment.normal = nrm;
                         result.push(segment);
                     }
-                    if (!flag4) {
+                    if (!valid3) {
                         start = -1;
                     }
                 }
@@ -275,16 +275,16 @@ class Parser {
             for (x in 0...this.wid + 1) {
                 var start: Int = -1;
                 for (y in 0...this.hei) {
-                                        flag3 = test(sA, ({ var n6: Int = x - 1; var outside: Int = sA.outsideVal; (n6 < 0 || n6 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + n6]); })) && test(sB, ({ var outside: Int = sB.outsideVal; (x < 0 || x >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x]); }));
-                    if (start < 0 && flag3) {
+                                        valid2 = test(sA, ({ var n6: Int = x - 1; var outside: Int = sA.outsideVal; (n6 < 0 || n6 >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + n6]); })) && test(sB, ({ var outside: Int = sB.outsideVal; (x < 0 || x >= this.wid) ? outside : ((y < 0 || y >= this.hei) ? outside : this.grid[y * this.wid + x]); }));
+                    if (start < 0 && valid2) {
                         start = y;
                     }
-                    if (start >= 0 && !flag3) {
+                    if (start >= 0 && !valid2) {
                         segment3 = new Segment(new Vertex(x, start, 0), new Vertex(x, y, 0));
                         segment3.normal = nrm;
                         result.push(segment3);
                     }
-                    if (!flag3) {
+                    if (!valid2) {
                         start = -1;
                     }
                 }
@@ -552,9 +552,9 @@ class Parser {
                 }
                 y += dy;
             }
-            var height = dir == 0 ? from.a.y - (y + 1) : y - from.a.y;
-            if (height == 0) return null;
-            return new Rectangle(from.a.x, dir == 0 ? y + 1 : from.a.y, from.b.x - from.a.x, height);
+            var hei = dir == 0 ? from.a.y - (y + 1) : y - from.a.y;
+            if (hei == 0) return null;
+            return new Rectangle(from.a.x, dir == 0 ? y + 1 : from.a.y, from.b.x - from.a.x, hei);
         }
         var valid = true;
         var x = from.a.x;
@@ -664,19 +664,19 @@ class Parser {
             }
             x += dx;
         }
-        var width = dir == 3 ? from.a.x - (x + 1) : x - from.a.x;
-        if (width == 0) return null;
-        return new Rectangle(dir == 3 ? x + 1 : from.a.x, from.a.y, width, from.b.y - from.a.y);
+        var wid = dir == 3 ? from.a.x - (x + 1) : x - from.a.x;
+        if (wid == 0) return null;
+        return new Rectangle(dir == 3 ? x + 1 : from.a.x, from.a.y, wid, from.b.y - from.a.y);
     }
 
     public function scanRectangles(from: Segment, dir: Int, innerSel: Selector, sideSel: Selector): Array<Rectangle> {
         var parser = this;
-        var initial: Rectangle = this.scanRectangle(from, dir, innerSel, sideSel);
-        if (initial == null) {
+        var r: Rectangle = this.scanRectangle(from, dir, innerSel, sideSel);
+        if (r == null) {
             return null;
         }
         var result: Array<Rectangle> = new Array();
-        var rects: Array<Rectangle> = [initial];
+        var rects: Array<Rectangle> = [r];
         while (rects.length > 0) {
             var r = rects.shift();
             switch (dir) {

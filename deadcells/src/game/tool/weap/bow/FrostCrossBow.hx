@@ -113,13 +113,13 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (!super.canHit(e1, null)) {
+            var e: Entity = e.next();
+            if (!super.canHit(e, null)) {
                 continue;
             }
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
             atk.addTag(14);
-            atk.setTag(2, e1.affects[23].length > 0);
+            atk.setTag(2, e.affects[23].length > 0);
             atk.onHit = function(b: Entity, e: Entity) {
         var flag: Bool;
         var flag2: Bool;
@@ -159,7 +159,7 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
             }
         }
     };
-            tool.atk.AttackUtils.hit(atk, e1);
+            tool.atk.AttackUtils.hit(atk, e);
         }
         super.executeAffixes();
         this.affixesDone = false;
@@ -293,10 +293,10 @@ class FrostCrossBowOffHand extends tool.weap.dual.OffHandRanged {
         var value3: Float = startX - curPx;
         var dist: Float = (value3 < 0.0 ? -value3 : value3);
         dist /= 1.5;
-        var tailX: Float = curPx - this.owner.dir * dist;
+        var startX2: Float = curPx - this.owner.dir * dist;
         this.owner._level.fx.shoot(super.get_shootX(), this.get_shootY(), ang, cast(super.get_curSkillInf().fxProps.fxOuterColor, Int));
         this.owner._level.fx.railgunLine(startX, this.get_shootY(), curPx, this.get_shootY(), cast(super.get_curSkillInf().fxProps.fxInnerColor, Int), 1.0, 2.0, 0.3);
-        this.owner._level.fx.tailLineFree(tailX, this.get_shootY(), curPx, this.get_shootY(), 16777215, 1.0, 1.0, 0.5);
+        this.owner._level.fx.tailLineFree(startX2, this.get_shootY(), curPx, this.get_shootY(), 16777215, 1.0, 1.0, 0.5);
         if (!this.disableSounds) {
             super.playReleaseSfx(null, null);
         }

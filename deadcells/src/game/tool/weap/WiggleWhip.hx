@@ -188,8 +188,8 @@ class WiggleWhip extends tool.Cooldown.Weapon {
         if (this.range * this.range < r) {
             var currentAngle: Float = Math.atan2(this.chainHitPosY, this.chainHitPosX);
             var bounceAngle: Float = currentAngle;
-            var chainHitPosX: Float = Math.cos(currentAngle) * this.range;
-            var chainHitPosY: Float = Math.sin(currentAngle) * this.range;
+            var actualX: Float = Math.cos(currentAngle) * this.range;
+            var actualY: Float = Math.sin(currentAngle) * this.range;
             if (this.chainDx * this.chainDx + this.chainDy * this.chainDy >= this.limit) {
                 var incidenceAngle: Float;
                 incidenceAngle = Math.atan2(this.chainDy, this.chainDx);
@@ -199,9 +199,9 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                     bounceAngle = currentAngle - 3.0 * Math.PI / 4.0;
                 }
                 var diffX: Float;
-                diffX = chainHitPosX - this.chainHitPosX;
+                diffX = actualX - this.chainHitPosX;
                 var diffY: Float;
-                diffY = chainHitPosY - this.chainHitPosY;
+                diffY = actualY - this.chainHitPosY;
                 var tanAngle: Float;
                 tanAngle = Math.tan(currentAngle);
                 if (!((diffX < 0.0 ? -diffX : diffX) > (diffY < 0.0 ? -diffY : diffY)) && tanAngle != 0.0) {
@@ -227,15 +227,15 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 chainDx3 = this.chainDx;
                 rtBody.chainDy = chainDy3 + value3 * (chainDx3 < 0.0 ? -chainDx3 : chainDx3) * this.bouncePct;
             } else {
-                var value4: Float;
-                value4 = Math.cos(2.0 * currentAngle - ancientAngle) * oldR;
-                var value5: Float;
-                value5 = Math.sin(2.0 * currentAngle - ancientAngle) * oldR;
-                this.chainDx += (value4 - chainHitPosX) * this.bouncePct;
-                this.chainDy += (value5 - chainHitPosY) * this.bouncePct;
+                var p2x: Float;
+                p2x = Math.cos(2.0 * currentAngle - ancientAngle) * oldR;
+                var p2y: Float;
+                p2y = Math.sin(2.0 * currentAngle - ancientAngle) * oldR;
+                this.chainDx += (p2x - actualX) * this.bouncePct;
+                this.chainDy += (p2y - actualY) * this.bouncePct;
             }
-            this.chainHitPosX = chainHitPosX;
-            this.chainHitPosY = chainHitPosY;
+            this.chainHitPosX = actualX;
+            this.chainHitPosY = actualY;
         }
         this.chainDx *= this.frict;
         this.chainDy *= this.frict;
@@ -297,10 +297,10 @@ class WiggleWhip extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }
@@ -410,20 +410,20 @@ class WiggleWhip extends tool.Cooldown.Weapon {
                 }
             }
         }
-        for (e1 in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
             var touch2: Bool;
-            touch2 = this.tryToHit(e1).touch;
+            touch2 = this.tryToHit(e).touch;
             if (touch2) {
-                if (!e1.noCounterBullet && !e1.noParry && this.item.hasAffix("CounterBullet")) {
-                    super.areaCounterBullet(e1);
+                if (!e.noCounterBullet && !e.noParry && this.item.hasAffix("CounterBullet")) {
+                    super.areaCounterBullet(e);
                 } else {
-                    e1.block(true);
+                    e.block(true);
                 }
             }
         }
-        for (e2 in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
-            if (this.tryToHit(e2).touch) {
-                e2.block(this.owner);
+        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
+            if (this.tryToHit(e).touch) {
+                e.block(this.owner);
             }
         }
         if (applyInfluence && !this.isPlayingWiggleSound) {

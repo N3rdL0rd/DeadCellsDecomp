@@ -172,10 +172,10 @@ class Tick extends en.Mob {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
-                e1.setAffectS(8, 0.35);
-                e1.bumpAwayFrom(this, 1.6, null);
+                var e2: Entity;
+                e2 = e.next();
+                e2.setAffectS(8, 0.35);
+                e2.bumpAwayFrom(this, 1.6, null);
             }
         }
     }
@@ -216,18 +216,18 @@ class Tick extends en.Mob {
         this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxTick, fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk.getCastSpeed());
         return;
     };
-        atk.dynOnTouchEntity = (this_) -> {
-        if (tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_).hitResult != HitResult.Miss) {
+        atk.dynOnTouchEntity = (e) -> {
+        if (tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e).hitResult != HitResult.Miss) {
             if (inf.props.bump != null) {
                 if (cast(inf.props.bump, Float) > 0.0) {
-                    this_.bump(((this_ == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (this_.cx + this_.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float) : Float), -0.1 * cast(inf.props.bump, Float), null);
+                    e.bump(((e == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float) : Float), -0.1 * cast(inf.props.bump, Float), null);
                 }
             }
         }
         return;
     };
         if (followUp) {
-            atk.dynOnExecute = (this_) -> {
+            atk.dynOnExecute = (e) -> {
         var str: String = "followUp_" + id;
         var oldSkill: OldSkill = this.getOldSkill(str);
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {

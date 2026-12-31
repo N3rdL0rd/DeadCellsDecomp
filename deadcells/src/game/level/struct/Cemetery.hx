@@ -10,8 +10,8 @@ import libs.Rand;
 import steam.Api;
 
 class Cemetery extends level.LevelStruct {
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -19,23 +19,23 @@ class Cemetery extends level.LevelStruct {
         var addFlag3: RoomNode = super.createNode(null, "CemBigCrypt", null, "bigCrypt").addFlag(RoomFlag.Outside);
         addFlag3.set_parent(addFlag2);
         super.createNode(null, "CemEnd", null, "end").addFlag(RoomFlag.Outside).set_parent(addFlag3);
-        var n1: RoomNode = super.createNode("Combat", null, 41, null).addFlag(RoomFlag.Outside);
+        var n: RoomNode = super.createNode("Combat", null, 41, null).addFlag(RoomFlag.Outside);
         var rng2: Rand = this.rng;
         var seed: Float = (rng2.seed * 16807.0) % 2147483647.0;
         rng2.seed = seed;
         if (((Std.int(seed) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
-            n1.addBefore(null, "end");
+            n.addBefore(null, "end");
         } else {
-            n1.addAfter(null, "start");
+            n.addAfter(null, "start");
         }
-        n1 = super.createNode("Combat", null, 42, null).addFlag(RoomFlag.Outside);
+        n = super.createNode("Combat", null, 42, null).addFlag(RoomFlag.Outside);
         var rng3: Rand = this.rng;
         var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
         rng3.seed = seed2;
         if (((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < 0.5) {
-            n1.addBefore(null, "end");
+            n.addBefore(null, "end");
         } else {
-            n1.addAfter(null, "start");
+            n.addAfter(null, "start");
         }
         var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item in this.all) {
@@ -45,8 +45,8 @@ class Cemetery extends level.LevelStruct {
         }
         var allCrypts: Array<RoomNode> = roomNodes;
         var c: RoomNode = this.rng.arraySplice(cast allCrypts);
-        n1 = super.createNode(null, "CemBigCryptKey", null, null);
-        this.addCryptContent(c, 2, n1, ZDoorContentClue.CKey);
+        n = super.createNode(null, "CemBigCryptKey", null, null);
+        this.addCryptContent(c, 2, n, ZDoorContentClue.CKey);
         var nativeArray: hl.NativeArray<{ var c: ZDoorContentClue; var n: RoomNode; }> = new hl.NativeArray<{ var c: ZDoorContentClue; var n: RoomNode; }>(1);
         nativeArray[0] = cast { n: super.createNode("Treasure", null, null, null), c: ZDoorContentClue.CTreasure };
         var contents: Array<{ var c: ZDoorContentClue; var n: RoomNode; }> = cast hl.types.ArrayObj.alloc(nativeArray);
@@ -55,11 +55,11 @@ class Cemetery extends level.LevelStruct {
                 break;
             }
             var crypt: RoomNode = this.rng.arraySplice(cast allCrypts);
-            var c1: { var c: ZDoorContentClue; var n: RoomNode; } = this.rng.arraySplice(cast contents);
+            var c: { var c: ZDoorContentClue; var n: RoomNode; } = this.rng.arraySplice(cast contents);
             var rng5: Rand = this.rng;
             var seed3: Float = (rng5.seed * 16807.0) % 2147483647.0;
             rng5.seed = seed3;
-            this.addCryptContent(crypt, ((Std.int(seed3) & 1073741823) : Int) % 2, c1.n, c1.c);
+            this.addCryptContent(crypt, ((Std.int(seed3) & 1073741823) : Int) % 2, c.n, c.c);
         }
         while (allCrypts.length > 0) {
             c = this.rng.arraySplice(cast allCrypts);
@@ -294,27 +294,27 @@ class Cemetery extends level.LevelStruct {
 
     public override function addTeleports(): Void {
         var nodes: Array<RoomNode> = [];
-        for (n_it in this.all) {
-            if (!n_it.isInZBranch()) {
-                nodes.push(n_it);
+        for (n2 in this.all) {
+            if (!n2.isInZBranch()) {
+                nodes.push(n2);
             }
         }
         nodes.sort((a, b) -> Reflect.compare(a.spawnDistance, b.spawnDistance));
         var n: RoomNode = null;
-        for (n_it in nodes) {
-            n = n_it;
+        for (n2 in nodes) {
+            n = n2;
             if (n.flags & 8 == 0 && n.rType == "Corridor" && n.calcTypeDistance("Teleport", false) > 1) {
                 n.rType = "Teleport";
             }
         }
-        for (n_it in nodes) {
-            n = n_it;
+        for (n2 in nodes) {
+            n = n2;
             if (n.flags & 8 == 0 && n.children.length == 0 && n.calcTypeDistance("Teleport", false) > 1) {
                 super.createTeleportAfter(n, null);
             }
         }
-        for (n_it in nodes) {
-            n = n_it;
+        for (n2 in nodes) {
+            n = n2;
             if (n.flags & 8 == 0 && n.spawnDistance > 1 && n.parent != null && n.calcTypeDistance("Teleport", true) > 3) {
                 super.createNode("Teleport", null, null, null).addBefore(n, null);
             }
@@ -322,8 +322,8 @@ class Cemetery extends level.LevelStruct {
         super.createNode("Teleport", null, 40, null).addFlag(RoomFlag.Outside).addAfter(super.getId("start"), null);
         super.createNode("Teleport", null, 40, null).addFlag(RoomFlag.Outside).addBefore(super.getId("end"), null);
         super.createNode("Teleport", null, 40, null).addFlag(RoomFlag.Outside).addBefore(super.getId("bigCrypt"), null);
-        for (n_it in nodes) {
-            n = n_it;
+        for (n2 in nodes) {
+            n = n2;
             if (n.flags & 8 != 0 && n.parent != null && n.calcTypeDistance("Teleport", true) > 2) {
                 super.createNode("Teleport", null, 40, null).addFlag(RoomFlag.Outside).addBefore(n, null);
             }

@@ -298,15 +298,15 @@ class ClusterGrenader extends en.Mob {
         }
         return false;
     };
-        var rtCellX = list2;
-        var rtCellY = list;
+        var tPoint_cx = list2;
+        var tPoint_cy = list;
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         tLocked = false;
         var aTargetCy: Int = this.aTarget.cy;
-        var rtCellX6: Array<Int> = rtCellX;
+        var rtCellX6: Array<Int> = tPoint_cx;
         rtCellX6[0] = this.aTarget.cx;
-        var rtCellY3: Array<Int> = rtCellY;
+        var rtCellY3: Array<Int> = tPoint_cy;
         rtCellY3[0] = aTargetCy;
         atk.playChargeSfx(null, null);
         return;
@@ -315,15 +315,15 @@ class ClusterGrenader extends en.Mob {
             var tLocked2: Bool = tLocked;
             if (!tLocked2 && atk.getTouchingAreaFor(this.aTarget) != null) {
                 var aTargetCy: Int = this.aTarget.cy;
-                var rtCellX2: Array<Int> = rtCellX;
+                var rtCellX2: Array<Int> = tPoint_cx;
                 rtCellX2[0] = this.aTarget.cx;
-                var rtCellY2: Array<Int> = rtCellY;
+                var rtCellY2: Array<Int> = tPoint_cy;
                 rtCellY2[0] = aTargetCy;
             }
         };
         atk.dynOnAnnounce = () -> {
         tLocked = true;
-        var dir: Int = (((rtCellX[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
+        var dir: Int = (((tPoint_cx[0] + 0.5) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) >= 0 ? 1 : -1);
         if (this.onDirChange != null && this.dir != dir) {
             this.onDirChange(dir);
         }
@@ -345,37 +345,37 @@ class ClusterGrenader extends en.Mob {
         var cx4: Null<Float> = (this.cx : Float);
         var cy3: Null<Float> = (this.cy : Float);
         if (rtOrigin != null) {
-            var rtCellX3: Float = rtCellX[0];
-            var rtCellY4: Float = rtCellY[0];
+            var rtCellX3: Float = tPoint_cx[0];
+            var rtCellY4: Float = tPoint_cy[0];
             var cx5: Float = rtOrigin.cx;
             var cy4: Float = rtOrigin.cy;
             value11 = Math.sqrt((rtCellX3 - cx5) * (rtCellX3 - cx5) + (rtCellY4 - cy4) * (rtCellY4 - cy4));
         } else {
-            var rtCellX4: Float = rtCellX[0];
-            var rtCellY5: Float = rtCellY[0];
+            var rtCellX4: Float = tPoint_cx[0];
+            var rtCellY5: Float = tPoint_cy[0];
             var cx4_2: Float = cast(cx4, Float);
             var cy3_2: Float = cast(cy3, Float);
             value11 = Math.sqrt((rtCellX4 - cx4_2) * (rtCellX4 - cx4_2) + (rtCellY5 - cy3_2) * (rtCellY5 - cy3_2));
         }
         if (value11 <= 2.0) {
-            a = Math.atan2(rtCellY[0] - this.cy, rtCellX[0] - this.cx);
+            a = Math.atan2(tPoint_cy[0] - this.cy, tPoint_cx[0] - this.cx);
             var value2: Float = this.cx + Math.cos(a) * 3.0;
             var n: Int = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
             var value3: Float = this.cy + Math.sin(a) * 3.0;
             var n2: Int = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
-            var rtCellX5: Array<Int> = rtCellX;
+            var rtCellX5: Array<Int> = tPoint_cx;
             rtCellX5[0] = n;
-            var rtCellY6: Array<Int> = rtCellY;
+            var rtCellY6: Array<Int> = tPoint_cy;
             rtCellY6[0] = n2;
         }
         var canonAng: Float = (this.dir == 1 ? -1.0 : -2.14);
-        a = Math.atan2((rtCellY[0] + 0.5) * 24.0 - this.get_shootY(), (rtCellX[0] + 0.5) * 24.0 - this.get_shootX());
-        var value5: Float = a;
-        while (value5 < -3.141592653589793) {
-            value5 += 6.283185307179586;
+        a = Math.atan2((tPoint_cy[0] + 0.5) * 24.0 - this.get_shootY(), (tPoint_cx[0] + 0.5) * 24.0 - this.get_shootX());
+        var a2: Float = a;
+        while (a2 < -3.141592653589793) {
+            a2 += 6.283185307179586;
         }
-        while (value5 > 3.141592653589793) {
-            value5 -= 6.283185307179586;
+        while (a2 > 3.141592653589793) {
+            a2 -= 6.283185307179586;
         }
         var canonAng2: Float = canonAng;
         while (canonAng2 < -3.141592653589793) {
@@ -384,7 +384,7 @@ class ClusterGrenader extends en.Mob {
         while (canonAng2 > 3.141592653589793) {
             canonAng2 -= 6.283185307179586;
         }
-        var value6: Float = value5 - canonAng2;
+        var value6: Float = a2 - canonAng2;
         while (value6 < -3.141592653589793) {
             value6 += 6.283185307179586;
         }
@@ -399,7 +399,7 @@ class ClusterGrenader extends en.Mob {
         var gSpr: HSprite = g.spr;
                 gSpr.set(null, "cannonball");
         g.cd._setF(369098752, 99999.0 * g.cd.baseFps, false);
-        g.throwUsingFakePhysics(rtCellX[0], rtCellY[0]);
+        g.throwUsingFakePhysics(tPoint_cx[0], tPoint_cy[0]);
         g.onFixedUpdate = () -> {
         var levelMap5: LevelMap;
         var levelMap6: LevelMap;
@@ -499,18 +499,18 @@ class ClusterGrenader extends en.Mob {
         var propsCount: Null<Int> = cInf.props.count;
         while (rtIndex < cast(propsCount, Int)) {
             var i = rtIndex++;
-            var g_ = new en.gr.EnemyGrenadeSub(g);
-            g_.init();
-            g_.parent = this;
+            var g = new en.gr.EnemyGrenadeSub(g);
+            g.init();
+            g.parent = this;
             propsTriggerDelay = cInf.props.triggerDelay;
             rtCellY3 = 0.15 + Math.random() * 0.1;
-            gCd = g_.cd;
+            gCd = g.cd;
             value7 = cast(propsTriggerDelay, Float) + i * rtCellY3;
-            gCd._setF(369098752, value7 * g_.cd.baseFps, false);
+            gCd._setF(369098752, value7 * g.cd.baseFps, false);
             value9 = 0.1 + Math.random() * 0.04999999999999999;
             value10 = 0.3 + Math.random() * 0.10000000000000003;
-            g_.throwFree((i % 2 == 0 ? -1 : 1) * (i + 1) * value9, -value10);
-            g_.onTrigger = () -> this.explosion(cInf, g_, 0.33);
+            g.throwFree((i % 2 == 0 ? -1 : 1) * (i + 1) * value9, -value10);
+            g.onTrigger = () -> this.explosion(cInf, g, 0.33);
         }
         return;
         };
@@ -526,10 +526,10 @@ class ClusterGrenader extends en.Mob {
         }
         return false;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
-        var s: OldSkill = super.createOldSkill(inf1.id, null);
-        s.setTimers(inf1.charge, inf1.coolDown, null);
-        s.useSoundsFromMob(inf1);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("dodge");
+        var s: OldSkill = super.createOldSkill(inf2.id, null);
+        s.setTimers(inf2.charge, inf2.coolDown, null);
+        s.useSoundsFromMob(inf2);
         s.dynOnChargeStart = () -> {};
         s.dynOnExecute = (inf) -> {
         var value4: Int;
@@ -537,7 +537,7 @@ class ClusterGrenader extends en.Mob {
         s.playReleaseSfx(null, null);
         var mvWalk: tool.mv.MobWalk = this.get_mvWalk();
         var aTarget: Entity = this.aTarget;
-        mvWalk.hJump(cast(inf1.props.distance, Float) * -(aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)), 0.75, 1.5, false);
+        mvWalk.hJump(cast(inf2.props.distance, Float) * -(aTarget == null ? this.dir : ((this.cx + this.xr) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1)), 0.75, 1.5, false);
         this.cd._setF(562036736, 2.0 * this.cd.baseFps, false);
         this._level.fx.landSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null);
         return;
@@ -608,12 +608,12 @@ class ClusterGrenader extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var flag: Bool;
-            if (e1.canBeHitBy(g)) {
+            if (e2.canBeHitBy(g)) {
                 var value: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
@@ -621,9 +621,9 @@ class ClusterGrenader extends en.Mob {
                     var value3: Float;
                     value3 = (g.cy + g.yr) * 24.0 - g.hei * 0.5;
                     var value4: Float;
-                    value4 = (e1.cx + e1.xr) * 24.0;
+                    value4 = (e2.cx + e2.xr) * 24.0;
                     var value5: Float;
-                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
                 }
                 flag = value <= r;
@@ -634,10 +634,10 @@ class ClusterGrenader extends en.Mob {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                 a.addTag(9);
                 a.carrier = g;
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e2);
                 if (a.isSuccess()) {
-                    var dir: Int = (e1 == null ? g.dir : ((e1.cx + e1.xr) * 24.0 < (g.cx + g.xr) * 24.0 ? -1 : 1));
-                    e1.bump(dir * 0.3, -0.2, null);
+                    var dir: Int = (e2 == null ? g.dir : ((e2.cx + e2.xr) * 24.0 < (g.cx + g.xr) * 24.0 ? -1 : 1));
+                    e2.bump(dir * 0.3, -0.2, null);
                 }
             }
         }

@@ -774,15 +774,15 @@ class AmazonTactic extends en.mob.AmazonBase {
             this.acrossBossRoomAirShootForced = false;
             this.acrossBossRoomAirShootForcedFromTp = false;
         };
-        atk.dynOnCharging = (this_) -> {
+        atk.dynOnCharging = (r) -> {
             var hero2: Bool;
             var flag2: Float;
             var get2: tool.Cooldown.ToolCdInst;
             var cdInst: tool.Cooldown.ToolCdInst;
-            if (this_ > 0.3) {
+            if (r > 0.3) {
                 this.spr.get_anim().play(inf.execAnim, null, null);
             }
-            if (this_ >= 0.4 && !this.cd._hasSetF(-1740636160, this.cd.baseFps,false)) {
+            if (r >= 0.4 && !this.cd._hasSetF(-1740636160, this.cd.baseFps,false)) {
                 var this10: en.mob.AmazonTactic = this;
                 var o: tool.OnionSkin = tool.OnionSkin.fromEntity(this10, null, 16776960, cast 1, inf.charge*0.8, false);
                 var x2: Float = (this.teleportTo.cx + 0.5) * 24.0;
@@ -793,7 +793,7 @@ class AmazonTactic extends en.mob.AmazonBase {
                     this._level.fx.dust_effect((this.teleportTo.cx + 0.5) * 24.0, (this.teleportTo.cy + 1) * 24 - 15.0, 1.0, 12299659);
                 }
             }
-            this._level.fx.chargeCaster(this, this_, 15286550);
+            this._level.fx.chargeCaster(this, r, 15286550);
             return;
         };
         atk.dynOnChargeComplete = function(): Void {
@@ -839,11 +839,11 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             if(this.inSecondBossFight||this.inThirdBossFight)this.cd._unsetK(1061158912);
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        var shootChargeTriggerDelay: Float = (this.bossRushModifiers.modifiersEnabled && this.tacticBossRushModifiers.shootChargeTriggerDelay > 0.0 ? this.tacticBossRushModifiers.shootChargeTriggerDelay : cast(inf1.props.triggerDelay, Float));
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("shoot");
+        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
+        var shootChargeTriggerDelay: Float = (this.bossRushModifiers.modifiersEnabled && this.tacticBossRushModifiers.shootChargeTriggerDelay > 0.0 ? this.tacticBossRushModifiers.shootChargeTriggerDelay : cast(inf4.props.triggerDelay, Float));
         this.targetedShootMaxRow = Std.int(shootChargeTriggerDelay);
-        atk1.addFrontRect(cast(inf1.props.range, Int), 3.0, null, null, null);
+        atk1.addFrontRect(cast(inf4.props.range, Int), 3.0, null, null, null);
         var targetedShootArrowFxStarted: Bool = false;
         var killTargetedShootFx: (Void -> Void) = function() {
             if (this.amazonTargetedShootArrowFx != null) {
@@ -877,10 +877,10 @@ class AmazonTactic extends en.mob.AmazonBase {
             this.dirOnShootChargeStart = this.dir;
             atk1.playChargeSfx(null, null);
             this.airShoot = false;
-            this.spr.get_anim().play(inf1.chargeAnim, null, null).onEnd(this.holdBeforeShot);
+            this.spr.get_anim().play(inf4.chargeAnim, null, null).onEnd(this.holdBeforeShot);
             var anim: AnimManager = this.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
-                anim.stack[anim.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+                anim.stack[anim.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
             }
             this.lookAt(this.aTarget);
             this.curTargetedShootX = this.get_shootStartX();
@@ -923,7 +923,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             var fx5: Fx = this._level.fx;
             var shootX: Float = this.get_shootX();
             var shootY: Float = this.get_shootY();
-            this.shootStarsFx = fx5.chargeStarFree(shootX, shootY, inf1.charge, 11836390);
+            this.shootStarsFx = fx5.chargeStarFree(shootX, shootY, inf4.charge, 11836390);
             this.isChargingTargetedShoot = true;
             var this6: en.mob.AmazonTactic = this;
             this6.targetedShootRowCounter++;
@@ -1006,22 +1006,22 @@ class AmazonTactic extends en.mob.AmazonBase {
             var dir2: Int;
             var cdInst: tool.Cooldown.ToolCdInst;
             var hero: en.Hero = this._level.game.hero;
-            this.spr.get_anim().play(inf1.execAnim, null, null);
+            this.spr.get_anim().play(inf4.execAnim, null, null);
             var anim: AnimManager = this.spr.get_anim();
             if (!anim.destroyed && anim.stack.length > 0) {
-                anim.stack[anim.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+                anim.stack[anim.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
             }
             atk1.playReleaseSfx(null, null);
             this.startHolding = false;
-            if (inf1.fxId != null) {
-                var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, inf1.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, true, 90, 1.0, atk1.getCastSpeed());
+            if (inf4.fxId != null) {
+                var p: HParticle = this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxServante, inf4.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, false, true, 90, 1.0, atk1.getCastSpeed());
                 this._level.fx.attachToEntity(p, this, null, null);
             }
             var ang: Float = this.curTargetedShootAngle;
             this._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, 16711680);
             var shootStartX: Float = this.get_shootStartX();
             var shootStartY: Float = this.get_shootStartY();
-            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf4.power, null);
             a.addTag(14);
             a.addTag(19);
             var arBarrel: Array<en.inter.ExplosiveBarrel> = cast pr.Level.inlineL41(this._level.entitiesByClass, 51275);
@@ -1120,7 +1120,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             }
             return;
         };
-        atk1.dynOnInterrupt = (this_) -> {
+        atk1.dynOnInterrupt = (r) -> {
             this.isChargingTargetedShoot = false;
             killTargetedShootFx();
             return;
@@ -1621,20 +1621,20 @@ class AmazonTactic extends en.mob.AmazonBase {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var value: Float;
-            value = (e1.cx + e1.xr) * 24.0;
+            value = (e.cx + e.xr) * 24.0;
             var value2: Float;
-            value2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-            var cd: tool.Cooldown = e1.cd;
-            var cd2: tool.Cooldown = e1.cd;
+            value2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            var cd: tool.Cooldown = e.cd;
+            var cd2: tool.Cooldown = e.cd;
             var flag: Bool;
             flag = (value - x) * (value - x) + (value2 - y) * (value2 - y) <= 2304.0;
             if (flag && !cd._hasSetF(-1736441856, cast(super.getOldSkillInfos("topDownShoot").props.triggerDelay, Float) * cd2.baseFps, false)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("topDownShoot").power, null);
                 a.addTag(7);
                 a.addTag(14);
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e);
             }
         }
     }
@@ -2307,8 +2307,8 @@ class AmazonTactic extends en.mob.AmazonBase {
         var checkHeroDistUpToSpot: Array<Float> = (untyped [0.0]);
         var checkSpotHasHeroOnTrajectory: Bool = true;
         var checkLine: { var angle: Float; var centerX: Float; var centerY: Float; } = null;
-        var isInIdealRange: ((Float) -> Bool) = function(rtLiftedArg: Float): Bool {
-            return rtLiftedArg >= minPreferredDistance && rtLiftedArg <= maxPreferredDistance;
+        var isInIdealRange: ((Float) -> Bool) = function(distance: Float): Bool {
+            return distance >= minPreferredDistance && distance <= maxPreferredDistance;
         };
         for (i in 0...(this.spawnSpots.length)) {
             var checkSpot: tool.CPoint;
@@ -2442,15 +2442,15 @@ class AmazonTactic extends en.mob.AmazonBase {
         }
         var skillRange: Null<Int> = super.getOldSkillInfos("shoot").props.range;
         var heroSafeDistanceOffset: Int = 192;
-        var checkHeroSafeDist: ((Entity, Float, Bool) -> Bool) = function(rtLiftedArg: Entity, entity: Float, distSelfToEntity: Bool): Bool {
-            if (entity < distSelfToHero) {
+        var checkHeroSafeDist: ((Entity, Float, Bool) -> Bool) = function(entity2: Entity, distSelfToEntity2: Float, isHighZone: Bool): Bool {
+            if (distSelfToEntity2 < distSelfToHero) {
                 return true;
             }
-            var distOffset: Float = entity - distSelfToHero;
+            var distOffset: Float = distSelfToEntity2 - distSelfToHero;
             return distOffset < heroSafeDistanceOffset;
         };
-        var getEntityZone: ((Entity, Int, Int, Int) -> Int) = function(entity: Entity, lowY: Int, middleY: Int, highY: Int): Int {
-        var verticalDistToHero: Int = entity.cy - this._level.game.hero.cy;
+        var getEntityZone: ((Entity, Int, Int, Int) -> Int) = function(distSelfToEntity2: Entity, lowY: Int, middleY: Int, highY: Int): Int {
+        var verticalDistToHero: Int = distSelfToEntity2.cy - this._level.game.hero.cy;
         if (verticalDistToHero < highY) {
             return -2;
         }
@@ -2460,7 +2460,7 @@ class AmazonTactic extends en.mob.AmazonBase {
         return (verticalDistToHero >= middleY && lowY >= verticalDistToHero ? 0 : 1);
     };
         var isFarEnough: ((Float, ?Float) -> Bool) = (distSelfToEntity, safeDist = 60.0) -> distSelfToEntity >= safeDist;
-        var isAtAttackRange: ((Float, Bool) -> Bool) = (this_, distSelfToEntity) -> this_ <= (cast(skillRange, Int) : Int) * 24 * (distSelfToEntity ? 1.5 : 1.0) * (this.insideRoom() ? 1.5 : 1.0);
+        var isAtAttackRange: ((Float, Bool) -> Bool) = (distSelfToEntity, isHighZone) -> distSelfToEntity <= (cast(skillRange, Int) : Int) * 24 * (isHighZone ? 1.5 : 1.0) * (this.insideRoom() ? 1.5 : 1.0);
         var roomAt: Room;
         if (this._level == null) {
             roomAt = null;

@@ -48,7 +48,7 @@ class TentacleWhip extends tool.Cooldown.Weapon {
         return (super.isReady() ? !castingTentacle : false);
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         if (!this.disableSounds && !this.customSoundManagement) {
             super.playReleaseSfx(null, null);
         }
@@ -115,15 +115,15 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if ((!Std.is(e1, en.Mob) && e1.canBeHitBy(this.owner) && this.owner.isOpponent(e1)) && (e1.affects[3].length <= 0)) {
-                var cdInst: Float = e1.cx - this.owner.cx;
+            var e: Entity = e.next();
+            if ((!Std.is(e, en.Mob) && e.canBeHitBy(this.owner) && this.owner.isOpponent(e)) && (e.affects[3].length <= 0)) {
+                var cdInst: Float = e.cx - this.owner.cx;
                 flag = (cdInst < 0.0 ? -cdInst : cdInst) < 15.0;
             } else {
                 flag = false;
             }
             if (flag) {
-                var value2: Float = e1.cy - this.owner.cy;
+                var value2: Float = e.cy - this.owner.cy;
                 flag2 = (value2 < 0.0 ? -value2 : value2) < 5.0;
             } else {
                 flag2 = false;
@@ -132,13 +132,13 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 var arg0Chain: tool.HookChain = this.chain;
                 var value3: Float = arg0Chain.owner.get_shootX() + arg0Chain.dir * arg0Chain.maxChainLength * arg0Chain.ratio;
                 var shootY: Float = this.chain.owner.get_shootY();
-                var value4: Float = (e1.cx + e1.xr) * 24.0;
-                var value: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                if (!(Math.sqrt((value4 - value3) * (value4 - value3) + (value - shootY) * (value - shootY)) <= e1.radius + this.chain.hookRadius)) {
+                var value4: Float = (e.cx + e.xr) * 24.0;
+                var value: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+                if (!(Math.sqrt((value4 - value3) * (value4 - value3) + (value - shootY) * (value - shootY)) <= e.radius + this.chain.hookRadius)) {
                     var arg0Chain2: tool.HookChain = this.chain;
-                    var value5: Float = (e1.cx + e1.xr) * 24.0 - (arg0Chain2.owner.get_shootX() + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
-                    var value6: Float = (e1.cx + e1.xr) * 24.0 - this.lastGrapX;
-                    flag3 = (value5 > 0.0 ? 1 : (value5 < 0.0 ? -1 : 0)) != (value6 > 0.0 ? 1 : (value6 < 0.0 ? -1 : 0)) && this.chain.owner.get_shootY() >= (e1.cy + e1.yr) * 24.0 - e1.hei && this.chain.owner.get_shootY() <= (e1.cy + e1.yr) * 24.0;
+                    var value5: Float = (e.cx + e.xr) * 24.0 - (arg0Chain2.owner.get_shootX() + arg0Chain2.dir * arg0Chain2.maxChainLength * arg0Chain2.ratio);
+                    var value6: Float = (e.cx + e.xr) * 24.0 - this.lastGrapX;
+                    flag3 = (value5 > 0.0 ? 1 : (value5 < 0.0 ? -1 : 0)) != (value6 > 0.0 ? 1 : (value6 < 0.0 ? -1 : 0)) && this.chain.owner.get_shootY() >= (e.cy + e.yr) * 24.0 - e.hei && this.chain.owner.get_shootY() <= (e.cy + e.yr) * 24.0;
                 } else {
                     flag3 = true;
                 }
@@ -146,13 +146,13 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 flag3 = false;
             }
             if (flag3) {
-                tool.atk.AttackUtils.hit(tool.atk.AttackUtils.createFromHeroWeapon(this, null), e1);
+                tool.atk.AttackUtils.hit(tool.atk.AttackUtils.createFromHeroWeapon(this, null), e);
             }
         }
         var arg0Chain3: tool.HookChain = this.chain;
         this.lastGrapX = arg0Chain3.owner.get_shootX() + arg0Chain3.dir * arg0Chain3.maxChainLength * arg0Chain3.ratio;
     };
-        this.chain.onHook = function(entity: Entity): Void {
+        this.chain.onHook = function(e: Entity): Void {
             if (this.chain == null) {
                 return;
             }
@@ -164,19 +164,19 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             }
             setPlayRatio.onEnd(() -> this.spr.set_visible(false));
             this.playHitSfx(null, null, (null : Null<Bool>), null, null);
-            if (Std.is(entity, en.Mob)) {
+            if (Std.is(e, en.Mob)) {
                 var owner3: en.Hero = this.owner;
                 var value7: Float;
                 var value8: Float;
-                if (entity == null) {
+                if (e == null) {
                     value7 = 99999.0;
                 } else {
                     var value9: Float;
-                    if (entity == null) {
+                    if (e == null) {
                         value9 = 99999.0;
                     } else {
-                        var value10: Float = owner3.cx + owner3.xr - (entity.cx + entity.xr);
-                        value8 = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (entity.cy + entity.yr - 0.020833333333333332 * entity.hei);
+                        var value10: Float = owner3.cx + owner3.xr - (e.cx + e.xr);
+                        value8 = owner3.cy + owner3.yr - 0.020833333333333332 * owner3.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                         value9 = value10 * value10 + value8 * value8;
                     }
                     value7 = Math.sqrt(value9);
@@ -196,9 +196,9 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                     var flag6: Bool;
                     flag6 = (owner4._level != null) && ((owner4._level == null ? null : owner4._level.map) != null) && ((owner4._level == null ? null : owner4._level.map).hasColl(owner4.cx, owner4.cy + 1) && owner4.yr >= (owner4._level == null ? null : owner4._level.map).getGroundYr(owner4.cx, owner4.cy, owner4.xr, owner4.yr) && owner4.dy == 0.0 || !owner4.ignoreSlopes && Math.abs(owner4.dy) < 0.1 && ({ var levelMap2: LevelMap = (owner4._level == null ? null : owner4._level.map); var cx2: Int = owner4.cx; var cy2: Int = owner4.cy; cx2 >= 0 && cx2 < levelMap2.wid && cy2 >= 0 && cy2 < levelMap2.hei && levelMap2.collisions[cx2 + cy2 * levelMap2.wid] & 512 != 0; }));
                     if (!flag6) {
-                        this.owner.setPosCase(this.owner.cx, entity.cy, this.owner.xr, 0.9);
+                        this.owner.setPosCase(this.owner.cx, e.cy, this.owner.xr, 0.9);
                     }
-                    this.pullOwnerTo(entity.cx - this.owner.dir, true);
+                    this.pullOwnerTo(e.cx - this.owner.dir, true);
                 }
             } else {
                 this.anticipateNext = false;
@@ -294,10 +294,10 @@ class TentacleWhip extends tool.Cooldown.Weapon {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
-                if (super.canHit(e1, null)) {
-                    this.hitFromWeapon(e1);
+                var e2: Entity;
+                e2 = e.next();
+                if (super.canHit(e2, null)) {
+                    this.hitFromWeapon(e2);
                     anyHit = true;
                 }
             }
@@ -999,15 +999,15 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (canHit(e1) && !e1.cd._hasSetF(1457520640, cast(inf.props.duration, Float) * e1.cd.baseFps, false)) {
+            var e: Entity = e.next();
+            if (canHit(e) && !e.cd._hasSetF(1457520640, cast(inf.props.duration, Float) * e.cd.baseFps, false)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 atk.addTag(7);
                 atk.addTag(2);
-                tool.atk.AttackUtils.hit(atk, e1);
+                tool.atk.AttackUtils.hit(atk, e);
                 if (atk.isSuccess()) {
-                    if (e1.life > 0 && !e1.destroyed) {
-                        e1.bump(this.owner.dir * cast(inf.props.bump, Float), 0.0, null);
+                    if (e.life > 0 && !e.destroyed) {
+                        e.bump(this.owner.dir * cast(inf.props.bump, Float), 0.0, null);
                     } else {
                         var owner3: en.Hero = this.owner;
                         var value17: Float = this.owner.dir * cast(inf.props.bump, Float);
@@ -1049,14 +1049,14 @@ class TentacleWhip extends tool.Cooldown.Weapon {
             this.initSprite(get2, null, 0.5, 0.5, dpRoomFrontHero, true, null, ImageExtender.toNormalMap((cast loader.loadCache("atlas/TentacleWhip0_n.png", hxd.res.Image) : hxd.res.Image)));
             this.sprLevel = this.owner._level;
         }
-        var otherPlaying1: Bool = false;
+        var otherPlaying: Bool = false;
         for (weapon in this.owner.weaponsManager.mainWeapons) {
             var otherPlaying: Bool;
             otherPlaying = weapon != null && weapon != this && weapon.get_curSkill().chargeF > 0.0;
         }
         if (this.spr.visible) {
             var flag: Bool;
-            if (this.cinf != null && !otherPlaying1) {
+            if (this.cinf != null && !otherPlaying) {
                 var anim: AnimManager;
                 anim = this.owner.spr.get_anim();
                 var anim2: AnimManager;

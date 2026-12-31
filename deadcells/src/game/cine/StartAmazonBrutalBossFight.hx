@@ -170,16 +170,16 @@ class StartAmazonBrutalBossFight extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 500, null);
         if (bossDoors.length > 0) {
-            for (e1 in bossDoors) {
+            for (e in bossDoors) {
                 var roomAt: Room;
-                roomAt = (e1._level == null ? null : (e1._level == null ? null : e1._level.map).getRoomAt(e1.cx, e1.cy));
+                roomAt = (e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy));
                 var servante8: en.mob.AmazonBase;
                 servante8 = this.servante;
                 if (roomAt == (servante8._level == null ? null : (servante8._level == null ? null : servante8._level.map).getRoomAt(servante8.cx, servante8.cy))) {
                     this.cm.__add(function(): Void {
-        e1.closeAndLock(function() {
-        if (e1.isMain) {
-            hero.lookAt(e1);
+        e.closeAndLock(function() {
+        if (e.isMain) {
+            hero.lookAt(e);
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
         }
     });

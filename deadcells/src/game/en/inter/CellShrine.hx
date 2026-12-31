@@ -286,9 +286,9 @@ class CellShrine extends en.Interactive {
             }
         }
         this.glows = null;
-        for (e1 in this.cellIcons) {
+        for (e in this.cellIcons) {
             var e1E: HSprite;
-            e1E = e1.e;
+            e1E = e.e;
             if (e1E != null && e1E.parent != null) {
                 e1E.parent.removeChild(e1E);
             }
@@ -840,7 +840,7 @@ class CellShrine extends en.Interactive {
         var e: en.loot.GenericCell;
         var inlineL41: Array<en.Hero>;
         var h: en.Hero;
-        var e1: { var e: HSprite; var off: Float; };
+        var e2: { var e: HSprite; var off: Float; };
         var e1E: HSprite;
         super.fixedUpdate();
         if (!this.cd.fastCheck.exists(1004535808) && this.spouting && this.cells > 0) {
@@ -869,8 +869,8 @@ class CellShrine extends en.Interactive {
             }
             this.pText.set_text(Lang.t.untranslated(this.cells > 0 ? this.cells : ""));
             while (this.cells < this.cellIcons.length) {
-                e1 = this.cellIcons.splice(0, 1)[0];
-                e1E = e1.e;
+                e2 = this.cellIcons.splice(0, 1)[0];
+                e1E = e2.e;
                 if (e1E != null && e1E.parent != null) {
                     e1E.parent.removeChild(e1E);
                 }

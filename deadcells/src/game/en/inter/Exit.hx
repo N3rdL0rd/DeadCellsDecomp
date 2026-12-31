@@ -335,13 +335,13 @@ class Exit extends en.Interactive {
             this._level.game.user.tutorial.complete("explorationBonusIncentive", true);
         }
         if (this.cursed && this._level.game.user.tutorial.dones.get("seenCursedLevel") != true) {
-            var msgBox1: ModalPopUp = new ModalPopUp();
-            msgBox1.text(Lang.t.get("U35_CURSED_LEVEL_POPUP_TITLE - Cursed Level",null), 16774541, true);
+            var msgBox: ModalPopUp = new ModalPopUp();
+            msgBox.text(Lang.t.get("U35_CURSED_LEVEL_POPUP_TITLE - Cursed Level",null), 16774541, true);
             var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("CursedMobs");
-            msgBox1.icon(Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size));
-            msgBox1.text("", null);
-            msgBox1.text(Lang.t.get("U35_CURSED_LEVEL_POPUP_LINE1 - This level is cursed!",null), null);
-            msgBox1.text(Lang.t.get("U35_CURSED_LEVEL_POPUP_LINE2 - Cursed mobs will appear in it.",null), null);
+            msgBox.icon(Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size));
+            msgBox.text("", null);
+            msgBox.text(Lang.t.get("U35_CURSED_LEVEL_POPUP_LINE1 - This level is cursed!",null), null);
+            msgBox.text(Lang.t.get("U35_CURSED_LEVEL_POPUP_LINE2 - Cursed mobs will appear in it.",null), null);
             this._level.game.user.tutorial.complete("seenCursedLevel", true);
         }
     }
@@ -410,7 +410,7 @@ class Exit extends en.Interactive {
         var dlcId: String = (cast Data.level.byId.get(this.destLevel) : Rows.LevelRow2).dlc;
         var flag2: Bool;
         if (dlcId != null) {
-            var enumFromCdbId: tool.DLCId = tool.DLC.getEnumFromCdbId(dlcId);
+            var id: tool.DLCId = tool.DLC.getEnumFromCdbId(dlcId);
             tool.DLC.installMaskCacheDirty = true;
             if (tool.DLC.installMaskCacheDirty) {
                 var installMask: Int;
@@ -427,7 +427,7 @@ class Exit extends en.Interactive {
                 tool.DLC.installMaskCacheDirty = false;
             }
             var flag3: Bool;
-            switch (enumFromCdbId) {
+            switch (id) {
                 case RiseOfTheGiant:
                 flag3 = tool.DLC.installMask & 1 != 0;
                 case BadSeed:
@@ -444,18 +444,18 @@ class Exit extends en.Interactive {
                 flag4 = true;
             } else {
                 var get2: String;
-                get2 = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(enumFromCdbId) });
+                get2 = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(id) });
                 var get3: String;
                 get3 = Lang.t.get("Aller sur la boutique || PC terminology for Shop", null);
-                var me: pr.Game;
-                me = pr.Game.ME;
-                if (me != null && tool.DLC.canShowStore()) {
-                    me.modalPause();
+                var game: pr.Game;
+                game = pr.Game.ME;
+                if (game != null && tool.DLC.canShowStore()) {
+                    game.modalPause();
                     new Confirmation(null, get2, () -> {
-                        me.resume();
-                        tool.DLC.showStore(enumFromCdbId);
+                        game.resume();
+                        tool.DLC.showStore(id);
                         return;
-                    }, () -> me.resume(), get3, Lang.t.get("Annuler", null), null);
+                    }, () -> game.resume(), get3, Lang.t.get("Annuler", null), null);
                 } else {
                     super.popError(get2, null);
                 }
@@ -480,8 +480,8 @@ class Exit extends en.Interactive {
                     if (lastMainLevel != null) {
                         var lastMainLevelInfo: Rows.LevelRow2;
                         lastMainLevelInfo = Data.level.byId.get(lastMainLevel.id);
-                        var value4: Float;
-                        value4 = 0.1 / lastMainLevelInfo.nextLevels.length;
+                        var probDelta: Float;
+                        probDelta = 0.1 / lastMainLevelInfo.nextLevels.length;
                         var nextLevels = lastMainLevelInfo.nextLevels;
                         var index: Int = 0;
                         while (index < nextLevels.length) {
@@ -500,7 +500,7 @@ class Exit extends en.Interactive {
                                 lLevel = l.level;
                                 var user2: User = (this._level == null ? null : this._level.game.user);
                                 var cur: Float = (cast user2.userStats.incentivizedBiomesStats : haxe.Constraints.IMap<String, Float>).get(l.level);
-                                var value5: Float = cur + (l.level == this.destLevel ? value4 : -value4);
+                                var value5: Float = cur + (l.level == this.destLevel ? probDelta : -probDelta);
                                 var clamped: Float = libs.MLib.fclamp(value5, 0.0, 1.0);
                                 userStatsIncentivizedBiomesStats.set(lLevel, clamped);
                             }

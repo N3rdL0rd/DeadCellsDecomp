@@ -180,10 +180,10 @@ class HeroActiveSkillsManager extends tool.HeroManager {
     public override function init(): Void {
         super.init();
         this.hero.inventory.nbActives = this.activeSkills.length;
-        var onActiveSkill: (Int, Float) -> Void = this.onActiveSkill;
+        var f: (Int, Float) -> Void = this.onActiveSkill;
         for (id in 0...this.activeSkills.length) {
             var onActiveSkill2: ((Float) -> Void);
-            onActiveSkill2 = (r: Float) -> onActiveSkill(id, r);
+            onActiveSkill2 = (r: Float) -> f(id, r);
             var s: OldSkill;
             s = new OldSkill("active" + id, this.hero, onActiveSkill2);
             s.dynOnCharging = function(r): Void { this.hero._level.fx.chargeCaster(this.hero, r, 65535); };
@@ -230,13 +230,13 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             id = 0;
             var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.skillControlLocks.iterator();
             while (lock.hasNext()) {
-                var lock1: Array<String>;
-                lock1 = cast lock.next();
+                var lock2: Array<String>;
+                lock2 = cast lock.next();
                 var n: Int;
                 n = -1;
                 var n2: Int;
                 n2 = -1;
-                for (item in lock1) {
+                for (item in lock2) {
                     n2++;
                     if (item == str) {
                         n = n2;
@@ -244,7 +244,7 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                     }
                 }
                 if (n < 0) {
-                    lock1.push(str);
+                    lock2.push(str);
                     HUD.ME.setPowerFade(id, true);
                 }
                 id++;
@@ -271,9 +271,9 @@ class HeroActiveSkillsManager extends tool.HeroManager {
             id = 0;
             var lock: { function hasNext(): Bool; function next(): Array<String>; } = this.skillControlLocks.iterator();
             while (lock.hasNext()) {
-                var lock1: Array<String>;
-                lock1 = lock.next();
-                lock1.remove(str);
+                var lock2: Array<String>;
+                lock2 = lock.next();
+                lock2.remove(str);
                 HUD.ME.setPowerFade(id, false);
                 id++;
             }
@@ -889,13 +889,13 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                 b.bulletDelayF = (value7 <= 0.0 ? 0.0 : 60.0 * value7);
             }
         }
-        var inf1: Rows.ItemRow2;
+        var inf: Rows.ItemRow2;
         var value8: Float;
         if (this.hero.inventory.hasItem("P_DmgSkl")) {
             if (this.hero.affects[121].length <= 0) {
-                inf1 = Data.item.byId.get("P_DmgSkl");
+                inf = Data.item.byId.get("P_DmgSkl");
                 var propsPower: Dynamic;
-                propsPower = inf1.props.power;
+                propsPower = inf.props.power;
                 var propsPower3: Float;
                 var trR0_var2: libs.Rand = null;
                 var trR0_var3: Bool = false;
@@ -949,15 +949,15 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                             propsPower3 = 0.0;
                     }
                 }
-                var dmg = Const.scaleHeroValueToTier(propsPower3, this.hero.getRelevantPerkTier(inf1.id));
-                this.hero.setAffectS(121, cast(inf1.props.duration, Float), dmg, null);
+                var dmg = Const.scaleHeroValueToTier(propsPower3, this.hero.getRelevantPerkTier(inf.id));
+                this.hero.setAffectS(121, cast(inf.props.duration, Float), dmg, null);
             }
         }
         if (this.hero.inventory.hasItem("P_DmgSkillRanged")) {
             if (this.hero.affects[122].length <= 0) {
-                inf1 = Data.item.byId.get("P_DmgSkillRanged");
+                inf = Data.item.byId.get("P_DmgSkillRanged");
                 var propsPower2: Dynamic;
-                propsPower2 = inf1.props.power;
+                propsPower2 = inf.props.power;
                 var propsPower4: Float;
                 var trR1_var2: libs.Rand = null;
                 var trR1_var3: Bool = false;
@@ -1011,8 +1011,8 @@ class HeroActiveSkillsManager extends tool.HeroManager {
                             propsPower4 = 0.0;
                     }
                 }
-                var dmg = Const.scaleHeroValueToTier(propsPower4, this.hero.getRelevantPerkTier(inf1.id));
-                this.hero.setAffectS(122, cast(inf1.props.duration, Float), dmg, null);
+                var dmg = Const.scaleHeroValueToTier(propsPower4, this.hero.getRelevantPerkTier(inf.id));
+                this.hero.setAffectS(122, cast(inf.props.duration, Float), dmg, null);
             }
         }
         var iKind: tool.InventItemKind = i.kind;

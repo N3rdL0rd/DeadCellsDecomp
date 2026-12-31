@@ -609,30 +609,30 @@ class Fugitive extends en.Mob {
         };
         atk.dynOnInterrupt = function(_arg): Void { this.onChargeEnd(); };
         this.chargeInfo = inf;
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("thrust");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addFrontRect(inf1.radius, 1.0, null, null, null);
-        atk1.canUse = () -> !this.cd.fastCheck.exists(134217728);
-        atk1.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("thrust");
+        var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
+        atk2.addFrontRect(inf2.radius, 1.0, null, null, null);
+        atk2.canUse = () -> !this.cd.fastCheck.exists(134217728);
+        atk2.dynOnChargeStart = () -> {
+        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
-        atk1.playChargeSfx(null, null);
+        atk2.playChargeSfx(null, null);
         this.lookAt(this.aTarget);
         return;
     };
-        atk1.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+        atk2.dynOnAttackAnim = () -> {
+        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null);
-        this._level.fx.playEnmAnim("fxFugitiveAtk/fxFugitiveAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
+        atk2.playReleaseSfx(null, null);
+        this._level.fx.playEnmAnim("fxFugitiveAtk/fxFugitiveAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), null);
         return;
     };
-        atk1.dynOnTouchEntity = function(inf): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
+        atk2.dynOnTouchEntity = function(inf): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf);
         };
     }
 
@@ -677,14 +677,14 @@ class Fugitive extends en.Mob {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var flag2: Bool;
-                if (e1.life > 0 && !e1.destroyed && this.chargeFx != null && this.chargeFx.visible) {
+                if (e2.life > 0 && !e2.destroyed && this.chargeFx != null && this.chargeFx.visible) {
                     var chargeHit: tool.Area;
                     chargeHit = this.chargeHit;
-                    if (e1.life > 0 && !e1.destroyed) {
-                        if (e1.useRectHitbox) {
+                    if (e2.life > 0 && !e2.destroyed) {
+                        if (e2.useRectHitbox) {
                             if (chargeHit.isCircle) {
                                 var value: Float;
                                 if (chargeHit.relativeTo == null) {
@@ -695,7 +695,7 @@ class Fugitive extends en.Mob {
                                     value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + chargeHit.x * chargeHit.relativeTo.dir;
                                 }
                                 var flag3: Bool;
-                                if (value >= (e1.cx + e1.xr) * 24.0 - e1.radius - chargeHit.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                                if (value >= (e2.cx + e2.xr) * 24.0 - e2.radius - chargeHit.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                     var value2: Float;
                                     if (chargeHit.relativeTo == null) {
                                         value2 = chargeHit.x;
@@ -704,7 +704,7 @@ class Fugitive extends en.Mob {
                                         relativeTo3 = chargeHit.relativeTo;
                                         value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + chargeHit.x * chargeHit.relativeTo.dir;
                                     }
-                                    flag3 = value2 < (e1.cx + e1.xr) * 24.0 + e1.radius + chargeHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag3 = value2 < (e2.cx + e2.xr) * 24.0 + e2.radius + chargeHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag3 = false;
                                 }
@@ -724,7 +724,7 @@ class Fugitive extends en.Mob {
                                             value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + chargeHit.y;
                                         }
                                     }
-                                    flag4 = value3 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - chargeHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag4 = value3 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - chargeHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag4 = false;
                                 }
@@ -743,7 +743,7 @@ class Fugitive extends en.Mob {
                                             value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + chargeHit.y;
                                         }
                                     }
-                                    flag2 = value4 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + chargeHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                    flag2 = value4 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + chargeHit.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                                 } else {
                                     flag2 = false;
                                 }
@@ -757,7 +757,7 @@ class Fugitive extends en.Mob {
                                     value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + chargeHit.x * chargeHit.relativeTo.dir;
                                 }
                                 var flag5: Bool;
-                                if (value5 >= (e1.cx + e1.xr) * 24.0 - e1.radius - chargeHit.widPx * 0.5) {
+                                if (value5 >= (e2.cx + e2.xr) * 24.0 - e2.radius - chargeHit.widPx * 0.5) {
                                     var value6: Float;
                                     if (chargeHit.relativeTo == null) {
                                         value6 = chargeHit.x;
@@ -766,7 +766,7 @@ class Fugitive extends en.Mob {
                                         relativeTo9 = chargeHit.relativeTo;
                                         value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + chargeHit.x * chargeHit.relativeTo.dir;
                                     }
-                                    flag5 = value6 < (e1.cx + e1.xr) * 24.0 + e1.radius + chargeHit.widPx * 0.5;
+                                    flag5 = value6 < (e2.cx + e2.xr) * 24.0 + e2.radius + chargeHit.widPx * 0.5;
                                 } else {
                                     flag5 = false;
                                 }
@@ -786,7 +786,7 @@ class Fugitive extends en.Mob {
                                             value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + chargeHit.y;
                                         }
                                     }
-                                    flag6 = value7 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - chargeHit.heiPx * 0.5;
+                                    flag6 = value7 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - chargeHit.heiPx * 0.5;
                                 } else {
                                     flag6 = false;
                                 }
@@ -805,7 +805,7 @@ class Fugitive extends en.Mob {
                                             value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + chargeHit.y;
                                         }
                                     }
-                                    flag2 = value8 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + chargeHit.heiPx * 0.5;
+                                    flag2 = value8 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + chargeHit.heiPx * 0.5;
                                 } else {
                                     flag2 = false;
                                 }
@@ -835,10 +835,10 @@ class Fugitive extends en.Mob {
                                     }
                                 }
                                 var value11: Float;
-                                value11 = (e1.cx + e1.xr) * 24.0;
+                                value11 = (e2.cx + e2.xr) * 24.0;
                                 var value12: Float;
-                                value12 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                                flag2 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (chargeHit.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (chargeHit.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                                value12 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                                flag2 = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (chargeHit.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (chargeHit.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value13: Float;
                                 if (chargeHit.relativeTo == null) {
@@ -849,7 +849,7 @@ class Fugitive extends en.Mob {
                                     value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + chargeHit.x * chargeHit.relativeTo.dir;
                                 }
                                 var flag7: Bool;
-                                if ((e1.cx + e1.xr) * 24.0 >= value13 - chargeHit.widPx * 0.5 - e1.radius * 0.75) {
+                                if ((e2.cx + e2.xr) * 24.0 >= value13 - chargeHit.widPx * 0.5 - e2.radius * 0.75) {
                                     var value14: Float;
                                     if (chargeHit.relativeTo == null) {
                                         value14 = chargeHit.x;
@@ -858,7 +858,7 @@ class Fugitive extends en.Mob {
                                         relativeTo18 = chargeHit.relativeTo;
                                         value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + chargeHit.x * chargeHit.relativeTo.dir;
                                     }
-                                    flag7 = (e1.cx + e1.xr) * 24.0 < value14 + chargeHit.widPx * 0.5 + e1.radius * 0.75;
+                                    flag7 = (e2.cx + e2.xr) * 24.0 < value14 + chargeHit.widPx * 0.5 + e2.radius * 0.75;
                                 } else {
                                     flag7 = false;
                                 }
@@ -878,7 +878,7 @@ class Fugitive extends en.Mob {
                                             value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + chargeHit.y;
                                         }
                                     }
-                                    flag8 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= value15 - chargeHit.heiPx * 0.5 - e1.radius * 0.75;
+                                    flag8 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= value15 - chargeHit.heiPx * 0.5 - e2.radius * 0.75;
                                 } else {
                                     flag8 = false;
                                 }
@@ -897,7 +897,7 @@ class Fugitive extends en.Mob {
                                             value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + chargeHit.y;
                                         }
                                     }
-                                    flag2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < value16 + chargeHit.heiPx * 0.5 + e1.radius * 0.75;
+                                    flag2 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 < value16 + chargeHit.heiPx * 0.5 + e2.radius * 0.75;
                                 } else {
                                     flag2 = false;
                                 }
@@ -914,7 +914,7 @@ class Fugitive extends en.Mob {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     var n: Int;
-                    n = 1958739968 | (e1.__uid & 2097151);
+                    n = 1958739968 | (e2.__uid & 2097151);
                     var cdBaseFps: Float;
                     cdBaseFps = this.cd.baseFps;
                     var flag10: Bool;
@@ -930,14 +930,14 @@ class Fugitive extends en.Mob {
                 }
                 if (flag9 && !super.moveBlocked()) {
                     var a: tool.atk.AttackData;
-                    a = tool.atk.AttackUtils.createFromMobAndHit(this, this.chargeInfo.power, null, e1);
+                    a = tool.atk.AttackUtils.createFromMobAndHit(this, this.chargeInfo.power, null, e2);
                     if (a.isSuccess()) {
                         this.onChargeEnd();
-                        e1.bump(this.dir * 0.6, -0.04, null);
+                        e2.bump(this.dir * 0.6, -0.04, null);
                     } else {
                         if (a.hitResult == HitResult.Block) {
                             this.onChargeEnd();
-                            e1.bump(this.dir * 0.03, 0.0, null);
+                            e2.bump(this.dir * 0.03, 0.0, null);
                         }
                     }
                 }

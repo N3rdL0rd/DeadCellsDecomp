@@ -9,17 +9,17 @@ import steam.Api;
 class Ossuary extends level.LevelStruct {
     public var longCpt: Int;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
         this.longCpt = 2;
-        super(user, level_, rng);
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
         var createNode: RoomNode = super.createNode(null, "OssEntrance", null, "start");
         super.createExit("T_Bridge", null, null, "mainExit").set_parent(createNode);
         var node: RoomNode = null;
-        for (node_it in super.createCursedChestNodes(1.0)) {
-            node = node_it;
+        for (node2 in super.createCursedChestNodes(1.0)) {
+            node = node2;
             node.setUID("mainTreasure");
             node.branchBetween("start", "mainExit", null, null);
         }

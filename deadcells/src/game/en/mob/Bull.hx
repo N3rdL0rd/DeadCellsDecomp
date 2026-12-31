@@ -258,7 +258,7 @@ class Bull extends en.Mob {
         }
         this.currentTarget = e;
         var ad = tool.atk.AttackUtils.createFromMob(this, this.infCharge.power, null);
-        ad.onHit = function(source, target) {
+        ad.onHit = function(from, to) {
             if (ad.hitResult == HitResult.Block) {
                 this.interruptCharge();
             }

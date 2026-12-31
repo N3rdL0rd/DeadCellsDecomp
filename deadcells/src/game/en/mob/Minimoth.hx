@@ -138,14 +138,14 @@ class Minimoth extends en.Mob {
         };
         this.wave.dynOnAnnounce = function(): Void { this.lookAt(this.aTarget); };
         var shockDir: Int = 0;
-        var shockWaveHit: ((Float, Float) -> Void) = (this_, x) -> {
+        var shockWaveHit: ((Float, Float) -> Void) = (x2, y) -> {
         var e: tool.Team.TeamIterator;
         var value: Float;
         var value2: Float;
         var flag: Bool;
         var cdInst: tool.Cooldown.ToolCdInst;
         var flag2: Bool;
-        this._level.fx.behemothAttack(this_, x, 0.3);
+        this._level.fx.behemothAttack(x2, y, 0.3);
         if (this._team == null) {
             e = null;
         } else {
@@ -153,13 +153,13 @@ class Minimoth extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            value = (e1.cx + e1.xr) * 24.0;
-            value2 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-            if ((value - this_) * (value - this_) + (value2 - x) * (value2 - x) <= 2304.0) {
-                var e1Cd: tool.Cooldown = e1.cd;
+            var e: Entity = e.next();
+            value = (e.cx + e.xr) * 24.0;
+            value2 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
+            if ((value - x2) * (value - x2) + (value2 - y) * (value2 - y) <= 2304.0) {
+                var e1Cd: tool.Cooldown = e.cd;
                 var n3: Int = 1835008000 | (this.__uid & 2097151);
-                var value3: Float = 0.5 * e1.cd.baseFps;
+                var value3: Float = 0.5 * e.cd.baseFps;
                 if (e1Cd.fastCheck.exists(n3)) {
                     flag = true;
                 } else {
@@ -175,7 +175,7 @@ class Minimoth extends en.Mob {
                 a.addTag(7);
                 a.addTag(9);
                 a.addTag(14);
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e);
             }
         }
         return;
@@ -247,10 +247,10 @@ class Minimoth extends en.Mob {
             waveDelayer = this3.wave.delayer;
             team = shockWaveHit;
             cx2 = cx;
-            var rtHit = team;
-            var rtHitX:Float = (cx2 + 0.5) * 24.0;
-            var rtHitY:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
-            waveDelayer.addS(null, function():Void { rtHit(rtHitX,rtHitY); }, d * 0.05);
+            var f = team;
+            var x:Float = (cx2 + 0.5) * 24.0;
+            var y:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
+            waveDelayer.addS(null, function():Void { f(x,y); }, d * 0.05);
         }
         for (d in 1...Std.int(cast(inf.props.range, Int) + cast(inf.props.distance, Float))) {
             cx = this.cx - d * shockDir;
@@ -279,10 +279,10 @@ class Minimoth extends en.Mob {
             waveDelayer2 = this5.wave.delayer;
             shockWaveHit2 = shockWaveHit;
             cx3 = cx;
-            var rtHit = shockWaveHit2;
-            var rtHitX:Float = (cx3 + 0.5) * 24.0;
-            var rtHitY:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
-            waveDelayer2.addS(null, function():Void { rtHit(rtHitX,rtHitY); }, d * 0.05);
+            var f = shockWaveHit2;
+            var x:Float = (cx3 + 0.5) * 24.0;
+            var y:Float = (this._level.map.getGroundY(cx, this.cy) + 1) * 24;
+            waveDelayer2.addS(null, function():Void { f(x,y); }, d * 0.05);
         }
         return;
     };

@@ -150,12 +150,12 @@ class StartAmazonTacticBossFight extends GameCinematic {
         }, null, 1.0, null, 300.0).update(viewport.updateSizes);
     }, 0, null);
         if (bossDoors.length > 0 && servante.life > 0 && !servante.destroyed) {
-            for (e1 in bossDoors) {
-                if ((e1._level == null ? null : (e1._level == null ? null : e1._level.map).getRoomAt(e1.cx, e1.cy)) == (servante._level == null ? null : (servante._level == null ? null : servante._level.map).getRoomAt(servante.cx, servante.cy))) {
+            for (e in bossDoors) {
+                if ((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)) == (servante._level == null ? null : (servante._level == null ? null : servante._level.map).getRoomAt(servante.cx, servante.cy))) {
                     this.cm.__add(function(): Void {
-        e1.closeAndLock(function() {
-        if (e1.isMain) {
-            hero.lookAt(e1);
+        e.closeAndLock(function() {
+        if (e.isMain) {
+            hero.lookAt(e);
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
         }
     });

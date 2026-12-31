@@ -261,7 +261,7 @@ class CustomItemManager extends Process {
                 bmp.alpha = (flag ? 0.2 : 1.0);
             };
             inter = new h2d.Interactive(24.0, 24.0, bmp, null);
-            onMove = (this_) -> {
+            onMove = (e) -> {
         this.curX = item.cx;
         this.curY = item.cy;
         this.updateSelection();

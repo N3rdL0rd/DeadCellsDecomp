@@ -81,20 +81,20 @@ class BonePillar extends en.Mob {
     };
         atk.dynOnExecute = function(d: Float): Void {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-        a.onHit = function(e: Entity, f: Entity) {
-            f.cd._setF(1690304512 | (this.__uid & 2097151), f.cd.baseFps, false);
+        a.onHit = function(f2: Entity, t: Entity) {
+            t.cd._setF(1690304512 | (this.__uid & 2097151), t.cd.baseFps, false);
         };
         var ang: Float = (this.atkDir == 1 ? 0.0 : Math.PI);
-        var sx: Float = (this.atkDir == this.dir ? this.get_frontShootX() : this.get_backShootX());
-        var sy: Float = (this.atkDir == this.dir ? this.get_frontShootY() : this.get_backShootY());
+        var startX: Float = (this.atkDir == this.dir ? this.get_frontShootX() : this.get_backShootX());
+        var startY: Float = (this.atkDir == this.dir ? this.get_frontShootY() : this.get_backShootY());
         var b: en.bu.FireBall = new en.bu.FireBall(this, a, ang, 0.5);
         b.init();
-        b.initOrigin(sx, sy);
+        b.initOrigin(startX, startY);
         b.maxDist = (cast 11) * 2.0 * 24.0;
         b.tail = en.BulletTail.Line(16711680, 1.0, null);
         b.sprScaleX = b.sprScaleY = 0.5;
-        b.canHit = (e: Entity) -> !e.cd.fastCheck.exists(1690304512 | (this.__uid & 2097151));
-        this._level.fx.shoot(sx, sy, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
+        b.canHit = (f2: Entity) -> !f2.cd.fastCheck.exists(1690304512 | (this.__uid & 2097151));
+        this._level.fx.shoot(startX, startY, Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
         return;
     };
         atk.dynNeedFacing = () -> false;

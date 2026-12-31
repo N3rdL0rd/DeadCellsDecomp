@@ -103,8 +103,8 @@ class Greenhouse extends DynamicBiomeDisp {
     public override function decorateLevel(): Void {
         for (x in 0...this.lmap.wid) {
             if (this.lmap.getRoomAt(x, this.horizonCY - 1) == null) super.addTile(this.groupFrontWallProps, "ground", x, this.horizonCY - 1, 0.0, 1.0, 0.0, 1.0, 512, null, null, null, null, null);
-            for (y1 in this.horizonCY...this.lmap.hei) {
-                if (this.lmap.getRoomAt(x, y1) == null) super.addTile(this.groupFrontWalls, "dirt", x, y1, 0.0, 0.0, 0.0, 0.0, 64, null, null, null, null, null);
+            for (y in this.horizonCY...this.lmap.hei) {
+                if (this.lmap.getRoomAt(x, y) == null) super.addTile(this.groupFrontWalls, "dirt", x, y, 0.0, 0.0, 0.0, 0.0, 64, null, null, null, null, null);
             }
         }
         for (x in 0...this.lmap.wid) {
@@ -145,8 +145,8 @@ class Greenhouse extends DynamicBiomeDisp {
             return ret;
         };
         {
-            var selector: Selector = new Selector(8, 262170, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
-            var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(selector, SplitMode.MinRects);
+            var ncolSelector: Selector = new Selector(8, 262170, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+            var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
             rects = rects.filter(r -> r.y + r.hei < this.horizonCY);
             for (r in rects) {
                 if (!this.placeWindowsInRect(r, 10, "windowBot", 2, "windowMid", 1, "windowTop", 6) && !this.placeWindowsInRect(r, 6, "fenetre5px_bas", 2, "fenetre5px_centre", 1, "fenetre5px_haut", 4)) {
@@ -155,8 +155,8 @@ class Greenhouse extends DynamicBiomeDisp {
             }
         }
         {
-            var selector: Selector = new Selector(8, 262810, Compare.Equal, 0, null);
-            var rects = this.lmap.parser.getCoveringRectangles(selector, SplitMode.MinRects);
+            var ncolSelector: Selector = new Selector(8, 262810, Compare.Equal, 0, null);
+            var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
             var cutRects: Array<Rectangle> = ([] : Array<Rectangle>);
             for (rect in rects) {
                 for (cutRect in splitRectangle(rect, 3, 4, 3, 1, true)) cutRects.push(cutRect);
@@ -167,18 +167,18 @@ class Greenhouse extends DynamicBiomeDisp {
             }
             var selectedRects: Array<Rectangle> = ([] : Array<Rectangle>);
             selectedRects.push(this.rng.arraySplice(cast cutRects));
-            var isFarAway: ((Rectangle) -> Bool) = function(rect: Rectangle): Bool {
+            var fitlerFunction: ((Rectangle) -> Bool) = function(rect: Rectangle): Bool {
                 for (explored in selectedRects) {
                     if ((Math.abs(explored.y - (rect.y + rect.hei)) <= 5.0 || Math.abs(explored.y + explored.hei - rect.y) <= 5.0)
                     && (Math.abs(explored.x - (rect.x + rect.wid)) <= 5.0 || Math.abs(explored.x + explored.wid - rect.x) <= 5.0)) return false;
                 }
                 return true;
             };
-            var farAway = cutRects.filter(isFarAway);
+            var farAway = cutRects.filter(fitlerFunction);
             while (farAway.length > 0) {
                 var selected: Rectangle = this.rng.arraySplice(cast farAway);
                 selectedRects.push(selected);
-                farAway = cutRects.filter(isFarAway);
+                farAway = cutRects.filter(fitlerFunction);
             }
             for (r in selectedRects) {
                 super.addTile(this.groupBackWallProps, "stainedGlass", r.x, r.y, 0.0, 0.0, 0.0, 0.0, 262144, 262144, null, null, null, null);
@@ -190,8 +190,8 @@ class Greenhouse extends DynamicBiomeDisp {
             }
         }
         {
-            var selector: Selector = new Selector(768, 840, Compare.Equal, 0, null);
-            var rects = this.lmap.parser.getCoveringRectangles(selector, SplitMode.MinRects);
+            var ncolSelector: Selector = new Selector(768, 840, Compare.Equal, 0, null);
+            var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
             var cornerWid: Int = 5;
             var repeatWid: Int = 1;
             var hei: Int = 5;
@@ -224,46 +224,46 @@ class Greenhouse extends DynamicBiomeDisp {
             }
         }
         {
-            var selector = new Selector(768, 525128, Compare.Equal, 0, null);
-            var rects = this.lmap.parser.getCoveringRectangles(selector, SplitMode.MinRects);
+            var ncolSelector = new Selector(768, 525128, Compare.Equal, 0, null);
+            var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
             rects = rects.filter(r -> this.lmap.getRoomAt(r.x, r.y + r.hei + 1) != null);
-            for (r1 in rects) for (x in r1.x...r1.x + r1.wid) {
-                var left = x == r1.x && !{ var lm = this.lmap;var xx = x - 1;var y = r1.y + r1.hei; (xx >= 0 && xx < lm.wid && y >= 0 && y < lm.hei)? (lm.collisions[xx + y * lm.wid] & 225) == 1: true; };
-                var corner = left || (x == r1.x + r1.wid - 1 && !{ var lm = this.lmap;var xx = x + 1;var y = r1.y + r1.hei; (xx >= 0 && xx < lm.wid && y >= 0 && y < lm.hei)? (lm.collisions[xx + y * lm.wid] & 225) == 1: true; });
+            for (r in rects) for (x in r.x...r.x + r.wid) {
+                var left = x == r.x && !{ var lm = this.lmap;var xx = x - 1;var y = r.y + r.hei; (xx >= 0 && xx < lm.wid && y >= 0 && y < lm.hei)? (lm.collisions[xx + y * lm.wid] & 225) == 1: true; };
+                var corner = left || (x == r.x + r.wid - 1 && !{ var lm = this.lmap;var xx = x + 1;var y = r.y + r.hei; (xx >= 0 && xx < lm.wid && y >= 0 && y < lm.hei)? (lm.collisions[xx + y * lm.wid] & 225) == 1: true; });
                 if (corner) {
                     var tile = this.level.slib.getTileRandom("balustrade_corner", 0.0, 1.0, this.rng.random, null);
-                    if (x != r1.x) tile.flipX();
-                    super.addPixelTile(this.groupMainProps, tile, (x + (x != r1.x ? 1: 0)) * 24, (r1.y + r1.hei) * 24, null, null, null, null, null, null);
-                } else super.addTile(this.groupMainProps, "balustrade", x, r1.y + r1.hei - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
+                    if (x != r.x) tile.flipX();
+                    super.addPixelTile(this.groupMainProps, tile, (x + (x != r.x ? 1: 0)) * 24, (r.y + r.hei) * 24, null, null, null, null, null, null);
+                } else super.addTile(this.groupMainProps, "balustrade", x, r.y + r.hei - 1, 0.0, 1.0, 0.0, 1.0, null, null, null, null, null, null);
             }
-            var rects1 = rects.filter(r -> r.wid > 6 && r.y > 5);
-            if (rects1.length > 0) {
+            var rects2 = rects.filter(r -> r.wid > 6 && r.y > 5);
+            if (rects2.length > 0) {
                 var rng4: Rand = this.rng;
-                var lastRect: Int = rects1.length - 1;
+                var lastRect: Int = rects2.length - 1;
                 var seed = (rng4.seed * 16807.0) % 2147483647.0;
                 rng4.seed = seed;
-                var r1 = rects1[(Std.int(seed) & 1073741823) % (lastRect + 1)];
+                var r = rects2[(Std.int(seed) & 1073741823) % (lastRect + 1)];
                 var rng2: Rand = this.rng;
-                var lastX: Int = r1.wid - 2;
+                var lastX: Int = r.wid - 2;
                 var nextSeed = (rng2.seed * 16807.0) % 2147483647.0;
                 rng2.seed = nextSeed;
-                var skeletonX = 1 + (Std.int(nextSeed) & 1073741823) % (lastX - 1 + 1);
+                var posX = 1 + (Std.int(nextSeed) & 1073741823) % (lastX - 1 + 1);
                 var tile = this.level.slib.getTileRandom("exterieur/chillSkeleton", 0.5, 1.0, this.rng.random, null);
-                if (skeletonX > r1.wid / 2.0) {
+                if (posX > r.wid / 2.0) {
                     tile.flipX();
                 }
-                super.addPixelTile(this.groupFrontWallProps, tile, (r1.x + skeletonX) * 24, (r1.y + 1) * 24, 524544, 524288, null, null, null, null);
+                super.addPixelTile(this.groupFrontWallProps, tile, (r.x + posX) * 24, (r.y + 1) * 24, 524544, 524288, null, null, null, null);
             }
         }
         {
-            var selector = new Selector(8, 2883594, Compare.Equal, 0, null);
-            var rects = this.lmap.parser.getCoveringRectangles(selector, SplitMode.Vertical);
+            var ncolSelector = new Selector(8, 2883594, Compare.Equal, 0, null);
+            var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
             rects = rects.filter(r -> r.wid >= 5 && r.hei > 9);
-            for (r1 in rects) {
+            for (r in rects) {
                 var abort: Bool = false;
-                for (x in r1.x...r1.x + r1.wid + 1) {
+                for (x in r.x...r.x + r.wid + 1) {
                     var lm = this.lmap;
-                    var y = r1.y + r1.hei + 1;
+                    var y = r.y + r.hei + 1;
                     var blocked = x >= 0 && x < lm.wid && y >= 0 && y < lm.hei ? (lm.collisions[x + y * lm.wid] & 1) != 0: true;
                     if (!blocked) {
                         abort = true;
@@ -273,11 +273,11 @@ class Greenhouse extends DynamicBiomeDisp {
                 if (abort) {
                     continue;
                 }
-                var px = (r1.x + r1.wid / 2.0) * 24.0;
-                var py: Int = (r1.y + r1.hei) * 24;
-                if (r1.hei > 12 && r1.wid > 6) {
+                var px = (r.x + r.wid / 2.0) * 24.0;
+                var py: Int = (r.y + r.hei) * 24;
+                if (r.hei > 12 && r.wid > 6) {
                     var groupMainProps: StaticGeometryGroup = this.groupMainProps;
-                    var plant = r1.y > this.horizonCY ? "lettuceRedBig": "lettuceGreenBig";
+                    var plant = r.y > this.horizonCY ? "lettuceRedBig": "lettuceGreenBig";
                     super.addRandomPixelTile(groupMainProps, plant, px, py, 0.5, 1.0, 524288, 786432, null, null, null, null, null);
                 } else {
                     this.addFlask("FlaskBigRound", px, py, 0.5, 1.0, null);
@@ -285,48 +285,48 @@ class Greenhouse extends DynamicBiomeDisp {
             }
         }
         {
-            var selector = new Selector(64, 285475008, Compare.Equal, 0, null);
-            var rects = this.lmap.parser.getCoveringRectangles(selector, SplitMode.MinRects);
+            var ncolSelector = new Selector(64, 285475008, Compare.Equal, 0, null);
+            var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
             rects = rects.filter(r -> r.wid > 22 && r.hei > 20);
             var rng5: Rand = this.rng;
             var seed = (rng5.seed * 16807.0) % 2147483647.0;
             rng5.seed = seed;
-            var rootsLeft: Int = 1 + ((Std.int(seed) & 1073741823) : Int) % 2;
-            while (rects.length > 0 && rootsLeft > 0) {
-                var r1: Rectangle = this.rng.arraySplice(cast rects);
-                rootsLeft--;
-                if (this.lmap.getRoomAt(r1.x, r1.y) != null) {
-                    super.addTile(this.groupFrontWallProps, "gigaRoot", r1.x, r1.y, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
-                } else if (this.lmap.getRoomAt(r1.x, r1.y + r1.hei) != null) {
-                    super.addTile(this.groupFrontWallProps, "gigaRoot", r1.x, r1.y + r1.hei - 21, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
-                } else if (this.lmap.getRoomAt(r1.x + r1.wid, r1.y) != null) {
-                    super.addTile(this.groupFrontWallProps, "gigaRoot", r1.x + r1.wid - 23, r1.y, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
-                } else if (this.lmap.getRoomAt(r1.x + r1.wid, r1.y + r1.hei) != null) {
-                    super.addTile(this.groupFrontWallProps, "gigaRoot", r1.x + r1.wid - 23, r1.y + r1.hei - 21, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
+            var nbGigaRoot: Int = 1 + ((Std.int(seed) & 1073741823) : Int) % 2;
+            while (rects.length > 0 && nbGigaRoot > 0) {
+                var r: Rectangle = this.rng.arraySplice(cast rects);
+                nbGigaRoot--;
+                if (this.lmap.getRoomAt(r.x, r.y) != null) {
+                    super.addTile(this.groupFrontWallProps, "gigaRoot", r.x, r.y, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
+                } else if (this.lmap.getRoomAt(r.x, r.y + r.hei) != null) {
+                    super.addTile(this.groupFrontWallProps, "gigaRoot", r.x, r.y + r.hei - 21, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
+                } else if (this.lmap.getRoomAt(r.x + r.wid, r.y) != null) {
+                    super.addTile(this.groupFrontWallProps, "gigaRoot", r.x + r.wid - 23, r.y, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
+                } else if (this.lmap.getRoomAt(r.x + r.wid, r.y + r.hei) != null) {
+                    super.addTile(this.groupFrontWallProps, "gigaRoot", r.x + r.wid - 23, r.y + r.hei - 21, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
                 } else {
-                    rootsLeft++;
+                    nbGigaRoot++;
                 }
             }
         }
         {
-            var selector = new Selector(64, 285475008, Compare.Equal, 0, null);
-            var rects = this.lmap.parser.getCoveringRectangles(selector, SplitMode.MinRects);
-            for (r1 in rects) {
-                if (r1.wid >= 8 && r1.hei >= 9) {
-                    var splitRects = splitRectangle(r1, 5, 6, 3, 3);
+            var ncolSelector = new Selector(64, 285475008, Compare.Equal, 0, null);
+            var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
+            for (r in rects) {
+                if (r.wid >= 8 && r.hei >= 9) {
+                    var splitRects = splitRectangle(r, 5, 6, 3, 3);
                     for (splitRect in splitRects) {
                         super.addTile(this.groupFrontWallProps, "platformDecoRoot", splitRect.x, splitRect.y, 0.0, 0.0, 0.0, 0.0, 262208, 262144, null, null, null, null);
                     }
                 }
                 var splitRects = ([] : Array<Rectangle>);
-                if (r1.wid >= 5 && r1.hei >= 5) {
-                    splitRects = splitRectangle(r1, 2, 2, 3, 3);
+                if (r.wid >= 5 && r.hei >= 5) {
+                    splitRects = splitRectangle(r, 2, 2, 3, 3);
                 } else {
-                    if (r1.wid >= 3 && r1.hei >= 5) {
-                        splitRects = splitRectangle(r1, 2, 2, 1, 3);
+                    if (r.wid >= 3 && r.hei >= 5) {
+                        splitRects = splitRectangle(r, 2, 2, 1, 3);
                     } else {
-                        if (r1.wid >= 5 && r1.hei >= 3) {
-                            splitRects = splitRectangle(r1, 2, 2, 3, 1);
+                        if (r.wid >= 5 && r.hei >= 3) {
+                            splitRects = splitRectangle(r, 2, 2, 3, 1);
                         }
                     }
                 }
@@ -468,8 +468,8 @@ class Greenhouse extends DynamicBiomeDisp {
             }
         }
         {
-            var selector = new Selector(65792, 328008, Compare.Equal, 0, null);
-            var rects = this.lmap.parser.getCoveringRectangles(selector, SplitMode.Vertical);
+            var ncolSelector = new Selector(65792, 328008, Compare.Equal, 0, null);
+            var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
             rects = rects.filter(r -> r.hei > 10 && r.x > 0 && r.x < this.lmap.wid - 1);
             var cutRects = ([] : Array<Rectangle>);
             for (r in rects) {
@@ -494,11 +494,11 @@ class Greenhouse extends DynamicBiomeDisp {
                 var maxOffset: Int = rHei - ((Math.ceil(tile.height / 24.0)) : Int);
                 var seed: Float = (rng12.seed * 16807.0) % 2147483647.0;
                 rng12.seed = seed;
-                var offsetY: Int = ((Std.int(seed) & 1073741823) : Int) % ((maxOffset + 1) : Int);
+                var height: Int = ((Std.int(seed) & 1073741823) : Int) % ((maxOffset + 1) : Int);
                 if (!flip) {
                     tile.flipX();
                 }
-                super.addPixelTile(this.groupFrontWallProps, tile, (r.x + (flip ? 0 : 1)) * 24, (r.y + offsetY + 1) * 24, 262144, null, null, null, null, null);
+                super.addPixelTile(this.groupFrontWallProps, tile, (r.x + (flip ? 0 : 1)) * 24, (r.y + height + 1) * 24, 262144, null, null, null, null, null);
             }
         }
     }
@@ -730,7 +730,7 @@ class Greenhouse extends DynamicBiomeDisp {
                 }
             }
             randDeck.shuffle();
-            var x1: Int = (pf.left + 3) * 24;
+            var x: Int = (pf.left + 3) * 24;
             var rpEnd = pf.left + pf.wid - 1 - 2;
             var wid: Int = (rpEnd - (pf.left + 3)) * 24;
             var remainingWid: Int = wid;
@@ -748,10 +748,10 @@ class Greenhouse extends DynamicBiomeDisp {
                 }
                 remainingWid -= tile.width;
                 var offset: Int = (flip ? tile.width : 0);
-                var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, x1 + offset, this.horizonY, 524288, null, null, null, null, null);
+                var t: h2d.Tile = super.addPixelTile(this.groupBackWallProps, tile, x + offset, this.horizonY, 524288, null, null, null, null, null);
 
                 var width: Int = (t != null ? t.width : 24);
-                x1 += width;
+                x += width;
             }
         } else {
             if (r.rTemplate == "GH_Entrance") {
@@ -906,9 +906,9 @@ class Greenhouse extends DynamicBiomeDisp {
         if (inf.innerGlow != null && inf.outerGlow != null) {
             var colorData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = cast { inner: cast(inf.innerGlow, Int), outer: inf.outerGlow };
             var glowShader: GlowKey = null;
-            for (shader_ in this.parallaxGlowShaders) {
-                if (shader_.hasColorData(colorData)) {
-                    glowShader = shader_;
+            for (shader in this.parallaxGlowShaders) {
+                if (shader.hasColorData(colorData)) {
+                    glowShader = shader;
                     break;
                 }
             }
@@ -1098,13 +1098,13 @@ class Greenhouse extends DynamicBiomeDisp {
             layers.push(p.createLayer(0, cloudMinScrollX, cloudMinScrollY));
             layers.push(p.createLayer(0, cloudMinScrollX + 0.1, cloudMinScrollY + 0.1));
             layers.push(p.createLayer(0, cloudMinScrollX + 0.2, cloudMinScrollY + 0.2));
-            for (p1 in points) {
+            for (p in points) {
                 var l: ParallaxLayer;
                 l = this.rng.arrayPick(cast layers);
                 var e: ParallaxElement;
                 var tileName: String = "bg/" + "cloud";
                 e = l.alloc(atlas.getTileRandom(tileName, 0.5, 0.5, self.rng.random, null));
-                e.setPosition(p1.x, p1.y);
+                e.setPosition(p.x, p.y);
             }
         } else {
             if (infos.name == "bulbi" || parallaxName == "bulbi") {
@@ -1130,55 +1130,55 @@ class Greenhouse extends DynamicBiomeDisp {
             }
             return groupName;
         };
-        var loadFromFolder: ((String) -> RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>) = (function(path: String): RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> {
+        var loadFromFolder: ((String) -> RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>) = (function(folderName: String): RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> {
             var ret: RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }> = new RandDeck(this.rng.random);
             var groupLoaded: Array<String> = ([] : Array<String>);
             var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
             while (k.hasNext()) {
-                var k1: String = k.next();
-                var flag: Bool = k1.indexOf(path, null) == 0 && ({
-                    var rootName: String = getRootName(k1);
-                    k1 = rootName;
+                var k: String = k.next();
+                var flag: Bool = k.indexOf(folderName, null) == 0 && ({
+                    var rootName: String = getRootName(k);
+                    k = rootName;
                     groupLoaded.indexOf(rootName, null) == -1;
                 });
                 if (flag) {
                     var maxFrames: Int = 0;
-                    if (groups.exists(k1)) {
+                    if (groups.exists(k)) {
                         var framesLength4: Int;
-                        framesLength4 = (groups.get(k1) : LibGroup).frames.length;
+                        framesLength4 = (groups.get(k) : LibGroup).frames.length;
                         maxFrames = (framesLength4 < maxFrames ? maxFrames : framesLength4);
                     }
-                    if (groups.exists(k1 + "_alpha")) {
+                    if (groups.exists(k + "_alpha")) {
                         var framesLength5: Int;
-                        framesLength5 = (groups.get(k1 + "_alpha") : LibGroup).frames.length;
+                        framesLength5 = (groups.get(k + "_alpha") : LibGroup).frames.length;
                         maxFrames = (framesLength5 < maxFrames ? maxFrames : framesLength5);
                     }
-                    if (groups.exists(k1 + "_BG")) {
+                    if (groups.exists(k + "_BG")) {
                         var framesLength6: Int;
-                        framesLength6 = (groups.get(k1 + "_BG") : LibGroup).frames.length;
+                        framesLength6 = (groups.get(k + "_BG") : LibGroup).frames.length;
                         maxFrames = (framesLength6 < maxFrames ? maxFrames : framesLength6);
                     }
                     for (i in 0...maxFrames) {
                         var d: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; };
                         d = { foreground: null, alpha: null, background: null };
-                        if (groups.exists(k1)) {
-                            if ((groups.get(k1) : LibGroup).frames.length > i) {
-                                if ((groups.get(k1) : LibGroup).frames[i] != null) {
-                                    d.foreground = this.level.slib.getTile(k1, i, rx, ry, null);
+                        if (groups.exists(k)) {
+                            if ((groups.get(k) : LibGroup).frames.length > i) {
+                                if ((groups.get(k) : LibGroup).frames[i] != null) {
+                                    d.foreground = this.level.slib.getTile(k, i, rx, ry, null);
                                 }
                             }
                         }
-                        if (groups.exists(k1 + "_alpha")) {
-                            if ((groups.get(k1 + "_alpha") : LibGroup).frames.length > i) {
-                                if ((groups.get(k1 + "_alpha") : LibGroup).frames[i] != null) {
-                                    d.alpha = this.level.slib.getTile(k1 + "_alpha", i, rx, ry, null);
+                        if (groups.exists(k + "_alpha")) {
+                            if ((groups.get(k + "_alpha") : LibGroup).frames.length > i) {
+                                if ((groups.get(k + "_alpha") : LibGroup).frames[i] != null) {
+                                    d.alpha = this.level.slib.getTile(k + "_alpha", i, rx, ry, null);
                                 }
                             }
                         }
-                        if (groups.exists(k1 + "_BG")) {
-                            if ((groups.get(k1 + "_BG") : LibGroup).frames.length > i) {
-                                if ((groups.get(k1 + "_BG") : LibGroup).frames[i] != null) {
-                                    d.background = this.level.slib.getTile(k1 + "_BG", i, rx, ry, null);
+                        if (groups.exists(k + "_BG")) {
+                            if ((groups.get(k + "_BG") : LibGroup).frames.length > i) {
+                                if ((groups.get(k + "_BG") : LibGroup).frames[i] != null) {
+                                    d.background = this.level.slib.getTile(k + "_BG", i, rx, ry, null);
                                 }
                             }
                         }
@@ -1252,8 +1252,8 @@ class Greenhouse extends DynamicBiomeDisp {
             if (decoZone.flags & 64 != 0) {
                 var rejected: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; } = (deck.draw(null) : RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>).pop();
             } else {
-                var t1: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; } = (deck.draw(null) : RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>).pop();
-                tiles.push({ px: px, foreground: t1.foreground, alpha: t1.alpha, background: t1.background });
+                var t: { var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; } = (deck.draw(null) : RandDeck<{ var alpha: h2d.Tile; var background: h2d.Tile; var foreground: h2d.Tile; }>).pop();
+                tiles.push({ px: px, foreground: t.foreground, alpha: t.alpha, background: t.background });
                 remainingWid -= tile.width;
                 px += tile.width;
             }

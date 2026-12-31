@@ -168,27 +168,27 @@ class StructInterpreter extends tool.mod.script.ScriptInterpreter {
     }
 
     public function setLevelInfoFrom(_levelName: String, _levelInfo: tool.mod.script.LevelInfo): Void {
-        var level_: Rows.LevelRow2 = Data.level.resolve(_levelName, true);
-        if (level_ == null) {
+        var level: Rows.LevelRow2 = Data.level.resolve(_levelName, true);
+        if (level == null) {
             throw "setLevelInfoFrom : The level \"" + _levelName + "\" from which the mob roster should be pulled does not exist.";
         }
-        _levelInfo.p_CopyInfoFrom(level_);
+        _levelInfo.p_CopyInfoFrom(level);
     }
 
     public function setLevelPropsFrom(_levelName: String, _levelProps: tool.mod.script.LevelProps): Void {
-        var level_: Rows.LevelRow2 = Data.level.resolve(_levelName, true);
-        if (level_ == null) {
+        var level: Rows.LevelRow2 = Data.level.resolve(_levelName, true);
+        if (level == null) {
             throw "setLevelPropsFrom : The level \"" + _levelName + "\" from which the mob roster should be pulled does not exist.";
         }
-        _levelProps.p_CopyPropsFrom(level_.props);
+        _levelProps.p_CopyPropsFrom(level.props);
     }
 
     public function addMobRosterFrom(_levelName: String, _mobList: Array<tool.mod.script.LevelMob>): Void {
-        var level_: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: Rows.ItemRowIcon; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Data.Level_mobs>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: Rows.LevelRowProps; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = Data.level.resolve(_levelName, true);
-        if (level_ == null) {
+        var level: { var baseLootLevel: Int; var biome: String; var bonusTripleScrollAfterBC: String; var cellBonus: Float; var dlc: String; var doubleUps: Int; var eliteRoomChance: Float; var eliteWanderChance: Float; var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; }; var group: Int; var icon: Rows.ItemRowIcon; var id: String; var index: Int; var loreDescriptions: Array<{ var text: String; }>; var mapDepth: Int; var minGold: Int; var mobDensity: Float; var mobs: Array<Data.Level_mobs>; var name: String; var nextLevels: Array<{ var gates: Int; var level: String; }>; var parallax: Array<DynElem>; var props: Rows.LevelRowProps; var quarterUpsBC3: Int; var quarterUpsBC4: Int; var specificLoots: Array<{ @:optional var kind: Null<Int>; @:optional var maxDistToSpawn: Null<Int>; var minDistToSpawn: Int; }>; var specificSubBiome: Array<DynElem>; var transitionTo: String; var tripleUps: Int; var worldDepth: Int; } = Data.level.resolve(_levelName, true);
+        if (level == null) {
             throw "addMobRosterFrom : The level \"" + _levelName + "\" from which the info should be pulled does not exist.";
         }
-        var mobs: Array<Data.Level_mobs> = level_.mobs;
+        var mobs: Array<Data.Level_mobs> = level.mobs;
         var i: Int = 0;
         while (i < mobs.length) {
             var m: Data.Level_mobs = mobs[i++];
@@ -236,13 +236,13 @@ class StructInterpreter extends tool.mod.script.ScriptInterpreter {
         var enumsToExpose: haxe.ds.StringMap<Dynamic> = stringMap;
         var enumName: { function hasNext(): Bool; function next(): String; } = enumsToExpose.keys();
         while (enumName.hasNext()) {
-            var enumName1: String = enumName.next();
-            var enumType: Dynamic = enumsToExpose.get(enumName1);
+            var enumName: String = enumName.next();
+            var enumType: Dynamic = enumsToExpose.get(enumName);
             var object: Dynamic = {};
             for (valueName in Type.getEnumConstructs(enumType)) {
                 Reflect.setField(object, valueName, Type.createEnum(enumType, valueName, null));
             }
-            this.variables.set(enumName1, object);
+            this.variables.set(enumName, object);
         }
         this.variables.set("buildMainRooms", this.buildMainRooms);
         this.variables.set("buildMobRoster", this.buildMobRoster);

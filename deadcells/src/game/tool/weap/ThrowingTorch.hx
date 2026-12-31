@@ -29,10 +29,10 @@ class ThrowingTorch extends tool.Cooldown.Weapon {
         b.removeAllLights(true);
         var value2: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(cast(c, Int), 1.2 * cast(value, Float), 5.0 * value2, 0.35);
-        b.onBulletHit = (this_, e) -> {
-        if (e.isSuccess() && b.fireActive) {
-            var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps, this_, this);
-            this_.setAffectS(88, cast(this.itemInf.props.duration, Float), dotDmg, null);
+        b.onBulletHit = (e2, a) -> {
+        if (a.isSuccess() && b.fireActive) {
+            var dotDmg: Float = this.owner.getDoTValue(this.item, this.itemInf.props.dps, e2, this);
+            e2.setAffectS(88, cast(this.itemInf.props.duration, Float), dotDmg, null);
         }
         return;
     };

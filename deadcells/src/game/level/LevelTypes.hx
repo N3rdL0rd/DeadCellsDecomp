@@ -27,7 +27,7 @@ class RoomRect {
         var ret: Bool = true;
         var h = (@:privateAccess placed.h);
         while (h != null) {
-            var item: Dynamic = h.item;
+            var p2: Dynamic = h.item;
             var p: RoomRect = h.item;
             var next = h.next;
             h = h.next;

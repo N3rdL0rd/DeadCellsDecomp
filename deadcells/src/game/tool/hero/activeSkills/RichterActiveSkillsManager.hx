@@ -18,8 +18,8 @@ class RichterActiveSkillsManager extends tool.hero.activeSkills.BeheadedActiveSk
         var id = 0;
         var count = this.activeSkills.length;
         while (id < count) {
-            var slot = id++;
-            this.activeSkills[slot] = new tool.hero.HeroActiveSkillsManager.HeroActiveSkill(slot);
+            var id = id++;
+            this.activeSkills[id] = new tool.hero.HeroActiveSkillsManager.HeroActiveSkill(id);
         }
         var passivePowers: Array<PassivePower> = ([] : Array<PassivePower>);
         passivePowers[0] = cast null;

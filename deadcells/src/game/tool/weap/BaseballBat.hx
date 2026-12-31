@@ -28,13 +28,13 @@ class BaseballBat extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            var e1CanBeHitBy: Bool = e1.canBeHitBy(this.owner);
+            var e: Entity = e.next();
+            var e1CanBeHitBy: Bool = e.canBeHitBy(this.owner);
             var flag: Bool;
             if (e1CanBeHitBy) {
                 var area: tool.Area = (this.areas != null ? this.areas[super.get_cycle()] : null);
-                if (e1.life > 0 && !e1.destroyed) {
-                    if (e1.useRectHitbox) {
+                if (e.life > 0 && !e.destroyed) {
+                    if (e.useRectHitbox) {
                         if (area.isCircle) {
                             var value: Float;
                             if (area.relativeTo == null) {
@@ -49,11 +49,11 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                 value = value2 + area.x * area.relativeTo.dir;
                             }
                             var e1Cx2: Float;
-                            e1Cx2 = e1.cx;
+                            e1Cx2 = e.cx;
                             var value3: Float;
-                            value3 = (e1Cx2 + e1.xr) * 24.0;
+                            value3 = (e1Cx2 + e.xr) * 24.0;
                             var value4: Float;
-                            value4 = value3 - e1.radius;
+                            value4 = value3 - e.radius;
                             var flag2: Bool;
                             if (value >= value4 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value5: Float;
@@ -69,11 +69,11 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     value5 = value6 + area.x * area.relativeTo.dir;
                                 }
                                 var e1Cx4: Float;
-                                e1Cx4 = e1.cx;
+                                e1Cx4 = e.cx;
                                 var value7: Float;
-                                value7 = (e1Cx4 + e1.xr) * 24.0;
+                                value7 = (e1Cx4 + e.xr) * 24.0;
                                 var value8: Float;
-                                value8 = value7 + e1.radius;
+                                value8 = value7 + e.radius;
                                 flag2 = value5 < value8 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
@@ -103,13 +103,13 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     }
                                 }
                                 var e1Cy2: Float;
-                                e1Cy2 = e1.cy;
+                                e1Cy2 = e.cy;
                                 var value13: Float;
-                                value13 = (e1Cy2 + e1.yr) * 24.0;
+                                value13 = (e1Cy2 + e.yr) * 24.0;
                                 var value14: Float;
-                                value14 = value13 - e1.hei * 0.5;
+                                value14 = value13 - e.hei * 0.5;
                                 var value15: Float;
-                                value15 = value14 - e1.hei * 0.5;
+                                value15 = value14 - e.hei * 0.5;
                                 flag3 = value9 >= value15 - area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
@@ -138,13 +138,13 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     }
                                 }
                                 var e1Cy4: Float;
-                                e1Cy4 = e1.cy;
+                                e1Cy4 = e.cy;
                                 var value19: Float;
-                                value19 = (e1Cy4 + e1.yr) * 24.0;
+                                value19 = (e1Cy4 + e.yr) * 24.0;
                                 var value20: Float;
-                                value20 = value19 - e1.hei * 0.5;
+                                value20 = value19 - e.hei * 0.5;
                                 var value21: Float;
-                                value21 = value20 + e1.hei * 0.5;
+                                value21 = value20 + e.hei * 0.5;
                                 flag = value16 < value21 + area.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
@@ -163,11 +163,11 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                 value22 = value23 + area.x * area.relativeTo.dir;
                             }
                             var e1Cx6: Float;
-                            e1Cx6 = e1.cx;
+                            e1Cx6 = e.cx;
                             var value24: Float;
-                            value24 = (e1Cx6 + e1.xr) * 24.0;
+                            value24 = (e1Cx6 + e.xr) * 24.0;
                             var value25: Float;
-                            value25 = value24 - e1.radius;
+                            value25 = value24 - e.radius;
                             var flag4: Bool;
                             if (value22 >= value25 - area.widPx * 0.5) {
                                 var value26: Float;
@@ -183,11 +183,11 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     value26 = value27 + area.x * area.relativeTo.dir;
                                 }
                                 var e1Cx8: Float;
-                                e1Cx8 = e1.cx;
+                                e1Cx8 = e.cx;
                                 var value28: Float;
-                                value28 = (e1Cx8 + e1.xr) * 24.0;
+                                value28 = (e1Cx8 + e.xr) * 24.0;
                                 var value29: Float;
-                                value29 = value28 + e1.radius;
+                                value29 = value28 + e.radius;
                                 flag4 = value26 < value29 + area.widPx * 0.5;
                             } else {
                                 flag4 = false;
@@ -217,13 +217,13 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     }
                                 }
                                 var e1Cy6: Float;
-                                e1Cy6 = e1.cy;
+                                e1Cy6 = e.cy;
                                 var value33: Float;
-                                value33 = (e1Cy6 + e1.yr) * 24.0;
+                                value33 = (e1Cy6 + e.yr) * 24.0;
                                 var value34: Float;
-                                value34 = value33 - e1.hei * 0.5;
+                                value34 = value33 - e.hei * 0.5;
                                 var value35: Float;
-                                value35 = value34 - e1.hei * 0.5;
+                                value35 = value34 - e.hei * 0.5;
                                 flag5 = value30 >= value35 - area.heiPx * 0.5;
                             } else {
                                 flag5 = false;
@@ -252,13 +252,13 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     }
                                 }
                                 var e1Cy8: Float;
-                                e1Cy8 = e1.cy;
+                                e1Cy8 = e.cy;
                                 var value39: Float;
-                                value39 = (e1Cy8 + e1.yr) * 24.0;
+                                value39 = (e1Cy8 + e.yr) * 24.0;
                                 var value40: Float;
-                                value40 = value39 - e1.hei * 0.5;
+                                value40 = value39 - e.hei * 0.5;
                                 var value41: Float;
-                                value41 = value40 + e1.hei * 0.5;
+                                value41 = value40 + e.hei * 0.5;
                                 flag = value36 < value41 + area.heiPx * 0.5;
                             } else {
                                 flag = false;
@@ -301,22 +301,22 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                 }
                             }
                             var e1Cx10: Float;
-                            e1Cx10 = e1.cx;
+                            e1Cx10 = e.cx;
                             var value46: Float;
-                            value46 = (e1Cx10 + e1.xr) * 24.0;
+                            value46 = (e1Cx10 + e.xr) * 24.0;
                             var e1Cy10: Float;
-                            e1Cy10 = e1.cy;
+                            e1Cy10 = e.cy;
                             var value47: Float;
-                            value47 = (e1Cy10 + e1.yr) * 24.0;
+                            value47 = (e1Cy10 + e.yr) * 24.0;
                             var value48: Float;
-                            value48 = value47 - e1.hei * 0.5;
+                            value48 = value47 - e.hei * 0.5;
                             var value49: Float;
                             value49 = area.widPx / 24.0 * 24.0 * 0.5;
                             var value50: Float;
-                            value50 = value49 + e1.radius;
+                            value50 = value49 + e.radius;
                             var value51: Float;
                             value51 = area.widPx / 24.0;
-                            flag = (value12 - value46) * (value12 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e1.radius);
+                            flag = (value12 - value46) * (value12 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e.radius);
                         } else {
                             var value52: Float;
                             if (area.relativeTo == null) {
@@ -331,13 +331,13 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                 value52 = value53 * 24.0 + area.x * area.relativeTo.dir;
                             }
                             var e1Cx12: Float;
-                            e1Cx12 = e1.cx;
+                            e1Cx12 = e.cx;
                             var value54: Float;
-                            value54 = (e1Cx12 + e1.xr) * 24.0;
+                            value54 = (e1Cx12 + e.xr) * 24.0;
                             var value55: Float;
                             value55 = value52 - area.widPx * 0.5;
                             var flag9: Bool;
-                            if (value54 >= value55 - e1.radius * 0.75) {
+                            if (value54 >= value55 - e.radius * 0.75) {
                                 var value56: Float;
                                 if (area.relativeTo == null) {
                                     value56 = area.x;
@@ -351,12 +351,12 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     value56 = value57 * 24.0 + area.x * area.relativeTo.dir;
                                 }
                                 var e1Cx14: Float;
-                                e1Cx14 = e1.cx;
+                                e1Cx14 = e.cx;
                                 var value58: Float;
-                                value58 = e1Cx14 + e1.xr;
+                                value58 = e1Cx14 + e.xr;
                                 var value59: Float;
                                 value59 = value56 + area.widPx * 0.5;
-                                flag9 = value58 * 24.0 < value59 + e1.radius * 0.75;
+                                flag9 = value58 * 24.0 < value59 + e.radius * 0.75;
                             } else {
                                 flag9 = false;
                             }
@@ -385,14 +385,14 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     }
                                 }
                                 var e1Cy12: Float;
-                                e1Cy12 = e1.cy;
+                                e1Cy12 = e.cy;
                                 var value63: Float;
-                                value63 = (e1Cy12 + e1.yr) * 24.0;
+                                value63 = (e1Cy12 + e.yr) * 24.0;
                                 var value64: Float;
-                                value64 = value63 - e1.hei * 0.5;
+                                value64 = value63 - e.hei * 0.5;
                                 var value65: Float;
                                 value65 = value60 - area.heiPx * 0.5;
-                                flag11 = value64 >= value65 - e1.radius * 0.75;
+                                flag11 = value64 >= value65 - e.radius * 0.75;
                             } else {
                                 flag11 = false;
                             }
@@ -420,14 +420,14 @@ class BaseballBat extends tool.Cooldown.Weapon {
                                     }
                                 }
                                 var e1Cy14: Float;
-                                e1Cy14 = e1.cy;
+                                e1Cy14 = e.cy;
                                 var value69: Float;
-                                value69 = (e1Cy14 + e1.yr) * 24.0;
+                                value69 = (e1Cy14 + e.yr) * 24.0;
                                 var value70: Float;
-                                value70 = value69 - e1.hei * 0.5;
+                                value70 = value69 - e.hei * 0.5;
                                 var value71: Float;
                                 value71 = value66 + area.heiPx * 0.5;
-                                flag = value70 < value71 + e1.radius * 0.75;
+                                flag = value70 < value71 + e.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -442,16 +442,16 @@ class BaseballBat extends tool.Cooldown.Weapon {
             var flag13: Bool;
             if (flag) {
                 var owner4: en.Hero = this.owner;
-                var is2: Bool = Std.is(e1, en.inter.Door);
+                var is2: Bool = Std.is(e, en.inter.Door);
                 var flag14: Bool;
-                if (!is2 && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (!is2 && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag14 = false;
                 } else {
                     var levelMap: LevelMap = (owner4._level == null ? null : owner4._level.map);
                     var e1Cx15: Int;
-                    e1Cx15 = e1.cx;
+                    e1Cx15 = e.cx;
                     var e1Cy15: Int;
-                    e1Cy15 = e1.cy;
+                    e1Cy15 = e.cy;
                     if (e1Cx15 >= 0 && e1Cx15 < levelMap.wid && e1Cy15 >= 0 && e1Cy15 < levelMap.hei) {
                         flag14 = levelMap.collisions[e1Cx15 + e1Cy15 * levelMap.wid] & 1 != 0;
                     } else {
@@ -460,8 +460,8 @@ class BaseballBat extends tool.Cooldown.Weapon {
                 }
                 if (flag14) {
                     var n4: Int;
-                    n4 = e1.cx - 1;
-                    flag13 = owner4.sightCheckCase(n4, e1.cy, (null : Null<Int>)) || owner4.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    n4 = e.cx - 1;
+                    flag13 = owner4.sightCheckCase(n4, e.cy, (null : Null<Int>)) || owner4.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var cx17: Float;
                     cx17 = owner4.cx;
@@ -474,15 +474,15 @@ class BaseballBat extends tool.Cooldown.Weapon {
                     var n6: Int;
                     n6 = Std.int((value72 - owner4.hei * 0.5) / 24.0);
                     var e1Cx18: Float;
-                    e1Cx18 = e1.cx;
+                    e1Cx18 = e.cx;
                     var n7: Int;
-                    n7 = Std.int((e1Cx18 + e1.xr) * 24.0 / 24.0);
+                    n7 = Std.int((e1Cx18 + e.xr) * 24.0 / 24.0);
                     var e1Cy18: Float;
-                    e1Cy18 = e1.cy;
+                    e1Cy18 = e.cy;
                     var value73: Float;
-                    value73 = (e1Cy18 + e1.yr) * 24.0;
+                    value73 = (e1Cy18 + e.yr) * 24.0;
                     var n8: Int;
-                    n8 = Std.int((value73 - e1.hei * 0.5) / 24.0);
+                    n8 = Std.int((value73 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n9: Int;
                         n9 = n5;
@@ -1048,8 +1048,8 @@ class BaseballBat extends tool.Cooldown.Weapon {
                 flag13 = false;
             }
             if (flag13) {
-                if (e1.affects[8].length <= 0) {
-                    if (e1.affects[15].length <= 0) {
+                if (e.affects[8].length <= 0) {
+                    if (e.affects[15].length <= 0) {
                         continue;
                     }
                 }
@@ -1106,9 +1106,9 @@ class BaseballBat extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e: Entity = e.next();
+            if (super.canHit(e, null)) {
+                this.hitFromWeapon(e);
                 anyHit = true;
             }
         }

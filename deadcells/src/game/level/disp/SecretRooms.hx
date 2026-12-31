@@ -87,7 +87,7 @@ class SecretRooms extends BiomeDisp {
             flag3 = false;
         }
         if (flag3) {
-            var can: Bool = true;
+            var can3: Bool = true;
             for (x in z.xmin...z.xmax) {
                 var lmap5: LevelMap;
                 lmap5 = this.lmap;
@@ -106,7 +106,7 @@ class SecretRooms extends BiomeDisp {
                     flag4 = true;
                 }
                 if (flag4) {
-                    can = false;
+                    can3 = false;
                 }
             }
             var px: Float = 0.0;
@@ -114,7 +114,7 @@ class SecretRooms extends BiomeDisp {
             if (z.xmax - z.xmin >= 2) {
                 ids.push("engrenageMedium");
             }
-            if (z.xmax - z.xmin >= 3 && can) {
+            if (z.xmax - z.xmin >= 3 && can3) {
                 ids.push("engrenageBig");
             }
             var id: String = this.rng.arrayPick(cast ids);
@@ -320,12 +320,12 @@ class SecretRooms extends BiomeDisp {
         var n: Int;
         var decoGrid: Array<Int>;
         var cx: Int = Std.int((z.xmax + z.xmin) * 0.5);
-        var cy1: Int = Std.int(z.ymax - 1);
-        super.addTile(this.groupBackWallProps, "archeSmall", cx, cy1, 0.5, 1.0, 0.5, 1.0, null, null, null, null, null, null);
+        var cy: Int = Std.int(z.ymax - 1);
+        super.addTile(this.groupBackWallProps, "archeSmall", cx, cy, 0.5, 1.0, 0.5, 1.0, null, null, null, null, null, null);
         var xmin: Int = Std.int(cx - (((z.xmax - z.xmin) : Int) % 2 == 0 ? 1 : 2));
         var xmax: Int = cx + 3;
-        var ymin: Int = cy1 - 4;
-        var ymax: Int = cy1 + 1;
+        var ymin: Int = cy - 4;
+        var ymax: Int = cy + 1;
         for (cy in ymin...ymax) {
             for (cx in xmin...xmax) {
                 lmap = this.lmap;
@@ -357,10 +357,10 @@ class SecretRooms extends BiomeDisp {
             this.addWallLight(z.rooms[0], lightX, lightY);
         } else {
             if (z.xmax - z.xmin >= 8) {
-                var rtEast = (cx + 1) * 24 + tile.width * 0.5;
-                this.addWallLight(z.rooms[0], rtEast, lightY);
-                var rtWest = cx * 24 - tile.width * 0.5;
-                this.addWallLight(z.rooms[0], rtWest, lightY);
+                var lightX = (cx + 1) * 24 + tile.width * 0.5;
+                this.addWallLight(z.rooms[0], lightX, lightY);
+                var lightX2 = cx * 24 - tile.width * 0.5;
+                this.addWallLight(z.rooms[0], lightX2, lightY);
             }
         }
     }

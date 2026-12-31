@@ -50,7 +50,7 @@ class BufferedFileOutput implements tool.log.ILogOutput {
 
     public function saveLogs(): Void {
         var next: Dynamic = null;
-        var log1: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; } = null;
+        var log2: { var date: Date; var pos: haxe.PosInfos; var severity: tool.log.Severity; var text: String; } = null;
         var logText: String;
         var f: sys.io.FileOutput = null;
         try {
@@ -58,8 +58,8 @@ class BufferedFileOutput implements tool.log.ILogOutput {
             var log: tool.RingBuffer = this.buffer;
             while (log.hasNext()) {
                 next = log.next();
-                log1 = next;
-                logText = tool.log.LogUtils.formatOutput(log1);
+                log2 = next;
+                logText = tool.log.LogUtils.formatOutput(log2);
                 f.writeString("" + logText + "\n", null);
                 continue;
             }

@@ -294,11 +294,11 @@ class BackShield extends en.Mob {
             }
         }
     };
-        atk.dynOnTouchEntity = function(this_: Entity): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(e: Entity): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("cc2");
-        atk = super.createOldMobSkill(inf1);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("cc2");
+        atk = super.createOldMobSkill(inf2);
         atk.dynOnChargeStart = function(): Void {
             this.spr.get_anim().play("atkLoad", null, null).loop(null);
         };
@@ -309,7 +309,7 @@ class BackShield extends en.Mob {
         this.setPosCase(this.cx + d, this.cy, null, null);
     };
         atk.dynOnTouchEntity = function(inf: Entity): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf);
         };
     }
 

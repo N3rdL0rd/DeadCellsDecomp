@@ -9,8 +9,8 @@ class FlyingCrow extends en.Mob {
     public static var flyingMagnitude: Float = 0.05;
     public static var flyingSpeedFactor: Float = 0.1;
 
-    public static function create(level_: pr.Level, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int, dx: Float, hero: en.Hero, crowManager: en.CrowManager): en.mob.FlyingCrow {
-        var e: en.mob.FlyingCrow = new en.mob.FlyingCrow(level_, cx, cy, dmgTier, lifeTier, dx, hero, crowManager);
+    public static function create(level: pr.Level, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int, dx: Float, hero: en.Hero, crowManager: en.CrowManager): en.mob.FlyingCrow {
+        var e: en.mob.FlyingCrow = new en.mob.FlyingCrow(level, cx, cy, dmgTier, lifeTier, dx, hero, crowManager);
         e.init();
         return e;
     }
@@ -23,15 +23,15 @@ class FlyingCrow extends en.Mob {
     public var isNew: Bool;
     public var initDx: Float;
 
-    public function new(level_: pr.Level, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int, dx: Float, hero: en.Hero, crowManager: en.CrowManager) {
-        super(level_, cx, cy, "FlyingCrow", dmgTier, lifeTier);
+    public function new(level: pr.Level, cx: Int, cy: Int, dmgTier: Int, lifeTier: Int, dx: Float, hero: en.Hero, crowManager: en.CrowManager) {
+        super(level, cx, cy, "FlyingCrow", dmgTier, lifeTier);
         this.hero = hero;
         this.crowManager = crowManager;
         super.setPosCase(cx, cy, cast 0, cast 1);
         this.hei = 24.0;
         this.radius = 14.399999999999999;
         super.set_targetable(true);
-        super.set_team(level_.teamMob);
+        super.set_team(level.teamMob);
         super.removeAllAffects(5);
         super.disableAllPhysics(true);
         this.initDx = dx;

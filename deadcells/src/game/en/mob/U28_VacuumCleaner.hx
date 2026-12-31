@@ -301,7 +301,7 @@ class U28_VacuumCleaner extends en.Mob {
             return;
         };
         atk.dynOnAttackAnim = function(): Void { atk.playReleaseSfx(null, null); };
-        atk.dynOnExecute = function(value: Float): Void {
+        atk.dynOnExecute = function(r: Float): Void {
             var enumIndex2: Int = Type.enumIndex(this.state);
             switch (enumIndex2) {
                 case 0:
@@ -365,50 +365,50 @@ class U28_VacuumCleaner extends en.Mob {
             }
             return;
         };
-        atk.dynOnTouchEntity = (this_) -> {
+        atk.dynOnTouchEntity = (r) -> {
             if (this.aTarget != null) {
                 var aTarget3: Entity = this.aTarget;
                 this.aTarget.bump((aTarget3==null ? this.dir : ((this.cx+this.xr)*24.0 > (aTarget3.cx+aTarget3.xr)*24.0 ? -1:1))*cast(inf.props.bump,Float),0.0,null);
             }
-            tool.atk.AttackUtils.createFromMobAndHit(this, cast(inf.power, Float) * (this.upgradeMultiplier * 0.7), null, this_);
+            tool.atk.AttackUtils.createFromMobAndHit(this, cast(inf.power, Float) * (this.upgradeMultiplier * 0.7), null, r);
             return;
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("megaPunchCombo");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("megaPunchCombo");
+        var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
         var enumIndex3: Int = Type.enumIndex(this.state);
         switch (enumIndex3) {
             case 0:
             case 1:
-                atk1.addFrontRect(inf1.radius * 2.4, cast(inf1.props.height, Float) * 2.4, null, null, null);
+                atk4.addFrontRect(inf4.radius * 2.4, cast(inf4.props.height, Float) * 2.4, null, null, null);
             case 2:
-                atk1.addFrontRect(inf1.radius * 3.5, cast(inf1.props.height, Float) * 3.0, null, null, null);
+                atk4.addFrontRect(inf4.radius * 3.5, cast(inf4.props.height, Float) * 3.0, null, null, null);
         }
-        atk1.dynOnChargeStart = () -> {
-            atk1.playChargeSfx(null, null);
+        atk4.dynOnChargeStart = () -> {
+            atk4.playChargeSfx(null, null);
             this.spr.get_anim().play("AtkB", null, null);
             return;
         };
-        atk1.dynOnAttackAnim = function(): Void { atk1.playReleaseSfx(null, null); };
-        atk1.dynOnChargeComplete = function(): Void { this.resetNextIsTeleport(); };
-        atk1.dynOnExecute = (this_) -> {
+        atk4.dynOnAttackAnim = function(): Void { atk4.playReleaseSfx(null, null); };
+        atk4.dynOnChargeComplete = function(): Void { this.resetNextIsTeleport(); };
+        atk4.dynOnExecute = (r) -> {
             var enumIndex2: Int = Type.enumIndex(this.state);
             switch (enumIndex2) {
                 case 0:
                 case 1:
                     this._level.viewport.shakeS(0.6, 0.9, 0.35);
-                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("comboMedium"), (this.cx + this.xr) * 24.0 + this.dir, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk1.getCastSpeed());
+                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("comboMedium"), (this.cx + this.xr) * 24.0 + this.dir, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk4.getCastSpeed());
                 case 2:
                     this._level.viewport.shakeS(1.6, 1.9, 0.35);
-                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("comboBig"), (this.cx + this.xr) * 24.0 + this.dir, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk1.getCastSpeed());
+                    this._level.fx.playDynamicAtlasAnim(this.sbFx, DynamicLoadAtlas.FxGoldGorger, fxs.get("comboBig"), (this.cx + this.xr) * 24.0 + this.dir, (this.cy + this.yr) * 24.0, this.dir, 90, 1.0, atk4.getCastSpeed());
             }
             return;
         };
-        atk1.dynOnTouchEntity = (inf) -> {
+        atk4.dynOnTouchEntity = (inf) -> {
             var value7: Float;
-            tool.atk.AttackUtils.createFromMobAndHit(this, cast(inf1.power, Float) * (this.upgradeMultiplier * 0.7), null, inf);
+            tool.atk.AttackUtils.createFromMobAndHit(this, cast(inf4.power, Float) * (this.upgradeMultiplier * 0.7), null, inf);
             if (this.aTarget != null) {
                 var aTarget3: Entity = this.aTarget;
-                this.aTarget.bump((aTarget3==null ? this.dir : ((this.cx+this.xr)*24.0 > (aTarget3.cx+aTarget3.xr)*24.0 ? -1:1))*cast(inf1.props.bump,Float)*(this.upgradeMultiplier*0.7),0.0,null);
+                this.aTarget.bump((aTarget3==null ? this.dir : ((this.cx+this.xr)*24.0 > (aTarget3.cx+aTarget3.xr)*24.0 ? -1:1))*cast(inf4.props.bump,Float)*(this.upgradeMultiplier*0.7),0.0,null);
             }
             return;
         };
@@ -512,7 +512,7 @@ class U28_VacuumCleaner extends en.Mob {
             }else{targetPf[0]=null;atkPos[0]=null;}
             return;
         };
-        atk3.dynOnCharging = (this_) -> {
+        atk3.dynOnCharging = (r) -> {
             var value6: Float;
             var levelMap: LevelMap;
             var cy2: Int;
@@ -540,7 +540,7 @@ class U28_VacuumCleaner extends en.Mob {
                             flag3 = false;
                         }
                         if (flag3) {
-                            this._level.fx.mushroomAnnounce(tcx * 24, atkPos[0].cy * 24, this_ * 1.5);
+                            this._level.fx.mushroomAnnounce(tcx * 24, atkPos[0].cy * 24, r * 1.5);
                         }
                     }
                 }
@@ -812,21 +812,21 @@ class U28_VacuumCleaner extends en.Mob {
                 o = team.opponentsIterator.reset(team);
             }
             while (o.hasNext()) {
-                var o1: Entity = o.next();
-                var flag5: Bool = o1._level != null && (o1._level == null ? null : o1._level.map) != null && ((o1._level == null ? null : o1._level.map).hasColl(o1.cx, o1.cy + 1) && o1.yr >= (o1._level == null ? null : o1._level.map).getGroundYr(o1.cx, o1.cy, o1.xr, o1.yr) && o1.dy == 0.0 || !o1.ignoreSlopes && Math.abs(o1.dy) < 0.1 && ({ var slopeMap: LevelMap = (o1._level == null ? null : o1._level.map); var slopeX: Int = o1.cx; var slopeY: Int = o1.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
+                var o: Entity = o.next();
+                var flag5: Bool = o._level != null && (o._level == null ? null : o._level.map) != null && ((o._level == null ? null : o._level.map).hasColl(o.cx, o.cy + 1) && o.yr >= (o._level == null ? null : o._level.map).getGroundYr(o.cx, o.cy, o.xr, o.yr) && o.dy == 0.0 || !o.ignoreSlopes && Math.abs(o.dy) < 0.1 && ({ var slopeMap: LevelMap = (o._level == null ? null : o._level.map); var slopeX: Int = o.cx; var slopeY: Int = o.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
                 if (flag5) {
-                    var o1Cx2: Int = o1.cx;
+                    var o1Cx2: Int = o.cx;
                     var atkPo3: tool.CPoint = atkPos[0];
                     if (Math.abs(o1Cx2 - atkPo3.cx) < (cast(inf3.props.width, Float) * (this.upgradeMultiplier * 2.5) + 1.0) / 2.0) {
-                        var pf = o1.get_pf();
+                        var pf = o.get_pf();
                         var targetPf2: Platform = targetPf[0];
                         if (pf == targetPf2) {
                             a = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
                             a.addTag(7);
                             a.addTag(14);
-                            tool.atk.AttackUtils.hit(a, o1);
+                            tool.atk.AttackUtils.hit(a, o);
                             if (a.isSuccess()) {
-                                o1.setAffectS(8,cast(inf3.props.stunTime,Float),true);
+                                o.setAffectS(8,cast(inf3.props.stunTime,Float),true);
                             }
                         }
                     }

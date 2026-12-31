@@ -32,8 +32,8 @@ class Mirror extends en.Interactive {
     public var fdAlpha: FrameData;
     public var fdSprite: FrameData;
 
-    public function new(level_: pr.Level, x: Int, y: Int) {
-        super(level_, x, y);
+    public function new(level: pr.Level, x: Int, y: Int) {
+        super(level, x, y);
         this.hei = 120.0;
     }
 

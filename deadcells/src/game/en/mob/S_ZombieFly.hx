@@ -111,12 +111,12 @@ class S_ZombieFly extends en.Mob {
             }
             atk.playReleaseSfx(null, null);
         };
-        atk.dynOnTouchEntity = function(this_): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(e): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("flee");
-        this.flee = new OldSkill(inf1.id, this, this.onFlee);
-        this.flee.setTimers(inf1.charge, inf1.coolDown, null);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("flee");
+        this.flee = new OldSkill(inf2.id, this, this.onFlee);
+        this.flee.setTimers(inf2.charge, inf2.coolDown, null);
         this.arcSkill = super.getOldSkillInfos("arc");
     }
 
@@ -258,17 +258,17 @@ class S_ZombieFly extends en.Mob {
         super.fixedUpdate();
         var flyRadius: Int = 24;
         var d: Float;
-        for (e1001 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 53100) : Array<en.mob.S_ZombieFly>)) {
+        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 53100) : Array<en.mob.S_ZombieFly>)) {
             var flag: Bool;
-            if (e1001 != this && !e1001.destroyed) {
+            if (e != this && !e.destroyed) {
                 var value: Float;
-                if (e1001 == null) {
+                if (e == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
-                    value2 = this.cx + this.xr - (e1001.cx + e1001.xr);
+                    value2 = this.cx + this.xr - (e.cx + e.xr);
                     var value3: Float;
-                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1001.cy + e1001.yr - 0.020833333333333333332 * e1001.hei);
+                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333333332 * e.hei);
                     value = value2 * value2 + value3 * value3;
                 }
                 flag = value <= 36.0;
@@ -276,7 +276,7 @@ class S_ZombieFly extends en.Mob {
                 flag = false;
             }
             if (flag) {
-                if (e1001 == null) {
+                if (e == null) {
                     d = 99999.0;
                 } else {
                     var value4: Float;
@@ -284,20 +284,20 @@ class S_ZombieFly extends en.Mob {
                     var value5: Float;
                     value5 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     var value6: Float;
-                    value6 = (e1001.cx + e1001.xr) * 24.0;
+                    value6 = (e.cx + e.xr) * 24.0;
                     var value7: Float;
-                    value7 = (e1001.cy + e1001.yr) * 24.0 - e1001.hei * 0.5;
+                    value7 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     d = (value4 - value6) * (value4 - value6) + (value5 - value7) * (value5 - value7);
                 }
                 var r: Int;
                 r = flyRadius * 2;
                 if (r * r >= d) {
                     var a: Float;
-                    a = Math.atan2((e1001.cy + e1001.yr) * 24.0 - e1001.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e1001.cx + e1001.xr) * 24.0 - (this.cx + this.xr) * 24.0);
+                    a = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0);
                     var base: Float;
                     base = 0.04 * (r - Math.sqrt(d)) / 24.0;
                     this.dx -= Math.cos(a) * base * 0.5;
-                    e1001.dx += Math.cos(a) * base * 0.5;
+                    e.dx += Math.cos(a) * base * 0.5;
                 }
             }
         }
@@ -330,9 +330,9 @@ class S_ZombieFly extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            var value8: Float = (e1.cx + e1.xr) * 24.0;
-            var value9: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var e: Entity = e.next();
+            var value8: Float = (e.cx + e.xr) * 24.0;
+            var value9: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             var value10: Float = (this.cx + this.xr) * 24.0;
             var value11: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
             var linked2: en.mob.S_ZombieFly = this.linked;
@@ -352,25 +352,25 @@ class S_ZombieFly extends en.Mob {
             d = Math.sqrt(value15);
             if (d < this.arcSkill.radius * 24.0) {
                 var linked4: en.mob.S_ZombieFly = this.linked;
-                var dir: Int = (((e1.cx + e1.xr) * 24.0 - (this.cx + this.xr) * 24.0) * ((linked4.cy + linked4.yr) * 24.0 - linked4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) - ((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * ((linked4.cx + linked4.xr) * 24.0 - (this.cx + this.xr) * 24.0) >= 0.0 ? 1 : -1);
+                var dir: Int = (((e.cx + e.xr) * 24.0 - (this.cx + this.xr) * 24.0) * ((linked4.cy + linked4.yr) * 24.0 - linked4.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) - ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5)) * ((linked4.cx + linked4.xr) * 24.0 - (this.cx + this.xr) * 24.0) >= 0.0 ? 1 : -1);
                 var n: Int = (dir == dirCompare ? 1 : -1);
                 dir = n;
-                if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this) && tool.atk.AttackUtils.createFromMobAndHit(this, this.arcSkill.power, null, e1).isSuccess()) {
+                if (e.life > 0 && !e.destroyed && e.canBeHitBy(this) && tool.atk.AttackUtils.createFromMobAndHit(this, this.arcSkill.power, null, e).isSuccess()) {
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
                     cd2._unsetK(480247808);
-                    e1.cancelVelocities();
+                    e.cancelVelocities();
                     var parent3: Entity;
                     parent3 = this.parent;
                     var parent4: Entity;
                     parent4 = this.parent;
                     var ang: Float;
-                    ang = Math.atan2((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - ((parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5), (e1.cx + e1.xr) * 24.0 - (parent4.cx + parent4.xr) * 24.0);
+                    ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((parent3.cy + parent3.yr) * 24.0 - parent3.hei * 0.5), (e.cx + e.xr) * 24.0 - (parent4.cx + parent4.xr) * 24.0);
                     var value19: Float;
                     value19 = Math.cos(ang) * dir * cast(this.arcSkill.props.bump, Float);
                     var value20: Float;
                     value20 = Math.sin(ang) * dir * cast(this.arcSkill.props.bump, Float);
-                    e1.bump(value19, value20, null);
+                    e.bump(value19, value20, null);
                 }
             }
         }

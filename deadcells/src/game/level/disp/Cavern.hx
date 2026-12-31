@@ -47,36 +47,36 @@ class Cavern extends BiomeDisp {
         var rubyRocks: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         var k: { function hasNext(): Bool; function next(): String; } = groups.keys();
         while (k.hasNext()) {
-            var k1: String;
-            k1 = k.next();
-            var frames = (groups.get(k1) : LibGroup).frames;
-            if (k1.indexOf("foliageGround", null) == 0) {
+            var k2: String;
+            k2 = k.next();
+            var frames = (groups.get(k2) : LibGroup).frames;
+            if (k2.indexOf("foliageGround", null) == 0) {
                 for (i in 0...frames.length) {
                     if (frames[i] != null) {
-                        this.groundFoliageDeck.push(this.level.slib.getTile(k1, i, 0.0, 1.0, null));
+                        this.groundFoliageDeck.push(this.level.slib.getTile(k2, i, 0.0, 1.0, null));
                     }
                 }
             } else {
-                if (k1 == "rockCeiling") {
+                if (k2 == "rockCeiling") {
                     for (i in 0...frames.length) {
                         if (frames[i] != null) {
-                            this.rockCeilingDeck.push(this.level.slib.getTile(k1, i, 0.0, 0.0, null));
+                            this.rockCeilingDeck.push(this.level.slib.getTile(k2, i, 0.0, 0.0, null));
                         }
                     }
                 } else {
-                    if (k1 == "rockRuby") {
+                    if (k2 == "rockRuby") {
                         var framesLength3: Int;
                         for (i in 0...frames.length) {
                             if (frames[i] != null) {
-                                rubyRocks.push(this.level.slib.getTile(k1, i, 0.0, 1.0, null));
+                                rubyRocks.push(this.level.slib.getTile(k2, i, 0.0, 1.0, null));
                             }
                         }
                     } else {
-                        if (k1 == "rock") {
+                        if (k2 == "rock") {
                             var framesLength4: Int;
                             for (i in 0...frames.length) {
                                 if (frames[i] != null) {
-                                    blueRocks.push(this.level.slib.getTile(k1, i, 0.0, 1.0, null));
+                                    blueRocks.push(this.level.slib.getTile(k2, i, 0.0, 1.0, null));
                                 }
                             }
                         }
@@ -216,7 +216,7 @@ class Cavern extends BiomeDisp {
                 } else {
                     flag8 = false;
                 }
-                if (flag8) { var sample = (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.4; if (sample > threshold) {
+                if (flag8) { var p = (perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.4; if (p > threshold) {
                         var t: h2d.Tile = this.level.slib.getTileRandom("stoneStamp", cast 0, cast 0, this.rng.random, null);
                         super.addPixelTile(this.groupFrontWallProps, t, cx * 24, cy * 24, flags, flags, null, null, null, null);
                     }}
@@ -662,9 +662,9 @@ class Cavern extends BiomeDisp {
         for (r in this.level.map.rooms) {
             for (m in r.getMarkersOfType("HorizontalStructure")) {
                 var remainingWid: Int = m.width * 24;
-                var n2: Int = r.x + m.cx;
-                n2 *= 24;
-                var n3: Int = (r.y + m.cy) * 24;
+                var px: Int = r.x + m.cx;
+                px *= 24;
+                var py: Int = (r.y + m.cy) * 24;
                 var curSize: Int = 3;
                 while (this.lmap.wid * 24 > 0) {
                     if (curSize <= 0) {
@@ -672,9 +672,9 @@ class Cavern extends BiomeDisp {
                     }
                     while (remainingWid >= curSize * 24) {
                         t = this.level.slib.getTileRandom("columnHorizTile" + curSize, cast 0, cast 0, this.rng.random, null);
-                        super.addPixelTile(this.groupBackWallProps, t, n2, n3, 262144, null, null, null, null, null);
+                        super.addPixelTile(this.groupBackWallProps, t, px, py, 262144, null, null, null, null, null);
                         remainingWid -= t.width;
-                        n2 += t.width;
+                        px += t.width;
                     }
                     curSize--;
                 }
@@ -723,47 +723,47 @@ class Cavern extends BiomeDisp {
         var tilesB: Array<h2d.Tile> = [for (item2 in ((str2 == null ? atlas.currentGroup : atlas.groups.get(str2))).anim) atlas.getTile(str2, item2, 0.0, 0.0)];
         var str3: String = "bg/" + "bgA";
         var tilesA: Array<h2d.Tile> = [for (item3 in ((str3 == null ? atlas.currentGroup : atlas.groups.get(str3))).anim) atlas.getTile(str3, item3, 0.0, 0.0)];
-        var p1: ParallaxBatch = this.createParallaxBatch(t, Const.DP_BACKGROUND);
-        var l: ParallaxLayer = p1.createLayer(0, 0.0, 0.0);        var tileName2: String = "bg/" + "tower";
+        var p2: ParallaxBatch = this.createParallaxBatch(t, Const.DP_BACKGROUND);
+        var l: ParallaxLayer = p2.createLayer(0, 0.0, 0.0);        var tileName2: String = "bg/" + "tower";
         var e: ParallaxElement = l.alloc(atlas.getTileRandom(tileName2, 0.5, 1.0, self.rng.random, null));
         var lmapBounds5: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds6: h2d.col.Bounds = this.lmap.bounds;
         e.setPosition((lmapBounds5.xMax - lmapBounds5.xMin) * 0.5, lmapBounds6.yMax - lmapBounds6.yMin);
-        (cast p1.addShader(new LScatContrib(0.0)) : LScatContrib);
-        p1 = this.createParallaxBatch(t, Const.DP_BACKGROUND);
-        l = p1.createLayer(0, 0.02, 0.02);        var tileName3: String = "bg/" + "towerClouds";
+        (cast p2.addShader(new LScatContrib(0.0)) : LScatContrib);
+        p2 = this.createParallaxBatch(t, Const.DP_BACKGROUND);
+        l = p2.createLayer(0, 0.02, 0.02);        var tileName3: String = "bg/" + "towerClouds";
         e = l.alloc(atlas.getTileRandom(tileName3, 0.5, 0.5, self.rng.random, null));
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
         e.setPosition((lmapBounds3.xMax - lmapBounds3.xMin) * 0.5, (lmapBounds4.yMax - lmapBounds4.yMin) * 0.66);
-        var l0: ParallaxLayer = p1.createLayer(0, 0.4, 0.4);
-        l0.hfill(tilesA, this.lmap.bounds.yMin, null, null, null, self.rng.random, (function(parallaxElement: ParallaxElement, __a1: Int): Void {
-            l0.vfill(tilesA, parallaxElement.px, parallaxElement.py, null, null, self.rng.random, null);
+        var l3: ParallaxLayer = p2.createLayer(0, 0.4, 0.4);
+        l3.hfill(tilesA, this.lmap.bounds.yMin, null, null, null, self.rng.random, (function(e: ParallaxElement, ti: Int): Void {
+            l3.vfill(tilesA, e.px, e.py, null, null, self.rng.random, null);
         }));
-        var l1: ParallaxLayer = p1.createLayer(0, 0.7, 0.7);
-        l1.hfill(tilesB, this.lmap.bounds.yMin, null, null, null, self.rng.random, (function(parallaxElement: ParallaxElement, __a1: Int): Void {
-            l1.vfill(tilesB, parallaxElement.px, parallaxElement.py, null, null, self.rng.random, null);
+        var l4: ParallaxLayer = p2.createLayer(0, 0.7, 0.7);
+        l4.hfill(tilesB, this.lmap.bounds.yMin, null, null, null, self.rng.random, (function(e: ParallaxElement, ti: Int): Void {
+            l4.vfill(tilesB, e.px, e.py, null, null, self.rng.random, null);
         }));
-        var l2: ParallaxLayer = p1.createLayer(0, 0.9, 0.9);
-        l2.hfill(tilesC, this.lmap.bounds.yMin, null, null, null, self.rng.random, (function(parallaxElement: ParallaxElement, __a1: Int): Void {
-            l2.vfill(tilesC, parallaxElement.px, parallaxElement.py, null, null, self.rng.random, null);
+        var l2: ParallaxLayer = p2.createLayer(0, 0.9, 0.9);
+        l2.hfill(tilesC, this.lmap.bounds.yMin, null, null, null, self.rng.random, (function(e: ParallaxElement, ti: Int): Void {
+            l2.vfill(tilesC, e.px, e.py, null, null, self.rng.random, null);
         }));
         p = this.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);        var tileName4: String = "bg/" + "linearGradientAlpha";
-        var e1: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(tileName4, self.rng.random, null), p);
-        e1.y = -1.0;
+        var e2: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(tileName4, self.rng.random, null), p);
+        e2.y = -1.0;
         var pVwid2: Float = p.vwid;
         var pBounds3: h2d.col.Bounds = p.bounds;
-        e1.scaleX = ((pBounds3.xMax - pBounds3.xMin - pVwid2) * p.scrollX + pVwid2) / e1.tile.width;
+        e2.scaleX = ((pBounds3.xMax - pBounds3.xMin - pVwid2) * p.scrollX + pVwid2) / e2.tile.width;
         var pVhei2: Float = p.vhei;
         var pBounds4: h2d.col.Bounds = p.bounds;
-        e1.scaleY = ((pBounds4.yMax - pBounds4.yMin - pVhei2) * p.scrollY + pVhei2) / e1.tile.height;
-        e1.scaleY *= 0.42;
-        var e1Color: h3d.Vector = e1.color;
+        e2.scaleY = ((pBounds4.yMax - pBounds4.yMin - pVhei2) * p.scrollY + pVhei2) / e2.tile.height;
+        e2.scaleY *= 0.42;
+        var e1Color: h3d.Vector = e2.color;
         e1Color.x = 0.12156862745098039;
         e1Color.y = 0.4588235294117647;
         e1Color.z = 0.49411764705882355;
         e1Color.w = 1.0;
-        e1.alpha = 1.0;
+        e2.alpha = 1.0;
         p = this.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var pBounds5: h2d.col.Bounds = p.bounds;
         p.x = 0.0;
@@ -772,20 +772,20 @@ class Cavern extends BiomeDisp {
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);
-        var e11: h2d.Bitmap = new h2d.Bitmap(t, p);
+        var e3: h2d.Bitmap = new h2d.Bitmap(t, p);
         var pVwid3: Float = p.vwid;
         var pBounds6: h2d.col.Bounds = p.bounds;
-        e11.scaleX = ((pBounds6.xMax - pBounds6.xMin - pVwid3) * p.scrollX + pVwid3) / e11.tile.width;
+        e3.scaleX = ((pBounds6.xMax - pBounds6.xMin - pVwid3) * p.scrollX + pVwid3) / e3.tile.width;
         var pVhei3: Float = p.vhei;
         var pBounds7: h2d.col.Bounds = p.bounds;
-        e11.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei3) * p.scrollY + pVhei3) / e11.tile.height;
-        e11.scaleY *= 0.45;
-        var e11Color: h3d.Vector = e11.color;
+        e3.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei3) * p.scrollY + pVhei3) / e3.tile.height;
+        e3.scaleY *= 0.45;
+        var e11Color: h3d.Vector = e3.color;
         e11Color.x = 0.24705882352941178;
         e11Color.y = 0.047058823529411764;
         e11Color.z = 0.16470588235294117;
         e11Color.w = 1.0;
-        e11.alpha = 0.7;
+        e3.alpha = 0.7;
     }
 
     public function renderGiantBackground(): Void {

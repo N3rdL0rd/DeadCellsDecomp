@@ -611,18 +611,18 @@ class Bullet extends Entity {
         switch (tail) {
             case None:
                 return 16757504;
-            case Line(enumParam11, _, _):
-                c = enumParam11;
-                return enumParam11;
-            case Dots(enumParam12):
-                c = enumParam12;
-                return enumParam12;
-            case LineDots(enumParam13):
-                c = enumParam13;
-                return enumParam13;
-            case Custom(s, enumParam14, _, _):
-                c = enumParam14;
-                return enumParam14;
+            case Line(c2, _, _):
+                c = c2;
+                return c2;
+            case Dots(c2):
+                c = c2;
+                return c2;
+            case LineDots(c2):
+                c = c2;
+                return c2;
+            case Custom(s, c2, _, _):
+                c = c2;
+                return c2;
             default:
                 return 0;
         }
@@ -935,9 +935,9 @@ class Bullet extends Entity {
         var tVal: Float = 60.0 * (0.2 + Math.random() * 0.2);
         bytes2.setF64(0 << 3, tVal);
         var t: Array<Float> = cast hl.types.ArrayBase.allocF64(bytes2, 1);
-        this._level.game.createChildProcess(function(__arg0: Process) {
+        this._level.game.createChildProcess(function(p: Process) {
             if (s.destroyed) {
-                __arg0.destroyed = true;
+                p.destroyed = true;
             }
             var rot: Float = baseAng + Math.cos(t[0] * 0.3 + oscOffset) * 0.6 * oscPow[0];
             s.rotation = rot;
@@ -946,7 +946,7 @@ class Bullet extends Entity {
             if (t[0] <= 0.0) {
                 s.alpha -= 0.03;
                 if (s.alpha <= 0.0) {
-                    __arg0.destroyed = true;
+                    p.destroyed = true;
                 }
             }
         }, function(_arg: Process) {
@@ -1058,8 +1058,8 @@ class Bullet extends Entity {
                 var sdy: Float = -(3.0 + Math.random() * 2.0);
         var sdr: Float = 0.5 + Math.random() * 0.19999999999999996;
         var t: Float = 60.0 * (0.4 + Math.random() * 0.19999999999999996);
-        this._level.game.createChildProcess(function(__arg0: Process) {if (s.destroyed) {
-    __arg0.destroyed = true;
+        this._level.game.createChildProcess(function(p: Process) {if (s.destroyed) {
+    p.destroyed = true;
 }
 var sprite: HSprite = s;
 var rotation: Float = sprite.rotation + sdr * this.get_tmod();
@@ -1078,7 +1078,7 @@ t -= this.get_tmod();
 if (t <= 0.0) {
     s.alpha -= 0.03;
     if (s.alpha <= 0.0) {
-        __arg0.destroyed = true;
+        p.destroyed = true;
     }
 }
 }, function(_arg: Process) {

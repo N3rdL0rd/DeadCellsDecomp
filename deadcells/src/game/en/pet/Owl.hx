@@ -2071,28 +2071,28 @@ class Owl extends en.Pet {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (e1.life > 0 && !e1.destroyed && Std.is(e1, en.Mob) && e1.canBeHitBy(this.parent)) {
-                if (e1.affects[28].length <= 0) {
-                    if (e1.affects[76].length <= 0) {
+            var e: Entity = e.next();
+            if (e.life > 0 && !e.destroyed && Std.is(e, en.Mob) && e.canBeHitBy(this.parent)) {
+                if (e.affects[28].length <= 0) {
+                    if (e.affects[76].length <= 0) {
                         var parent3: Entity;
                         parent3 = this.parent;
                         var value2: Float;
-                        if (e1 == null) {
+                        if (e == null) {
                             value2 = 99999.0;
                         } else {
                             var value3: Float;
-                            if (e1 == null) {
+                            if (e == null) {
                                 value3 = 99999.0;
                             } else {
                                 var e1Xr: Float;
-                                e1Xr = e1.xr;
+                                e1Xr = e.xr;
                                 var value4: Float;
-                                value4 = (parent3.cx + parent3.xr) - (e1.cx + e1.xr);
+                                value4 = (parent3.cx + parent3.xr) - (e.cx + e.xr);
                                 var value5: Float;
                                 value5 = (parent3.cy + parent3.yr) - 0.020833333333333332 * parent3.hei;
                                 var value6: Float;
-                                value6 = (e1.cy + e1.yr) - 0.020833333333333332 * e1.hei;
+                                value6 = (e.cy + e.yr) - 0.020833333333333332 * e.hei;
                                 value3 = value4 * value4 + (value5 - value6) * (value5 - value6);
                             }
                             value2 = Math.sqrt(value3);
@@ -2151,7 +2151,7 @@ class Owl extends en.Pet {
             }
             if (flag) {
                 var parent4: Entity = this.parent;
-                if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag2 = false;
                 } else {
                     if (parent4._level == null) {
@@ -2159,8 +2159,8 @@ class Owl extends en.Pet {
                     } else {
                         levelMap = parent4._level.map;
                     }
-                    var e1Cx3: Int = e1.cx;
-                    var e1Cy3: Int = e1.cy;
+                    var e1Cx3: Int = e.cx;
+                    var e1Cy3: Int = e.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy3 >= 0 && e1Cy3 < levelMap.hei) {
                         flag2 = levelMap.collisions[e1Cx3 + e1Cy3 * levelMap.wid] & 1 != 0;
                     } else {
@@ -2168,12 +2168,12 @@ class Owl extends en.Pet {
                     }
                 }
                 if (flag2) {
-                    flag3 = parent4.sightCheckCase((e1.cx - 1), e1.cy, (null : Null<Int>)) || parent4.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    flag3 = parent4.sightCheckCase((e.cx - 1), e.cy, (null : Null<Int>)) || parent4.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var n46: Int = Std.int((parent4.cx + parent4.xr) * 24.0 / 24.0);
                     var n47: Int = Std.int((((parent4.cy + parent4.yr) * 24.0) - parent4.hei * 0.5) / 24.0);
-                    var n48: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                    var n49: Int = Std.int((((e1.cy + e1.yr) * 24.0) - e1.hei * 0.5) / 24.0);
+                    var n48: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var n49: Int = Std.int((((e.cy + e.yr) * 24.0) - e.hei * 0.5) / 24.0);
                     if (omitted != null) {
                         var n50: Int = n46;
                         var n51: Int = n47;
@@ -2516,13 +2516,13 @@ class Owl extends en.Pet {
                 flag3 = false;
             }
             if (flag3) {
-                if (e1.cd.fastCheck.exists(-1908408320) && !e1.cd.fastCheck.exists(-1906311168 | (this.__uid & 2097151))) {
-                    secondChoice = e1;
+                if (e.cd.fastCheck.exists(-1908408320) && !e.cd.fastCheck.exists(-1906311168 | (this.__uid & 2097151))) {
+                    secondChoice = e;
                 } else {
-                    this.target = e1;
-                    e1Cd4 = e1.cd;
-                    e1Cd2 = e1.cd;
-                    value = 0.8 * e1.cd.baseFps;
+                    this.target = e;
+                    e1Cd4 = e.cd;
+                    e1Cd2 = e.cd;
+                    value = 0.8 * e.cd.baseFps;
                     fastCheck = e1Cd4.fastCheck;
                     if (e1Cd4.fastCheck.exists(-1908408320)) {
                         flag21 = true;
@@ -2531,11 +2531,11 @@ class Owl extends en.Pet {
                         flag21 = false;
                     }
                     if (!flag21) {
-                        e1Cd5 = e1.cd;
+                        e1Cd5 = e.cd;
                         uid = this.__uid;
                         n45 = -1906311168 | (this.__uid & 2097151);
-                        e1Cd3 = e1.cd;
-                        e1Cd5._setF(n45, 0.8 * e1.cd.baseFps, false);
+                        e1Cd3 = e.cd;
+                        e1Cd5._setF(n45, 0.8 * e.cd.baseFps, false);
                     }
                     break;
                 }

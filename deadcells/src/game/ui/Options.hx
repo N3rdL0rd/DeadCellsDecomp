@@ -609,8 +609,8 @@ class Options extends OptionsBase {
             for (f in available_fonts) {
                 list.push(Lang.getFontName(f));
             }
-            super.addListWidget(inlineL113_2, null, function(rtLiftedArg: Int): Void {
-                Main.ME.options.font = available_fonts[rtLiftedArg];
+            super.addListWidget(inlineL113_2, null, function(v: Int): Void {
+                Main.ME.options.font = available_fonts[v];
                 Lang.set(Lang.LANG);
                 rpMenu.onResize();
             }, index, available_fontsLength, list, this.scrollerFlow).needResize = true;
@@ -1574,22 +1574,22 @@ class Options extends OptionsBase {
         Assets.makeText("Dylan \"DxW\" WALKER", Text.COLORS.get("ST"), true, f);
         Assets.makeText("Xin \"XYZ\" YANG", Text.COLORS.get("ST"), true, f);
         f.reflow();
-        var thanks = new h2d.Flow(this.creditsFlow);
-        thanks.set_isVertical(true);
-        thanks.set_minWidth(thanks.set_maxWidth(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1)));
+        var f2 = new h2d.Flow(this.creditsFlow);
+        f2.set_isVertical(true);
+        f2.set_minWidth(f2.set_maxWidth(((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1)));
         var ctlKey8907 = "op_paddingLeftSub";
         var v04: Null<Float> = (cast Data.gui.byId.get(ctlKey8907) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v04 == null) {
             throw "Castle - GUI : there is no float value for " + ctlKey8907;
         }
         var value4: Float = cast(v04, Float) * 0.01;
-        thanks.set_paddingRight(Std.int(value4 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.5));
-        thanks.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
-        Assets.makeText(Lang.t.get("Remerciements",null), null, true, thanks);
+        f2.set_paddingRight(Std.int(value4 * (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) * 0.5));
+        f2.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
+        Assets.makeText(Lang.t.get("Remerciements",null), null, true, f2);
         var zzSmooth0: Null<Bool> = null;
         var cncLogo: HSprite = new HSprite(Assets.ui, "logoCNC", 0);
-        if (thanks != null) {
-            thanks.addChild(cncLogo);
+        if (f2 != null) {
+            f2.addChild(cncLogo);
         }
         var cncLogoPivot: SpritePivot = cncLogo.pivot;
         cncLogoPivot.centerFactorX = 0.0;
@@ -1603,25 +1603,25 @@ class Options extends OptionsBase {
         var scaleX: Float = this.get_pixelScale() * 0.4;
         cncLogo.scaleX = scaleX;
         cncLogo.scaleY = scaleX;
-        Assets.makeText(Lang.t.get("Avec la participation du FAJV grâce au Centre National du Cinéma et de l'Image Animé et le Ministère de l'Économie, de l'Industrie et du Numérique.",null), Text.COLORS.get("ST"), true, thanks);
-        thanks.addSpacing(Std.int(this.get_pixelScale() * 10.0));
-        Assets.makeText(Lang.t.get("Un grand merci aux joueurs nous ayant aidé à améliorer le jeu durant l'Accès Anticipé, ainsi qu'à Jérémy VITRY, Alexis RIVES, Derek LIEU, Bastien SANCHEZ, et David FJALARSSON.",null), Text.COLORS.get("ST"), true, thanks);
-        thanks.addSpacing(Std.int(this.get_pixelScale() * 10.0));
-        Assets.makeText(Lang.t.get("Nous remercions aussi chaleureusement nos amis et nos familles pour leur soutien tout au long de cette aventure !",null), Text.COLORS.get("ST"), true, thanks);
+        Assets.makeText(Lang.t.get("Avec la participation du FAJV grâce au Centre National du Cinéma et de l'Image Animé et le Ministère de l'Économie, de l'Industrie et du Numérique.",null), Text.COLORS.get("ST"), true, f2);
+        f2.addSpacing(Std.int(this.get_pixelScale() * 10.0));
+        Assets.makeText(Lang.t.get("Un grand merci aux joueurs nous ayant aidé à améliorer le jeu durant l'Accès Anticipé, ainsi qu'à Jérémy VITRY, Alexis RIVES, Derek LIEU, Bastien SANCHEZ, et David FJALARSSON.",null), Text.COLORS.get("ST"), true, f2);
+        f2.addSpacing(Std.int(this.get_pixelScale() * 10.0));
+        Assets.makeText(Lang.t.get("Nous remercions aussi chaleureusement nos amis et nos familles pour leur soutien tout au long de cette aventure !",null), Text.COLORS.get("ST"), true, f2);
         this.widgetsHorizontal = true;
         this.mainFlow.addSpacing(Std.int(this.get_pixelScale() * 5.0));
         {
-            var logos = new h2d.Flow(this.mainFlow);
-            logos.set_paddingLeft(Std.int(this.get_pixelScale() * 20.0));
-            logos.set_minWidth((((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) : Int));
-            logos.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-            logos.set_horizontalSpacing(Std.int(this.get_pixelScale() * 10.0));
-            var createWidgetLogo = function(this_:String, text:String, idImg:String):Void {
-                var ow: OptionWidget = new OptionWidget(this, logos);
+            var f = new h2d.Flow(this.mainFlow);
+            f.set_paddingLeft(Std.int(this.get_pixelScale() * 20.0));
+            f.set_minWidth((((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width())) : Int));
+            f.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+            f.set_horizontalSpacing(Std.int(this.get_pixelScale() * 10.0));
+            var createWidgetLogo = function(text2:String, idImg2:String, dest:String):Void {
+                var ow: OptionWidget = new OptionWidget(this, f);
                 ow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
                 this.widgets.push(ow);
                 var zzSmooth2: Null<Bool> = null;
-                var fbLogo: HSprite = new HSprite(Assets.ui, text, 0);
+                var fbLogo: HSprite = new HSprite(Assets.ui, idImg2, 0);
                 if (ow != null) {
                     ow.addChild(fbLogo);
                 }
@@ -1637,10 +1637,10 @@ class Options extends OptionsBase {
                 fbLogo.scaleX = pixelScale;
                 fbLogo.scaleY = pixelScale;
                 ow.set_paddingLeft(0);
-                var text1: Text = Assets.makeText(this_, null, true, ow);
-                ow.onValidate = () -> Main.openURL(idImg);
-                ow.getGlobalX = () -> this.selection.parent.globalToLocal(text1.localToGlobal(null)).x;
-                ow.getGlobalY = () -> this.selection.parent.globalToLocal(text1.localToGlobal(null)).y;
+                var text: Text = Assets.makeText(text2, null, true, ow);
+                ow.onValidate = () -> Main.openURL(dest);
+                ow.getGlobalX = () -> this.selection.parent.globalToLocal(text.localToGlobal(null)).x;
+                ow.getGlobalY = () -> this.selection.parent.globalToLocal(text.localToGlobal(null)).y;
                 var selection: HSprite = this.selection;
                 var iPoint: h2d.col.IPoint;
                 if (!selection.destroyed && selection.lib != null && selection.groupName != null && selection.frameData != null) {
@@ -1683,7 +1683,7 @@ class Options extends OptionsBase {
                 selection.rawTile.dy = iPoint.y;
                 var rawTileWidth2: Float = selection.rawTile.width;
                 var minWidth: Int = Std.int(this.get_pixelScale() * rawTileWidth2);
-                ow.getProperties(text1).minWidth = minWidth;
+                ow.getProperties(text).minWidth = minWidth;
                 ow.interactive.onClick = function(e:hxd.Event):Void { this.onValidate(); };
                 ow.interactive.onOver = function(e:hxd.Event):Void {
                     if (!this.cd.fastCheck.exists(285212672)) {
@@ -1696,9 +1696,9 @@ class Options extends OptionsBase {
             };
             createWidgetLogo(Lang.t.get("Motion Twin sur Facebook",null), "logoFacebook", "https://www.facebook.com/motiontwin");
             createWidgetLogo(Lang.t.get("Motion Twin sur Twitter",null), "logoTwitter", "https://twitter.com/motiontwin");
-            logos.reflow();
+            f.reflow();
             var cbmpScroller2: h2d.Mask = this.cbmpScroller;
-            cbmpScroller2.height -= logos.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
+            cbmpScroller2.height -= f.get_outerHeight() + Std.int(this.get_pixelScale() * 10.0);
         }
         this.boxScroller = UIBox.drawBoxMain(Std.int(this.get_pixelScale() * 10.0), this.cbmpScroller.height * 0.9, 0, 0, 856613, null);
         var boxScroller3: UIBox = this.boxScroller;
@@ -1792,7 +1792,7 @@ class Options extends OptionsBase {
             }
             this.select(this.curWidgetId, false);
         };
-        thanks.reflow();
+        f2.reflow();
         this.creditsFlow.reflow();
         this.sliderScroller.set_visible(this.boxScroller.set_visible(bg.set_visible(this.creditsFlow.get_outerHeight() > this.cbmpScroller.height)));
     }

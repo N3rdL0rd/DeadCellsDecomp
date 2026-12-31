@@ -25,8 +25,8 @@ class Encourage extends tool.Cooldown.TwitchVote {
         this.words.set("<3", "<3");
         var k: { function hasNext(): Bool; function next(): String; } = this.words.keys();
         while (k.hasNext()) {
-            var k1: String = k.next();
-            super.addVoteOption(k1, null, null);
+            var k: String = k.next();
+            super.addVoteOption(k, null, null);
         }
         super.addAlias("gl", "goodluck");
         super.addAlias("boy", "boi");

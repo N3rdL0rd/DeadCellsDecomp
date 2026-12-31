@@ -332,11 +332,11 @@ class Cliff extends DynamicBiomeDisp {
                     if (v <= 0.1) {
                         continue;
                     }
-                    var a0={var map=this.lmap;if(cx>=0 && cx<map.wid && cy>=0 && cy<map.hei)map.collisions[cx+cy*map.wid]&225==1 else true;};var p0=a0&&!{var map=this.lmap;if(cx>=0 && cx<map.wid && cy>=0 && cy<map.hei)map.collisions[cx+cy*map.wid]&64!=0 else false;};
-                    var a1=p0&&{var map=this.lmap;var xx=cx+1;if(xx>=0 && xx<map.wid && cy>=0 && cy<map.hei)map.collisions[xx+cy*map.wid]&225==1 else true;};var p1=a1&&!{var map=this.lmap;var xx=cx+1;if(xx>=0 && xx<map.wid && cy>=0 && cy<map.hei)map.collisions[xx+cy*map.wid]&64!=0 else false;};
-                    var a2=p1&&{var map=this.lmap;var yy=cy+1;if(cx>=0 && cx<map.wid && yy>=0 && yy<map.hei)map.collisions[cx+yy*map.wid]&225==1 else true;};var p2=a2&&!{var map=this.lmap;var yy=cy+1;if(cx>=0 && cx<map.wid && yy>=0 && yy<map.hei)map.collisions[cx+yy*map.wid]&64!=0 else false;};
-                    var a3=p2&&{var map=this.lmap;var xx=cx+1;var yy=cy+1;if(xx>=0 && xx<map.wid && yy>=0 && yy<map.hei)map.collisions[xx+yy*map.wid]&225==1 else true;};var p3=a3&&!{var map=this.lmap;var xx=cx+1;var yy=cy+1;if(xx>=0 && xx<map.wid && yy>=0 && yy<map.hei)map.collisions[xx+yy*map.wid]&64!=0 else false;};
-                    if(p3){var noise=(perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.4;if(threshold<noise){
+                    var xmin={var map=this.lmap;if(cx>=0 && cx<map.wid && cy>=0 && cy<map.hei)map.collisions[cx+cy*map.wid]&225==1 else true;};var p0=xmin&&!{var map=this.lmap;if(cx>=0 && cx<map.wid && cy>=0 && cy<map.hei)map.collisions[cx+cy*map.wid]&64!=0 else false;};
+                    var xmax=p0&&{var map=this.lmap;var xx=cx+1;if(xx>=0 && xx<map.wid && cy>=0 && cy<map.hei)map.collisions[xx+cy*map.wid]&225==1 else true;};var p1=xmax&&!{var map=this.lmap;var xx=cx+1;if(xx>=0 && xx<map.wid && cy>=0 && cy<map.hei)map.collisions[xx+cy*map.wid]&64!=0 else false;};
+                    var ymin2=p1&&{var map=this.lmap;var yy=cy+1;if(cx>=0 && cx<map.wid && yy>=0 && yy<map.hei)map.collisions[cx+yy*map.wid]&225==1 else true;};var p2=ymin2&&!{var map=this.lmap;var yy=cy+1;if(cx>=0 && cx<map.wid && yy>=0 && yy<map.hei)map.collisions[cx+yy*map.wid]&64!=0 else false;};
+                    var ymax=p2&&{var map=this.lmap;var xx=cx+1;var yy=cy+1;if(xx>=0 && xx<map.wid && yy>=0 && yy<map.hei)map.collisions[xx+yy*map.wid]&225==1 else true;};var p3=ymax&&!{var map=this.lmap;var xx=cx+1;var yy=cy+1;if(xx>=0 && xx<map.wid && yy>=0 && yy<map.hei)map.collisions[xx+yy*map.wid]&64!=0 else false;};
+                    if(p3){var p=(perlin.perlin(this.level.map.seed, cx * scale, cy * scale, 4) + 1.0) * 0.4;if(threshold<p){
                             var t: h2d.Tile = this.level.slib.getTileRandom("stoneStamp", cast 0, cast 0, this.rng.random, null);
                             super.addPixelTile(this.groupFrontWallProps, t, cx * 24, cy * 24, flags, flags, null, null, null, null);
                         }}
@@ -347,8 +347,8 @@ class Cliff extends DynamicBiomeDisp {
         for(r in rects){var z=new DecoZone(null,null,null,null);z.xmin=r.x;z.xmax=r.x+r.wid;z.ymin=r.y;z.ymax=r.y+r.hei;z.init(this.lmap);
             this.addScroller(z);
         }
-        var selector1: Selector = new Selector(8, 311450, Compare.Equal, 0, null);
-        var rects = this.lmap.parser.getCoveringRectangles(selector1, SplitMode.MinRects);
+        var selector2: Selector = new Selector(8, 311450, Compare.Equal, 0, null);
+        var rects = this.lmap.parser.getCoveringRectangles(selector2, SplitMode.MinRects);
         var bigCuveWidth: Int = 4;
         var bigCuveHeight: Int = 9;
         var globalBigCuveId: Int = 0;
@@ -358,11 +358,11 @@ class Cliff extends DynamicBiomeDisp {
                 var placementZones: Array<{ var cxMax: Int; var cxMin: Int; var roof: Bool; }>;
                 placementZones = ([] : Array<{ var cxMax: Int; var cxMin: Int; var roof: Bool; }>);
                 var rX2: Int = r.x;
-                var n: Int = rX2 + 1;
+                var lx: Int = rX2 + 1;
                 var rx=r.x+r.wid-1;
                 var curZone: { var cxMax: Int; var cxMin: Int; var roof: Bool; };
                 curZone = null;
-                for (cx in n...rx) {
+                for (cx in lx...rx) {
                     var lmap14: LevelMap = this.lmap;
                     var rY2: Int = r.y;
                     var n2: Int = rY2 - 1;
@@ -404,7 +404,7 @@ class Cliff extends DynamicBiomeDisp {
                     placementZones.push(curZone);
                 }
                 curZone = null;
-                for (cx in n...rx) {
+                for (cx in lx...rx) {
                     var lmap16: LevelMap = this.lmap;
                     var value2=r.y+r.hei-1;
                     var decoGrid2: Int;
@@ -458,12 +458,12 @@ class Cliff extends DynamicBiomeDisp {
                 var zoneCxMax: Int = zone.cxMax;
                 var n4: Int = zoneCxMax + 1;
                 var zoneCxMin: Int = zone.cxMin;
-                var value5: Float = (n4 + zoneCxMin) / 2.0 * 24.0;
-                var value6=(zone.roof?r.y-0.5:r.y+r.hei-bigCuveHeight)*24.0;
+                var px: Float = (n4 + zoneCxMin) / 2.0 * 24.0;
+                var py=(zone.roof?r.y-0.5:r.y+r.hei-bigCuveHeight)*24.0;
                 var abort: Bool = false;
                 for (c in placedCuves) {
-                    var value7: Float = value5 - c.px;
-                    var value8: Float = value6 - c.py;
+                    var value7: Float = px - c.px;
+                    var value8: Float = py - c.py;
                     var value4: Float = Math.sqrt(value7 * value7 + value8 * value8);
                     var value9:Float=(cast 20:Float)*24.0;
                     if (value9 >= value4) {
@@ -485,11 +485,11 @@ class Cliff extends DynamicBiomeDisp {
                     spriteName = spriteName + "Broken";
                 }
                 if (!abort) {
-                    this.addCompositeTile(spriteName, value5, value6, null, null, null, 0.5, 0.0, 786432, null, null,function(a0:Int,a1:Int,a2:Int,a3:Int,a4:Float,a5:Float,a6:Float,a7:Float):Void{        var xmid: Float = (a1 + a0) / 2.0;
-                        var ymid: Float = (a3 + a2) / 2.0;
-                        var cxmid: Float = (a5 + a4) / 2.0;
-                        var cymid: Float = (a7 + a6) / 2.0;
-                        placedCuves.push({ px: value5, py: value6 });
+                    this.addCompositeTile(spriteName, px, py, null, null, null, 0.5, 0.0, 786432, null, null,function(xmin:Int,xmax:Int,ymin2:Int,ymax:Int,pxmin:Float,pxmax:Float,pymin:Float,pymax:Float):Void{        var xmid: Float = (xmax + xmin) / 2.0;
+                        var ymid: Float = (ymax + ymin2) / 2.0;
+                        var cxmid: Float = (pxmax + pxmin) / 2.0;
+                        var cymid: Float = (pymax + pymin) / 2.0;
+                        placedCuves.push({ px: px, py: py });
                         if (!broken) {
                             scene.addDecoLight(xmid * 24.0, ymid * 24.0, "CliffBigCuve");
                             var levelFx: Fx = scene.level.fx;
@@ -525,7 +525,7 @@ class Cliff extends DynamicBiomeDisp {
                             if (h==null && w != null) {
                                 e.hei = cast(w,Float);
                             }
-                            e.wid=a5-a4;e.hei=a7-a6;
+                            e.wid=pxmax-pxmin;e.hei=pymax-pymin;
                             e.padding = 50;
                             var cuveId: Int = globalBigCuveId++;
                             var glassX: Int = (zone.roof ? 19 : 19);
@@ -545,7 +545,7 @@ class Cliff extends DynamicBiomeDisp {
                                     flag3 = false;
                                 }
                                 if (!flag3) {
-                                    scene.level.fx.cliffCuveBubble(a4 + glassX, a6 + glassY, glassWid, glassHei, true, scene.sbFxBack, scene.sbDisplaceBack);
+                                    scene.level.fx.cliffCuveBubble(pxmin + glassX, pymin + glassY, glassWid, glassHei, true, scene.sbFxBack, scene.sbDisplaceBack);
                                 }
                                 return;
                             };
@@ -553,8 +553,8 @@ class Cliff extends DynamicBiomeDisp {
                 }
             }
         }
-        var selector11: Selector = new Selector(4194304, 4198464, Compare.Equal, 0, null);
-        var rects = this.lmap.parser.getCoveringRectangles(selector11, SplitMode.Horizontal);
+        var selector3: Selector = new Selector(4194304, 4198464, Compare.Equal, 0, null);
+        var rects = this.lmap.parser.getCoveringRectangles(selector3, SplitMode.Horizontal);
         var zones: Array<DecoZone> = ([] : Array<DecoZone>);
         for (item in (cast rects:Array<Rectangle>)) {
             var decoZone: DecoZone = new DecoZone(null, null, null, null);
@@ -574,7 +574,7 @@ class Cliff extends DynamicBiomeDisp {
                 decoZones.push(item2);
             }
         }
-        var zones1: Array<DecoZone> = decoZones;
+        var zones2: Array<DecoZone> = decoZones;
         if (this.needToPlaceEnigma()) {
             var soluce: en.inter.zdoor.CliffRuneCombo = this.level.getCliffEnigmaAnswer();
             var tileName1: String = "roofFabric_rune" + (soluce == en.inter.zdoor.CliffRuneCombo.BC ? "2" : "1");
@@ -584,23 +584,23 @@ class Cliff extends DynamicBiomeDisp {
             this.addFabric(zoneFlagHint1, false, tileName1);
             this.addFabric(zoneFlagHint2, false, tileName2);
         }
-        for (z in zones1) {
+        for (z in zones2) {
             this.addFabric(z, false, null);
         }
         var selector = new Selector(4198400, 4198464, Compare.Equal, 0, null);
         var rects = this.lmap.parser.getCoveringRectangles(selector, SplitMode.Horizontal);
         for (r in rects) {
-            var z1: DecoZone = new DecoZone(null, null, null, null);
+            var z: DecoZone = new DecoZone(null, null, null, null);
             var rX3: Int = r.x;
-            z1.xmin = rX3;
-            z1.xmax=r.x+r.wid;
+            z.xmin = rX3;
+            z.xmax=r.x+r.wid;
             var rY5: Int = r.y;
-            z1.ymin = rY5;
-            z1.ymax = r.y + Std.int(cast 4);
+            z.ymin = rY5;
+            z.ymax = r.y + Std.int(cast 4);
             var lmap18: LevelMap = this.lmap;
-            z1.init(lmap18);
-            if(z1.flags & 64 !=0 || z1.xmax-z1.xmin<Std.int(cast 6)||z1.ymax-z1.ymin<Std.int(cast 4))continue;{
-                this.addFabric(z1, true, null);
+            z.init(lmap18);
+            if(z.flags & 64 !=0 || z.xmax-z.xmin<Std.int(cast 6)||z.ymax-z.ymin<Std.int(cast 4))continue;{
+                this.addFabric(z, true, null);
             }
         }
         var globalCuveId: Int = 0;
@@ -629,7 +629,7 @@ class Cliff extends DynamicBiomeDisp {
             var possiblePlaces: Array<{ var cx: Int; var nbCuves: Int; }>;
             possiblePlaces = ([] : Array<{ var cx: Int; var nbCuves: Int; }>);
             var pfWalkY: Int = pf.walkY;
-            var ymin: Int = (pfWalkY : Int) - 4;
+            var cy: Int = (pfWalkY : Int) - 4;
             for(cx in pf.left+1...pf.left+pf.wid-1-1){
                 for (i in minNbCuves...maxPossibleCuves+1) {
                     var value13: Float = i * cuveWidth / 24.0;
@@ -645,18 +645,18 @@ class Cliff extends DynamicBiomeDisp {
                             zoneWidth = 0;
                         }
                     }
-                    var z11: DecoZone = new DecoZone(null, null, null, null);
-                    z11.xmin = cx;
+                    var z: DecoZone = new DecoZone(null, null, null, null);
+                    z.xmin = cx;
                     var actualCx: Int = cx + zoneWidth;
-                    z11.xmax = actualCx;
-                    z11.ymin = ymin;
+                    z.xmax = actualCx;
+                    z.ymin = cy;
                     var pfWalkY2: Int = pf.walkY;
-                    z11.ymax = pfWalkY2 + 1;
+                    z.ymax = pfWalkY2 + 1;
                     var lmap19: LevelMap = this.lmap;
-                    z11.init(lmap19);
+                    z.init(lmap19);
                     var lmap20: LevelMap = this.lmap;
-                    var room: Room = lmap20.getRoomAt(actualCx, ymin);
-                    if(actualCx >= pf.left + pf.wid - 1 || room == null || room.rType == "Entrance" || z11.flags & 2932946 !=0 || nearBorderRatioMax<this.getNearBorderRatioAtPos(actualCx*24,ymin*24))continue;{
+                    var room: Room = lmap20.getRoomAt(actualCx, cy);
+                    if(actualCx >= pf.left + pf.wid - 1 || room == null || room.rType == "Entrance" || z.flags & 2932946 !=0 || nearBorderRatioMax<this.getNearBorderRatioAtPos(actualCx*24,cy*24))continue;{
                         possiblePlaces.push({ cx: cx, nbCuves: i });
                     }
                 }
@@ -676,19 +676,19 @@ class Cliff extends DynamicBiomeDisp {
             var idealMobTier: Int = Const.getIdealMobTier(nbLightedExpected);
             nbLightedExpected = idealMobTier;
             var lighted:Array<Bool>=[];
-            for (i1 in 0...chosenPlace.nbCuves) {
-                lighted.push(i1 < nbLightedExpected);
+            for (i in 0...chosenPlace.nbCuves) {
+                lighted.push(i < nbLightedExpected);
             }
             var chosenPlaceCx: Int = chosenPlace.cx;
             var startPx: Float = chosenPlaceCx * 24 + cuveWidth / 2.0;
-            for (i1 in 0...chosenPlace.nbCuves) {
-                var px = startPx + i1 * cuveWidth;
-                var py = (ymin + 0.3) * 24.0;
+            for (i in 0...chosenPlace.nbCuves) {
+                var px = startPx + i * cuveWidth;
+                var py = (cy + 0.3) * 24.0;
                 var cx = Std.int(px / 24.0);
                 var lmap21: LevelMap = this.lmap;
                 var flag4: Bool;
-                if (cx >= 0 && cx < lmap21.wid && ymin >= 0 && ymin < lmap21.hei) {
-                    flag4 = lmap21.collisions[cx + ymin * lmap21.wid] & 1 != 0;
+                if (cx >= 0 && cx < lmap21.wid && cy >= 0 && cy < lmap21.hei) {
+                    flag4 = lmap21.collisions[cx + cy * lmap21.wid] & 1 != 0;
                 } else {
                     flag4 = true;
                 }
@@ -696,8 +696,8 @@ class Cliff extends DynamicBiomeDisp {
                 if (flag4) {
                     var lmap22: LevelMap = this.lmap;
                     var decoGrid3: Int;
-                    if (cx >= 0 && cx < lmap22.wid && ymin >= 0 && ymin < lmap22.hei) {
-                        decoGrid3 = lmap22.decoGrid[cx + ymin * lmap22.wid];
+                    if (cx >= 0 && cx < lmap22.wid && cy >= 0 && cy < lmap22.hei) {
+                        decoGrid3 = lmap22.decoGrid[cx + cy * lmap22.wid];
                     } else {
                         decoGrid3 = 0;
                     }
@@ -708,12 +708,12 @@ class Cliff extends DynamicBiomeDisp {
                 var taken:Null<Bool>=this.rng.arraySplice((cast lighted:Array<Dynamic>));var isBroken=!cast(taken,Bool);
                 var prefix: String = (hasCeiling ? "roof" : "wall");
                 var suffix: String = (!hasCeiling && isBroken ? "Broken" : "");
-                this.addCompositeTile('cuves/${prefix}CuveSmall$suffix', px, py, null, null, null, 0.5, 0.0, 262144, null, null,function(a0:Int,a1:Int,a2:Int,a3:Int,a4:Float,a5:Float,a6:Float,a7:Float):Void{        var cxmid: Float = (a1 + a0) / 2.0;
-                    var cymid: Float = (a3 + a2) / 2.0;
+                this.addCompositeTile('cuves/${prefix}CuveSmall$suffix', px, py, null, null, null, 0.5, 0.0, 262144, null, null,function(xmin:Int,xmax:Int,ymin2:Int,ymax:Int,pxmin:Float,pxmax:Float,pymin:Float,pymax:Float):Void{        var cxmid: Float = (xmax + xmin) / 2.0;
+                    var cymid: Float = (ymax + ymin2) / 2.0;
                     var xmid: Float = cxmid * 24.0;
                     var ymid: Float = cymid * 24.0;
                     if (!isBroken) {
-                        placedLightedCuves.push({ x: cx, y: ymin });
+                        placedLightedCuves.push({ x: cx, y: cy });
                         self.addDecoLight(xmid, ymid, "CliffCuve");
                         var levelFx: Fx = self.level.fx;
                         var ex:Null<Float>=null;var ey:Null<Float>=null;var tick:Null<Float>=null;var e: Emitter = new Emitter("smolCliffCuve", 60);
@@ -748,7 +748,7 @@ class Cliff extends DynamicBiomeDisp {
                         if (h==null && w != null) {
                             e.hei = cast(w,Float);
                         }
-                        e.wid=a5-a4;e.hei=a7-a6;
+                        e.wid=pxmax-pxmin;e.hei=pymax-pymin;
                         e.padding = 50;
                         var cuveId: Int = globalCuveId++;
                         var dimensions: Array<Float>;
@@ -784,7 +784,7 @@ class Cliff extends DynamicBiomeDisp {
                                 flag3 = false;
                             }
                             if (!flag3) {
-                                self.level.fx.cliffCuveBubble(a4 + glassX, a6 + glassY, glassWid, glassHei, false, self.sbFxBack, self.sbDisplaceBack);
+                                self.level.fx.cliffCuveBubble(pxmin + glassX, pymin + glassY, glassWid, glassHei, false, self.sbFxBack, self.sbDisplaceBack);
                             }
                             return;
                         };
@@ -817,65 +817,65 @@ class Cliff extends DynamicBiomeDisp {
     public function addDesk(z: DecoZone): Void {
         var px: Float = (z.xmin + z.xmax) / 2.0 * 24.0;
         var py: Int = z.ymax * 24;
-        super.addRandomPixelTile(this.groupBackWallProps, "autopsyDesk", px, py, 0.5, 1.0, 786432, null, (function(n: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): PointLight {
+        super.addRandomPixelTile(this.groupBackWallProps, "autopsyDesk", px, py, 0.5, 1.0, 786432, null, (function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): PointLight {
             this.lightPoints.push(new tool.CPoint(Std.int(px), py));
-            var flameX: Float = __a4 + 97.0;
-            var flameY: Float = __a7 - 48.0;
+            var flameX: Float = pxmin + 97.0;
+            var flameY: Float = pymax - 48.0;
             var fxLevelCandle: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.LevelCandle);
             var sbAddWalls: HSpriteBatch = this.sbAddWalls;
             if (sbAddWalls.tile.isDisposed() && fxLevelCandle.pages.length == 1) {
                 sbAddWalls.tile.setTexture(fxLevelCandle.pages[0].innerTex);
             }
-            var light_: HSpriteBE = new HSpriteBE(sbAddWalls, fxLevelCandle, "fxCliffCandle_0/fxCliffCandle_0", 0);
-            var light_Pivot: SpritePivot = light_.pivot;
+            var light: HSpriteBE = new HSpriteBE(sbAddWalls, fxLevelCandle, "fxCliffCandle_0/fxCliffCandle_0", 0);
+            var light_Pivot: SpritePivot = light.pivot;
             light_Pivot.centerFactorX = 0.0;
             light_Pivot.centerFactorY = 0.0;
             light_Pivot.usingFactor = true;
             light_Pivot.isUndefined = false;
-            light_.updateTile();
-            if (light_._animManager == null) {
-                light_._animManager = new AnimManager(light_);
-                if (light_.batch != null) {
-                    light_.batch.hasUpdate = true;
+            light.updateTile();
+            if (light._animManager == null) {
+                light._animManager = new AnimManager(light);
+                if (light.batch != null) {
+                    light.batch.hasUpdate = true;
                 }
-                if (light_.onAnimManAlloc != null) {
-                    light_.onAnimManAlloc(light_._animManager);
+                if (light.onAnimManAlloc != null) {
+                    light.onAnimManAlloc(light._animManager);
                 }
             }
-            light_._animManager.play("fxCliffCandle_0/fxCliffCandle_0", 99999, null);
-            this.lightFX.push(light_);
-            var light_Pivot2: SpritePivot = light_.pivot;
+            light._animManager.play("fxCliffCandle_0/fxCliffCandle_0", 99999, null);
+            this.lightFX.push(light);
+            var light_Pivot2: SpritePivot = light.pivot;
             light_Pivot2.centerFactorX = 0.5;
             light_Pivot2.centerFactorY = 0.5;
             light_Pivot2.usingFactor = true;
             light_Pivot2.isUndefined = false;
-            light_.updateTile();
-            light_.x = flameX;
-            light_.y = flameY;
-            if (light_._animManager == null) {
-                light_._animManager = new AnimManager(light_);
-                if (light_.batch != null) {
-                    light_.batch.hasUpdate = true;
+            light.updateTile();
+            light.x = flameX;
+            light.y = flameY;
+            if (light._animManager == null) {
+                light._animManager = new AnimManager(light);
+                if (light.batch != null) {
+                    light.batch.hasUpdate = true;
                 }
-                if (light_.onAnimManAlloc != null) {
-                    light_.onAnimManAlloc(light_._animManager);
+                if (light.onAnimManAlloc != null) {
+                    light.onAnimManAlloc(light._animManager);
                 }
             }
-            var animManager: AnimManager = light_._animManager;
+            var animManager: AnimManager = light._animManager;
             if (!animManager.destroyed && animManager.stack.length > 0) {
                 animManager.stack[animManager.stack.length - 1].speed = 0.5;
             }
-            light_.a = 0.5;
-            if (light_._animManager == null) {
-                light_._animManager = new AnimManager(light_);
-                if (light_.batch != null) {
-                    light_.batch.hasUpdate = true;
+            light.a = 0.5;
+            if (light._animManager == null) {
+                light._animManager = new AnimManager(light);
+                if (light.batch != null) {
+                    light.batch.hasUpdate = true;
                 }
-                if (light_.onAnimManAlloc != null) {
-                    light_.onAnimManAlloc(light_._animManager);
+                if (light.onAnimManAlloc != null) {
+                    light.onAnimManAlloc(light._animManager);
                 }
             }
-            light_._animManager.unsync();
+            light._animManager.unsync();
             return this.addDecoLight(flameX, flameY, "CliffDeskCandle");
         }), null, null, null, null);
     }
@@ -1026,38 +1026,38 @@ class Cliff extends DynamicBiomeDisp {
         } else {
             hasColl2 = false;
         }
-        var flag3: Bool;
+        var hasRightCorner2: Bool;
         var hasRightCorner: Bool;
         if (hasColl2 && z.xmax - z.xmin >= rightCornerCWid) {
             var rng3: Rand = this.rng;
             var seed2: Float = (rng3.seed * 16807.0) % 2147483647.0;
             rng3.seed = seed2;
-            flag3 = ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < (cast 1);
-            hasRightCorner = flag3;
+            hasRightCorner2 = ((Std.int(seed2) & 1073741823) : Int) % 10007 / 10007.0 < (cast 1);
+            hasRightCorner = hasRightCorner2;
         } else {
-            flag3 = false;
+            hasRightCorner2 = false;
             hasRightCorner = false;
         }
-        var flag4: Bool;
+        var rightCornerFirst2: Bool;
         var rightCornerFirst: Bool;
-        if (flag3) {
+        if (hasRightCorner2) {
             if (hasLeftCorner) {
                 var rng4: Rand;
                 rng4 = this.rng;
                 var seed3: Float;
                 seed3 = (rng4.seed * 16807.0) % 2147483647.0;
                 rng4.seed = seed3;
-                flag4 = ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
-                rightCornerFirst = flag4;
+                rightCornerFirst2 = ((Std.int(seed3) & 1073741823) : Int) % 10007 / 10007.0 < 0.5;
+                rightCornerFirst = rightCornerFirst2;
             } else {
-                flag4 = true;
+                rightCornerFirst2 = true;
                 rightCornerFirst = true;
             }
         } else {
-            flag4 = false;
+            rightCornerFirst2 = false;
             rightCornerFirst = false;
         }
-        if (flag4) {
+        if (rightCornerFirst2) {
             z.xmax -= rightCornerCWid;
         }
         if (hasLeftCorner && z.xmax - z.xmin >= leftCornerCWid && super.addPixelTile(this.groupMainProps, leftCornerTile, z.xmin * 24, roofY, null, null, null, null, null, null) != null) {
@@ -1075,8 +1075,8 @@ class Cliff extends DynamicBiomeDisp {
         if (nFabric == 0) {
             return;
         }
-        var tile1: h2d.Tile = this.level.slib.getTileRandom("roofFabric", 0.5, 0.0, this.rng.random, null);
-        var margin: Float = ((z.xmax - z.xmin) * 24 - nFabric * tile1.width) / (nFabric + 1);
+        var tile: h2d.Tile = this.level.slib.getTileRandom("roofFabric", 0.5, 0.0, this.rng.random, null);
+        var margin: Float = ((z.xmax - z.xmin) * 24 - nFabric * tile.width) / (nFabric + 1);
         var indexHint: Int;
         if (hintFabricTileName != null) {
             var rng5: Rand = this.rng;
@@ -1225,15 +1225,15 @@ class Cliff extends DynamicBiomeDisp {
                             value3 = 1.0;
                         }
                         var value4: Null<Float> = 0.0;
-                        var fn: ((Int, Int, Int, Int, Float, Float, Float, Float) -> en.deco.CliffCraneCage) = function(n2: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): en.deco.CliffCraneCage {
-                            var a5: Float = (dir == 1 ? __a5 : __a4);
+                        var fn: ((Int, Int, Int, Int, Float, Float, Float, Float) -> en.deco.CliffCraneCage) = function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): en.deco.CliffCraneCage {
+                            var a5: Float = (dir == 1 ? pxmax : pxmin);
                             var info3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
                             var dir3: Float = dir;
                             var values3: Array<Float> = (info3 == null ? null : info3.value1);
                             var chainPx: Float = a5 - dir3 * values3[0];
                             var info4: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = (Data.truelle == null ? null : Data.truelle.byId.get("CliffCrane"));
                             var values4: Array<Float> = (info4 == null ? null : info4.value1);
-                            var chainPy: Float = __a6 + values4[1];
+                            var chainPy: Float = pymin + values4[1];
                             var level2: pr.Level = this.level;
                             var n3: Int = 4 + Std.random(3);
                             var cliffCraneCage: en.deco.CliffCraneCage = new en.deco.CliffCraneCage(level2, chainPx, chainPy, isCabled, n3 * 24);
@@ -1302,46 +1302,46 @@ class Cliff extends DynamicBiomeDisp {
         } else {
             return;
         }
-        super.addTile(this.groupBackWallProps, spriteName, cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, function(n: Int, __lam1: Int, __lam2: Int, __lam3: Int, __lam4: Float, __lam5: Float, __lam6: Float, __lam7: Float): Void {
+        super.addTile(this.groupBackWallProps, spriteName, cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): Void {
             this.placedScroller.push({ cx: cx, cy: cy });
-            var lightPx: Float = (n + __lam1) / 2.0 * 24.0;
-            var lightPy: Float = (__lam2 + __lam3) / 2.0 * 24.0;
+            var lightPx: Float = (xmin + xmax) / 2.0 * 24.0;
+            var lightPy: Float = (ymin + ymax) / 2.0 * 24.0;
             this.addDecoLight(lightPx, lightPy, "CliffScroller");
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller9")) {
                 var toTile2: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/scrollerBg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-                this.addBgScroller(n, __lam1, __lam2, __lam3, toTile2, 1.0, null, true, null, null);
+                this.addBgScroller(xmin, xmax, ymin, ymax, toTile2, 1.0, null, true, null, null);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller8")) {
                 var toTile3: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/glow2.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-                this.addBgScroller(n, __lam1, __lam2, __lam3, toTile3, 1.0, null, true, null, h2d.BlendMode.Add);
+                this.addBgScroller(xmin, xmax, ymin, ymax, toTile3, 1.0, null, true, null, h2d.BlendMode.Add);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller7")) {
                 var toTile4: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/godray_2.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-                this.addBgScroller(n, __lam1, __lam2, __lam3, toTile4, 1.0, null, true, null, h2d.BlendMode.Add);
+                this.addBgScroller(xmin, xmax, ymin, ymax, toTile4, 1.0, null, true, null, h2d.BlendMode.Add);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller6")) {
                 var toTile5: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/scrollerLayer2_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-                this.addBgScroller(n, __lam1, __lam2, __lam3, toTile5, 0.99, null, true, null, null);
+                this.addBgScroller(xmin, xmax, ymin, ymax, toTile5, 0.99, null, true, null, null);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller5")) {
                 var toTile6: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/godray_1.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-                this.addBgScroller(n, __lam1, __lam2, __lam3, toTile6, 1.0, null, true, null, h2d.BlendMode.Add);
+                this.addBgScroller(xmin, xmax, ymin, ymax, toTile6, 1.0, null, true, null, h2d.BlendMode.Add);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller4")) {
                 var toTile7: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/godray_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-                this.addBgScroller(n, __lam1, __lam2, __lam3, toTile7, 1.0, null, true, null, h2d.BlendMode.Add);
+                this.addBgScroller(xmin, xmax, ymin, ymax, toTile7, 1.0, null, true, null, h2d.BlendMode.Add);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller3")) {
                 var toTile8: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/glow1.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-                this.addBgScroller(n, __lam1, __lam2, __lam3, toTile8, 1.0, null, true, null, h2d.BlendMode.Add);
+                this.addBgScroller(xmin, xmax, ymin, ymax, toTile8, 1.0, null, true, null, h2d.BlendMode.Add);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller2")) {
                 var toTile9: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/scrollerLayer1_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-                this.addBgScroller(n, __lam1, __lam2, __lam3, toTile9, 0.98, null, true, null, null);
+                this.addBgScroller(xmin, xmax, ymin, ymax, toTile9, 0.98, null, true, null, null);
             }
             if (ui.Console.ME.flags.exists("cliffScrollerNone") == ui.Console.ME.flags.exists("cliffScroller1")) {
                 var toTile10: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/cliff/glow0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-                this.addBgScroller(n, __lam1, __lam2, __lam3, toTile10, 1.0, null, true, null, h2d.BlendMode.Add);
+                this.addBgScroller(xmin, xmax, ymin, ymax, toTile10, 1.0, null, true, null, h2d.BlendMode.Add);
             }
         }, null, null, null);
     }
@@ -1740,12 +1740,12 @@ class Cliff extends DynamicBiomeDisp {
             if (levelSlib.pages.length > 1) {
                 throw "Cannot access tile when there is multiple pages";
             }
-            var hSpriteBatch: HSpriteBatch = new HSpriteBatch(levelSlib.pages[0], p);
+            var spriteBatch: HSpriteBatch = new HSpriteBatch(levelSlib.pages[0], p);
             var lmapBounds: h2d.col.Bounds = this.lmap.bounds;
             var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
-            hSpriteBatch.x = (lmapBounds.xMax - lmapBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int);
-            hSpriteBatch.y = (lmapBounds2.yMax - lmapBounds2.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int);
-            hSpriteBatch.hasRotationScale = true;
+            spriteBatch.x = (lmapBounds.xMax - lmapBounds.xMin) * inf.position.levelX + cast(inf.position.offsetX, Int);
+            spriteBatch.y = (lmapBounds2.yMax - lmapBounds2.yMin) * inf.position.levelY + cast(inf.position.offsetY, Int);
+            spriteBatch.hasRotationScale = true;
             var infBlendMode: Int = inf.blendMode;
             switch ((infBlendMode : SwitchCases.BlendModeCase)) {
                 case 0:
@@ -1771,9 +1771,9 @@ class Cliff extends DynamicBiomeDisp {
                 case 10:
                     none = h2d.BlendMode.Min;
             }
-            hSpriteBatch.blendMode = none;
+            spriteBatch.blendMode = none;
             if (!(inf.name != "CL_Cloud0_FX" && inf.name != "CL_Cloud0_FX_")) {
-                this.frontLightningFxInf = { spriteBatch: hSpriteBatch, inf: inf };
+                this.frontLightningFxInf = { spriteBatch: spriteBatch, inf: inf };
             } else {
                 infName = inf.name;
                 switch (infName) {
@@ -1786,7 +1786,7 @@ class Cliff extends DynamicBiomeDisp {
                     default:
                         throw "Shouldn't be happening";
                 }
-                this.lightningFxInf[index] = { spriteBatch: hSpriteBatch, inf: inf };
+                this.lightningFxInf[index] = { spriteBatch: spriteBatch, inf: inf };
             }
         }
     }
@@ -2245,7 +2245,7 @@ class Cliff extends DynamicBiomeDisp {
             var cliffX: Float;
             var cliffXperY2: Float;
             var camFogBufferZone: Float;
-            var result: Float;
+            var ret: Float;
             if (this.lmap == null || this.lmap.rooms[0] == null || !this.lmap.rooms[0].isInZBranch() || this.level.map.rooms[1].flags.toInt() & 8 != 0) {
                 camY = Std.int(py * 0.041666666666666664);
                 camRy = py % 24.0 * 0.041666666666666664 * 2.0;
@@ -2258,14 +2258,14 @@ class Cliff extends DynamicBiomeDisp {
                 }
                 cliffX *= 24.0;
                 camFogBufferZone = cast(this.lmap.biome.camEffects.ambianceChangeBufferSize, Float) * 24.0;
-                result = (px - cliffX + camFogBufferZone) / camFogBufferZone;
+                ret = (px - cliffX + camFogBufferZone) / camFogBufferZone;
                 if (clamped) {
-                    if (result < 0.0) {
+                    if (ret < 0.0) {
                         return 0.0;
                     }
-                    return (result > 1.0 ? 1.0 : result);
+                    return (ret > 1.0 ? 1.0 : ret);
                 }
-                return result;
+                return ret;
             }
         }
         return 0.0;
@@ -2431,7 +2431,7 @@ class Cliff extends DynamicBiomeDisp {
         if (frame2 != null) {
             addTile = this.level.slib.getTile(spriteName + "_add", idFrame, pivotX, pivotY, flipMode);
         }
-        super.addPixelTile(groupMain, opaqueTile, pixelPosX, pixelPosY, setFlags, abortFlags, null, function(n: Int, __a1: Int, __a2: Int, __a3: Int, __a4: Float, __a5: Float, __a6: Float, __a7: Float): Void {
+        super.addPixelTile(groupMain, opaqueTile, pixelPosX, pixelPosY, setFlags, abortFlags, null, function(xmin: Int, xmax: Int, ymin: Int, ymax: Int, pxmin: Float, pxmax: Float, pymin: Float, pymax: Float): Void {
             if (alphaTile != null) {
                 addPixelTile(groupAlpha, alphaTile, pixelPosX, pixelPosY, null, null, null, null, null, null);
             }
@@ -2439,7 +2439,7 @@ class Cliff extends DynamicBiomeDisp {
                 addPixelTile(groupAdd, addTile, pixelPosX, pixelPosY, null, null, null, null, null, null);
             }
             if (onBounds != null) {
-                onBounds(n, __a1, __a2, __a3, __a4, __a5, __a6, __a7);
+                onBounds(xmin, xmax, ymin, ymax, pxmin, pxmax, pymin, pymax);
             }
         }, null, null);
     }
@@ -2571,32 +2571,32 @@ class Cliff extends DynamicBiomeDisp {
         var x4: Null<Float> = null;
         var y6: Null<Float> = null;
         var tickS2: Null<Float> = null;
-        var e1: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterHalo", 60);
+        var e2: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterHalo", 60);
         if (x4 != null) {
-            e1.x = cast(x4, Float);
+            e2.x = cast(x4, Float);
         }
         if (y6 != null) {
-            e1.y = cast(y6, Float);
+            e2.y = cast(y6, Float);
         }
         if (tickS2 != null) {
-            e1.tickS = cast(tickS2, Float);
+            e2.tickS = cast(tickS2, Float);
         }
-        e1.padding = 100;
-        levelFx2.emitters.push(e1);
-        e1.activeCond = () -> {
+        e2.padding = 100;
+        levelFx2.emitters.push(e2);
+        e2.activeCond = () -> {
         var viewport: Viewport = levelFx2.viewport;
-        var x2: Float = e1.x;
-        var y2: Float = e1.y;
-        var padding: Int = e1.padding;
+        var x2: Float = e2.x;
+        var y2: Float = e2.y;
+        var padding: Int = e2.padding;
         if (!(viewport.x + (viewport.wid >> 1) + padding < x2)) {
             var value: Float = viewport.x - (viewport.wid >> 1) - padding;
-            var wid2: Float = e1.wid;
+            var wid2: Float = e2.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
                     var tickS2: Float;
                     tickS2 = viewport.y - (viewport.hei >> 1) - padding;
                     var hei2: Float;
-                    hei2 = e1.hei;
+                    hei2 = e2.hei;
                     if (!(y2 + hei2 < tickS2)) {
                         return true;
                     }
@@ -2609,28 +2609,28 @@ class Cliff extends DynamicBiomeDisp {
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
         var wid5: Null<Float> = lmapBounds4.xMax - lmapBounds4.xMin;
         var this4: Null<Float> = this.frontY - this.horizonY;
-        e1.x = 0.0;
-        e1.y = this.horizonY + 24.0;
+        e2.x = 0.0;
+        e2.y = this.horizonY + 24.0;
         if (wid5 != null) {
-            e1.wid = cast(wid5, Float);
+            e2.wid = cast(wid5, Float);
         }
         if (this4 != null) {
-            e1.hei = cast(this4, Float);
+            e2.hei = cast(this4, Float);
         }
         if (this4 == null && wid5 != null) {
-            e1.hei = cast(wid5, Float);
+            e2.hei = cast(wid5, Float);
         }
-        e1.tickS = 0.25;
-        e1.onUpdate = () -> {
+        e2.tickS = 0.25;
+        e2.onUpdate = () -> {
         var levelViewport: Viewport = _capturedThis.level.viewport;
         var value4: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
         var levelViewport2: Viewport = _capturedThis.level.viewport;
         var value5: Float = levelViewport2.realX + levelViewport2.wid * 0.5 + 100.0;
         var x: Float = value4 + Math.random() * (value5 - value4);
-        var y2: Float = e1.y;
-        var emitter: Float = e1.y + e1.hei;
+        var y2: Float = e2.y;
+        var emitter: Float = e2.y + e2.hei;
         var y: Float = y2 + Math.random() * (emitter - 1.0 - y2);
-        var z: Float = (y - e1.y) / e1.hei;
+        var z: Float = (y - e2.y) / e2.hei;
         _capturedThis.level.fx.waterHalo(_capturedThis.sbWaterFx, x, y, z, null);
     };
     }

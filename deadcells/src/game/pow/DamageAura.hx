@@ -341,15 +341,15 @@ class DamageAura extends Power {
         }
         var enumParam: String;
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var owner5: Entity = this.owner;
-            var e1CanBeHitBy: Bool = e1.canBeHitBy(this.owner);
+            var e1CanBeHitBy: Bool = e2.canBeHitBy(this.owner);
             var flag: Bool;
             if (e1CanBeHitBy) {
                 var owner4: Entity = this.owner;
                 var value: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value = 99999.0;
                 } else {
                     var cx2: Int;
@@ -373,34 +373,34 @@ class DamageAura extends Power {
                     var value4: Float;
                     value4 = value3 - owner4.hei * 0.5;
                     var e1Cx: Int;
-                    e1Cx = e1.cx;
+                    e1Cx = e2.cx;
                     var e1Cx2: Float;
-                    e1Cx2 = e1.cx;
+                    e1Cx2 = e2.cx;
                     var e1Xr: Float;
-                    e1Xr = e1.xr;
+                    e1Xr = e2.xr;
                     var value5: Float;
-                    value5 = (e1Cx2 + e1.xr) * 24.0;
+                    value5 = (e1Cx2 + e2.xr) * 24.0;
                     var e1Cy2: Int;
-                    e1Cy2 = e1.cy;
+                    e1Cy2 = e2.cy;
                     var e1Cy3: Float;
-                    e1Cy3 = e1.cy;
+                    e1Cy3 = e2.cy;
                     var e1Yr: Float;
-                    e1Yr = e1.yr;
+                    e1Yr = e2.yr;
                     var value6: Float;
-                    value6 = (e1Cy3 + e1.yr) * 24.0;
+                    value6 = (e1Cy3 + e2.yr) * 24.0;
                     var e1Hei: Float;
-                    e1Hei = e1.hei;
+                    e1Hei = e2.hei;
                     var value7: Float;
-                    value7 = e1.hei * 0.5;
+                    value7 = e2.hei * 0.5;
                     value = Math.sqrt((value2 - value5) * (value2 - value5) + (value4 - (value6 - value7)) * (value4 - (value6 - value7)));
                 }
-                var e1Radius: Float = e1.radius;
-                flag = value <= this.range + e1.radius * 0.8;
+                var e1Radius: Float = e2.radius;
+                flag = value <= this.range + e2.radius * 0.8;
             } else {
                 flag = false;
             }
             var tr0_var361_2: Bool;
-            if (flag && !e1.cd.fastCheck.exists(-1986002944)) {
+            if (flag && !e2.cd.fastCheck.exists(-1986002944)) {
                 var owner7: Entity = this.owner;
                 var tr0_var9: level.LevelMap;
                 var tr0_var129: level.LevelMap;
@@ -425,25 +425,25 @@ class DamageAura extends Power {
                 var tr0_rtLimit0:Null<Int> = null;
                 var tr0_rtOwner0:Entity = owner7;
                 var tr0_var13: Bool;
-                if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (Std.is(e2, en.inter.Door) || Std.is(e2, en.active.EtheralDoorSocle)) {
                     if (owner7._level == null) {
                         tr0_var9 = null;
                     } else {
                         tr0_var9 = owner7._level.map;
                     }
-                    var tr0_eCx: Int = e1.cx;
-                    var tr0_eCy: Int = e1.cy;
+                    var tr0_eCx: Int = e2.cx;
+                    var tr0_eCy: Int = e2.cy;
                     tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                 } else {
                     tr0_var13 = false;
                 }
                 if (tr0_var13) {
-                    tr0_var361_2 = owner7.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || owner7.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    tr0_var361_2 = owner7.sightCheckCase(e2.cx - 1, e2.cy, (null : Null<Int>)) || owner7.sightCheckCase(e2.cx + 1, e2.cy, (null : Null<Int>));
                 } else {
                     var tr0_var95: Int = Std.int((owner7.cx + owner7.xr) * 24.0 / 24.0);
                     var tr0_var106: Int = Std.int(((owner7.cy + owner7.yr) * 24.0 - owner7.hei * 0.5) / 24.0);
-                    var tr0_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                    var tr0_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                    var tr0_var115: Int = Std.int((e2.cx + e2.xr) * 24.0 / 24.0);
+                    var tr0_var126: Int = Std.int(((e2.cy + e2.yr) * 24.0 - e2.hei * 0.5) / 24.0);
                     if (tr0_rtLimit0 != null) {
                         var tr0_var127: Int = tr0_var95;
                         var tr0_var29: Int = tr0_var106;
@@ -942,9 +942,9 @@ class DamageAura extends Power {
                 a.addTag(14);
                 a.addTag(5);
                 a.breachBonus = -1.0;
-                tool.atk.AttackUtils.hit(a, e1);
-                var e1Cd2: tool.Cooldown = e1.cd;
-                var e1Cd: tool.Cooldown = e1.cd;
+                tool.atk.AttackUtils.hit(a, e2);
+                var e1Cd2: tool.Cooldown = e2.cd;
+                var e1Cd: tool.Cooldown = e2.cd;
                 var itemData3: Rows.ItemRow2;
                 if (this.item == null) {
                     itemData3 = null;

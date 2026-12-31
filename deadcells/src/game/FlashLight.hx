@@ -18,9 +18,9 @@ class FlashLight {
         this.disable();
     }
 
-    public static function alloc(level_: pr.Level, n: Int): Void {
-        if (level_.flashLights != null) {
-            for (e in level_.flashLights) {
+    public static function alloc(level: pr.Level, n: Int): Void {
+        if (level.flashLights != null) {
+            for (e in level.flashLights) {
                 e.dispose();
             }
         }
@@ -28,15 +28,15 @@ class FlashLight {
         if (n > 0) {
             flashLights[n - 1] = cast null;
         }
-        level_.flashLights = flashLights;
+        level.flashLights = flashLights;
         for (i in 0...n) {
-            level_.flashLights[i] = new FlashLight();
+            level.flashLights[i] = new FlashLight();
         }
     }
 
-    public static function getOne(level_: pr.Level): FlashLight {
+    public static function getOne(level: pr.Level): FlashLight {
         var oldest: FlashLight = null;
-        for (e in level_.flashLights) {
+        for (e in level.flashLights) {
             if (!e.active) {
                 return e;
             }

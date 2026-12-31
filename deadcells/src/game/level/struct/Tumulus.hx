@@ -12,8 +12,8 @@ import libs.RandDeck;
 import libs.RandList;
 
 class Tumulus extends level.LevelStruct {
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -134,8 +134,8 @@ class Tumulus extends level.LevelStruct {
             sub = sub.children[0];
         }
         if (cast(combatRooms, Int) > 0) {
-            var sub1: RoomNode = super.createNode("EntranceTeleport", null, null, null).addGenData({ specificBiome: "TumulusInt" });
-            sub1.set_parent(sub);
+            var sub2: RoomNode = super.createNode("EntranceTeleport", null, null, null).addGenData({ specificBiome: "TumulusInt" });
+            sub2.set_parent(sub);
         }
         roomToFill.addZChild(start, clue);
         return roomToFill;
@@ -191,8 +191,8 @@ class Tumulus extends level.LevelStruct {
         }
         var branches: Array<RoomNode> = roomNodes;
         var room: RoomNode = null;
-        for (room_it in branches) {
-            room = room_it;
+        for (room2 in branches) {
+            room = room2;
             if (room.rType != "Combat" && room.rType != "Shop") {
                 continue;
             }
@@ -218,11 +218,11 @@ class Tumulus extends level.LevelStruct {
 
     public override function buildZChallengeDoors(): Void {
         var start: RoomNode = super.createNode("GenericZDoor", null, null, null).addGenData({ specificBiome: "TumulusInt" });
-        var sub1: RoomNode = super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals, specificBiome: "TumulusInt" });
-        sub1.set_parent(start);
+        var sub2: RoomNode = super.createNode("Shop", null, null, null).addGenData({ forcedMerchantType: MerchantType.Heals, specificBiome: "TumulusInt" });
+        sub2.set_parent(start);
         var createNode3: RoomNode = super.createNode("EntranceTeleport", null, null, null);
-        createNode3.set_parent(sub1);
-        sub1 = createNode3.addGenData({ specificBiome: "TumulusInt" });
+        createNode3.set_parent(sub2);
+        sub2 = createNode3.addGenData({ specificBiome: "TumulusInt" });
         super.getId("rock0").addZChild(start, ZDoorContentClue.CShop);
         start = super.createNode("GenericZDoor", null, null, null).addGenData({ specificBiome: "TumulusInt" });
         var sub: RoomNode = start;
@@ -234,7 +234,7 @@ class Tumulus extends level.LevelStruct {
         }
         var createNode4: RoomNode = super.createNode("EntranceTeleport", null, null, null);
         createNode4.set_parent(sub);
-        sub1 = createNode4.addGenData({ specificBiome: "TumulusInt" });
+        sub2 = createNode4.addGenData({ specificBiome: "TumulusInt" });
         super.getId("stonesZDoor").addZChild(start, ZDoorContentClue.CCursed);
         var nbTreasure: Int = 1;
         var nbShop: Int = 2;
@@ -291,7 +291,7 @@ class Tumulus extends level.LevelStruct {
             var createNode6: RoomNode;
             createNode6 = super.createNode("EntranceTeleport", null, null, null);
             createNode6.set_parent(sub);
-            sub1 = createNode6.addGenData({ specificBiome: "TumulusInt" });
+            sub2 = createNode6.addGenData({ specificBiome: "TumulusInt" });
             zdoorRoom.addZChild(start, zDoorClue);
         }
         var allAntichambers: Array<RoomNode> = ([] : Array<RoomNode>);

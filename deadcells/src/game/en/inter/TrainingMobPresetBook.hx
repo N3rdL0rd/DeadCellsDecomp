@@ -79,16 +79,16 @@ class TrainingMobPresetBook extends en.Interactive {
         this.rseed = new Rand(this._level.map.seed + random);
         var lvlInf: Rows.LevelRow2 = cast Data.level.byId.get(this.selectedBiome);
         var biomeMobs: Array<Rows.LevelMobsRow> = cast lvlInf.mobs;
-        var biomeMobs1: Array<Rows.LevelMobsRow> = ([] : Array<Rows.LevelMobsRow>);
+        var biomeMobs2: Array<Rows.LevelMobsRow> = ([] : Array<Rows.LevelMobsRow>);
         for (biomeMob in biomeMobs) {
             var mob2: Rows.MobRow;
             mob2 = (biomeMob : Data.Level_mobs).mob;
             if (mob2.genTags & 1 << (10 : Int) == 0) {
-                biomeMobs1.push(biomeMob);
+                biomeMobs2.push(biomeMob);
             }
         }
         var possibleMobs: Array<Rows.LevelMobsRow> = ([] : Array<Rows.LevelMobsRow>);
-        for (mob in biomeMobs1) {
+        for (mob in biomeMobs2) {
             for (mobStat in this._level.game.user.userStats.monsters) {
                 if (mob.mob == mobStat.id) {
                     possibleMobs.push(mob);

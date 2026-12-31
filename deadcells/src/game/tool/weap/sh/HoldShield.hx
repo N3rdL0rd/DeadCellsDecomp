@@ -157,7 +157,7 @@ class HoldShield extends tool.weap.BaseShield {
         }
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
     }
 
     public function getRatioLoss(): Float {

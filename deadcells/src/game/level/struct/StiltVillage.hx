@@ -11,8 +11,8 @@ import libs.misc.Lib;
 import steam.Api;
 
 class StiltVillage extends level.LevelStruct {
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -158,8 +158,8 @@ class StiltVillage extends level.LevelStruct {
             }
         }
         if (n.countParents() > 2) {
-            var n1: RoomNode = super.createNode("EntranceTeleport", null, null, null);
-            n1.set_parent(n);
+            var n2: RoomNode = super.createNode("EntranceTeleport", null, null, null);
+            n2.set_parent(n);
         }
     }
 
@@ -268,21 +268,21 @@ class StiltVillage extends level.LevelStruct {
     }
 
     public override function addLoreRoom(lore: Rows.LoreRoomRow, overrideStructMode: Null<Int>): Void {
-        var insideLoreRoomSpot: RoomNode;
+        var target2: RoomNode;
         var target: RoomNode;
         var structMode: Null<Int>;
         var group: Int = (lore : Data.LoreRoom).room.group;
         switch (group) {
             case 52:
-                insideLoreRoomSpot = this.getInsideLoreRoomSpot();
-                target = insideLoreRoomSpot;
+                target2 = this.getInsideLoreRoomSpot();
+                target = target2;
             case 53:
-                insideLoreRoomSpot = this.getOutsideLoreRoomSpot();
-                target = insideLoreRoomSpot;
+                target2 = this.getOutsideLoreRoomSpot();
+                target = target2;
             default:
                 throw 'Unsupported loreRoom group ${(lore : Data.LoreRoom).room.group} for ${lore.room}';
         }
-        if (insideLoreRoomSpot == null) {
+        if (target2 == null) {
             throw 'No target for lore room ${lore.room} in ${this.lInfos.id}';
         }
         if (overrideStructMode == null) {

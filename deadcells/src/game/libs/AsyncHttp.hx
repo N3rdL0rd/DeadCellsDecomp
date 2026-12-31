@@ -172,34 +172,34 @@ class AsyncHttp {
                 uri+=StringTools.urlEncode(p.param)+"="+StringTools.urlEncode(p.value);
             }
         }
-        var b1: haxe.io.BytesBuffer = new haxe.io.BytesBuffer();
+        var b: haxe.io.BytesBuffer = new haxe.io.BytesBuffer();
         if(this.method!=null){
-            b1.addString(this.method);
-            b1.addString(" ");
-        }else if(this.post)b1.addString("POST ");else b1.addString("GET ");
-        b1.addString(request);
+            b.addString(this.method);
+            b.addString(" ");
+        }else if(this.post)b.addString("POST ");else b.addString("GET ");
+        b.addString(request);
         if(!this.post && uri!=null){
-            if(request.indexOf("?",0)>=0)b1.addString("&");else b1.addString("?");
-            b1.addString(uri);}
-        b1.addString(" HTTP/1.1\r\nHost: "+this.host+"\r\n");
+            if(request.indexOf("?",0)>=0)b.addString("&");else b.addString("?");
+            b.addString(uri);}
+        b.addString(" HTTP/1.1\r\nHost: "+this.host+"\r\n");
         var clength=0;
         if(this.postData!=null){
-            clength=this.postData.length;b1.addString("Content-Length: "+clength+"\r\n");
+            clength=this.postData.length;b.addString("Content-Length: "+clength+"\r\n");
         }else if(this.post && uri!=null){
             if(this.multipart||!Lambda.exists(this.headers,h->h.header=="Content-Type")){
-                b1.addString("Content-Type: ");
-                if(this.multipart){b1.addString("multipart/form-data; boundary=");b1.addString(this.boundary);}
-                else b1.addString("application/x-www-form-urlencoded");b1.addString("\r\n");}
+                b.addString("Content-Type: ");
+                if(this.multipart){b.addString("multipart/form-data; boundary=");b.addString(this.boundary);}
+                else b.addString("application/x-www-form-urlencoded");b.addString("\r\n");}
             if(this.multipart){clength=uri.length+this.file.size+this.boundary.length+6;
-                b1.addString("Content-Length: "+clength+"\r\n");}
-            else{clength=uri.length;b1.addString("Content-Length: "+clength+"\r\n");}}
-        b1.addString("Connection: close\r\n");
+                b.addString("Content-Length: "+clength+"\r\n");}
+            else{clength=uri.length;b.addString("Content-Length: "+clength+"\r\n");}}
+        b.addString("Connection: close\r\n");
         if(!Lambda.exists(this.headers,h->h.header.toLowerCase()=="accept-encoding"))this.headers.push({header:"Accept-Encoding",value:"gzip, deflate"});
         for(h in (cast this.headers:Array<{var header:String;var value:String;}>)){
-            b1.addString(h.header);b1.addString(": ");b1.addString(h.value);b1.addString("\r\n");}
-        b1.addString("\r\n");
-        if(this.postData!=null)b1.add(this.postData);else if(this.post && uri!=null)b1.addString(uri);
-        this.requestData = b1.getBytes();
+            b.addString(h.header);b.addString(": ");b.addString(h.value);b.addString("\r\n");}
+        b.addString("\r\n");
+        if(this.postData!=null)b.add(this.postData);else if(this.post && uri!=null)b.addString(uri);
+        this.requestData = b.getBytes();
         this.bufsize = this.requestData.length;
         this.bufpos = 0;
         this.requestTotalSize = this.bufsize + clength;

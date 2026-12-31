@@ -45,12 +45,12 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
         HUD.ME.hide(null);
     }, 0, null);
         if (bossDoors.length > 0) {
-            for (e1 in bossDoors) {
+            for (e in bossDoors) {
                 this.cm.__add(function(): Void {
-        e1.closeAndLock(function() {
-        if (e1.isMain) {
+        e.closeAndLock(function() {
+        if (e.isMain) {
             pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-            this.hero.lookAt(e1);
+            this.hero.lookAt(e);
             pr.Game.ME.curLevel.fx.attackAnnounce(this.hero);
         }
     });

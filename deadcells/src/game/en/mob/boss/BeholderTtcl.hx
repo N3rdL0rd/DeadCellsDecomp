@@ -504,8 +504,8 @@ class BeholderTtcl extends en.Mob {
             cd2._setF(-1675624448, lockAiAfter3 * (switch (this.bLevel) { case 1: 1.0; case 2: 0.75; case 3: 0.5; default: throw "this bLevel " + this.bLevel + " is not handled"; }) * cd3.baseFps, false);
             this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_beholder_tentaclepop.wav", hxd.res.Sound); }) : hxd.res.Sound), this, null, null, null);
         };
-        this.strokeAtk.dynOnTouchEntity = function(this_): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        this.strokeAtk.dynOnTouchEntity = function(e): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
         this.strokeAtk.dynOnInterrupt = function(_arg: Float) {
         var value2: Float;
@@ -560,8 +560,8 @@ class BeholderTtcl extends en.Mob {
         if (this.sweepEnable) {
             this.sweepArea = new tool.Area(24.0, 0.5 * this.heiC * 24.0);
             this.sweepArea.setRelativePos(this, 0.0, 0.0);
-            var inf1: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
-            this.sweepAtk = super.createOldMobSkill(inf1);
+            var inf2: Rows.MobSkillRow = super.getOldSkillInfos("sweep");
+            this.sweepAtk = super.createOldMobSkill(inf2);
             this.sweepAtk.dynOnExecute = (inf) -> {
         var sweepBeginX: Int;
         var pf2: Platform;
@@ -580,7 +580,7 @@ class BeholderTtcl extends en.Mob {
         var value6: Float = this.sweepBeginX + 0.5;
         var value7: Float = this.aTarget.cy + 0.5;
         var value8: Float = Math.sqrt((value4 - value6) * (value4 - value6) + (value5 - value7) * (value5 - value7));
-        var propsDistance: Float = cast(inf1.props.distance, Float);
+        var propsDistance: Float = cast(inf2.props.distance, Float);
         if (value8 < propsDistance) {
             var sweepBeginX2: Int = this.sweepBeginX;
             if (sweepBeginX2 == this.get_pf().left + 1) {
@@ -1093,8 +1093,8 @@ class BeholderTtcl extends en.Mob {
             var eCd: tool.Cooldown = e.cd;
             eCd._setF(591396864, 0.3 * e.cd.baseFps, false);
             var adjustedWeightFactor: Float = super.getAdjustedWeightFactor(e);
-            var pow_: Float = (adjustedWeightFactor > 1.0 ? 1.0 : adjustedWeightFactor);
-            var value17: Float = (0.3 + Math.random() * 0.04999999999999999) * ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) * pow_;
+            var pow: Float = (adjustedWeightFactor > 1.0 ? 1.0 : adjustedWeightFactor);
+            var value17: Float = (0.3 + Math.random() * 0.04999999999999999) * ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1) * pow;
             e.bump(value17, 0.0, null);
             if (Std.is(e, en.Hero)) {
                 Boot.ME.slowMo(0.4, 0.3, true, null);

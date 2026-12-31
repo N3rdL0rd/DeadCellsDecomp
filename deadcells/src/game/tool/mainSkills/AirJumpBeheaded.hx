@@ -11,8 +11,8 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
     }
 
     public override function onStart(): Void {
-        var pow_: Float = (super.get_airJumps() == 0 ? 1.0 : 0.6);
-        this.holdDoubleJumpLock = 0.2 * pow_;
+        var pow: Float = (super.get_airJumps() == 0 ? 1.0 : 0.6);
+        this.holdDoubleJumpLock = 0.2 * pow;
         super.onStart();
         var self = this;
         this.hero.ignoreGround = null;
@@ -22,7 +22,7 @@ class AirJumpBeheaded extends tool.mainSkills.AirJump {
         if (heroBdy < 0.0) {
             this.hero.bdy = 0.0;
         }
-        this.hero.dy = -cast(this.skillInfos.props.power, Float) * pow_;
+        this.hero.dy = -cast(this.skillInfos.props.power, Float) * pow;
         if (this.hero.affects[61].length > 0) {
             var newDy: Float = self.hero.dy - cast((cast Data.item.byId.get("Wings") : Rows.ItemRow2).props.bonus, Float);
             self.hero.dy = newDy;

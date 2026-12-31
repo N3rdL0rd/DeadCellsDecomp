@@ -442,13 +442,13 @@ class ForgeUnderground extends Process {
         rerollFlow.set_enableInteractive(true);
         rerollFlow.interactive.set_cursor(hxd.Cursor.Button);
         rerollFlow.interactive.propagateEvents = true;
-        rerollFlow.interactive.onClick = (this_) -> {
+        rerollFlow.interactive.onClick = (e) -> {
         this.currentIdx = this.choices.indexOf(choiceReroll, null);
         this.select(true, false);
         this.onValidate();
         return;
     };
-        rerollFlow.interactive.onMove = function(event: hxd.Event): Void {
+        rerollFlow.interactive.onMove = function(e: hxd.Event): Void {
             var currentIdx: Int = this.currentIdx;
             if (currentIdx != this.choices.indexOf(choiceReroll, null)) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
@@ -546,13 +546,13 @@ class ForgeUnderground extends Process {
         refineFlow.set_enableInteractive(true);
         refineFlow.interactive.set_cursor(hxd.Cursor.Button);
         refineFlow.interactive.propagateEvents = true;
-        refineFlow.interactive.onClick = (this_) -> {
+        refineFlow.interactive.onClick = (e) -> {
         this.currentIdx = this.choices.indexOf(choiceRefine, null);
         this.select(true, false);
         this.onValidate();
         return;
     };
-        refineFlow.interactive.onMove = function(event: hxd.Event): Void {
+        refineFlow.interactive.onMove = function(e: hxd.Event): Void {
             var currentIdx: Int = this.currentIdx;
             if (currentIdx != this.choices.indexOf(choiceRefine, null)) {
                 Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_click1.wav", hxd.res.Sound); }) : hxd.res.Sound), 0.5);
@@ -647,8 +647,8 @@ class ForgeUnderground extends Process {
             var original: tool.InventItem = i.clone(true, null);
             var keptAffixes: Array<String> = ([] : Array<String>);
             var k: String = null;
-            for (k_it in i.affixes) {
-                k = k_it;
+            for (k2 in i.affixes) {
+                k = k2;
                 var dataAffix: cdb.Types.IndexId<Dynamic, Dynamic>;
                 dataAffix = Data.affix;
                 var byId2: haxe.ds.StringMap<Dynamic>;
@@ -678,8 +678,8 @@ class ForgeUnderground extends Process {
         } else {
             var aff: Int = i.getMiscAffixCount();
             i.addAffix("QualityUp");
-            var n: Int = i.getMiscAffixCount() - aff;
-            if (n > 0) {
+            var diff: Int = i.getMiscAffixCount() - aff;
+            if (diff > 0) {
                 var list: Array<String>;
                 list = ([] : Array<String>);
                 for (affixe in i.affixes) {
@@ -693,7 +693,7 @@ class ForgeUnderground extends Process {
                 }
                 var containAvancedAffix: Bool;
                 containAvancedAffix = list.length > 0;
-                ig.tryAddAffixes(i, n, i.hasAffix("Legendary"), false, containAvancedAffix);
+                ig.tryAddAffixes(i, diff, i.hasAffix("Legendary"), false, containAvancedAffix);
             }
         }
         pr.Game.ME.hero.onEquipedItemsChange(true);

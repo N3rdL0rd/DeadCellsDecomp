@@ -14,9 +14,9 @@ class ThrowingAxeWeapon extends tool.Cooldown.Weapon {
     public override function initSkill(idx: Int, chainInf: Rows.StrikeRow, s: tool.Weapon.WeaponSkill): Void {
         var hitDone = false;
         s.dynOnChargeStart = function(): Void { hitDone = false; };
-        s.dynOnCharging = function(value: Float): Void {
+        s.dynOnCharging = function(r: Float): Void {
             if (!hitDone) {
-                if (cast(chainInf.props.threshold, Float) < value) {
+                if (cast(chainInf.props.threshold, Float) < r) {
                     var owner: en.Hero;
                     owner = this.owner;
                     var e: tool.Team.TeamIterator;
@@ -28,10 +28,10 @@ class ThrowingAxeWeapon extends tool.Cooldown.Weapon {
                         e = team.opponentsIterator.reset(team);
                     }
                     while (e.hasNext()) {
-                        var e1: Entity;
-                        e1 = e.next();
-                        if (this.canHit(e1, null)) {
-                            this.hitFromWeapon(e1);
+                        var e2: Entity;
+                        e2 = e.next();
+                        if (this.canHit(e2, null)) {
+                            this.hitFromWeapon(e2);
                         }
                     }
                     hitDone = true;

@@ -67,40 +67,40 @@ class TriggerTorch extends en.Deco {
             anim.stack[anim.stack.length - 1].speed = 0.5;
         }
         torchStartFx.get_anim().onEnd(function() {
-            var light_: HSpriteBE = this.bd.addLightFX(this.bd.fxTorch);
-            var light_Pivot: SpritePivot = light_.pivot;
+            var light: HSpriteBE = this.bd.addLightFX(this.bd.fxTorch);
+            var light_Pivot: SpritePivot = light.pivot;
             light_Pivot.centerFactorX = 0.5;
             light_Pivot.centerFactorY = 0.5;
             light_Pivot.usingFactor = true;
             light_Pivot.isUndefined = false;
-            light_.updateTile();
+            light.updateTile();
             var value: Float = this.cy + this.yr;
-            light_.x = (this.cx + this.xr) * 24.0;
-            light_.y = value * 24.0;
-            if (light_._animManager == null) {
-                light_._animManager = new AnimManager(light_);
-                if (light_.batch != null) {
-                    light_.batch.hasUpdate = true;
+            light.x = (this.cx + this.xr) * 24.0;
+            light.y = value * 24.0;
+            if (light._animManager == null) {
+                light._animManager = new AnimManager(light);
+                if (light.batch != null) {
+                    light.batch.hasUpdate = true;
                 }
-                if (light_.onAnimManAlloc != null) {
-                    light_.onAnimManAlloc(light_._animManager);
+                if (light.onAnimManAlloc != null) {
+                    light.onAnimManAlloc(light._animManager);
                 }
             }
-            var animManager: AnimManager = light_._animManager;
+            var animManager: AnimManager = light._animManager;
             if (!animManager.destroyed && animManager.stack.length > 0) {
                 animManager.stack[animManager.stack.length - 1].speed = 0.5;
             }
-            light_.a = 0.5;
-            if (light_._animManager == null) {
-                light_._animManager = new AnimManager(light_);
-                if (light_.batch != null) {
-                    light_.batch.hasUpdate = true;
+            light.a = 0.5;
+            if (light._animManager == null) {
+                light._animManager = new AnimManager(light);
+                if (light.batch != null) {
+                    light.batch.hasUpdate = true;
                 }
-                if (light_.onAnimManAlloc != null) {
-                    light_.onAnimManAlloc(light_._animManager);
+                if (light.onAnimManAlloc != null) {
+                    light.onAnimManAlloc(light._animManager);
                 }
             }
-            light_._animManager.unsync();
+            light._animManager.unsync();
             this.audioChannel = this._level.lAudio.addAmbientPoint((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/env/torch_loop1.wav", hxd.res.Sound); }) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.1);
         });
         torchStartFx.x = (this.cx + this.xr) * 24.0;

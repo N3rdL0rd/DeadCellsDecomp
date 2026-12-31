@@ -358,7 +358,7 @@ class BgDoor extends en.inter.Exit {
         if (this.hasGlowLight) {
             return;
         }
-        var light_: tool.EntityLight = super.createConfLight("Exit");
+        var light: tool.EntityLight = super.createConfLight("Exit");
         if (this.destColor != null) {
             var destColor2: Int = cast(this.destColor, Int);
             var rtChannelScale: Float = 0.00392156862745098;
@@ -418,8 +418,8 @@ class BgDoor extends en.inter.Exit {
             var glow: GlowKey = new GlowKey(colorsData);
             (cast this.spr.addShader(glow) : GlowKey);
             var destColor3: Int = cast(this.destColor, Int);
-            light_.invalidateDebug = true;
-            light_.l.setColor(destColor3);
+            light.invalidateDebug = true;
+            light.l.setColor(destColor3);
             var assetsFx: SpriteLib = Assets.fx;
             var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
             var n4: Null<Int> = 0;

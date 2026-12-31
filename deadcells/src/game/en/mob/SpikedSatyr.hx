@@ -213,9 +213,9 @@ class SpikedSatyr extends en.Mob {
             }
             this.interruptRunningEliteSkills();
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("roll");
-        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk.addFrontRect(cast(inf1.props.distance, Float), 6.0, cast 4, null, null);
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("roll");
+        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
+        atk.addFrontRect(cast(inf4.props.distance, Float), 6.0, cast 4, null, null);
         atk.canUse = function(): Bool {
         var pf: Platform;
         var flag: Bool;
@@ -253,7 +253,7 @@ class SpikedSatyr extends en.Mob {
                 this.bump(this.dir * 0.2, -0.1, null);
                 this.spr.get_anim().stopWithStateAnims();
                 var cd2: tool.Cooldown = this.cd;
-                cd2._setF(595591168, cast(inf1.props.duration, Float) * this.cd.baseFps, false);
+                cd2._setF(595591168, cast(inf4.props.duration, Float) * this.cd.baseFps, false);
                 this._level.lAudio.playEventOn((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/enm/enm_satyr_roll_loop.wav", hxd.res.Sound); }) : hxd.res.Sound), this, 0.5, null, null).holdWhile(function(): Bool {
                 if (!this.destroyed) {
                     return this.cd.fastCheck.exists(595591168);
@@ -261,9 +261,9 @@ class SpikedSatyr extends en.Mob {
                 return false;
             }, true, (null : hxd.snd.Channel -> Void));
         };
-        var inf1 = super.getOldSkillInfos("turnBack");
-        var s: OldSkill = super.createOldSkill(inf1.id, null);
-        s.useSoundsFromMob(inf1);
+        var inf4 = super.getOldSkillInfos("turnBack");
+        var s: OldSkill = super.createOldSkill(inf4.id, null);
+        s.useSoundsFromMob(inf4);
         s.dynOnExecute = function(inf: Float): Void {
             if (!this.moveBlocked()) {
                 var this2: en.mob.SpikedSatyr = this;
@@ -274,7 +274,7 @@ class SpikedSatyr extends en.Mob {
                 @:bypassAccessor this2.dir = dir3;
                 this.spr.get_anim().play("chillDefend", null, null);
                 var cd2: tool.Cooldown = this.cd;
-                cd2._setF(2113929216, cast(inf1.props.duration, Float) * this.cd.baseFps, false);
+                cd2._setF(2113929216, cast(inf4.props.duration, Float) * this.cd.baseFps, false);
                 s.playReleaseSfx(null, null);
             }
         };
@@ -289,7 +289,7 @@ class SpikedSatyr extends en.Mob {
                 this._level.fx.attackAnnounce(this);
             }
         };
-        s.setTimers(inf1.charge, inf1.coolDown, null);
+        s.setTimers(inf4.charge, inf4.coolDown, null);
         s.dynOnChargeStart = function(): Void {
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(2116026368);
@@ -312,24 +312,24 @@ class SpikedSatyr extends en.Mob {
     };
         s.setTimers(inf2.charge, inf2.coolDown, null);
         var inf3: Rows.MobSkillRow = super.getOldSkillInfos("jumpOver");
-        var s1: OldSkill = super.createOldSkill(inf3.id, null);
-        s1.useSoundsFromMob(inf3);
-        s1.dynOnExecute = (inf) -> {
+        var s2: OldSkill = super.createOldSkill(inf3.id, null);
+        s2.useSoundsFromMob(inf3);
+        s2.dynOnExecute = (inf) -> {
         this.spr.get_anim().stopWithStateAnims();
         this.get_mvWalk().hJump(this.dir * cast(inf3.props.distance, Float), 2.4, 1.6, false);
         this.disableRepellingForS(1.0, null);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(2113929216, 1.7 * this.cd.baseFps, false);
         this.lockAiS(1.7);
-        s1.playReleaseSfx(null, null);
+        s2.playReleaseSfx(null, null);
         return;
     };
-        s1.dynOnChargeStart = () -> {
+        s2.dynOnChargeStart = () -> {
         this.spr.get_anim().play("stun", null, null).loop(null);
-        s1.playChargeSfx(null, null);
+        s2.playChargeSfx(null, null);
         return;
     };
-        s1.setTimers(inf3.charge, inf3.coolDown, null);
+        s2.setTimers(inf3.charge, inf3.coolDown, null);
     }
 
     public override function dispose(): Void {
@@ -833,12 +833,12 @@ class SpikedSatyr extends en.Mob {
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e1: Entity;
-                    e1 = e.next();
+                    var e2: Entity;
+                    e2 = e.next();
                     var flag4: Bool;
-                    if (e1.canBeHitBy(this)) {
+                    if (e2.canBeHitBy(this)) {
                         var value4: Float;
-                        if (e1 == null) {
+                        if (e2 == null) {
                             value4 = 99999.0;
                         } else {
                             var value5: Float;
@@ -846,25 +846,25 @@ class SpikedSatyr extends en.Mob {
                             var value6: Float;
                             value6 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                             var value7: Float;
-                            value7 = (e1.cx + e1.xr) * 24.0;
+                            value7 = (e2.cx + e2.xr) * 24.0;
                             var value8: Float;
-                            value8 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                            value8 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                             value4 = Math.sqrt((value5 - value7) * (value5 - value7) + (value6 - value8) * (value6 - value8));
                         }
-                        flag4 = value4 <= this.radius + e1.radius;
+                        flag4 = value4 <= this.radius + e2.radius;
                     } else {
                         flag4 = false;
                     }
-                    if (flag4 && !this.cd.fastCheck.exists(421527552 | (e1.__uid & 2097151))) {
+                    if (flag4 && !this.cd.fastCheck.exists(421527552 | (e2.__uid & 2097151))) {
                         var a: tool.atk.AttackData;
                         a = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("roll").power, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
-                        tool.atk.AttackUtils.hit(a, e1);
+                        tool.atk.AttackUtils.hit(a, e2);
                         if (a.isSuccess()) {
-                            var dir3: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                            e1.bump(dir3 * 0.3, 0.0, null);
+                            var dir3: Int = (e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                            e2.bump(dir3 * 0.3, 0.0, null);
                         }
-                        if (a.hitResult != HitResult.Miss && !Std.is(e1, en.PerfectDodgeCollision)) {
-                            var dir4: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                        if (a.hitResult != HitResult.Miss && !Std.is(e2, en.PerfectDodgeCollision)) {
+                            var dir4: Int = (e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
                             this.stopRoll(true, -dir4);
                             var audioTmp = this._level.lAudio;
                             var loaderTmp = hxd.Res.get_loader();

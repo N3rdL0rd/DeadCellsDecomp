@@ -35,11 +35,11 @@ class Billboard extends en.inter.Exit {
         super.initSprite(this._level.slib, "exitBillboard", 0.5, cast 1, layer, true, 0.85, this._level.norm);
         this.spr.blendMode = h2d.BlendMode.None;
         this.addLanternFx();
-        var light_: tool.EntityLight = super.createConfLight("Exit");
+        var light: tool.EntityLight = super.createConfLight("Exit");
         if (this.destColor != null) {
             var destColor2: Int = cast(this.destColor, Int);
-            light_.invalidateDebug = true;
-            light_.l.setColor(destColor2);
+            light.invalidateDebug = true;
+            light.l.setColor(destColor2);
             var assetsFx: SpriteLib = Assets.fx;
             var lDispSbAddProps: HSpriteBatch = this._level.lDisp.sbAddProps;
             var n: Null<Int> = 0;

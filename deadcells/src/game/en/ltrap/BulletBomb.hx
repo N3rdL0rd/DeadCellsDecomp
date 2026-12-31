@@ -132,10 +132,10 @@ class BulletBomb extends en.LevelTrap {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var value: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
@@ -143,12 +143,12 @@ class BulletBomb extends en.LevelTrap {
                     var value3: Float;
                     value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     var value4: Float;
-                    value4 = (e1.cx + e1.xr) * 24.0;
+                    value4 = (e2.cx + e2.xr) * 24.0;
                     var value5: Float;
-                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     value = Math.sqrt((value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5));
                 }
-                if (this.radius + e1.radius >= value) {
+                if (this.radius + e2.radius >= value) {
                     this.shootSkill.prepare(null);
                     break;
                 }

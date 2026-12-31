@@ -15,10 +15,10 @@ class MapPainter {
     public var currentColorGrid: Array<Array<Int>>;
     public var currentAltColorGrid: Array<Array<{ var alpha: Float; var color: Int; }>>;
 
-    public function new(level_: pr.Level) {
+    public function new(level: pr.Level) {
         this.hasHorizonFlag = false;
         this.hasReflectFlag = false;
-        this.level = level_;
+        this.level = level;
         var n: Null<Int> = 0;
         var infosFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = this.level.map.infos.flagsProps;
         var zzShiftGen0: Null<Int> = null;

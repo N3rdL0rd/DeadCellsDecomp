@@ -95,8 +95,8 @@ class Assets {
             if (Assets.shaderQueue.length <= 0) {
                 break;
             }
-            var shader_: hxsl.RuntimeShader = Assets.shaderQueue.shift();
-            h3d.Engine.CURRENT.driver.selectShader(shader_);
+            var shader: hxsl.RuntimeShader = Assets.shaderQueue.shift();
+            h3d.Engine.CURRENT.driver.selectShader(shader);
             Boot.tryRender();
         }
         tool.File.dailyBackup();
@@ -338,10 +338,10 @@ class Assets {
         if ((hxd.Timer.frameCount : Int) % 3000 == 0) {
             var loadedAtlas: { function hasNext(): Bool; function next(): SpriteLib; } = Assets.dynamicAtlasByAtlasId.iterator();
             while (loadedAtlas.hasNext()) {
-                var loadedAtlas1: SpriteLib;
-                loadedAtlas1 = loadedAtlas.next();
-                if (loadedAtlas1 != null) {
-                    loadedAtlas1.preventAutoDispose();
+                var loadedAtlas2: SpriteLib;
+                loadedAtlas2 = loadedAtlas.next();
+                if (loadedAtlas2 != null) {
+                    loadedAtlas2.preventAutoDispose();
                 }
             }
             if (Assets.common != null) {
@@ -735,9 +735,9 @@ class Assets {
         return Assets.infectionIcons.sub(inf.icon.x * inf.icon.size, inf.icon.y * inf.icon.size, inf.icon.size, inf.icon.size);
     }
 
-    public static function getLevelBanner(level_: Rows.LevelRow2): h2d.Tile {
-        var k: String = "textures/loadingScreens/" + level_.id + ".png";
-        var kNoBlood: String = "textures/loadingScreens/" + level_.id + "_noblood.png";
+    public static function getLevelBanner(level: Rows.LevelRow2): h2d.Tile {
+        var k: String = "textures/loadingScreens/" + level.id + ".png";
+        var kNoBlood: String = "textures/loadingScreens/" + level.id + "_noblood.png";
         var res: h2d.Tile;
         if ((Main.ME == null || Main.ME.options.noBlood != false) && hxd.Res.get_loader().exists(kNoBlood)) {
             res = hxd.Res.load(kNoBlood).toTile();
@@ -754,7 +754,7 @@ class Assets {
         var name2: String;
         var gc3: GamePad;
         var gc4: GamePad;
-        var flag: Bool;
+        var isNX2: Bool;
         var autoDetect: Bool = true;
         if (Main.ME.options.overrideControlIconsController != 0) {
             autoDetect = false;
@@ -797,11 +797,11 @@ class Assets {
                 } else {
                     name2 = gc4.device.get_name();
                 }
-                flag = (isNX = name2.indexOf("Nintendo Switch", null) >= 0);
+                isNX2 = (isNX = name2.indexOf("Nintendo Switch", null) >= 0);
             } else {
-                flag = (isNX = false);
+                isNX2 = (isNX = false);
             }
-            isNXPro = flag;
+            isNXPro = isNX2;
         } else {
             var optionsOverrideControlIconsController: Int = Main.ME.options.overrideControlIconsController;
             switch (optionsOverrideControlIconsController) {
@@ -815,10 +815,10 @@ class Assets {
                     isNX = isNXPro = true;
             }
         }
-        var name: String;
+        var k: String;
         switch (id) {
             case MK_Gamepad(btn):
-                name = isNX ? (btn == null ? "btnNone" : switch (cast(btn, Int)) {
+                k = isNX ? (btn == null ? "btnNone" : switch (cast(btn, Int)) {
                             case 0: "switchB";
                             case 1: "switchA";
                             case 2: "switchY";
@@ -928,7 +928,7 @@ class Assets {
                                     default: "btnNone";
                                 })));
             case MK_Keyboard(key):
-                name = (key == null ? "btnNone" : switch (cast(key, Int)) {
+                k = (key == null ? "btnNone" : switch (cast(key, Int)) {
                         case 0: "mouseLeftClic";
                         case 1: "mouseRightClic";
                         case 2: "mouseMiddleClic";
@@ -943,16 +943,16 @@ class Assets {
                         default: null;
                     });
         }
-        if (name != null && name != "btnNone") {
+        if (k != null && k != "btnNone") {
             switch (Main.ME.options.controlIconsType) {
                 case 1:
-                    name = "new_" + name;
+                    k = "new_" + k;
                 case 2:
-                    name = "big_" + name;
+                    k = "big_" + k;
                 default:
             }
         }
-        return name;
+        return k;
     }
 
     public static function getSprMob(id: String, glow: Bool = true): HSprite {
@@ -3882,13 +3882,13 @@ class AssetsLibManager {
     public function resetUsed(): Void {
         var o: { function hasNext(): Bool; function next(): { var lib: SpriteLib; var used: Bool; }; } = this.cache.iterator();
         while (o.hasNext()) {
-            var o1: { var lib: SpriteLib; var used: Bool; } = o.next();
-            o1.used = false;
+            var o: { var lib: SpriteLib; var used: Bool; } = o.next();
+            o.used = false;
         }
         var o2: { function hasNext(): Bool; function next(): { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; }; } = this.levelCache.iterator();
         while (o2.hasNext()) {
-            var o3: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = o2.next();
-            o3.used = false;
+            var o: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; } = o2.next();
+            o.used = false;
         }
         this.shouldLoad = true;
     }
@@ -3896,36 +3896,36 @@ class AssetsLibManager {
     public function reloadCache(exceptions: Array<String>): Void {
         var usedGnlAssets = new hl.types.ArrayObj();
         var key = this.cache.keys();
-        var key1: String;
+        var key2: String;
         while (key.hasNext()) {
-            key1 = key.next();
-            if (exceptions != null && exceptions.indexOf(key1, null) != -1) {
+            key2 = key.next();
+            if (exceptions != null && exceptions.indexOf(key2, null) != -1) {
                 continue;
             }
-            (cast this.cache.get(key1) : { var lib: SpriteLib; var used: Bool; }).used = false;
+            (cast this.cache.get(key2) : { var lib: SpriteLib; var used: Bool; }).used = false;
         }
         var usedLevelAssets = new hl.types.ArrayObj();
         key = this.levelCache.keys();
         while (key.hasNext()) {
-            key1 = key.next();
-            if (exceptions != null && exceptions.indexOf(key1, null) != -1) {
+            key2 = key.next();
+            if (exceptions != null && exceptions.indexOf(key2, null) != -1) {
                 continue;
             }
-            (cast this.levelCache.get(key1) : { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; }).used = false;
+            (cast this.levelCache.get(key2) : { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; }).used = false;
         }
         this.flushCache();
     }
 
     public function flushCache(): Void {
         var k: { function hasNext(): Bool; function next(): String; } = this.cache.keys();
-        var k1: String;
+        var k2: String;
         while (k.hasNext()) {
-            k1 = k.next();
+            k2 = k.next();
             var o: { var lib: SpriteLib; var used: Bool; };
-            o = this.cache.get(k1);
+            o = this.cache.get(k2);
             if (!o.used) {
                 o.lib.destroy();
-                this.cache.remove(k1);
+                this.cache.remove(k2);
                 this.acache.remove(o.lib);
             } else {
                 o.lib.ensureTexturesAllocated();
@@ -3933,16 +3933,16 @@ class AssetsLibManager {
         }
         k = this.levelCache.keys();
         while (k.hasNext()) {
-            k1 = k.next();
-            var o1: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; };
-            o1 = this.levelCache.get(k1);
-            if (!o1.used) {
-                o1.slib.destroy();
-                o1.norm.dispose();
-                this.levelCache.remove(k1);
-                this.acache.remove(o1.slib);
+            k2 = k.next();
+            var o: { var norm: h3d.mat.Texture; var slib: SpriteLib; var used: Bool; };
+            o = this.levelCache.get(k2);
+            if (!o.used) {
+                o.slib.destroy();
+                o.norm.dispose();
+                this.levelCache.remove(k2);
+                this.acache.remove(o.slib);
             } else {
-                o1.slib.ensureTexturesAllocated();
+                o.slib.ensureTexturesAllocated();
             }
         }
         this.shouldLoad = false;

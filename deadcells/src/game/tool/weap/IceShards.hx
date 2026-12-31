@@ -25,7 +25,7 @@ class IceShards extends tool.Cooldown.Weapon {
         var i = 0;
         var rpN = n;
         while (i < rpN) {
-            var rpI = i++;
+            var i = i++;
             var owner4: Entity = this.owner;
             var createFromHero: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, 0, null);
             var item6: tool.InventItem = this.item;
@@ -33,12 +33,12 @@ class IceShards extends tool.Cooldown.Weapon {
             curSkillInf = super.get_curSkillInf();
             var props2: Rows.StrikeRowProps;
             props2 = curSkillInf.props;
-            var value: Null<Float> = cast(props2.speed, Float) * (0.8 + 0.4 * rpI / (cast(n, Int) - 1));
+            var value: Null<Float> = cast(props2.speed, Float) * (0.8 + 0.4 * i / (cast(n, Int) - 1));
             var curSkillInf2: Rows.StrikeRow;
             curSkillInf2 = super.get_curSkillInf();
             var props3: Rows.StrikeRowProps;
             props3 = curSkillInf2.props;
-            var value2: Null<Float> = cast(props3.range, Float) * rpI / (cast(n, Int) - 1);
+            var value2: Null<Float> = cast(props3.range, Float) * i / (cast(n, Int) - 1);
             if (value2 == null) {
                 value2 = 0.3;
             }
@@ -60,7 +60,7 @@ class IceShards extends tool.Cooldown.Weapon {
             curSkillInf3 = super.get_curSkillInf();
             var props4: Rows.StrikeRowProps;
             props4 = curSkillInf3.props;
-            var value5: Float = cast(props4.duration, Float) * rpI / (cast(n, Int) - 1);
+            var value5: Float = cast(props4.duration, Float) * i / (cast(n, Int) - 1);
             b.bulletDelayF = (value5 <= 0.0 ? 0.0 : 60.0 * value5);
             b.canHit = function(e: Entity): Bool {
         if (!b.destroyed && e.canBeHitBy(b)) {
@@ -285,20 +285,20 @@ class IceShards extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var flag21: Bool;
-            if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(b)) {
+            if (e.life > 0 && !e.destroyed && e.canBeHitBy(b)) {
                 var rpDist: Float;
-                if (e1 == null) {
+                if (e == null) {
                     rpDist = 99999.0;
                 } else {
                     var rpX = (b.cx + b.xr) * 24.0;
                     var rpY = (b.cy + b.yr) * 24.0 - b.hei * 0.5;
-                    var rpEX = (e1.cx + e1.xr) * 24.0;
-                    var rpEY = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    var rpEX = (e.cx + e.xr) * 24.0;
+                    var rpEY = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     rpDist = Math.sqrt((rpX - rpEX) * (rpX - rpEX) + (rpY - rpEY) * (rpY - rpEY));
                 }
-                flag21 = rpDist <= r + e1.radius;
+                flag21 = rpDist <= r + e.radius;
             } else {
                 flag21 = false;
             }
@@ -307,8 +307,8 @@ class IceShards extends tool.Cooldown.Weapon {
                 var this2: tool.weap.IceShards = this;
                 var owner2: en.Hero = this2.owner;
                 var map: LevelMap = owner2._level.map;
-                var e1Cx3: Int = e1.cx;
-                var e1Cy3: Int = e1.cy;
+                var e1Cx3: Int = e.cx;
+                var e1Cy3: Int = e.cy;
                 var flag22: Bool;
                 if (e1Cx3 >= 0 && e1Cx3 < map.wid && e1Cy3 >= 0 && e1Cy3 < map.hei) {
                     flag22 = map.collisions[e1Cx3 + e1Cy3 * map.wid] & 1 != 0;
@@ -320,26 +320,26 @@ class IceShards extends tool.Cooldown.Weapon {
                     var tr0_rtLimit0:Null<Int> = null;
                     var tr0_rtOwner0:Entity = b;
                     var tr0_var13: Bool;
-                    if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                    if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                         var tr0_var9: level.LevelMap;
                         if (b._level == null) {
                             tr0_var9 = null;
                         } else {
                             tr0_var9 = b._level.map;
                         }
-                        var tr0_eCx: Int = e1.cx;
-                        var tr0_eCy: Int = e1.cy;
+                        var tr0_eCx: Int = e.cx;
+                        var tr0_eCy: Int = e.cy;
                         tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                     } else {
                         tr0_var13 = false;
                     }
                     if (tr0_var13) {
-                        tr0_var361_2 = b.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || b.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                        tr0_var361_2 = b.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || b.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
                         var tr0_var95: Int = Std.int((b.cx + b.xr) * 24.0 / 24.0);
                         var tr0_var106: Int = Std.int(((b.cy + b.yr) * 24.0 - b.hei * 0.5) / 24.0);
-                        var tr0_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                        var tr0_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                        var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                        var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                         if (tr0_rtLimit0 != null) {
                             var tr0_var127: Int = tr0_var95;
                             var tr0_var29: Int = tr0_var106;
@@ -704,10 +704,10 @@ class IceShards extends tool.Cooldown.Weapon {
             if (tr0_var361_2) {
                 var this3: tool.weap.IceShards = this;
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this3, null);
-                a.setTag(2, e1.affects[94].length > 0 || e1.cd.fastCheck.exists(10485760));
-                tool.atk.AttackUtils.hit(a, e1);
+                a.setTag(2, e.affects[94].length > 0 || e.cd.fastCheck.exists(10485760));
+                tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
-                    e1.cd._setF(1509949440, 0.2 * e1.cd.baseFps, false);
+                    e.cd._setF(1509949440, 0.2 * e.cd.baseFps, false);
                     var this4: tool.weap.IceShards = this;
                     var item4: tool.InventItem = this4.item;
                     if (item4._itemData == null) {
@@ -782,7 +782,7 @@ class IceShards extends tool.Cooldown.Weapon {
                         var byId3: haxe.ds.StringMap<Dynamic> = dataItem3.byId;
                         item5._itemData = byId3.get(enumParam);
                     }
-                    e1.setAffectS(133, cast(propsDuration, Float), item5._itemData.props.count, null);
+                    e.setAffectS(133, cast(propsDuration, Float), item5._itemData.props.count, null);
                 }
             }
         }

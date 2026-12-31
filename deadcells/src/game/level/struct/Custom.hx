@@ -7,8 +7,8 @@ import libs.Rand;
 class Custom extends level.LevelStruct {
     public static var CUSTOM_ROOM_ID: String = null;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {

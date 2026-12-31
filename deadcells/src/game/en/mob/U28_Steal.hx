@@ -106,8 +106,8 @@ class U28_Steal extends en.Mob {
             this.spr.get_anim().play("teleportStart", null, null).stopOnLastFrame();
             teleJumpExec(value);
         };
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("run");
-        this.runSkl = super.createOldMobSkill(inf);
+        var e: Rows.MobSkillRow = super.getOldSkillInfos("run");
+        this.runSkl = super.createOldMobSkill(e);
         this.runSkl.dynOnChargeStart = function() {
         this.cancelChain();
         this.runSkl.playChargeSfx(null, function(): Bool {
@@ -123,13 +123,13 @@ class U28_Steal extends en.Mob {
         this.comboHit = false;
     };
         this.runSkl.dynOnExecute = function(value: Float): Void {
-            this.cd._setF(1744830464, inf.coolDown * this.cd.baseFps, false);
+            this.cd._setF(1744830464, e.coolDown * this.cd.baseFps, false);
             this.runSkl.playReleaseSfx(null, null);
             this._level.fx.dispShockWave(this.get_headX(), this.get_headY(), 24.0, cast 1, 0.15);
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("cc");
-        var atkCCJump: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atkCCJump.addFrontCircle(inf1.radius, false, null);
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var atkCCJump: tool.skill.OldMobSkill = super.createOldMobSkill(inf);
+        atkCCJump.addFrontCircle(inf.radius, false, null);
         atkCCJump.canUse = function(): Bool {
         if (!this.cd.fastCheck.exists(1744830464)) {
             return this.cd.fastCheck.exists(140509184);
@@ -149,7 +149,7 @@ class U28_Steal extends en.Mob {
         this.cd._unsetK(140509184);
         this.spr.get_anim().play("atkA", null, null);
         atkCCJump.playReleaseSfx(null, null);
-        var value3: Float = cast(inf1.props.bump, Float) * this.dir;
+        var value3: Float = cast(inf.props.bump, Float) * this.dir;
         if (this.life > 0 && !this.destroyed) {
             var n: Int = (value3 > 0.0 ? 1 : -1);
             var value4: Float = 0.5 + (this.dx + this.bdx + (value3 < 0.0 ? -value3 : value3)) * 5.0;
@@ -178,9 +178,9 @@ class U28_Steal extends en.Mob {
         this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
         return;
     };
-        atkCCJump.dynOnTouchEntity = (inf) -> {
-        if (tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf).isSuccess() && Std.is(inf, en.Hero)) {
-            this.stealMoneyToHero(inf, cast(inf1.props.count, Int));
+        atkCCJump.dynOnTouchEntity = (e) -> {
+        if (tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e).isSuccess() && Std.is(e, en.Hero)) {
+            this.stealMoneyToHero(e, cast(inf.props.count, Int));
             this.comboHit = true;
             this.nextIsJumpBack = true;
         }
@@ -238,19 +238,19 @@ class U28_Steal extends en.Mob {
         this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
         return;
     };
-        atk.dynOnTouchEntity = (inf) -> {
-        if (tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf).isSuccess() && Std.is(inf, en.Hero)) {
-            this.stealMoneyToHero(inf, cast(inf2.props.count, Int));
+        atk.dynOnTouchEntity = (e) -> {
+        if (tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e).isSuccess() && Std.is(e, en.Hero)) {
+            this.stealMoneyToHero(e, cast(inf2.props.count, Int));
             this.comboHit = true;
             this.nextIsJumpBack = true;
         }
         return;
     };
         var inf3: Rows.MobSkillRow = super.getOldSkillInfos("cc2");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
-        atk1.addFrontCircle(inf3.radius, false, null);
-        atk1.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
-        atk1.dynOnChargeComplete = () -> {
+        var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
+        atk3.addFrontCircle(inf3.radius, false, null);
+        atk3.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
+        atk3.dynOnChargeComplete = () -> {
         var value7: Float;
         var left2: Int;
         var value8: Float = cast(inf3.props.bump, Float) * this.dir;
@@ -274,7 +274,7 @@ class U28_Steal extends en.Mob {
                 this.bump(value8, 0.0, true);
             }
         }
-        this._level.fx.playEnmAnim("guillainThiefAtkFx/fxGuillainThiefAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atk1.getCastSpeed(), null);
+        this._level.fx.playEnmAnim("guillainThiefAtkFx/fxGuillainThiefAtkB", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atk3.getCastSpeed(), null);
         var oldSkill: OldSkill = this.getOldSkill("cc3");
         if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
             throw "Not a OldMobSkill: " + "cc3";
@@ -282,20 +282,20 @@ class U28_Steal extends en.Mob {
         this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
         return;
     };
-        atk1.dynOnAttackAnim = () -> {
+        atk3.dynOnAttackAnim = () -> {
         this.spr.get_anim().play("atkB", null, null);
-        atk1.playReleaseSfx(null, null);
+        atk3.playReleaseSfx(null, null);
         return;
     };
-        atk1.dynOnTouchEntity = (inf) -> {
+        atk3.dynOnTouchEntity = (e) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
         if (this.comboHit) {
             a.addTag(10);
         }
-        tool.atk.AttackUtils.hit(a, inf);
-        if (a.isSuccess() && Std.is(inf, en.Hero)) {
+        tool.atk.AttackUtils.hit(a, e);
+        if (a.isSuccess() && Std.is(e, en.Hero)) {
             this.comboHit = true;
-            this.stealMoneyToHero(inf, cast(inf3.props.count, Int));
+            this.stealMoneyToHero(e, cast(inf3.props.count, Int));
             this.nextIsJumpBack = true;
         }
         return;
@@ -353,17 +353,17 @@ class U28_Steal extends en.Mob {
         }
         return;
     };
-        atk2.dynOnTouchEntity = (inf) -> {
+        atk2.dynOnTouchEntity = (e) -> {
         var flag2: Bool;
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf4.power, null);
         if (this.comboHit) {
             a.addTag(7);
             a.addTag(8);
         }
-        tool.atk.AttackUtils.hit(a, inf);
+        tool.atk.AttackUtils.hit(a, e);
         this.comboHit = false;
-        if (a.isSuccess() && Std.is(inf, en.Hero)) {
-            this.stealMoneyToHero(inf, cast(inf4.props.count, Int));
+        if (a.isSuccess() && Std.is(e, en.Hero)) {
+            this.stealMoneyToHero(e, cast(inf4.props.count, Int));
             if (this.aTarget != null) {
                 if (!(0.0 < (this.jumpBack.chargeF : Float))) {
                     var cx2: Float = this.cx;
@@ -385,7 +385,7 @@ class U28_Steal extends en.Mob {
         return;
     };
         var inf5: Rows.MobSkillRow = super.getOldSkillInfos("jumpOut");
-        this.jumpBack = new OldSkill(inf5.id, this, (inf) -> {
+        this.jumpBack = new OldSkill(inf5.id, this, (e) -> {
         var levelMap: LevelMap;
         var levelMap2: LevelMap;
         var cx: Int;
@@ -448,7 +448,7 @@ class U28_Steal extends en.Mob {
         this.jumpBack.useSoundsFromMob(inf5);
         this.jumpBack.setTimers(inf5.charge, inf5.coolDown, null);
         var inf6: Rows.MobSkillRow = super.getOldSkillInfos("jumpIn");
-        this.jumpIn = new OldSkill(inf6.id, this, (inf) -> {
+        this.jumpIn = new OldSkill(inf6.id, this, (e) -> {
         var flag4: Bool;
         this.cd._unsetK(1744830464);
         this.comboHit = false;

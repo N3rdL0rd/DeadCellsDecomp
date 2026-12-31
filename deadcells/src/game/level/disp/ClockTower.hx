@@ -97,7 +97,7 @@ class ClockTower extends BiomeDisp {
         var innerSel: Selector = new Selector(0, 72, Compare.Equal, 64, null);
         var outerSel: Selector = new Selector(64, 64, Compare.Equal, 0, null);
         var corners: Array<Corner> = this.lmap.parser.getCorners(innerSel, outerSel, true);
-        var t1: h2d.Tile;
+        var t2: h2d.Tile;
         for (c in corners) {
             var flip: Bool = false;
             var t: { var hei: Int; var tile: h2d.Tile; var wid: Int; } = null;
@@ -116,18 +116,18 @@ class ClockTower extends BiomeDisp {
             if (t == null) {
                 continue;
             }
-            t1 = t.tile.clone();
+            t2 = t.tile.clone();
             if (flip) {
-                t1.flipX();
+                t2.flipX();
             }
             var abortFlags: Int = 64;
-            super.addPixelTile(this.groupFrontWalls, t1, c.x * 24, c.y * 24, null, abortFlags, null, null, null, null);
+            super.addPixelTile(this.groupFrontWalls, t2, c.x * 24, c.y * 24, null, abortFlags, null, null, null, null);
         }
         var topCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = [{ tileName: "convexTop_big", angleSize: 8 }, { tileName: "convexTop_medium", angleSize: 5 }, { tileName: "convexTop_small", angleSize: 2 }];
         var botCornerTiles: Array<{ var angleSize: Int; var tileName: String; }> = [{ tileName: "convexBot_medium", angleSize: 5 }, { tileName: "convexBot_small", angleSize: 2 }];
-        var innerSel1: Selector = new Selector(0, 72, Compare.NotEqual, 0, null);
-        var outerSel1: Selector = new Selector(0, 72, Compare.Equal, 64, null);
-        corners = this.lmap.parser.getCorners(innerSel1, outerSel1, true);
+        var innerSel2: Selector = new Selector(0, 72, Compare.NotEqual, 0, null);
+        var outerSel2: Selector = new Selector(0, 72, Compare.Equal, 64, null);
+        corners = this.lmap.parser.getCorners(innerSel2, outerSel2, true);
         for (c in corners) {
             var hdir: Int = 0;
             var vdir: Int = 0;
@@ -151,7 +151,7 @@ class ClockTower extends BiomeDisp {
                 var rpName = ct.tileName;
                 var rpFrame = 0;
                 if (!(rpName != null && rpFrame >= 0 && levelSlib.groups.exists(rpName) && (levelSlib.groups.get(rpName) : LibGroup).frames.length > rpFrame && c.wid >= ct.angleSize && c.hei >= ct.angleSize)) { continue; }
-                    t1 = this.level.slib.getTileRandom(ct.tileName, 0.0, (vdir > 0 ? 1.0 : 0.0), this.rng.random, null);
+                    t2 = this.level.slib.getTileRandom(ct.tileName, 0.0, (vdir > 0 ? 1.0 : 0.0), this.rng.random, null);
                     var dx: Int;
                     var dx2: Int;
                     if (hdir > 0) {
@@ -162,14 +162,14 @@ class ClockTower extends BiomeDisp {
                     }
                     var dy: Int = (vdir > 0 ? ct.angleSize : -ct.angleSize);
                     if (hdir < 0) {
-                        t1.flipX();
+                        t2.flipX();
                     }
-                    var n: Int = (c.x + dx2) * 24;
-                    var n2: Int = (c.y + dy) * 24;
-                    var xmin: Int = Math.floor((n + t1.dx) / 24.0);
-                    var ymin: Int = Math.floor((n2 + t1.dy) / 24.0);
-                    var xmax: Int = Math.ceil((n + t1.dx + t1.width) / 24.0);
-                    var ymax: Int = Math.ceil((n2 + t1.dy + t1.height) / 24.0);
+                    var px: Int = (c.x + dx2) * 24;
+                    var py: Int = (c.y + dy) * 24;
+                    var xmin: Int = Math.floor((px + t2.dx) / 24.0);
+                    var ymin: Int = Math.floor((py + t2.dy) / 24.0);
+                    var xmax: Int = Math.ceil((px + t2.dx + t2.width) / 24.0);
+                    var ymax: Int = Math.ceil((py + t2.dy + t2.height) / 24.0);
                     var xminIgnore: Int = (hdir > 0 ? xmin : xmax - ct.angleSize);
                     var xmaxIgnore: Int = (hdir > 0 ? xmin + ct.angleSize : xmax);
                     var yminIgnore: Int = (vdir > 0 ? ymax - ct.angleSize : ymin);
@@ -211,7 +211,7 @@ class ClockTower extends BiomeDisp {
                             decoGrid[n3] = varrmw | 2;
                         }
                     }
-                    super.addPixelTile(this.groupFrontWalls, t1, n, n2 + (vdir > 0 ? 2 : 0), null, null, null, null, null, null);
+                    super.addPixelTile(this.groupFrontWalls, t2, px, py + (vdir > 0 ? 2 : 0), null, null, null, null, null, null);
                     break;
             }
         }
@@ -341,10 +341,10 @@ throw "Unknown group " + "alcove";
 }
 var rngRandom2 = (rngRandom == null ? Std.random : rngRandom);
 var frame = rngRandom2((levelSlib.groups.get("alcove") : LibGroup).frames.length);
-var tile2 = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
-var px = Std.int(z.xmin * 24 + (margin + tile2.width) * (i + 1) - (tile2.width >> 1));
-tile2 = super.addPixelTile(this.groupBackWallProps, tile2, px, floorY, 786432, null, null, null, null, null);
-if (tile2 == null) continue;
+var tile = this.level.slib.getTile("alcove", frame, 0.5, 1.0, null);
+var px = Std.int(z.xmin * 24 + (margin + tile.width) * (i + 1) - (tile.width >> 1));
+tile = super.addPixelTile(this.groupBackWallProps, tile, px, floorY, 786432, null, null, null, null, null);
+if (tile == null) continue;
 if (fxLevelCandle != null) {
 var sb = this.sbAlcovesTorches;
 var fname = "fxCandleAlcove_" + (frame < 0 ? 0 : (frame > 4 ? 4 : frame));
@@ -434,31 +434,31 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         sunColor.z = 0.7098039215686275;
         sunColor.w = 1.0;
         sun.blendMode = h2d.BlendMode.None;
-        var p1: ParallaxBatch = super.createParallaxBatch(t, Const.DP_BACKGROUND);
-        p1.blendMode = h2d.BlendMode.None;
-        super.applyLayerConf(p1, "BackgroundFar");
-        var l: ParallaxLayer = p1.createLayer(0, 0.08, 0.08);
+        var p2: ParallaxBatch = super.createParallaxBatch(t, Const.DP_BACKGROUND);
+        p2.blendMode = h2d.BlendMode.None;
+        super.applyLayerConf(p2, "BackgroundFar");
+        var l: ParallaxLayer = p2.createLayer(0, 0.08, 0.08);
         var rpSky38 = "bg/" + "paralax2";
         var e: ParallaxElement = l.alloc(atlas.getTileRandom(rpSky38, 0.25, 1.0, rpOwner.rng.random, null));
         var lmapBounds7: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds8: h2d.col.Bounds = this.lmap.bounds;
         e.setPosition((lmapBounds7.xMax - lmapBounds7.xMin) * 0.5, lmapBounds8.yMax - lmapBounds8.yMin);
-        l = p1.createLayer(0, 0.09, 0.09);
+        l = p2.createLayer(0, 0.09, 0.09);
         var rpSky43 = "bg/" + "paralax1";
         e = l.alloc(atlas.getTileRandom(rpSky43, 0.25, 1.0, rpOwner.rng.random, null));
         var lmapBounds2: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
         e.setPosition((lmapBounds2.xMax - lmapBounds2.xMin) * 0.5, lmapBounds3.yMax - lmapBounds3.yMin);
-        l = p1.createLayer(0, 0.1, 0.1);
+        l = p2.createLayer(0, 0.1, 0.1);
         var rpSky48 = "bg/" + "paralax0";
         e = l.alloc(atlas.getTileRandom(rpSky48, 0.25, 1.0, rpOwner.rng.random, null));
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
         var lmapBounds5: h2d.col.Bounds = this.lmap.bounds;
         e.setPosition((lmapBounds4.xMax - lmapBounds4.xMin) * 0.5, lmapBounds5.yMax - lmapBounds5.yMin);
-        var p1 = super.createParallaxBatch(t, Const.DP_BACKGROUND);
-        super.applyLayerConf(p1, "BackgroundNear", true);
-        (cast p1.addShader(new LScatContrib(0.25)) : LScatContrib);
-        p1.blendMode = h2d.BlendMode.Alpha;
+        var p2 = super.createParallaxBatch(t, Const.DP_BACKGROUND);
+        super.applyLayerConf(p2, "BackgroundNear", true);
+        (cast p2.addShader(new LScatContrib(0.25)) : LScatContrib);
+        p2.blendMode = h2d.BlendMode.Alpha;
         var rpX:Null<Float> = null; var rpY:Null<Float> = null;
         var str: String = "bg/" + "cloud";
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
@@ -468,8 +468,8 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         var cloudTiles: Array<h2d.Tile> = tiles;
         var cloudAvgArea: Float = 0.0;
         var cloudMinScroll: Float = 0.2;
-        for (c1 in cloudTiles) {
-            cloudAvgArea += c1.width * c1.height;
+        for (c in cloudTiles) {
+            cloudAvgArea += c.width * c.height;
         }
         cloudAvgArea /= cloudTiles.length;
         var lmapBounds9: h2d.col.Bounds = this.lmap.bounds;
@@ -497,9 +497,9 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         }
         points = points2;
         var layers: Array<ParallaxLayer> = ([] : Array<ParallaxLayer>);
-        layers.push(p1.createLayer(0, cloudMinScroll, cloudMinScroll));
-        layers.push(p1.createLayer(0, cloudMinScroll + 0.1, cloudMinScroll + 0.1));
-        layers.push(p1.createLayer(0, cloudMinScroll + 0.2, cloudMinScroll + 0.2));
+        layers.push(p2.createLayer(0, cloudMinScroll, cloudMinScroll));
+        layers.push(p2.createLayer(0, cloudMinScroll + 0.1, cloudMinScroll + 0.1));
+        layers.push(p2.createLayer(0, cloudMinScroll + 0.2, cloudMinScroll + 0.2));
         for (p2 in points) {
             l = this.rng.arrayPick(cast layers);
             var rpSky99 = "bg/" + "cloud";
@@ -508,27 +508,27 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         }
         p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var rpSky103 = "bg/" + "linearGradientAlpha";
-        var e1: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(rpSky103, rpOwner.rng.random, null), p);
-        e1.y = -1.0;
+        var e2: h2d.Bitmap = new h2d.Bitmap(atlas.getTileRandom(rpSky103, rpOwner.rng.random, null), p);
+        e2.y = -1.0;
         var pVwid: Float = p.vwid;
         var pBounds3: h2d.col.Bounds = p.bounds;
-        e1.scaleX = ((pBounds3.xMax - pBounds3.xMin - pVwid) * p.scrollX + pVwid) / e1.tile.width;
+        e2.scaleX = ((pBounds3.xMax - pBounds3.xMin - pVwid) * p.scrollX + pVwid) / e2.tile.width;
         var pVhei: Float = p.vhei;
         var pBounds4: h2d.col.Bounds = p.bounds;
-        e1.scaleY = ((pBounds4.yMax - pBounds4.yMin - pVhei) * p.scrollY + pVhei) / e1.tile.height;
-        e1.scaleY *= 0.33;
-        var e1Color: h3d.Vector = e1.color;
+        e2.scaleY = ((pBounds4.yMax - pBounds4.yMin - pVhei) * p.scrollY + pVhei) / e2.tile.height;
+        e2.scaleY *= 0.33;
+        var e1Color: h3d.Vector = e2.color;
         e1Color.x = 0.7843137254901961;
         e1Color.y = 0.00784313725490196;
         e1Color.z = 0.15294117647058825;
         e1Color.w = 1.0;
-        e1.alpha = 0.5;
+        e2.alpha = 0.5;
         {
         var lmapBounds11: h2d.col.Bounds = this.lmap.bounds;
         var n: Int = Math.ceil(lmapBounds11.xMax - lmapBounds11.xMin);
         var lmapBounds12: h2d.col.Bounds = this.lmap.bounds;
-        var fog: h2d.Bitmap = super.addBgScroller(0, n, 0, Math.ceil(lmapBounds12.yMax - lmapBounds12.yMin), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.45, null, (null : Null<Float>), null);
-        this.fogs.push(fog);
+        var fog1: h2d.Bitmap = super.addBgScroller(0, n, 0, Math.ceil(lmapBounds12.yMax - lmapBounds12.yMin), (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("textures/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile(), 0.45, null, (null : Null<Float>), null);
+        this.fogs.push(fog1);
         for (f in this.fogs) {
             var fColor: h3d.Vector = f.color;
             var cloudColor: h3d.Vector = this.cloudColor;
@@ -548,50 +548,50 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);
-        e1 = new h2d.Bitmap(t, p);
+        e2 = new h2d.Bitmap(t, p);
         var pVwid2: Float = p.vwid;
         var pBounds6: h2d.col.Bounds = p.bounds;
-        e1.scaleX = ((pBounds6.xMax - pBounds6.xMin - pVwid2) * p.scrollX + pVwid2) / e1.tile.width;
+        e2.scaleX = ((pBounds6.xMax - pBounds6.xMin - pVwid2) * p.scrollX + pVwid2) / e2.tile.width;
         var pVhei2: Float = p.vhei;
         var pBounds7: h2d.col.Bounds = p.bounds;
-        e1.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei2) * p.scrollY + pVhei2) / e1.tile.height;
-        e1.scaleY *= 0.33;
-        var e1Color2: h3d.Vector = e1.color;
+        e2.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei2) * p.scrollY + pVhei2) / e2.tile.height;
+        e2.scaleY *= 0.33;
+        var e1Color2: h3d.Vector = e2.color;
         e1Color2.x = 0.0;
         e1Color2.y = 0.011764705882352941;
         e1Color2.z = 0.43137254901960786;
         e1Color2.w = 1.0;
-        e1.alpha = 0.66;
+        e2.alpha = 0.66;
         }
         this.gears = ([] : Array<Gear>);
         var levelSlib: SpriteLib = this.level.slib;
         if (levelSlib.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
-        var hSpriteBatch: HSpriteBatch = new HSpriteBatch(levelSlib.pages[0], null);
-        hSpriteBatch.hasRotationScale = true;
-        this.level.scroller.addChildAt(hSpriteBatch, Const.DP_ROOM_WALLS_BG);
-        hSpriteBatch.smooth = true;
+        var sbGears: HSpriteBatch = new HSpriteBatch(levelSlib.pages[0], null);
+        sbGears.hasRotationScale = true;
+        this.level.scroller.addChildAt(sbGears, Const.DP_ROOM_WALLS_BG);
+        sbGears.smooth = true;
         var ids: Array<String> = ["engrenageSmall", "engrenageMedium", "engrenageBig"];
         var noise_freqs: Array<Float> = [1.0, 2.0, 4.0, 8.0, 16.0, 32.0];
         var noise_weights: Array<Float> = [0.2, 0.5, 1.0, 0.7, 0.5, 0.4];
-        var density1: Float = 0.25;
+        var density: Float = 0.25;
         var nColSel: Selector = new Selector(0, 72, Compare.Equal, null, null);
         var yColSel: Selector = new Selector(64, 64, Compare.Equal, null, null);
         var segs: Array<Segment> = this.lmap.parser.getTransitionSegments(2, yColSel, nColSel);
         for (s in segs) {
             var rmap: RandMap = new RandMap(s.b.x - s.a.x, noise_freqs, noise_weights, this.rng.rand);
-            var th = rmap.getDensityThreshold(density1);
+            var th = rmap.getDensityThreshold(density);
             for (i in 0...s.b.x - s.a.x) {
                 if (rmap.data[i] >= th) {
                     var x: Float = (s.a.x + i) * 24;
                     var y: Float = s.a.y * 24;
                     var arrayPick2: String = rpOwner.rng.arrayPick(cast ids);
                     var levelSlib2: SpriteLib = rpOwner.level.slib;
-                    if (hSpriteBatch.tile.isDisposed() && levelSlib2.pages.length == 1) {
-                        hSpriteBatch.tile.setTexture(levelSlib2.pages[0].innerTex);
+                    if (sbGears.tile.isDisposed() && levelSlib2.pages.length == 1) {
+                        sbGears.tile.setTexture(levelSlib2.pages[0].innerTex);
                     }
-                    var hSpriteBE: HSpriteBE = new HSpriteBE(hSpriteBatch, levelSlib2, arrayPick2, 0);
+                    var hSpriteBE: HSpriteBE = new HSpriteBE(sbGears, levelSlib2, arrayPick2, 0);
                     var pivot2: SpritePivot = hSpriteBE.pivot;
                     pivot2.centerFactorX = 0.0;
                     pivot2.centerFactorY = 0.0;
@@ -627,18 +627,18 @@ super.addDecoLight(px, floorY - 24, "Lantern");
         segs = this.lmap.parser.getTransitionSegments(1, yColSel, nColSel);
         segs = cast segs.concat(this.lmap.parser.getTransitionSegments(3, yColSel, nColSel));
         for (s in segs) {
-            var rmap1: RandMap = new RandMap(s.b.y - s.a.y, noise_freqs, noise_weights, this.rng.rand);
-            var th = rmap1.getDensityThreshold(density1);
+            var rmap: RandMap = new RandMap(s.b.y - s.a.y, noise_freqs, noise_weights, this.rng.rand);
+            var th = rmap.getDensityThreshold(density);
             for (i in 0...s.b.y - s.a.y) {
-                if (rmap1.data[i] >= th) {
+                if (rmap.data[i] >= th) {
                     var x2: Float = s.a.x * 24;
                     var y2: Float = (s.a.y + i) * 24;
                     var arrayPick3: String = rpOwner.rng.arrayPick(cast ids);
                     var levelSlib3: SpriteLib = rpOwner.level.slib;
-                    if (hSpriteBatch.tile.isDisposed() && levelSlib3.pages.length == 1) {
-                        hSpriteBatch.tile.setTexture(levelSlib3.pages[0].innerTex);
+                    if (sbGears.tile.isDisposed() && levelSlib3.pages.length == 1) {
+                        sbGears.tile.setTexture(levelSlib3.pages[0].innerTex);
                     }
-                    var hSpriteBE2: HSpriteBE = new HSpriteBE(hSpriteBatch, levelSlib3, arrayPick3, 0);
+                    var hSpriteBE2: HSpriteBE = new HSpriteBE(sbGears, levelSlib3, arrayPick3, 0);
                     var pivot4: SpritePivot = hSpriteBE2.pivot;
                     pivot4.centerFactorX = 0.0;
                     pivot4.centerFactorY = 0.0;

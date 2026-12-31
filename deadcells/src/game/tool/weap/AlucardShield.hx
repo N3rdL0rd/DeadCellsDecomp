@@ -68,7 +68,7 @@ class AlucardShield extends tool.weap.BaseShield {
         }
         return;
     };
-        s.dynOnCharging = function(rtElapsed:Float): Void {
+        s.dynOnCharging = function(r:Float): Void {
             var playedAnim2: Bool = playedAnim;
             if (!playedAnim2) {
                 var hasAlucardSword: Bool = this.owner.weaponsManager.hasInMain(tool.weap.TPSword);
@@ -102,7 +102,7 @@ class AlucardShield extends tool.weap.BaseShield {
         super.onShieldStartParry();
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         var hasAlucardSword: Bool = this.owner.weaponsManager.hasInMain(tool.weap.TPSword);
         var fxId: String = (super.get_cycle() < 3 && hasAlucardSword ? cinf.props.hitFx : cinf.fxId);
         if (fxId != null) {
@@ -231,10 +231,10 @@ class AlucardShield extends tool.weap.BaseShield {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1, super.get_cycle());
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2, super.get_cycle());
                 anyHit = true;
             }
         }

@@ -52,8 +52,8 @@ class Boss extends en.Mob {
 
     public function getBossRoom(): Room {
         var room: Room;
-        for (room_it in this._level.map.rooms) {
-            room = room_it;
+        for (room2 in this._level.map.rooms) {
+            room = room2;
             if (room.rType == "Boss") {
                 return room;
             }
@@ -71,8 +71,8 @@ class Boss extends en.Mob {
             var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
             return levelMap2.getRoomAt(this.cx, this.cy);
         }
-        for (room_it2 in this._level.map.rooms) {
-            room = room_it2;
+        for (room2 in this._level.map.rooms) {
+            room = room2;
             if (room.rType == "Combat") {
                 return room;
             }

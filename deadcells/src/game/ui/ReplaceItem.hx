@@ -778,7 +778,7 @@ class ReplaceItem extends Process {
         var arrowRightY: Float = self.arrowRight.y;
         circleRight.x = arrowRightX;
         circleRight.y = arrowRightY;
-        self.createChildProcess(function(process: Pkg_libs_Process): Void {
+        self.createChildProcess(function(cp: Pkg_libs_Process): Void {
             var centerFactorX: HSprite = circleLeft;
             centerFactorX.alpha -= 0.075 * self.tmod;
             var circleRight2: HSprite = circleRight;
@@ -799,12 +799,12 @@ class ReplaceItem extends Process {
             if (!(0.0 >= alpha2)) {
                 var alpha3: Float = circleRight.alpha;
                 if (alpha3 <= 0.0) {
-                    process.destroyed = true;
+                    cp.destroyed = true;
                 }
             } else {
-                process.destroyed = true;
+                cp.destroyed = true;
             }
-        }, function(process: Pkg_libs_Process): Void {
+        }, function(cp: Pkg_libs_Process): Void {
             if (circleLeft != null && circleLeft.parent != null) {
                 circleLeft.parent.removeChild(circleLeft);
             }

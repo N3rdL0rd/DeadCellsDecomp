@@ -31,13 +31,13 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var value: Float;
-            if (e1 == null) {
+            if (e == null) {
                 value = 99999.0;
             } else {
                 var value2: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value2 = 99999.0;
                 } else {
                     var sourceCx2: Int;
@@ -49,13 +49,13 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                     var value3: Float;
                     value3 = sourceCx + source.xr;
                     var e1Cx: Int;
-                    e1Cx = e1.cx;
+                    e1Cx = e.cx;
                     var e1Cx2: Float;
-                    e1Cx2 = e1.cx;
+                    e1Cx2 = e.cx;
                     var e1Xr: Float;
-                    e1Xr = e1.xr;
+                    e1Xr = e.xr;
                     var value4: Float;
-                    value4 = value3 - (e1Cx2 + e1.xr);
+                    value4 = value3 - (e1Cx2 + e.xr);
                     var sourceCy: Int;
                     sourceCy = source.cy;
                     var sourceCy2: Float;
@@ -69,17 +69,17 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                     var value6: Float;
                     value6 = value5 - 0.020833333333333332 * source.hei;
                     var e1Cy2: Int;
-                    e1Cy2 = e1.cy;
+                    e1Cy2 = e.cy;
                     var e1Cy3: Float;
-                    e1Cy3 = e1.cy;
+                    e1Cy3 = e.cy;
                     var e1Yr: Float;
-                    e1Yr = e1.yr;
+                    e1Yr = e.yr;
                     var value7: Float;
-                    value7 = e1Cy3 + e1.yr;
+                    value7 = e1Cy3 + e.yr;
                     var e1Hei: Float;
-                    e1Hei = e1.hei;
+                    e1Hei = e.hei;
                     var value8: Float;
-                    value8 = value7 - 0.020833333333333332 * e1.hei;
+                    value8 = value7 - 0.020833333333333332 * e.hei;
                     value2 = value4 * value4 + (value6 - value8) * (value6 - value8);
                 }
                 value = Math.sqrt(value2);
@@ -88,14 +88,14 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
             var flag: Bool;
             if (cast(inf.props.distance, Float) >= value) {
                 var flag2: Bool;
-                if (!Std.is(e1, en.inter.Door) && !Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (!Std.is(e, en.inter.Door) && !Std.is(e, en.active.EtheralDoorSocle)) {
                     flag2 = false;
                 } else {
                     var levelMap: LevelMap = (source._level == null ? null : source._level.map);
                     var e1Cx3: Int;
-                    e1Cx3 = e1.cx;
+                    e1Cx3 = e.cx;
                     var e1Cy: Int;
-                    e1Cy = e1.cy;
+                    e1Cy = e.cy;
                     if (e1Cx3 >= 0 && e1Cx3 < levelMap.wid && e1Cy >= 0 && e1Cy < levelMap.hei) {
                         var wid2: Int;
                         wid2 = levelMap.wid;
@@ -106,12 +106,12 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 }
                 if (flag2) {
                     var e1Cx4: Int;
-                    e1Cx4 = e1.cx;
+                    e1Cx4 = e.cx;
                     var n: Int;
-                    n = e1.cx - 1;
+                    n = e.cx - 1;
                     var e1Cy4: Int;
-                    e1Cy4 = e1.cy;
-                    flag = source.sightCheckCase(n, e1.cy, (null : Null<Int>)) || source.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    e1Cy4 = e.cy;
+                    flag = source.sightCheckCase(n, e.cy, (null : Null<Int>)) || source.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var sourceCx3: Int;
                     sourceCx3 = source.cx;
@@ -134,25 +134,25 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                     var n3: Int;
                     n3 = Std.int((value9 - source.hei * 0.5) / 24.0);
                     var e1Cx5: Int;
-                    e1Cx5 = e1.cx;
+                    e1Cx5 = e.cx;
                     var e1Cx6: Float;
-                    e1Cx6 = e1.cx;
+                    e1Cx6 = e.cx;
                     var e1Xr2: Float;
-                    e1Xr2 = e1.xr;
+                    e1Xr2 = e.xr;
                     var n4: Int;
-                    n4 = Std.int((e1Cx6 + e1.xr) * 24.0 / 24.0);
+                    n4 = Std.int((e1Cx6 + e.xr) * 24.0 / 24.0);
                     var e1Cy5: Int;
-                    e1Cy5 = e1.cy;
+                    e1Cy5 = e.cy;
                     var e1Cy6: Float;
-                    e1Cy6 = e1.cy;
+                    e1Cy6 = e.cy;
                     var e1Yr2: Float;
-                    e1Yr2 = e1.yr;
+                    e1Yr2 = e.yr;
                     var value10: Float;
-                    value10 = (e1Cy6 + e1.yr) * 24.0;
+                    value10 = (e1Cy6 + e.yr) * 24.0;
                     var e1Hei2: Float;
-                    e1Hei2 = e1.hei;
+                    e1Hei2 = e.hei;
                     var n5: Int;
-                    n5 = Std.int((value10 - e1.hei * 0.5) / 24.0);
+                    n5 = Std.int((value10 - e.hei * 0.5) / 24.0);
                     if (pickLimit != null) {
                         var n6: Int;
                         n6 = n2;
@@ -669,10 +669,10 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 var infPower: Dynamic = inf.power;
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(source, inf.power, null);
                 a.addTag(9);
-                tool.atk.AttackUtils.hit(a, e1);
-                var cx: Int = e1.cx;
+                tool.atk.AttackUtils.hit(a, e);
+                var cx: Int = e.cx;
                 var dir: Int;
-                if (e1 == null) {
+                if (e == null) {
                     dir = source.dir;
                 } else {
                     var sourceCx5: Int;
@@ -684,12 +684,12 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                     var value11: Float;
                     value11 = sourceCx6 + source.xr;
                     var e1Cx7: Int;
-                    e1Cx7 = e1.cx;
+                    e1Cx7 = e.cx;
                     var e1Cx8: Float;
-                    e1Cx8 = e1.cx;
+                    e1Cx8 = e.cx;
                     var e1Xr3: Float;
-                    e1Xr3 = e1.xr;
-                    if ((e1Cx8 + e1.xr) * 24.0 < value11 * 24.0) {
+                    e1Xr3 = e.xr;
+                    if ((e1Cx8 + e.xr) * 24.0 < value11 * 24.0) {
                         dir = -1;
                     } else {
                         dir = 1;
@@ -702,17 +702,17 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
                 var value13: Float = (sourceCy6 + source.yr) * 24.0;
                 var sourceHei3: Float = source.hei;
                 var value14: Float = value13 - source.hei * 0.5;
-                var e1Cy7: Int = e1.cy;
-                var e1Cy8: Float = e1.cy;
-                var e1Yr3: Float = e1.yr;
-                var value15: Float = e1Cy8 + e1.yr;
-                var e1Hei3: Float = e1.hei;
-                var n52: Int = (value14 < value15 * 24.0 - e1.hei * 0.5 ? 1 : -1);
+                var e1Cy7: Int = e.cy;
+                var e1Cy8: Float = e.cy;
+                var e1Yr3: Float = e.yr;
+                var value15: Float = e1Cy8 + e.yr;
+                var e1Hei3: Float = e.hei;
+                var n52: Int = (value14 < value15 * 24.0 - e.hei * 0.5 ? 1 : -1);
                 var value16: Float = n52;
                 var random: Float = Math.random();
-                e1.bump(value12, value16 * (0.2 + random * 0.09999999999999998), null);
+                e.bump(value12, value16 * (0.2 + random * 0.09999999999999998), null);
                 if (a.isSuccess()) {
-                    e1.setAffectS(8, 1.0);
+                    e.setAffectS(8, 1.0);
                 }
             }
         }
@@ -820,30 +820,30 @@ class BatKamikaze extends en.mob.BatKamikazeTemplate {
             this._level.viewport.shakeS(1.0, 1.0, 0.5);
             en.mob.BatKamikazeTemplate.explode(this, inf);
             if (this.diffLayer >= 1) {
-                var inf1: Rows.MobSkillRow = this.getOldSkillInfos("sub");
-                var n: Null<Int> = inf1.props.count;
+                var inf2: Rows.MobSkillRow = this.getOldSkillInfos("sub");
+                var n: Null<Int> = inf2.props.count;
                 var base: Float = 6.28 / cast(n, Int);
-                var s: Null<Float> = inf1.props.speed;
+                var s: Null<Float> = inf2.props.speed;
                 for (i in 0...n) {
                     var a: Float;
                     a = base + 6.28 * i / cast(n, Int);
                     var e: en.gr.EnemyFloatingGrenade;
                     e = new en.gr.EnemyFloatingGrenade(this);
                     e.init();
-                    e.cd._setF(369098752, (inf1.charge + 0.3 * i / (cast(n, Int) - 1) : Float) * e.cd.baseFps, false);
+                    e.cd._setF(369098752, (inf2.charge + 0.3 * i / (cast(n, Int) - 1) : Float) * e.cd.baseFps, false);
                     e.throwFree(Math.cos(a) * cast(s, Float), Math.sin(a) * cast(s, Float));
                     e.frict = 0.9;
-                    e.onTrigger = () -> en.mob.BatKamikazeTemplate.explode(e, inf1);
+                    e.onTrigger = () -> en.mob.BatKamikazeTemplate.explode(e, inf2);
                 }
             }
             this.markAsSuicided();
             this.kill();
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("turbo");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addSurroundingCircle(inf1.radius);
-        atk1.dynOnExecute = (inf) -> {
-        this.cd._setF(1730150400, cast(inf1.props.duration, Float) * this.cd.baseFps, false);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("turbo");
+        var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
+        atk2.addSurroundingCircle(inf2.radius);
+        atk2.dynOnExecute = (inf) -> {
+        this.cd._setF(1730150400, cast(inf2.props.duration, Float) * this.cd.baseFps, false);
         return;
     };
     }

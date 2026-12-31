@@ -22,7 +22,7 @@ class Scissor extends tool.Cooldown.Weapon {
     }
 
     public override function onExecute(): Bool {
-        var e1: Entity;
+        var e2: Entity;
         super.onExecute();
         var anyHit: Bool = false;
         this.owner._level.viewport.bumpDir(this.owner.dir, 1.5);
@@ -41,9 +41,9 @@ class Scissor extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
             while (e.hasNext()) {
-                e1 = e.next();
-                if (super.canHit(e1, null)) {
-                    this.hitFromWeapon(e1);
+                e2 = e.next();
+                if (super.canHit(e2, null)) {
+                    this.hitFromWeapon(e2);
                     anyHit = true;
                 }
             }
@@ -58,20 +58,20 @@ class Scissor extends tool.Cooldown.Weapon {
                 e = team2.opponentsIterator.reset(team2);
             }
             while (e.hasNext()) {
-                e1 = e.next();
-                if (!Std.is(e1, en.Mob)) {
+                e2 = e.next();
+                if (!Std.is(e2, en.Mob)) {
                     continue;
                 }
                 var eMob: en.Mob;
-                eMob = (cast e1 : en.Mob);
-                if (super.canHit(e1, null) && e1.life > 0) {
+                eMob = (cast e2 : en.Mob);
+                if (super.canHit(e2, null) && e2.life > 0) {
                     this.delayer.addS(null, function(): Void {
                             if (this.item.hasAffix("Cutcutcut")) {
                                 this.owner.addKillCount(null);
                                 this.owner.addKillCount(null);
                             }
-                            e1._level.freezeEntities(cast(this.itemInf.props.duration, Float) * 1.3, null, [en.Hero, en.SlicePart], true);
-                            e1._level.freezeEntities(cast(this.itemInf.props.duration, Float) * 0.6, [en.SlicePart], null, true);
+                            e2._level.freezeEntities(cast(this.itemInf.props.duration, Float) * 1.3, null, [en.Hero, en.SlicePart], true);
+                            e2._level.freezeEntities(cast(this.itemInf.props.duration, Float) * 0.6, [en.SlicePart], null, true);
                             this.owner.setAffectS(28, cast(this.itemInf.props.duration, Float) * 1.3);
                             this.setRandomFrame();
                             var owner2: en.Hero = this.owner;
@@ -119,7 +119,7 @@ class Scissor extends tool.Cooldown.Weapon {
                             var n: Null<Int> = 16777215;
                                                         var o: tool.OnionSkin = tool.OnionSkin.fromEntity(owner2, clone, n, cast 1, cast(this.itemInf.props.duration, Float) * 1.3, false, true, 0.6);
                             this.owner.lockControlsS(cast(this.itemInf.props.duration, Float) * 1.2);
-                            this.owner._level.fx.scissorKillAnnounce((e1.cx + e1.xr) * 24.0, (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5, 1);
+                            this.owner._level.fx.scissorKillAnnounce((e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, 1);
                             this.owner._level.lAudio.playEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/weapon/scissors_Combo.wav", hxd.res.Sound); }) : hxd.res.Sound), null, null, null);
                             this.delayer.addS(null, function() {
                             var get3: Rows.MobRow;
@@ -142,11 +142,11 @@ class Scissor extends tool.Cooldown.Weapon {
                             }
                             if (flag) {
                                 var atk: tool.atk.AttackData = this.createAttack(true);
-                                (cast (e1) : en.Mob).useBodyParts = false;
-                                tool.atk.AttackUtils.hit(atk, e1);
-                                var life: Int = e1.life;
+                                (cast (e2) : en.Mob).useBodyParts = false;
+                                tool.atk.AttackUtils.hit(atk, e2);
+                                var life: Int = e2.life;
                                 if (life <= 0) {
-                                    this.createSlice(e1);
+                                    this.createSlice(e2);
                                     value = 0.03;
                                     value2 = 0.05;
                                     if (value2 == null) {
@@ -157,11 +157,11 @@ class Scissor extends tool.Cooldown.Weapon {
                                     }
                                     this.owner._level.fx.customMask(16777215, cast(value, Float), 0.04, cast(value2, Float), cast(value2, Float) * 1.5, null);
                                 }
-                                (cast (e1) : en.Mob).useBodyParts = true;
+                                (cast (e2) : en.Mob).useBodyParts = true;
                             } else {
-                                (cast (e1) : en.Mob).useBodyParts = false;
-                                e1.kill();
-                                this.createSlice(e1);
+                                (cast (e2) : en.Mob).useBodyParts = false;
+                                e2.kill();
+                                this.createSlice(e2);
                                 var value3: Null<Float> = 0.03;
                                 var value4: Null<Float> = 0.05;
                                 if (value4 == null) {

@@ -100,8 +100,8 @@ class LevelDisp extends Process {
         var glowShader: GlowKey = null;
         var tileGroup: { function hasNext(): Bool; function next(): h2d.TileGroup; } = this.groupFrontWallProps.getTileGroups();
         while (tileGroup.hasNext()) {
-            var tileGroup1: h2d.TileGroup = tileGroup.next();
-            glowShader = (cast tileGroup1.getShader(GlowKey) : GlowKey);
+            var tileGroup: h2d.TileGroup = tileGroup.next();
+            glowShader = (cast tileGroup.getShader(GlowKey) : GlowKey);
             if (glowShader != null) {
                 break;
             }
@@ -650,11 +650,11 @@ class LevelDisp extends Process {
         }
         bitmap2.blendMode = none;
         if (inf.props.normalMap != null && inf.props.normalMap == true) {
-            var shader_: NormalMap = new NormalMap(this.level.norm);
+            var shader: NormalMap = new NormalMap(this.level.norm);
             if (cast(inf.props.flipX, Bool)) {
-                shader_.scale.x = -1.0;
+                shader.scale.x = -1.0;
             }
-            (cast bitmap2.addShader(shader_) : NormalMap);
+            (cast bitmap2.addShader(shader) : NormalMap);
         }
         if (inf.props.angle != null) {
             p.rotation = cast(inf.props.angle, Float) * 0.01745329238;
@@ -683,9 +683,9 @@ class LevelDisp extends Process {
         if (inf.innerGlow != null && inf.outerGlow != null) {
             var colorData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = cast { inner: cast(inf.innerGlow, Int), outer: inf.outerGlow };
             var glowShader: GlowKey = null;
-            for (shader_1 in this.parallaxGlowShaders) {
-                if (shader_1.hasColorData(colorData)) {
-                    glowShader = shader_1;
+            for (shader in this.parallaxGlowShaders) {
+                if (shader.hasColorData(colorData)) {
+                    glowShader = shader;
                     break;
                 }
             }
@@ -774,9 +774,9 @@ class LevelDisp extends Process {
         if (inf.innerGlow != null && inf.outerGlow != null) {
             var colorData: { @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; } = cast { inner: cast(inf.innerGlow, Int), outer: inf.outerGlow };
             var glowShader: GlowKey = null;
-            for (shader_ in this.parallaxGlowShaders) {
-                if (shader_.hasColorData(colorData)) {
-                    glowShader = shader_;
+            for (shader in this.parallaxGlowShaders) {
+                if (shader.hasColorData(colorData)) {
+                    glowShader = shader;
                     break;
                 }
             }
@@ -915,7 +915,7 @@ class LevelDisp extends Process {
     }
 
     public function getParallaxOnAddCallback(p: ParallaxGroup, tiles: Array<h2d.Tile>, inf: Rows.LevelParallaxRow): ((Float, Null<Float>, Int) -> Void) {
-        return function(x: Float, y: Null<Float>, id: Int): Void {
+        return function(x: Float, y: Null<Float>, i: Int): Void {
             p.vfill(cast tiles, x, y, null, null, this.rng.random, null, 0.0, inf.fill.scrollY);
         };
     }
@@ -1014,11 +1014,11 @@ class LevelDisp extends Process {
                 } else {
                     flag3 = false;
                 }
-                var topLeft: CornerType;
+                var type2: CornerType;
                 var type: CornerType;
                 if (flag3) {
-                    topLeft = CornerType.TopLeft;
-                    type = topLeft;
+                    type2 = CornerType.TopLeft;
+                    type = type2;
                 } else {
                     var lmap10: LevelMap;
                     lmap10 = this.lmap;
@@ -1067,8 +1067,8 @@ class LevelDisp extends Process {
                         flag7 = false;
                     }
                     if (flag7) {
-                        topLeft = CornerType.TopRight;
-                        type = topLeft;
+                        type2 = CornerType.TopRight;
+                        type = type2;
                     } else {
                         var lmap13: LevelMap;
                         lmap13 = this.lmap;
@@ -1093,8 +1093,8 @@ class LevelDisp extends Process {
                             flag10 = false;
                         }
                         if (flag10) {
-                            topLeft = CornerType.BotLeft;
-                            type = topLeft;
+                            type2 = CornerType.BotLeft;
+                            type = type2;
                         } else {
                             var lmap15: LevelMap;
                             lmap15 = this.lmap;
@@ -1115,8 +1115,8 @@ class LevelDisp extends Process {
                             if (!flag11) {
                                 continue;
                             }
-                            topLeft = CornerType.BotRight;
-                            type = topLeft;
+                            type2 = CornerType.BotRight;
+                            type = type2;
                         }
                     }
                 }
@@ -1124,7 +1124,7 @@ class LevelDisp extends Process {
                 dx = 0;
                 var dy: Int;
                 dy = 0;
-                switch (topLeft) {
+                switch (type2) {
                     case TopLeft:
                         dx = 1;
                         dy = 1;
@@ -1253,14 +1253,14 @@ class LevelDisp extends Process {
         var m: Marker;
         var m: Marker;
         var n: Int;
-        for (m_it in r.getMarkersOfType("DisableDecorator")) {
-            m = m_it;
+        for (m2 in r.getMarkersOfType("DisableDecorator")) {
+            m = m2;
             n = r.y;
             this.disableDecoratorAt((r.x + m.cx), r.y + m.cy, m.width, m.height, m.customId != null && m.customId.indexOf("noStamp", null) > -1);
         }
         var m: Marker;
-        for (m_it in r.getMarkersOfType("Examinable")) {
-            m = m_it;
+        for (m2 in r.getMarkersOfType("Examinable")) {
+            m = m2;
             n = r.y;
             n = r.y + m.cy;
             n -= 2;
@@ -1272,8 +1272,8 @@ class LevelDisp extends Process {
             this.disableDecoratorAt((r.x + m.cx) - 3, n, width, m.height + 4);
         }
         var m: Marker;
-        for (m_it in r.getMarkersOfType("BreakableGround")) {
-            m = m_it;
+        for (m2 in r.getMarkersOfType("BreakableGround")) {
+            m = m2;
             n = r.y;
             this.disableDecoratorAt((r.x + m.cx), r.y + m.cy, m.width, m.height);
         }
@@ -1286,8 +1286,8 @@ class LevelDisp extends Process {
             }
         }
         var m: Marker;
-        for (m_it in r.getMarkersOfType("ZDoor")) {
-            m = m_it;
+        for (m2 in r.getMarkersOfType("ZDoor")) {
+            m = m2;
             var rY: Int;
             rY = r.y;
             this.disableDecoratorAt((r.x + m.cx), r.y + m.cy, m.width, m.height);
@@ -1693,18 +1693,18 @@ class LevelDisp extends Process {
         if (sbAddProps.tile.isDisposed() && assetsFx.pages.length == 1) {
             sbAddProps.tile.setTexture(assetsFx.pages[0].innerTex);
         }
-        var hSpriteBE: HSpriteBE = new HSpriteBE(sbAddProps, assetsFx, k, n);
-        var pivot: SpritePivot = hSpriteBE.pivot;
+        var be: HSpriteBE = new HSpriteBE(sbAddProps, assetsFx, k, n);
+        var pivot: SpritePivot = be.pivot;
         pivot.centerFactorX = cast(xr2, Float);
         pivot.centerFactorY = cast(yr2, Float);
         pivot.usingFactor = true;
         pivot.isUndefined = false;
-        hSpriteBE.updateTile();
+        be.updateTile();
         var x: Float = Std.int((cx + xr) * 24.0);
         var y: Int = Std.int((cy + yr) * 24.0);
-        hSpriteBE.x = x;
-        hSpriteBE.y = y;
-        return hSpriteBE;
+        be.x = x;
+        be.y = y;
+        return be;
     }
 
     public function addLight(x: Float, y: Float, col: Int, radiusCase: Float, intensity: Float, decayStart: Null<Float> = 0.55, animated: Null<Bool> = false): PointLight {
@@ -2688,31 +2688,31 @@ class LevelDisp extends Process {
         if (this.layerConfs != null) {
             var obj: { function hasNext(): Bool; function next(): h2d.Drawable; } = this.layerConfs.keys();
             while (obj.hasNext()) {
-                var obj1: h2d.Drawable;
-                obj1 = obj.next();
+                var obj2: h2d.Drawable;
+                obj2 = obj.next();
                 var get2: String;
-                get2 = this.layerConfs.get(obj1);
-                this.applyLayerConf(obj1, get2);
+                get2 = this.layerConfs.get(obj2);
+                this.applyLayerConf(obj2, get2);
             }
         }
         if (this.lightConfs != null) {
             var l: { function hasNext(): Bool; function next(): PointLight; } = this.lightConfs.keys();
             while (l.hasNext()) {
-                var l1: PointLight;
-                l1 = l.next();
+                var l2: PointLight;
+                l2 = l.next();
                 var get3: String;
-                get3 = this.lightConfs.get(l1);
-                this.applyLightConf(l1, get3);
+                get3 = this.lightConfs.get(l2);
+                this.applyLightConf(l2, get3);
             }
         }
         if (this.scatterConfs != null) {
             var s: { function hasNext(): Bool; function next(): Scatterer; } = this.scatterConfs.keys();
             while (s.hasNext()) {
-                var s1: Scatterer;
-                s1 = s.next();
+                var s2: Scatterer;
+                s2 = s.next();
                 var get4: String;
-                get4 = this.scatterConfs.get(s1);
-                this.applyScatterConf(s1, get4);
+                get4 = this.scatterConfs.get(s2);
+                this.applyScatterConf(s2, get4);
             }
         }
     }
@@ -2773,28 +2773,28 @@ class LevelDisp extends Process {
     public function applyGroupLayerConf(group: StaticGeometryGroup, layerKind: String): Void {
         var tileGroup: { function hasNext(): Bool; function next(): h2d.TileGroup; } = group.getTileGroups();
         while (tileGroup.hasNext()) {
-            var tileGroup1: h2d.TileGroup = tileGroup.next();
-            this.applyLayerConf(tileGroup1, layerKind);
+            var tileGroup: h2d.TileGroup = tileGroup.next();
+            this.applyLayerConf(tileGroup, layerKind);
         }
     }
 
     public function addGroupToScroller(group: StaticGeometryGroup, layerId: Int): Void {
         var tileGroup: { function hasNext(): Bool; function next(): h2d.TileGroup; } = group.getTileGroups();
         while (tileGroup.hasNext()) {
-            var tileGroup1: h2d.TileGroup = tileGroup.next();
-            this.level.scroller.addChildAt(tileGroup1, layerId);
+            var tileGroup: h2d.TileGroup = tileGroup.next();
+            this.level.scroller.addChildAt(tileGroup, layerId);
         }
     }
 
     public function moveGroupInScroller(group: StaticGeometryGroup, movement: ScrollerMovementDirection): Void {
         var tileGroup: { function hasNext(): Bool; function next(): h2d.TileGroup; } = group.getTileGroups();
         while (tileGroup.hasNext()) {
-            var tileGroup1: h2d.TileGroup = tileGroup.next();
+            var tileGroup: h2d.TileGroup = tileGroup.next();
             switch (movement) {
                 case Over:
-                    this.level.scroller.over(tileGroup1);
+                    this.level.scroller.over(tileGroup);
                 case Under:
-                    this.level.scroller.under(tileGroup1);
+                    this.level.scroller.under(tileGroup);
             }
         }
     }
@@ -2926,12 +2926,12 @@ class LevelDisp extends Process {
         }
         Boot.tryRender();
         var start: Int = -1;
-        var bgWall1:Null<Bool> = null;
-        var inv1:Null<Bool> = null;
+        var bgWall:Null<Bool> = null;
+        var inv:Null<Bool> = null;
         for (cy in 0...this.lmap.hei) {
             start = -1;
-            bgWall1 = null;
-            inv1 = null;
+            bgWall = null;
+            inv = null;
             for (cx in 0...this.lmap.wid - 1) {
                 var lmap18: LevelMap = this.lmap;
                 var flags:Int = cx >= 0 && cx < lmap18.wid && cy >= 0 && cy < lmap18.hei ? lmap18.decoGrid[cx + cy * lmap18.wid]:0;
@@ -2939,9 +2939,9 @@ class LevelDisp extends Process {
                     var lmap19: LevelMap = this.lmap;
                     var flag6: Null<Bool> = (cx >= 0 && cx < lmap19.wid && cy >= 0 && cy < lmap19.hei ? lmap19.decoGrid[cx + cy * lmap19.wid]:0) & bgMask == bgReq;
                     var flag7: Bool;
-                    if (bgWall1 == flag6) {
+                    if (bgWall == flag6) {
                         var lmap20: LevelMap = this.lmap;
-                        flag7 = inv1 != ((cx >= 0 && cx < lmap20.wid && cy >= 0 && cy < lmap20.hei ? lmap20.decoGrid[cx + cy * lmap20.wid]:0) & 256 != 0);
+                        flag7 = inv != ((cx >= 0 && cx < lmap20.wid && cy >= 0 && cy < lmap20.hei ? lmap20.decoGrid[cx + cy * lmap20.wid]:0) & 256 != 0);
                     } else {
                         flag7 = true;
                     }
@@ -2992,14 +2992,14 @@ class LevelDisp extends Process {
                         }
                         zones.push(decoZone);
                         start = -1;
-                        bgWall1 = null;
+                        bgWall = null;
                     }
                     if (start < 0) {
                         start = cx;
                         var lmap24: LevelMap = this.lmap;
-                        bgWall1 = (cx >= 0 && cx < lmap24.wid && cy >= 0 && cy < lmap24.hei ? lmap24.decoGrid[cx + cy * lmap24.wid]:0) & bgMask == bgReq;
+                        bgWall = (cx >= 0 && cx < lmap24.wid && cy >= 0 && cy < lmap24.hei ? lmap24.decoGrid[cx + cy * lmap24.wid]:0) & bgMask == bgReq;
                         var lmap25: LevelMap = this.lmap;
-                        inv1 = (cx >= 0 && cx < lmap25.wid && cy >= 0 && cy < lmap25.hei ? lmap25.decoGrid[cx + cy * lmap25.wid]:0) & 256 != 0;
+                        inv = (cx >= 0 && cx < lmap25.wid && cy >= 0 && cy < lmap25.hei ? lmap25.decoGrid[cx + cy * lmap25.wid]:0) & 256 != 0;
                     }
                 } else {
                     if (start > -1) {
@@ -3049,7 +3049,7 @@ class LevelDisp extends Process {
                         }
                         zones.push(decoZone2);
                         start = -1;
-                        bgWall1 = null;
+                        bgWall = null;
                     }
                 }
             }
@@ -3057,17 +3057,17 @@ class LevelDisp extends Process {
         Boot.tryRender();
         for (cy in 0...this.lmap.hei) {
             start = -1;
-            bgWall1 = null;
-            inv1 = null;
+            bgWall = null;
+            inv = null;
             for (cx in 0...this.lmap.wid - 1) {
                 var lmap30: LevelMap = this.lmap;
                 if ((cx >= 0 && cx < lmap30.wid && cy >= 0 && cy < lmap30.hei ? lmap30.decoGrid[cx + cy * lmap30.wid]:0) & 4341766 == 4194304) {
                     var lmap31: LevelMap = this.lmap;
                     var flag10: Null<Bool> = (cx >= 0 && cx < lmap31.wid && cy >= 0 && cy < lmap31.hei ? lmap31.decoGrid[cx + cy * lmap31.wid]:0) & bgMask == bgReq;
                     var flag11: Bool;
-                    if (bgWall1 == flag10) {
+                    if (bgWall == flag10) {
                         var lmap32: LevelMap = this.lmap;
-                        flag11 = inv1 != ((cx >= 0 && cx < lmap32.wid && cy >= 0 && cy < lmap32.hei ? lmap32.decoGrid[cx + cy * lmap32.wid]:0) & 256 != 0);
+                        flag11 = inv != ((cx >= 0 && cx < lmap32.wid && cy >= 0 && cy < lmap32.hei ? lmap32.decoGrid[cx + cy * lmap32.wid]:0) & 256 != 0);
                     } else {
                         flag11 = true;
                     }
@@ -3134,14 +3134,14 @@ class LevelDisp extends Process {
                         }
                         zones.push(decoZone3);
                         start = -1;
-                        bgWall1 = null;
+                        bgWall = null;
                     }
                     if (start < 0) {
                         start = cx;
                         var lmap38: LevelMap = this.lmap;
-                        bgWall1 = (cx >= 0 && cx < lmap38.wid && cy >= 0 && cy < lmap38.hei ? lmap38.decoGrid[cx + cy * lmap38.wid]:0) & bgMask == bgReq;
+                        bgWall = (cx >= 0 && cx < lmap38.wid && cy >= 0 && cy < lmap38.hei ? lmap38.decoGrid[cx + cy * lmap38.wid]:0) & bgMask == bgReq;
                         var lmap39: LevelMap = this.lmap;
-                        inv1 = (cx >= 0 && cx < lmap39.wid && cy >= 0 && cy < lmap39.hei ? lmap39.decoGrid[cx + cy * lmap39.wid]:0) & 256 != 0;
+                        inv = (cx >= 0 && cx < lmap39.wid && cy >= 0 && cy < lmap39.hei ? lmap39.decoGrid[cx + cy * lmap39.wid]:0) & 256 != 0;
                     }
                 } else {
                     if (start > -1) {
@@ -3207,7 +3207,7 @@ class LevelDisp extends Process {
                         }
                         zones.push(decoZone4);
                         start = -1;
-                        bgWall1 = null;
+                        bgWall = null;
                     }
                 }
             }

@@ -234,10 +234,10 @@ class ItemGen {
     }
 
     public function addRandomAffix(i: tool.InventItem, g: Int): Bool {
-        var a: Rows.AffixRow = this.affixes.filteredDraw(((function(affix: Rows.AffixRow): Bool {
-            if (affix.group == g && i.canReceiveAffix(affix.id)) {
+        var a: Rows.AffixRow = this.affixes.filteredDraw(((function(a: Rows.AffixRow): Bool {
+            if (a.group == g && i.canReceiveAffix(a.id)) {
                 if (this.isScoringMode) {
-                    return !cast(affix.commonProps.notInScoring, Bool);
+                    return !cast(a.commonProps.notInScoring, Bool);
                 }
                 return true;
             }

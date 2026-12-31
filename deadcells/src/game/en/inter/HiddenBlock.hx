@@ -341,16 +341,16 @@ class HiddenBlock extends en.Interactive {
         if (gameController.parent.mode & tool.Controller.ENABLE_PAD != 0 && Main.ME != null && Main.ME.options != null && Main.ME.options.gamepadRumble && gameController.parent.gc != null) {
             gameController.parent.gc.rumble(0.5, 0.25);
         }
-        var e1: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, this.item, true, false);
-        e1.init();
-        var e1Cd: tool.Cooldown = e1.cd;
-        e1Cd._setF(425721856, 0.2 * e1.cd.baseFps, false);
-        e1.xr = (this.dir == 1 ? 0.6 : 0.4);
-        e1.yr = 1.0;
-        var e1Cd2: tool.Cooldown = e1.cd;
-        e1Cd2._setF(234881024, 99999.0 * e1.cd.baseFps, false);
-        e1.minimapTracking();
-        e1.cancelVelocities();
+        var e: en.inter.ItemDrop = new en.inter.ItemDrop(this._level, this.cx, this.cy, this.item, true, false);
+        e.init();
+        var e1Cd: tool.Cooldown = e.cd;
+        e1Cd._setF(425721856, 0.2 * e.cd.baseFps, false);
+        e.xr = (this.dir == 1 ? 0.6 : 0.4);
+        e.yr = 1.0;
+        var e1Cd2: tool.Cooldown = e.cd;
+        e1Cd2._setF(234881024, 99999.0 * e.cd.baseFps, false);
+        e.minimapTracking();
+        e.cancelVelocities();
         var spr: HSprite = this.spr;
         var rtVisualLibrary: SpriteLib = null;
         var slib: SpriteLib = this._level.slib;
@@ -527,31 +527,31 @@ class HiddenBlock extends en.Interactive {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
+                var e2: Entity;
+                e2 = e.next();
                 var value: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
-                    value2 = this.cx + this.xr - (e1.cx + e1.xr);
+                    value2 = this.cx + this.xr - (e2.cx + e2.xr);
                     var value3: Float;
-                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
                     value = value2 * value2 + value3 * value3;
                 }
                 if (max * max >= value) {
                     var value4: Float;
-                    if (e1 == null) {
+                    if (e2 == null) {
                         value4 = 99999.0;
                     } else {
                         var value5: Float;
-                        if (e1 == null) {
+                        if (e2 == null) {
                             value5 = 99999.0;
                         } else {
                             var value6: Float;
-                            value6 = this.cx + this.xr - (e1.cx + e1.xr);
+                            value6 = this.cx + this.xr - (e2.cx + e2.xr);
                             var value7: Float;
-                            value7 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                            value7 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
                             value5 = value6 * value6 + value7 * value7;
                         }
                         value4 = Math.sqrt(value5);

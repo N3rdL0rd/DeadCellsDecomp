@@ -227,7 +227,7 @@ class TwitchChest extends en.Interactive {
     public function open(): Void {
         var enumParam: String;
         var e: en.loot.GenericCell;
-        var e1: en.inter.ItemDrop;
+        var e2: en.inter.ItemDrop;
         var item: h2d.Tile;
         if (this.items.length == 0 || this.isOpen) {
             return;
@@ -269,10 +269,10 @@ class TwitchChest extends en.Interactive {
                 e.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
                 e.dy = -(0.3 + Math.random() * 0.3);
             } else {
-                e1 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
-                e1.init();
-                e1.bump(Math.random() * 0.1 * (Std.random(2) * 2 - 1), -(0.4 + Math.random() * 0.19999999999999996), null);
-                this._level.fx.lootSpawn(e1, 2.0, 3, 16749894);
+                e2 = new en.inter.ItemDrop(this._level, this.cx, this.cy, i, true, false);
+                e2.init();
+                e2.bump(Math.random() * 0.1 * (Std.random(2) * 2 - 1), -(0.4 + Math.random() * 0.19999999999999996), null);
+                this._level.fx.lootSpawn(e2, 2.0, 3, 16749894);
             }
         }
         this._level.fx.deflagration((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 48.0, 16749894, 6911452);
@@ -370,15 +370,15 @@ class TwitchChest extends en.Interactive {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var flag: Bool;
-            if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
+            if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
                 var value: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value2 = 99999.0;
                     } else {
                         var cx3: Int;
@@ -390,13 +390,13 @@ class TwitchChest extends en.Interactive {
                         var value3: Float;
                         value3 = cx2 + this.xr;
                         var e1Cx: Int;
-                        e1Cx = e1.cx;
+                        e1Cx = e.cx;
                         var e1Cx2: Float;
-                        e1Cx2 = e1.cx;
+                        e1Cx2 = e.cx;
                         var e1Xr: Float;
-                        e1Xr = e1.xr;
+                        e1Xr = e.xr;
                         var value4: Float;
-                        value4 = value3 - (e1Cx2 + e1.xr);
+                        value4 = value3 - (e1Cx2 + e.xr);
                         var cy2: Int;
                         cy2 = this.cy;
                         var cy3: Float;
@@ -410,17 +410,17 @@ class TwitchChest extends en.Interactive {
                         var value6: Float;
                         value6 = value5 - 0.020833333333333332 * this.hei;
                         var e1Cy: Int;
-                        e1Cy = e1.cy;
+                        e1Cy = e.cy;
                         var e1Cy2: Float;
-                        e1Cy2 = e1.cy;
+                        e1Cy2 = e.cy;
                         var e1Yr: Float;
-                        e1Yr = e1.yr;
+                        e1Yr = e.yr;
                         var value7: Float;
-                        value7 = e1Cy2 + e1.yr;
+                        value7 = e1Cy2 + e.yr;
                         var e1Hei: Float;
-                        e1Hei = e1.hei;
+                        e1Hei = e.hei;
                         var value8: Float;
-                        value8 = value6 - (value7 - 0.020833333333333332 * e1.hei);
+                        value8 = value6 - (value7 - 0.020833333333333332 * e.hei);
                         value2 = value4 * value4 + value8 * value8;
                     }
                     value = Math.sqrt(value2);
@@ -443,21 +443,21 @@ class TwitchChest extends en.Interactive {
                 var ray0RtLimit0:Null<Int> = null;
                 var ray0RtOwner0:Entity = this;
                 var ray0Var24: Bool;
-                if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     var ray0Var22: LevelMap = (this._level == null ? null : this._level.map);
-                    var ray0HCx: Int = e1.cx;
-                    var ray0HCy: Int = e1.cy;
+                    var ray0HCx: Int = e.cx;
+                    var ray0HCy: Int = e.cy;
                     ray0Var24 = ray0Var22.hasColl(ray0HCx, ray0HCy);
                 } else {
                     ray0Var24 = false;
                 }
                 if (ray0Var24) {
-                    ray0Var397_2 = super.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    ray0Var397_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var ray0Var132: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var ray0Var140: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    var ray0Var149: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                    var ray0Var162: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                    var ray0Var149: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var ray0Var162: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (ray0RtLimit0 != null) {
                         var ray0Var163: Int = ray0Var132;
                         var ray0Var34: Int = ray0Var140;
@@ -787,22 +787,22 @@ class TwitchChest extends en.Interactive {
                 var value10: Float = (cy7 + this.yr) * 24.0;
                 var hei4: Float = this.hei;
                 var value11: Float = value10 - this.hei * 0.5;
-                var e1Cx7: Int = e1.cx;
-                var e1Cx8: Float = e1.cx;
-                var e1Xr3: Float = e1.xr;
-                var value12: Float = e1Cx8 + e1.xr;
-                var e1Cy7: Int = e1.cy;
-                var e1Cy8: Float = e1.cy;
-                var e1Yr3: Float = e1.yr;
-                var value13: Float = (e1Cy8 + e1.yr) * 24.0;
-                var e1Hei3: Float = e1.hei;
-                fx2.lightningBolt(value9 * 24.0, value11, value12 * 24.0, value13 - e1.hei * 0.5, 0.0, 1436303, 1799908, 0.5, true, null);
+                var e1Cx7: Int = e.cx;
+                var e1Cx8: Float = e.cx;
+                var e1Xr3: Float = e.xr;
+                var value12: Float = e1Cx8 + e.xr;
+                var e1Cy7: Int = e.cy;
+                var e1Cy8: Float = e.cy;
+                var e1Yr3: Float = e.yr;
+                var value13: Float = (e1Cy8 + e.yr) * 24.0;
+                var e1Hei3: Float = e.hei;
+                fx2.lightningBolt(value9 * 24.0, value11, value12 * 24.0, value13 - e.hei * 0.5, 0.0, 1436303, 1799908, 0.5, true, null);
                 var level3: pr.Level = this._level;
                 var map: LevelMap = this._level.map;
                 var mobDmgTier: Int = map.mobDmgTier;
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, dmg, map.mobDmgTier);
                 a.addTag(7);
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e);
             }
         }
     }

@@ -245,7 +245,7 @@ class GridSelector extends Process {
             bmp.scaleY = pixelScale;
         };
         var inter: h2d.Interactive = new h2d.Interactive(this.get_entryWid(), this.get_entryHei(), bmp, null);
-        inter.onMove = function(event: hxd.Event) {
+        inter.onMove = function(e: hxd.Event) {
             this.selectEntry(entry, false);
         };
         inter.onClick = function(e: hxd.Event) {
@@ -269,38 +269,38 @@ class GridSelector extends Process {
     public function moveSelection(dx: Int, dy: Int, scroll: Bool = true, wrapAround: Bool = true, forceUpdate: Bool = false): Void {
         var newX = this.curX;
         var newY = this.curY;
-        var computeMovement = function(start: Int, change: Int, limit: Int, vertical: Bool = false): Int {
-                var newVal: Int = start;
+        var computeMovement = function(oldVal: Int, delta: Int, max: Int, isYAxis: Bool = false): Int {
+                var newVal: Int = oldVal;
                 var getEntry: (Void -> { var cx: Int; var cy: Int; var f: h2d.Flow; var i: Int; var isLocked: Bool; var sectionIdx: Int; }) = () -> {
-                if (vertical) {
+                if (isYAxis) {
                     return this.getEntryAt(newX, newVal);
                 }
                 return this.getEntryAt(newVal, newY);
             };
                 while (true) {
-                    newVal += change;
+                    newVal += delta;
                     if (newVal < 0) {
                         if (!wrapAround) {
-                            return start;
+                            return oldVal;
                         }
-                        newVal = limit - 1;
-                        if (!(vertical)) {
+                        newVal = max - 1;
+                        if (!(isYAxis)) {
                             dy = -1;
                         }
                         if (getEntry() != null) {
                             return newVal;
                         }
                     }
-                    if (newVal >= limit) {
+                    if (newVal >= max) {
                         if (!wrapAround) {
-                            return start;
+                            return oldVal;
                         }
                         newVal = 0;
-                        if (!(vertical)) {
+                        if (!(isYAxis)) {
                             dy = 1;
                         }
                     }
-                    if (getEntry() == null && vertical) {
+                    if (getEntry() == null && isYAxis) {
                         var newX2: Int = newX;
                         if (newX2 > 0) {
                             var tempX: Int;

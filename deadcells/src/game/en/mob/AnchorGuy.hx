@@ -256,14 +256,14 @@ class AnchorGuy extends en.Mob {
         this.anchorTargetCY = this.aTarget.cy;
         return;
     };
-        a.dynOnCharging = (this_) -> {
+        a.dynOnCharging = (r) -> {
         var propsDelay: Float = cast(inf.props.delay, Float);
-        if (propsDelay < this_ && !this.hasAnchorTarget) {
+        if (propsDelay < r && !this.hasAnchorTarget) {
             this.anchorTargetCX = this.aTarget.cx;
             this.anchorTargetCY = this.aTarget.cy;
             this.hasAnchorTarget = true;
         }
-        this._level.fx.chargeCaster(this, this_, 16711680);
+        this._level.fx.chargeCaster(this, r, 16711680);
         return;
     };
         a.dynOnChargeComplete = function(): Void {
@@ -302,11 +302,11 @@ class AnchorGuy extends en.Mob {
                 }
                 this.anchorBullet.trailColor2 = cast(this._infos.flesh2, Int);
                 this.anchorBullet.tail = en.BulletTail.Line(16758801, 0.4, null);
-                this.anchorBullet.onBulletHit = function(this_: Entity, e: tool.atk.AttackData) {
+                this.anchorBullet.onBulletHit = function(r: Entity, e: tool.atk.AttackData) {
                 if (e != null && e.isSuccess()) {
-                    this_.bump((this_ == null ? this.dir : ((this.cx + this.xr) * 24.0 > (this_.cx + this_.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float), 0.1, null);
+                    r.bump((r == null ? this.dir : ((this.cx + this.xr) * 24.0 > (r.cx + r.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float), 0.1, null);
                     var propsDuration: Float = cast(inf.props.duration, Float);
-                    this_.setAffectS(8, propsDuration);
+                    r.setAffectS(8, propsDuration);
                 }
             };
                 this.anchorBullet.onTouchGroundCallback = function() {
@@ -349,14 +349,14 @@ class AnchorGuy extends en.Mob {
         }
         this.removeAllAffects(64);
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("slash");
-        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk.addFrontRect(inf1.radius, cast(inf1.props.height, Float), null, null, null);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("slash");
+        var atk: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
+        atk.addFrontRect(inf2.radius, cast(inf2.props.height, Float), null, null, null);
         atk.canUse = this.isAnchorMode;
         atk.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
+        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
         atk.playChargeSfx(null, null);
         var oneWayToDestroyCandidates: Array<en.inter.BreakableOneWay> = this.oneWayToDestroyCandidates;
@@ -369,17 +369,17 @@ class AnchorGuy extends en.Mob {
         return;
     };
         atk.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
         atk.playReleaseSfx(null, null);
         return;
     };
         var fn: (Void -> Array<en.inter.BreakableOneWay>) = () -> {
-        this._level.fx.playEnmAnim(inf1.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atk.getCastSpeed(), false);
+        this._level.fx.playEnmAnim(inf2.fxId, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.0, atk.getCastSpeed(), false);
         this._level.viewport.shakeS(0.0, 0.4, 0.4);
-        this.setAffectS(63, cast(inf1.props.delay, Float));
+        this.setAffectS(63, cast(inf2.props.delay, Float));
         for (e in this.oneWayToDestroyCandidates) {
             e.kill();
         }
@@ -706,9 +706,9 @@ class AnchorGuy extends en.Mob {
         if (!probeResult2) {
             return;
         }
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, inf);
         if (a.isSuccess()) {
-            inf.bump(this.dir * cast(inf1.props.bump, Float), 0.4, null);
+            inf.bump(this.dir * cast(inf2.props.bump, Float), 0.4, null);
         }
         return;
     };

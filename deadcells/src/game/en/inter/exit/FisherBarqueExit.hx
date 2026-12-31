@@ -80,7 +80,7 @@ class FisherBarqueExit extends en.inter.Exit {
         var game: pr.Game = pr.Game.ME;
         var flag: Bool;
         if (game != null) {
-            var theQueenAndTheSea: tool.DLCId = tool.DLCId.TheQueenAndTheSea;
+            var id: tool.DLCId = tool.DLCId.TheQueenAndTheSea;
             tool.DLC.installMaskCacheDirty = true;
             var installMaskCacheDirty: Bool = tool.DLC.installMaskCacheDirty;
             if (installMaskCacheDirty) {
@@ -98,7 +98,7 @@ class FisherBarqueExit extends en.inter.Exit {
                 installMaskCacheDirty = false;
                 tool.DLC.installMaskCacheDirty = false;
             }
-            switch (theQueenAndTheSea) {
+            switch (id) {
                 case RiseOfTheGiant:
                     installMaskCacheDirty = tool.DLC.installMask & 1 != 0;
                 case BadSeed:
@@ -114,18 +114,18 @@ class FisherBarqueExit extends en.inter.Exit {
                 flag = true;
             } else {
                 var get2: String;
-                get2 = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(theQueenAndTheSea) });
+                get2 = Lang.t.get("Nécessite le DLC ::dlcName::", { _dlcName: tool.DLC.getDLCName(id) });
                 var get3: String;
                 get3 = Lang.t.get("Aller sur la boutique || PC terminology for Shop", null);
-                var me: pr.Game;
-                me = pr.Game.ME;
-                if (me != null && tool.DLC.canShowStore()) {
-                    me.modalPause();
+                var game: pr.Game;
+                game = pr.Game.ME;
+                if (game != null && tool.DLC.canShowStore()) {
+                    game.modalPause();
                     new Confirmation(null, get2, () -> {
-        me.resume();
-        tool.DLC.showStore(theQueenAndTheSea);
+        game.resume();
+        tool.DLC.showStore(id);
         return;
-    }, () -> me.resume(), get3, Lang.t.get("Annuler", null), null);
+    }, () -> game.resume(), get3, Lang.t.get("Annuler", null), null);
                 } else {
                     super.popError(get2, null);
                 }

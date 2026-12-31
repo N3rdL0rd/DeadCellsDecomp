@@ -83,12 +83,12 @@ class DeathScythe extends Entity {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var flag: Bool;
-            if (e1._targetable && this.canHit(e1)) {
+            if (e2._targetable && this.canHit(e2)) {
                 var cd2: tool.Cooldown = this.cd;
-                var n: Int = 402653184 | (e1.__uid & 2097151);
+                var n: Int = 402653184 | (e2.__uid & 2097151);
                 var cdBaseFps: Float = this.cd.baseFps;
                 var flag2: Bool;
                 if (cd2.fastCheck.exists(n)) {
@@ -106,8 +106,8 @@ class DeathScythe extends Entity {
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, power, levelMap.mobDmgTier);
                 atk.addTag(7);
-                tool.atk.AttackUtils.hit(atk, e1);
-                this.onHit(e1, atk);
+                tool.atk.AttackUtils.hit(atk, e2);
+                this.onHit(e2, atk);
             }
         }
     }

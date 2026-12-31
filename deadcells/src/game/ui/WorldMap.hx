@@ -38,7 +38,7 @@ class WorldMap {
         this.curLevel = curLevel;
         this.totalSize = { width: 0, height: 0 };
         this.levels = new Array();
-        for (level_ in {
+        for (level in {
         var filter = WorldMap.canLevelBeDisplayed;
         var levels: Array<Rows.LevelRow2> = ([] : Array<Rows.LevelRow2>);
         for (item in (cast (cast (Data.level.all)) : Array<Rows.LevelRow2>)) {
@@ -50,9 +50,9 @@ class WorldMap {
         }) {
             depth = 0;
             try {
-                depth = level_.mapDepth;
+                depth = level.mapDepth;
             } catch (var20:Dynamic) {
-                depth = level_.worldDepth;
+                depth = level.worldDepth;
                 tool.log.LogUtils.logWarning("No mapDepth for this level, probably because of a mod", cast { fileName: "src/ui/WorldMap.hx", lineNumber: 102, className: "ui.WorldMap", methodName: "new" });
             }
             if (depth >= this.levels.length) {
@@ -61,7 +61,7 @@ class WorldMap {
             if (this.levels[depth] == null) {
                 this.levels[depth] = new Array();
             }
-            this.levels[depth].push(new LevelCard(level_, Assets.levelLogos.getLevelLogo(level_.id)));
+            this.levels[depth].push(new LevelCard(level, Assets.levelLogos.getLevelLogo(level.id)));
         }
         this.levelObjects = new Array();
         this.specialLevelObjects = new Array();
@@ -92,10 +92,10 @@ class WorldMap {
         this.dlcLock.addChild(this.dlcLockIcon);
     }
 
-    public static function canLevelBeDisplayed(level_: Rows.LevelRow2): Bool {
+    public static function canLevelBeDisplayed(level: Rows.LevelRow2): Bool {
         var flag: Bool;
-        if (level_.group == 0) {
-            var get2: Rows.LevelRow2 = Data.level.byId.get(level_.id);
+        if (level.group == 0) {
+            var get2: Rows.LevelRow2 = Data.level.byId.get(level.id);
             var n: Null<Int> = 2;
             var flagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = get2.flagsProps;
             var zzShiftGen: Null<Int> = null;
@@ -185,10 +185,10 @@ class WorldMap {
     public function getSelectionDLCIfLocked(): tool.DLCId {
         var selName: String = this.getSelectedLevelObject().name;
         for (levelCol in this.levels) {
-            for (level_ in levelCol) {
-                if (level_.id == selName) {
+            for (level in levelCol) {
+                if (level.id == selName) {
                     var dlcId: String;
-                    dlcId = level_.level.dlc;
+                    dlcId = level.level.dlc;
                     var flag: Bool;
                     if (dlcId != null) {
                         var enumFromCdbId: tool.DLCId;
@@ -358,17 +358,17 @@ class WorldMap {
         return !flag;
     }
 
-    public function drawLevel(level_: LevelCard, x: Int, y: Int, visible: Bool): h2d.Object {
-        var levelCard: h2d.Object = level_.getLevelCardObject(this.get_bannerWidth(), this.get_bannerHeight(), this.scale, !visible, true);
+    public function drawLevel(level: LevelCard, x: Int, y: Int, visible: Bool): h2d.Object {
+        var levelCard: h2d.Object = level.getLevelCardObject(this.get_bannerWidth(), this.get_bannerHeight(), this.scale, !visible, true);
         if (levelCard == null) {
             return new h2d.Object(null);
         }
         levelCard.x = x;
         var y2: Float = y - this.get_bannerHeight() * 0.5;
         levelCard.y = y2;
-        levelCard.name = level_.id;
+        levelCard.name = level.id;
         this.container.addChildAt(levelCard, 2);
-        var showFlame: Bool = level_.id == this.curLevel.map.id;
+        var showFlame: Bool = level.id == this.curLevel.map.id;
         var showBossIcon: Bool;
         if (visible) {
             var zzShiftGen: Null<Int> = null;
@@ -376,7 +376,7 @@ class WorldMap {
             var zzShiftGameplay: Null<Int> = null;
             var zzShiftMeta: Null<Int> = 0;
             var zzShiftVisual: Null<Int> = null;
-            var levelFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = level_.level.flagsProps;
+            var levelFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; } = level.level.flagsProps;
             showBossIcon = zzShiftGen != null ? levelFlagsProps.genFlags & 1 << cast(zzShiftGen, Int) != 0 : zzShiftLoot != null ? levelFlagsProps.lootFlags & 1 << cast(zzShiftLoot, Int) != 0 : zzShiftGameplay != null ? levelFlagsProps.gameplayFlags & 1 << cast(zzShiftGameplay, Int) != 0 : zzShiftMeta != null ? levelFlagsProps.metaFlags & 1 << cast(zzShiftMeta, Int) != 0 : zzShiftVisual == null || levelFlagsProps.visualFlags & 1 << cast(zzShiftVisual, Int) != 0;
         } else {
             showBossIcon = false;
@@ -459,12 +459,12 @@ class WorldMap {
             levelCard.addChild(bossIcon);
         }
         var tile: h2d.Tile;
-        if (this.curLevel.game.data.isLevelIncentivized(level_.id)) {
+        if (this.curLevel.game.data.isLevelIncentivized(level.id)) {
             var get2: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("ExplorationBonusIncentiveLevelRand");
             tile = Assets.truelleIcons.sub(get2.tile.x * get2.tile.size, get2.tile.y * get2.tile.size, get2.tile.size, get2.tile.size);
             this.addChildIcon(levelCard, tile);
         }
-        if (this.curLevel.game.nextCursedLevels.indexOf(level_.id, null) != -1) {
+        if (this.curLevel.game.nextCursedLevels.indexOf(level.id, null) != -1) {
             var get3: { @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var tile: Rows.ItemRowIcon; @:optional var value0: Dynamic; @:optional var value1: Dynamic; } = Data.truelle.byId.get("CursedMobs");
             tile = Assets.truelleIcons.sub(get3.tile.x * get3.tile.size, get3.tile.y * get3.tile.size, get3.tile.size, get3.tile.size);
             this.addChildIcon(levelCard, tile);
@@ -788,10 +788,10 @@ class WorldMap {
             loop.stack[loop.stack.length - 1].speed = 0.05;
         }
         frame1.name = "SelectionFrame";
-        var level_: h2d.Object = this.container.getObjectByName(curLevelName);
-        var x3: Float = level_.x + this.get_bannerWidth() * 0.5;
+        var level: h2d.Object = this.container.getObjectByName(curLevelName);
+        var x3: Float = level.x + this.get_bannerWidth() * 0.5;
         frame1.x = x3;
-        var y3: Float = level_.y + this.get_bannerHeight() * 0.5;
+        var y3: Float = level.y + this.get_bannerHeight() * 0.5;
         frame1.y = y3;
         LevelCard.scaleFrame(frame1, this.get_bannerWidth(), this.get_bannerHeight());
         this.specialFrameContainer.addChild(frame1);
@@ -835,9 +835,9 @@ class WorldMap {
             nonSpecialLevelCount = 0;
             var rowY: Int;
             rowY = 0;
-            for (level_ in levelCol) {
+            for (level in levelCol) {
                 var visible: Bool;
-                visible = this.isLevelVisible(level_.id);
+                visible = this.isLevelVisible(level.id);
                 var linkedToVisible: Bool;
                 linkedToVisible = false;
                 var flag: Bool;
@@ -845,7 +845,7 @@ class WorldMap {
                     var n: Null<Int>;
                     n = 1;
                     var levelFlagsProps: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                    levelFlagsProps = level_.level.flagsProps;
+                    levelFlagsProps = level.level.flagsProps;
                     var zzShiftGen1: Null<Int> = null;
                     var zzShiftLoot1: Null<Int> = null;
                     var zzShiftGameplay1: Null<Int> = null;
@@ -884,14 +884,14 @@ class WorldMap {
                         if (other.nextLevels == null) {
                             continue;
                         }
-                        if (other.id != level_.id) {
+                        if (other.id != level.id) {
                             if (this.isLevelVisible(other.id)) {
                                 for (transition in other.nextLevels) {
                                     if ((cast transition : Data.Level_nextLevels).level.nextLevels == null) {
                                         continue;
                                     }
                                     for (next in (cast transition : Data.Level_nextLevels).level.nextLevels) {
-                                        if (next.level == level_.id) {
+                                        if (next.level == level.id) {
                                             linkedToVisible = true;
                                             break;
                                         }
@@ -912,11 +912,11 @@ class WorldMap {
                             }
                         }
                     }
-                    if (level_.id == "Bank" && tool.BankTool.hasGeneratedBank()) {
+                    if (level.id == "Bank" && tool.BankTool.hasGeneratedBank()) {
                         linkedToVisible = true;
                     }
                 }
-                if (tool.DLC.levelIsPressHidden(level_.level.id)) {
+                if (tool.DLC.levelIsPressHidden(level.level.id)) {
                     linkedToVisible = false;
                     visible = false;
                 }
@@ -924,11 +924,11 @@ class WorldMap {
                     continue;
                 }
                 var levelCard: h2d.Object;
-                levelCard = this.drawLevel(level_, colX, rowY, visible);
+                levelCard = this.drawLevel(level, colX, rowY, visible);
                 var n2: Null<Int>;
                 n2 = 3;
                 var levelFlagsProps3: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                levelFlagsProps3 = level_.level.flagsProps;
+                levelFlagsProps3 = level.level.flagsProps;
                 var zzShiftGen2: Null<Int> = null;
                 var zzShiftLoot2: Null<Int> = null;
                 var zzShiftGameplay2: Null<Int> = null;
@@ -958,13 +958,13 @@ class WorldMap {
                     nonSpecialLevelCount++;
                     objects.push(levelCard);
                 }
-                if (level_.id == this.curLevel.map.id) {
+                if (level.id == this.curLevel.map.id) {
                     this.curSelect.column = this.levelObjects.length;
                     this.curSelect.row = objects.length - 1;
                     var n3: Null<Int>;
                     n3 = 3;
                     var levelFlagsProps2: { var gameplayFlags: Int; var genFlags: Int; var lootFlags: Int; var metaFlags: Int; var visualFlags: Int; };
-                    levelFlagsProps2 = level_.level.flagsProps;
+                    levelFlagsProps2 = level.level.flagsProps;
                     var zzShiftGen3: Null<Int> = null;
                     var zzShiftLoot3: Null<Int> = null;
                     var zzShiftGameplay3: Null<Int> = null;

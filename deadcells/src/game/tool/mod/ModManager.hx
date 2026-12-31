@@ -80,8 +80,8 @@ class ModManager {
             }
             var query: Query = Query.details(modItems);
             query.set_returnKeyValueTags(true);
-            query.send((bSuccess) -> {
-                if (bSuccess && this.modStates != null) {
+            query.send((b) -> {
+                if (b && this.modStates != null) {
                     for (i in 0...query.resultsReturned) {
                         var result: Pkg_steam_ugc_Query_Result = query.getResult(i);
                         var bShouldWarn: Bool = true;
@@ -93,12 +93,12 @@ class ModManager {
                             bShouldWarn = modIndex >= result.keyValueTags.length || result.keyValueTags[modIndex].value == "true";
                         }
                         if (result != null && result.id != null) {
-                            var modIndex2: Int = 0;
-                            while (modIndex2 < this.modStates.length && (this.modStates[modIndex2].item.id : UID).getInt64() != (result.id : UID).getInt64()) {
-                                modIndex2++;
+                            var modIndex: Int = 0;
+                            while (modIndex < this.modStates.length && (this.modStates[modIndex].item.id : UID).getInt64() != (result.id : UID).getInt64()) {
+                                modIndex++;
                             }
-                            if (modIndex2 < this.modStates.length) {
-                                this.modStates[modIndex2].shouldWarn = bShouldWarn;
+                            if (modIndex < this.modStates.length) {
+                                this.modStates[modIndex].shouldWarn = bShouldWarn;
                             }
                         }
                     }

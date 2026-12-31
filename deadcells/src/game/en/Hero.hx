@@ -1394,9 +1394,9 @@ class Hero extends Entity {
             this.darknessDeferred = null;
         }
         if (this.trail != null) {
-            for (e1 in this.trail) {
-                if (e1 != null && e1.parent != null) {
-                    e1.parent.removeChild(e1);
+            for (e in this.trail) {
+                if (e != null && e.parent != null) {
+                    e.parent.removeChild(e);
                 }
             }
         }
@@ -1548,8 +1548,8 @@ class Hero extends Entity {
 
     public function substractCells(v: Int, noStats: Bool = false): Void {
         var cells: Int = this.cells;
-        var n: Int = (v < cells ? v : cells);
-        v = n;
+        var v2: Int = (v < cells ? v : cells);
+        v = v2;
         this.cells -= v;
         this.hudSetCells(this.cells);
         if (!noStats) {
@@ -1748,8 +1748,8 @@ class Hero extends Entity {
         for (pet in (cast pr.Level.inlineL41(this._level.entitiesByClass, 48197) : Array<en.Pet>)) {
             pet.depop();
         }
-        for (pet1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
-            pet1.depop();
+        for (pet in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
+            pet.depop();
         }
     }
 
@@ -2190,25 +2190,25 @@ class Hero extends Entity {
 
     public function getItemIconPos(e: Entity): tool.FPoint {
         if (Std.is(e, en.inter.ItemDrop)) {
-            var e1: en.inter.ItemDrop = (cast e : en.inter.ItemDrop);
-            return new tool.FPoint(e1.icon.x, e1.icon.y);
+            var e: en.inter.ItemDrop = (cast e : en.inter.ItemDrop);
+            return new tool.FPoint(e.icon.x, e.icon.y);
         }
         if (Std.is(e, en.inter.ShopBooth)) {
-            var e2: en.inter.ShopBooth = (cast e : en.inter.ShopBooth);
-            return new tool.FPoint(e2.icon.x, e2.icon.y);
+            var e: en.inter.ShopBooth = (cast e : en.inter.ShopBooth);
+            return new tool.FPoint(e.icon.x, e.icon.y);
         }
         if (Std.is(e, en.inter.UpgradeShrine)) {
-            var e3: en.inter.UpgradeShrine = (cast e : en.inter.UpgradeShrine);
-            return new tool.FPoint(e3.icon.x, e3.icon.y);
+            var e: en.inter.UpgradeShrine = (cast e : en.inter.UpgradeShrine);
+            return new tool.FPoint(e.icon.x, e.icon.y);
         }
         if (Std.is(e, en.inter.ItemAltar)) {
-            var e4: en.inter.ItemAltar = (cast e : en.inter.ItemAltar);
-            return new tool.FPoint(e4.icon.x, e4.icon.y + e4.icon.tile.height * 0.5);
+            var e: en.inter.ItemAltar = (cast e : en.inter.ItemAltar);
+            return new tool.FPoint(e.icon.x, e.icon.y + e.icon.tile.height * 0.5);
         }
         if (Std.is(e, en.inter.LegendaryAltar)) {
-            var e5: en.inter.LegendaryAltar;
-            e5 = (cast e : en.inter.LegendaryAltar);
-            return new tool.FPoint(e5.icon.x, e5.icon.y + e5.icon.tile.height * 0.5);
+            var e2: en.inter.LegendaryAltar;
+            e2 = (cast e : en.inter.LegendaryAltar);
+            return new tool.FPoint(e2.icon.x, e2.icon.y + e2.icon.tile.height * 0.5);
         }
         return new tool.FPoint((e.cx + e.xr) * 24.0, (e.cy + e.yr) * 24.0 - e.hei * 0.5);
     }
@@ -2222,7 +2222,7 @@ class Hero extends Entity {
     public function pickItem(from: Entity, i: tool.InventItem, onComplete: ((Bool) -> Void)): Void {
         var enumParam: String;
         var enumParam2: String;
-        var onComplete1: ((Bool) -> Void);
+        var onComplete2: ((Bool) -> Void);
         var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var itemData: Rows.ItemRow2;
@@ -2481,22 +2481,22 @@ class Hero extends Entity {
                             }
                             new tool.vote.Praise(enumParam2);
                         }
-                        var done = onComplete;
-                        onComplete1 = (oldOnComplete) -> {
+                        var oldOnComplete2 = onComplete;
+                        onComplete2 = (v) -> {
                             if (tool.HeadCheckHelper.checkMetaItemsUnlockedHeads(null)) {
                                 this._level.game.log.head("BlackHoleBlue");
                             }
-                            if (done != null) {
-                                done(oldOnComplete);
+                            if (oldOnComplete2 != null) {
+                                oldOnComplete2(v);
                             }
                             return;
                         };
-                        new MajorItemFound(this, from, i, pt.x, pt.y, onComplete1);
+                        new MajorItemFound(this, from, i, pt.x, pt.y, onComplete2);
                         return;
                 }
             default:
         }
-        var finalize: ((Bool) -> Void) = function(__arg0: Bool) {var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
+        var finalize: ((Bool) -> Void) = function(ok: Bool) {var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             var kind2: tool.InventItemKind;
             var enumParam4: String;
             var get2: Rows.ItemRow2;
@@ -2506,7 +2506,7 @@ class Hero extends Entity {
             var itemData6: Rows.ItemRow2;
             var flag2: Bool;
             this.weaponsManager.onPickItem();
-            if (__arg0) {
+            if (ok) {
                 this.applyItemPickEffect(from, i);
                 if (i._itemData == null) {
                     dataItem = Data.item;
@@ -2602,7 +2602,7 @@ class Hero extends Entity {
                 }
             }
             if (onComplete != null) {
-                onComplete(__arg0);
+                onComplete(ok);
             }
             this.activeSkillsManager.restoreItemCooldowns();
             this.reapplyTemporaryItems();
@@ -3169,10 +3169,10 @@ class Hero extends Entity {
         var item2: h2d.Tile;
         var item: tool.InventItem;
         var mob: en.Mob;
-        var inf1: Rows.ItemRow2;
+        var inf2: Rows.ItemRow2;
         var n: Int;
-        var inf11: Rows.AffixRow;
-        var i1: tool.InventItem;
+        var inf3: Rows.AffixRow;
+        var i2: tool.InventItem;
         var v: Int;
         var enumParam: String;
         var inlineL113: String;
@@ -3993,8 +3993,8 @@ class Hero extends Entity {
                 if (i.isSmallHealing() || i.isLargeHealing()) {
                     var pct: Null<Float> = inf.props.prct;
                     if (this.inventory.hasItem("P_Food")) {
-                        inf1 = Data.item.byId.get("P_Food");
-                        var value2: Float = cast(pct, Float) * (1.0 + cast(inf1.props.prct2, Float));
+                        inf2 = Data.item.byId.get("P_Food");
+                        var value2: Float = cast(pct, Float) * (1.0 + cast(inf2.props.prct2, Float));
                         pct = value2;
                     }
                     var value3: Float = this.maxLife * cast(pct, Float);
@@ -4012,8 +4012,8 @@ class Hero extends Entity {
                     var loader8: hxd.res.Loader = hxd.Res.get_loader();
                     audioRecv8.playUIEvent((cast loader8.loadCache("sfx/inter/pick_food.wav", hxd.res.Sound) : hxd.res.Sound), null);
                     if (this.inventory.hasItem("P_EasierCurse")) {
-                        inf1 = Data.item.byId.get("P_EasierCurse");
-                        this.curse(Std.int(cast(inf1.props.count, Int) / cast(inf1.props.prct, Float)), null);
+                        inf2 = Data.item.byId.get("P_EasierCurse");
+                        this.curse(Std.int(cast(inf2.props.count, Int) / cast(inf2.props.prct, Float)), null);
                     }
                     if (i.hasAffix("InfectedFood")) {
                         this._level.game.log.text(Lang.t.get("Nourriture infectée par le Mal-être",null), 16754176, null, null);
@@ -4078,8 +4078,8 @@ class Hero extends Entity {
                         this.removeInfection(n, null, null);
                     }
                     if (i.hasAffix("CursedFood")) {
-                        inf11 = Data.affix.byId.get("CursedFood");
-                        this.curse(cast(inf11.props.count, Int), null);
+                        inf3 = Data.affix.byId.get("CursedFood");
+                        this.curse(cast(inf3.props.count, Int), null);
                     }
                 }
                 var iKind25: tool.InventItemKind = i.kind;
@@ -4138,15 +4138,15 @@ class Hero extends Entity {
                 if (enumParam != null) {
                     switch (enumParam) {
                         case "AllUp":
-                            var pick967 = tool.InventItem.fromItem("SurvivalUp", null);
-                            this.inventory.add(pick967);
-                            this.hudOnItemPick(pick967, from.get_globalSprX(), from.get_globalSprY());
-                            var pick971 = tool.InventItem.fromItem("BrutalityUp", null);
-                            this.inventory.add(pick971);
-                            this.hudOnItemPick(pick971, from.get_globalSprX(), from.get_globalSprY());
-                            var pick975 = tool.InventItem.fromItem("TacticUp", null);
-                            this.inventory.add(pick975);
-                            this.hudOnItemPick(pick975, from.get_globalSprX(), from.get_globalSprY());
+                            var i2 = tool.InventItem.fromItem("SurvivalUp", null);
+                            this.inventory.add(i2);
+                            this.hudOnItemPick(i2, from.get_globalSprX(), from.get_globalSprY());
+                            var i3 = tool.InventItem.fromItem("BrutalityUp", null);
+                            this.inventory.add(i3);
+                            this.hudOnItemPick(i3, from.get_globalSprX(), from.get_globalSprY());
+                            var i4 = tool.InventItem.fromItem("TacticUp", null);
+                            this.inventory.add(i4);
+                            this.hudOnItemPick(i4, from.get_globalSprX(), from.get_globalSprY());
                             this.computeTiers();
                             var gameLog6: LogManager = this._level.game.log;
                             var inlineL113 = Lang.t.get("Vos 3 caractéristiques ont été augmentées !",null);
@@ -4190,39 +4190,39 @@ class Hero extends Entity {
                                 {
                                     this._level.game.bossRush.onUpgradePick(i);
                                     var repartition: haxe.Constraints.IMap<String,Int> = cast this._level.game.bossRush.getScrollRepartition();
-                                    var i11: Int = 0;
+                                    var i: Int = 0;
                                     var repartitionGet: Null<Int> = repartition.get("Brutality");
-                                    var item1: tool.InventItem;
+                                    var item: tool.InventItem;
                                     while (true) {
-                                        if (i11 >= cast(repartitionGet, Int)) {
+                                        if (i >= cast(repartitionGet, Int)) {
                                             break;
                                         }
-                                        i11++;
-                                        var item1 = tool.InventItem.fromItem("BrutalityUp", null);
-                                        this.inventory.add(item1);
-                                        this.hudOnItemPick(item1, from.get_globalSprX(), from.get_globalSprY());
+                                        i++;
+                                        var item = tool.InventItem.fromItem("BrutalityUp", null);
+                                        this.inventory.add(item);
+                                        this.hudOnItemPick(item, from.get_globalSprX(), from.get_globalSprY());
                                     }
-                                    var i11 = 0;
+                                    var i = 0;
                                     var repartitionGet2: Null<Int> = repartition.get("Tactic");
                                     while (true) {
-                                        if (i11 >= cast(repartitionGet2, Int)) {
+                                        if (i >= cast(repartitionGet2, Int)) {
                                             break;
                                         }
-                                        i11++;
-                                        var item1 = tool.InventItem.fromItem("TacticUp", null);
-                                        this.inventory.add(item1);
-                                        this.hudOnItemPick(item1, from.get_globalSprX(), from.get_globalSprY());
+                                        i++;
+                                        var item = tool.InventItem.fromItem("TacticUp", null);
+                                        this.inventory.add(item);
+                                        this.hudOnItemPick(item, from.get_globalSprX(), from.get_globalSprY());
                                     }
-                                    var i11 = 0;
+                                    var i = 0;
                                     var repartitionGet3: Null<Int> = repartition.get("Survival");
                                     while (true) {
-                                        if (i11 >= cast(repartitionGet3, Int)) {
+                                        if (i >= cast(repartitionGet3, Int)) {
                                             break;
                                         }
-                                        i11++;
-                                        var item1 = tool.InventItem.fromItem("SurvivalUp", null);
-                                        this.inventory.add(item1);
-                                        this.hudOnItemPick(item1, from.get_globalSprX(), from.get_globalSprY());
+                                        i++;
+                                        var item = tool.InventItem.fromItem("SurvivalUp", null);
+                                        this.inventory.add(item);
+                                        this.hudOnItemPick(item, from.get_globalSprX(), from.get_globalSprY());
                                     }
                                     var flag: Bool;
                                     if (this.inventory.hasTalisman()) {
@@ -4265,11 +4265,11 @@ class Hero extends Entity {
                                     }
                                     var ig: ItemGen = new ItemGen(this._level.map.seed, pr.Game.ME.isScoring());
                                     if (!this.inventory.hasTalisman()) {
-                                        var lootGen: level.LootGen = new level.LootGen((this._level == null ? null : this._level.game.user), [this._level.map], this._level.map.seed, new tool.TierDistribution(), this, false, true);
-                                        var i1 = tool.InventItem.fromItem("Talisman1", null);
-                                        lootGen.finalizeItem(i1, 0, (null : Room), (null : Array<String>));
-                                        this.inventory.add(i1);
-                                        this.hudOnItemPick(i1, from.get_globalSprX(), from.get_globalSprY());
+                                        var lootgen: level.LootGen = new level.LootGen((this._level == null ? null : this._level.game.user), [this._level.map], this._level.map.seed, new tool.TierDistribution(), this, false, true);
+                                        var i2 = tool.InventItem.fromItem("Talisman1", null);
+                                        lootgen.finalizeItem(i2, 0, (null : Room), (null : Array<String>));
+                                        this.inventory.add(i2);
+                                        this.hudOnItemPick(i2, from.get_globalSprX(), from.get_globalSprY());
                                     }
                                     ig.rerollAndReplaceTierAffix(this.inventory.getTalisman(), this.inventory.getMainTier(false));
                                     this.computeTiers();
@@ -4412,8 +4412,8 @@ class Hero extends Entity {
                                 }
                                 i._itemData = dataItem8.byId.get(enumParam2);
                             }
-                            inf1 = (cast i._itemData);
-                            var propsPower: Dynamic = inf1.props.power;
+                            inf2 = (cast i._itemData);
+                            var propsPower: Dynamic = inf2.props.power;
                             var rpRand:libs.Rand = null;
                             var propsPower2: Float;
                             if (propsPower == null) {
@@ -4471,7 +4471,7 @@ class Hero extends Entity {
                 }
             case PreciousLoot(_):
                 var iKind30: tool.InventItemKind = i.kind;
-                var prettifyPrice: Int;
+                var value2: Int;
                 var value: Int;
                 switch (iKind30) {
                     case PreciousLoot(_):
@@ -4508,11 +4508,11 @@ class Hero extends Entity {
                             }
                             i._itemData = dataItem9.byId.get(enumParam = enumParam2);
                         }
-                        prettifyPrice = Const.prettifyPrice(cast(i._itemData.props.power, Float));
-                        value = prettifyPrice;
+                        value2 = Const.prettifyPrice(cast(i._itemData.props.power, Float));
+                        value = value2;
                     default:
-                        prettifyPrice = 0;
-                        value = prettifyPrice;
+                        value2 = 0;
+                        value = value2;
                 }
                 if (this._level.game.isScoring()) {
                     var game: pr.Game = this._level.game;
@@ -4551,7 +4551,7 @@ class Hero extends Entity {
                     }
                     game.addScore(from, cast(i._itemData.props.power, Int));
                 } else {
-                    from.popText(Lang.t.get("+::n:: {iconCoin@img}", { _n: prettifyPrice }), 16760576);
+                    from.popText(Lang.t.get("+::n:: {iconCoin@img}", { _n: value2 }), 16760576);
                     this.addMoney(value);
                     this.hudOnItemPick(i, from.get_globalSprX(), from.get_globalSprY());
                     var iKind33: tool.InventItemKind = i.kind;
@@ -5627,7 +5627,7 @@ class Hero extends Entity {
 
     public function oneHitProtectionTrigger(): Void {
         var e: tool.Team.TeamIterator;
-        var e1: Entity;
+        var e2: Entity;
         var value: Float;
         var value2: Float;
         Boot.ME.slowMo(1.0, 0.4, true, null);
@@ -5638,22 +5638,22 @@ class Hero extends Entity {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            e1 = e.next();
-            if (e1 == null) {
+            e2 = e.next();
+            if (e2 == null) {
                 value = 99999.0;
             } else {
-                if (e1 == null) {
+                if (e2 == null) {
                     value2 = 99999.0;
                 } else {
-                    var value3: Float = this.cx + this.xr - (e1.cx + e1.xr);
-                    var value4: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                    var value3: Float = this.cx + this.xr - (e2.cx + e2.xr);
+                    var value4: Float = this.cy + this.yr - 0.020833333333333332 * this.hei - (e2.cy + e2.yr - 0.020833333333333332 * e2.hei);
                     value2 = value3 * value3 + value4 * value4;
                 }
                 value = Math.sqrt(value2);
             }
             if (value <= 9.0) {
-                e1.bump((e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) * (0.6 + Math.random() * 0.20000000000000007), -(0.2 + Math.random() * 0.09999999999999998), null);
-                e1.setAffectS(8, 0.5 + Math.random() * 0.5);
+                e2.bump((e2 == null ? this.dir : ((e2.cx + e2.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) * (0.6 + Math.random() * 0.20000000000000007), -(0.2 + Math.random() * 0.09999999999999998), null);
+                e2.setAffectS(8, 0.5 + Math.random() * 0.5);
             }
         }
         this.setAffectS(28, 0.4);
@@ -5933,18 +5933,18 @@ class Hero extends Entity {
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e1: Entity = e.next();
+                    var e: Entity = e.next();
                 var value:Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value = 99999.0;
                     } else {
                         var value2: Float;
-                        if (e1 == null) {
+                        if (e == null) {
                             value2 = 99999.0;
                         } else {
                             var rpHalf = 0.020833333333333332;
-                            var value3 = this.cx + this.xr - (e1.cx + e1.xr);
-                            var rpY = this.cy + this.yr - rpHalf * this.hei - (e1.cy + e1.yr - rpHalf * e1.hei);
+                            var value3 = this.cx + this.xr - (e.cx + e.xr);
+                            var rpY = this.cy + this.yr - rpHalf * this.hei - (e.cy + e.yr - rpHalf * e.hei);
                             value2 = value3 * value3 + rpY * rpY;
                         }
                         value = Math.sqrt(value2);
@@ -5974,25 +5974,25 @@ class Hero extends Entity {
                         var tr0_rtLimit0:Null<Int> = null;
                         var tr0_rtOwner0:Entity = this;
                         var tr0_var13: Bool;
-                        if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                        if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                             if (this._level == null) {
                                 tr0_var9 = null;
                             } else {
                                 tr0_var9 = this._level.map;
                             }
-                            var tr0_eCx: Int = e1.cx;
-                            var tr0_eCy: Int = e1.cy;
+                            var tr0_eCx: Int = e.cx;
+                            var tr0_eCy: Int = e.cy;
                             tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                         } else {
                             tr0_var13 = false;
                         }
                         if (tr0_var13) {
-                            hasLevels = super.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                            hasLevels = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                         } else {
                             var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                             var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var tr0_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                            var tr0_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                            var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                            var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                             if (tr0_rtLimit0 != null) {
                                 var tr0_var127: Int = tr0_var95;
                                 var tr0_var29: Int = tr0_var106;
@@ -6338,7 +6338,7 @@ class Hero extends Entity {
                         hasLevels = false;
                     }
                     if (hasLevels) {
-                        e1.setAffectS(23, 3.0 + Math.random() * 2.0);
+                        e.setAffectS(23, 3.0 + Math.random() * 2.0);
                     }
                 }
                 var fromItem: tool.InventItem = tool.InventItem.fromItem("P_YoloDepleted", null);
@@ -6511,22 +6511,22 @@ class Hero extends Entity {
                 var total: Int = this.cells;
                 var cells: Int = this.cells;
                 var ncells: Int = (cells > 75 ? 75 : cells);
-                for (i1 in 0...ncells) {
+                for (i in 0...ncells) {
                     if (!(total > 0)) {
                         break;
                     }
-                    var val: Int = Math.ceil(total / (ncells - i1));
+                    var val: Int = Math.ceil(total / (ncells - i));
                     if (total < val) {
                         val = total;
                     }
                     total -= val;
-                    var e2: en.loot.GenericCell = new en.loot.GenericCell(this._level, this.cx, this.cy, false, 0.5 + Math.random() * 0.5, null);
-                    e2.init();
-                    e2.isAlwaysUpdated = true;
-                    e2.disableStats = true;
-                    e2.value = val;
-                    e2.dx = -0.9 + 1.8 * i1 / this.cells + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-                    e2.dy = -(0.2 + Math.random() * 0.39999999999999997);
+                    var e: en.loot.GenericCell = new en.loot.GenericCell(this._level, this.cx, this.cy, false, 0.5 + Math.random() * 0.5, null);
+                    e.init();
+                    e.isAlwaysUpdated = true;
+                    e.disableStats = true;
+                    e.value = val;
+                    e.dx = -0.9 + 1.8 * i / this.cells + Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+                    e.dy = -(0.2 + Math.random() * 0.39999999999999997);
                 }
                 this.cells = 0;
                 this.hudSetCells(this.cells);
@@ -7911,8 +7911,8 @@ class Hero extends Entity {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            e1.setAffectS(9, immunityS);
+            var e: Entity = e.next();
+            e.setAffectS(9, immunityS);
         }
         super.disableRepellingForS(immunityS, true);
         var lastStablePtCx3: Int = this.lastStablePt.cx;
@@ -9312,11 +9312,11 @@ class Hero extends Entity {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (Std.is(e1, en.Mob)) {
-                if (e1.affects[81].length <= 0) {
-                    this._level.game.hud.minimap.track(e1, null, ((cast e1 : en.Mob).hasImportantLoot() ? "affectStar" : "skull"), null, null, null, null, null);
+            var e2: Entity;
+            e2 = e.next();
+            if (Std.is(e2, en.Mob)) {
+                if (e2.affects[81].length <= 0) {
+                    this._level.game.hud.minimap.track(e2, null, ((cast e2 : en.Mob).hasImportantLoot() ? "affectStar" : "skull"), null, null, null, null, null);
                 }
             }
         }
@@ -9361,35 +9361,35 @@ class Hero extends Entity {
         }
         if (i.hasAffix("OilOnUse")) {
             inf = Data.affix.byId.get("OilOnUse");
-            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.radius, Float)), function(__arg0: Int, __arg1: Int) {this._level.addAreaAffectS(__arg0, __arg1, cast(inf.props.aoeDuration, Float), 94, cast(inf.props.aoeDuration, Float), 0.0, null);
+            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.radius, Float)), function(x: Int, y: Int) {this._level.addAreaAffectS(x, y, cast(inf.props.aoeDuration, Float), 94, cast(inf.props.aoeDuration, Float), 0.0, null);
 });
         }
         if (i.hasAffix("PoisonOnUse")) {
-            var inf1: Rows.AffixRow = Data.affix.byId.get("PoisonOnUse");
-            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf1.props.radius, Float)), (this_, inf) -> {
-        if (this.sightCheckCase(this_, inf, false, null)) {
-            this._level.addAreaAffectS(this_, inf, cast(inf1.props.aoeDuration, Float), 90, cast(inf1.props.duration, Float), Const.scaleHeroValueToTier(inf1.props.dps, this.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()), null);
+            var inf2: Rows.AffixRow = Data.affix.byId.get("PoisonOnUse");
+            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (x, inf) -> {
+        if (this.sightCheckCase(x, inf, false, null)) {
+            this._level.addAreaAffectS(x, inf, cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, this.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()), null);
         }
         return;
     });
         }
         if (i.hasAffix("FireOnUse")) {
             var inf2: Rows.AffixRow = Data.affix.byId.get("FireOnUse");
-            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (this_, inf) -> {
-        if (this.sightCheckCase(this_, inf, false, null)) {
-            this._level.addAreaAffectS(this_, inf, cast(inf2.props.aoeDuration, Float), 88, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, this.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()), null);
+            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (x, inf) -> {
+        if (this.sightCheckCase(x, inf, false, null)) {
+            this._level.addAreaAffectS(x, inf, cast(inf2.props.aoeDuration, Float), 88, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, this.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()), null);
         }
         return;
     });
         }
         if (i.hasAffix("OilAndFireOnUse")) {
-            var inf3: Rows.AffixRow = Data.affix.byId.get("OilAndFireOnUse");
-            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf3.props.radius, Float)), (inf, x) -> this._level.addAreaAffectS(inf, x, cast(inf3.props.aoeDuration, Float), 94, cast(inf3.props.aoeDuration, Float), 0.0, null));
-            this._level.addTickAreaAffectS(this.cx, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy), 88, cast(inf3.props.duration, Float), Const.scaleHeroValueToTier(inf3.props.dps, super.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()));
+            var inf2: Rows.AffixRow = Data.affix.byId.get("OilAndFireOnUse");
+            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, y2) -> this._level.addAreaAffectS(inf, y2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null));
+            this._level.addTickAreaAffectS(this.cx, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy), 88, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, super.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()));
         }
         if (i.hasAffix("LightningAoe")) {
-            var inf4: Rows.AffixRow = Data.affix.byId.get("LightningAoe");
-            this.setAffectS(114, cast(inf4.props.duration, Float), Const.scaleHeroValueToTier(inf4.props.dps * cast(inf4.props.coolDown, Float), super.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()), null);
+            var inf: Rows.AffixRow = Data.affix.byId.get("LightningAoe");
+            this.setAffectS(114, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps * cast(inf.props.coolDown, Float), super.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus()), null);
         }
         if (i.hasAffix("AmmoBackOnUse")) {
             for (ammo in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60619) : Array<en.loot.Ammo>)) {
@@ -10146,37 +10146,37 @@ class Hero extends Entity {
         }
         if (i.hasAffix("FireOnStop")) {
             inf = Data.affix.byId.get("FireOnStop");
-            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.radius, Float)), function(__arg0: Int, __arg1: Int) {if (this.sightCheckCase(__arg0, __arg1, (null : Null<Int>))) {
+            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.radius, Float)), function(x: Int, y: Int) {if (this.sightCheckCase(x, y, (null : Null<Int>))) {
     var dmg: Float = Const.scaleHeroValueToTier(inf.props.dps, this.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus());
-    this._level.addAreaAffectS(__arg0, __arg1, cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), dmg, null);
+    this._level.addAreaAffectS(x, y, cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), dmg, null);
 }
 });
         }
         if (i.hasAffix("BleedOnStop")) {
-            var inf1: Rows.AffixRow = Data.affix.byId.get("BleedOnStop");
-            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf1.props.radius, Float)), (this_, inf) -> {
-        if (this.sightCheckCase(this_, inf, (null : Null<Int>))) {
-            var dmg: Float = Const.scaleHeroValueToTier(inf1.props.dps, this.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus());
-            this._level.addAreaAffectS(this_, inf, cast(inf1.props.aoeDuration, Float), 89, cast(inf1.props.duration, Float), dmg, null);
+            var inf2: Rows.AffixRow = Data.affix.byId.get("BleedOnStop");
+            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (x, inf) -> {
+        if (this.sightCheckCase(x, inf, (null : Null<Int>))) {
+            var dmg: Float = Const.scaleHeroValueToTier(inf2.props.dps, this.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus());
+            this._level.addAreaAffectS(x, inf, cast(inf2.props.aoeDuration, Float), 89, cast(inf2.props.duration, Float), dmg, null);
         }
         return;
     });
         }
         if (i.hasAffix("PoisonOnStop")) {
             var inf2: Rows.AffixRow = Data.affix.byId.get("PoisonOnStop");
-            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (this_, inf) -> {
-        if (this.sightCheckCase(this_, inf, (null : Null<Int>))) {
+            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (x, inf) -> {
+        if (this.sightCheckCase(x, inf, (null : Null<Int>))) {
             var dmg: Float = Const.scaleHeroValueToTier(inf2.props.dps, this.getRelevantTierFor(i)) * (1.0 + i.getDamageBonus());
-            this._level.addAreaAffectS(this_, inf, cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), dmg, null);
+            this._level.addAreaAffectS(x, inf, cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), dmg, null);
         }
         return;
     });
         }
         if (i.hasAffix("PushOnStop")) {
-            var inf3: Rows.AffixRow = Data.affix.byId.get("PushOnStop");
+            var inf: Rows.AffixRow = Data.affix.byId.get("PushOnStop");
             this._level.fx.customMask(5417449, 0.35, 0.04, 0.1, 0.15000000000000002, null);
-            this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf3.props.radius, Float) * 24.0, null, null);
-            this._level.fx.shockwave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf3.props.radius, Float) * 24.0);
+            this._level.fx.dispShockWave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0, null, null);
+            this._level.fx.shockwave((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0);
             if (this._team == null) {
                 e = null;
             } else {
@@ -10239,9 +10239,9 @@ class Hero extends Entity {
                     value11 = Math.sqrt(value12);
                 }
                 var inf3Props: Rows.AffixRowProps;
-                inf3Props = inf3.props;
+                inf3Props = inf.props;
                 var flag22: Bool;
-                if (cast(inf3.props.radius, Float) >= value11) {
+                if (cast(inf.props.radius, Float) >= value11) {
                     var is3: Bool;
                     is3 = Std.is(e1, en.inter.Door);
                     var flag23: Bool;
@@ -10935,9 +10935,9 @@ class Hero extends Entity {
                     var dir2: Float;
                     dir2 = dir;
                     var inf3Props2: Rows.AffixRowProps;
-                    inf3Props2 = inf3.props;
+                    inf3Props2 = inf.props;
                     var propsPower: Float;
-                    propsPower = cast(inf3.props.power, Float);
+                    propsPower = cast(inf.props.power, Float);
                     var random: Float;
                     random = Math.random();
                     e1.bump(dir2 * propsPower, -(0.2 + random * 0.2), null);
@@ -11066,11 +11066,11 @@ class Hero extends Entity {
         }
     }
 
-    public function pushScarf(pow_: Float, forRigid: Bool = false): Void {
+    public function pushScarf(pow: Float, forRigid: Bool = false): Void {
         if (this.scarf == null) {
             return;
         }
-        this.scarf.push(pow_, forRigid);
+        this.scarf.push(pow, forRigid);
     }
 
     public function cancelMainSkills(type: Class<Dynamic>): Void {
@@ -11769,17 +11769,17 @@ class Hero extends Entity {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var flag: Bool;
-            if (Std.is(e1, en.Mob)) {
-                var e1_2: en.Mob = (cast e1 : en.Mob);
+            if (Std.is(e, en.Mob)) {
+                var e1_2: en.Mob = (cast e : en.Mob);
                 flag = !(e1_2.cd != null && e1_2.cd.fastCheck.exists(46137344));
             } else {
                 flag = false;
             }
             var flag2: Bool;
             if (flag) {
-                var value: Float = this.cx - e1.cx;
+                var value: Float = this.cx - e.cx;
                 var level2: pr.Level = this._level;
                 var viewport2: Viewport = level2.viewport;
                 var wid: Int = viewport2.wid;
@@ -11804,7 +11804,7 @@ class Hero extends Entity {
             }
             var flag3: Bool;
             if (flag2) {
-                var value3: Float = this.cy - e1.cy;
+                var value3: Float = this.cy - e.cy;
                 var level3: pr.Level = this._level;
                 var viewport3: Viewport = level3.viewport;
                 var hei: Int = viewport3.hei;
@@ -11829,7 +11829,7 @@ class Hero extends Entity {
             }
             var flag4: Bool;
             if (flag3) {
-                if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) != null && (e1._level == null ? null : (e1._level == null ? null : e1._level.map).getRoomAt(e1.cx, e1.cy)) != null) {
+                if ((this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)) != null && (e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)) != null) {
                     var n7: Int;
                     if (this._level == null) {
                         n7 = -1;
@@ -11853,19 +11853,19 @@ class Hero extends Entity {
                         n7 = cellToRoom;
                     }
                     var n8: Int;
-                    if (e1._level == null) {
+                    if (e._level == null) {
                         n8 = -1;
                     } else {
                         var levelMap2: LevelMap;
-                        if (e1._level == null) {
+                        if (e._level == null) {
                             levelMap2 = null;
                         } else {
-                            levelMap2 = e1._level.map;
+                            levelMap2 = e._level.map;
                         }
                         var e1Cx2: Int;
-                        e1Cx2 = e1.cx;
+                        e1Cx2 = e.cx;
                         var e1Cy2: Int;
-                        e1Cy2 = e1.cy;
+                        e1Cy2 = e.cy;
                         var cellToRoom2: Int;
                         if (e1Cx2 >= 0 && e1Cx2 < levelMap2.wid && e1Cy2 >= 0 && e1Cy2 < levelMap2.hei) {
                             cellToRoom2 = levelMap2.cellToRoom[e1Cx2 + e1Cy2 * levelMap2.wid];
@@ -11874,7 +11874,7 @@ class Hero extends Entity {
                         }
                         n8 = cellToRoom2;
                     }
-                    flag4 = n7 == n8 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e1._level == null ? null : (e1._level == null ? null : e1._level.map).getRoomAt(e1.cx, e1.cy)));
+                    flag4 = n7 == n8 || (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).isConnected((e._level == null ? null : (e._level == null ? null : e._level.map).getRoomAt(e.cx, e.cy)));
                 } else {
                     flag4 = false;
                 }
@@ -11883,7 +11883,7 @@ class Hero extends Entity {
             }
             var tr0_var361_2: Bool;
             if (flag4) {
-                if ((cast e1 : en.Mob).aTarget != this) {
+                if ((cast e : en.Mob).aTarget != this) {
                     var levelMap3: LevelMap;
                     if (this._level == null) {
                         levelMap3 = null;
@@ -11919,25 +11919,25 @@ class Hero extends Entity {
                         var tr0_rtLimit0:Null<Int> = null;
                         var tr0_rtOwner0:Entity = this;
                         var tr0_var13: Bool;
-                        if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                        if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                             if (this._level == null) {
                                 tr0_var9 = null;
                             } else {
                                 tr0_var9 = this._level.map;
                             }
-                            var tr0_eCx: Int = e1.cx;
-                            var tr0_eCy: Int = e1.cy;
+                            var tr0_eCx: Int = e.cx;
+                            var tr0_eCy: Int = e.cy;
                             tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                         } else {
                             tr0_var13 = false;
                         }
                         if (tr0_var13) {
-                            tr0_var361_2 = super.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                            tr0_var361_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                         } else {
                             var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                             var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                            var tr0_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                            var tr0_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                            var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                            var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                             if (tr0_rtLimit0 != null) {
                                 var tr0_var127: Int = tr0_var95;
                                 var tr0_var29: Int = tr0_var106;
@@ -12367,13 +12367,13 @@ class Hero extends Entity {
             return false;
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (Std.is(e1, en.Mob) && (cast e1 : en.Mob).aTarget == this) {
-                if (e1 == null) {
+            var e: Entity = e.next();
+            if (Std.is(e, en.Mob) && (cast e : en.Mob).aTarget == this) {
+                if (e == null) {
                     value = 99999.0;
                 } else {
-                    value2 = this.cx + this.xr - (e1.cx + e1.xr);
-                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e1.cy + e1.yr - 0.020833333333333332 * e1.hei);
+                    value2 = this.cx + this.xr - (e.cx + e.xr);
+                    value3 = this.cy + this.yr - 0.020833333333333332 * this.hei - (e.cy + e.yr - 0.020833333333333332 * e.hei);
                     value = value2 * value2 + value3 * value3;
                 }
                 flag = value <= 225.0;
@@ -12381,7 +12381,7 @@ class Hero extends Entity {
                 flag = false;
             }
             if (flag) {
-                var e1_2: en.Mob = (cast e1 : en.Mob);
+                var e1_2: en.Mob = (cast e : en.Mob);
                 flag2 = !(e1_2.cd != null && e1_2.cd.fastCheck.exists(46137344));
             } else {
                 flag2 = false;
@@ -13869,12 +13869,12 @@ class Hero extends Entity {
                     this.cancelMainSkills(null);
                     super.cancelVelocities();
                     this.setAffectS(1, 0.25);
-                    var d1: Float = this.spr.get_anim().getDurationF();
-                    this.lockControlsF(d1 + 3.0);
+                    var d: Float = this.spr.get_anim().getDurationF();
+                    this.lockControlsF(d + 3.0);
                     this.xr = 0.5 - this.dir * 0.2;
                     this.dx = 0.0;
                     var cd5: tool.Cooldown = this.cd;
-                    cd5._setF(-1839202304, d1, false);
+                    cd5._setF(-1839202304, d, false);
                     super.disableRepellingForS(0.6, true);
                     this.spr.get_anim().onEnd(function() {
                         var controller2: SpotFlags;
@@ -14094,15 +14094,15 @@ class Hero extends Entity {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            var is2: Bool = Std.is(e1, en.Mob);
+            var e: Entity = e.next();
+            var is2: Bool = Std.is(e, en.Mob);
             var sightCheckCase: Bool;
-            if (is2 && e1.life > 0 && !e1.destroyed && e1.canUpdate()) {
-                if (!e1.cd.fastCheck.exists(-1837105152)) {
+            if (is2 && e.life > 0 && !e.destroyed && e.canUpdate()) {
+                if (!e.cd.fastCheck.exists(-1837105152)) {
                     var checkPlatforms=false;var spot:Dynamic=null;var host:Entity=this;
-                    var hasColl:Bool;if(Std.is(e1,en.inter.Door)||Std.is(e1,en.active.EtheralDoorSocle)){var map=(this._level==null?null:this._level.map);hasColl=map.hasColl(e1.cx,e1.cy);}else hasColl=false;
+                    var hasColl:Bool;if(Std.is(e,en.inter.Door)||Std.is(e,en.active.EtheralDoorSocle)){var map=(this._level==null?null:this._level.map);hasColl=map.hasColl(e.cx,e.cy);}else hasColl=false;
                     if (hasColl) {
-                        sightCheckCase = this.sightCheckCase(e1.cx-1,e1.cy,(null:Null<Int>))||this.sightCheckCase(e1.cx+1,e1.cy,(null:Null<Int>));
+                        sightCheckCase = this.sightCheckCase(e.cx-1,e.cy,(null:Null<Int>))||this.sightCheckCase(e.cx+1,e.cy,(null:Null<Int>));
                     } else {
                         var cx17: Int = this.cx;
                         var cx18: Float = cx17;
@@ -14114,15 +14114,15 @@ class Hero extends Entity {
                         var value26: Float = (cy12 + yr9) * 24.0;
                         var hei4: Float = this.hei;
                         var n106: Int = Std.int((value26 - hei4 * 0.5) / 24.0);
-                        var cx19: Int = e1.cx;
+                        var cx19: Int = e.cx;
                         var cx20: Float = cx19;
-                        var xr5: Float = e1.xr;
+                        var xr5: Float = e.xr;
                         var n107: Int = Std.int((cx20 + xr5) * 24.0 / 24.0);
-                        var cy13: Int = e1.cy;
+                        var cy13: Int = e.cy;
                         var cy14: Float = cy13;
-                        var yr10: Float = e1.yr;
+                        var yr10: Float = e.yr;
                         var value27: Float = (cy14 + yr10) * 24.0;
-                        var hei5: Float = e1.hei;
+                        var hei5: Float = e.hei;
                         var n108: Int = Std.int((value27 - hei5 * 0.5) / 24.0);
                         if(spot!=null){
                             var n109: Int = n105;
@@ -14340,21 +14340,21 @@ class Hero extends Entity {
             }
             if (sightCheckCase) {
                 var value33: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value33 = 99999.0;
                 } else {
                     var value34: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value34 = 99999.0;
                     } else {
-                        var hh=0.020833333333333332;var x=(this.cx+this.xr)-(e1.cx+e1.xr);var y=(this.cy+this.yr-hh*this.hei)-(e1.cy+e1.yr-hh*e1.hei);value34=x*x+y*y;
+                        var hh=0.020833333333333332;var x=(this.cx+this.xr)-(e.cx+e.xr);var y=(this.cy+this.yr-hh*this.hei)-(e.cy+e.yr-hh*e.hei);value34=x*x+y*y;
                     }
                     value33 = Math.sqrt(value34);
                 }
                 for(d in Std.int(value33)...(en.Hero.MAX_NEARBY_DIST+1)){
                     this.nearbyMobCounts[d]++;
                 }
-                e1.cd._setF(-1837105152,0.7*e1.cd.baseFps,false);
+                e.cd._setF(-1837105152,0.7*e.cd.baseFps,false);
             }
         }
     }
@@ -14704,47 +14704,47 @@ class Hero extends Entity {
                 s.rotation = rotation;
                 this.darknessHoles.push({s:s, dr:(0.0005 + Math.random() * 0.0005) * (0 % 2 == 0 ? -1 : 1), scale:1.0});}
             {var smooth:Null<Bool> = null;         var darknessDeferred4: h2d.Object = this.darknessDeferred;
-                var s1: HSprite = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
+                var s: HSprite = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
                 if (darknessDeferred4 != null) {
-                    darknessDeferred4.addChild(s1);
+                    darknessDeferred4.addChild(s);
                 }
-                var s1Pivot: SpritePivot = s1.pivot;
+                var s1Pivot: SpritePivot = s.pivot;
                 s1Pivot.centerFactorX = 0.0;
                 s1Pivot.centerFactorY = 0.0;
                 s1Pivot.usingFactor = true;
                 s1Pivot.isUndefined = false;
                 if (smooth != null) {
-                    s1.smooth = smooth;
+                    s.smooth = smooth;
                 }
-                var s1Pivot2: SpritePivot = s1.pivot;
+                var s1Pivot2: SpritePivot = s.pivot;
                 s1Pivot2.centerFactorX = 0.5;
                 s1Pivot2.centerFactorY = 0.5;
                 s1Pivot2.usingFactor = true;
                 s1Pivot2.isUndefined = false;
                 var rotation2: Float = Math.random() * 6.28;
-                s1.rotation = rotation2;
-                this.darknessHoles.push({s:s1, dr:(0.0005 + Math.random() * 0.0005) * 2.0 * (1 % 2 == 0 ? -1 : 1), scale:0.8});}
+                s.rotation = rotation2;
+                this.darknessHoles.push({s:s, dr:(0.0005 + Math.random() * 0.0005) * 2.0 * (1 % 2 == 0 ? -1 : 1), scale:0.8});}
             {var smooth:Null<Bool> = null;         var darknessDeferred5: h2d.Object = this.darknessDeferred;
-                var s11: HSprite = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
+                var s: HSprite = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
                 if (darknessDeferred5 != null) {
-                    darknessDeferred5.addChild(s11);
+                    darknessDeferred5.addChild(s);
                 }
-                var s11Pivot: SpritePivot = s11.pivot;
+                var s11Pivot: SpritePivot = s.pivot;
                 s11Pivot.centerFactorX = 0.0;
                 s11Pivot.centerFactorY = 0.0;
                 s11Pivot.usingFactor = true;
                 s11Pivot.isUndefined = false;
                 if (smooth != null) {
-                    s11.smooth = smooth;
+                    s.smooth = smooth;
                 }
-                var s11Pivot2: SpritePivot = s11.pivot;
+                var s11Pivot2: SpritePivot = s.pivot;
                 s11Pivot2.centerFactorX = 0.5;
                 s11Pivot2.centerFactorY = 0.5;
                 s11Pivot2.usingFactor = true;
                 s11Pivot2.isUndefined = false;
                 var rotation3: Float = Math.random() * 6.28;
-                s11.rotation = rotation3;
-                this.darknessHoles.push({s:s11, dr:(0.0005 + Math.random() * 0.0005) * 3.0 * (2 % 2 == 0 ? -1 : 1), scale:0.6});}
+                s.rotation = rotation3;
+                this.darknessHoles.push({s:s, dr:(0.0005 + Math.random() * 0.0005) * 3.0 * (2 % 2 == 0 ? -1 : 1), scale:0.6});}
             {var smooth:Null<Bool> = null;         var darknessDeferred6: h2d.Object = this.darknessDeferred;
                 var s = new HSprite(Assets.fx, "fxDarknessHalo", 0, null);
                 if (darknessDeferred6 != null) {
@@ -14911,13 +14911,13 @@ class Hero extends Entity {
         }
         if (stepFrames != null) {
             var anim3: AnimManager = this.spr.get_anim();
-            var lastFootStepFrame= (anim3.destroyed || anim3.stack.length <= 0) && anim3.spr.frame == anim3.spr.totalFrames()-1 ? anim3.spr.totalFrames()-1:(!anim3.destroyed && anim3.stack.length>0?anim3.stack[0].animCursor:0);
-            if (lastFootStepFrame != this.lastFootStepFrame) {
-                if (stepFrames.indexOf(lastFootStepFrame, null) >= 0 || this.lastFootStepFrame == -1) {
+            var frame= (anim3.destroyed || anim3.stack.length <= 0) && anim3.spr.frame == anim3.spr.totalFrames()-1 ? anim3.spr.totalFrames()-1:(!anim3.destroyed && anim3.stack.length>0?anim3.stack[0].animCursor:0);
+            if (frame != this.lastFootStepFrame) {
+                if (stepFrames.indexOf(frame, null) >= 0 || this.lastFootStepFrame == -1) {
                     this.playStepSound();
                     this.get_fxRunSmoke()((this.cx + this.xr) * 24.0 + this.dir * 5, (this.cy + this.yr) * 24.0, this.dir, 12629667);
                 }
-                this.lastFootStepFrame = lastFootStepFrame;
+                this.lastFootStepFrame = frame;
             }
         } else {
             this.lastFootStepFrame = -1;
@@ -15251,9 +15251,9 @@ class Hero extends Entity {
                 e.onHeroTeleport();
             }
         }
-        for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
-            if (e1.life > 0 && !e1.destroyed) {
-                e1.onHeroTeleport();
+        for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
+            if (e.life > 0 && !e.destroyed) {
+                e.onHeroTeleport();
             }
         }
     }
@@ -15273,7 +15273,7 @@ class Hero extends Entity {
     }
 
     public override function fixedUpdate(): Void {
-        var inf1: Rows.ItemRow2;
+        var inf2: Rows.ItemRow2;
         var n2: Int;
         var n3: Int;
         var n5: Int;
@@ -15356,8 +15356,8 @@ class Hero extends Entity {
             flag3 = false;
         }
         if (flag3) {
-            inf1 = Data.item.byId.get("P_NoMobAround");
-            this._level.game.hero.setAffectS(54, cast(inf1.props.duration, Float));
+            inf2 = Data.item.byId.get("P_NoMobAround");
+            this._level.game.hero.setAffectS(54, cast(inf2.props.duration, Float));
         }
         this.updateInfection();
         this.invisibilityTimer++;
@@ -16159,14 +16159,14 @@ class Hero extends Entity {
                         flag48 = false;
                     }
                     if (flag48) {
-                        var current=1;var reachLimit=3;while(current<reachLimit){var d1=current++;
+                        var current=1;var reachLimit=3;while(current<reachLimit){var d=current++;
                             var levelMap31: LevelMap;
                             if (this._level == null) {
                                 levelMap31 = null;
                             } else {
                                 levelMap31 = this._level.map;
                             }
-                            var cx3=this.cx;var value13=this.cy-d1;
+                            var cx3=this.cx;var value13=this.cy-d;
                             var flag49:Bool=if(levelMap31.hasColl(cx3,value13)){
                                 var levelMap32: LevelMap;
                                 if (this._level == null) {
@@ -16175,7 +16175,7 @@ class Hero extends Entity {
                                     levelMap32 = this._level.map;
                                 }
                                 var cx4: Int = this.cx;
-                                var py=this.cy-d1;if(cx4>=0 && cx4<levelMap32.wid && py>=0 && py<levelMap32.hei){if(levelMap32.collisions[cx4+py*levelMap32.wid]&8!=0){
+                                var py=this.cy-d;if(cx4>=0 && cx4<levelMap32.wid && py>=0 && py<levelMap32.hei){if(levelMap32.collisions[cx4+py*levelMap32.wid]&8!=0){
                                         if(levelMap32.hasColl(cx4,py+1)){
                                             var probeCY=py-1;                                        cx4 >= 0 && cx4 < levelMap32.wid && probeCY >= 0 && probeCY < levelMap32.hei && levelMap32.collisions[cx4 + probeCY * levelMap32.wid] & 512 != 0;
                                         } else {
@@ -16199,7 +16199,7 @@ class Hero extends Entity {
                                     levelMap33 = this._level.map;
                                 }
                                 var cx5: Int = this.cx;
-                                var iy=this.cy-d1-1;flag50=!(cx5>=0 && cx5<levelMap33.wid && iy>=0 && iy<levelMap33.hei && levelMap33.collisions[cx5+iy*levelMap33.wid]&512!=0);
+                                var iy=this.cy-d-1;flag50=!(cx5>=0 && cx5<levelMap33.wid && iy>=0 && iy<levelMap33.hei && levelMap33.collisions[cx5+iy*levelMap33.wid]&512!=0);
                             } else {
                                 flag50 = false;
                             }
@@ -16211,12 +16211,12 @@ class Hero extends Entity {
                                     levelMap34 = this._level.map;
                                 }
                                 var cx6: Int = this.cx;
-                                var jy=this.cy-d1-1;
+                                var jy=this.cy-d-1;
                                 if(!levelMap34.hasColl(cx6,jy)){
-                                    this._level.fx.landSmoke((this.cx+this.xr)*24.0,(this.cy-d1)*24,null);
+                                    this._level.fx.landSmoke((this.cx+this.xr)*24.0,(this.cy-d)*24,null);
                                     this.dy = this.bdy = 0.0;
                                     this.dy = 0.0;
-                                    if (d1 == 1) {
+                                    if (d == 1) {
                                         if(this.affects[4].length>0){
                                             this.bump(this.dir*0.05,0.0, null);
                                             this.setPosCase(this.cx,this.cy-2,this.xr, cast 1);
@@ -16312,8 +16312,8 @@ class Hero extends Entity {
             }
         }
         if (this.inventory.hasItem("P_DmgPlantedArrow") && !({var c=this.cd; var rate=this.cd; c._hasSetF(-1816133632,(cast((cast Data.item.byId.get("P_DmgPlantedArrow") : Rows.ItemRow2).props.tick, Float))*rate.baseFps,false);})) {
-            var inf1: Rows.ItemRow2 = Data.item.byId.get("P_DmgPlantedArrow");
-            var propsDps: Dynamic = inf1.props.dps;
+            var inf2: Rows.ItemRow2 = Data.item.byId.get("P_DmgPlantedArrow");
+            var propsDps: Dynamic = inf2.props.dps;
             var randomSrc:libs.Rand=null;        var propsDps2: Float;
             if (propsDps == null) {
                 propsDps2 = 0.0;
@@ -16329,7 +16329,7 @@ class Hero extends Entity {
                         propsDps2 = 0.0;
                 }
             }
-            var damage: Float = propsDps2 * cast(inf1.props.tick, Float);
+            var damage: Float = propsDps2 * cast(inf2.props.tick, Float);
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, damage, super.getRelevantPerkTier("P_DmgPlantedArrow"));
             atk.addTag(7);
             atk.addTag(8);
@@ -16342,7 +16342,7 @@ class Hero extends Entity {
                 if (ammo.snappedEnt != null && Std.is(ammo.snappedEnt, en.Mob)) {
                     tool.atk.AttackUtils.hit(atk, ammo.snappedEnt);
                     var atkDmgMultiplier: Float = atk.dmgMultiplier;
-                    atk.dmgMultiplier = atkDmgMultiplier * cast(inf1.props.prct, Float);
+                    atk.dmgMultiplier = atkDmgMultiplier * cast(inf2.props.prct, Float);
                 }
             }
         }
@@ -16367,7 +16367,7 @@ class Hero extends Entity {
                 deferredSprite = deferredsFirst3;
             }
             while (deferredSprite != null) {
-                var e1: DeferredSprite = deferredSprite;
+                var e: DeferredSprite = deferredSprite;
                 var next: DeferredSprite = deferredSprite.next;
                 if (next == null) {
                     deferredSprite = null;
@@ -16383,8 +16383,8 @@ class Hero extends Entity {
                     }
                     deferredSprite = next4;
                 }
-                var e21=Std.downcast(e1,PointLight); if(e21==null||l.l==e21||e21.ignoredByHero)continue;
-                var ex=e21.x;var ey=e21.y;var lx=(this.cx+this.xr)*24.0;var ly=(this.cy+this.yr)*24.0-this.hei*0.5;var d=Math.sqrt((lx-ex)*(lx-ex)+(ly-ey)*(ly-ey));if(d<=r*0.25+e21.range){var ratio=d/(e21.range+r*0.25);i=i<ratio?i:ratio;
+                var e2=Std.downcast(e,PointLight); if(e2==null||l.l==e2||e2.ignoredByHero)continue;
+                var ex=e2.x;var ey=e2.y;var lx=(this.cx+this.xr)*24.0;var ly=(this.cy+this.yr)*24.0-this.hei*0.5;var d=Math.sqrt((lx-ex)*(lx-ex)+(ly-ey)*(ly-ey));if(d<=r*0.25+e2.range){var ratio=d/(e2.range+r*0.25);i=i<ratio?i:ratio;
                 }
             }}
         {    var intensity: Float = this.heroLightIntensityMin + (this.heroLightIntensityMax - this.heroLightIntensityMin) * i;
@@ -16647,14 +16647,14 @@ class Hero extends Entity {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e3 = e.next();
+                var e = e.next();
                 var flag59: Bool;
-                if (e3.affects[48].length > 0) {
+                if (e.affects[48].length > 0) {
                     var value25: Float;
-                    if (e3 == null) {
+                    if (e == null) {
                         value25 = 99999.0;
                     } else {
-                        var halfCell=0.020833333333333332;var dxTo=this.cx+this.xr-(e3.cx+e3.xr);var dyTo=this.cy+this.yr-halfCell*this.hei-(e3.cy+e3.yr-halfCell*e3.hei);value25=dxTo*dxTo+dyTo*dyTo;
+                        var halfCell=0.020833333333333332;var dxTo=this.cx+this.xr-(e.cx+e.xr);var dyTo=this.cy+this.yr-halfCell*this.hei-(e.cy+e.yr-halfCell*e.hei);value25=dxTo*dxTo+dyTo*dyTo;
                     }
                     flag59 = value25 >= 49.0;
                 } else {
@@ -16686,25 +16686,25 @@ class Hero extends Entity {
                     var tr0_rtLimit0:Null<Int> = null;
                     var tr0_rtOwner0:Entity = this;
                     var tr0_var13: Bool;
-                    if (Std.is(e3, en.inter.Door) || Std.is(e3, en.active.EtheralDoorSocle)) {
+                    if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                         if (this._level == null) {
                             tr0_var9 = null;
                         } else {
                             tr0_var9 = this._level.map;
                         }
-                        var tr0_eCx: Int = e3.cx;
-                        var tr0_eCy: Int = e3.cy;
+                        var tr0_eCx: Int = e.cx;
+                        var tr0_eCy: Int = e.cy;
                         tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                     } else {
                         tr0_var13 = false;
                     }
                     if (tr0_var13) {
-                        tr0_var361_2 = super.sightCheckCase(e3.cx - 1, e3.cy, (null : Null<Int>)) || super.sightCheckCase(e3.cx + 1, e3.cy, (null : Null<Int>));
+                        tr0_var361_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
                         var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                         var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var tr0_var115: Int = Std.int((e3.cx + e3.xr) * 24.0 / 24.0);
-                        var tr0_var126: Int = Std.int(((e3.cy + e3.yr) * 24.0 - e3.hei * 0.5) / 24.0);
+                        var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                        var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                         if (tr0_rtLimit0 != null) {
                             var tr0_var127: Int = tr0_var95;
                             var tr0_var29: Int = tr0_var106;
@@ -17053,7 +17053,7 @@ class Hero extends Entity {
                 if (flag60) {
                     continue;
                 }
-                e3.setAffectS(49, 0.3);
+                e.setAffectS(49, 0.3);
             }
         }
         this.cleanupSidekicks();
@@ -17160,17 +17160,17 @@ class Hero extends Entity {
                 e = team2.opponentsIterator.reset(team2);
             }
             while (e.hasNext()) {
-                var e3 = e.next();
-                var isClose:Bool;if(e3.canBeHitBy(this)){
+                var e = e.next();
+                var isClose:Bool;if(e.canBeHitBy(this)){
                     var value26: Float;
-                    if (e3 == null) {
+                    if (e == null) {
                         value26 = 99999.0;
                     } else {
                         var value27: Float;
-                        if (e3 == null) {
+                        if (e == null) {
                             value27 = 99999.0;
                         } else {
-                            var halfCell=0.020833333333333332;var dxTo=this.cx+this.xr-(e3.cx+e3.xr);var dyTo=this.cy+this.yr-halfCell*this.hei-(e3.cy+e3.yr-halfCell*e3.hei);value27=dxTo*dxTo+dyTo*dyTo;
+                            var halfCell=0.020833333333333332;var dxTo=this.cx+this.xr-(e.cx+e.xr);var dyTo=this.cy+this.yr-halfCell*this.hei-(e.cy+e.yr-halfCell*e.hei);value27=dxTo*dxTo+dyTo*dyTo;
                         }
                         value26 = Math.sqrt(value27);
                     }
@@ -17203,25 +17203,25 @@ class Hero extends Entity {
                     var tr1_rtLimit0:Null<Int> = null;
                     var tr1_rtOwner0:Entity = this;
                     var tr1_var13: Bool;
-                    if (Std.is(e3, en.inter.Door) || Std.is(e3, en.active.EtheralDoorSocle)) {
+                    if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                         if (this._level == null) {
                             tr1_var9 = null;
                         } else {
                             tr1_var9 = this._level.map;
                         }
-                        var tr1_eCx: Int = e3.cx;
-                        var tr1_eCy: Int = e3.cy;
+                        var tr1_eCx: Int = e.cx;
+                        var tr1_eCy: Int = e.cy;
                         tr1_var13 = tr1_var9.hasColl(tr1_eCx, tr1_eCy);
                     } else {
                         tr1_var13 = false;
                     }
                     if (tr1_var13) {
-                        tr1_var361_2 = super.sightCheckCase(e3.cx - 1, e3.cy, (null : Null<Int>)) || super.sightCheckCase(e3.cx + 1, e3.cy, (null : Null<Int>));
+                        tr1_var361_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
                         var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                         var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var tr1_var115: Int = Std.int((e3.cx + e3.xr) * 24.0 / 24.0);
-                        var tr1_var126: Int = Std.int(((e3.cy + e3.yr) * 24.0 - e3.hei * 0.5) / 24.0);
+                        var tr1_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                        var tr1_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                         if (tr1_rtLimit0 != null) {
                             var tr1_var127: Int = tr1_var95;
                             var tr1_var29: Int = tr1_var106;
@@ -17568,12 +17568,12 @@ class Hero extends Entity {
                 }
                 if (tr1_var361_2) {
                     var highestAffectValue: Float = super.getHighestAffectValue(114);
-                    a = tool.atk.AttackUtils.createFromHero(e3, highestAffectValue, 1);
+                    a = tool.atk.AttackUtils.createFromHero(e, highestAffectValue, 1);
                     a.addTag(0);
                     var electricity: DamageType = DamageType.Electricity;
                     a.dmgType = electricity;
-                    tool.atk.AttackUtils.hit(a, e3);
-                    this._level.fx.lightningBoltWhip((this.cx+this.xr)*24.0,(this.cy+this.yr)*24.0-this.hei*0.5,(e3.cx+e3.xr)*24.0,(e3.cy+e3.yr)*24.0-e3.hei*0.5,Math.random()*5.0*(Std.random(2)*2-1),4228674,14340686,true);
+                    tool.atk.AttackUtils.hit(a, e);
+                    this._level.fx.lightningBoltWhip((this.cx+this.xr)*24.0,(this.cy+this.yr)*24.0-this.hei*0.5,(e.cx+e.xr)*24.0,(e.cy+e.yr)*24.0-e.hei*0.5,Math.random()*5.0*(Std.random(2)*2-1),4228674,14340686,true);
                     n++;
                     if (n >= cast(inf.props.count, Int)) {
                         break;
@@ -18348,14 +18348,14 @@ if (this._team == null) {
     e = team.opponentsIterator.reset(team);
 }
 while (e.hasNext()) {
-    var e1: Entity = e.next();
+    var e: Entity = e.next();
     var grenade22: en.Grenade = g;
-    var e1CanBeHitBy: Bool = e1.canBeHitBy(grenade22);
+    var e1CanBeHitBy: Bool = e.canBeHitBy(grenade22);
     if (e1CanBeHitBy) {
-        if (e1 == null) {
+        if (e == null) {
             value = 99999.0;
         } else {
-            if (e1 == null) {
+            if (e == null) {
                 value2 = 99999.0;
             } else {
                 grenade = g;
@@ -18364,10 +18364,10 @@ while (e.hasNext()) {
                 grenade2 = g;
                 xr2 = grenade2.xr;
                 value3 = cx3 + grenade2.xr;
-                e1Cx = e1.cx;
-                e1Cx2 = e1.cx;
-                e1Xr = e1.xr;
-                value4 = value3 - (e1Cx2 + e1.xr);
+                e1Cx = e.cx;
+                e1Cx2 = e.cx;
+                e1Xr = e.xr;
+                value4 = value3 - (e1Cx2 + e.xr);
                 grenade3 = g;
                 cy2 = grenade3.cy;
                 cy3 = grenade3.cy;
@@ -18377,12 +18377,12 @@ while (e.hasNext()) {
                 grenade5 = g;
                 hei2 = grenade5.hei;
                 value6 = value5 - 0.020833333333333332 * grenade5.hei;
-                e1Cy2 = e1.cy;
-                e1Cy3 = e1.cy;
-                e1Yr = e1.yr;
-                value7 = e1Cy3 + e1.yr;
-                e1Hei = e1.hei;
-                value8 = value7 - 0.020833333333333332 * e1.hei;
+                e1Cy2 = e.cy;
+                e1Cy3 = e.cy;
+                e1Yr = e.yr;
+                value7 = e1Cy3 + e.yr;
+                e1Hei = e.hei;
+                value8 = value7 - 0.020833333333333332 * e.hei;
                 value2 = value4 * value4 + (value6 - value8) * (value6 - value8);
             }
             value = Math.sqrt(value2);
@@ -18419,25 +18419,25 @@ while (e.hasNext()) {
         var tr0_rtLimit0:Null<Int> = null;
         var tr0_rtOwner0:Entity = g;
         var tr0_var13: Bool;
-        if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+        if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
             if (g._level == null) {
                 tr0_var9 = null;
             } else {
                 tr0_var9 = g._level.map;
             }
-            var tr0_eCx: Int = e1.cx;
-            var tr0_eCy: Int = e1.cy;
+            var tr0_eCx: Int = e.cx;
+            var tr0_eCy: Int = e.cy;
             tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
         } else {
             tr0_var13 = false;
         }
         if (tr0_var13) {
-            tr0_var361_2 = g.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || g.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+            tr0_var361_2 = g.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || g.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
         } else {
             var tr0_var95: Int = Std.int((g.cx + g.xr) * 24.0 / 24.0);
             var tr0_var106: Int = Std.int(((g.cy + g.yr) * 24.0 - g.hei * 0.5) / 24.0);
-            var tr0_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-            var tr0_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+            var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+            var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
             if (tr0_rtLimit0 != null) {
                 var tr0_var127: Int = tr0_var95;
                 var tr0_var29: Int = tr0_var106;
@@ -18794,7 +18794,7 @@ while (e.hasNext()) {
         a.addTag(12);
         a.setTag(14, true);
         a.setTag(24, true);
-        tool.atk.AttackUtils.hit(a, e1);
+        tool.atk.AttackUtils.hit(a, e);
     }
 }
 var propsRadius: Float = cast(inf.props.radius, Float);

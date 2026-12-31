@@ -407,8 +407,8 @@ class Active extends Entity {
             return;
         }
         if (this.item.hasAffix("GrenadeOnDestroy")) {
-            var inf: Rows.AffixRow = Data.affix.byId.get("GrenadeOnDestroy");
-            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this.parent, this.item, inf.props.power);
+            var x2: Rows.AffixRow = Data.affix.byId.get("GrenadeOnDestroy");
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this.parent, this.item, x2.props.power);
             a.dmgType = DamageType.ExtraDamage;
             a.breachBonus = -1.0;
             a.addTag(12);
@@ -418,12 +418,12 @@ class Active extends Entity {
             var gSpr: HSprite = g.spr;
             gSpr.set(null, "alchemyGrenade");
             g.isMinorGrenade = true;
-            g.cd._setF(369098752,cast(inf.props.duration, Float)*g.cd.baseFps,false);
+            g.cd._setF(369098752,cast(x2.props.duration, Float)*g.cd.baseFps,false);
             g.triggerOnTouchOpponent = true;
             g.throwFree(0.0, -0.5);
             g.onTrigger = () -> {
                 var e: tool.Team.TeamIterator;
-                this._level.fx.minorDeflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, cast(inf.props.radius, Float) * 24.0, cast(g.color, Int), 0.3);
+                this._level.fx.minorDeflagration((g.cx + g.xr) * 24.0, (g.cy + g.yr) * 24.0 - g.hei * 0.5, cast(x2.props.radius, Float) * 24.0, cast(g.color, Int), 0.3);
                 var parent2: Entity = this.parent;
                 if (parent2._team == null) {
                     e = null;
@@ -432,25 +432,25 @@ class Active extends Entity {
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e1: Entity = e.next();
+                    var e: Entity = e.next();
                     var flag: Bool;
-                    if (e1.canBeHitBy(g)) {
+                    if (e.canBeHitBy(g)) {
                         var value: Float;
-                        if (e1 == null) {
+                        if (e == null) {
                             value = 99999.0;
                         } else {
                             var value2: Float;
-                            if (e1 == null) {
+                            if (e == null) {
                                 value2 = 99999.0;
                             } else {
                                 var rpHalf228 = 0.020833333333333332;
-                                var dx228 = g.cx + g.xr - (e1.cx + e1.xr);
-                                var dy228 = g.cy + g.yr - rpHalf228 * g.hei - (e1.cy + e1.yr - rpHalf228 * e1.hei);
+                                var dx228 = g.cx + g.xr - (e.cx + e.xr);
+                                var dy228 = g.cy + g.yr - rpHalf228 * g.hei - (e.cy + e.yr - rpHalf228 * e.hei);
                                 value2 = dx228 * dx228 + dy228 * dy228;
                             }
                             value = Math.sqrt(value2);
                         }
-                        var inf5: Rows.AffixRow = inf;
+                        var inf5: Rows.AffixRow = x2;
                         flag = value <= cast(inf5.props.radius, Float);
                     } else {
                         flag = false;
@@ -461,26 +461,26 @@ class Active extends Entity {
                         var tr0_rtLimit0:Null<Int> = null;
                         var tr0_rtOwner0:Entity = g;
                         var tr0_var13: Bool;
-                        if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                        if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                             var tr0_var9: level.LevelMap;
                             if (g._level == null) {
                                 tr0_var9 = null;
                             } else {
                                 tr0_var9 = g._level.map;
                             }
-                            var tr0_eCx: Int = e1.cx;
-                            var tr0_eCy: Int = e1.cy;
+                            var tr0_eCx: Int = e.cx;
+                            var tr0_eCy: Int = e.cy;
                             tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                         } else {
                             tr0_var13 = false;
                         }
                         if (tr0_var13) {
-                            tr0_var361_2 = g.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || g.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                            tr0_var361_2 = g.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || g.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                         } else {
                             var tr0_var95: Int = Std.int((g.cx + g.xr) * 24.0 / 24.0);
                             var tr0_var106: Int = Std.int(((g.cy + g.yr) * 24.0 - g.hei * 0.5) / 24.0);
-                            var tr0_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                            var tr0_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                            var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                            var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                             if (tr0_rtLimit0 != null) {
                                 var tr0_var127: Int = tr0_var95;
                                 var tr0_var29: Int = tr0_var106;
@@ -840,11 +840,11 @@ class Active extends Entity {
                         tr0_var361_2 = false;
                     }
                     if (tr0_var361_2) {
-                        tool.atk.AttackUtils.hit(a, e1);
+                        tool.atk.AttackUtils.hit(a, e);
                     }
                 }
-                var propsRadius: Float = cast(inf.props.radius, Float);
-                var propsPower: Dynamic = inf.props.power;
+                var propsRadius: Float = cast(x2.props.radius, Float);
+                var propsPower: Dynamic = x2.props.power;
                 var trR1_var2: libs.Rand = null;
                 var trR1_var3: Bool = false;
                 var propsPower2: Float;
@@ -962,9 +962,9 @@ class Active extends Entity {
             };
         }
         if (this.item.hasAffix("ArrowsOnDestroy")) {
-            var inf1: Rows.AffixRow = Data.affix.byId.get("ArrowsOnDestroy");
+            var inf: Rows.AffixRow = Data.affix.byId.get("ArrowsOnDestroy");
             var h: Int = 20;
-            var n: Null<Int> = inf1.props.count;
+            var n: Null<Int> = inf.props.count;
             var n3: Int = 0;
             while (true) {
                 if (n3 >= cast(n, Int)) {
@@ -973,14 +973,14 @@ class Active extends Entity {
                 var i: Int = n3;
                 n3++;
                 var curAng: Float = -(Math.PI / (cast(n, Int) - 1)) * i;
-                var a1: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this.parent, this.item, inf1.props.power);
-                a1.breachBonus = -1.0;
-                a1.addTag(12);
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(this.parent, this.item, inf.props.power);
+                a.breachBonus = -1.0;
+                a.addTag(12);
                 var value7: Null<Float> = 1.2 + Math.random() * 0.30000000000000004;
                 if (value7 == null) {
                     value7 = 1.0;
                 }
-                var b: en.Bullet = new en.Bullet(this, a1, curAng, value7, "smallArrow");
+                var b: en.Bullet = new en.Bullet(this, a, curAng, value7, "smallArrow");
                 b.init();
                 var bSpr: HSprite = b.spr;
                 bSpr.set(null, "magicArrow");
@@ -993,24 +993,24 @@ class Active extends Entity {
             }
         }
         if (this.item.hasAffix("FireOnDestroy")) {
-            var inf2: Rows.AffixRow = Data.affix.byId.get("FireOnDestroy");
-            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf2.props.radius, Float)), (inf, x) -> {
-                if (this.sightCheckCase(inf, x, false, null)) {
-                    var dmg: Float = Const.scaleHeroValueToTier(inf2.props.dps, this.parent.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
-                    this._level.addAreaAffectS(inf, x, cast(inf2.props.aoeDuration, Float), 88, cast(inf2.props.duration, Float), dmg, null);
+            var inf: Rows.AffixRow = Data.affix.byId.get("FireOnDestroy");
+            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.radius, Float)), (x2, y) -> {
+                if (this.sightCheckCase(x2, y, false, null)) {
+                    var dmg: Float = Const.scaleHeroValueToTier(inf.props.dps, this.parent.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
+                    this._level.addAreaAffectS(x2, y, cast(inf.props.aoeDuration, Float), 88, cast(inf.props.duration, Float), dmg, null);
                 }
                 return;
             });
         }
         if (this.item.hasAffix("OilAndFireOnDestroy")) {
-            var inf3: Rows.AffixRow = Data.affix.byId.get("OilAndFireOnDestroy");
-            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf3.props.radius, Float)), (inf, x) -> this._level.addAreaAffectS(inf, x, cast(inf3.props.aoeDuration, Float), 94, cast(inf3.props.aoeDuration, Float), 0.0, null));
-            var dmg: Float = Const.scaleHeroValueToTier(inf3.props.dps, this.parent.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
-            this._level.addTickAreaAffectS(this.cx,(this._level==null?null:this._level.map).getGroundY(this.cx,this.cy),88,cast(inf3.props.duration,Float),dmg);
+            var inf: Rows.AffixRow = Data.affix.byId.get("OilAndFireOnDestroy");
+            Bresenham.iterateDisc(this.cx, this.cy, Std.int(cast(inf.props.radius, Float)), (x2, y) -> this._level.addAreaAffectS(x2, y, cast(inf.props.aoeDuration, Float), 94, cast(inf.props.aoeDuration, Float), 0.0, null));
+            var dmg: Float = Const.scaleHeroValueToTier(inf.props.dps, this.parent.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus());
+            this._level.addTickAreaAffectS(this.cx,(this._level==null?null:this._level.map).getGroundY(this.cx,this.cy),88,cast(inf.props.duration,Float),dmg);
         }
         if (this.item.hasAffix("IceOnStop")) {
-            var inf4: Rows.AffixRow = Data.affix.byId.get("IceOnStop");
-            this._level.fx.frostNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf4.props.radius, Float) * 24.0, null);
+            var inf: Rows.AffixRow = Data.affix.byId.get("IceOnStop");
+            this._level.fx.frostNova((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.radius, Float) * 24.0, null);
             var e:tool.Team.TeamIterator;
             if (this._team == null) {
                 e = null;
@@ -1019,48 +1019,48 @@ class Active extends Entity {
                 e = team2.opponentsIterator.reset(team2);
             }
             while (e.hasNext()) {
-                var             e1 = e.next();
+                var             e = e.next();
                 var value8: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value8 = 99999.0;
                 } else {
                     var value9: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value9 = 99999.0;
                     } else {
                         var rpHalf885 = 0.020833333333333332;
-                        var dx885 = this.cx + this.xr - (e1.cx + e1.xr);
-                        var dy885 = this.cy + this.yr - rpHalf885 * this.hei - (e1.cy + e1.yr - rpHalf885 * e1.hei);
+                        var dx885 = this.cx + this.xr - (e.cx + e.xr);
+                        var dy885 = this.cy + this.yr - rpHalf885 * this.hei - (e.cy + e.yr - rpHalf885 * e.hei);
                         value9 = dx885 * dx885 + dy885 * dy885;
                     }
                     value8 = Math.sqrt(value9);
                 }
                 var tr1_var361_2: Bool;
-                if (cast(inf4.props.radius, Float) >= value8) {
+                if (cast(inf.props.radius, Float) >= value8) {
                     var tr1_rtFlag0:Bool = false;
                     var tr1_rtLimit0:Null<Int> = null;
                     var tr1_rtOwner0:Entity = this;
                     var tr1_var13: Bool;
-                    if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                    if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                         var tr1_var9: level.LevelMap;
                         if (this._level == null) {
                             tr1_var9 = null;
                         } else {
                             tr1_var9 = this._level.map;
                         }
-                        var tr1_eCx: Int = e1.cx;
-                        var tr1_eCy: Int = e1.cy;
+                        var tr1_eCx: Int = e.cx;
+                        var tr1_eCy: Int = e.cy;
                         tr1_var13 = tr1_var9.hasColl(tr1_eCx, tr1_eCy);
                     } else {
                         tr1_var13 = false;
                     }
                     if (tr1_var13) {
-                        tr1_var361_2 = super.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || super.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                        tr1_var361_2 = super.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || super.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
                         var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                         var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                        var tr1_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                        var tr1_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                        var tr1_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                        var tr1_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                         if (tr1_rtLimit0 != null) {
                             var tr1_var127: Int = tr1_var95;
                             var tr1_var29: Int = tr1_var106;
@@ -1419,8 +1419,8 @@ class Active extends Entity {
                 } else {
                     tr1_var361_2 = false;
                 }
-                if (tr1_var361_2 && e1.canBeHitBy(this)) {
-                    e1.setAffectS(23, cast(inf4.props.duration, Float));
+                if (tr1_var361_2 && e.canBeHitBy(this)) {
+                    e.setAffectS(23, cast(inf.props.duration, Float));
                 }
             }
         }
@@ -1482,9 +1482,9 @@ class Active extends Entity {
         if (ui.Console.ME.flags.exists("active")) {
             var c: { function hasNext(): Bool; function next(): en.Active.DeltaCell; } = this.activeCells.iterator();
             while (c.hasNext()) {
-                var c1: en.Active.DeltaCell;
-                c1 = c.next();
-                this._level.fx.markerCase(c1.dx + c1.e.cx, c1.dy + c1.e.cy, 65535, 0.03);
+                var c2: en.Active.DeltaCell;
+                c2 = c.next();
+                this._level.fx.markerCase(c2.dx + c2.e.cx, c2.dy + c2.e.cy, 65535, 0.03);
             }
         }
     }

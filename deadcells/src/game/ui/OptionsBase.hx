@@ -192,8 +192,8 @@ class OptionsBase extends Process {
             this.controller.manualLock = true;
             for (ow in oldWidgets) {
                 if (ow.interactive != null) {
-                    ow.interactive.onClick = function(_: hxd.Event): Void {};
-                    ow.interactive.onMove = function(_: hxd.Event): Void {};
+                    ow.interactive.onClick = function(e: hxd.Event): Void {};
+                    ow.interactive.onMove = function(e: hxd.Event): Void {};
                 }
             }
             var tw2: Tweenie = this.tw;
@@ -352,20 +352,20 @@ class OptionsBase extends Process {
         var curSection: OptionsSection;
         var curMainMenuId: Int;
         if (this.widgets[this.curWidgetId] != null && this.widgets[this.curWidgetId].isInScroller) {
-                var select: ((Int, ?Bool) -> Void);
-                select = this.select;
-                var curMainMenuId2: Int;
+                var f: ((Int, ?Bool) -> Void);
+                f = this.select;
+                var id: Int;
                 if (isNewSection) {
                     if (this.curSection == this.mainSection) {
-                        curMainMenuId2 = this.curMainMenuId;
+                        id = this.curMainMenuId;
                     } else {
-                        curMainMenuId2 = 0;
+                        id = 0;
                     }
                 } else {
-                    curMainMenuId2 = this.curWidgetId;
+                    id = this.curWidgetId;
                 }
                 var select3: (Void -> Void);
-                select3 = () -> select(curMainMenuId2, true);
+                select3 = () -> f(id, true);
                 this.delayer.addF(null, select3, 1.0);
         } else {
             curSection = this.curSection;
@@ -439,19 +439,19 @@ class OptionsBase extends Process {
             var value: Float = newY + this.widgets[this.curWidgetId].y + this.widgets[this.curWidgetId].get_outerHeight();
             var _tween: Tween;
             if (this.cbmpScroller.height * 0.75 < value && -(f.get_outerHeight() - this.cbmpScroller.height) < newY) {
-                var value2: Float;
-                value2 = -(this.widgets[this.curWidgetId].y + this.widgets[this.curWidgetId].get_outerHeight() - this.cbmpScroller.height * 0.75);
-                newY = value2;
-                if (value2 < -(f.get_outerHeight() - this.cbmpScroller.height)) {
-                    value2 = -(f.get_outerHeight() - this.cbmpScroller.height);
-                    newY = value2;
+                var newY2: Float;
+                newY2 = -(this.widgets[this.curWidgetId].y + this.widgets[this.curWidgetId].get_outerHeight() - this.cbmpScroller.height * 0.75);
+                newY = newY2;
+                if (newY2 < -(f.get_outerHeight() - this.cbmpScroller.height)) {
+                    newY2 = -(f.get_outerHeight() - this.cbmpScroller.height);
+                    newY = newY2;
                 }
                 var tw2: Tweenie;
                 tw2 = this.tw;
 
                 _tween = tw2.create_(function(): Dynamic { return f.y; },function(_setV: Dynamic) {
         f.y = cast(_setV, Float);
-    },null,value2, null,200.0);
+    },null,newY2, null,200.0);
                 this.updateSelectionPos(true, prevWid);
             } else {
                 if (newY + this.widgets[this.curWidgetId].y < this.cbmpScroller.height * 0.25 && newY < 0.0) {
@@ -785,7 +785,7 @@ class OptionsBase extends Process {
             st.onResize();
         }
         ow.interactive.onClick = (e) -> this.onValidate();
-        ow.interactive.onMove = (this_) -> {
+        ow.interactive.onMove = (e) -> {
         if (!this.cd.fastCheck.exists(285212672)) {
             if (this.curWidgetId != this.widgets.indexOf(ow)) {
                 this.select(this.widgets.indexOf(ow), false);
@@ -807,13 +807,13 @@ class OptionsBase extends Process {
         var customStageWidth: Int;
         var customStageWidth2: Int;
         var iPoint: h2d.col.IPoint;
-        var optionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, parentFlow == null ? this.mainFlow : parentFlow);
-        optionWidget.isInScroller = parentFlow != null;
-        this.widgets.push(optionWidget);
+        var ow = new Pkg_ui_OptionsBase_OptionWidget(this, parentFlow == null ? this.mainFlow : parentFlow);
+        ow.isInScroller = parentFlow != null;
+        this.widgets.push(ow);
         var zzSmooth: Null<Bool> = null;
         var bmp: HSprite = new HSprite(Assets.ui, (defaultValue ? "checkOn" : "checkOff"), 0, null);
-        if (optionWidget != null) {
-            optionWidget.addChild(bmp);
+        if (ow != null) {
+            ow.addChild(bmp);
         }
         var bmpPivot: SpritePivot = bmp.pivot;
         bmpPivot.centerFactorX = 0.0;
@@ -826,7 +826,7 @@ class OptionsBase extends Process {
         var pixelScale: Float = this.get_pixelScale();
         bmp.scaleX = pixelScale;
         bmp.scaleY = pixelScale;
-        var subFlow: h2d.Flow = new h2d.Flow(optionWidget);
+        var subFlow: h2d.Flow = new h2d.Flow(ow);
         subFlow.set_isVertical(true);
         subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         Assets.makeText(mainStr, null, true, subFlow);
@@ -846,7 +846,7 @@ class OptionsBase extends Process {
         } else {
             customStageWidth2 = hxd.Window.getInstance().get_width();
         }
-        var n: Int = customStageWidth2 - optionWidget.paddingLeft;
+        var n: Int = customStageWidth2 - ow.paddingLeft;
         if (!bmp.destroyed && bmp.lib != null && bmp.groupName != null && bmp.frameData != null) {
             var bmpFrameData: FrameData = bmp.frameData;
             bmp.rawTile.setPosition(bmpFrameData.x, bmpFrameData.y);
@@ -885,11 +885,11 @@ class OptionsBase extends Process {
         }
         bmp.rawTile.dx = iPoint.x;
         bmp.rawTile.dy = iPoint.y;
-        var rtSize = Std.int((n : Float) - bmp.rawTile.width * this.get_pixelScale() - optionWidget.horizontalSpacing);
+        var rtSize = Std.int((n : Float) - bmp.rawTile.width * this.get_pixelScale() - ow.horizontalSpacing);
         subFlow.set_maxWidth(rtSize);
         subFlow.reflow();
-        optionWidget.reflow();
-        optionWidget.onValidate = () -> {
+        ow.reflow();
+        ow.onValidate = () -> {
         var libDefaultCenterY: Float;
         var pivot3: SpritePivot;
         var lib3: SpriteLib;
@@ -963,84 +963,84 @@ class OptionsBase extends Process {
                 bmp.setEmptyTexture();
             }
         }
-        if (optionWidget.needResize) {
+        if (ow.needResize) {
             this.onResize();
         }
         return;
     };
-        optionWidget.interactive.onClick = (e) -> this.onValidate();
-        optionWidget.interactive.propagateEvents = true;
-        optionWidget.interactive.onMove = (this_) -> {
+        ow.interactive.onClick = (e) -> this.onValidate();
+        ow.interactive.propagateEvents = true;
+        ow.interactive.onMove = (e) -> {
         var indexOf: Int;
         if (!this.cd.fastCheck.exists(285212672)) {
             var curWidgetId: Int = this.curWidgetId;
-            if (curWidgetId != this.widgets.indexOf(optionWidget, null)) {
-                indexOf = this.widgets.indexOf(optionWidget, null);
+            if (curWidgetId != this.widgets.indexOf(ow, null)) {
+                indexOf = this.widgets.indexOf(ow, null);
                 this.select(indexOf, false);
             }
         }
         return;
     };
-        optionWidget.onAfterReflow = function(): Void {
-            var outerWidth: Int = optionWidget.get_outerWidth();
+        ow.onAfterReflow = function(): Void {
+            var outerWidth: Int = ow.get_outerWidth();
             var customStageWidth3: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
             if (outerWidth < customStageWidth3 >> 1) {
                 var customStageWidth4: Int = (Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                optionWidget.interactive.width = customStageWidth4 >> 1;
+                ow.interactive.width = customStageWidth4 >> 1;
             }
         };
-        return optionWidget;
+        return ow;
     }
 
     public function addRadioWidget(mainStr: String, subStr: String, onVal: (Void -> Void), defaultValue: Bool = true, scrollerFlow: h2d.Flow): Pkg_ui_OptionsBase_OptionWidget {
-        var optionWidget: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (scrollerFlow != null ? scrollerFlow : this.mainFlow));
-        optionWidget.isInScroller = scrollerFlow != null;
-        this.widgets.push(optionWidget);
-        var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((defaultValue ? "radioButtonOn" : "radioButtonOff"), 0, 0.0, 0.0, null), optionWidget);
+        var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (scrollerFlow != null ? scrollerFlow : this.mainFlow));
+        ow.isInScroller = scrollerFlow != null;
+        this.widgets.push(ow);
+        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((defaultValue ? "radioButtonOn" : "radioButtonOff"), 0, 0.0, 0.0, null), ow);
         var pixelScale: Float = this.get_pixelScale();
-        bitmap.scaleX = pixelScale;
-        bitmap.scaleY = pixelScale;
+        bmp.scaleX = pixelScale;
+        bmp.scaleY = pixelScale;
         if (subStr != null) {
-            var subFlow: h2d.Flow = new h2d.Flow(optionWidget);
+            var subFlow: h2d.Flow = new h2d.Flow(ow);
             subFlow.set_isVertical(true);
             subFlow.set_verticalSpacing(Std.int(5.0 * this.get_pixelScale()));
             Assets.makeText(mainStr, null, true, subFlow);
             Assets.makeText(subStr, Text.COLORS.get("ST"), true, subFlow);
         } else {
-            Assets.makeText(mainStr, null, true, optionWidget);
+            Assets.makeText(mainStr, null, true, ow);
         }
-        optionWidget.onValidate = () -> {
+        ow.onValidate = () -> {
         onVal();
         Main.ME.options.apply();
         this.onResize();
         return;
     };
-        optionWidget.interactive.onClick = (e) -> this.onValidate();
-        optionWidget.interactive.propagateEvents = true;
-        optionWidget.interactive.onMove = (this_) -> {
+        ow.interactive.onClick = (e) -> this.onValidate();
+        ow.interactive.propagateEvents = true;
+        ow.interactive.onMove = (e) -> {
         if (!this.cd.fastCheck.exists(285212672)) {
-            if (this.curWidgetId != this.widgets.indexOf(optionWidget, null)) {
-                this.select(this.widgets.indexOf(optionWidget, null), false);
+            if (this.curWidgetId != this.widgets.indexOf(ow, null)) {
+                this.select(this.widgets.indexOf(ow, null), false);
             }
         }
         return;
     };
-        optionWidget.onAfterReflow = function() {
-        if (optionWidget.get_outerWidth() < ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1)) {
-            optionWidget.interactive.width = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1);
+        ow.onAfterReflow = function() {
+        if (ow.get_outerWidth() < ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1)) {
+            ow.interactive.width = ((Pkg_libs_Process.CUSTOM_STAGE_WIDTH > 0 ? Pkg_libs_Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width()) >> 1);
         }
     };
-        return optionWidget;
+        return ow;
     }
 
     public function addRadioLangWidget(f: h2d.Flow, label: String, val: String, disabled: Null<Bool>, charset: String): Void {
         var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, f);
         ow.isInScroller = true;
         this.widgets.push(ow);
-        var bitmap: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((cast(disabled, Bool) ? "radioButtonOff" : "radioButtonOn"), 0, 0.0, 0.0, null), ow);
+        var bmp: h2d.Bitmap = new h2d.Bitmap(Assets.ui.getTile((cast(disabled, Bool) ? "radioButtonOff" : "radioButtonOn"), 0, 0.0, 0.0, null), ow);
         var pixelScale: Float = this.get_pixelScale();
-        bitmap.scaleX = pixelScale;
-        bitmap.scaleY = pixelScale;
+        bmp.scaleX = pixelScale;
+        bmp.scaleY = pixelScale;
         var tf: Text = Assets.makeText(label, null, true, ow);
         tf.setLangCharset(charset);
         ow.onValidate = () -> {
@@ -1052,7 +1052,7 @@ class OptionsBase extends Process {
         return;
     };
         ow.interactive.onClick = (e) -> { this.onValidate(); };
-        ow.interactive.onMove = (this_) -> {
+        ow.interactive.onMove = (e) -> {
         var indexOf: Int;
         if (!this.cd.fastCheck.exists(285212672)) {
             var curWidgetId: Int = this.curWidgetId;
@@ -1171,13 +1171,13 @@ class OptionsBase extends Process {
         }
         return;
     };
-        ow.interactive.onClick = (this_) -> {
+        ow.interactive.onClick = (e) -> {
         var indexOf: Int = this.widgets.indexOf(ow, null);
         this.select(indexOf, false);
         this.onValidate();
         return;
     };
-        ow.interactive.onMove = (this_) -> {
+        ow.interactive.onMove = (e) -> {
         var indexOf: Int;
         if (!this.cd.fastCheck.exists(285212672)) {
             var curWidgetId: Int = this.curWidgetId;
@@ -1205,13 +1205,13 @@ class OptionsBase extends Process {
         fName.set_minWidth(fName.set_maxWidth(Std.int(wMax * 0.25)));
         var text: Text = Assets.makeText(str, null, true, fName);
         var subs: Array<{ var f: h2d.Flow; var icon: ControlIcon; }> = ([] : Array<{ var f: h2d.Flow; var icon: ControlIcon; }>);
-        var createSub = function(key:Null<Int>):Void {
+        var createSub = function(num:Null<Int>):Void {
             var sf: h2d.Flow = new h2d.Flow(ow);
             sf.set_minWidth(sf.set_maxWidth(Std.int(wMax * 0.25)));
             sf.set_minHeight(ow.get_outerHeight());
             sf.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
             var icon: ControlIcon = new ControlIcon(cast 0, cast 0, sf);
-            icon.setKey(tool.MainKey.MK_Keyboard(key));
+            icon.setKey(tool.MainKey.MK_Keyboard(num));
             var sub: { var f: h2d.Flow; var icon: ControlIcon; } = { f: sf, icon: icon };
             subs.push(sub);
             sf.set_enableInteractive(true);
@@ -1364,10 +1364,10 @@ class OptionsBase extends Process {
                     this.updateSelectionPos(false, null);
                 }
             } else {
-                for (kCode1 in OptionsBase.KEYS) {
-                    if (hxd.Key.isPressed(kCode1)) {
-                        if (kCode1 != 27) {
-                            var kCode: Null<Int> = kCode1;
+                for (kCode in OptionsBase.KEYS) {
+                    if (hxd.Key.isPressed(kCode)) {
+                        if (kCode != 27) {
+                            var kCode: Null<Int> = kCode;
                             if (kCode == 8 || kCode == 46) {
                                 kCode = null;
                             }
@@ -1401,12 +1401,12 @@ class OptionsBase extends Process {
         var d: Float = 0.0;
         var buttonOff: String = "" + button + "Off";
         var buttonOn: String = "" + button + "On";
-        var optionWidget: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
-        optionWidget.isSlider = true;
-        optionWidget.isInScroller = parentFlow != null;
-        optionWidget.set_paddingLeft(optionWidget.paddingLeft + paddingLeft);
-        this.widgets.push(optionWidget);
-        var subFlow: h2d.Flow = new h2d.Flow(optionWidget);
+        var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
+        ow.isSlider = true;
+        ow.isInScroller = parentFlow != null;
+        ow.set_paddingLeft(ow.paddingLeft + paddingLeft);
+        this.widgets.push(ow);
+        var subFlow: h2d.Flow = new h2d.Flow(ow);
         subFlow.set_isVertical(true);
         subFlow.set_verticalSpacing(Std.int(this.get_pixelScale() * 10.0));
         var text: Text = Assets.makeText(str, null, true, subFlow);
@@ -1449,7 +1449,7 @@ class OptionsBase extends Process {
         slider.scaleX = pixelScale;
         slider.scaleY = pixelScale;
         subFlow.getProperties(slider).set_isAbsolute(true);
-        optionWidget.reflow();
+        ow.reflow();
         var updatePos: (Void -> Void) = () -> {
         v = v < minValue ? minValue : (v > maxValue ? maxValue : v);
         v = Math.round(v / step) * step;
@@ -1472,7 +1472,7 @@ class OptionsBase extends Process {
         Main.ME.options.applyVolumes();
         return;
     };
-        optionWidget.onUpdate = () -> {
+        ow.onUpdate = () -> {
         var n4: Int;
         var flag: Bool;
         var pixelScale: Int;
@@ -1552,7 +1552,7 @@ class OptionsBase extends Process {
         }
         @:privateAccess {
             var l: SpriteLib = null;
-            var g: String = this.widgets[this.curWidgetId] != optionWidget ? buttonOff : buttonOn;
+            var g: String = this.widgets[this.curWidgetId] != ow ? buttonOff : buttonOn;
             var frame: Int = 0;
             if (l != null) {
                 if (l.pages == null || l.pages.length == 0) {
@@ -1612,27 +1612,27 @@ class OptionsBase extends Process {
         return;
     };
         var mouseIsDown: Bool = false;
-        optionWidget.interactive.propagateEvents = true;
-        optionWidget.interactive.onMove = function(rtLiftedArg: hxd.Event): Void {
+        ow.interactive.propagateEvents = true;
+        ow.interactive.onMove = function(e: hxd.Event): Void {
             var curWidgetId: Int = this.curWidgetId;
-            if (curWidgetId != this.widgets.indexOf(optionWidget, null)) {
-                var indexOf: Int = this.widgets.indexOf(optionWidget, null);
+            if (curWidgetId != this.widgets.indexOf(ow, null)) {
+                var indexOf: Int = this.widgets.indexOf(ow, null);
                 this.select(indexOf, false);
             }
             var mouseIsDown2: Bool = mouseIsDown;
             if (mouseIsDown2) {
-                var lerpVal: Float = (rtLiftedArg.relX - paddingLeft) / (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2);
+                var lerpVal: Float = (e.relX - paddingLeft) / (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2);
                 v = minValue + (maxValue - minValue) * lerpVal;
                 updatePos();
             }
         };
-        optionWidget.interactive.onPush = function(rtLiftedArg: hxd.Event): Void {
-            var lerpVal: Float = (rtLiftedArg.relX - paddingLeft) / (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2);
+        ow.interactive.onPush = function(e: hxd.Event): Void {
+            var lerpVal: Float = (e.relX - paddingLeft) / (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2);
             v = minValue + (maxValue - minValue) * lerpVal;
             updatePos();
             mouseIsDown = true;
         };
-        optionWidget.interactive.onRelease = optionWidget.interactive.onOut = function(e: hxd.Event): Void { mouseIsDown = false; };
+        ow.interactive.onRelease = ow.interactive.onOut = function(e: hxd.Event): Void { mouseIsDown = false; };
         var x: Float = box.x + (box.wid + Std.int(box.padH * box.get_pixelScale()) * 2) * ((v - minValue) / (maxValue - minValue));
         var y: Float = box.y + (box.hei + Std.int(box.padV * box.get_pixelScale()) * 2 >> 1);
         slider.x = x;
@@ -1644,7 +1644,7 @@ class OptionsBase extends Process {
                 text.set_text(txtStr + "    " + v);
             }
         }
-        return optionWidget;
+        return ow;
     }
 
     public function createHSVWidgetSliders(defaultValue: Int, onUpdate: ((Int) -> Void), text: Text, flow: h2d.Flow): Void {
@@ -1747,16 +1747,16 @@ class OptionsBase extends Process {
         return;
     };
         var SLIDERS_OFFSET_X: Int = Std.int(this.get_pixelScale() * 40.0);
-        var hueSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(Lang.t.get("U29_COLOR_HUE",null), function(h2: Float): Void {
-            colorHSV.h = h2;
+        var hueSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(Lang.t.get("U29_COLOR_HUE",null), function(v: Float): Void {
+            colorHSV.h = v;
             onSliderUpdate();
         }, colorHSV.h, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
-        var satSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(Lang.t.get("U29_COLOR_SAT",null), function(h2: Float): Void {
-            colorHSV.s = h2;
+        var satSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(Lang.t.get("U29_COLOR_SAT",null), function(v: Float): Void {
+            colorHSV.s = v;
             onSliderUpdate();
         }, colorHSV.s, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
-        var valSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(Lang.t.get("U29_COLOR_VAL",null), function(h2: Float): Void {
-            colorHSV.l = h2;
+        var valSlider: Pkg_ui_OptionsBase_OptionWidget = this.addSliderWidget(Lang.t.get("U29_COLOR_VAL",null), function(v: Float): Void {
+            colorHSV.l = v;
             onSliderUpdate();
         }, colorHSV.l, step, flow, false, "sliderLine", SLIDERS_OFFSET_X);
         var hSg: h2d.ScaleGrid = hueSlider.find((o) -> Std.downcast(o, h2d.ScaleGrid));
@@ -1816,7 +1816,7 @@ class OptionsBase extends Process {
     };
         ow.interactive.propagateEvents = true;
         ow.interactive.onClick = (e) -> this.onValidate();
-        ow.interactive.onMove = (this_) -> {
+        ow.interactive.onMove = (e) -> {
         var indexOf: Int;
         if (!this.cd.fastCheck.exists(285212672)) {
             var curWidgetId: Int = this.curWidgetId;
@@ -1832,12 +1832,12 @@ class OptionsBase extends Process {
 
     public function addListWidget(mainStr: String, subStr: String, onUpdate: ((Int) -> Void), curEntry: Int, entryCount: Int, texts: Array<String>, offsetX: Int = 0, parentFlow: h2d.Flow): Pkg_ui_OptionsBase_OptionWidget {
         var i: Int = curEntry;
-        var optionWidget: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
-        optionWidget.isList = true;
-        optionWidget.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
-        optionWidget.isInScroller = parentFlow != null;
-        optionWidget.selectionIsMiddle = true;
-        var flowName: h2d.Flow = new h2d.Flow(optionWidget);
+        var ow: Pkg_ui_OptionsBase_OptionWidget = new Pkg_ui_OptionsBase_OptionWidget(this, (parentFlow == null ? this.mainFlow : parentFlow));
+        ow.isList = true;
+        ow.set_verticalAlign(h2d.Flow.FlowAlign.Middle);
+        ow.isInScroller = parentFlow != null;
+        ow.selectionIsMiddle = true;
+        var flowName: h2d.Flow = new h2d.Flow(ow);
         flowName.set_isVertical(true);
         flowName.set_verticalSpacing(Std.int(this.get_pixelScale() * 5.0));
         var mt: Text = Assets.makeText(mainStr, null, true, flowName);
@@ -1882,7 +1882,7 @@ class OptionsBase extends Process {
             st.maxWidthWanted = rpMaxst;
             st.onResize();
         }
-        var flowState: h2d.Flow = new h2d.Flow(optionWidget);
+        var flowState: h2d.Flow = new h2d.Flow(ow);
         var centerFactorX: Null<Float> = 1.0;
         var centerFactorY: Null<Float> = 0.5;
         var zzSmooth8: Null<Bool> = null;
@@ -1947,10 +1947,10 @@ class OptionsBase extends Process {
         arrowR.scaleY = pixelScale2;
         if (offsetX != 0) {
             var paddingLeft: Int = Std.int(this.get_pixelScale() * offsetX);
-            optionWidget.getProperties(flowName).paddingLeft = paddingLeft;
+            ow.getProperties(flowName).paddingLeft = paddingLeft;
         }
         var center: (Void -> Void) = () -> {
-        optionWidget.reflow();
+        ow.reflow();
         var rpGuiKey9 = "op_listArrowSpacing";
         var v02: Null<Float> = (cast Data.gui.byId.get(rpGuiKey9) : { @:optional var biome: String; @:optional var color: Null<Int>; @:optional var comment: String; @:optional var id: String; @:optional var v0: Null<Float>; }).v0;
         if (v02 == null) {
@@ -1970,7 +1970,7 @@ class OptionsBase extends Process {
         var value2: Float = flowState.get_innerWidth() / 2.0;
         var padding: Int = Std.int(distToTextCenter - innerWidth - value2);
         flowState.set_paddingLeft(padding);
-        optionWidget.reflow();
+        ow.reflow();
         return;
     };
         center();
@@ -1981,7 +1981,7 @@ class OptionsBase extends Process {
         Main.ME.options.apply();
         return;
     };
-        var nextEntry: ((Bool) -> Void) = function(rtLiftedArg: Bool): Void {
+        var nextEntry: ((Bool) -> Void) = function(decrease: Bool): Void {
             var cd2: Cooldown = this.cd;
             var value3: Float = 0.2 * this.cd.baseFps;
             var flag: Bool;
@@ -1994,7 +1994,7 @@ class OptionsBase extends Process {
             if (flag) {
                 return;
             }
-            if (rtLiftedArg) {
+            if (decrease) {
                 i--;
                 if (i < 0) {
                     i = entryCount - 1;
@@ -2007,7 +2007,7 @@ class OptionsBase extends Process {
             }
             updateEntry();
         };
-        optionWidget.onUpdate = () -> {
+        ow.onUpdate = () -> {
         var flag2: Bool;
         var arrowRPivot: Bool;
         var libDefaultCenterY: Float;
@@ -2046,7 +2046,7 @@ class OptionsBase extends Process {
         }
         {
             var rpLib: libs.heaps.slib.SpriteLib = null;
-            var groupName: String = (this.widgets[this.curWidgetId] != optionWidget ? "listArrowLOff" : "listArrowLOn");
+            var groupName: String = (this.widgets[this.curWidgetId] != ow ? "listArrowLOff" : "listArrowLOn");
             var rpFrame = 0;
             if (rpLib != null) {
                 if (rpLib.pages == null || rpLib.pages.length == 0) {
@@ -2105,7 +2105,7 @@ class OptionsBase extends Process {
         }
         {
             var rpLib: libs.heaps.slib.SpriteLib = null;
-            var groupName6: String = (this.widgets[this.curWidgetId] != optionWidget ? "listArrowROff" : "listArrowROn");
+            var groupName6: String = (this.widgets[this.curWidgetId] != ow ? "listArrowROff" : "listArrowROn");
             var rpFrame = 0;
             if (rpLib != null) {
                 if (rpLib.pages == null || rpLib.pages.length == 0) {
@@ -2164,12 +2164,12 @@ class OptionsBase extends Process {
         }
         return;
     };
-        optionWidget.interactive.propagateEvents = true;
-        optionWidget.interactive.onPush = function(rtLiftedArg: hxd.Event): Void {
+        ow.interactive.propagateEvents = true;
+        ow.interactive.onPush = function(decrease: hxd.Event): Void {
             if (this.cd.fastCheck.exists(285212672)) {
                 return;
             }
-            var mouseX: Float = rtLiftedArg.relX;
+            var mouseX: Float = decrease.relX;
             var flowStateRelX: Float = flowState.x - flowName.x;
             var centerX: Float = flowStateRelX + flowState.calculatedWidth / 2.0;
             if (centerX < mouseX) {
@@ -2179,20 +2179,20 @@ class OptionsBase extends Process {
             }
             updateEntry();
         };
-        optionWidget.interactive.onMove = (this_) -> {
+        ow.interactive.onMove = (e) -> {
         if (!this.cd.fastCheck.exists(285212672)) {
             var curWidgetId: Int = this.curWidgetId;
-            if (curWidgetId != this.widgets.indexOf(optionWidget, null)) {
-                var indexOf: Int = this.widgets.indexOf(optionWidget, null);
+            if (curWidgetId != this.widgets.indexOf(ow, null)) {
+                var indexOf: Int = this.widgets.indexOf(ow, null);
                 this.select(indexOf, false);
             }
         }
         return;
     };
-        optionWidget.getGlobalX = () -> this.selection.parent.globalToLocal(stateText.localToGlobal(null)).x + flowState.getProperties(stateText).calculatedWidth / 2.0;
-        optionWidget.getGlobalY = () -> this.selection.parent.globalToLocal(flowState.localToGlobal(null)).y + flowState.get_innerHeight() * 0.5 + Std.int(this.get_pixelScale());
-        this.widgets.push(optionWidget);
-        return optionWidget;
+        ow.getGlobalX = () -> this.selection.parent.globalToLocal(stateText.localToGlobal(null)).x + flowState.getProperties(stateText).calculatedWidth / 2.0;
+        ow.getGlobalY = () -> this.selection.parent.globalToLocal(flowState.localToGlobal(null)).y + flowState.get_innerHeight() * 0.5 + Std.int(this.get_pixelScale());
+        this.widgets.push(ow);
+        return ow;
     }
 
     public function onValidate(): Void {

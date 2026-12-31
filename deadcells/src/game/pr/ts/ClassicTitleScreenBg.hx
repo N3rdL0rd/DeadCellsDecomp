@@ -364,16 +364,16 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
                 bg3.rawTile.dx = iPoint2.x;
                 bg3.rawTile.dy = iPoint2.y;
                 var y = bg3.rawTile.height * (0.75 + ((Math.random() * 0.15000000000000002) : Float));
-                for(_ in 0...(4+Std.random(5))) {
+                for(i in 0...(4+Std.random(5))) {
                     this.delayer.addS(null, this.addCrow.bind(1380379, x + Math.random() * 50.0, y + Math.random() * 100.0 * (Std.random(2) * 2 - 1), -1, 0.2, Math.random() * 0.1, false), Math.random()*0.3);
                 }
             } else {
                 var x = 256.0 + Math.random() * 294.0;
                 var y = 366.0 + Math.random() * 34.0;
-                var value = Std.random(2) * 2 - 1;
+                var dir = Std.random(2) * 2 - 1;
                 var vy: Float = 0.2 + Math.random() * 0.3;
-                for(_ in 0...(4+Std.random(5))) {
-                    this.delayer.addS(null, this.addCrow.bind(5446174, x + Math.random() * 50.0 * (Std.random(2) * 2 - 1), y + Math.random() * 30.0 * (Std.random(2) * 2 - 1), value, vy, 0.4, true), Math.random()*0.3);
+                for(i in 0...(4+Std.random(5))) {
+                    this.delayer.addS(null, this.addCrow.bind(5446174, x + Math.random() * 50.0 * (Std.random(2) * 2 - 1), y + Math.random() * 30.0 * (Std.random(2) * 2 - 1), dir, vy, 0.4, true), Math.random()*0.3);
                 }
             }
         }
@@ -398,27 +398,27 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         var reflection5: HSprite = this.reflection;
         reflection5.scaleY = -this.boat.scaleY * 0.7;
         this.reflection.alpha = 0.18;
-        var i1: Int = 0;
+        var i3: Int = 0;
         for (e in this.grass) {
-            var value2: Float = 6.28 * i1 / this.grass.length;
+            var off: Float = 6.28 * i3 / this.grass.length;
             var eE: HSprite = e.e;
             var eR: Float = e.r;
             var eDr: Float = e.dr;
-            var value3: Float = eR + eDr * ((Math.cos(value2 + this.ftime * 0.04)) : Float);
-            var expr158:Float = value3 + 0.1 * (Math.sin(value2 + this.ftime * 0.01));
+            var value3: Float = eR + eDr * ((Math.cos(off + this.ftime * 0.04)) : Float);
+            var expr158:Float = value3 + 0.1 * (Math.sin(off + this.ftime * 0.01));
             eE.rotation = expr158;
             var eE2: HSprite = e.e;
             var eS: Float = e.s;
-            var expr163:Float = eS * (1.0 + 0.03 * (Math.cos(i1 * 0.3 + value2 + this.ftime * 0.1)));
+            var expr163:Float = eS * (1.0 + 0.03 * (Math.cos(i3 * 0.3 + off + this.ftime * 0.1)));
             eE2.scaleX = expr163;
             var eE3: HSprite = e.e;
             var eS2: Float = e.s;
             var eS2_2: Float = (eS2 < 0.0 ? -eS2 : eS2);
-            var expr169:Float = eS2_2 * (1.0 + 0.015 * (Math.sin(i1 * 0.3 + value2 + this.ftime * 0.12)));
+            var expr169:Float = eS2_2 * (1.0 + 0.015 * (Math.sin(i3 * 0.3 + off + this.ftime * 0.12)));
             eE3.scaleY = expr169;
             var eE4: HSprite = e.e;
             var eOx: Float = e.ox;
-            var expr174:Float = eOx + 0.66 * (Math.cos(value2 + this.ftime * 0.1 + i1 * 0.2));
+            var expr174:Float = eOx + 0.66 * (Math.cos(off + this.ftime * 0.1 + i3 * 0.2));
             eE4.x = expr174;
             var eE5: HSprite = e.e;
             var bg4: HSprite = this.bg;
@@ -464,7 +464,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             var rawTile3: h2d.Tile = bg4.rawTile;
             rawTile3.dy = iPoint3.y;
             eE5.y = bg4.rawTile.height + e.oy;
-            i1++;
+            i3++;
         }
         var i = 0;
         for (b in this.birds) {
@@ -481,24 +481,24 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         }
         var i2: Int = 0;
         for (l in this.leaves) {
-            var value6: Float = ((i2 * 2 + 0.5 + 0.5 * Math.cos(this.ftime * 0.02)) : Float) + Math.random() * 0.2;
+            var off: Float = ((i2 * 2 + 0.5 + 0.5 * Math.cos(this.ftime * 0.02)) : Float) + Math.random() * 0.2;
             l.e.alpha = 0.8;
             var lE: HSprite = l.e;
             var lX: Float = l.x;
-            var expr247:Float = lX + 0.5 * (Math.cos(value6 + this.ftime * 0.052));
+            var expr247:Float = lX + 0.5 * (Math.cos(off + this.ftime * 0.052));
             lE.x = expr247;
             var lE2: HSprite = l.e;
             var lY: Float = l.y;
-            var expr252:Float = lY + 0.3 * (Math.sin(value6 + this.ftime * 0.041));
+            var expr252:Float = lY + 0.3 * (Math.sin(off + this.ftime * 0.041));
             lE2.y = expr252;
             var lE3: HSprite = l.e;
-            var expr256:Float = 0.015 * (Math.cos(value6 + this.ftime * 0.03));
+            var expr256:Float = 0.015 * (Math.cos(off + this.ftime * 0.03));
             lE3.rotation = expr256;
             var lE4: HSprite = l.e;
-            var expr260:Float = -(1.0 + 0.01 * (Math.cos(value6 + this.ftime * 0.065)));
+            var expr260:Float = -(1.0 + 0.01 * (Math.cos(off + this.ftime * 0.065)));
             lE4.scaleX = expr260;
             var lE5: HSprite = l.e;
-            var expr264:Float = 1.0 + 0.015 * (Math.sin(value6 + this.ftime * 0.052));
+            var expr264:Float = 1.0 + 0.015 * (Math.sin(off + this.ftime * 0.052));
             lE5.scaleY = expr264;
             i2++;
         }
@@ -565,7 +565,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         e.y = y;
         var dx: Float = dir * (5.0 + (Math.random() * 2.0)) * spd;
         var dy: Float = -(dx < 0.0 ? -dx : dx) * vy * (0.9 + Math.random() * 0.20000000000000007) * spd;
-        super.createChildProcess(function(e_p: Process): Void {
+        super.createChildProcess(function(p: Process): Void {
         var iPoint: h2d.col.IPoint;
         var flag: Bool;
         var sprite: HSprite = e;
@@ -626,7 +626,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             flag = true;
         }
         if (flag) {
-            e_p.destroyed = true;
+            p.destroyed = true;
         }
         }, function(p: Process) {
         if (e != null && e.parent != null) {
@@ -670,9 +670,9 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
         i = 0;
         while (i < 9) {
             i++;
-            var value3: Float = (Std.random(2) == 0 ? Math.random() * 0.6 : 0.8 + Math.random() * 0.19999999999999996);
+            var xr: Float = (Std.random(2) == 0 ? Math.random() * 0.6 : 0.8 + Math.random() * 0.19999999999999996);
             z = Math.random();
-            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), value3 * 800.0, 431.0 + (1.0 - z) * 66.0, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
+            p = this.pool.alloc(this.fxSbNormal, new tool.FxTileCache.FxTile(null, Assets.fx.getTileRandom("fxFlatWave", (null : ((Int) -> Int)), null)), xr * 800.0, 431.0 + (1.0 - z) * 66.0, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
             var pT2: h2d.Tile = p.t;
             var width3: Int = pT2.width;
             pT2.dx = -Std.int(0.8 * pT2.width);
@@ -682,7 +682,7 @@ class ClassicTitleScreenBg extends pr.TitleScreenBgBase {
             p.animYr = 1.0;
             p.colorize(16239982);
             var value4: Float = (0.7 + Math.random() * 0.20000000000000007) * (1.0 - z * 0.75);
-            var value5: Float = value4 * Math.sin(3.14 * value3);
+            var value5: Float = value4 * Math.sin(3.14 * xr);
             p.setFadeS(value5, 0.5 + Math.random() * 0.19999999999999996, 0.4 + Math.random() * 0.29999999999999993);
             p.dx = (-2.0 + Math.random() * 2.5) * (1.0 - z);
             var dy2: Float = (1.0 - z) * (0.2 + Math.random() * 0.14999999999999997);

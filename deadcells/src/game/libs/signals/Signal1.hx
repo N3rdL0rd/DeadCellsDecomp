@@ -11,12 +11,12 @@ class Signal1 extends BaseSignal {
         this.defaultCallbackProps = 1;
     }
 
-    public function dispatch<T>(value: T): Void {
+    public function dispatch<T>(value1: T): Void {
         if (this.requiresSort) {
             this.callbacks.sort(this.sortCallbacks);
             this.requiresSort = false;
         }
-        this.value = value;
+        this.value = value1;
         var n: Int = 0;
         while (n < this.callbacks.length) {
             var callback: CrashlinkStructs.Rec149 = this.callbacks[n];

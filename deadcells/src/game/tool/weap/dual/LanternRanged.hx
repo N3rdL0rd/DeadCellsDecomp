@@ -54,10 +54,10 @@ class LanternRanged extends tool.weap.BaseBow {
         }
     };
         }
-        var i1: Int = 0;
+        var i2: Int = 0;
         var itemAmmo: Int = this.item.ammo;
-        while (i1 < itemAmmo) {
-            i1++;
+        while (i2 < itemAmmo) {
+            i2++;
             this.createSoulFrom(this.owner);
         }
     }
@@ -546,8 +546,8 @@ class LanternRanged extends tool.weap.BaseBow {
         th.front(cast 3);
         var e: Entity;
         var e: Entity;
-        for (e_it in targeted) {
-            e = e_it;
+        for (e2 in targeted) {
+            e = e2;
             th.same(e, cast -2);
         }
         th.is(en.Mob, cast 5);

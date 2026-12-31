@@ -51,14 +51,14 @@ class Pet extends Entity {
         this.isAlwaysUpdated = true;
         super.bump(0.0, -0.15, null);
         this.petIdx = 0;
-        var i1: Int = 0;
+        var i2: Int = 0;
         var e: en.Pet = null;
-        for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 48197) : Array<en.Pet>)) {
-            e = e_it;
+        for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 48197) : Array<en.Pet>)) {
+            e = e2;
             if (e.life > 0 && !e.destroyed) {
                 var i1_2: Int;
-                i1_2 = i1;
-                i1++;
+                i1_2 = i2;
+                i2++;
                 e.petIdx = i1_2;
             }
         }

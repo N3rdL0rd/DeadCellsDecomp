@@ -13,8 +13,8 @@ class Swamp extends level.LevelStruct {
     public var exitTreeId: Int;
     public var branchCrosses: haxe.ds.IntMap<Array<Dynamic>>;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -243,8 +243,8 @@ class Swamp extends level.LevelStruct {
         }
         var branches: Array<RoomNode> = roomNodes;
         var room: RoomNode = null;
-        for (room_it in branches) {
-            room = room_it;
+        for (room2 in branches) {
+            room = room2;
             var tp: RoomNode;
             tp = super.createNode("Teleport", null, null, null);
             var addAfter: ((RoomNode, String) -> RoomNode) = (room.rType == "Combat" ? tp.addAfter : tp.addBefore);

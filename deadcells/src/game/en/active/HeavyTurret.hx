@@ -360,7 +360,7 @@ class HeavyTurret extends en.active.Turret {
         bSpr2.scaleY *= 1.5;
         b.maxDist = this.rangeCase * 1.3 * 24.0;
         b.tail = en.BulletTail.Line(11952445, 0.5, null);
-        b.onBulletHit = (this_, e) -> {
+        b.onBulletHit = (e2, e) -> {
         var itemData3: Rows.ItemRow2;
         if (this.destroyed) {
             return;
@@ -405,8 +405,8 @@ class HeavyTurret extends en.active.Turret {
             }
             itemData3 = (cast item3._itemData);
         }
-        this_.setAffectS(8, cast(itemData3.props.duration, Float) * this_.getDiminishingFactor(13, 1, 3, null));
-        this_.bump(b.dir * 0.3 * this_.getDiminishingFactor(63, 10, 30, null), 0.0, null);
+        e2.setAffectS(8, cast(itemData3.props.duration, Float) * e2.getDiminishingFactor(13, 1, 3, null));
+        e2.bump(b.dir * 0.3 * e2.getDiminishingFactor(63, 10, 30, null), 0.0, null);
         return;
     };
         this._level.fx.playAnimOld("shot", this.get_shootX(), this.get_shootY(), sdir, null, null, null);

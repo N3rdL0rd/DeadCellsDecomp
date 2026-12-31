@@ -68,7 +68,7 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
         this.tw.destroy();
     }
 
-    public override function dynOnFxFrame(s: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
+    public override function dynOnFxFrame(cinf2: tool.Weapon.WeaponSkill, cinf: Rows.StrikeRow): Void {
         var currentFxScroller: LightedLayers = this.currentFxScroller;
         if (currentFxScroller != this.owner._level.scroller) {
             this.currentFxScroller = this.owner._level.scroller;
@@ -374,15 +374,15 @@ class RhythmicBlade extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (!super.canHit(e1, this.getRealCurArea())) {
+            var e2: Entity;
+            e2 = e.next();
+            if (!super.canHit(e2, this.getRealCurArea())) {
                 continue;
             }
             anyHit = true;
-            this.hitFromWeapon(e1);
-            if (!Std.is(e1, en.inter.ExplosiveBarrel)) {
-                e1.cancelVelocities();
+            this.hitFromWeapon(e2);
+            if (!Std.is(e2, en.inter.ExplosiveBarrel)) {
+                e2.cancelVelocities();
             }
         }
         this.prevSkillInf = super.get_curSkillInf();

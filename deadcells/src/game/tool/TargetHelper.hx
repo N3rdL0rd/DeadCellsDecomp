@@ -307,7 +307,7 @@ class TargetHelper {
         }
     }
 
-    public function filterByDistance(maxDistCase: Float, pow_: Null<Float> = 1.0, origin: Entity): Void {
+    public function filterByDistance(maxDistCase: Float, pow: Null<Float> = 1.0, origin: Entity): Void {
         var d: Float;
         for (t in this.currents) {
             if (!t.out) {
@@ -327,7 +327,7 @@ class TargetHelper {
                 if (maxDistCase * maxDistCase >= d) {
                     var value3: Float;
                     value3 = d / (maxDistCase * maxDistCase);
-                    t.score += cast(pow_, Float) * (1.0 - (value3 > 1.0 ? 1.0 : value3));
+                    t.score += cast(pow, Float) * (1.0 - (value3 > 1.0 ? 1.0 : value3));
                 } else {
                     t.out = true;
                 }
@@ -335,7 +335,7 @@ class TargetHelper {
         }
     }
 
-    public function filterByGrenadeDistance(maxDistCase: Float, pow_: Null<Float> = 1.0): Void {
+    public function filterByGrenadeDistance(maxDistCase: Float, pow: Null<Float> = 1.0): Void {
         var d: Float;
         var max: Float;
         for (t in this.currents) {
@@ -357,7 +357,7 @@ class TargetHelper {
                 if (max * max >= d) {
                     var value3: Float;
                     value3 = d / (max * max);
-                    t.score += cast(pow_, Float) * (1.0 - (value3 > 1.0 ? 1.0 : value3));
+                    t.score += cast(pow, Float) * (1.0 - (value3 > 1.0 ? 1.0 : value3));
                 } else {
                     t.out = true;
                 }
@@ -400,7 +400,7 @@ class TargetHelper {
         }
     }
 
-    public function flyingMob(pow_: Float): Void {
+    public function flyingMob(pow: Float): Void {
         for (t in this.currents) {
             if (!t.out && Std.is(t.e, en.Mob)) {
                 var tE: en.Mob = (cast t.e : en.Mob);
@@ -408,13 +408,13 @@ class TargetHelper {
                     tE._infos = Data.mob.byId.get(tE.type);
                 }
                 if (tE._infos.genTags & (cast 1 : Int) << 1 != 0) {
-                    t.score += pow_;
+                    t.score += pow;
                 }
             }
         }
     }
 
-    public function importantMob(pow_: Float): Void {
+    public function importantMob(pow: Float): Void {
         for (t in this.currents) {
             if (!t.out && Std.is(t.e, en.Mob)) {
                 var flag: Bool;
@@ -429,13 +429,13 @@ class TargetHelper {
                     flag = true;
                 }
                 if (flag) {
-                    t.score += pow_;
+                    t.score += pow;
                 }
             }
         }
     }
 
-    public function closestTo(e: Entity, maxDistCase: Float, pow_: Null<Float> = 1.0): Void {
+    public function closestTo(e: Entity, maxDistCase: Float, pow: Null<Float> = 1.0): Void {
         var d: Float;
         for (t in this.currents) {
             if (!t.out) {
@@ -453,7 +453,7 @@ class TargetHelper {
                 if (maxDistCase * maxDistCase >= d) {
                     var value3: Float;
                     value3 = d / (maxDistCase * maxDistCase);
-                    t.score += cast(pow_, Float) * (1.0 - (value3 > 1.0 ? 1.0 : value3));
+                    t.score += cast(pow, Float) * (1.0 - (value3 > 1.0 ? 1.0 : value3));
                 } else {
                     t.score = 0.0;
                 }
@@ -477,47 +477,47 @@ class TargetHelper {
         }
     }
 
-    public function is(c: Class<Dynamic>, pow_: Null<Float> = 1.0): Void {
+    public function is(c: Class<Dynamic>, pow: Null<Float> = 1.0): Void {
         for (t in this.currents) {
             if (!t.out && Std.is(t.e, c)) {
-                t.score += cast(pow_, Float);
+                t.score += cast(pow, Float);
             }
         }
     }
 
-    public function weaks(pow_: Null<Float> = 1.0): Void {
+    public function weaks(pow: Null<Float> = 1.0): Void {
         for (t in this.currents) {
             if (!t.out) {
                 var tScore: Float;
                 tScore = t.score;
-                var value: Null<Float> = (t.e.maxLife <= 50 ? pow_ : cast 0);
+                var value: Null<Float> = (t.e.maxLife <= 50 ? pow : cast 0);
                 t.score = tScore + cast(value, Float);
             }
         }
     }
 
-    public function wounded(pow_: Null<Float> = 1.0): Void {
+    public function wounded(pow: Null<Float> = 1.0): Void {
         for (t in this.currents) {
             if (!t.out) {
                 var value: Float;
                 value = t.e.life / t.e.maxLife;
-                t.score += cast(pow_, Float) * (1.0 - (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value)));
+                t.score += cast(pow, Float) * (1.0 - (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value)));
             }
         }
     }
 
-    public function same(e: Entity, pow_: Null<Float> = 1.0): Void {
+    public function same(e: Entity, pow: Null<Float> = 1.0): Void {
         for (t in this.currents) {
             if (!t.out) {
                 var tScore: Float;
                 tScore = t.score;
-                var value: Null<Float> = (e == t.e ? pow_ : cast 0);
+                var value: Null<Float> = (e == t.e ? pow : cast 0);
                 t.score = tScore + cast(value, Float);
             }
         }
     }
 
-    public function canBeElite(pow_: Null<Float> = 1.0): Void {
+    public function canBeElite(pow: Null<Float> = 1.0): Void {
         for (t in this.currents) {
             var tE: en.Mob;
             var canBeElite2: Bool;
@@ -531,7 +531,7 @@ class TargetHelper {
                 canBeElite2 = false;
             }
             if (canBeElite2) {
-                t.score += cast(pow_, Float);
+                t.score += cast(pow, Float);
             }
         }
     }
@@ -1447,7 +1447,7 @@ class TargetHelper {
         }
     }
 
-    public function filterAng(ang: Float, idealMaxAngDist: Float, maxAngDist: Float, pow_: Null<Float> = 1.0): Void {
+    public function filterAng(ang: Float, idealMaxAngDist: Float, maxAngDist: Float, pow: Null<Float> = 1.0): Void {
         for (t in this.currents) {
             var owner: Entity = this.owner;
             var tE: Entity = t.e;
@@ -1482,7 +1482,7 @@ class TargetHelper {
                 t.out = true;
             } else {
                 if (idealMaxAngDist >= d) {
-                    t.score += cast(pow_, Float) * (1.0 - d / idealMaxAngDist);
+                    t.score += cast(pow, Float) * (1.0 - d / idealMaxAngDist);
                 }
             }
         }
@@ -1522,7 +1522,7 @@ class TargetHelper {
         }
     }
 
-    public function front(pow_: Null<Float> = 1.0): Void {
+    public function front(pow: Null<Float> = 1.0): Void {
         for (t in this.currents) {
             if (!t.out) {
                 var flag: Bool;
@@ -1550,16 +1550,16 @@ class TargetHelper {
                     flag2 = true;
                 }
                 if (flag2) {
-                    t.score += cast(pow_, Float);
+                    t.score += cast(pow, Float);
                 }
             }
         }
     }
 
-    public function breakables(pow_: Float): Void {
+    public function breakables(pow: Float): Void {
         for (t in this.currents) {
             if (!t.out && Std.is(t.e, en.inter.BreakableProp)) {
-                t.score += pow_;
+                t.score += pow;
             }
         }
     }

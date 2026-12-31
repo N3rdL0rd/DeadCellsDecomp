@@ -10,8 +10,8 @@ class Distillery extends level.LevelStruct {
     public var hub: RoomNode;
     public var branches: Array<String>;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -38,8 +38,8 @@ class Distillery extends level.LevelStruct {
         }
         var n: RoomNode = this.createBranch(super.createNode("Treasure", null, null, null), true);
         super.createNode("WallJumpGate", null, null, null).addBefore(n, null);
-        var n1: RoomNode = this.createBranch(super.createNode("Treasure", null, null, null), true);
-        super.createNode("BreakableGroundGate", null, null, null).addBefore(n1, null);
+        var n2: RoomNode = this.createBranch(super.createNode("Treasure", null, null, null), true);
+        super.createNode("BreakableGroundGate", null, null, null).addBefore(n2, null);
         var lock: RoomNode = super.createNode("Combat", null, 81, null).setConstraint(LinkConstraint.HorizontalOnly);
         lock.set_parent(this.hub);
         var createNode4: RoomNode = super.createNode("Combat", null, 84, null);

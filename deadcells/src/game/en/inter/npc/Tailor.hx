@@ -118,18 +118,18 @@ class Tailor extends en.inter.Npc {
             var user: User;
             if(this.progress == 1 && (
             this._level==null?null:this._level.game.user).countUnlockedSkin()>15){
-                var gc1: GameCinematic = new GameCinematic();
-                gc1.cm.__beginNewQueue();
-                gc1.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                gc1.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc1.cm.__add(() -> this.say(Lang.t.get("U34_UNLOCK_SCISSOR_CINE_1",null), null, null, null), 0, null);
-                gc1.cm.__add(function() {}, 0, "");
-                gc1.cm.__add(() -> this.say(Lang.t.get("U34_UNLOCK_SCISSOR_CINE_2",null), null, null, null), 0, null);
-                gc1.cm.__add(function() {}, 0, "");
-                gc1.cm.__add(() -> this.closeAllSays(), 0, null);
-                gc1.cm.__add(() -> this.onComplete(), 0, null);
-                gc1.cm.__add(function() { gc1.destroyed = true; }, 0, null);
-                gc1.onSkip = this.onComplete;
+                var gc: GameCinematic = new GameCinematic();
+                gc.cm.__beginNewQueue();
+                gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
+                gc.cm.__add(() -> this.closeAllSays(), 0, null);
+                gc.cm.__add(() -> this.say(Lang.t.get("U34_UNLOCK_SCISSOR_CINE_1",null), null, null, null), 0, null);
+                gc.cm.__add(function() {}, 0, "");
+                gc.cm.__add(() -> this.say(Lang.t.get("U34_UNLOCK_SCISSOR_CINE_2",null), null, null, null), 0, null);
+                gc.cm.__add(function() {}, 0, "");
+                gc.cm.__add(() -> this.closeAllSays(), 0, null);
+                gc.cm.__add(() -> this.onComplete(), 0, null);
+                gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+                gc.onSkip = this.onComplete;
             } else {
                 if (this.progress == 2) {
                     if (this._level == null) {
@@ -138,31 +138,31 @@ class Tailor extends en.inter.Npc {
                         user = this._level.game.user;
                     }
                     if (user.countUnlockedSkin() > 50 && this.daughter != null) {
-                        var gc2=new GameCinematic();
-                        gc2.cm.__beginNewQueue();
-                        gc2.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
-                        gc2.cm.__add(function(): Void {
-                            gc2.heroWalkUntil(by, (this.cx - 3) * 24, 1, (null : Void -> Void));
+                        var gc=new GameCinematic();
+                        gc.cm.__beginNewQueue();
+                        gc.cm.__add(() -> this._level.viewport.track(this, null), 0, null);
+                        gc.cm.__add(function(): Void {
+                            gc.heroWalkUntil(by, (this.cx - 3) * 24, 1, (null : Void -> Void));
                         }, 0, null);
-                        gc2.cm.__add(function() {}, 0, "");
-                        gc2.cm.__add(function() {
+                        gc.cm.__add(function() {}, 0, "");
+                        gc.cm.__add(function() {
                             var direction=1;    var arg0Daughter: en.inter.npc.TailorDaughter = this.daughter;
                             if (arg0Daughter.onDirChange != null && arg0Daughter.dir != direction) {
                                 arg0Daughter.onDirChange(1);
                             }
                             @:bypassAccessor arg0Daughter.dir = 1;
                         }, 0, null);
-                        gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                        gc2.cm.__add(() -> this.daughter.say(Lang.t.get("U34_UNLOCK_COMB_CINE_1",null), null, null, null), 0, null);
-                        gc2.cm.__add(function() {}, 0, "");
-                        gc2.cm.__add(() -> this.daughter.say(Lang.t.get("U34_UNLOCK_COMB_CINE_2",null), null, null, null), 0, null);
-                        gc2.cm.__add(function() {}, 0, "");
-                        gc2.cm.__add(() -> this.daughter.say(Lang.t.get("U34_UNLOCK_COMB_CINE_3",null), null, null, null), 0, null);
-                        gc2.cm.__add(function() {}, 0, "");
-                        gc2.cm.__add(() -> this.closeAllSays(), 0, null);
-                        gc2.cm.__add(() -> this.onComplete(), 0, null);
-                        gc2.cm.__add(function() { gc2.destroyed = true; }, 0, null);
-                        gc2.onSkip = this.onComplete;
+                        gc.cm.__add(() -> this.closeAllSays(), 0, null);
+                        gc.cm.__add(() -> this.daughter.say(Lang.t.get("U34_UNLOCK_COMB_CINE_1",null), null, null, null), 0, null);
+                        gc.cm.__add(function() {}, 0, "");
+                        gc.cm.__add(() -> this.daughter.say(Lang.t.get("U34_UNLOCK_COMB_CINE_2",null), null, null, null), 0, null);
+                        gc.cm.__add(function() {}, 0, "");
+                        gc.cm.__add(() -> this.daughter.say(Lang.t.get("U34_UNLOCK_COMB_CINE_3",null), null, null, null), 0, null);
+                        gc.cm.__add(function() {}, 0, "");
+                        gc.cm.__add(() -> this.closeAllSays(), 0, null);
+                        gc.cm.__add(() -> this.onComplete(), 0, null);
+                        gc.cm.__add(function() { gc.destroyed = true; }, 0, null);
+                        gc.onSkip = this.onComplete;
                     }
                 }
             }

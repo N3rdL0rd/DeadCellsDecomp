@@ -69,9 +69,9 @@ class DeathCustomChain extends tool.Chain {
         this.segmentLength = Std.int(hSprite.rawTile.width + this.offsetX);
     }
 
-    public override function changeLevel(level_: pr.Level, layer: Null<Int>): Void {
-        super.changeLevel(level_, layer);
-        level_.scroller.under(this.chainSpriteBatch);
+    public override function changeLevel(level: pr.Level, layer: Null<Int>): Void {
+        super.changeLevel(level, layer);
+        level.scroller.under(this.chainSpriteBatch);
     }
 }
 

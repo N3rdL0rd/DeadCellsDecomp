@@ -41,8 +41,8 @@ class MagicBow extends tool.weap.BaseBow {
             }
             var bullet: en.bu.MagicBowArrow = new en.bu.MagicBowArrow(this.owner, atk, (this.owner.dir == 1 ? 0.0 : 3.14) - spreadStartAngle + cast(spreadAngle, Float) * i, cast(range, Float), cast(dist, Float), cast(homingAngle, Float), speed2);
             bullet.init();
-            var halfOffset: Float = (arrowsToShoot - 1.0) * cast(spreadPosOffset, Float) / 2.0;
-            bullet.shootFromWeapon(this, 0.0, (-halfOffset + cast(spreadPosOffset, Float) * i) * this.owner.dir);
+            var spreadStartPos: Float = (arrowsToShoot - 1.0) * cast(spreadPosOffset, Float) / 2.0;
+            bullet.shootFromWeapon(this, 0.0, (-spreadStartPos + cast(spreadPosOffset, Float) * i) * this.owner.dir);
             bullet.maxDist = (cast 11) * 24.0;
             var curSkillInf: Rows.StrikeRow = super.get_curSkillInf();
             var line: en.BulletTail = en.BulletTail.Line((cast(curSkillInf.glowColor, Int)), 0.3, null);
@@ -110,19 +110,19 @@ class MagicBow extends tool.weap.BaseBow {
             bullet.hitLightIntensity = 1.0 / arrowCount;
             var curSkillInf3: Rows.StrikeRow = super.get_curSkillInf();
             bullet.setGlowColor(cast(curSkillInf3.glowColor, Int), null, null, null);
-            bullet.beforeHit = (this_, entity) -> {
+            bullet.beforeHit = (entity2, atk) -> {
         var dmgPower2: Float;
         var value3: Float;
         var hitCount: Int = 0;
         for (id in this.hitEntityIds) {
-            if (id == this_.__uid) {
+            if (id == entity2.__uid) {
                 var propsCount: Int = cast(this.itemInf.props.count, Int);
                 if (propsCount >= hitCount) {
                     hitCount++;
                 }
             }
         }
-        var dmgPower: Dynamic = entity.baseDmg;
+        var dmgPower: Dynamic = atk.baseDmg;
         var dmgRng: libs.Rand = null;
         var dmgDet: Bool = false;
         var dmgPower2: Float;
@@ -179,12 +179,12 @@ class MagicBow extends tool.weap.BaseBow {
                     dmgPower2 = 0.0;
             }
         }
-        entity.overrideBaseDamage(dmgPower2 * Math.pow(cast(comboBuffMultiplier, Float), hitCount));
+        atk.overrideBaseDamage(dmgPower2 * Math.pow(cast(comboBuffMultiplier, Float), hitCount));
         return;
     };
-            var onBulletHit: ((Entity, tool.atk.AttackData) -> Void) = (this_, entity) -> {
-        this.hitEntityIds.push(this_.__uid);
-        if (entity != null && entity.hitResult == HitResult.Miss) {
+            var onBulletHit: ((Entity, tool.atk.AttackData) -> Void) = (entity2, atk) -> {
+        this.hitEntityIds.push(entity2.__uid);
+        if (atk != null && atk.hitResult == HitResult.Miss) {
             bullet.disableTracking();
         }
         return;

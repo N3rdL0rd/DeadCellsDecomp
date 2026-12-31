@@ -39,11 +39,11 @@ class MariaRoom extends LoreManager {
             }
             var activeItem: tool.InventItem = h.inventory.getActiveOn(0);
             if (activeItem != null) {
-                var e1: en.inter.ItemDrop;
-                e1 = new en.inter.ItemDrop(this.level, h.cx, h.cy, activeItem, false, false);
-                e1.init();
-                e1.dx = this.hero.dir * 0.2;
-                e1.dy = -0.2;
+                var e: en.inter.ItemDrop;
+                e = new en.inter.ItemDrop(this.level, h.cx, h.cy, activeItem, false, false);
+                e.init();
+                e.dx = this.hero.dir * 0.2;
+                e.dy = -0.2;
                 h.inventory.remove(activeItem);
             }
             var itemDrop: en.inter.ItemDrop = tool.utils.ItemUtils.dropAndUnlockItem(pr.Game.ME, "SpawnCat", e.cx, e.cy - 1);

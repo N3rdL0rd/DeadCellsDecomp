@@ -147,33 +147,33 @@ class Hooker extends en.Mob {
         this._level.fx.playEnmAnim("fxHookerExport/fxHookAtk", (this.cx + this.xr) * 24.0 + this.dir * 18, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 22.0, this.dir, 0.75, atk.getCastSpeed(), null);
         atk.playReleaseSfx(null, null);
     };
-        atk.dynOnTouchEntity = (this_) -> {
+        atk.dynOnTouchEntity = (e) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
-        tool.atk.AttackUtils.hit(a, this_);
+        tool.atk.AttackUtils.hit(a, e);
         if (a.isSuccess()) {
-            this_.setAffectS(8, 0.4);
-            this_.bump(this.dir * 0.85, -0.1, null);
+            e.setAffectS(8, 0.4);
+            e.bump(this.dir * 0.85, -0.1, null);
         }
         return;
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("kick");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addFrontCircle(inf1.radius, null, null);
-        atk1.dynOnChargeStart = () -> {
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("kick");
+        var atk3: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
+        atk3.addFrontCircle(inf3.radius, null, null);
+        atk3.dynOnChargeStart = () -> {
         this.spr.get_anim().play("kickLoad", null, null).loop(null);
-        atk1.playChargeSfx(null, null);
+        atk3.playChargeSfx(null, null);
         return;
     };
-        atk1.dynOnAttackAnim = function(): Void {
+        atk3.dynOnAttackAnim = function(): Void {
             this.spr.get_anim().play("kick", null, null);
         };
-        atk1.dynOnExecute = function(_arg): Void { atk1.playReleaseSfx(null, null); };
-        atk1.dynOnTouchEntity = (inf) -> {
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
+        atk3.dynOnExecute = function(_arg): Void { atk3.playReleaseSfx(null, null); };
+        atk3.dynOnTouchEntity = (inf) -> {
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
         tool.atk.AttackUtils.hit(a, inf);
         if (a.isSuccess()) {
-            inf.bump(this.dir * cast(inf1.props.bump, Float), -0.1, null);
-            inf.setAffectS(8, cast(inf1.props.duration, Float));
+            inf.bump(this.dir * cast(inf3.props.bump, Float), -0.1, null);
+            inf.setAffectS(8, cast(inf3.props.duration, Float));
             var oldSkill: OldSkill = this.getOldSkill("hook");
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
                 throw "Not a OldMobSkill: " + "hook";

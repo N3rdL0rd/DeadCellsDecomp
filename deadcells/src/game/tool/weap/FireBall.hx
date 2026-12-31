@@ -93,18 +93,18 @@ class FireBall extends tool.Cooldown.Weapon {
                 }
             }
         };
-        b.onBulletHit = (this_, e) -> {
+        b.onBulletHit = (e2, e) -> {
         if (e.isSuccess()) {
-            if (c >= 3 && this_.life > 0 && !this_.destroyed && this.item.hasAffix("FireVacuum")) {
-                this.owner._level.fx.fireballChargeNova(this_, 24.0);
-                this.owner.delayer.addS(null, () -> this.explode(c, (this_.cx + this_.xr) * 24.0, (this_.cy + this_.yr) * 24.0 - this_.hei * 0.5, this_, 10), 1.0);
+            if (c >= 3 && e2.life > 0 && !e2.destroyed && this.item.hasAffix("FireVacuum")) {
+                this.owner._level.fx.fireballChargeNova(e2, 24.0);
+                this.owner.delayer.addS(null, () -> this.explode(c, (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, e2, 10), 1.0);
             } else {
-                this.explode(c, (this_.cx + this_.xr) * 24.0, (this_.cy + this_.yr) * 24.0 - this_.hei * 0.5, this_, null);
+                this.explode(c, (e2.cx + e2.xr) * 24.0, (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5, e2, null);
             }
         }
         return;
     };
-        b.onBlock = (__lam0: Bool) -> {
+        b.onBlock = (byEnt: Bool) -> {
             this.explode(c, (b.lastStablePt.cx + 0.5) * 24.0, (b.lastStablePt.cy + 0.5) * 24.0, null, null);
         };
         var propsScale: Null<Float> = super.get_curSkillInf().props.scale;
@@ -148,15 +148,15 @@ class FireBall extends tool.Cooldown.Weapon {
             var cx: Int = Std.int(x / 24.0);
             var cy: Int = Std.int(y / 24.0);
             var overrideRadius2: Int = (overrideRadius != null ? cast(overrideRadius, Int) : Std.int(cast(cycleInf.props.range, Float)));
-            Bresenham.iterateDisc(cx, cy, overrideRadius2, function(n: Int, __lam1: Int): Void {
+            Bresenham.iterateDisc(cx, cy, overrideRadius2, function(x: Int, y: Int): Void {
                 var sightOneWay: Bool = false;
                 var sightSpot: Null<Int> = null;
                 var owner: en.Hero = this.owner;
                 var sightSrc: Entity = owner;
                 var cx2: Int = cx;
                 var cy2: Int = cy;
-                var n2: Int = n;
-                var lam: Int = __lam1;
+                var n2: Int = x;
+                var lam: Int = y;
         var sightA: Bool;
         var sightAMap: LevelMap = (sightSrc._level == null ? null : sightSrc._level.map);
         if (sightAMap == null) {
@@ -379,7 +379,7 @@ class FireBall extends tool.Cooldown.Weapon {
             clear2 = clear;
         }
                 if (clear2) {
-                    this.owner._level.addAreaAffectS(n, __lam1, (0.8 + Math.random() * 0.19999999999999996) * cast(cycleInf.props.aoeDuration, Float), 88, cast(cycleInf.props.duration, Float), Const.scaleHeroValueToTier(cycleInf.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
+                    this.owner._level.addAreaAffectS(x, y, (0.8 + Math.random() * 0.19999999999999996) * cast(cycleInf.props.aoeDuration, Float), 88, cast(cycleInf.props.duration, Float), Const.scaleHeroValueToTier(cycleInf.props.dps, this.owner.getRelevantTierFor(this.item)) * (1.0 + this.item.getDamageBonus()), cast this.item.affixes);
                 }
             });
         } else {

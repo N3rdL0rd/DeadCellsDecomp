@@ -119,7 +119,7 @@ class LightedLayers extends h2d.Layers {
     public var maxWid: Int;
     public var maxHei: Int;
 
-    public function new(level_: pr.Level, hasReflect: Bool = false) {
+    public function new(level: pr.Level, hasReflect: Bool = false) {
         this.minScale = 1.0;
         this.captureCount = 0;
         this.lightFactor = 1.0;
@@ -135,7 +135,7 @@ class LightedLayers extends h2d.Layers {
         this.reflectFarY = 0.0;
         this.depthScale = 96.0;
         super(null);
-        this.level = level_;
+        this.level = level;
         this.hasReflect = hasReflect;
         this.depthMap = new DepthMap(Const.DP_MAX);
         this.needRebuildDepthMap = false;
@@ -436,8 +436,8 @@ class LightedLayers extends h2d.Layers {
             lightPos__2.y = this.lightningPos.y;
             lightPos__2.z = 0.0;
             lightPos__2.w = 1.0;
-            var newOutput1: h3d.mat.Texture;
-            newOutput1 =         if (this.rtFreeIdx > 0) {
+            var newOutput: h3d.mat.Texture;
+            newOutput =         if (this.rtFreeIdx > 0) {
                 this.rtFree[--this.rtFreeIdx];
             } else {
                 this.ctx.textures.allocTarget(null, width, height, false, null, null);
@@ -448,10 +448,10 @@ class LightedLayers extends h2d.Layers {
                 }
                 this.depthBuffer = new h3d.mat.DepthBuffer(width, height, null);
             }
-            newOutput1.depthBuffer = this.depthBuffer;
+            newOutput.depthBuffer = this.depthBuffer;
             colorSillu.set_filter(h3d.mat.Data.Filter.Nearest);
             RecoveredField.read(this.lightningMaskFx.shader,(null:LightningMask)).texture = colorSillu;
-            this.ctx.pushTarget(newOutput1, xmin, ymin, width, height);
+            this.ctx.pushTarget(newOutput, xmin, ymin, width, height);
             owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
             this.lightningMaskFx.render();
             var ctx5: h2d.RenderContext = this.ctx;
@@ -459,9 +459,9 @@ class LightedLayers extends h2d.Layers {
             ctx5.engine.setRenderZone();
             this.ctx.popTarget(this.captureFrameRTs);
             this.releaseRenderTarget(colorSillu);
-            colorSillu = newOutput1;
+            colorSillu = newOutput;
             if (this.captureFrameRTs) {
-                this.saveRenderTarget(newOutput1, "rim_output");
+                this.saveRenderTarget(newOutput, "rim_output");
             }
         }
         this.setState(this.lightState);
@@ -790,7 +790,7 @@ class LightedLayers extends h2d.Layers {
                 deferredSprite = deferredsFirst3;
             }
             while (deferredSprite != null) {
-                var s3: DeferredSprite = deferredSprite;
+                var s: DeferredSprite = deferredSprite;
                 var next: DeferredSprite = deferredSprite.next;
                 if (next == null) {
                     deferredSprite = null;
@@ -824,15 +824,15 @@ class LightedLayers extends h2d.Layers {
                 var tmp1: h3d.mat.Texture = ctx17.textures.allocTarget(null, width >> 1, height >> 1, false, null, null);
                 var ctx18: h2d.RenderContext = this.ctx;
                 var tmp2: h3d.mat.Texture = ctx18.textures.allocTarget(null, width >> 1, height >> 1, false, null, null);
-                tex.set_filter(lscatocc.set_filter(tmp1.set_filter(tmp2.set_filter(h3d.mat.Data.Filter.Linear)))); var s1:Scatterer=Std.downcast(s3,Scatterer);
+                tex.set_filter(lscatocc.set_filter(tmp1.set_filter(tmp2.set_filter(h3d.mat.Data.Filter.Linear)))); var s2:Scatterer=Std.downcast(s,Scatterer);
                 this.ctx.pushTarget(tex, xmin, ymin, width, height);
                 var value:Float;
                 owner.ctx.setRenderZone(-1.0 * owner.matD, renderY * owner.matD, renderW * owner.matD, renderH * owner.matD);
                 var ctx19: h2d.RenderContext = this.ctx;
                 var ctxEngine: h3d.Engine = ctx19.engine;
-                ctxEngine.clear(s1.skyColor,null,null);
+                ctxEngine.clear(s2.skyColor,null,null);
                 var ctx20: h2d.RenderContext = this.ctx;
-                s1.drawRec(ctx20);
+                s2.drawRec(ctx20);
                 var ctx21: h2d.RenderContext = this.ctx;
                 ctx21.hasRenderZone = false;
                 var engine2: h3d.Engine = ctx21.engine;
@@ -843,19 +843,19 @@ class LightedLayers extends h2d.Layers {
                     this.saveRenderTarget(tmp1, "scatter_source");
                 }
                 var scatterFx2: h3d.pass.ScreenFx<Scatter> = this.scatterFx;
-                var shader_: Scatter = RecoveredField.read(scatterFx2.shader,(null:Scatter));
-                shader_.texture = tmp1;
-                var s1Exposure: Float = s1.exposure;
-                shader_.exposure = s1Exposure;
-                var s1Decay: Float = s1.decay;
-                shader_.decay = s1Decay;
-                var s1Weight: Float = s1.weight;
-                shader_.weight = s1Weight;
-                var s1Density: Float = s1.density;
-                shader_.density = s1Density;
+                var shader: Scatter = RecoveredField.read(scatterFx2.shader,(null:Scatter));
+                shader.texture = tmp1;
+                var s1Exposure: Float = s2.exposure;
+                shader.exposure = s1Exposure;
+                var s1Decay: Float = s2.decay;
+                shader.decay = s1Decay;
+                var s1Weight: Float = s2.weight;
+                shader.weight = s1Weight;
+                var s1Density: Float = s2.density;
+                shader.density = s1Density;
                 var tmpPoint: h2d.col.Point = this.tmpPoint;
-                tmpPoint.x=s1.absX+s1.offsetX;tmpPoint.y=s1.absY+s1.offsetY;this.calcFilterPos(this.tmpPoint);
-                var shader_LightPos__: h3d.Vector = shader_.lightPos;
+                tmpPoint.x=s2.absX+s2.offsetX;tmpPoint.y=s2.absY+s2.offsetY;this.calcFilterPos(this.tmpPoint);
+                var shader_LightPos__: h3d.Vector = shader.lightPos;
                 shader_LightPos__.x=(this.tmpPoint.x-xmin)/width;shader_LightPos__.y=(this.tmpPoint.y-ymin)/height;
                 shader_LightPos__.z = 0.0;
                 shader_LightPos__.w = 1.0;
@@ -1139,13 +1139,13 @@ class LightedLayers extends h2d.Layers {
         }
         var oldBD: ((h2d.Drawable) -> Bool) = ctx.onBeginDraw;
         var oldAlpha: Float = ctx.globalAlpha;
-        var shader_: h3d.shader.Base2d = ctx.baseShader;
-        var shader_FilterMatrixA__: h3d.Vector = shader_.filterMatrixA__;
+        var shader: h3d.shader.Base2d = ctx.baseShader;
+        var shader_FilterMatrixA__: h3d.Vector = shader.filterMatrixA__;
         var x3: Float = shader_FilterMatrixA__.x;
         var y2: Float = shader_FilterMatrixA__.y;
         var z2: Float = shader_FilterMatrixA__.z;
         var w2: Float = shader_FilterMatrixA__.w;
-        var shader_FilterMatrixB__: h3d.Vector = shader_.filterMatrixB__;
+        var shader_FilterMatrixB__: h3d.Vector = shader.filterMatrixB__;
         var x2: Float = shader_FilterMatrixB__.x;
         var y3: Float = shader_FilterMatrixB__.y;
         var z3: Float = shader_FilterMatrixB__.z;
@@ -1158,12 +1158,12 @@ class LightedLayers extends h2d.Layers {
         var invD: Float = this.matA * invDet;
         var invX: Float = -(this.absX * invA + this.absY * invC);
         var invY: Float = -(this.absX * invB + this.absY * invD);
-        var shader_FilterMatrixA__2: h3d.Vector = shader_.filterMatrixA__;
+        var shader_FilterMatrixA__2: h3d.Vector = shader.filterMatrixA__;
         shader_FilterMatrixA__2.x = invA;
         shader_FilterMatrixA__2.y = invC;
         shader_FilterMatrixA__2.z = invX;
         shader_FilterMatrixA__2.w = 1.0;
-        var shader_FilterMatrixB__2: h3d.Vector = shader_.filterMatrixB__;
+        var shader_FilterMatrixB__2: h3d.Vector = shader.filterMatrixB__;
         shader_FilterMatrixB__2.x = invB;
         shader_FilterMatrixB__2.y = invD;
         shader_FilterMatrixB__2.z = invY;
@@ -1208,12 +1208,12 @@ class LightedLayers extends h2d.Layers {
         var finalTile: h2d.Tile = this.render(xmin, ymin, this.maxWid, this.maxHei, width, height);
         finalTile.dx = xmin;
         finalTile.dy = ymin;
-        var shader_FilterMatrixA__3: h3d.Vector = shader_.filterMatrixA__;
+        var shader_FilterMatrixA__3: h3d.Vector = shader.filterMatrixA__;
         shader_FilterMatrixA__3.x = x3;
         shader_FilterMatrixA__3.y = y2;
         shader_FilterMatrixA__3.z = z2;
         shader_FilterMatrixA__3.w = w2;
-        var shader_FilterMatrixB__3: h3d.Vector = shader_.filterMatrixB__;
+        var shader_FilterMatrixB__3: h3d.Vector = shader.filterMatrixB__;
         shader_FilterMatrixB__3.x = x2;
         shader_FilterMatrixB__3.y = y3;
         shader_FilterMatrixB__3.z = z3;

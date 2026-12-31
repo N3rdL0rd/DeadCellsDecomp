@@ -413,18 +413,18 @@ class AmazonManager extends Entity {
             }
         }
         this.canPlaceFire = false;
-        for (r1 in this._level.map.rooms) {
-            if (r1.y<this.fireTargetY/24.0 && r1.y+r1.hei>this.fireTargetY/24.0){
-                var markersBgWalls: Array<Marker> = r1.getMarkersOfType("BgWall");
+        for (r in this._level.map.rooms) {
+            if (r.y<this.fireTargetY/24.0 && r.y+r.hei>this.fireTargetY/24.0){
+                var markersBgWalls: Array<Marker> = r.getMarkersOfType("BgWall");
                 if (markersBgWalls.length > 0) {
                     this.canPlaceFire = true;
                     this.fireMinX = 99999;
                     this.fireMaxX = 0;
                     for (m in markersBgWalls) {
-                        if (r1.x + m.cx < this.fireMinX) {
-                            this.fireMinX = r1.x + m.cx;
+                        if (r.x + m.cx < this.fireMinX) {
+                            this.fireMinX = r.x + m.cx;
                         }
-                        if (r1.x+m.cx+m.width>this.fireMaxX){this.fireMaxX=r1.x+m.cx+m.width;
+                        if (r.x+m.cx+m.width>this.fireMaxX){this.fireMaxX=r.x+m.cx+m.width;
                         }
                     }
                     break;
@@ -1051,12 +1051,12 @@ class AmazonManager extends Entity {
             var oldStateLife: Float = bossLifebar3.oldState.life;
             var bossLifebar2=HUD.ME.bossLifebar;
             var oldStateMaxLife: Float = bossLifebar2.oldState.maxLife;
-            var value18: Float = ((bossLifebar3.curState.life - oldStateLife) * bossLifebar3.stateFade + oldStateLife) / ((bossLifebar2.curState.maxLife - oldStateMaxLife) * bossLifebar2.stateFade + oldStateMaxLife);
+            var currentLifeRatio: Float = ((bossLifebar3.curState.life - oldStateLife) * bossLifebar3.stateFade + oldStateLife) / ((bossLifebar2.curState.maxLife - oldStateMaxLife) * bossLifebar2.stateFade + oldStateMaxLife);
             this.phase = 0;
-            if (value18 < this.phaseLifeRatio[1]) {
+            if (currentLifeRatio < this.phaseLifeRatio[1]) {
                 this.phase = 1;
             }
-            if(value18<this.phaseLifeRatio[2] || this.activeAmazon.length==2 && this.activeAmazon[0].amazon.inThirdBossFight)this.phase=2;
+            if(currentLifeRatio<this.phaseLifeRatio[2] || this.activeAmazon.length==2 && this.activeAmazon[0].amazon.inThirdBossFight)this.phase=2;
             var user: User = (this._level == null ? null : this._level.game.user);
             if (user.br_numActivated() >= 1) {
                 this.phase += 1;
@@ -1504,8 +1504,8 @@ class AmazonManager extends Entity {
             if (flag4) {
                 var delayer: Delayer;
                 delayer = this.delayer;
-                var dropSanicBlueprint: ((Int, Int) -> Void);
-                dropSanicBlueprint = this.dropSanicBlueprint;
+                var f: ((Int, Int) -> Void);
+                f = this.dropSanicBlueprint;
                 var gameHero8: en.Hero;
                 gameHero8 = this._level.game.hero;
                 var roomAt7: Room;
@@ -1517,7 +1517,7 @@ class AmazonManager extends Entity {
                 }
                 var dropX: Int = roomAt7.x + marker.cx + 12;
                 var dropY: Int = this.hero.cy;
-                delayer.addS(null, function(): Void dropSanicBlueprint(dropX, dropY), 0.5);
+                delayer.addS(null, function(): Void f(dropX, dropY), 0.5);
                 this.shouldDropSanicBlueprint = false;
                 var c: Int;
                 c = 17663;

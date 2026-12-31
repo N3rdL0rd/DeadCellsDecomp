@@ -302,8 +302,8 @@ class WeakHomunculusHead extends Entity {
         eye.y = this.spr.y;
         var parts: Array<HSprite> = cast this.parts;
         var p: HSprite = null;
-        for (p_it in parts) {
-            p = p_it;
+        for (p2 in parts) {
+            p = p2;
             p.x = this.spr.x;
             p.y = this.spr.y;
         }
@@ -333,8 +333,8 @@ class WeakHomunculusHead extends Entity {
     public override function setDepth(layer: Int): Void {
         super.setDepth(layer);
         var p: HSprite = null;
-        for (p_it in this.backParts) {
-            p = p_it;
+        for (p2 in this.backParts) {
+            p = p2;
             this._level.scroller.addChildAt(p, layer);
         }
         for (p in this.parts) {
@@ -347,8 +347,8 @@ class WeakHomunculusHead extends Entity {
     public override function setSpriteParent(body: h2d.Object): Void {
         super.setSpriteParent(body);
         var p: HSprite = null;
-        for (p_it in this.backParts) {
-            p = p_it;
+        for (p2 in this.backParts) {
+            p = p2;
             body.addChild(p);
         }
         for (p in this.parts) {
@@ -369,17 +369,17 @@ class WeakHomunculusHead extends Entity {
         if (eye != null && eye.parent != null) {
             eye.parent.removeChild(eye);
         }
-        var e1: HSprite = null;
-        for (e1_it in this.parts) {
-            e1 = e1_it;
-            if (e1 != null && e1.parent != null) {
-                e1.parent.removeChild(e1);
+        var e: HSprite = null;
+        for (e2 in this.parts) {
+            e = e2;
+            if (e != null && e.parent != null) {
+                e.parent.removeChild(e);
             }
         }
         this.parts = null;
-        for (e1 in this.backParts) {
-            if (e1 != null && e1.parent != null) {
-                e1.parent.removeChild(e1);
+        for (e in this.backParts) {
+            if (e != null && e.parent != null) {
+                e.parent.removeChild(e);
             }
         }
         this.backParts = null;
@@ -738,8 +738,8 @@ class WeakHomunculusHead extends Entity {
                 this.cd._setF(1908408320, 99999.0*this.cd.baseFps, false);
                 var audioRecv = this._level.lAudio;
                 var loader: hxd.res.Loader = hxd.Res.get_loader();
-                var e11: Event = audioRecv.playEvent((cast loader.loadCache("sfx/enm/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
-                e11.holdWhile(function(): Bool {
+                var e: Event = audioRecv.playEvent((cast loader.loadCache("sfx/enm/intro_slime_move_loop.wav", hxd.res.Sound) : hxd.res.Sound), 0.7, null, null);
+                e.holdWhile(function(): Bool {
                     var headY: LevelMap;
                     var flag: Int;
                     var levelMap: LevelMap;
@@ -774,8 +774,8 @@ class WeakHomunculusHead extends Entity {
             }}
         var pcx=0;var pcy=0;    for (i in 0...this.parts.length) {
             var a=this.rotation+6.28*i/this.parts.length;var flag11:Bool;if(this.collisionMode!=CollisionMode.None){var ground=this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));flag11=!ground;}else flag11=false;var fallStretch=flag11&&this.bodyScale>=0.9;
-            var e1: HSprite = this.parts[i];
-            e1.set_visible(this.visible);
+            var e: HSprite = this.parts[i];
+            e.set_visible(this.visible);
             var spr4: HSprite = this.spr;
             var sprX: Float = spr4.x;
             var value25: Float = Math.cos(a);
@@ -811,24 +811,24 @@ class WeakHomunculusHead extends Entity {
                     pass=!down;
                 }else pass=false;
                 if(pass)ty=Std.int(ty/24.)*24;}
-            e1.posChanged = true;
-            var e1X: Float = e1.x;
-            var e1X2: Float = e1.x;
+            e.posChanged = true;
+            var e1X: Float = e.x;
+            var e1X2: Float = e.x;
             var value29: Float = tx - e1X;
-            @:bypassAccessor e1.x = e1X + value29 * 0.75;
-            e1.posChanged = true;
-            var e1Y: Float = e1.y;
-            var e1Y2: Float = e1.y;
+            @:bypassAccessor e.x = e1X + value29 * 0.75;
+            e.posChanged = true;
+            var e1Y: Float = e.y;
+            var e1Y2: Float = e.y;
             var value30: Float = ty - e1Y;
-            @:bypassAccessor e1.y = e1Y + value30 * 0.75;
+            @:bypassAccessor e.y = e1Y + value30 * 0.75;
             var bodyScale4: Float = this.bodyScale;
             var scaleFactor=bodyScale4 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 0.9));
-            e1.posChanged = true;
-            @:bypassAccessor e1.scaleX=scaleFactor;
+            e.posChanged = true;
+            @:bypassAccessor e.scaleX=scaleFactor;
             var bodyScale5: Float = this.bodyScale;
             var sc=1.0+0.3*Math.sin(pr.Game.ME.ftime * 0.042 + i * 1.2);
-            e1.posChanged = true;
-            @:bypassAccessor e1.scaleY=bodyScale5*(sc+(!fallStretch?0.:0.2));
+            e.posChanged = true;
+            @:bypassAccessor e.scaleY=bodyScale5*(sc+(!fallStretch?0.:0.2));
             var e2: HSprite = this.backParts[i];
             e2.set_visible(this.visible);
             var spr3: HSprite = this.spr;
@@ -838,15 +838,15 @@ class WeakHomunculusHead extends Entity {
             var value32: Float = Math.cos(a);
             var value33: Float = value32 * (!fallStretch ? 6 : 4);
             var bodyScale6: Float = this.bodyScale;
-            var tx1: Float = value31 + value33 * bodyScale6;
+            var tx2: Float = value31 + value33 * bodyScale6;
             var spr6: HSprite = this.spr;
             var sprY2: Float = spr6.y;
             var value34: Float = Math.sin(a);
             var value35: Float = value34 * (!fallStretch ? 9 : 13);
             var bodyScale7: Float = this.bodyScale;
-            var ty1: Float = sprY2 + value35 * bodyScale7;
-            pcx = Std.int(tx1 / 24.0);
-            pcy = Std.int(ty1 / 24.0);
+            var ty2: Float = sprY2 + value35 * bodyScale7;
+            pcx = Std.int(tx2 / 24.0);
+            pcy = Std.int(ty2 / 24.0);
             {
                 var map=this._level==null?null:this._level.map;
                 var check:Bool;
@@ -867,16 +867,16 @@ class WeakHomunculusHead extends Entity {
                     }else false;
                     pass=!down;
                 }else pass=false;
-                if(pass)ty1=Std.int(ty1/24.)*24;}
+                if(pass)ty2=Std.int(ty2/24.)*24;}
             e2.posChanged = true;
             var e2X: Float = e2.x;
             var e2X2: Float = e2.x;
-            var value36: Float = tx1 - e2X;
+            var value36: Float = tx2 - e2X;
             @:bypassAccessor e2.x = e2X + value36 * 0.75;
             e2.posChanged = true;
             var e2Y: Float = e2.y;
             var e2Y2: Float = e2.y;
-            var value37: Float = ty1 - e2Y;
+            var value37: Float = ty2 - e2Y;
             @:bypassAccessor e2.y = e2Y + value37 * 0.75;
             var bodyScale8: Float = this.bodyScale;
             var scaleFactor=bodyScale8 * (1.0 + 0.3 * Math.cos(pr.Game.ME.ftime * 0.031 + i * 1.7));
@@ -1050,11 +1050,11 @@ class WeakHomunculusHead extends Entity {
         }
         if (this.cd.fastCheck.exists(1166016512)) {
             var body2: en.mob.BootlegHomunculus = this.body;
-            var a1: Float = (body2 == null ? 0.0 : Math.atan2(body2.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), body2.get_headX() - (this.cx + this.xr) * 24.0));
-            this.dx += Math.cos(a1) * 0.45;
-            this.dy += Math.sin(a1) * 0.45;
+            var a: Float = (body2 == null ? 0.0 : Math.atan2(body2.get_headY() - 4.0 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), body2.get_headX() - (this.cx + this.xr) * 24.0));
+            this.dx += Math.cos(a) * 0.45;
+            this.dy += Math.sin(a) * 0.45;
             var value: Float = Math.atan2(this.dy, this.dx);
-            var a1_2: Float = a1;
+            var a1_2: Float = a;
             while (a1_2 < -3.141592653589793) {
                 a1_2 += 6.283185307179586;
             }

@@ -24,7 +24,7 @@ class GameOver extends Process {
         super(pr.Game.ME);
         GameOver.ME = this;
         super.createRootInLayers(Main.ME.root, Const.ROOT_DP_MASK);
-        var str1: String = StringTools.replace(StringTools.replace(StringTools.replace(StringTools.replace(StringTools.replace(Std.string(str), " !", Lang.NBSP + "!"), " ?", Lang.NBSP + "?"), " :", Lang.NBSP + ":"), " ;", Lang.NBSP + ";"), " / ", Lang.NBSP + "/" + Lang.NBSP);
+        var str2: String = StringTools.replace(StringTools.replace(StringTools.replace(StringTools.replace(StringTools.replace(Std.string(str), " !", Lang.NBSP + "!"), " ?", Lang.NBSP + "?"), " :", Lang.NBSP + ":"), " ;", Lang.NBSP + ";"), " / ", Lang.NBSP + "/" + Lang.NBSP);
         this.tw.create_(function(): Dynamic { return this.root.alpha; }, function(_setV: Dynamic): Void { this.root.alpha = cast(_setV, Float); }, cast 0, 1.0, null, cast 1500);
         this.f = new h2d.Flow(this.root);
         this.f.set_isVertical(true);
@@ -54,7 +54,7 @@ class GameOver extends Process {
         topLineColor.y = (n2 >> 8 & 255) / 255.0;
         topLineColor.z = (n2 & 255) / 255.0;
         topLineColor.w = (n2 >>> 24) / 255.0;
-        this.mainText = Assets.makeMedievalText(str1, true, this.f, customFont);
+        this.mainText = Assets.makeMedievalText(str2, true, this.f, customFont);
         this.mainText.set_textColor(12070470);
         var n: Int = pr.Game.ME.hero.cells;
         if (isReal) {

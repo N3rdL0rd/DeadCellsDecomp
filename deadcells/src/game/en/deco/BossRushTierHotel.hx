@@ -221,11 +221,11 @@ class BossRushTierHotel extends Entity {
             this.activationFx(tier);
         }
         var tierCase: SwitchCases.TierCase = tier;
-        var n: Int;
+        var frame2: Int;
         switch (tierCase) {
-            case Brutality: n = 0;
-            case Survival: n = 2;
-            case Tactic: n = 1;
+            case Brutality: frame2 = 0;
+            case Survival: frame2 = 2;
+            case Tactic: frame2 = 1;
         }
         var spr: HSprite = this.spr;
         var rtVisualLibrary:SpriteLib = null;
@@ -270,11 +270,11 @@ class BossRushTierHotel extends Entity {
             if (currentGroup2 == null) {
                 frame = null;
             } else {
-                frame = currentGroup2.frames[n];
+                frame = currentGroup2.frames[frame2];
             }
             spr.frameData = frame;
             if (spr.frameData == null) {
-                throw 'Unknown frame: ${spr.groupName}($n)';
+                throw 'Unknown frame: ${spr.groupName}($frame2)';
             }
             if (spr.rawTile == null) {
                 spr.rawTile = spr.lib.pages[spr.frameData.page].clone();
@@ -285,7 +285,7 @@ class BossRushTierHotel extends Entity {
                 spr.onPageChange();
             }
             spr.lastPage = spr.frameData.page;
-            spr.setFrame(n);
+            spr.setFrame(frame2);
         } else {
             spr.setEmptyTexture();
         }

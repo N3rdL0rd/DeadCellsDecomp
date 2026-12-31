@@ -9,8 +9,8 @@ import libs.Rand;
 import steam.Api;
 
 class PrisonCourtyard extends level.LevelStruct {
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -197,8 +197,8 @@ class PrisonCourtyard extends level.LevelStruct {
             }
         }
         var n: RoomNode = null;
-        for (n_it in rooms) {
-            n = n_it;
+        for (n2 in rooms) {
+            n = n2;
             if (n.children.length == 0 && n != super.getId("eOss") && n.calcTypeDistance("Teleport", true) > 1) {
                 super.createNode("Teleport", null, null, null).addAfter(n, null);
             }
@@ -234,8 +234,8 @@ class PrisonCourtyard extends level.LevelStruct {
     public override function finalize(): Void {
         var exit: RoomNode = super.getId("eRoof");
         var r: RoomNode = null;
-        for (r_it in this.all) {
-            r = r_it;
+        for (r2 in this.all) {
+            r = r2;
             if (r.rType != "Corridor" && r.rType != "Teleport" || !r.isParentOf(exit, null)) {
                 continue;
             }
@@ -243,8 +243,8 @@ class PrisonCourtyard extends level.LevelStruct {
             r.addFlag(RoomFlag.Outside);
         }
         var r: RoomNode = null;
-        for (r_it in this.all.copy()) {
-            r = r_it;
+        for (r2 in this.all.copy()) {
+            r = r2;
             if (r != exit && !r.isInZBranch() && !r.isParentOf(exit, null) && r.parent != null && r.parent.isParentOf(exit, null)) {
                 super.createNode("Corridor", null, 37, null).addBefore(r, null);
             }

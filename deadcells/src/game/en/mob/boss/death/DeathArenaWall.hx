@@ -199,43 +199,43 @@ class DeathArenaWall extends en.inter.ForceField {
         }
         var rtSpriteSmooth126: Null<Bool> = null;
         var rtSpriteParent126: h2d.Object = null;
-        var spr1: HSprite = new HSprite(Assets.gameElements, "WallHands", 0, null);
+        var spr: HSprite = new HSprite(Assets.gameElements, "WallHands", 0, null);
         if (rtSpriteParent126 != null) {
-            rtSpriteParent126.addChild(spr1);
+            rtSpriteParent126.addChild(spr);
         }
-        var spr1Pivot: SpritePivot = spr1.pivot;
+        var spr1Pivot: SpritePivot = spr.pivot;
         spr1Pivot.centerFactorX = 0.0;
         spr1Pivot.centerFactorY = 0.0;
         spr1Pivot.usingFactor = true;
         spr1Pivot.isUndefined = false;
         if (rtSpriteSmooth126 != null) {
-            spr1.smooth = rtSpriteSmooth126;
+            spr.smooth = rtSpriteSmooth126;
         }
-        var spr1Pivot2: SpritePivot = spr1.pivot;
+        var spr1Pivot2: SpritePivot = spr.pivot;
         spr1Pivot2.centerFactorX = 0.0;
         spr1Pivot2.centerFactorY = 0.5;
         spr1Pivot2.usingFactor = true;
         spr1Pivot2.isUndefined = false;
-        spr1.rotation += Math.PI / 2.0;
-        spr1.scaleY = dirToHero;
-        spr1.x = posX;
-        spr1.y = (this.cy + 0.5) * 24.0;
-        this._level.scroller.addChildAt(spr1, Const.DP_ROOM_MAIN_BACK);
-        this.wallSprites.push(spr1);
+        spr.rotation += Math.PI / 2.0;
+        spr.scaleY = dirToHero;
+        spr.x = posX;
+        spr.y = (this.cy + 0.5) * 24.0;
+        this._level.scroller.addChildAt(spr, Const.DP_ROOM_MAIN_BACK);
+        this.wallSprites.push(spr);
         var pixelOffset: Int = 0;
-        for (spr1 in this.wallSprites) {
+        for (spr in this.wallSprites) {
             var destY: Float;
-            destY = spr1.y;
-            spr1.y -= 480 - pixelOffset;
+            destY = spr.y;
+            spr.y -= 480 - pixelOffset;
             var tw2: Tweenie;
             tw2 = this.tw;
 
             var _tween: Tween;
-            _tween = tw2.create_(function(): Dynamic { return spr1.y; }, function(_setV: Dynamic): Void {
-                spr1.y = cast(_setV, Float);
+            _tween = tw2.create_(function(): Dynamic { return spr.y; }, function(_setV: Dynamic): Void {
+                spr.y = cast(_setV, Float);
             }, null, destY, TType.TLinear, 800.0);
             pixelOffset += 4;
-            super.setGlowColor(2442752, null, null, spr1);
+            super.setGlowColor(2442752, null, null, spr);
         }
     }
 

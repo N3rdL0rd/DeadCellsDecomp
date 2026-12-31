@@ -230,32 +230,32 @@ class StiltVillage extends BiomeDisp {
         var x4: Null<Float> = null;
         var y6: Null<Float> = null;
         var tickS2: Null<Float> = null;
-        var e1: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterHalo", 60);
+        var e2: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterHalo", 60);
         if (x4 != null) {
-            e1.x = cast(x4, Float);
+            e2.x = cast(x4, Float);
         }
         if (y6 != null) {
-            e1.y = cast(y6, Float);
+            e2.y = cast(y6, Float);
         }
         if (tickS2 != null) {
-            e1.tickS = cast(tickS2, Float);
+            e2.tickS = cast(tickS2, Float);
         }
-        e1.padding = 100;
-        levelFx2.emitters.push(e1);
-        e1.activeCond = () -> {
+        e2.padding = 100;
+        levelFx2.emitters.push(e2);
+        e2.activeCond = () -> {
         var viewport: Viewport = levelFx2.viewport;
-        var x2: Float = e1.x;
-        var y2: Float = e1.y;
-        var padding: Int = e1.padding;
+        var x2: Float = e2.x;
+        var y2: Float = e2.y;
+        var padding: Int = e2.padding;
         if (!(viewport.x + (viewport.wid >> 1) + padding < x2)) {
             var value: Float = viewport.x - (viewport.wid >> 1) - padding;
-            var wid2: Float = e1.wid;
+            var wid2: Float = e2.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
                     var value2: Float;
                     value2 = viewport.y - (viewport.hei >> 1) - padding;
                     var hei2: Float;
-                    hei2 = e1.hei;
+                    hei2 = e2.hei;
                     if (!(y2 + hei2 < value2)) {
                         return true;
                     }
@@ -268,28 +268,28 @@ class StiltVillage extends BiomeDisp {
         var lmapBounds3: h2d.col.Bounds = this.lmap.bounds;
         var wid5: Null<Float> = lmapBounds3.xMax - lmapBounds3.xMin;
         var hei4: Null<Float> = this.frontY - this.reflectY;
-        e1.x = 0.0;
-        e1.y = this.reflectY;
+        e2.x = 0.0;
+        e2.y = this.reflectY;
         if (wid5 != null) {
-            e1.wid = cast(wid5, Float);
+            e2.wid = cast(wid5, Float);
         }
         if (hei4 != null) {
-            e1.hei = cast(hei4, Float);
+            e2.hei = cast(hei4, Float);
         }
         if (hei4 == null && wid5 != null) {
-            e1.hei = cast(wid5, Float);
+            e2.hei = cast(wid5, Float);
         }
-        e1.tickS = 0.25;
-        e1.onUpdate = () -> {
+        e2.tickS = 0.25;
+        e2.onUpdate = () -> {
         var levelViewport: Viewport = _capturedThis.level.viewport;
         var value5: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
         var levelViewport2: Viewport = _capturedThis.level.viewport;
         var value6: Float = levelViewport2.realX + levelViewport2.wid * 0.5 + 100.0;
         var x: Float = value5 + Math.random() * (value6 - value5);
-        var y2: Float = e1.y;
-        var emitter: Float = e1.y + e1.hei;
+        var y2: Float = e2.y;
+        var emitter: Float = e2.y + e2.hei;
         var y: Float = y2 + Math.random() * (emitter - 1.0 - y2);
-        var z: Float = (y - e1.y) / e1.hei;
+        var z: Float = (y - e2.y) / e2.hei;
         _capturedThis.level.fx.waterHalo(_capturedThis.sbWaterFx, x, y, z, null);
     };
     }
@@ -581,13 +581,13 @@ class StiltVillage extends BiomeDisp {
         sky.blendMode = h2d.BlendMode.None;
         sky.x = -wid * centerX;
         sky.y = -hei * centerY;
-        var p1: ParallaxBatch = super.createParallaxBatch(t, Const.DP_BACKGROUND);
-        (cast p1.addShader(new LScatContrib(0.25)) : LScatContrib);
+        var p3: ParallaxBatch = super.createParallaxBatch(t, Const.DP_BACKGROUND);
+        (cast p3.addShader(new LScatContrib(0.25)) : LScatContrib);
         {
             var nlayers: Int = 3;
-            var onSkyCloudAdd: (({ var py: Float; }, Int) -> Void) = (this_, e) -> {
+            var onSkyCloudAdd: (({ var py: Float; }, Int) -> Void) = (e2, e) -> {
             var n: Int;
-            var this_Py: Float = this_.py;
+            var this_Py: Float = e2.py;
             var rng: Rand = this.rng;
             var lmapBounds2: Float = this.horizonY * 0.1 / nlayers;
             var flag: Null<Bool> = true;
@@ -604,22 +604,22 @@ class StiltVillage extends BiomeDisp {
             } else {
                 n = 1;
             }
-            this_.py = this_Py + vwid * n;
+            e2.py = this_Py + vwid * n;
             return;
         };
-            var value: Float = this.horizonY * 0.33 / (nlayers + 1);
+            var dy: Float = this.horizonY * 0.33 / (nlayers + 1);
             var l: ParallaxLayer;
             for (i in 0...nlayers) {
-                var rpScroll = -0.19999999999999996 * (i / (nlayers - 1)) + 0.6;
+                var scrollX = -0.19999999999999996 * (i / (nlayers - 1)) + 0.6;
                 var scrollY = -0.1499999999999999 * (i / (nlayers - 1)) + 0.95;
-                var l = p1.createLayer(i, rpScroll, scrollY);
+                var l = p3.createLayer(i, scrollX, scrollY);
                 var rpThis = this;
                 var levelSlib = this.level.slib;
                 var tiles2: Array<h2d.Tile> = [];
                 for (item in (levelSlib.groups.get("bg/cloudBg") : LibGroup).anim) {
                     tiles2.push(rpThis.level.slib.getTile("bg/cloudBg", item, 0.0, 1.0, null));
                 }
-                l.hfill(tiles2, this.horizonY - value * (i + 1), null, null, null, this.rng.random, onSkyCloudAdd);
+                l.hfill(tiles2, this.horizonY - dy * (i + 1), null, null, null, this.rng.random, onSkyCloudAdd);
             }
         }
         var p2: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.75, 1.0);
@@ -702,16 +702,16 @@ class StiltVillage extends BiomeDisp {
         eColor.z = 0.11764705882352941;
         eColor.w = 1.0;
         e.alpha = 0.7;
-        var p1 = super.createParallaxBatch(t, Const.DP_BACKGROUND);
-        p1.blendMode = h2d.BlendMode.None;
+        var p3 = super.createParallaxBatch(t, Const.DP_BACKGROUND);
+        p3.blendMode = h2d.BlendMode.None;
         var rpThis = this;
         var levelSlib6: SpriteLib = this.level.slib;
         var tiles = ([] : Array<h2d.Tile>);
         for (item6 in (levelSlib6.groups.get("floorTileParalax") : LibGroup).anim) {
             tiles.push(rpThis.level.slib.getTile("floorTileParalax", item6, 0.0, 0.5, null));
         }
-        var l = p1.createLayer(0, 0.95, 1.0);
-        super.applyLayerConf(p1, "MainBackWalls");
+        var l = p3.createLayer(0, 0.95, 1.0);
+        super.applyLayerConf(p3, "MainBackWalls");
         l.hfill(tiles, this.horizonY, null, null, null, this.rng.random, null);
         var waterBounds: h2d.col.Bounds = this.waterBounds;
         if (!(waterBounds.xMax <= waterBounds.xMin) && !(waterBounds.yMax <= waterBounds.yMin)) {
@@ -747,7 +747,7 @@ class StiltVillage extends BiomeDisp {
             p.blendMode = h2d.BlendMode.None;
             super.applyLayerConf(p, "MainFrontWalls");
             var sx: Float = 1.0 + i * 0.1;
-            var onAdd: ((ParallaxElement, Int) -> Void) = (e, j) -> {};
+            var onAdd: ((ParallaxElement, Int) -> Void) = (e, i) -> {};
             var l: ParallaxLayer = p.createLayer(0, sx, 1.0);
             l.hfill(i > 0 ? rocksAndBoats : rocks, y + 3.0, null, null, 0.1 * (nlayers - i) / (nlayers - 1), this.rng.random, onAdd);
         }

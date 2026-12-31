@@ -68,8 +68,8 @@ class WorkshopManager {
     public function getItemMenu(item: Item): Void {
         Sys.print("Loading... ");
         var q: Query = Query.details([item]);
-        q.send((this_) -> {
-        if (!this_) {
+        q.send((success) -> {
+        if (!success) {
             Sys.println("Error!");
             Sys.exit(1);
         }
@@ -177,14 +177,14 @@ class WorkshopManager {
                 return;
             }
         }
-        var updateItemContent: ((Item) -> Void) = function(rtLiftedArg: Item): Void {
+        var updateItemContent: ((Item) -> Void) = function(item2: Item): Void {
                 try {
                     var optionsModsLocalPath: Dynamic = this.options.modsLocalPath;
-                    Reflect.setField(optionsModsLocalPath, (rtLiftedArg.id : UID).toString(), path);
+                    Reflect.setField(optionsModsLocalPath, (item2.id : UID).toString(), path);
                     this.options.save();
                 } catch (optionsModsLocalPath:Dynamic) {
                 }
-                var h: ItemUpdate = ItemUpdate.start(this.appId, rtLiftedArg.id);
+                var h: ItemUpdate = ItemUpdate.start(this.appId, item2.id);
                 if (dat.visibility != null) {
                     if (dat.visibility.toLowerCase() == "private") {
                         h.setVisibility(2);
@@ -200,27 +200,27 @@ class WorkshopManager {
                 }
                 h.setContent(path);
                 Sys.print("Uploading content... ");
-                h.submit("", (this_, success) -> {
-                if (!this_) {
+                h.submit("", (success2, needsAgreement) -> {
+                if (!success2) {
                     Sys.println("Error!");
                     Sys.exit(1);
                 }
                 Sys.println("ok.");
-                var bind: (Void -> Void) = this.getItemMenu.bind(rtLiftedArg);
+                var bind: (Void -> Void) = this.getItemMenu.bind(item2);
                 this.goto(bind);
-                if (success) {
+                if (needsAgreement) {
                     Sys.println("--------");
-                    Sys.println("You need to accept the Workshop Legal Aggreement available at " + this.itemURL(rtLiftedArg));
+                    Sys.println("You need to accept the Workshop Legal Aggreement available at " + this.itemURL(item2));
                     Sys.println("--------");
                 }
                 return;
             });
         };
         var rpManager = this;
-        var updateItem: ((Item) -> Void) = function(rtLiftedArg: Item): Void {
+        var updateItem: ((Item) -> Void) = function(item2: Item): Void {
                 var shouldUpdateProps: Bool = true;
                 if (shouldUpdateProps) {
-                    var h: ItemUpdate = ItemUpdate.start(rpManager.appId, rtLiftedArg.id);
+                    var h: ItemUpdate = ItemUpdate.start(rpManager.appId, item2.id);
                     h.setMetadata(haxe.format.JsonPrinter.print(dat, null, null));
                     if (r == null) {
                         h.setTitle(dat.name);
@@ -277,17 +277,17 @@ class WorkshopManager {
                         h.setPreviewImage(path + "/" + dat.previewImage.file);
                     }
                     Sys.print("Updating metadata... ");
-                    h.submit("", (item, success) -> {
+                    h.submit("", (item, needsAgreement) -> {
                 if (!item) {
                     Sys.println("Error!");
                     Sys.exit(1);
                 }
                 Sys.println("ok.");
-                updateItemContent(rtLiftedArg);
+                updateItemContent(item2);
                 return;
             });
                 } else {
-                    updateItemContent(rtLiftedArg);
+                    updateItemContent(item2);
                 }
         };
         if (item == null) {
@@ -359,8 +359,8 @@ class WorkshopManager {
         var kl: Int = 0;
         var e: { var key: String; var str: String; var val: Dynamic; };
         var e: { var key: String; var str: String; var val: Dynamic; } = null;
-        for (e_it in this.promptList) {
-            e = e_it;
+        for (e2 in this.promptList) {
+            e = e2;
             if (e != null && kl < e.key.length) {
                 kl = e.key.length;
             }
@@ -404,7 +404,7 @@ class WorkshopManager {
 class Mod {
     public static function parsePath(path: String): { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } {
         var b: haxe.io.Bytes = cast null;
-        var doParse3: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
+        var dat2: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
         var dat: { var buildInfos: { var date: String; var id: String; }; var category: String; var lang: { var chars: String; var code: String; var src: String; }; var name: String; var previewImage: { var file: String; var sha1: String; var size: Int; }; var visibility: String; var warnings: Array<DynElem>; } = null;
         var content: haxe.io.Bytes;
         if (!sys.FileSystem.exists(path)) {
@@ -427,22 +427,22 @@ class Mod {
         }
         try {
             var doParse: Dynamic = (@:privateAccess (@:privateAccess new haxe.format.JsonParser(b.toString())).doParse());
-            doParse3 = doParse;
-            dat = doParse3;
+            dat2 = doParse;
+            dat = dat2;
         } catch (doParse:Dynamic) {
-            doParse3 = null;
+            dat2 = null;
             dat = null;
         }
-        if (doParse3 == null) {
+        if (dat2 == null) {
             throw "Invalid JSON in settings.json";
         }
-        if (doParse3.category == "language") {
+        if (dat2.category == "language") {
             return tool.WorkshopManager.LangMod.parsePath(path);
         }
-        if (doParse3.name == null) {
+        if (dat2.name == null) {
             throw "[settings] Missing field: name";
         }
-        doParse3.previewImage = null;
+        dat2.previewImage = null;
         var f_src = ["preview.jpg", "preview.png"];
         for (f in f_src) {
             if (!sys.FileSystem.exists(path + "/" + f)) {
@@ -490,10 +490,10 @@ class LangMod {
     public static function checkTags(texts: haxe.ds.StringMap<String>, warnings: Array<String>, isCJK: Bool): Void {
         var src: { function hasNext(): Bool; function next(): String; } = texts.keys();
         while (src.hasNext()) {
-            var src1: String = src.next();
-            var str: String = texts.get(src1);
+            var src: String = src.next();
+            var str: String = texts.get(src);
             var srcTags: Array<String> = ([] : Array<String>);
-            tool.WorkshopManager.LangMod.REG_TAG.map(src1, function(e: EReg): String {
+            tool.WorkshopManager.LangMod.REG_TAG.map(src, function(e: EReg): String {
         var t: String = e.matched(2);
         if (t == "img") {
             t = t + ":" + e.matched(1);
@@ -501,10 +501,10 @@ class LangMod {
         srcTags.push(t);
         return "";
     });
-            tool.WorkshopManager.LangMod.REG_TAG.map(str, function(regex: EReg): String {
-                var t: String = regex.matched(2);
+            tool.WorkshopManager.LangMod.REG_TAG.map(str, function(e: EReg): String {
+                var t: String = e.matched(2);
                 if (t == "img") {
-                    t = t + ":" + regex.matched(1);
+                    t = t + ":" + e.matched(1);
                 }
                 if (!srcTags.remove(t)) {
                     if (t.substr(0, 3) == "img") {
@@ -515,31 +515,31 @@ class LangMod {
                         warnings.push('Invalid TAG "$t" in "${str}".');
                     }
                 } else {
-                    var inLeft: Bool = (new EReg("^\\s", "")).match(regex.matched(1));
-                    var inRight: Bool = (new EReg("\\s$", "")).match(regex.matched(1));
+                    var inLeft: Bool = (new EReg("^\\s", "")).match(e.matched(1));
+                    var inRight: Bool = (new EReg("\\s$", "")).match(e.matched(1));
                     if (inLeft || inRight) {
                         var str3: String;
-                        str3 = "Space in tag content: " + regex.matched(0);
+                        str3 = "Space in tag content: " + e.matched(0);
                         warnings.push(str3);
                     }
                     if (!isCJK) {
                         var outLeft: Bool;
-                        outLeft = regex.matchedLeft().length == 0 || (new EReg("(\\s|\"|\\(| |')$", "")).match(regex.matchedLeft()) || t == "img";
+                        outLeft = e.matchedLeft().length == 0 || (new EReg("(\\s|\"|\\(| |')$", "")).match(e.matchedLeft()) || t == "img";
                         var outRight: Bool;
-                        outRight = regex.matchedRight().length == 0 || (new EReg("^(\\s|\\.|,|\"|\\)| |:|!|\\?)", "")).match(regex.matchedRight()) || (new EReg("^\\{.*?@img\\}", "")).match(regex.matchedRight());
+                        outRight = e.matchedRight().length == 0 || (new EReg("^(\\s|\\.|,|\"|\\)| |:|!|\\?)", "")).match(e.matchedRight()) || (new EReg("^\\{.*?@img\\}", "")).match(e.matchedRight());
                         if (!outLeft && !outRight) {
                             var str4: String;
-                            str4 = "Missing space around tag: " + regex.matched(0);
+                            str4 = "Missing space around tag: " + e.matched(0);
                             warnings.push(str4 + " in \"" + str + "\".");
                         } else {
                             if (!outLeft) {
                                 var str5: String;
-                                str5 = "Missing space before tag: " + regex.matched(0);
+                                str5 = "Missing space before tag: " + e.matched(0);
                                 warnings.push(str5 + " in \"" + str + "\".");
                             } else {
                                 if (!outRight) {
                                     var str6: String;
-                                    str6 = "Missing space after tag: " + regex.matched(0);
+                                    str6 = "Missing space after tag: " + e.matched(0);
                                     warnings.push(str6 + " in \"" + str + "\".");
                                 }
                             }
@@ -572,14 +572,14 @@ class LangMod {
         var list: Array<String> = ([] : Array<String>);
         var v: { function hasNext(): Bool; function next(): String; } = srcTexts.iterator();
         while (v.hasNext()) {
-            var v1: String = v.next();
-            list.push(v1);
+            var v: String = v.next();
+            list.push(v);
         }
         var arr: Array<String> = list;
         var k: { function hasNext(): Bool; function next(): String; } = datTexts.keys();
         while (k.hasNext()) {
-            var k1: String = k.next();
-            while (arr.remove(k1)) {
+            var k: String = k.next();
+            while (arr.remove(k)) {
             }
         }
         if (arr.length > 0) {
@@ -590,14 +590,14 @@ class LangMod {
             var missingChars: Array<Null<Int>> = ([] : Array<Null<Int>>);
             var str: { function hasNext(): Bool; function next(): String; } = datTexts.iterator();
             while (str.hasNext()) {
-                var str1: String = str.next();
-                for (i in 0...str1.length) {
-                    var c: Null<Int> = str1.charCodeAt(i);
+                var str: String = str.next();
+                for (i in 0...str.length) {
+                    var c: Null<Int> = str.charCodeAt(i);
                     if (c == 10 || c == 9 || c == 32 || c == 13) {
                         continue;
                     }
                     if (!glyphs.exists(cast(c, Int)) && missingChars.indexOf(c, null) < 0) {
-                        dat.warnings.push('Glyph ${String.fromCharCode(cast(c, Int))} (0x${StringTools.hex(cast(c, Int), null)}) is not available in Dead-Cells font "${dat.lang.chars}" (used in "$str1").');
+                        dat.warnings.push('Glyph ${String.fromCharCode(cast(c, Int))} (0x${StringTools.hex(cast(c, Int), null)}) is not available in Dead-Cells font "${dat.lang.chars}" (used in "$str").');
                         missingChars.push(c);
                     }
                 }

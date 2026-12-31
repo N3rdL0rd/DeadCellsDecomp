@@ -159,20 +159,20 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         var flag: Bool;
         var dmgBonusMulPerks: Float = 1.0;
         var self = this;
-        var applyMutationDmgMult: ((String, Int) -> Void) = (this_, itemKind) -> {
-        var length: Int = self.parent.affects[itemKind].length;
+        var applyMutationDmgMult: ((String, Int) -> Void) = (itemKind2, affect) -> {
+        var length: Int = self.parent.affects[affect].length;
         if (length > 0) {
-            var inf: Rows.ItemRow2 = Data.item.byId.get(this_);
-            var scale: Float = cast(inf.props.prct, Float) + cast(inf.commonProps.customScaling, Float) * self.parent.getRelevantPerkTier(this_);
+            var inf: Rows.ItemRow2 = Data.item.byId.get(itemKind2);
+            var scale: Float = cast(inf.props.prct, Float) + cast(inf.commonProps.customScaling, Float) * self.parent.getRelevantPerkTier(itemKind2);
             dmgBonusMulPerks += scale;
         }
         return;
     };
-        var applyStackMutationDmgMult: ((String, Int) -> Void) = (this_, itemKind) -> {
-        var length: Int = self.parent.affects[itemKind].length;
+        var applyStackMutationDmgMult: ((String, Int) -> Void) = (itemKind2, affect) -> {
+        var length: Int = self.parent.affects[affect].length;
         if (length > 0) {
-            var inf: Rows.ItemRow2 = Data.item.byId.get(this_);
-            var scale: Float = (cast(inf.props.prct, Float) + cast(inf.commonProps.customScaling, Float) * self.parent.getRelevantPerkTier(this_)) * self.parent.countAffect(itemKind);
+            var inf: Rows.ItemRow2 = Data.item.byId.get(itemKind2);
+            var scale: Float = (cast(inf.props.prct, Float) + cast(inf.commonProps.customScaling, Float) * self.parent.getRelevantPerkTier(itemKind2)) * self.parent.countAffect(affect);
             dmgBonusMulPerks += scale;
         }
         return;
@@ -288,7 +288,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
     public override function postHitResultUpdate(atk: tool.atk.AttackData, target: Entity): Void {
         super.postHitResultUpdate(atk, target);
         var targetIsMob: Bool = Std.is(target, en.Mob);
-        var inf1: Rows.ItemRow2;
+        var inf: Rows.ItemRow2;
         if (targetIsMob && atk.hasTag(25)) {
             if ((atk.hasTag(18) || atk.source != null && atk.carrier == null && !atk.hasTag(14) && !atk.hasTag(29)) && atk.hasAffix("CounterAttack")) {
                 var inf: Rows.AffixRow;
@@ -296,8 +296,8 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 this.parent.setAffectS(50, cast(inf.props.duration, Float));
             }
             if (this.parent.inventory.hasItem("P_DmgParry")) {
-                inf1 = Data.item.byId.get("P_DmgParry");
-                var propsPower: Dynamic = inf1.props.power;
+                inf = Data.item.byId.get("P_DmgParry");
+                var propsPower: Dynamic = inf.props.power;
                 var propsPower2: Float;
                 var rangeRng: libs.Rand = null;
                 var rangeDeterministic: Bool = false;
@@ -351,16 +351,16 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                             propsPower2 = 0.0;
                     }
                 }
-                var dmg: Float = Const.scaleHeroValueToTier(propsPower2, this.parent.getRelevantPerkTier(inf1.id));
-                this.parent.setAffectS(108, cast(inf1.props.duration, Float), dmg, null);
+                var dmg: Float = Const.scaleHeroValueToTier(propsPower2, this.parent.getRelevantPerkTier(inf.id));
+                this.parent.setAffectS(108, cast(inf.props.duration, Float), dmg, null);
                 var cd2: tool.Cooldown = this.parent.cd;
                 cd2._setF(-1778384896, 1.0, false);
             }
-            inf1 = Data.item.byId.get("P_HealOnParry");
+            inf = Data.item.byId.get("P_HealOnParry");
             var flag: Bool = !(!atk.hasTag(18) && (atk.source == null || atk.carrier != null || atk.hasTag(14) || atk.hasTag(29)) || (cast target : en.Mob).isTrashMob() || !this.parent.inventory.hasItem("P_HealOnParry")) && !({
                 var cd3: tool.Cooldown = this.parent.cd;
                 var n: Int = -1776287744 | (target.__uid & 2097151);
-                var value4: Float = cast(inf1.props.duration, Float) * this.parent.cd.baseFps;
+                var value4: Float = cast(inf.props.duration, Float) * this.parent.cd.baseFps;
                 var flag2: Bool;
                 if (cd3.fastCheck.exists(n)) {
                     flag2 = true;
@@ -371,7 +371,7 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 flag2;
             });
             if (flag) {
-                var propsPrct: Null<Float> = inf1.props.prct;
+                var propsPrct: Null<Float> = inf.props.prct;
                 var propsPrct2: Float;
                 var rangeRng2: libs.Rand = null;
                 var rangeDeterministic2: Bool = false;
@@ -424,8 +424,8 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                             propsPrct2 = 0.0;
                     }
                 }
-                var scaleValueToTier: Float = Const.scaleValueToTier(propsPrct2, this.parent.getRelevantPerkTier(inf1.id), cast(inf1.commonProps.customScaling, Float));
-                var commonPropsScaledValueCap: Float = cast(inf1.commonProps.scaledValueCap, Float);
+                var scaleValueToTier: Float = Const.scaleValueToTier(propsPrct2, this.parent.getRelevantPerkTier(inf.id), cast(inf.commonProps.customScaling, Float));
+                var commonPropsScaledValueCap: Float = cast(inf.commonProps.scaledValueCap, Float);
                 var pct: Float;
                 pct = (scaleValueToTier < commonPropsScaledValueCap ? scaleValueToTier : commonPropsScaledValueCap);
                 if (this.parent.inventory.hasItem("P_Health")) {
@@ -448,25 +448,25 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 new pow.Heal(parent2, n2, cast 1, 0.2);
             }
             if (this.parent.inventory.hasItem("P_CDR_Parry")) {
-                inf1 = Data.item.byId.get("P_CDR_Parry");
+                inf = Data.item.byId.get("P_CDR_Parry");
                 var parent3: en.Hero = this.parent;
-                var relevantPerkTier: Int = this.parent.getRelevantPerkTier(inf1.id);
+                var relevantPerkTier: Int = this.parent.getRelevantPerkTier(inf.id);
                 var scaledValueCap: Float;
-                scaledValueCap = (inf1.commonProps.scaledValueCap == null ? 999.0 : cast(inf1.commonProps.scaledValueCap, Float));
-                var value9: Float = cast(inf1.commonProps.actcdr, Float) + (relevantPerkTier - 1) * cast(inf1.commonProps.actcdrIncPerTier, Float);
+                scaledValueCap = (inf.commonProps.scaledValueCap == null ? 999.0 : cast(inf.commonProps.scaledValueCap, Float));
+                var value9: Float = cast(inf.commonProps.actcdr, Float) + (relevantPerkTier - 1) * cast(inf.commonProps.actcdrIncPerTier, Float);
                 parent3.reduceAllActiveCooldowns((value9 < scaledValueCap ? value9 : scaledValueCap));
             }
             this.parent.onPerfectParry(atk);
         }
         if (this.parent.inventory.hasItem("P_CDR_Crit") && atk.hitResult == HitResult.Critical && targetIsMob && !this.parent.cd.fastCheck.exists(-1774190592)) {
-            inf1 = Data.item.byId.get("P_CDR_Crit");
+            inf = Data.item.byId.get("P_CDR_Crit");
             var cd4: tool.Cooldown = this.parent.cd;
-            cd4._setF(-1774190592, cast(inf1.props.effectCD, Float) * this.parent.cd.baseFps, false);
+            cd4._setF(-1774190592, cast(inf.props.effectCD, Float) * this.parent.cd.baseFps, false);
             var parent4: en.Hero = this.parent;
-            var relevantPerkTier2: Int = this.parent.getRelevantPerkTier(inf1.id);
+            var relevantPerkTier2: Int = this.parent.getRelevantPerkTier(inf.id);
             var scaledValueCap2: Float;
-            scaledValueCap2 = (inf1.commonProps.scaledValueCap == null ? 999.0 : cast(inf1.commonProps.scaledValueCap, Float));
-            var value10: Float = cast(inf1.commonProps.actcdr, Float) + (relevantPerkTier2 - 1) * cast(inf1.commonProps.actcdrIncPerTier, Float);
+            scaledValueCap2 = (inf.commonProps.scaledValueCap == null ? 999.0 : cast(inf.commonProps.scaledValueCap, Float));
+            var value10: Float = cast(inf.commonProps.actcdr, Float) + (relevantPerkTier2 - 1) * cast(inf.commonProps.actcdrIncPerTier, Float);
             parent4.reduceAllActiveCooldowns((value10 < scaledValueCap2 ? value10 : scaledValueCap2));
         }
         if (!this.parent.inventory.hasItem("P_Health")) {
@@ -593,9 +593,9 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
                 n17 = maxLife - this.parent.life;
                 var n18: Int;
                 n18 = (n17 > 0 ? n17 : 0);
-                var heal1001: Int;
-                heal1001 = (n14 < n18 ? n14 : n18);
-                this.parent.heal(heal1001);
+                var heal: Int;
+                heal = (n14 < n18 ? n14 : n18);
+                this.parent.heal(heal);
                 var cd7: tool.Cooldown;
                 cd7 = this.parent.cd;
                 cd7._setF(-1772093440, cast(a.props.coolDown, Float) * this.parent.cd.baseFps, false);
@@ -635,42 +635,42 @@ class HeroAttackSource extends tool.atk.AttackSource.AttackSourceImpl<en.Hero> {
         var targetIsLocked: Bool;
         targetIsLocked = !(target.affects[15].length <= 0) || !(target.affects[8].length <= 0) || target.affects[23].length > 0 || target.affects[133].length > 0;
         if (this.parent.inventory.hasItem("P_CDR_locked") && !this.parent.cd.fastCheck.exists(-1767899136) && targetIsMob && targetIsLocked && isCloseRange && atk.hasTag(17) && !atk.hasTag(13)) {
-            inf1 = Data.item.byId.get("P_CDR_locked");
+            inf = Data.item.byId.get("P_CDR_locked");
             var parent12: en.Hero = this.parent;
-            var relevantPerkTier3: Int = this.parent.getRelevantPerkTier(inf1.id);
+            var relevantPerkTier3: Int = this.parent.getRelevantPerkTier(inf.id);
             var scaledValueCap3: Float;
-            scaledValueCap3 = (inf1.commonProps.scaledValueCap == null ? 999.0 : cast(inf1.commonProps.scaledValueCap, Float));
-            var value22: Float = cast(inf1.commonProps.actcdr, Float) + (relevantPerkTier3 - 1) * cast(inf1.commonProps.actcdrIncPerTier, Float);
+            scaledValueCap3 = (inf.commonProps.scaledValueCap == null ? 999.0 : cast(inf.commonProps.scaledValueCap, Float));
+            var value22: Float = cast(inf.commonProps.actcdr, Float) + (relevantPerkTier3 - 1) * cast(inf.commonProps.actcdrIncPerTier, Float);
             parent12.reduceAllActiveCooldowns((value22 < scaledValueCap3 ? value22 : scaledValueCap3));
             var cd9: tool.Cooldown = this.parent.cd;
-            cd9._setF(-1767899136, cast(inf1.props.cooldown, Float) * this.parent.cd.baseFps, false);
+            cd9._setF(-1767899136, cast(inf.props.cooldown, Float) * this.parent.cd.baseFps, false);
         }
         if (atk.hasTag(1) && atk.finalDmg > 0 && targetIsMob) {
             var heroProps: { var coyoteTime: Float; var globalShieldRallyMalus: Float; var gravityFactor: Float; var heroLife: Float; var onHitGlobalShield: Float; var rallyLossPct: Float; var rallyLossTick: Float; var rallyPerHit: Float; var rallyPerHitCap: Float; var runSpd: Float; var speedComboClimb: Float; var speedComboDecayKills: Int; var speedComboDecayTime: Float; var speedComboMaxMobs: Float; var speedComboRoll: Float; var speedComboRun: Float; var unrallyableDamage: Float; } = this.parent.get_infos().props;
             var heal: Float = atk.finalDmg * heroProps.rallyPerHit;
             var value23: Float = this.parent.maxLife * heroProps.rallyPerHitCap;
-            var value24: Float = (value23 < heal ? value23 : heal);
+            var heal2: Float = (value23 < heal ? value23 : heal);
             if (this.parent.affects[28].length > 0) {
-                value24 *= 1.0 - heroProps.globalShieldRallyMalus;
+                heal2 *= 1.0 - heroProps.globalShieldRallyMalus;
             }
             var value25: Int;
-            if (value24 >= 0.0) {
-                value25 = Std.int(value24);
+            if (heal2 >= 0.0) {
+                value25 = Std.int(heal2);
             } else {
                 var value26: Int;
-                value26 = Std.int(value24);
-                value25 = (value24 == value26 ? value26 : value26 - 1);
+                value26 = Std.int(heal2);
+                value25 = (heal2 == value26 ? value26 : value26 - 1);
             }
-            var heal1: Int = Const.getIdealMobTier(value25);
-            var value27: Float = this.parent.life + heal1;
+            var heal3: Int = Const.getIdealMobTier(value25);
+            var value27: Float = this.parent.life + heal3;
             if (this.parent.curRally < value27) {
-                heal1 = Std.int(this.parent.curRally) - this.parent.life;
+                heal3 = Std.int(this.parent.curRally) - this.parent.life;
             }
-            if (heal1 > 0) {
+            if (heal3 > 0) {
                 if (ui.Console.ME.flags.exists("rally")) {
-                    ui.Console.ME.log("Rally heal=+" + heal1 + " HP", 8453888);
+                    ui.Console.ME.log("Rally heal=+" + heal3 + " HP", 8453888);
                 }
-                this.parent.heal(heal1);
+                this.parent.heal(heal3);
             }
         }
         this.applyNetworkingPerk(atk, target);

@@ -53,7 +53,7 @@ class EnterGiantRoom extends GameCinematic {
             nameBossTxt5.y = customStageHeight * 0.18;
             this.nameBossTxt.alpha = 0.0;
             this.nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
-            var bossDoor: en.inter.door.BossDoor;
+            var e: en.inter.door.BossDoor;
             if (!game.isTraining() && !game.isBossRush()) {
                 this.cm.__beginNewQueue();
                 this.cm.__add(function(): Void {
@@ -68,7 +68,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var pivot: SpritePivot;
         var libGroup: LibGroup;
-        var bossDoor: LibGroup;
+        var e: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "leftHeadSide", 0, false);
@@ -102,9 +102,9 @@ class EnterGiantRoom extends GameCinematic {
         this.boss.leftHand.cineStomp();
     }, 0, null);
                 if (bossDoors.length > 0) {
-                    for (e2 in bossDoors) {
+                    for (e in bossDoors) {
                         this.cm.__add(function(): Void {
-        e2.closeAndLock(function(): Void {
+        e.closeAndLock(function(): Void {
         });
     }, 0, null);
                     }
@@ -229,9 +229,9 @@ class EnterGiantRoom extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 2000, null);
-                for (e1 in forceFields) {
+                for (e in forceFields) {
                     this.cm.__add(function(): Void {
-        e1.close(null);
+        e.close(null);
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {
@@ -261,7 +261,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var pivot: SpritePivot;
         var libGroup: LibGroup;
-        var bossDoor: LibGroup;
+        var e: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sniff", 0, false);
@@ -276,7 +276,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var pivot: SpritePivot;
         var libGroup: LibGroup;
-        var bossDoor: LibGroup;
+        var e: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "leftHeadSide", 0, false);
@@ -286,7 +286,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var pivot: SpritePivot;
         var libGroup: LibGroup;
-        var bossDoor: LibGroup;
+        var e: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sniff", 0, false);
@@ -301,7 +301,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var pivot: SpritePivot;
         var libGroup: LibGroup;
-        var bossDoor: LibGroup;
+        var e: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "leftHeadSide", 0, false);
@@ -340,7 +340,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var pivot: SpritePivot;
         var libGroup: LibGroup;
-        var bossDoor: LibGroup;
+        var e: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "smile", 0, false);
@@ -374,7 +374,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var pivot: SpritePivot;
         var libGroup: LibGroup;
-        var bossDoor: LibGroup;
+        var e: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "suspicious", 0, false);
@@ -398,7 +398,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var pivot: SpritePivot;
         var libGroup: LibGroup;
-        var bossDoor: LibGroup;
+        var e: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "leftHeadSide", 0, false);
@@ -438,7 +438,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var pivot: SpritePivot;
         var libGroup: LibGroup;
-        var bossDoor: LibGroup;
+        var e: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "sad", 0, false);
@@ -488,7 +488,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var pivot: SpritePivot;
         var libGroup: LibGroup;
-        var bossDoor: LibGroup;
+        var e: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "angry", 0, false);
@@ -550,7 +550,7 @@ class EnterGiantRoom extends GameCinematic {
                 this.cm.__add(function() {
         var pivot: SpritePivot;
         var libGroup: LibGroup;
-        var bossDoor: LibGroup;
+        var e: LibGroup;
         var langT: FrameData;
         var bossSpr: HSprite = this.boss.spr;
                 bossSpr.set(null, "leftHeadSide", 0, false);
@@ -587,10 +587,10 @@ class EnterGiantRoom extends GameCinematic {
                     var n: Int;
                     n = 0;
                     while (n < bossDoors.length) {
-                        bossDoor = bossDoors[n];
+                        e = bossDoors[n];
                         n++;
                         this.cm.__add(function(): Void {
-        bossDoor.closeAndLock(function(): Void {
+        e.closeAndLock(function(): Void {
         });
     }, 0, null);
                     }
@@ -718,11 +718,11 @@ class EnterGiantRoom extends GameCinematic {
                 var n2: Int;
                 n2 = 0;
                 while (n2 < forceFields.length) {
-                    var forceField: en.inter.ForceField;
-                    forceField = forceFields[n2];
+                    var e: en.inter.ForceField;
+                    e = forceFields[n2];
                     n2++;
                     this.cm.__add(function(): Void {
-        forceField.close(null);
+        e.close(null);
     }, 0, null);
                 }
                 this.cm.__add(function(): Void {

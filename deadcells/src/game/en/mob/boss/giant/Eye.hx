@@ -85,17 +85,17 @@ class Eye extends en.Mob {
                 q = 1.0;
             }
             var r: Float = 1.0 - q;
-            var r1: Float = 1.0 - r * r;
+            var r2: Float = 1.0 - r * r;
             var spr2: HSprite = this.spr;
             spr2.scaleX = q;
             spr2.scaleY = q;
         } else {
-            var value: Float = this.stableTime / 0.5;
-            if (value > 1.0) { value = 1.0; }
-            var scaleX: Float = 1.0 - value * value;
+            var q: Float = this.stableTime / 0.5;
+            if (q > 1.0) { q = 1.0; }
+            var r: Float = 1.0 - q * q;
             var spr3: HSprite = this.spr;
-            spr3.scaleX = scaleX;
-            spr3.scaleY = scaleX;
+            spr3.scaleX = r;
+            spr3.scaleY = r;
         }
     }
 
@@ -219,16 +219,16 @@ class Eye extends en.Mob {
                 maxLength = 48.0;
                 var q: Float;
                 q = d / maxLength;
-                var value3: Float;
+                var q2: Float;
                 if (q < 0.0) {
-                    value3 = 0.0;
+                    q2 = 0.0;
                 } else {
-                    var value4: Float;
-                    value4 = (q > 1.0 ? 1.0 : q);
-                    value3 = value4;
+                    var q3: Float;
+                    q3 = (q > 1.0 ? 1.0 : q);
+                    q2 = q3;
                 }
-                value3 *= 0.2;
-                q = value3;
+                q2 *= 0.2;
+                q = q2;
                 this.dx += Math.cos(a) * q;
                 this.dy += Math.sin(a) * q;
                 this.dx += Math.cos(this.stableTime * 2.0) * 0.02;

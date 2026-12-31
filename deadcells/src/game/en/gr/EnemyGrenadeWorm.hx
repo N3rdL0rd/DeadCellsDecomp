@@ -33,8 +33,8 @@ class EnemyGrenadeWorm extends en.Grenade {
         var existings: Int = 0;
         var e: en.mob.S_HeroWorm;
         var e: en.mob.S_HeroWorm = null;
-        for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43454) : Array<en.mob.S_HeroWorm>)) {
-            e = e_it;
+        for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43454) : Array<en.mob.S_HeroWorm>)) {
+            e = e2;
             if (e.parent == hero && e.cd.fastCheck.exists(-2071986176) && e.life > 0 && !e.destroyed) {
                 existings++;
             }

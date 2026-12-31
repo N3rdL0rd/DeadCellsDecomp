@@ -108,15 +108,15 @@ class Section extends h2d.Flow {
             nameFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
             this.nameFlows.push(nameFlow);
             nameFlow.set_minWidth(nameFlow.set_maxWidth(512));
-            var mainFlow2: h2d.Flow = new h2d.Flow(null);
-            mainFlow2.set_isVertical(false);
-            mainFlow2.set_verticalAlign(h2d.Flow.FlowAlign.Top);
-            mainFlow2.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
-            this.splitFlows.push(mainFlow2);
+            var mainFlow: h2d.Flow = new h2d.Flow(null);
+            mainFlow.set_isVertical(false);
+            mainFlow.set_verticalAlign(h2d.Flow.FlowAlign.Top);
+            mainFlow.set_horizontalAlign(h2d.Flow.FlowAlign.Middle);
+            this.splitFlows.push(mainFlow);
             titleFlow.addChild(title);
-            mainFlow2.addChild(titleFlow);
-            mainFlow2.addChild(nameFlow);
-            super.addChild(mainFlow2);
+            mainFlow.addChild(titleFlow);
+            mainFlow.addChild(nameFlow);
+            super.addChild(mainFlow);
             this.lastNameFlow = nameFlow;
         }
         this.lastWasBig = big;
@@ -223,10 +223,10 @@ class Credits extends GameCinematic {
             this.delayer.addS(null, () -> pr.Game.ME.log.head(customHeadItem), t);
             t += 2;
         }
-        var customHeadItem1: String = "StaphyHead";
-        if ((pr.Game.ME.hero.inventory.hasItem("SpawnLilStaphy") || pr.Game.ME.hero.inventory.hasItem("LilStaphyStab")) && tool.HeadCheckHelper.unlockHead(customHeadItem1)) {
+        var customHeadItem4: String = "StaphyHead";
+        if ((pr.Game.ME.hero.inventory.hasItem("SpawnLilStaphy") || pr.Game.ME.hero.inventory.hasItem("LilStaphyStab")) && tool.HeadCheckHelper.unlockHead(customHeadItem4)) {
             this.delayer.addS(null, function(): Void {
-        var input1721 = (customHeadItem1);
+        var input1721 = (customHeadItem4);
         pr.Game.ME.log.head(input1721);
         }, t);
             t += 2;
@@ -245,22 +245,22 @@ class Credits extends GameCinematic {
             var ii: tool.InventItem;
             var hero2: en.Hero;
             switch ((l : LootType)) {
-                case MoneyGold(enumParam354):
-                    v = enumParam354;
-                case MoneyGem(enumParam355):
-                    v = enumParam355;
+                case MoneyGold(v2):
+                    v = v2;
+                case MoneyGem(v2):
+                    v = v2;
                 case GenericCell:
                 case GenericCellBonus:
                 case LeechDrop:
-                case Blueprint(i1001):
-                    var ii: tool.InventItem = tool.InventItem.fromItem(i1001, null);
-                    if (pr.Game.ME.hero.pickBlueprint(i1001)) {
+                case Blueprint(i):
+                    var ii: tool.InventItem = tool.InventItem.fromItem(i, null);
+                    if (pr.Game.ME.hero.pickBlueprint(i)) {
                     if (!ii.hasTag("InstantBlueprint")) {
-                        tool.log.LogUtils.logError("" + i1001 + " must have InstantBlueprint tag to be given at the end of the game!", cast { fileName: "src/cine/Credits.hx", lineNumber: 324, className: "cine.Credits", methodName: "new" });
+                        tool.log.LogUtils.logError("" + i + " must have InstantBlueprint tag to be given at the end of the game!", cast { fileName: "src/cine/Credits.hx", lineNumber: 324, className: "cine.Credits", methodName: "new" });
                     } else {
                         this.delayer.addS(null, function(): Void {
-                            var rarity = Cdb.getBlueprintRarity(i1001);
-                            pr.Game.ME.log.blueprint(i1001, rarity, true, false);
+                            var r = Cdb.getBlueprintRarity(i);
+                            pr.Game.ME.log.blueprint(i, r, true, false);
                         }, t);
                         t += 2;
                     }
@@ -370,12 +370,12 @@ class Credits extends GameCinematic {
                         t += 2;
                         }
                     }
-                case Ammo(i1, sprId):
+                case Ammo(i, sprId):
                 case HealDrop(prct):
-                case MoneyGoldCombo(enumParam358):
-                    v = enumParam358;
-                case MoneyGemCombo(enumParam359):
-                    v = enumParam359;
+                case MoneyGoldCombo(v2):
+                    v = v2;
+                case MoneyGemCombo(v2):
+                    v = v2;
                 case Heart(big):
             }
         }
@@ -527,13 +527,13 @@ class Credits extends GameCinematic {
             return;
         }
         var user: User = pr.Game.ME.user;
-        var itemName: String = "EvilEmpire";
-        if (user == null || user.itemMeta.hasUnlockedItem(itemName)) {
+        var eeCustomHeadItem: String = "EvilEmpire";
+        if (user == null || user.itemMeta.hasUnlockedItem(eeCustomHeadItem)) {
             return;
         }
         lastEESection.onDisplayEnd = function(): Void {
-            user.itemMeta.unlockItem(itemName);
-            pr.Game.ME.log.head(itemName);
+            user.itemMeta.unlockItem(eeCustomHeadItem);
+            pr.Game.ME.log.head(eeCustomHeadItem);
         };
     }
 

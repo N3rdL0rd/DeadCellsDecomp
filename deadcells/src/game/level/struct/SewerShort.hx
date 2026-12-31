@@ -8,8 +8,8 @@ import steam.Api;
 class SewerShort extends level.LevelStruct {
     public var exits: Array<RoomNode>;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {

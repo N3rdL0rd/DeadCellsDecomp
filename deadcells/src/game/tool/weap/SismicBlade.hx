@@ -64,10 +64,10 @@ class SismicBlade extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }
@@ -234,12 +234,12 @@ class SismicBlade extends tool.Cooldown.Weapon {
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e1: Entity;
-                    e1 = e.next();
+                    var e2: Entity;
+                    e2 = e.next();
                     var flag: Bool;
-                    if (e1.life > 0 && !e1.destroyed) {
+                    if (e2.life > 0 && !e2.destroyed) {
                         var value: Float;
-                        value = (this.pt.cx + 0.5) * 24.0 - (e1.cx + e1.xr) * 24.0;
+                        value = (this.pt.cx + 0.5) * 24.0 - (e2.cx + e2.xr) * 24.0;
                         flag = (value < 0.0 ? -value : value) <= 36.0;
                     } else {
                         flag = false;
@@ -247,7 +247,7 @@ class SismicBlade extends tool.Cooldown.Weapon {
                     var flag2: Bool;
                     if (flag) {
                         var value2: Float;
-                        value2 = (this.pt.cy + 0.5) * 24.0 - (e1.cy + e1.yr) * 24.0;
+                        value2 = (this.pt.cy + 0.5) * 24.0 - (e2.cy + e2.yr) * 24.0;
                         flag2 = (value2 < 0.0 ? -value2 : value2) <= 48.0;
                     } else {
                         flag2 = false;
@@ -258,11 +258,11 @@ class SismicBlade extends tool.Cooldown.Weapon {
                         a.addTag(1);
                         a.addTag(7);
                         a.addTag(14);
-                        tool.atk.AttackUtils.hit(a, e1);
+                        tool.atk.AttackUtils.hit(a, e2);
                         if (a.isSuccess()) {
                             var value3: Float;
-                            value3 = cast(this.itemInf.props.duration, Float) * (0.1 + 0.9 * e1.getDiminishingFactor(47, 8, 20, null));
-                            e1.setAffectS(15, value3);
+                            value3 = cast(this.itemInf.props.duration, Float) * (0.1 + 0.9 * e2.getDiminishingFactor(47, 8, 20, null));
+                            e2.setAffectS(15, value3);
                         }
                     }
                 }

@@ -234,17 +234,17 @@ class Bat extends Critter {
                 var value8: Float;
                 var owner: Cooldown = this.cd;
                 cd3._setF(339738624, (0.15 + Math.random() * 0.1) * owner.baseFps, true, null);
-                for (e1 in this.level.teamHero.members) {
+                for (e in this.level.teamHero.members) {
                     var value9: Float;
                     value9 = this.cx + this.xr;
                     var value10: Float;
                     value10 = this.cy + this.yr - this.radius / 24.0;
                     var value11: Float;
-                    value11 = e1.cx + e1.xr;
+                    value11 = e.cx + e.xr;
                     var value12: Float;
-                    value12 = e1.cy + e1.yr - 0.5 * e1.hei / 24.0;
-                    if (d2 >= (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) && e1.sightCheckCase(this.cx, this.cy, (null : Null<Int>))) {
-                        this.flee(e1);
+                    value12 = e.cy + e.yr - 0.5 * e.hei / 24.0;
+                    if (d2 >= (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) && e.sightCheckCase(this.cx, this.cy, (null : Null<Int>))) {
+                        this.flee(e);
                         break;
                     }
                 }

@@ -86,7 +86,7 @@ class TPSword extends tool.Cooldown.Weapon {
             var cinfAnimId: String = cinf.animId;
             var altAnim: String = (this.get_hasShield() ? cinf.props.altAnim : "");
             var animId: String = cinfAnimId + altAnim;
-            var a1: AnimManager = this.owner.spr.get_anim().play(animId, null, null).stopOnLastFrame();
+            var a: AnimManager = this.owner.spr.get_anim().play(animId, null, null).stopOnLastFrame();
             var cinfAnimSpd2: Float;
             if (cinf.animSpd != null) {
                 var cinfAnimSpd: Float;
@@ -96,11 +96,11 @@ class TPSword extends tool.Cooldown.Weapon {
                 cinfAnimSpd2 = 1.0;
             }
             var speed: Float = cinfAnimSpd2 * super.get_curSkill().getCastSpeed();
-            if (!a1.destroyed && a1.stack.length > 0) {
-                a1.stack[a1.stack.length - 1].speed = speed;
+            if (!a.destroyed && a.stack.length > 0) {
+                a.stack[a.stack.length - 1].speed = speed;
             }
             if (cinf.animSpd != null && cast(cinf.animSpd, Float) < 0.0) {
-                a1.reverse();
+                a.reverse();
             }
             if (this.get_hasShield() && (super.get_cycle() == 1 || super.get_cycle() == 3 || super.get_cycle() == 5 || super.get_cycle() == 7)) {
                 var shield: tool.weap.BaseShield;
@@ -902,10 +902,10 @@ class TPSword extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }

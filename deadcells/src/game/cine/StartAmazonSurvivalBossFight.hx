@@ -140,16 +140,16 @@ class StartAmazonSurvivalBossFight extends GameCinematic {
             flag3 = false;
         }
         if (flag3) {
-            for (e1 in bossDoors) {
+            for (e in bossDoors) {
                 var roomAt: Room;
-                roomAt = (e1._level == null ? null : ((e1._level == null ? null : e1._level.map)).getRoomAt(e1.cx, e1.cy));
+                roomAt = (e._level == null ? null : ((e._level == null ? null : e._level.map)).getRoomAt(e.cx, e.cy));
                 var servante14: en.mob.AmazonSurvival;
                 servante14 = this.servante;
                 if (roomAt == (servante14._level == null ? null : ((servante14._level == null ? null : servante14._level.map)).getRoomAt(servante14.cx, servante14.cy))) {
                     this.cm.__add(function(): Void {
-        e1.closeAndLock(function() {
-        if (e1.isMain) {
-            hero.lookAt(e1);
+        e.closeAndLock(function() {
+        if (e.isMain) {
+            hero.lookAt(e);
             pr.Game.ME.curLevel.fx.attackAnnounce(hero);
         }
     });

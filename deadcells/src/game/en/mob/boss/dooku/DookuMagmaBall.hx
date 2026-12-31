@@ -67,13 +67,13 @@ class DookuMagmaBall extends Entity {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var flag: Bool;
-            if (e1 != this && e1.life > 0) {
+            if (e2 != this && e2.life > 0) {
                 var a2: tool.Area = this.a;
-                if (e1.life > 0 && !e1.destroyed) {
-                    if (e1.useRectHitbox) {
+                if (e2.life > 0 && !e2.destroyed) {
+                    if (e2.useRectHitbox) {
                         if (a2.isCircle) {
                             var value: Float;
                             if (a2.relativeTo == null) {
@@ -84,7 +84,7 @@ class DookuMagmaBall extends Entity {
                                 value = (relativeTo2.cx + relativeTo2.xr) * 24.0 + a2.x * a2.relativeTo.dir;
                             }
                             var flag2: Bool;
-                            if (value >= (e1.cx + e1.xr) * 24.0 - e1.radius - a2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value >= (e2.cx + e2.xr) * 24.0 - e2.radius - a2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value2: Float;
                                 if (a2.relativeTo == null) {
                                     value2 = a2.x;
@@ -93,7 +93,7 @@ class DookuMagmaBall extends Entity {
                                     relativeTo3 = a2.relativeTo;
                                     value2 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + a2.x * a2.relativeTo.dir;
                                 }
-                                flag2 = value2 < (e1.cx + e1.xr) * 24.0 + e1.radius + a2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value2 < (e2.cx + e2.xr) * 24.0 + e2.radius + a2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -113,7 +113,7 @@ class DookuMagmaBall extends Entity {
                                         value3 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + a2.y;
                                     }
                                 }
-                                flag3 = value3 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - a2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value3 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - a2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
                             }
@@ -132,7 +132,7 @@ class DookuMagmaBall extends Entity {
                                         value4 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + a2.y;
                                     }
                                 }
-                                flag = value4 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value4 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + a2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -146,7 +146,7 @@ class DookuMagmaBall extends Entity {
                                 value5 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + a2.x * a2.relativeTo.dir;
                             }
                             var flag4: Bool;
-                            if (value5 >= (e1.cx + e1.xr) * 24.0 - e1.radius - a2.widPx * 0.5) {
+                            if (value5 >= (e2.cx + e2.xr) * 24.0 - e2.radius - a2.widPx * 0.5) {
                                 var value6: Float;
                                 if (a2.relativeTo == null) {
                                     value6 = a2.x;
@@ -155,7 +155,7 @@ class DookuMagmaBall extends Entity {
                                     relativeTo9 = a2.relativeTo;
                                     value6 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + a2.x * a2.relativeTo.dir;
                                 }
-                                flag4 = value6 < (e1.cx + e1.xr) * 24.0 + e1.radius + a2.widPx * 0.5;
+                                flag4 = value6 < (e2.cx + e2.xr) * 24.0 + e2.radius + a2.widPx * 0.5;
                             } else {
                                 flag4 = false;
                             }
@@ -175,7 +175,7 @@ class DookuMagmaBall extends Entity {
                                         value7 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + a2.y;
                                     }
                                 }
-                                flag5 = value7 >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - e1.hei * 0.5 - a2.heiPx * 0.5;
+                                flag5 = value7 >= (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 - e2.hei * 0.5 - a2.heiPx * 0.5;
                             } else {
                                 flag5 = false;
                             }
@@ -194,7 +194,7 @@ class DookuMagmaBall extends Entity {
                                         value8 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + a2.y;
                                     }
                                 }
-                                flag = value8 < (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 + e1.hei * 0.5 + a2.heiPx * 0.5;
+                                flag = value8 < (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 + e2.hei * 0.5 + a2.heiPx * 0.5;
                             } else {
                                 flag = false;
                             }
@@ -224,10 +224,10 @@ class DookuMagmaBall extends Entity {
                                 }
                             }
                             var value11: Float;
-                            value11 = (e1.cx + e1.xr) * 24.0;
+                            value11 = (e2.cx + e2.xr) * 24.0;
                             var value12: Float;
-                            value12 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
-                            flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (a2.widPx / 24.0 * 24.0 * 0.5 + e1.radius) * (a2.widPx / 24.0 * 24.0 * 0.5 + e1.radius);
+                            value12 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
+                            flag = (value9 - value11) * (value9 - value11) + (value10 - value12) * (value10 - value12) <= (a2.widPx / 24.0 * 24.0 * 0.5 + e2.radius) * (a2.widPx / 24.0 * 24.0 * 0.5 + e2.radius);
                         } else {
                             var value13: Float;
                             if (a2.relativeTo == null) {
@@ -238,7 +238,7 @@ class DookuMagmaBall extends Entity {
                                 value13 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + a2.x * a2.relativeTo.dir;
                             }
                             var flag6: Bool;
-                            if ((e1.cx + e1.xr) * 24.0 >= value13 - a2.widPx * 0.5 - e1.radius * 0.75) {
+                            if ((e2.cx + e2.xr) * 24.0 >= value13 - a2.widPx * 0.5 - e2.radius * 0.75) {
                                 var value14: Float;
                                 if (a2.relativeTo == null) {
                                     value14 = a2.x;
@@ -247,7 +247,7 @@ class DookuMagmaBall extends Entity {
                                     relativeTo18 = a2.relativeTo;
                                     value14 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + a2.x * a2.relativeTo.dir;
                                 }
-                                flag6 = (e1.cx + e1.xr) * 24.0 < value14 + a2.widPx * 0.5 + e1.radius * 0.75;
+                                flag6 = (e2.cx + e2.xr) * 24.0 < value14 + a2.widPx * 0.5 + e2.radius * 0.75;
                             } else {
                                 flag6 = false;
                             }
@@ -267,7 +267,7 @@ class DookuMagmaBall extends Entity {
                                         value15 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + a2.y;
                                     }
                                 }
-                                flag7 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 >= value15 - a2.heiPx * 0.5 - e1.radius * 0.75;
+                                flag7 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 >= value15 - a2.heiPx * 0.5 - e2.radius * 0.75;
                             } else {
                                 flag7 = false;
                             }
@@ -286,7 +286,7 @@ class DookuMagmaBall extends Entity {
                                         value16 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + a2.y;
                                     }
                                 }
-                                flag = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 < value16 + a2.heiPx * 0.5 + e1.radius * 0.75;
+                                flag = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5 < value16 + a2.heiPx * 0.5 + e2.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -298,12 +298,12 @@ class DookuMagmaBall extends Entity {
             } else {
                 flag = false;
             }
-            if (flag && !e1.cd._hasSetF(1621098496, 0.8 * e1.cd.baseFps, false) && super.isOpponent(e1)) {
+            if (flag && !e2.cd._hasSetF(1621098496, 0.8 * e2.cd.baseFps, false) && super.isOpponent(e2)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this.dooku, this.damage, null);
                 atk.addTag(9);
                 atk.addTag(7);
                 atk.addTag(5);
-                tool.atk.AttackUtils.hit(atk, e1);
+                tool.atk.AttackUtils.hit(atk, e2);
             }
         }
         var leftX: Float = this.dooku.floatingPlatforms[1].get_leftX();

@@ -42,8 +42,8 @@ class BossCellFound extends GameCinematic {
         c.cx = Std.int(v / 24);
         c.xr = (v - c.cx * 24) / 24;
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 35, null, 1200.0);
-        var sig = this.cm.signal;
-        _tween.end(function(): Void { sig(cast null); });
+        var f = this.cm.signal;
+        _tween.end(function(): Void { f(cast null); });
         }, 0, null);
         this.cm.__add(function(): Void {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return (c.cy + c.yr) * 24.0; }, function(x: Dynamic): Void {
@@ -68,8 +68,8 @@ class BossCellFound extends GameCinematic {
         c.cx = Std.int(v / 24);
         c.xr = (v - c.cx * 24) / 24;
     }, null, (hero.cx + hero.xr) * 24.0 + hero.dir * 20, TType.TEaseOut, 200.0);
-        var sig = this.cm.signal;
-        _tween.end(function(): Void { sig(cast null); });
+        var f = this.cm.signal;
+        _tween.end(function(): Void { f(cast null); });
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");

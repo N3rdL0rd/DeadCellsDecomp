@@ -115,8 +115,8 @@ class Morpher extends en.Mob {
             atk.playReleaseSfx(null, null);
             this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
         };
-        atk.dynOnTouchEntity = function(this_): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(e): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
         var inf1: Rows.MobSkillRow = super.getOldSkillInfos("morph");
         var durationS: Null<Float> = inf1.props.duration;

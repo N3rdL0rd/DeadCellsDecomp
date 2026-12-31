@@ -116,13 +116,13 @@ class MapGenerator {
         var repeat: Int = 0;
         var k: { function hasNext(): Bool; function next(): String; } = this.tplUseCounts.keys();
         while (k.hasNext()) {
-            var k1: String;
-            k1 = k.next();
-            if ((Data.room.byId.get(k1) : Data.Room) != null && (Data.room.byId.get(k1) : Data.Room).type != null) {
-                var id2: String = (Data.room.byId.get(k1) : Data.Room).type.id;
+            var k2: String;
+            k2 = k.next();
+            if ((Data.room.byId.get(k2) : Data.Room) != null && (Data.room.byId.get(k2) : Data.Room).type != null) {
+                var id2: String = (Data.room.byId.get(k2) : Data.Room).type.id;
                                 switch (id2) {
                     case "BasicKeyDoor", "Combat", "Corridor", "Teleport":
-                        var v: Null<Int> = (cast this.tplUseCounts : haxe.Constraints.IMap<Dynamic, Null<Int>>).get(k1);
+                        var v: Null<Int> = (cast this.tplUseCounts : haxe.Constraints.IMap<Dynamic, Null<Int>>).get(k2);
                         if (v > 1) {
                             repeat += v - 1;
                         }
@@ -180,8 +180,8 @@ class MapGenerator {
             var r: RoomNode = stack.pop();
             r.children.sort((a, b) -> -Reflect.compare(a.childPriority, b.childPriority));
             var c: RoomNode = null;
-            for (c_it in r.children) {
-                c = c_it;
+            for (c2 in r.children) {
+                c = c2;
                 stack.push(c);
             }
             for (c in r.zChildren) {
@@ -193,8 +193,8 @@ class MapGenerator {
 
     public function tryGenerateMap(): Bool {
         var stack: Array<RoomNode> = [this.root];
-        var keys: Iterator<String> = this.tplUseCounts.keys();
-        for (k in keys) {
+        var k: Iterator<String> = this.tplUseCounts.keys();
+        for (k in k) {
             this.tplUseCounts.set(k, 0);
         }
         var rootTemplates: Array<RoomTemplate> = cast this.getTemplates(this.root, "Corridor");
@@ -316,9 +316,9 @@ class MapGenerator {
             c.template = null;
         }
         for (i in 0...parentRoom.children.length) {
-            var info: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; };
-            info = { parentRoom: parentRoom, indexChild: i, childRoom: parentRoom.children[i], parentLink: ec[i] };
-            if (!this.tryPlaceChildren(info)) {
+            var context: { var childRoom: RoomNode; var indexChild: Int; var parentLink: RoomTemplateLink; var parentRoom: RoomNode; };
+            context = { parentRoom: parentRoom, indexChild: i, childRoom: parentRoom.children[i], parentLink: ec[i] };
+            if (!this.tryPlaceChildren(context)) {
                 return false;
             }
         }
@@ -566,15 +566,15 @@ class MapGenerator {
         } else {
             var m: { function toString(): String; function set(a0: Dynamic, a1: Dynamic): Void; function remove(a0: Dynamic): Bool; function keys(): { function hasNext(): Bool; function next(): Dynamic; }; function iterator(): { function hasNext(): Bool; function next(): Dynamic; }; function get(a0: Dynamic): Dynamic; function exists(a0: Dynamic): Bool; } = this.templates.get(node.group);
             if (m != null) {
-                var roomTemplates: Array<RoomTemplate>;
-                roomTemplates = m.get(node.rType);
-                validTemplates = roomTemplates;
-                if (altKind != null && (roomTemplates == null || roomTemplates.length == 0)) {
-                    roomTemplates = m.get(altKind);
-                    validTemplates = roomTemplates;
+                var validTemplates2: Array<RoomTemplate>;
+                validTemplates2 = m.get(node.rType);
+                validTemplates = validTemplates2;
+                if (altKind != null && (validTemplates2 == null || validTemplates2.length == 0)) {
+                    validTemplates2 = m.get(altKind);
+                    validTemplates = validTemplates2;
                 }
-                if (roomTemplates != null) {
-                    validTemplates = cast roomTemplates.copy();
+                if (validTemplates2 != null) {
+                    validTemplates = cast validTemplates2.copy();
                 }
             }
         }
@@ -587,19 +587,19 @@ class MapGenerator {
         if (validTemplates == null || validTemplates.length == 0) {
             var s: String = "No valid template for " + Std.string(node);
             if (node != null) {
-                var str: String;
-                str = s + " ## Constraints: ";
-                s = str;
+                var s2: String;
+                s2 = s + " ## Constraints: ";
+                s = s2;
                 if (node.forcedTemplate != null) {
-                    str = str + "forceTpl=" + node.forcedTemplate.id + "; ";
-                    s = str;
+                    s2 = s2 + "forceTpl=" + node.forcedTemplate.id + "; ";
+                    s = s2;
                 }
                 if (node.parent != null && !node.isZRoot) {
-                    str = str + "parent=1; ";
-                    s = str;
+                    s2 = s2 + "parent=1; ";
+                    s = s2;
                 }
                 if (node.children.length > 0) {
-                    s = str + "children=" + node.children.length + "; ";
+                    s = s2 + "children=" + node.children.length + "; ";
                 }
                 var join: String;
                 if (node.zLinks.length == 0) {

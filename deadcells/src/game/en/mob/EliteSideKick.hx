@@ -12,9 +12,9 @@ class EliteSideKick extends en.Mob {
     }
 
     public static function create(lvl: pr.Level, x: Int, y: Int, e: en.Mob): en.mob.EliteSideKick {
-        var e1: en.mob.EliteSideKick = new en.mob.EliteSideKick(lvl, x, y, e);
-        e1.init();
-        return e1;
+        var e2: en.mob.EliteSideKick = new en.mob.EliteSideKick(lvl, x, y, e);
+        e2.init();
+        return e2;
     }
 
     @:s public var lostParentCpt: Int;
@@ -121,8 +121,8 @@ class EliteSideKick extends en.Mob {
         atk.dynOnChargeComplete = function(): Void {
             this._level.fx.playEnmAnim("trackerAtkFx/fxTrackerAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 0.75, atk.getCastSpeed(), null);
         };
-        atk.dynOnTouchEntity = function(this_): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+        atk.dynOnTouchEntity = function(e): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         };
     }
 

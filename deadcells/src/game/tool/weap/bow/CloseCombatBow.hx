@@ -38,7 +38,7 @@ class CloseCombatBow extends tool.weap.BaseBow {
         b.createLight(glowColor, 1.2, 5.0 * value2, 0.35);
         var atk2 = atk;
         var b2 = b;
-        b.beforeHit = (__lam0: Entity, __lam1: tool.atk.AttackData) -> {
+        b.beforeHit = (e: Entity, a: tool.atk.AttackData) -> {
             if (b2.getElapsedDistRatio() <= 0.35) {
                 atk2.addTag(2);
             } else {

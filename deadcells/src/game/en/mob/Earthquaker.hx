@@ -172,8 +172,8 @@ class Earthquaker extends en.Mob {
                 var nativeArray: hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>;
                 nativeArray = new hl.NativeArray<{ @:optional var animationIntensity: Null<Float>; @:optional var animationScale: h3d.Vector; @:optional var animationSpeed: Null<Float>; @:optional var animationTextureMask: h3d.mat.Texture; var inner: Int; @:optional var key: Null<Int>; @:optional var outer: Null<Int>; @:optional var power: Null<Float>; }>(1);
                 nativeArray[0] = cast { inner: 16777215, outer: (5359871 : Null<Int>) };
-                var glowDatas = hl.types.ArrayObj.alloc(nativeArray);
-                ((cast this.spr.getShader(GlowKey) : GlowKey)).setGlowDatas((cast glowDatas));
+                var colorsData = hl.types.ArrayObj.alloc(nativeArray);
+                ((cast this.spr.getShader(GlowKey) : GlowKey)).setGlowDatas((cast colorsData));
                 this.cd._setF(2088763392, 0.06 * this.cd.baseFps, false);
             }
             if (!this.cd._hasSetF(2090860544, 0.1 * this.cd.baseFps, false)) {
@@ -250,7 +250,7 @@ class Earthquaker extends en.Mob {
             this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
             this._level.viewport.shakeS(0.2, 0.5, 1.0);
         };
-        atk.dynOnTouchEntity = (this_) -> {
+        atk.dynOnTouchEntity = (e) -> {
         var flag: Bool;
         var levelMap: LevelMap;
         var tr0_var361_2: Bool;
@@ -368,25 +368,25 @@ class Earthquaker extends en.Mob {
         var tr0_rtLimit0:Null<Int> = null;
         var tr0_rtOwner0:Entity = this;
         var tr0_var13: Bool;
-        if (Std.is(this_, en.inter.Door) || Std.is(this_, en.active.EtheralDoorSocle)) {
+        if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
             if (this._level == null) {
                 tr0_var9 = null;
             } else {
                 tr0_var9 = this._level.map;
             }
-            var tr0_eCx: Int = this_.cx;
-            var tr0_eCy: Int = this_.cy;
+            var tr0_eCx: Int = e.cx;
+            var tr0_eCy: Int = e.cy;
             tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
         } else {
             tr0_var13 = false;
         }
         if (tr0_var13) {
-            tr0_var361_2 = this.sightCheckCase(this_.cx - 1, this_.cy, (null : Null<Int>)) || this.sightCheckCase(this_.cx + 1, this_.cy, (null : Null<Int>));
+            tr0_var361_2 = this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
         } else {
             var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
             var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-            var tr0_var115: Int = Std.int((this_.cx + this_.xr) * 24.0 / 24.0);
-            var tr0_var126: Int = Std.int(((this_.cy + this_.yr) * 24.0 - this_.hei * 0.5) / 24.0);
+            var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+            var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
             if (tr0_rtLimit0 != null) {
                 var tr0_var127: Int = tr0_var95;
                 var tr0_var29: Int = tr0_var106;
@@ -729,7 +729,7 @@ class Earthquaker extends en.Mob {
             }
         }
         if (tr0_var361_2) {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
         }
         return;
     };

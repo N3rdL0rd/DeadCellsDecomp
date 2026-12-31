@@ -140,24 +140,24 @@ class Curser extends en.Mob {
         super.initSkills();
         var projectileAtk: tool.skill.MobSkill = (cast super.getSkill("projectile") : tool.skill.MobSkill);
         var projectileSkill: tool.skill.SkillProjectile = projectileAtk.getProjectile("curse");
-        projectileSkill.spawnCustomBullet = function(attackData: tool.atk.AttackData, __lam1: Float): en.Bullet {
+        projectileSkill.spawnCustomBullet = function(skillData: tool.atk.AttackData, ang: Float): en.Bullet {
                 var sprite: String = projectileSkill.sprite;
                 if (sprite == null) {
                     sprite = "smallArrow";
                 }
-                var bullet: en.bu.HomingBullet = new en.bu.HomingBullet(this, this.aTarget, attackData, __lam1, projectileSkill.speed, sprite, cast(projectileAtk.infos.props.duration, Float));
+                var bullet: en.bu.HomingBullet = new en.bu.HomingBullet(this, this.aTarget, skillData, ang, projectileSkill.speed, sprite, cast(projectileAtk.infos.props.duration, Float));
                 bullet.init();
                 var bmp: Null<Float> = projectileAtk.infos.props.bump;
-                bullet.bump(cast(bmp, Float) * Math.cos(__lam1), cast(bmp, Float) * Math.sin(__lam1), null);
+                bullet.bump(cast(bmp, Float) * Math.cos(ang), cast(bmp, Float) * Math.sin(ang), null);
                 var loop: AnimManager = bullet.spr.get_anim().play(projectileSkill.sprite, null, null).loop(null);
                 if (!loop.destroyed && loop.stack.length > 0) {
                     loop.stack[loop.stack.length - 1].speed = 0.5;
                 }
-                bullet.beforeHit = function(attackData: Entity, __lam1: tool.atk.AttackData) {
-                if (__lam1 != null && Std.is(attackData, en.Hero)) {
-                    tool.atk.AttackUtils.hit(__lam1, attackData);
-                    if (__lam1.hitResult != HitResult.Miss && __lam1.hitResult != HitResult.Block) {
-                        (cast attackData : en.Hero).curse(cast(projectileAtk.infos.props.count, Int), null, true);
+                bullet.beforeHit = function(skillData: Entity, ang: tool.atk.AttackData) {
+                if (ang != null && Std.is(skillData, en.Hero)) {
+                    tool.atk.AttackUtils.hit(ang, skillData);
+                    if (ang.hitResult != HitResult.Miss && ang.hitResult != HitResult.Block) {
+                        (cast skillData : en.Hero).curse(cast(projectileAtk.infos.props.count, Int), null, true);
                     }
                 }
             };

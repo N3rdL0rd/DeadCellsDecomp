@@ -159,9 +159,9 @@ class Infection extends Process {
             var all = (cast (cast (Data.infectionRule.all)) : Array<{ @:optional var description: String; var group: Int; @:optional var icon: Rows.ItemRowIcon; var isActive: Bool; @:optional var maxTier: Null<Int>; @:optional var minTier: Null<Int>; @:optional var props: { @:optional var aggroTeleportCharge: Null<Float>; @:optional var alertRange: Null<Int>; @:optional var heroDamageBonus: Null<Float>; @:optional var maxEliteTransformationCD: Null<Float>; @:optional var maxMobSpawningCD: Null<Float>; @:optional var minEliteTransformationCD: Null<Float>; @:optional var minMobSpawningCD: Null<Float>; @:optional var mobDamageBonus: Null<Float>; @:optional var speedMultiplierValue: Null<Float>; @:optional var value: Null<Float>; @:optional var volteDividerValue: Null<Float>; }; @:optional var ruleId: String; @:optional var title: String; }>);
         var idx = 0;
         while (idx < all.length) {
-            var rule_it = all[idx++];
-                ruleProcess = (cast this.rules.get(rule_it.ruleId) : pr.InfectionRule);
-                if (ruleProcess != null && !this.isInfectionRuleActive(rule_it.ruleId)) {
+            var rule = all[idx++];
+                ruleProcess = (cast this.rules.get(rule.ruleId) : pr.InfectionRule);
+                if (ruleProcess != null && !this.isInfectionRuleActive(rule.ruleId)) {
                     ruleProcess.deactivate();
                 }
             }

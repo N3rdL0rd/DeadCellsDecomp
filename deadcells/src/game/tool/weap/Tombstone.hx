@@ -14,8 +14,8 @@ class Tombstone extends tool.Cooldown.Weapon {
     public function new(o: en.Hero, i: tool.InventItem) {
         super(o, i);
         this.modelNumRandDeck = new RandDeck(null);
-        for (i1 in 1...this.itemInf.props.count) {
-            this.modelNumRandDeck.push(i1);
+        for (i in 1...this.itemInf.props.count) {
+            this.modelNumRandDeck.push(i);
         }
         this.modelNumRandDeck.shuffle();
         var m: Null<Int> = this.modelNumRandDeck.pop();
@@ -107,10 +107,10 @@ class Tombstone extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }
@@ -195,8 +195,8 @@ class Tombstone extends tool.Cooldown.Weapon {
             skill.dynOnChargeStart = function(): Bool {
         return bumped = false;
     };
-            skill.dynOnCharging = function(value: Float): Void {
-                if (value >= cast(chainInf.props.fullCharge, Float)) {
+            skill.dynOnCharging = function(ratio: Float): Void {
+                if (ratio >= cast(chainInf.props.fullCharge, Float)) {
                     if (!bumped) {
                         Boot.ME.slowMo((((skill.chargeF : Float) > 0.0 ? skill.framesToSec(skill.chargeF) : 0.0) : Float), 0.7, null, null);
                         this.owner.bump(this.owner.dir * cast(chainInf.props.speed, Float), 0.0, null);

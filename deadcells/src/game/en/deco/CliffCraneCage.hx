@@ -28,28 +28,28 @@ class CliffCraneCage extends en.deco.Pendulum {
 
     public override function initGfx(): Void {
         this.sbChain = this._level.sbPendulum_ChainBack;
-        var str: String;
+        var dcName2: String;
         var dcName: String;
         if (this.cabled) {
-            str = "chainBotCable";
+            dcName2 = "chainBotCable";
             dcName = "chainBotCable";
         } else {
-            str = "chainBot";
+            dcName2 = "chainBot";
             dcName = "chainBot";
         }
         this.dc = null;
         var slib2: SpriteLib = this._level.slib;
         var rnd: ((Int) -> Int) = null;
         var zero: Int = 0;
-        if (str == null || zero < 0 || !slib2.groups.exists(str) || (slib2.groups.get(str) : LibGroup).frames.length <= zero) {
+        if (dcName2 == null || zero < 0 || !slib2.groups.exists(dcName2) || (slib2.groups.get(dcName2) : LibGroup).frames.length <= zero) {
             throw "Unknown group " + dcName;
         }
-        var currentGroup: LibGroup = (str == null ? slib2.currentGroup : slib2.groups.get(str));
+        var currentGroup: LibGroup = (dcName2 == null ? slib2.currentGroup : slib2.groups.get(dcName2));
         var dcFrame: Int = (rnd == null ? Std.random : rnd)(currentGroup.frames.length);
         var flag: Bool;
         if (!(Main.ME != null && Main.ME.options.noBlood == false)) {
             var slib3: SpriteLib = this._level.slib;
-            var str2: String = str + "_noblood";
+            var str2: String = dcName2 + "_noblood";
             if (!(str2 != null && dcFrame >= 0 && slib3.groups.exists(str2))) {
                 flag = false;
             } else {

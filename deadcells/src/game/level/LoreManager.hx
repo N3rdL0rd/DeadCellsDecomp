@@ -119,9 +119,9 @@ class LoreManager implements hxbit.Serializable {
                         this.get_fx().candleFire(x, y);
                     });
                 case "cuveBubble":
-                    var width1: Int = 65;
-                    var height1: Int = 104;
-                    var offsetX: Null<Float> = if (this.r.flags.toInt() & 4 != 0) -cast(eInf.wid, Float) - width1 else eInf.wid;
+                    var width2: Int = 65;
+                    var height2: Int = 104;
+                    var offsetX: Null<Float> = if (this.r.flags.toInt() & 4 != 0) -cast(eInf.wid, Float) - width2 else eInf.wid;
                     var offsetY: Null<Float> = eInf.hei;
                     e.onUpdate = (function(): Void {
                         var cd2: Cooldown = e.cd;
@@ -134,7 +134,7 @@ class LoreManager implements hxbit.Serializable {
                             flag = false;
                         }
                         if (!flag) {
-                            this.get_fx().cliffCuveBubble(e.x + cast(offsetX, Float), e.y + cast(offsetY, Float), width1, height1, true, this.get_fx().bgAddSb, this.get_fx().bgDisplaceSb);
+                            this.get_fx().cliffCuveBubble(e.x + cast(offsetX, Float), e.y + cast(offsetY, Float), width2, height2, true, this.get_fx().bgAddSb, this.get_fx().bgDisplaceSb);
                         }
                     });
                 case "fire":
@@ -742,14 +742,14 @@ class LoreManager implements hxbit.Serializable {
             }
         }
         this.sprites = null;
-        for (e1 in this.lights) {
-            if (e1 != null && e1.parent != null) {
-                e1.parent.removeChild(e1);
+        for (e in this.lights) {
+            if (e != null && e.parent != null) {
+                e.parent.removeChild(e);
             }
         }
         this.lights = null;
-        for (e2 in this.emitters) {
-            e2.dispose();
+        for (e in this.emitters) {
+            e.dispose();
         }
         this.emitters = null;
     }
@@ -1136,8 +1136,8 @@ class LoreManager implements hxbit.Serializable {
                 case LE_GlobalRoomLoot:
                     this.gc.cm.__add(function(): Void { this.onDropLoot(e, by, null); }, 0, null);
                     this.gc.cm.__add(function(): Void { events.remove(event); }, 0, null);
-                case LE_ExaminableLoot(eid1):
-                    this.gc.cm.__add(function(): Void { this.onDropLoot(e, by, eid1); }, 0, null);
+                case LE_ExaminableLoot(eid):
+                    this.gc.cm.__add(function(): Void { this.onDropLoot(e, by, eid); }, 0, null);
                     this.gc.cm.__add(function(): Void { events.remove(event); }, 0, null);
                 case LE_Anim(id, spd, loop, stop):
                     if (loop) {
@@ -1183,15 +1183,15 @@ class LoreManager implements hxbit.Serializable {
                     this.gc.cm.__add(function(): Void { events.remove(event); }, 0, null);
                 case LE_Pause(t):
                     this.gc.cm.__add(() -> {
-                        var rpSignal = this.gc.signal;
-                        var rpSignal2: (Void -> Void) = () -> rpSignal("pause");
+                        var f = this.gc.signal;
+                        var rpSignal2: (Void -> Void) = () -> f("pause");
         this.level.delayer.addS(null, rpSignal2, t);
         return;
     }, 0, null);
                     this.gc.cm.__add(function(): Void {
                     }, 0, "pause");
-                case LE_CustomLoreEvent(id1):
-                    this.gc.cm.__add(function(): Void { this.onCustomEvent(id1, e); }, 0, null);
+                case LE_CustomLoreEvent(id):
+                    this.gc.cm.__add(function(): Void { this.onCustomEvent(id, e); }, 0, null);
             }
         }
         this.gc.cm.__add(function(): Void { e.closeAllTexts(); }, 0, null);
@@ -1353,13 +1353,13 @@ class LoreManager implements hxbit.Serializable {
                     bp.init();
                 }
                 if (!pr.Game.ME.user.itemMeta.hasRevealedItem("SoulKnight")) {
-                    var bp1: en.loot.Blueprint;
-                    bp1 = new en.loot.Blueprint(this.level, e.cx + e.dir, e.cy, "SoulKnight");
-                    bp1.init();
+                    var bp: en.loot.Blueprint;
+                    bp = new en.loot.Blueprint(this.level, e.cx + e.dir, e.cy, "SoulKnight");
+                    bp.init();
                 }
                 var inlineL41: Array<en.inter.npc.SoulKnightBug> = pr.Level.inlineL41(this.level.entitiesByClass, 8961);
-                for (e1 in inlineL41) {
-                    e1.onBlueprintsDropped();
+                for (e in inlineL41) {
+                    e.onBlueprintsDropped();
                 }
             case "dropTrident":
                 pr.Game.ME.user.itemMeta.unlockItem("Trident");
@@ -1585,16 +1585,16 @@ class LoreManager implements hxbit.Serializable {
                     if (examinableId != null) {
                         continue;
                     }
-                    var e1 = new en.inter.ItemDrop(this.level, e.cx, e.cy, i, true, false);
-                    e1.init();
-                    e1.dx = 0.12 * (by == null ? e1.dir : ((e1.cx + e1.xr) * 24.0 > (by.cx + by.xr) * 24.0 ? -1 : 1));
+                    var e2 = new en.inter.ItemDrop(this.level, e.cx, e.cy, i, true, false);
+                    e2.init();
+                    e2.dx = 0.12 * (by == null ? e2.dir : ((e2.cx + e2.xr) * 24.0 > (by.cx + by.xr) * 24.0 ? -1 : 1));
                 case LoreEventExaminableDrop(i, eid):
                     if (examinableId == null || eid != examinableId) {
                         continue;
                     }
-                    var e1 = new en.inter.ItemDrop(this.level, e.cx, e.cy, i, true, false);
-                    e1.init();
-                    e1.dx = 0.12 * (by == null ? e1.dir : ((e1.cx + e1.xr) * 24.0 > (by.cx + by.xr) * 24.0 ? -1 : 1));
+                    var e2 = new en.inter.ItemDrop(this.level, e.cx, e.cy, i, true, false);
+                    e2.init();
+                    e2.dx = 0.12 * (by == null ? e2.dir : ((e2.cx + e2.xr) * 24.0 > (by.cx + by.xr) * 24.0 ? -1 : 1));
                 default:
             }
         }

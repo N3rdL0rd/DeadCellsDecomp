@@ -276,7 +276,7 @@ class Duelist extends en.Mob {
         fxs.set("thrust1", "fxDuelistAtkA/fxDuelistAtkA");
         fxs.set("thrust2", "fxDuelistAtkB/fxDuelistAtkB");
         fxs.set("thrust3", "fxDuelistAtkB/fxDuelistAtkB");
-        var initThrust: ((String, String) -> ((Float) -> Void)) = function(value5: String, __lam1: String): ((Float) -> Void) {
+        var initThrust: ((String, String) -> ((Float) -> Void)) = function(value5: String, followUp: String): ((Float) -> Void) {
                 var inf: Rows.MobSkillRow = this.getOldSkillInfos(value5);
                 var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
                 atk.addFrontRect(inf.radius, 2.0, null, null, null);
@@ -294,7 +294,7 @@ class Duelist extends en.Mob {
                 if (!play.destroyed && play.stack.length > 0) {
                     play.stack[play.stack.length - 1].speed = cast(inf.execAnimSpd, Float);
                 }
-                if (__lam1 != null) {
+                if (followUp != null) {
                     this.spr.get_anim().stopOnLastFrame();
                 }
                 atk.playReleaseSfx(null, null);
@@ -340,10 +340,10 @@ class Duelist extends en.Mob {
                         this.bump(value12, 0.0, true);
                     }
                 }
-                if (__lam1 != null) {
-                    var oldSkill: OldSkill = this.getOldSkill(__lam1);
+                if (followUp != null) {
+                    var oldSkill: OldSkill = this.getOldSkill(followUp);
                     if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-                        throw "Not a OldMobSkill: " + __lam1;
+                        throw "Not a OldMobSkill: " + followUp;
                     }
                     this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
                 }

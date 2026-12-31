@@ -10,8 +10,8 @@ class ClockTower extends level.LevelStruct {
     public var importants: Array<String>;
     public var crosses: Array<RoomNode>;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -59,9 +59,9 @@ class ClockTower extends level.LevelStruct {
         if (cross.children.length <= 1) {
             n.set_parent(cross);
         } else {
-            var exit1: RoomNode = super.getId("exit");
+            var exit: RoomNode = super.getId("exit");
             for (c in cross.children) {
-                if (c != exit1 && !c.isParentOf(exit1, null)) {
+                if (c != exit && !c.isParentOf(exit, null)) {
                     var rng: Rand = this.rng;
                     var seed2: Float = (rng.seed * 16807.0) % 2147483647.0;
                     rng.seed = seed2;
@@ -110,8 +110,8 @@ class ClockTower extends level.LevelStruct {
         }
         this.createNode(null, "CT_BellTreasure", null, null).addBefore(this.rng.arrayPick(cast targets), null);
         super.addRooms("Combat", null, 46, 3, "start", "exit", null);
-        for (r1 in this.importants) {
-            this.createNode("Combat", null, 46, null).addBefore(null, r1);
+        for (r in this.importants) {
+            this.createNode("Combat", null, 46, null).addBefore(null, r);
         }
         var roomNodes: Array<RoomNode> = ([] : Array<RoomNode>);
         for (item5 in this.all) {
@@ -193,8 +193,8 @@ class ClockTower extends level.LevelStruct {
         }
         var r: RoomNode;
         var r: RoomNode;
-        for (r_it in this.all) {
-            r = r_it;
+        for (r2 in this.all) {
+            r = r2;
             if (r.children.length == 1 && r.parent != null) {
                 r.children[0].setConstraint(LinkConstraint.UpOnly);
             }
@@ -209,8 +209,8 @@ class ClockTower extends level.LevelStruct {
         r = this.rng.arraySplice(cast crosses);
         var upDone: Bool = false;
         var c: RoomNode;
-        for (c_it in (cast r.children : Array<RoomNode>)) {
-            c = c_it;
+        for (c2 in (cast r.children : Array<RoomNode>)) {
+            c = c2;
             if (!(c != exit && !c.isParentOf(exit, null))) {
                 c.setConstraint(LinkConstraint.HorizontalOnly);
             } else {
@@ -222,10 +222,10 @@ class ClockTower extends level.LevelStruct {
                 }
             }
         }
-        var r1: RoomNode;
-        for (r1_it in crosses) {
-            r1 = r1_it;
-            for (c in r1.children) {
+        var r2: RoomNode;
+        for (r in crosses) {
+            r2 = r;
+            for (c in r2.children) {
                 if (c != exit && !c.isParentOf(exit, null)) {
                     c.setConstraint(LinkConstraint.HorizontalOnly);
                 } else {
@@ -240,30 +240,30 @@ class ClockTower extends level.LevelStruct {
             }
         }
         var towerRooms: Array<RoomNode> = roomNodes3;
-        var r1: RoomNode;
-        for (r1_it in towerRooms.copy()) {
-            r1 = r1_it;
-            if (r1.parentLinkConstraint == LinkConstraint.HorizontalOnly) {
-                this.createNode("Teleport", null, 47, null).setConstraint(LinkConstraint.HorizontalOnly).addBefore(r1, null);
+        var r2: RoomNode;
+        for (r in towerRooms.copy()) {
+            r2 = r;
+            if (r2.parentLinkConstraint == LinkConstraint.HorizontalOnly) {
+                this.createNode("Teleport", null, 47, null).setConstraint(LinkConstraint.HorizontalOnly).addBefore(r2, null);
             }
         }
-        var r1: RoomNode;
-        for (r1_it in towerRooms) {
-            r1 = r1_it;
-            if (r1.isParentOf(exit, null)) {
-                r1.childPriority = 1;
+        var r2: RoomNode;
+        for (r in towerRooms) {
+            r2 = r;
+            if (r2.isParentOf(exit, null)) {
+                r2.childPriority = 1;
             }
         }
-        var r1: RoomNode;
-        for (r1_it in towerRooms.copy()) {
-            r1 = r1_it;
-            if (r1.children.length == 0 && r1 != exit) {
-                super.createTeleportAfter(r1, null);
+        var r2: RoomNode;
+        for (r in towerRooms.copy()) {
+            r2 = r;
+            if (r2.children.length == 0 && r2 != exit) {
+                super.createTeleportAfter(r2, null);
             }
         }
-        for (r1 in towerRooms.copy()) {
-            if (r1.parent != null && r1.calcTypeDistance("Teleport", true) > 2) {
-                super.createTeleportBefore(r1, null).setConstraint(LinkConstraint.UpOnly);
+        for (r2 in towerRooms.copy()) {
+            if (r2.parent != null && r2.calcTypeDistance("Teleport", true) > 2) {
+                super.createTeleportBefore(r2, null).setConstraint(LinkConstraint.UpOnly);
             }
         }
         this.createNode(null, "CT_VSpacer", null, null).addAfter(null, "start");

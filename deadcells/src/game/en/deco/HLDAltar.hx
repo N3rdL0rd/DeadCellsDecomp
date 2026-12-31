@@ -33,10 +33,10 @@ class HLDAltar extends en.Deco {
         this._level.lDisp.applyLayerConf(this.spr, "MainBackProps", 0.5);
         var cfg: { @:optional var gradientName: String; @:optional var gradientScale: Null<Float>; @:optional var layer: String; @:optional var lightDepth: Null<Float>; var lightType: Int; } = this._level.lDisp.getLayerConf("MainBackProps");
         if (cfg != null && cfg.lightType != 0) {
-            var friendAtlas1: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
-            if (friendAtlas1 != null) {
+            var friendAtlas: SpriteLib = Assets.tryGetAtlas(DynamicLoadAtlas.Friends);
+            if (friendAtlas != null) {
                 var normalMapTexture: h3d.mat.Texture;
-                normalMapTexture = friendAtlas1.getNormalMapFromSprite(this.spr);
+                normalMapTexture = friendAtlas.getNormalMapFromSprite(this.spr);
                 if (normalMapTexture != null) {
                     this.spr.addOrUpdateNormalMapTexture(normalMapTexture);
                 }

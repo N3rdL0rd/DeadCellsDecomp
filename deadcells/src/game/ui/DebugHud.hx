@@ -124,9 +124,9 @@ class DebugHud extends Pkg_libs_Process {
         if (!this.root.visible || pr.Game.ME == null || pr.Game.ME.curLevel == null) {
             return;
         }
-        var level_: pr.Level = pr.Game.ME.curLevel;
-        var m: { var cx: Int; var cy: Int; var gx: Int; var gy: Int; var sx: Int; var sy: Int; } = level_.getMouse();
-        var r: Room = level_.map.getRoomAt(m.cx, m.cy);
+        var level: pr.Level = pr.Game.ME.curLevel;
+        var m: { var cx: Int; var cy: Int; var gx: Int; var gy: Int; var sx: Int; var sy: Int; } = level.getMouse();
+        var r: Room = level.map.getRoomAt(m.cx, m.cy);
         if (m != null && r != null) {
             var roomCoordinate: String = '${(m.cx - r.x)}, ${(m.cy - r.y)}';
             var mouse: h2d.Text = this.mouse;
@@ -142,7 +142,7 @@ class DebugHud extends Pkg_libs_Process {
         this.textureCountText.updateValue(MemoryManagerExtender.getTexturesCount(Boot.ME.engine.mem));
         this.textureMemText.updateValue(Std.int(MemoryManagerExtender.getTextureMemoryUsed(Boot.ME.engine.mem) / 1000.0));
         this.lights.set_text('lights : nvisible=${PointLight.nvisible} nupdated=${PointLight.nupdated}');
-        this.mobs.set_text('Mobs count=${level_.get_mobsLeftCount()} / ${level_.get_totalMobCount()} (exclude malaise spawned)');
+        this.mobs.set_text('Mobs count=${level.get_mobsLeftCount()} / ${level.get_totalMobCount()} (exclude malaise spawned)');
         if (g != null && g.hero != null && g.hero.controller != null) {
             var hc: tool.Controller.ControllerAccess = g.hero.controller;
             var joystick: h2d.Text = this.joystick;
@@ -276,10 +276,10 @@ class DebugHud extends Pkg_libs_Process {
         var shouldResize: Bool;
         var severity: { function hasNext(): Bool; function next(): tool.log.Severity; } = logOutput.severityData.keys();
         while (severity.hasNext()) {
-            var severity1: tool.log.Severity = severity.next();
-            var text: h2d.Text = this.logsTexts.get(severity1);
-            var count: Int = (cast logOutput.severityData.get(severity1) : { var count: Int; var textColor: Int; }).count;
-            var severityName = "" + Std.string(severity1);
+            var severity: tool.log.Severity = severity.next();
+            var text: h2d.Text = this.logsTexts.get(severity);
+            var count: Int = (cast logOutput.severityData.get(severity) : { var count: Int; var textColor: Int; }).count;
+            var severityName = "" + Std.string(severity);
             var severityShort = severityName.substr(0, 3);
             text.set_text('$severityShort : $count');
             if (count > 0) {
@@ -310,11 +310,11 @@ class DebugHud extends Pkg_libs_Process {
         this.logsTexts = new haxe.ds.EnumValueMap<Dynamic,h2d.Text>();
         var severity: { function hasNext(): Bool; function next(): tool.log.Severity; } = logOutput.severityData.keys();
         while (severity.hasNext()) {
-            var severity1: tool.log.Severity = severity.next();
+            var severity: tool.log.Severity = severity.next();
             var text: h2d.Text = new h2d.Text(Assets.font18, this.logsFlow);
-            var get2: { var count: Int; var textColor: Int; } = logOutput.severityData.get(severity1);
+            var get2: { var count: Int; var textColor: Int; } = logOutput.severityData.get(severity);
             text.set_textColor(get2.textColor);
-            this.logsTexts.set(severity1, text);
+            this.logsTexts.set(severity, text);
         }
         this.updateLogsDisplay();
         this.onResize();

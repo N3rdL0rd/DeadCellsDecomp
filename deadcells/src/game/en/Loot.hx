@@ -15,18 +15,18 @@ class Loot extends Entity {
         var v: Int;
         var flag: Bool;
         switch (lk) {
-            case MoneyGold(enumParam124):
-                v = enumParam124;
-                var enumParam: Null<Int> = enumParam124;
+            case MoneyGold(v2):
+                v = v2;
+                var enumParam: Null<Int> = v2;
                 if (enumParam == null) {
                     enumParam = 1;
                 }
                 var goldOre: en.loot.GoldOre = new en.loot.GoldOre(lvl, cx, cy, enumParam, false);
                 goldOre.init();
                 return goldOre;
-            case MoneyGem(enumParam125):
-                v = enumParam125;
-                var gem: en.loot.Gem = new en.loot.Gem(lvl, cx, cy, enumParam125, false);
+            case MoneyGem(v2):
+                v = v2;
+                var gem: en.loot.Gem = new en.loot.Gem(lvl, cx, cy, v2, false);
                 gem.init();
                 return gem;
             case GenericCell:
@@ -102,18 +102,18 @@ class Loot extends Entity {
                 var healDrop2: en.loot.HealDrop = new en.loot.HealDrop(lvl, cx, cy, pct);
                 healDrop2.init();
                 return healDrop2;
-            case MoneyGoldCombo(enumParam126):
-                v = enumParam126;
-                var enumParam2: Null<Int> = enumParam126;
+            case MoneyGoldCombo(v2):
+                v = v2;
+                var enumParam2: Null<Int> = v2;
                 if (enumParam2 == null) {
                     enumParam2 = 1;
                 }
                 var goldOre2: en.loot.GoldOre = new en.loot.GoldOre(lvl, cx, cy, enumParam2, true);
                 goldOre2.init();
                 return goldOre2;
-            case MoneyGemCombo(enumParam127):
-                v = enumParam127;
-                var gem2: en.loot.Gem = new en.loot.Gem(lvl, cx, cy, enumParam127, true);
+            case MoneyGemCombo(v2):
+                v = v2;
+                var gem2: en.loot.Gem = new en.loot.Gem(lvl, cx, cy, v2, true);
                 gem2.init();
                 return gem2;
             case Heart(big):
@@ -306,11 +306,11 @@ class Loot extends Entity {
         this.magnetedTo = e;
     }
 
-    public function updateMagnet(pow_: Float): Void {
-        this.frict = 0.92 - 0.3 * pow_;
+    public function updateMagnet(pow: Float): Void {
+        this.frict = 0.92 - 0.3 * pow;
         var magnetedTo: Entity = this.magnetedTo;
         var a: Float = (magnetedTo == null ? 0.0 : Math.atan2((magnetedTo.cy + magnetedTo.yr) * 24.0 - magnetedTo.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (magnetedTo.cx + magnetedTo.xr) * 24.0 - (this.cx + this.xr) * 24.0));
-        var s: Float = 0.06 + 0.25 * pow_;
+        var s: Float = 0.06 + 0.25 * pow;
         this.dx += Math.cos(a) * s;
         this.dy += Math.sin(a) * s;
     }

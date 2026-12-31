@@ -7,8 +7,8 @@ import libs.Rand;
 class ModedLevel extends level.LevelStruct {
     public static var nextLevel: String = "";
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
         var scriptManager: tool.mod.script.ScriptManager = tool.mod.script.ScriptManager.get_instance();
         scriptManager.initLevelStruct(this);
     }

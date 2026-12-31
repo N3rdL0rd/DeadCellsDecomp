@@ -38,8 +38,8 @@ class HeroMainSkillsManager extends tool.HeroManager {
 
     public override function preUpdate(): Void {
         var skill: tool.Cooldown.HeroMainSkill = null;
-        for (skill_it in this.skills) {
-            skill = skill_it;
+        for (skill2 in this.skills) {
+            skill = skill2;
             skill.preUpdate();
         }
         for (skill in this.skills) {

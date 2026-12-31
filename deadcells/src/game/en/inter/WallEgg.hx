@@ -770,12 +770,12 @@ class WallEgg extends en.Interactive {
 
     public override function setDepth(layer: Int): Void {
         var e: HSprite = null;
-        for (e_it in this.links) {
-            e = e_it;
+        for (e2 in this.links) {
+            e = e2;
             this._level.scroller.addChildAt(e, layer);
         }
-        for (e1 in this.gibs) {
-            this._level.scroller.addChildAt(e1.e, layer);
+        for (e in this.gibs) {
+            this._level.scroller.addChildAt(e.e, layer);
         }
         this._level.scroller.addChildAt(this.core2, layer);
         super.setDepth(layer);
@@ -790,16 +790,16 @@ class WallEgg extends en.Interactive {
         if (core != null && core.parent != null) {
             core.parent.removeChild(core);
         }
-        var e1: HSprite = null;
-        for (e1_it in this.veins) {
-            e1 = e1_it;
-            if (e1 != null && e1.parent != null) {
-                e1.parent.removeChild(e1);
+        var e: HSprite = null;
+        for (e2 in this.veins) {
+            e = e2;
+            if (e != null && e.parent != null) {
+                e.parent.removeChild(e);
             }
         }
-        for (e1 in this.links) {
-            if (e1 != null && e1.parent != null) {
-                e1.parent.removeChild(e1);
+        for (e in this.links) {
+            if (e != null && e.parent != null) {
+                e.parent.removeChild(e);
             }
         }
         for (e in this.gibs) {
@@ -844,26 +844,26 @@ class WallEgg extends en.Interactive {
         var core24: HSprite = this.core2;
         core24.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
         core24.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        var e1: HSprite;
-        for (e1_it in this.veins) {
-            e1 = e1_it;
+        var e: HSprite;
+        for (e2 in this.veins) {
+            e = e2;
             if (this.mobData == null) {
-                e1.set_visible(false);
+                e.set_visible(false);
             } else {
                 var rotation: Float;
-                rotation = e1.rotation + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
-                e1.rotation = rotation;
+                rotation = e.rotation + Math.random() * 0.02 * (Std.random(2) * 2 - 1);
+                e.rotation = rotation;
             }
         }
         var i: Int = 0;
-        for (e1 in this.links) {
+        for (e in this.links) {
             var uid: Float;
             uid = this.__uid;
             var me: pr.Game;
             me = pr.Game.ME;
             var value3: Float;
             value3 = Math.cos(uid + me.ftime * 0.1 + i * 2);
-            e1.scaleY = 1.0 + 0.1 * value3;
+            e.scaleY = 1.0 + 0.1 * value3;
             i++;
         }
         i = 0;
@@ -1303,15 +1303,15 @@ class WallEgg extends en.Interactive {
         var rtPaired28934Obj = this._level.lAudio;
         var rtPaired28934Loader = hxd.Res.get_loader();
         rtPaired28934Obj.playEventAt((cast rtPaired28934Loader.loadCache("sfx/enm/egg_break.wav", hxd.res.Sound) : hxd.res.Sound), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
-        var e1: en.Mob = this._level.attachMob(this.mobData);
-        e1.setPosCase(this.cx, this.cy, null, null);
-        e1.dx = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
-        e1.dy = -0.1 + Math.random() * 0.4;
-        e1.setNemesisTarget(this._level.game.hero);
-        e1.lockAiS(0.1 + Math.random() * 0.19999999999999998);
-        e1.setAffectS(63, 99999.0);
+        var e: en.Mob = this._level.attachMob(this.mobData);
+        e.setPosCase(this.cx, this.cy, null, null);
+        e.dx = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
+        e.dy = -0.1 + Math.random() * 0.4;
+        e.setNemesisTarget(this._level.game.hero);
+        e.lockAiS(0.1 + Math.random() * 0.19999999999999998);
+        e.setAffectS(63, 99999.0);
         for (i in 0...this.mobData.carriedInfection) {
-            e1.setAffectS(115, 99999.0, cast 0, null);
+            e.setAffectS(115, 99999.0, cast 0, null);
         }
         {
             var spr: HSprite = this.spr;

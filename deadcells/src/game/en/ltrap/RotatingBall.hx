@@ -252,13 +252,13 @@ class RotatingBall extends en.LevelTrap {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var value: Float = (this.cx + this.xr) * 24.0 + Math.cos(this.ang) * this.radius;
             var value2: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 + Math.sin(this.ang) * this.radius;
-            var value3: Float = (e1.cx + e1.xr) * 24.0;
-            var value4: Float = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+            var value3: Float = (e.cx + e.xr) * 24.0;
+            var value4: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             var value5: Float = Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2));
-            if (this.bRadius + e1.radius >= value5 && !e1.cd._hasSetF(926941184, (cast 1) * e1.cd.baseFps, false)) {
+            if (this.bRadius + e.radius >= value5 && !e.cd._hasSetF(926941184, (cast 1) * e.cd.baseFps, false)) {
                 var values: Array<Float> = [15.0];
                 var rand: libs.Rand = null;
                 var value6: Float;
@@ -293,17 +293,17 @@ class RotatingBall extends en.LevelTrap {
                 }
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, value6, null);
                 a.addTag(19);
-                tool.atk.AttackUtils.hit(a, e1);
+                tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
-                    e1.cancelVelocities();
-                    if (Std.is(e1, en.Hero) || Std.is(e1, pow.PolloPower)) {
-                        var hero: en.Hero = (Std.is(e1, pow.PolloPower) ? (cast e1 : pow.PolloPower).pHero : (cast e1 : en.Hero));
+                    e.cancelVelocities();
+                    if (Std.is(e, en.Hero) || Std.is(e, pow.PolloPower)) {
+                        var hero: en.Hero = (Std.is(e, pow.PolloPower) ? (cast e : pow.PolloPower).pHero : (cast e : en.Hero));
                         this.onHitHero(hero);
                     }
-                    e1.setAffectS(8, 0.15);
-                    var dir: Int = (e1 == null ? this.dir : ((e1.cx + e1.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
-                    e1.bump(dir * 0.35, -0.15, null);
-                    if (Std.is(e1, en.Hero)) {
+                    e.setAffectS(8, 0.15);
+                    var dir: Int = (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1));
+                    e.bump(dir * 0.35, -0.15, null);
+                    if (Std.is(e, en.Hero)) {
                         Boot.ME.slowMo(0.4, 0.3, null, null);
                         this.cd._setF(931135488, this.cd.baseFps, false);
                         if (!this.cd._hasSetF(1000341504, 99999.0 * this.cd.baseFps, false) && Main.ME != null && Main.ME.options.noBlood == false) {

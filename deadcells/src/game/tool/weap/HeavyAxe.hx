@@ -49,10 +49,10 @@ class HeavyAxe extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }
@@ -104,15 +104,15 @@ class HeavyAxe extends tool.Cooldown.Weapon {
             var diffTime: Float = timeBeforeAnimImpact - timeBeforeSkillImpact;
             this.owner.spr.get_anim().setPlayRatio(diffTime / totalAnimTime);
         }
-        this.owner.spr.get_anim().onEnterFrame = (this_) -> {
+        this.owner.spr.get_anim().onEnterFrame = (indexFrame) -> {
         var frameShake: Int = Std.int(cast(cinf.props.threshold, Float));
         var frameBump: Int = Std.int(cast(cinf.props.fullCharge, Float));
         var sprGroupName: String = this.owner.spr.groupName;
-        if (sprGroupName == cinf.animId && this_ == frameShake) {
+        if (sprGroupName == cinf.animId && indexFrame == frameShake) {
             this.doGroundShake(cinf);
         }
         var sprGroupName2: String = this.owner.spr.groupName;
-        if (sprGroupName2 == cinf.animId && this_ == frameBump) {
+        if (sprGroupName2 == cinf.animId && indexFrame == frameBump) {
             this.owner.bump(cast(this.get_curSkillInf().props.speed, Float) * this.owner.dir, 0.0, null);
         }
         return;

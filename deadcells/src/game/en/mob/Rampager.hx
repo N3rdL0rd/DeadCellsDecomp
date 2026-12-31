@@ -172,8 +172,8 @@ class Rampager extends en.Mob {
     };
         this.initAtk("chain 2", "chain 1", "fxRampagerAtkB");
         this.initAtk("chain 1", "chain 2", "fxRampagerAtkA");
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("rampage");
-        this.rampageSkl = super.createOldMobSkill(inf1);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("rampage");
+        this.rampageSkl = super.createOldMobSkill(inf2);
         this.rampageSkl.dynOnChargeStart = function() {
         this.rampageSkl.playChargeSfx(null, null);
         this.spr.get_anim().play("rage", null, null).loop(null);
@@ -181,7 +181,7 @@ class Rampager extends en.Mob {
     };
         this.rampageSkl.dynOnExecute = (inf) -> {
         var cd2: tool.Cooldown = this.cd;
-        cd2._setF(205520896, inf1.coolDown * this.cd.baseFps, false);
+        cd2._setF(205520896, inf2.coolDown * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
         cd3._unsetK(1692401664);
         this.spr.get_anim().stopWithStateAnims();
@@ -312,12 +312,12 @@ class Rampager extends en.Mob {
                 this.rampageSkl.resetCoolDown();
             }
         };
-        atk.dynOnTouchEntity = (this_) -> {
+        atk.dynOnTouchEntity = (e) -> {
         var get3: Rows.MobRow;
-        tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
-        if (this_.life > 0 && !this_.destroyed) {
+        tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
+        if (e.life > 0 && !e.destroyed) {
             var value6: Float = this.dir * cast(inf.props.bump, Float);
-            this_.bump(value6 * 0.5, 0.0, null);
+            e.bump(value6 * 0.5, 0.0, null);
         } else {
             var cd2: tool.Cooldown = this.cd;
             cd2._unsetK(205520896);

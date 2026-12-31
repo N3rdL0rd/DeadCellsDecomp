@@ -24,9 +24,9 @@ class ControlIcon extends h2d.Object {
     }
 
     public static function action(act: Int, xr: Null<Float> = 0.0, yr: Null<Float> = 0.0, p: h2d.Object): ControlIcon {
-        var controlIcon: ControlIcon = new ControlIcon(xr, yr, p);
-        controlIcon.setAction(act);
-        return controlIcon;
+        var i: ControlIcon = new ControlIcon(xr, yr, p);
+        i.setAction(act);
+        return i;
     }
 
     public static function syncAll(): Void {
@@ -183,16 +183,16 @@ class ControlIcon extends h2d.Object {
                     if (code == null) {
                         return;
                     }
-                    var tf1: h2d.Text = new h2d.Text(Assets.buttonFont, null);
-                    tf1.set_textColor(0);
+                    var tf2: h2d.Text = new h2d.Text(Assets.buttonFont, null);
+                    tf2.set_textColor(0);
                     var keyName: String = Options.keyName(cast(code, Int));
-                    tf1.set_text(keyName);
-                    tf1.scaleX = 1.0;
-                    tf1.scaleY = 1.0;
-                    var n: Int = Math.ceil(tf1.get_textWidth() * tf1.scaleX) + 4;
+                    tf2.set_text(keyName);
+                    tf2.scaleX = 1.0;
+                    tf2.scaleY = 1.0;
+                    var n: Int = Math.ceil(tf2.get_textWidth() * tf2.scaleX) + 4;
                     this.width = ((n > 16 ? n : 16) : Int);
                     this.height = 16.0;
-                    setX(tf1, Std.int((this.width - tf1.get_textWidth() * tf1.scaleX) * 0.5));
+                    setX(tf2, Std.int((this.width - tf2.get_textWidth() * tf2.scaleX) * 0.5));
                     var leftName: String = "keyboardLeft";
                     var rightName: String = "keyboardRight";
                     var middleName: String = "keyboardTile";
@@ -211,22 +211,22 @@ class ControlIcon extends h2d.Object {
                     if (assetsUi.pages.length > 1) {
                         throw "Cannot access tile when there is multiple pages";
                     }
-                    var tileGroup: h2d.TileGroup = new h2d.TileGroup(assetsUi.pages[0], this);
+                    var icon2: h2d.TileGroup = new h2d.TileGroup(assetsUi.pages[0], this);
                     var tile2: h2d.Tile = Assets.ui.getTile(leftName, 0, 0, 0);
-                    tileGroup.content.addTransform(0, 0, 1.0, 1.0, 0.0, tileGroup.curColor, tile2);
+                    icon2.content.addTransform(0, 0, 1.0, 1.0, 0.0, icon2.curColor, tile2);
                     var width: Int = Std.int(this.width);
                     var tile3: h2d.Tile = Assets.ui.getTile(rightName, 0, 1, 0);
-                    tileGroup.content.addTransform(width, 0, 1.0, 1.0, 0.0, tileGroup.curColor, tile3);
+                    icon2.content.addTransform(width, 0, 1.0, 1.0, 0.0, icon2.curColor, tile3);
                     if (this.width > 16.0) {
                         var value: Float = this.width - 16.0;
                         var tile4: h2d.Tile = Assets.ui.getTile(middleName);
-                        tileGroup.content.addTransform(8, 0, value, 1.0, 0.0, tileGroup.curColor, tile4);
+                        icon2.content.addTransform(8, 0, value, 1.0, 0.0, icon2.curColor, tile4);
                     }
-                    super.addChild(tf1);
-                    tileGroup.x -= this.width * this.xr;
-                    tileGroup.y -= this.height * this.yr;
-                    tf1.x -= this.width * this.xr;
-                    tf1.y -= this.height * this.yr;
+                    super.addChild(tf2);
+                    icon2.x -= this.width * this.xr;
+                    icon2.y -= this.height * this.yr;
+                    tf2.x -= this.width * this.xr;
+                    tf2.y -= this.height * this.yr;
                     this.width *= this.get_pixelScale();
                     this.height *= this.get_pixelScale();
                     var pixelScale: Float = this.get_pixelScale();

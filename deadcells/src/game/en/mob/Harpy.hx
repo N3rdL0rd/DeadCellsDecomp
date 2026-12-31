@@ -132,8 +132,8 @@ class Harpy extends en.Mob {
             this.move.stop();
             atk.playChargeSfx(null, null);
         };
-        atk.dynOnCharging = (this_) -> {
-            this._level.fx.chargeCaster(this, this_, 16711680);
+        atk.dynOnCharging = (r) -> {
+            this._level.fx.chargeCaster(this, r, 16711680);
             if (this.shouldDecideAttackAngle(atk)) {
                 this.decideChargeAng();
             } else {
@@ -159,28 +159,28 @@ class Harpy extends en.Mob {
             this.cancelVelocities();
             atk.playReleaseSfx(null, null);
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("cc");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.canUse = () -> !this.cd.fastCheck.exists(559939584);
-        atk1.addFrontCircle(inf1.radius, null, null);
-        atk1.dynOnChargeStart = () -> {
+        var inf3: Rows.MobSkillRow = super.getOldSkillInfos("cc");
+        var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf3);
+        atk2.canUse = () -> !this.cd.fastCheck.exists(559939584);
+        atk2.addFrontCircle(inf3.radius, null, null);
+        atk2.dynOnChargeStart = () -> {
             this.move.stop();
             this.dx *= 0.03;
             this.dy *= 0.03;
-            atk1.playChargeSfx(null, null);
+            atk2.playChargeSfx(null, null);
             var play: AnimManager = this.spr.get_anim().play("walkToLoadMelee", null, null);
             play.play("loadMeleeLoop", 99999, true);
             if (!play.destroyed && play.stack.length > 0) {
                 play.stack[play.stack.length - 1].speed = 0.5;
             }
         };
-        atk1.dynOnChargeComplete = () -> {
-            var p: HParticle = this._level.fx.playEnmAnimTop("FxHarpy/fxAtkMelee", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk1.getCastSpeed(), null);
+        atk2.dynOnChargeComplete = () -> {
+            var p: HParticle = this._level.fx.playEnmAnimTop("FxHarpy/fxAtkMelee", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, atk2.getCastSpeed(), null);
             this.spr.get_anim().play("atkMelee", null, null);
-            atk1.playReleaseSfx(null, null);
+            atk2.playReleaseSfx(null, null);
         };
-        atk1.dynOnTouchEntity = function(inf): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
+        atk2.dynOnTouchEntity = function(inf): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, inf3.power, null, inf);
         };
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("flee");
         this.flee = new OldSkill(inf2.id, this, this.onFlee);
@@ -997,13 +997,13 @@ class Harpy extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var flag: Bool;
-            if (e1 == null) {
+            if (e == null) {
                 flag = false;
             } else {
                 var value: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
@@ -1011,17 +1011,17 @@ class Harpy extends en.Mob {
                     var value3: Float;
                     value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     var value4: Float;
-                    value4 = (e1.cx + e1.xr) * 24.0;
+                    value4 = (e.cx + e.xr) * 24.0;
                     var value5: Float;
-                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value5 = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
                     value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
                 }
-                flag = value <= (this.radius + e1.radius) * (this.radius + e1.radius);
+                flag = value <= (this.radius + e.radius) * (this.radius + e.radius);
             }
             var flag2: Bool;
             if (flag) {
                 var cd2: tool.Cooldown = this.cd;
-                var n: Int = 1721761792 | (e1.__uid & 2097151);
+                var n: Int = 1721761792 | (e.__uid & 2097151);
                 var value6: Float = 0.35 * this.cd.baseFps;
                 var flag3: Bool;
                 if (cd2.fastCheck.exists(n)) {
@@ -1035,7 +1035,7 @@ class Harpy extends en.Mob {
                 flag2 = false;
             }
             if (flag2) {
-                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("charge").power, null, e1);
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("charge").power, null, e);
                 var p: HParticle = this._level.fx.playEnmAnimTop("FxHarpy/fxAtkDash", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, null, null, null);
                 p.userData = this;
                 p.onUpdate = this._level.fx._trackEntity;
@@ -1269,8 +1269,8 @@ class Harpy extends en.Mob {
                 }
             }
         }
-        var value9: Float = (this.cx + this.xr) * 24.0;
-        var value10: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
+        var oldX: Float = (this.cx + this.xr) * 24.0;
+        var oldY: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         super.fixedUpdate();
         if (this.charging && (super.isUnconscious() || super.moveBlocked())) {
             this.stopCharge();
@@ -1278,7 +1278,7 @@ class Harpy extends en.Mob {
         if (this.charging) {
             var value11: Float = (this.cx + this.xr) * 24.0;
             var value12: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
-            this.remainingDist -= Math.sqrt((value11 - value9) * (value11 - value9) + (value12 - value10) * (value12 - value10));
+            this.remainingDist -= Math.sqrt((value11 - oldX) * (value11 - oldX) + (value12 - oldY) * (value12 - oldY));
             if (this.remainingDist <= 0.0) {
                 this.stopCharge();
             } else {

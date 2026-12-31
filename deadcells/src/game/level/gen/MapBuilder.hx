@@ -60,31 +60,31 @@ class MapBuilder {
         var ymin: Int = root.y;
         var xmax: Int = xmin + root.template.wid;
         var ymax: Int = ymin + root.template.hei;
-        for (r1001 in this.roomNodes) {
-            if (r1001.x < xmin) {
-                xmin = r1001.x;
+        for (r in this.roomNodes) {
+            if (r.x < xmin) {
+                xmin = r.x;
             }
-            if (r1001.y < ymin) {
-                ymin = r1001.y;
+            if (r.y < ymin) {
+                ymin = r.y;
             }
-            if (r1001.template != null) {
-                if (xmax < r1001.x + r1001.template.wid) {
-                    xmax = r1001.x + r1001.template.wid;
+            if (r.template != null) {
+                if (xmax < r.x + r.template.wid) {
+                    xmax = r.x + r.template.wid;
                 }
-                if (ymax < r1001.y + r1001.template.hei) {
-                    ymax = r1001.y + r1001.template.hei;
+                if (ymax < r.y + r.template.hei) {
+                    ymax = r.y + r.template.hei;
                 }
             }
         }
         var pad: Int = 15;
-        for (r1001 in this.roomNodes) {
-            r1001.x -= xmin - pad;
-            r1001.y -= ymin - pad;
+        for (r in this.roomNodes) {
+            r.x -= xmin - pad;
+            r.y -= ymin - pad;
         }
         if (this.genMapData.rects != null) {
-            for (r1 in (cast this.genMapData.rects : haxe.ds.List<RoomRect>)) {
-                r1.x -= xmin - pad;
-                r1.y -= ymin - pad;
+            for (r in (cast this.genMapData.rects : haxe.ds.List<RoomRect>)) {
+                r.x -= xmin - pad;
+                r.y -= ymin - pad;
             }
         }
         var dat: LevelMap = new LevelMap(this.user, this.infos, xmax - xmin + pad * 2, ymax - ymin + pad * 2);

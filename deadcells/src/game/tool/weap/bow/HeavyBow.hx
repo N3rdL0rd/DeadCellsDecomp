@@ -122,10 +122,10 @@ class HeavyBow extends tool.weap.BaseBow {
         var value: Float = 0.9 + Math.random() * 0.20000000000000007;
         b.createLight(glowColor, 1.2, 5.0 * value, 0.35);
         var attachedEntity:en.Mob = null;
-        function onSecondHit(hitTarget:Entity, this_:Bool=false):Void {
+        function onSecondHit(target:Entity, shareDamage:Bool=false):Void {
             var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
             atk.addTag(2);
-            if (this_) {
+            if (shareDamage) {
                 atk.dmgMultiplier = cast(this.get_curSkillInf().props.pct, Float);
             }
             atk.addTag(14);
@@ -176,18 +176,18 @@ class HeavyBow extends tool.weap.BaseBow {
                     }
                 }
             }
-            if (hitTarget != null && hitTarget.life > 0 && !hitTarget.destroyed) {
-                var attachedEntityCd: tool.Cooldown = hitTarget.cd;
-                attachedEntityCd._setF(188743680, 0.5 * hitTarget.cd.baseFps, false);
-                tool.atk.AttackUtils.hit(atk, hitTarget);
+            if (target != null && target.life > 0 && !target.destroyed) {
+                var attachedEntityCd: tool.Cooldown = target.cd;
+                attachedEntityCd._setF(188743680, 0.5 * target.cd.baseFps, false);
+                tool.atk.AttackUtils.hit(atk, target);
                 if (atk.isSuccess()) {
-                    this.doWallShake(hitTarget, b);
+                    this.doWallShake(target, b);
                 }
             }
         }
         b.pierceCount += 99999;
         b.switchToMagicOnPierce = false;
-        b.onBulletHit = function(hitTarget:Entity, hitInfo:tool.atk.AttackData):Void {
+        b.onBulletHit = function(target:Entity, a:tool.atk.AttackData):Void {
             var attachedEntity3: en.Mob = attachedEntity;
             if (attachedEntity3 != null) {
                 if (attachedEntity.life <= 0 || attachedEntity.destroyed) {
@@ -196,9 +196,9 @@ class HeavyBow extends tool.weap.BaseBow {
             }
             if (!b.cd.fastCheck.exists(702545920)) {
                 var attachedEntity6: en.Mob = attachedEntity;
-                if (attachedEntity6 == null && hitInfo.isSuccess() && Std.is(hitTarget, en.Mob) && hitTarget.life > 0 && !hitTarget.cd.fastCheck.exists(188743680)) {
-                    attachedEntity = (cast hitTarget : en.Mob);
-                    if (!Std.is(hitTarget, en.mob.Boss) && !Std.is(hitTarget, en.mob.boss.giant.Hand)) {
+                if (attachedEntity6 == null && a.isSuccess() && Std.is(target, en.Mob) && target.life > 0 && !target.cd.fastCheck.exists(188743680)) {
+                    attachedEntity = (cast target : en.Mob);
+                    if (!Std.is(target, en.mob.Boss) && !Std.is(target, en.mob.boss.giant.Hand)) {
                         attachedEntity.interruptSkills();
                     }
                     attachedEntity.setAffectS(8, 0.1);
@@ -266,13 +266,13 @@ class HeavyBow extends tool.weap.BaseBow {
                     attachedEntity10 = attachedEntity;
                     if (attachedEntity10 != null) {
                         var is2: Bool;
-                        is2 = Std.is(hitTarget, en.Mob);
+                        is2 = Std.is(target, en.Mob);
                         var onSecondHit2 = onSecondHit;
-                        onSecondHit2(hitTarget, is2);
+                        onSecondHit2(target, is2);
                     }
                 }
             } else {
-                hitTarget.bump(2 * b.dir, -0.25, null);
+                target.bump(2 * b.dir, -0.25, null);
             }
         };
         b.onReachMaxDist = () -> {
@@ -361,8 +361,8 @@ class HeavyBow extends tool.weap.BaseBow {
             }
             return;
         };
-        b.onBlock = function(hitInfo:Bool):Void {
-            if (!hitInfo) {
+        b.onBlock = function(a:Bool):Void {
+            if (!a) {
                 var attachedEntity7: en.Mob = attachedEntity;
                 if (attachedEntity7 != null) {
                     onSecondHit(null);

@@ -263,11 +263,11 @@ class Struct {
         if (room == null) {
             throw "createSpecificExit : The exit room called \"" + _exitRoomName + "\" does not exist.";
         }
-        var level_: Rows.LevelRow2 = Data.level.resolve(_targetLevelName, true);
-        if (level_ == null) {
+        var level: Rows.LevelRow2 = Data.level.resolve(_targetLevelName, true);
+        if (level == null) {
             id = "ModedLevel";
         } else {
-            id = level_.id;
+            id = level.id;
         }
         var actualRoom: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.createExit(id, room.id, null, null);
         var exit: tool.mod.script.ExitNode = new tool.mod.script.ExitNode(actualRoom);
@@ -281,11 +281,11 @@ class Struct {
             throw "createExitFromGroup : The room group called \"" + _exitGroupName + "\" does not exist.";
         }
         var id: String;
-        var level_: Rows.LevelRow2 = Data.level.resolve(_targetLevelName, true);
-        if (level_ == null) {
+        var level: Rows.LevelRow2 = Data.level.resolve(_targetLevelName, true);
+        if (level == null) {
             id = "ModedLevel";
         } else {
-            id = level_.id;
+            id = level.id;
         }
         var actualRoom: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.createExit(id, null, cast(_exitGroupName, Int), null);
         var exit: tool.mod.script.ExitNode = new tool.mod.script.ExitNode(actualRoom);
@@ -294,8 +294,8 @@ class Struct {
     }
 
     public static function createExit(_targetLevelName: String): tool.mod.script.ExitNode {
-        var level_: Rows.LevelRow2 = Data.level.resolve(_targetLevelName, true);
-        var id: String = (level_ == null ? "ModedLevel" : level_.id);
+        var level: Rows.LevelRow2 = Data.level.resolve(_targetLevelName, true);
+        var id: String = (level == null ? "ModedLevel" : level.id);
         var actualRoom: Pkg_level_RoomNode = tool.mod.script.Struct.p_LevelStruct.createExit(id, null, null, null);
         var exit: tool.mod.script.ExitNode = new tool.mod.script.ExitNode(actualRoom);
         exit.setName(_targetLevelName);

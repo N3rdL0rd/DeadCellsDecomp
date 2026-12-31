@@ -21,16 +21,16 @@ class DookuBeastSpr implements hxbit.Serializable implements spine.AnimationStat
         this.dooku = dooku;
         this.rx = rx;
         this.ry = ry;
-        var image: hxd.res.Image = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.png", hxd.res.Image); }) : hxd.res.Image);
-        var atlasFile: hxd.res.Resource = cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.satlas", hxd.res.Resource); });
-        var textureLoader: spine.HeapsTextureLoader = new spine.HeapsTextureLoader(null, image.toTile());
-        var atlasText: String = atlasFile.entry.getText();
-        var atlas: spine.support.graphics.TextureAtlas = new spine.support.graphics.TextureAtlas(atlasText, textureLoader);
-        var skeletonJson: spine.SkeletonJson = new spine.SkeletonJson(new spine.attachments.AtlasAttachmentLoader(atlas));
-        skeletonJson.scale = 1.2;
+        var img: hxd.res.Image = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.png", hxd.res.Image); }) : hxd.res.Image);
+        var satlas: hxd.res.Resource = cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.satlas", hxd.res.Resource); });
+        var animLoader: spine.HeapsTextureLoader = new spine.HeapsTextureLoader(null, img.toTile());
+        var animAtlasData: String = satlas.entry.getText();
+        var animAtlas: spine.support.graphics.TextureAtlas = new spine.support.graphics.TextureAtlas(animAtlasData, animLoader);
+        var json: spine.SkeletonJson = new spine.SkeletonJson(new spine.attachments.AtlasAttachmentLoader(animAtlas));
+        json.scale = 1.2;
         var jsonFile: hxd.res.Resource = cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("anims/dookuBeast/dookuBeast.json", hxd.res.Resource); });
         var handle: spine.HeapsSkeletonFileHandle = new spine.HeapsSkeletonFileHandle(null, jsonFile);
-        var animData: spine.SkeletonData = skeletonJson.readSkeletonData(handle);
+        var animData: spine.SkeletonData = json.readSkeletonData(handle);
         this.anim = new spine.SpineAnimation(animData, null, dooku.spr);
         this.anim.state.listeners.push(this);
         if (this.dooku.cd == null || !this.dooku.cd.fastCheck.exists(1629487104)) {

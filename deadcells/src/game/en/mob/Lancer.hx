@@ -156,19 +156,19 @@ class Lancer extends en.Mob {
         }
         this.rangeVert = cast(this._infos.props.range, Float);
         this.atkFx = null;
-        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc1");
+        var r: Rows.MobSkillRow = super.getOldSkillInfos("cc1");
         var announced=false;
         var atk: OldSkill = super.createOldSkill("cc1", null);
-        atk.setTimers(inf.charge, inf.coolDown, null);
-        atk.hitFrame = inf.hitFrame * 2;
-        atk.useSoundsFromMob(inf);
+        atk.setTimers(r.charge, r.coolDown, null);
+        atk.hitFrame = r.hitFrame * 2;
+        atk.useSoundsFromMob(r);
         atk.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         atk.playChargeSfx(null, null);
         announced = false;
         return;
     };
-        atk.dynOnCharging = function(value: Float): Void {
+        atk.dynOnCharging = function(r2: Float): Void {
             var announced3: Bool = announced;
             if (!announced3) {
                 var chargeF2: Float = atk.chargeF;
@@ -188,7 +188,7 @@ class Lancer extends en.Mob {
             var castSpeed: Float = atk.getCastSpeed();
             this.atkFx = fx2.playEnmAnimTop("lancerFxAtk", value2 * 24.0, value3 * 24.0, dir, cast 1, castSpeed, null);
         };
-        atk.dynOnExecute = function(value: Float): Void {
+        atk.dynOnExecute = function(r2: Float): Void {
             atk.playReleaseSfx(null, null);
             var value4: Float = this.dir * this.bumpCCHor;
             var life: Int = this.life;
@@ -214,7 +214,7 @@ class Lancer extends en.Mob {
                     this.bump(value4, 0.0, true);
                 }
             }
-            this.lockAiS(inf.lockAiAfter);
+            this.lockAiS(r.lockAiAfter);
             var o: tool.Team.TeamIterator;
             if (this._team == null) {
                 o = null;
@@ -223,13 +223,13 @@ class Lancer extends en.Mob {
                 o = team.opponentsIterator.reset(team);
             }
             while (o.hasNext()) {
-                var o1: Entity = o.next();
+                var o: Entity = o.next();
                 var areaHor2: tool.Area = this.areaHor;
                 var flag: Bool;
-                if (o1.life <= 0 || o1.destroyed) {
+                if (o.life <= 0 || o.destroyed) {
                     flag = false;
                 } else {
-                    if (o1.useRectHitbox) {
+                    if (o.useRectHitbox) {
                         if (areaHor2.isCircle) {
                             var value9: Float;
                             if (areaHor2.relativeTo == null) {
@@ -239,7 +239,7 @@ class Lancer extends en.Mob {
                                 value9 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
                             var flag2: Bool;
-                            if (value9 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                            if (value9 >= (o.cx + o.xr) * 24.0 - o.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                                 var value10: Float;
                                 if (areaHor2.relativeTo == null) {
                                     value10 = areaHor2.x;
@@ -247,7 +247,7 @@ class Lancer extends en.Mob {
                                     var relativeTo3: Entity = areaHor2.relativeTo;
                                     value10 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                                 }
-                                flag2 = value10 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag2 = value10 < (o.cx + o.xr) * 24.0 + o.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag2 = false;
                             }
@@ -265,7 +265,7 @@ class Lancer extends en.Mob {
                                         value11 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaHor2.y;
                                     }
                                 }
-                                flag3 = value11 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag3 = value11 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag3 = false;
                             }
@@ -282,7 +282,7 @@ class Lancer extends en.Mob {
                                         value12 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaHor2.y;
                                     }
                                 }
-                                flag = value12 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                                flag = value12 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -295,7 +295,7 @@ class Lancer extends en.Mob {
                                 value14 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
                             var flag4: Bool;
-                            if (value14 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx * 0.5) {
+                            if (value14 >= (o.cx + o.xr) * 24.0 - o.radius - areaHor2.widPx * 0.5) {
                                 var value15: Float;
                                 if (areaHor2.relativeTo == null) {
                                     value15 = areaHor2.x;
@@ -303,7 +303,7 @@ class Lancer extends en.Mob {
                                     var relativeTo9: Entity = areaHor2.relativeTo;
                                     value15 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                                 }
-                                flag4 = value15 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx * 0.5;
+                                flag4 = value15 < (o.cx + o.xr) * 24.0 + o.radius + areaHor2.widPx * 0.5;
                             } else {
                                 flag4 = false;
                             }
@@ -321,7 +321,7 @@ class Lancer extends en.Mob {
                                         value16 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaHor2.y;
                                     }
                                 }
-                                flag5 = value16 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.heiPx * 0.5;
+                                flag5 = value16 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaHor2.heiPx * 0.5;
                             } else {
                                 flag5 = false;
                             }
@@ -338,7 +338,7 @@ class Lancer extends en.Mob {
                                         value17 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaHor2.y;
                                     }
                                 }
-                                flag = value17 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.heiPx * 0.5;
+                                flag = value17 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaHor2.heiPx * 0.5;
                             } else {
                                 flag = false;
                             }
@@ -364,9 +364,9 @@ class Lancer extends en.Mob {
                                     value19 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            var value20: Float = (o1.cx + o1.xr) * 24.0;
-                            var value21: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                            flag = (value18 - value20) * (value18 - value20) + (value19 - value21) * (value19 - value21) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                            var value20: Float = (o.cx + o.xr) * 24.0;
+                            var value21: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                            flag = (value18 - value20) * (value18 - value20) + (value19 - value21) * (value19 - value21) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                         } else {
                             var value22: Float;
                             if (areaHor2.relativeTo == null) {
@@ -376,7 +376,7 @@ class Lancer extends en.Mob {
                                 value22 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
                             var flag6: Bool;
-                            if ((o1.cx + o1.xr) * 24.0 >= value22 - areaHor2.widPx * 0.5 - o1.radius * 0.75) {
+                            if ((o.cx + o.xr) * 24.0 >= value22 - areaHor2.widPx * 0.5 - o.radius * 0.75) {
                                 var value23: Float;
                                 if (areaHor2.relativeTo == null) {
                                     value23 = areaHor2.x;
@@ -384,7 +384,7 @@ class Lancer extends en.Mob {
                                     var relativeTo18: Entity = areaHor2.relativeTo;
                                     value23 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                                 }
-                                flag6 = (o1.cx + o1.xr) * 24.0 < value23 + areaHor2.widPx * 0.5 + o1.radius * 0.75;
+                                flag6 = (o.cx + o.xr) * 24.0 < value23 + areaHor2.widPx * 0.5 + o.radius * 0.75;
                             } else {
                                 flag6 = false;
                             }
@@ -402,7 +402,7 @@ class Lancer extends en.Mob {
                                         value24 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaHor2.y;
                                     }
                                 }
-                                flag7 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= value24 - areaHor2.heiPx * 0.5 - o1.radius * 0.75;
+                                flag7 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value24 - areaHor2.heiPx * 0.5 - o.radius * 0.75;
                             } else {
                                 flag7 = false;
                             }
@@ -419,7 +419,7 @@ class Lancer extends en.Mob {
                                         value25 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaHor2.y;
                                     }
                                 }
-                                flag = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < value25 + areaHor2.heiPx * 0.5 + o1.radius * 0.75;
+                                flag = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value25 + areaHor2.heiPx * 0.5 + o.radius * 0.75;
                             } else {
                                 flag = false;
                             }
@@ -427,7 +427,7 @@ class Lancer extends en.Mob {
                     }
                 }
                 if (flag) {
-                    tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, o1);
+                    tool.atk.AttackUtils.createFromMobAndHit(this, r.power, null, o);
                 }
             }
             var list: Array<{ var e: Int; var s: Int; }> = ([] : Array<{ var e: Int; var s: Int; }>);
@@ -511,11 +511,11 @@ class Lancer extends en.Mob {
             this.atkFx = null;
         }
     };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("cc2");
+        var inf: Rows.MobSkillRow = super.getOldSkillInfos("cc2");
         var atk1: OldSkill = super.createOldSkill("cc2", null);
-        atk1.setTimers(inf1.charge, inf1.coolDown, null);
-        atk1.hitFrame = inf1.hitFrame * 2;
-        atk1.useSoundsFromMob(inf1);
+        atk1.setTimers(inf.charge, inf.coolDown, null);
+        atk1.hitFrame = inf.hitFrame * 2;
+        atk1.useSoundsFromMob(inf);
         atk1.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkLoad", null, null).loop(null);
         atk1.playChargeSfx(null, null);
@@ -529,7 +529,7 @@ class Lancer extends en.Mob {
         }
         this.atkFx = this._level.fx.playEnmAnimTop("lancerFxAtk", (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, cast 1, cast 2, null);
     };
-        atk1.dynOnExecute = (inf) -> {
+        atk1.dynOnExecute = (r) -> {
         var pf: Platform;
         var o: tool.Team.TeamIterator;
 
@@ -581,7 +581,7 @@ class Lancer extends en.Mob {
                 this.bump(info, 0.0, true);
             }
         }
-        this.lockAiS(inf1.lockAiAfter);
+        this.lockAiS(inf.lockAiAfter);
         if (this._team == null) {
             o = null;
         } else {
@@ -589,13 +589,13 @@ class Lancer extends en.Mob {
             o = team3.opponentsIterator.reset(team3);
         }
         while (o.hasNext()) {
-            var o1: Entity = o.next();
+            var o: Entity = o.next();
             var areaHor2: tool.Area = this.areaHor;
             var flag: Bool;
-            if (o1.life <= 0 || o1.destroyed) {
+            if (o.life <= 0 || o.destroyed) {
                 flag = false;
             } else {
-                if (o1.useRectHitbox) {
+                if (o.useRectHitbox) {
                     if (areaHor2.isCircle) {
                         var value9: Float;
                         if (areaHor2.relativeTo == null) {
@@ -605,7 +605,7 @@ class Lancer extends en.Mob {
                             value9 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value9 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value9 >= (o.cx + o.xr) * 24.0 - o.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value10: Float;
                             if (areaHor2.relativeTo == null) {
                                 value10 = areaHor2.x;
@@ -613,7 +613,7 @@ class Lancer extends en.Mob {
                                 var relativeTo3: Entity = areaHor2.relativeTo;
                                 value10 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            flag2 = value10 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value10 < (o.cx + o.xr) * 24.0 + o.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -631,7 +631,7 @@ class Lancer extends en.Mob {
                                     value11 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            flag3 = value11 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value11 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -648,7 +648,7 @@ class Lancer extends en.Mob {
                                     value12 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            flag = value12 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value12 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
                         }
@@ -661,7 +661,7 @@ class Lancer extends en.Mob {
                             value14 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value14 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx * 0.5) {
+                        if (value14 >= (o.cx + o.xr) * 24.0 - o.radius - areaHor2.widPx * 0.5) {
                             var value15: Float;
                             if (areaHor2.relativeTo == null) {
                                 value15 = areaHor2.x;
@@ -669,7 +669,7 @@ class Lancer extends en.Mob {
                                 var relativeTo9: Entity = areaHor2.relativeTo;
                                 value15 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            flag4 = value15 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx * 0.5;
+                            flag4 = value15 < (o.cx + o.xr) * 24.0 + o.radius + areaHor2.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -687,7 +687,7 @@ class Lancer extends en.Mob {
                                     value16 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            flag5 = value16 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.heiPx * 0.5;
+                            flag5 = value16 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaHor2.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -704,7 +704,7 @@ class Lancer extends en.Mob {
                                     value17 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            flag = value17 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.heiPx * 0.5;
+                            flag = value17 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaHor2.heiPx * 0.5;
                         } else {
                             flag = false;
                         }
@@ -730,9 +730,9 @@ class Lancer extends en.Mob {
                                 value19 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaHor2.y;
                             }
                         }
-                        var value20: Float = (o1.cx + o1.xr) * 24.0;
-                        var value21: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                        flag = (value18 - value20) * (value18 - value20) + (value19 - value21) * (value19 - value21) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                        var value20: Float = (o.cx + o.xr) * 24.0;
+                        var value21: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                        flag = (value18 - value20) * (value18 - value20) + (value19 - value21) * (value19 - value21) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                     } else {
                         var value22: Float;
                         if (areaHor2.relativeTo == null) {
@@ -742,7 +742,7 @@ class Lancer extends en.Mob {
                             value22 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if ((o1.cx + o1.xr) * 24.0 >= value22 - areaHor2.widPx * 0.5 - o1.radius * 0.75) {
+                        if ((o.cx + o.xr) * 24.0 >= value22 - areaHor2.widPx * 0.5 - o.radius * 0.75) {
                             var value23: Float;
                             if (areaHor2.relativeTo == null) {
                                 value23 = areaHor2.x;
@@ -750,7 +750,7 @@ class Lancer extends en.Mob {
                                 var relativeTo18: Entity = areaHor2.relativeTo;
                                 value23 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            flag6 = (o1.cx + o1.xr) * 24.0 < value23 + areaHor2.widPx * 0.5 + o1.radius * 0.75;
+                            flag6 = (o.cx + o.xr) * 24.0 < value23 + areaHor2.widPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -768,7 +768,7 @@ class Lancer extends en.Mob {
                                     value24 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            flag7 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= value24 - areaHor2.heiPx * 0.5 - o1.radius * 0.75;
+                            flag7 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value24 - areaHor2.heiPx * 0.5 - o.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -785,7 +785,7 @@ class Lancer extends en.Mob {
                                     value25 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            flag = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < value25 + areaHor2.heiPx * 0.5 + o1.radius * 0.75;
+                            flag = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value25 + areaHor2.heiPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -793,7 +793,7 @@ class Lancer extends en.Mob {
                 }
             }
             if (flag) {
-                tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, o1);
+                tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, o);
             }
         }
         this.getOldSkill("cc3").prepare(null);
@@ -829,7 +829,7 @@ class Lancer extends en.Mob {
         this.atkFx = fx2.playEnmAnimTop("lancerFxAtk", value2 * 24.0, value3 * 24.0, dir, cast 1, castSpeed, null);
         return;
     };
-        atk2.dynOnExecute = (inf) -> {
+        atk2.dynOnExecute = (r) -> {
         var pf: Platform;
         var o: tool.Team.TeamIterator;
 
@@ -903,13 +903,13 @@ class Lancer extends en.Mob {
             o = team4.opponentsIterator.reset(team4);
         }
         while (o.hasNext()) {
-            var o1: Entity = o.next();
+            var o: Entity = o.next();
             var areaHor2: tool.Area = this.areaHor;
             var flag: Bool;
-            if (o1.life <= 0 || o1.destroyed) {
+            if (o.life <= 0 || o.destroyed) {
                 flag = false;
             } else {
-                if (o1.useRectHitbox) {
+                if (o.useRectHitbox) {
                     if (areaHor2.isCircle) {
                         var value9: Float;
                         if (areaHor2.relativeTo == null) {
@@ -919,7 +919,7 @@ class Lancer extends en.Mob {
                             value9 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value9 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value9 >= (o.cx + o.xr) * 24.0 - o.radius - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value10: Float;
                             if (areaHor2.relativeTo == null) {
                                 value10 = areaHor2.x;
@@ -927,7 +927,7 @@ class Lancer extends en.Mob {
                                 var relativeTo3: Entity = areaHor2.relativeTo;
                                 value10 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            flag2 = value10 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value10 < (o.cx + o.xr) * 24.0 + o.radius + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -945,7 +945,7 @@ class Lancer extends en.Mob {
                                     value11 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            flag3 = value11 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value11 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -962,7 +962,7 @@ class Lancer extends en.Mob {
                                     value12 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            flag = value12 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value12 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaHor2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
                         }
@@ -975,7 +975,7 @@ class Lancer extends en.Mob {
                             value14 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value14 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaHor2.widPx * 0.5) {
+                        if (value14 >= (o.cx + o.xr) * 24.0 - o.radius - areaHor2.widPx * 0.5) {
                             var value15: Float;
                             if (areaHor2.relativeTo == null) {
                                 value15 = areaHor2.x;
@@ -983,7 +983,7 @@ class Lancer extends en.Mob {
                                 var relativeTo9: Entity = areaHor2.relativeTo;
                                 value15 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            flag4 = value15 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaHor2.widPx * 0.5;
+                            flag4 = value15 < (o.cx + o.xr) * 24.0 + o.radius + areaHor2.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -1001,7 +1001,7 @@ class Lancer extends en.Mob {
                                     value16 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            flag5 = value16 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaHor2.heiPx * 0.5;
+                            flag5 = value16 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaHor2.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -1018,7 +1018,7 @@ class Lancer extends en.Mob {
                                     value17 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            flag = value17 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaHor2.heiPx * 0.5;
+                            flag = value17 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaHor2.heiPx * 0.5;
                         } else {
                             flag = false;
                         }
@@ -1044,9 +1044,9 @@ class Lancer extends en.Mob {
                                 value19 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaHor2.y;
                             }
                         }
-                        var value20: Float = (o1.cx + o1.xr) * 24.0;
-                        var value21: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                        flag = (value18 - value20) * (value18 - value20) + (value19 - value21) * (value19 - value21) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                        var value20: Float = (o.cx + o.xr) * 24.0;
+                        var value21: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                        flag = (value18 - value20) * (value18 - value20) + (value19 - value21) * (value19 - value21) <= (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaHor2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                     } else {
                         var value22: Float;
                         if (areaHor2.relativeTo == null) {
@@ -1056,7 +1056,7 @@ class Lancer extends en.Mob {
                             value22 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if ((o1.cx + o1.xr) * 24.0 >= value22 - areaHor2.widPx * 0.5 - o1.radius * 0.75) {
+                        if ((o.cx + o.xr) * 24.0 >= value22 - areaHor2.widPx * 0.5 - o.radius * 0.75) {
                             var value23: Float;
                             if (areaHor2.relativeTo == null) {
                                 value23 = areaHor2.x;
@@ -1064,7 +1064,7 @@ class Lancer extends en.Mob {
                                 var relativeTo18: Entity = areaHor2.relativeTo;
                                 value23 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaHor2.x * areaHor2.relativeTo.dir;
                             }
-                            flag6 = (o1.cx + o1.xr) * 24.0 < value23 + areaHor2.widPx * 0.5 + o1.radius * 0.75;
+                            flag6 = (o.cx + o.xr) * 24.0 < value23 + areaHor2.widPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -1082,7 +1082,7 @@ class Lancer extends en.Mob {
                                     value24 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            flag7 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= value24 - areaHor2.heiPx * 0.5 - o1.radius * 0.75;
+                            flag7 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value24 - areaHor2.heiPx * 0.5 - o.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -1099,7 +1099,7 @@ class Lancer extends en.Mob {
                                     value25 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaHor2.y;
                                 }
                             }
-                            flag = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < value25 + areaHor2.heiPx * 0.5 + o1.radius * 0.75;
+                            flag = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value25 + areaHor2.heiPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -1107,7 +1107,7 @@ class Lancer extends en.Mob {
                 }
             }
             if (flag) {
-                tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, o1);
+                tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, o);
             }
         }
         var list2: Array<{ var e: Int; var s: Int; }> = ([] : Array<{ var e: Int; var s: Int; }>);
@@ -1203,14 +1203,14 @@ class Lancer extends en.Mob {
         }
         var inf3: Rows.MobSkillRow = super.getOldSkillInfos("ccTop");
         var atk3: OldSkill = super.createOldSkill("ccTop", null);
-        var announced1=false;
+        var announced4=false;
         atk3.setTimers(inf3.charge, inf3.coolDown, null);
         atk3.hitFrame = inf3.hitFrame * 2;
         atk3.useSoundsFromMob(inf3);
         atk3.dynOnChargeStart = () -> {
         this.spr.get_anim().play("atkUpLoad", null, null).loop(null);
         atk3.playChargeSfx(null, null);
-        announced1 = false;
+        announced4 = false;
         return;
     };
         atk3.dynOnCharging = (atk) -> {
@@ -1220,7 +1220,7 @@ class Lancer extends en.Mob {
         var value46: Float;
         var relativeTo3: Entity;
         var relativeTo4: Entity;
-        var announced3: Bool = announced1;
+        var announced3: Bool = announced4;
         if (!announced3) {
             var chargeF2: Float = atk3.chargeF;
             if (chargeF2 > 0.0) {
@@ -1229,7 +1229,7 @@ class Lancer extends en.Mob {
                 framesToSec2 = 0.0;
             }
             if (framesToSec2 <= 0.32) {
-                announced1 = true;
+                announced4 = true;
                 this._level.fx.attackAnnounce(this);
             }
         }
@@ -1266,7 +1266,7 @@ class Lancer extends en.Mob {
         return;
     };
         atk3.dynOnChargeComplete = function(): Void { atk3.playReleaseSfx(null, null); };
-        atk3.dynOnExecute = (inf) -> {
+        atk3.dynOnExecute = (r) -> {
         var o: tool.Team.TeamIterator;
 
         var value47: Float;
@@ -1320,13 +1320,13 @@ class Lancer extends en.Mob {
             o = team2.opponentsIterator.reset(team2);
         }
         while (o.hasNext()) {
-            var o1: Entity = o.next();
+            var o: Entity = o.next();
             var areaVertUp2: tool.Area = this.areaVertUp;
             var flag: Bool;
-            if (o1.life <= 0 || o1.destroyed) {
+            if (o.life <= 0 || o.destroyed) {
                 flag = false;
             } else {
-                if (o1.useRectHitbox) {
+                if (o.useRectHitbox) {
                     if (areaVertUp2.isCircle) {
                         var value9: Float;
                         if (areaVertUp2.relativeTo == null) {
@@ -1336,7 +1336,7 @@ class Lancer extends en.Mob {
                             value9 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value9 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value9 >= (o.cx + o.xr) * 24.0 - o.radius - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value10: Float;
                             if (areaVertUp2.relativeTo == null) {
                                 value10 = areaVertUp2.x;
@@ -1344,7 +1344,7 @@ class Lancer extends en.Mob {
                                 var relativeTo3: Entity = areaVertUp2.relativeTo;
                                 value10 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                             }
-                            flag2 = value10 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value10 < (o.cx + o.xr) * 24.0 + o.radius + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -1362,7 +1362,7 @@ class Lancer extends en.Mob {
                                     value11 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertUp2.y;
                                 }
                             }
-                            flag3 = value11 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value11 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -1379,7 +1379,7 @@ class Lancer extends en.Mob {
                                     value12 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertUp2.y;
                                 }
                             }
-                            flag = value12 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value12 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaVertUp2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
                         }
@@ -1392,7 +1392,7 @@ class Lancer extends en.Mob {
                             value14 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value14 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertUp2.widPx * 0.5) {
+                        if (value14 >= (o.cx + o.xr) * 24.0 - o.radius - areaVertUp2.widPx * 0.5) {
                             var value15: Float;
                             if (areaVertUp2.relativeTo == null) {
                                 value15 = areaVertUp2.x;
@@ -1400,7 +1400,7 @@ class Lancer extends en.Mob {
                                 var relativeTo9: Entity = areaVertUp2.relativeTo;
                                 value15 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                             }
-                            flag4 = value15 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertUp2.widPx * 0.5;
+                            flag4 = value15 < (o.cx + o.xr) * 24.0 + o.radius + areaVertUp2.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -1418,7 +1418,7 @@ class Lancer extends en.Mob {
                                     value16 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertUp2.y;
                                 }
                             }
-                            flag5 = value16 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertUp2.heiPx * 0.5;
+                            flag5 = value16 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaVertUp2.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -1435,7 +1435,7 @@ class Lancer extends en.Mob {
                                     value17 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertUp2.y;
                                 }
                             }
-                            flag = value17 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertUp2.heiPx * 0.5;
+                            flag = value17 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaVertUp2.heiPx * 0.5;
                         } else {
                             flag = false;
                         }
@@ -1461,9 +1461,9 @@ class Lancer extends en.Mob {
                                 value19 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertUp2.y;
                             }
                         }
-                        var value20: Float = (o1.cx + o1.xr) * 24.0;
-                        var value21: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                        flag = (value18 - value20) * (value18 - value20) + (value19 - value21) * (value19 - value21) <= (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                        var value20: Float = (o.cx + o.xr) * 24.0;
+                        var value21: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                        flag = (value18 - value20) * (value18 - value20) + (value19 - value21) * (value19 - value21) <= (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaVertUp2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                     } else {
                         var value22: Float;
                         if (areaVertUp2.relativeTo == null) {
@@ -1473,7 +1473,7 @@ class Lancer extends en.Mob {
                             value22 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if ((o1.cx + o1.xr) * 24.0 >= value22 - areaVertUp2.widPx * 0.5 - o1.radius * 0.75) {
+                        if ((o.cx + o.xr) * 24.0 >= value22 - areaVertUp2.widPx * 0.5 - o.radius * 0.75) {
                             var value23: Float;
                             if (areaVertUp2.relativeTo == null) {
                                 value23 = areaVertUp2.x;
@@ -1481,7 +1481,7 @@ class Lancer extends en.Mob {
                                 var relativeTo18: Entity = areaVertUp2.relativeTo;
                                 value23 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertUp2.x * areaVertUp2.relativeTo.dir;
                             }
-                            flag6 = (o1.cx + o1.xr) * 24.0 < value23 + areaVertUp2.widPx * 0.5 + o1.radius * 0.75;
+                            flag6 = (o.cx + o.xr) * 24.0 < value23 + areaVertUp2.widPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -1499,7 +1499,7 @@ class Lancer extends en.Mob {
                                     value24 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertUp2.y;
                                 }
                             }
-                            flag7 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= value24 - areaVertUp2.heiPx * 0.5 - o1.radius * 0.75;
+                            flag7 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value24 - areaVertUp2.heiPx * 0.5 - o.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -1516,7 +1516,7 @@ class Lancer extends en.Mob {
                                     value25 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertUp2.y;
                                 }
                             }
-                            flag = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < value25 + areaVertUp2.heiPx * 0.5 + o1.radius * 0.75;
+                            flag = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value25 + areaVertUp2.heiPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -1526,7 +1526,7 @@ class Lancer extends en.Mob {
             if (flag) {
                 var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
                 ad.addTag(7);
-                tool.atk.AttackUtils.hit(ad, o1);
+                tool.atk.AttackUtils.hit(ad, o);
             }
         }
         return;
@@ -1609,7 +1609,7 @@ class Lancer extends en.Mob {
         return;
     };
         atk4.dynOnChargeComplete = function(): Void { atk4.playReleaseSfx(null, null); };
-        atk4.dynOnExecute = (inf) -> {
+        atk4.dynOnExecute = (r) -> {
         var o: tool.Team.TeamIterator;
 
         var value47: Float;
@@ -1663,13 +1663,13 @@ class Lancer extends en.Mob {
             o = team2.opponentsIterator.reset(team2);
         }
         while (o.hasNext()) {
-            var o1: Entity = o.next();
+            var o: Entity = o.next();
             var areaVertBot2: tool.Area = this.areaVertBot;
             var flag: Bool;
-            if (o1.life <= 0 || o1.destroyed) {
+            if (o.life <= 0 || o.destroyed) {
                 flag = false;
             } else {
-                if (o1.useRectHitbox) {
+                if (o.useRectHitbox) {
                     if (areaVertBot2.isCircle) {
                         var value9: Float;
                         if (areaVertBot2.relativeTo == null) {
@@ -1679,7 +1679,7 @@ class Lancer extends en.Mob {
                             value9 = (relativeTo2.cx + relativeTo2.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                         }
                         var flag2: Bool;
-                        if (value9 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
+                        if (value9 >= (o.cx + o.xr) * 24.0 - o.radius - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75) {
                             var value10: Float;
                             if (areaVertBot2.relativeTo == null) {
                                 value10 = areaVertBot2.x;
@@ -1687,7 +1687,7 @@ class Lancer extends en.Mob {
                                 var relativeTo3: Entity = areaVertBot2.relativeTo;
                                 value10 = (relativeTo3.cx + relativeTo3.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                             }
-                            flag2 = value10 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag2 = value10 < (o.cx + o.xr) * 24.0 + o.radius + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag2 = false;
                         }
@@ -1705,7 +1705,7 @@ class Lancer extends en.Mob {
                                     value11 = (relativeTo5.cy + relativeTo5.yr) * 24.0 - relativeTo5.hei * 0.5 + areaVertBot2.y;
                                 }
                             }
-                            flag3 = value11 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag3 = value11 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag3 = false;
                         }
@@ -1722,7 +1722,7 @@ class Lancer extends en.Mob {
                                     value12 = (relativeTo7.cy + relativeTo7.yr) * 24.0 - relativeTo7.hei * 0.5 + areaVertBot2.y;
                                 }
                             }
-                            flag = value12 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
+                            flag = value12 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaVertBot2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
                         } else {
                             flag = false;
                         }
@@ -1735,7 +1735,7 @@ class Lancer extends en.Mob {
                             value14 = (relativeTo8.cx + relativeTo8.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                         }
                         var flag4: Bool;
-                        if (value14 >= (o1.cx + o1.xr) * 24.0 - o1.radius - areaVertBot2.widPx * 0.5) {
+                        if (value14 >= (o.cx + o.xr) * 24.0 - o.radius - areaVertBot2.widPx * 0.5) {
                             var value15: Float;
                             if (areaVertBot2.relativeTo == null) {
                                 value15 = areaVertBot2.x;
@@ -1743,7 +1743,7 @@ class Lancer extends en.Mob {
                                 var relativeTo9: Entity = areaVertBot2.relativeTo;
                                 value15 = (relativeTo9.cx + relativeTo9.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                             }
-                            flag4 = value15 < (o1.cx + o1.xr) * 24.0 + o1.radius + areaVertBot2.widPx * 0.5;
+                            flag4 = value15 < (o.cx + o.xr) * 24.0 + o.radius + areaVertBot2.widPx * 0.5;
                         } else {
                             flag4 = false;
                         }
@@ -1761,7 +1761,7 @@ class Lancer extends en.Mob {
                                     value16 = (relativeTo11.cy + relativeTo11.yr) * 24.0 - relativeTo11.hei * 0.5 + areaVertBot2.y;
                                 }
                             }
-                            flag5 = value16 >= (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 - o1.hei * 0.5 - areaVertBot2.heiPx * 0.5;
+                            flag5 = value16 >= (o.cy + o.yr) * 24.0 - o.hei * 0.5 - o.hei * 0.5 - areaVertBot2.heiPx * 0.5;
                         } else {
                             flag5 = false;
                         }
@@ -1778,7 +1778,7 @@ class Lancer extends en.Mob {
                                     value17 = (relativeTo13.cy + relativeTo13.yr) * 24.0 - relativeTo13.hei * 0.5 + areaVertBot2.y;
                                 }
                             }
-                            flag = value17 < (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 + o1.hei * 0.5 + areaVertBot2.heiPx * 0.5;
+                            flag = value17 < (o.cy + o.yr) * 24.0 - o.hei * 0.5 + o.hei * 0.5 + areaVertBot2.heiPx * 0.5;
                         } else {
                             flag = false;
                         }
@@ -1804,9 +1804,9 @@ class Lancer extends en.Mob {
                                 value19 = (relativeTo16.cy + relativeTo16.yr) * 24.0 - relativeTo16.hei * 0.5 + areaVertBot2.y;
                             }
                         }
-                        var value20: Float = (o1.cx + o1.xr) * 24.0;
-                        var value21: Float = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5;
-                        flag = (value18 - value20) * (value18 - value20) + (value19 - value21) * (value19 - value21) <= (areaVertBot2.widPx / 24.0 * 24.0 * 0.5 + o1.radius) * (areaVertBot2.widPx / 24.0 * 24.0 * 0.5 + o1.radius);
+                        var value20: Float = (o.cx + o.xr) * 24.0;
+                        var value21: Float = (o.cy + o.yr) * 24.0 - o.hei * 0.5;
+                        flag = (value18 - value20) * (value18 - value20) + (value19 - value21) * (value19 - value21) <= (areaVertBot2.widPx / 24.0 * 24.0 * 0.5 + o.radius) * (areaVertBot2.widPx / 24.0 * 24.0 * 0.5 + o.radius);
                     } else {
                         var value22: Float;
                         if (areaVertBot2.relativeTo == null) {
@@ -1816,7 +1816,7 @@ class Lancer extends en.Mob {
                             value22 = (relativeTo17.cx + relativeTo17.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                         }
                         var flag6: Bool;
-                        if ((o1.cx + o1.xr) * 24.0 >= value22 - areaVertBot2.widPx * 0.5 - o1.radius * 0.75) {
+                        if ((o.cx + o.xr) * 24.0 >= value22 - areaVertBot2.widPx * 0.5 - o.radius * 0.75) {
                             var value23: Float;
                             if (areaVertBot2.relativeTo == null) {
                                 value23 = areaVertBot2.x;
@@ -1824,7 +1824,7 @@ class Lancer extends en.Mob {
                                 var relativeTo18: Entity = areaVertBot2.relativeTo;
                                 value23 = (relativeTo18.cx + relativeTo18.xr) * 24.0 + areaVertBot2.x * areaVertBot2.relativeTo.dir;
                             }
-                            flag6 = (o1.cx + o1.xr) * 24.0 < value23 + areaVertBot2.widPx * 0.5 + o1.radius * 0.75;
+                            flag6 = (o.cx + o.xr) * 24.0 < value23 + areaVertBot2.widPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -1842,7 +1842,7 @@ class Lancer extends en.Mob {
                                     value24 = (relativeTo20.cy + relativeTo20.yr) * 24.0 - relativeTo20.hei * 0.5 + areaVertBot2.y;
                                 }
                             }
-                            flag7 = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 >= value24 - areaVertBot2.heiPx * 0.5 - o1.radius * 0.75;
+                            flag7 = (o.cy + o.yr) * 24.0 - o.hei * 0.5 >= value24 - areaVertBot2.heiPx * 0.5 - o.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -1859,7 +1859,7 @@ class Lancer extends en.Mob {
                                     value25 = (relativeTo22.cy + relativeTo22.yr) * 24.0 - relativeTo22.hei * 0.5 + areaVertBot2.y;
                                 }
                             }
-                            flag = (o1.cy + o1.yr) * 24.0 - o1.hei * 0.5 < value25 + areaVertBot2.heiPx * 0.5 + o1.radius * 0.75;
+                            flag = (o.cy + o.yr) * 24.0 - o.hei * 0.5 < value25 + areaVertBot2.heiPx * 0.5 + o.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -1869,7 +1869,7 @@ class Lancer extends en.Mob {
             if (flag) {
                 var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf4.power, null);
                 ad.addTag(7);
-                tool.atk.AttackUtils.hit(ad, o1);
+                tool.atk.AttackUtils.hit(ad, o);
             }
         }
         return;
@@ -1902,10 +1902,10 @@ class Lancer extends en.Mob {
                 o = team.opponentsIterator.reset(team);
             }
             while (o.hasNext()) {
-                var o1: Entity;
-                o1 = o.next();
+                var o2: Entity;
+                o2 = o.next();
                 var inSanctuaryRoom: Bool;
-                inSanctuaryRoom = o1.inSanctuaryRoom(this);
+                inSanctuaryRoom = o2.inSanctuaryRoom(this);
                 if (inSanctuaryRoom) {
                     var roomAt: Room;
                     if (this._level == null) {
@@ -1915,17 +1915,17 @@ class Lancer extends en.Mob {
                         roomAt = levelMap.getRoomAt(this.cx, this.cy);
                     }
                     var roomAt2: Room;
-                    if (o1._level == null) {
+                    if (o2._level == null) {
                         roomAt2 = null;
                     } else {
-                        var levelMap2: LevelMap = (o1._level == null ? null : o1._level.map);
-                        roomAt2 = levelMap2.getRoomAt(o1.cx, o1.cy);
+                        var levelMap2: LevelMap = (o2._level == null ? null : o2._level.map);
+                        roomAt2 = levelMap2.getRoomAt(o2.cx, o2.cy);
                     }
                     if (roomAt != roomAt2) {
                         continue;
                     }
                 }
-                if (o1.affects[76].length > 0) {
+                if (o2.affects[76].length > 0) {
                     continue;
                 }
                 var oldSkill: OldSkill;
@@ -1936,8 +1936,8 @@ class Lancer extends en.Mob {
                 if (isReady2) {
                     var areaHor: tool.Area;
                     areaHor = this.areaHor;
-                    if (o1.life > 0 && !o1.destroyed) {
-                        if (o1.useRectHitbox) {
+                    if (o2.life > 0 && !o2.destroyed) {
+                        if (o2.useRectHitbox) {
                             if (areaHor.isCircle) {
                                 var value: Float;
                                 if (areaHor.relativeTo == null) {
@@ -1958,17 +1958,17 @@ class Lancer extends en.Mob {
                                     value = value2 + areaHor.x * areaHor.relativeTo.dir;
                                 }
                                 var o1Cx: Int;
-                                o1Cx = o1.cx;
+                                o1Cx = o2.cx;
                                 var o1Cx2: Float;
-                                o1Cx2 = o1.cx;
+                                o1Cx2 = o2.cx;
                                 var o1Xr: Float;
-                                o1Xr = o1.xr;
+                                o1Xr = o2.xr;
                                 var value3: Float;
-                                value3 = (o1Cx2 + o1.xr) * 24.0;
+                                value3 = (o1Cx2 + o2.xr) * 24.0;
                                 var o1Radius: Float;
-                                o1Radius = o1.radius;
+                                o1Radius = o2.radius;
                                 var value4: Float;
-                                value4 = value3 - o1.radius;
+                                value4 = value3 - o2.radius;
                                 var widPx2: Float;
                                 widPx2 = areaHor.widPx;
                                 var flag2: Bool;
@@ -1992,17 +1992,17 @@ class Lancer extends en.Mob {
                                         value5 = value6 + areaHor.x * areaHor.relativeTo.dir;
                                     }
                                     var o1Cx3: Int;
-                                    o1Cx3 = o1.cx;
+                                    o1Cx3 = o2.cx;
                                     var o1Cx4: Float;
-                                    o1Cx4 = o1.cx;
+                                    o1Cx4 = o2.cx;
                                     var o1Xr2: Float;
-                                    o1Xr2 = o1.xr;
+                                    o1Xr2 = o2.xr;
                                     var value7: Float;
-                                    value7 = (o1Cx4 + o1.xr) * 24.0;
+                                    value7 = (o1Cx4 + o2.xr) * 24.0;
                                     var o1Radius2: Float;
-                                    o1Radius2 = o1.radius;
+                                    o1Radius2 = o2.radius;
                                     var value8: Float;
-                                    value8 = value7 + o1.radius;
+                                    value8 = value7 + o2.radius;
                                     var widPx3: Float;
                                     widPx3 = areaHor.widPx;
                                     flag2 = value5 < value8 + areaHor.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -2048,21 +2048,21 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy: Int;
-                                    o1Cy = o1.cy;
+                                    o1Cy = o2.cy;
                                     var o1Cy2: Float;
-                                    o1Cy2 = o1.cy;
+                                    o1Cy2 = o2.cy;
                                     var o1Yr: Float;
-                                    o1Yr = o1.yr;
+                                    o1Yr = o2.yr;
                                     var value12: Float;
-                                    value12 = (o1Cy2 + o1.yr) * 24.0;
+                                    value12 = (o1Cy2 + o2.yr) * 24.0;
                                     var o1Hei: Float;
-                                    o1Hei = o1.hei;
+                                    o1Hei = o2.hei;
                                     var value13: Float;
-                                    value13 = value12 - o1.hei * 0.5;
+                                    value13 = value12 - o2.hei * 0.5;
                                     var o1Hei2: Float;
-                                    o1Hei2 = o1.hei;
+                                    o1Hei2 = o2.hei;
                                     var value14: Float;
-                                    value14 = value13 - o1.hei * 0.5;
+                                    value14 = value13 - o2.hei * 0.5;
                                     var widPx4: Float;
                                     widPx4 = areaHor.widPx;
                                     flag3 = value9 >= value14 - areaHor.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -2107,21 +2107,21 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy3: Int;
-                                    o1Cy3 = o1.cy;
+                                    o1Cy3 = o2.cy;
                                     var o1Cy4: Float;
-                                    o1Cy4 = o1.cy;
+                                    o1Cy4 = o2.cy;
                                     var o1Yr2: Float;
-                                    o1Yr2 = o1.yr;
+                                    o1Yr2 = o2.yr;
                                     var value18: Float;
-                                    value18 = (o1Cy4 + o1.yr) * 24.0;
+                                    value18 = (o1Cy4 + o2.yr) * 24.0;
                                     var o1Hei3: Float;
-                                    o1Hei3 = o1.hei;
+                                    o1Hei3 = o2.hei;
                                     var value20: Float;
-                                    value20 = value18 - o1.hei * 0.5;
+                                    value20 = value18 - o2.hei * 0.5;
                                     var o1Hei4: Float;
-                                    o1Hei4 = o1.hei;
+                                    o1Hei4 = o2.hei;
                                     var value21: Float;
-                                    value21 = value20 + o1.hei * 0.5;
+                                    value21 = value20 + o2.hei * 0.5;
                                     var widPx5: Float;
                                     widPx5 = areaHor.widPx;
                                     flag = value15 < value21 + areaHor.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -2148,17 +2148,17 @@ class Lancer extends en.Mob {
                                     value22 = value23 + areaHor.x * areaHor.relativeTo.dir;
                                 }
                                 var o1Cx5: Int;
-                                o1Cx5 = o1.cx;
+                                o1Cx5 = o2.cx;
                                 var o1Cx6: Float;
-                                o1Cx6 = o1.cx;
+                                o1Cx6 = o2.cx;
                                 var o1Xr3: Float;
-                                o1Xr3 = o1.xr;
+                                o1Xr3 = o2.xr;
                                 var value24: Float;
-                                value24 = (o1Cx6 + o1.xr) * 24.0;
+                                value24 = (o1Cx6 + o2.xr) * 24.0;
                                 var o1Radius3: Float;
-                                o1Radius3 = o1.radius;
+                                o1Radius3 = o2.radius;
                                 var value25: Float;
-                                value25 = value24 - o1.radius;
+                                value25 = value24 - o2.radius;
                                 var widPx6: Float;
                                 widPx6 = areaHor.widPx;
                                 var flag4: Bool;
@@ -2182,17 +2182,17 @@ class Lancer extends en.Mob {
                                         value26 = value27 + areaHor.x * areaHor.relativeTo.dir;
                                     }
                                     var o1Cx7: Int;
-                                    o1Cx7 = o1.cx;
+                                    o1Cx7 = o2.cx;
                                     var o1Cx8: Float;
-                                    o1Cx8 = o1.cx;
+                                    o1Cx8 = o2.cx;
                                     var o1Xr4: Float;
-                                    o1Xr4 = o1.xr;
+                                    o1Xr4 = o2.xr;
                                     var value28: Float;
-                                    value28 = (o1Cx8 + o1.xr) * 24.0;
+                                    value28 = (o1Cx8 + o2.xr) * 24.0;
                                     var o1Radius4: Float;
-                                    o1Radius4 = o1.radius;
+                                    o1Radius4 = o2.radius;
                                     var value29: Float;
-                                    value29 = value28 + o1.radius;
+                                    value29 = value28 + o2.radius;
                                     var widPx7: Float;
                                     widPx7 = areaHor.widPx;
                                     flag4 = value26 < value29 + areaHor.widPx * 0.5;
@@ -2238,21 +2238,21 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy5: Int;
-                                    o1Cy5 = o1.cy;
+                                    o1Cy5 = o2.cy;
                                     var o1Cy6: Float;
-                                    o1Cy6 = o1.cy;
+                                    o1Cy6 = o2.cy;
                                     var o1Yr3: Float;
-                                    o1Yr3 = o1.yr;
+                                    o1Yr3 = o2.yr;
                                     var value33: Float;
-                                    value33 = (o1Cy6 + o1.yr) * 24.0;
+                                    value33 = (o1Cy6 + o2.yr) * 24.0;
                                     var o1Hei5: Float;
-                                    o1Hei5 = o1.hei;
+                                    o1Hei5 = o2.hei;
                                     var value34: Float;
-                                    value34 = value33 - o1.hei * 0.5;
+                                    value34 = value33 - o2.hei * 0.5;
                                     var o1Hei6: Float;
-                                    o1Hei6 = o1.hei;
+                                    o1Hei6 = o2.hei;
                                     var value35: Float;
-                                    value35 = value34 - o1.hei * 0.5;
+                                    value35 = value34 - o2.hei * 0.5;
                                     var heiPx2: Float;
                                     heiPx2 = areaHor.heiPx;
                                     flag5 = value30 >= value35 - areaHor.heiPx * 0.5;
@@ -2297,21 +2297,21 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy7: Int;
-                                    o1Cy7 = o1.cy;
+                                    o1Cy7 = o2.cy;
                                     var o1Cy8: Float;
-                                    o1Cy8 = o1.cy;
+                                    o1Cy8 = o2.cy;
                                     var o1Yr4: Float;
-                                    o1Yr4 = o1.yr;
+                                    o1Yr4 = o2.yr;
                                     var value39: Float;
-                                    value39 = (o1Cy8 + o1.yr) * 24.0;
+                                    value39 = (o1Cy8 + o2.yr) * 24.0;
                                     var o1Hei7: Float;
-                                    o1Hei7 = o1.hei;
+                                    o1Hei7 = o2.hei;
                                     var value40: Float;
-                                    value40 = value39 - o1.hei * 0.5;
+                                    value40 = value39 - o2.hei * 0.5;
                                     var o1Hei8: Float;
-                                    o1Hei8 = o1.hei;
+                                    o1Hei8 = o2.hei;
                                     var value41: Float;
-                                    value41 = value40 + o1.hei * 0.5;
+                                    value41 = value40 + o2.hei * 0.5;
                                     var heiPx3: Float;
                                     heiPx3 = areaHor.heiPx;
                                     flag = value36 < value41 + areaHor.heiPx * 0.5;
@@ -2376,40 +2376,40 @@ class Lancer extends en.Mob {
                                     }
                                 }
                                 var o1Cx9: Int;
-                                o1Cx9 = o1.cx;
+                                o1Cx9 = o2.cx;
                                 var o1Cx10: Float;
-                                o1Cx10 = o1.cx;
+                                o1Cx10 = o2.cx;
                                 var o1Xr5: Float;
-                                o1Xr5 = o1.xr;
+                                o1Xr5 = o2.xr;
                                 var value46: Float;
-                                value46 = (o1Cx10 + o1.xr) * 24.0;
+                                value46 = (o1Cx10 + o2.xr) * 24.0;
                                 var o1Cy9: Int;
-                                o1Cy9 = o1.cy;
+                                o1Cy9 = o2.cy;
                                 var o1Cy10: Float;
-                                o1Cy10 = o1.cy;
+                                o1Cy10 = o2.cy;
                                 var o1Yr5: Float;
-                                o1Yr5 = o1.yr;
+                                o1Yr5 = o2.yr;
                                 var value47: Float;
-                                value47 = (o1Cy10 + o1.yr) * 24.0;
+                                value47 = (o1Cy10 + o2.yr) * 24.0;
                                 var o1Hei9: Float;
-                                o1Hei9 = o1.hei;
+                                o1Hei9 = o2.hei;
                                 var value48: Float;
-                                value48 = value47 - o1.hei * 0.5;
+                                value48 = value47 - o2.hei * 0.5;
                                 var widPx8: Float;
                                 widPx8 = areaHor.widPx;
                                 var value49: Float;
                                 value49 = areaHor.widPx / 24.0 * 24.0 * 0.5;
                                 var o1Radius5: Float;
-                                o1Radius5 = o1.radius;
+                                o1Radius5 = o2.radius;
                                 var value50: Float;
-                                value50 = value49 + o1.radius;
+                                value50 = value49 + o2.radius;
                                 var widPx9: Float;
                                 widPx9 = areaHor.widPx;
                                 var value51: Float;
                                 value51 = areaHor.widPx / 24.0;
                                 var o1Radius6: Float;
-                                o1Radius6 = o1.radius;
-                                flag = (value19 - value46) * (value19 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + o1.radius);
+                                o1Radius6 = o2.radius;
+                                flag = (value19 - value46) * (value19 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + o2.radius);
                             } else {
                                 var value52: Float;
                                 if (areaHor.relativeTo == null) {
@@ -2430,21 +2430,21 @@ class Lancer extends en.Mob {
                                     value52 = value53 * 24.0 + areaHor.x * areaHor.relativeTo.dir;
                                 }
                                 var o1Cx11: Int;
-                                o1Cx11 = o1.cx;
+                                o1Cx11 = o2.cx;
                                 var o1Cx12: Float;
-                                o1Cx12 = o1.cx;
+                                o1Cx12 = o2.cx;
                                 var o1Xr6: Float;
-                                o1Xr6 = o1.xr;
+                                o1Xr6 = o2.xr;
                                 var value54: Float;
-                                value54 = (o1Cx12 + o1.xr) * 24.0;
+                                value54 = (o1Cx12 + o2.xr) * 24.0;
                                 var widPx10: Float;
                                 widPx10 = areaHor.widPx;
                                 var value55: Float;
                                 value55 = value52 - areaHor.widPx * 0.5;
                                 var o1Radius7: Float;
-                                o1Radius7 = o1.radius;
+                                o1Radius7 = o2.radius;
                                 var flag7: Bool;
-                                if (value54 >= value55 - o1.radius * 0.75) {
+                                if (value54 >= value55 - o2.radius * 0.75) {
                                     var value56: Float;
                                     if (areaHor.relativeTo == null) {
                                         value56 = areaHor.x;
@@ -2464,20 +2464,20 @@ class Lancer extends en.Mob {
                                         value56 = value57 * 24.0 + areaHor.x * areaHor.relativeTo.dir;
                                     }
                                     var o1Cx13: Int;
-                                    o1Cx13 = o1.cx;
+                                    o1Cx13 = o2.cx;
                                     var o1Cx14: Float;
-                                    o1Cx14 = o1.cx;
+                                    o1Cx14 = o2.cx;
                                     var o1Xr7: Float;
-                                    o1Xr7 = o1.xr;
+                                    o1Xr7 = o2.xr;
                                     var value58: Float;
-                                    value58 = o1Cx14 + o1.xr;
+                                    value58 = o1Cx14 + o2.xr;
                                     var widPx11: Float;
                                     widPx11 = areaHor.widPx;
                                     var value59: Float;
                                     value59 = value56 + areaHor.widPx * 0.5;
                                     var o1Radius8: Float;
-                                    o1Radius8 = o1.radius;
-                                    flag7 = value58 * 24.0 < value59 + o1.radius * 0.75;
+                                    o1Radius8 = o2.radius;
+                                    flag7 = value58 * 24.0 < value59 + o2.radius * 0.75;
                                 } else {
                                     flag7 = false;
                                 }
@@ -2520,24 +2520,24 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy11: Int;
-                                    o1Cy11 = o1.cy;
+                                    o1Cy11 = o2.cy;
                                     var o1Cy12: Float;
-                                    o1Cy12 = o1.cy;
+                                    o1Cy12 = o2.cy;
                                     var o1Yr6: Float;
-                                    o1Yr6 = o1.yr;
+                                    o1Yr6 = o2.yr;
                                     var value63: Float;
-                                    value63 = (o1Cy12 + o1.yr) * 24.0;
+                                    value63 = (o1Cy12 + o2.yr) * 24.0;
                                     var o1Hei10: Float;
-                                    o1Hei10 = o1.hei;
+                                    o1Hei10 = o2.hei;
                                     var value64: Float;
-                                    value64 = value63 - o1.hei * 0.5;
+                                    value64 = value63 - o2.hei * 0.5;
                                     var heiPx4: Float;
                                     heiPx4 = areaHor.heiPx;
                                     var value65: Float;
                                     value65 = value60 - areaHor.heiPx * 0.5;
                                     var o1Radius9: Float;
-                                    o1Radius9 = o1.radius;
-                                    flag8 = value64 >= value65 - o1.radius * 0.75;
+                                    o1Radius9 = o2.radius;
+                                    flag8 = value64 >= value65 - o2.radius * 0.75;
                                 } else {
                                     flag8 = false;
                                 }
@@ -2579,24 +2579,24 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy13: Int;
-                                    o1Cy13 = o1.cy;
+                                    o1Cy13 = o2.cy;
                                     var o1Cy14: Float;
-                                    o1Cy14 = o1.cy;
+                                    o1Cy14 = o2.cy;
                                     var o1Yr7: Float;
-                                    o1Yr7 = o1.yr;
+                                    o1Yr7 = o2.yr;
                                     var value69: Float;
-                                    value69 = (o1Cy14 + o1.yr) * 24.0;
+                                    value69 = (o1Cy14 + o2.yr) * 24.0;
                                     var o1Hei11: Float;
-                                    o1Hei11 = o1.hei;
+                                    o1Hei11 = o2.hei;
                                     var value70: Float;
-                                    value70 = value69 - o1.hei * 0.5;
+                                    value70 = value69 - o2.hei * 0.5;
                                     var heiPx5: Float;
                                     heiPx5 = areaHor.heiPx;
                                     var value71: Float;
                                     value71 = value66 + areaHor.heiPx * 0.5;
                                     var o1Radius10: Float;
-                                    o1Radius10 = o1.radius;
-                                    flag = value70 < value71 + o1.radius * 0.75;
+                                    o1Radius10 = o2.radius;
+                                    flag = value70 < value71 + o2.radius * 0.75;
                                 } else {
                                     flag = false;
                                 }
@@ -2608,7 +2608,7 @@ class Lancer extends en.Mob {
                 } else {
                     flag = false;
                 }
-                if (flag && o1.canBeHitBy(this) && o1.canBeDetected()) {
+                if (flag && o2.canBeHitBy(this) && o2.canBeDetected()) {
                     var oldSkill2: OldSkill;
                     oldSkill2 = super.getOldSkill("cc1");
                     oldSkill2.prepare(null);
@@ -2622,8 +2622,8 @@ class Lancer extends en.Mob {
                 if (isReady3) {
                     var areaVertUp: tool.Area;
                     areaVertUp = this.areaVertUp;
-                    if (o1.life > 0 && !o1.destroyed) {
-                        if (o1.useRectHitbox) {
+                    if (o2.life > 0 && !o2.destroyed) {
+                        if (o2.useRectHitbox) {
                             if (areaVertUp.isCircle) {
                                 var value72: Float;
                                 if (areaVertUp.relativeTo == null) {
@@ -2644,17 +2644,17 @@ class Lancer extends en.Mob {
                                     value72 = value73 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
                                 var o1Cx15: Int;
-                                o1Cx15 = o1.cx;
+                                o1Cx15 = o2.cx;
                                 var o1Cx16: Float;
-                                o1Cx16 = o1.cx;
+                                o1Cx16 = o2.cx;
                                 var o1Xr8: Float;
-                                o1Xr8 = o1.xr;
+                                o1Xr8 = o2.xr;
                                 var value74: Float;
-                                value74 = (o1Cx16 + o1.xr) * 24.0;
+                                value74 = (o1Cx16 + o2.xr) * 24.0;
                                 var o1Radius11: Float;
-                                o1Radius11 = o1.radius;
+                                o1Radius11 = o2.radius;
                                 var value75: Float;
-                                value75 = value74 - o1.radius;
+                                value75 = value74 - o2.radius;
                                 var widPx12: Float;
                                 widPx12 = areaVertUp.widPx;
                                 var flag10: Bool;
@@ -2678,17 +2678,17 @@ class Lancer extends en.Mob {
                                         value76 = value77 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                     }
                                     var o1Cx17: Int;
-                                    o1Cx17 = o1.cx;
+                                    o1Cx17 = o2.cx;
                                     var o1Cx18: Float;
-                                    o1Cx18 = o1.cx;
+                                    o1Cx18 = o2.cx;
                                     var o1Xr9: Float;
-                                    o1Xr9 = o1.xr;
+                                    o1Xr9 = o2.xr;
                                     var value78: Float;
-                                    value78 = (o1Cx18 + o1.xr) * 24.0;
+                                    value78 = (o1Cx18 + o2.xr) * 24.0;
                                     var o1Radius12: Float;
-                                    o1Radius12 = o1.radius;
+                                    o1Radius12 = o2.radius;
                                     var value79: Float;
-                                    value79 = value78 + o1.radius;
+                                    value79 = value78 + o2.radius;
                                     var widPx13: Float;
                                     widPx13 = areaVertUp.widPx;
                                     flag10 = value76 < value79 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -2734,21 +2734,21 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy15: Int;
-                                    o1Cy15 = o1.cy;
+                                    o1Cy15 = o2.cy;
                                     var o1Cy16: Float;
-                                    o1Cy16 = o1.cy;
+                                    o1Cy16 = o2.cy;
                                     var o1Yr8: Float;
-                                    o1Yr8 = o1.yr;
+                                    o1Yr8 = o2.yr;
                                     var value83: Float;
-                                    value83 = (o1Cy16 + o1.yr) * 24.0;
+                                    value83 = (o1Cy16 + o2.yr) * 24.0;
                                     var o1Hei12: Float;
-                                    o1Hei12 = o1.hei;
+                                    o1Hei12 = o2.hei;
                                     var value84: Float;
-                                    value84 = value83 - o1.hei * 0.5;
+                                    value84 = value83 - o2.hei * 0.5;
                                     var o1Hei13: Float;
-                                    o1Hei13 = o1.hei;
+                                    o1Hei13 = o2.hei;
                                     var value85: Float;
-                                    value85 = value84 - o1.hei * 0.5;
+                                    value85 = value84 - o2.hei * 0.5;
                                     var widPx14: Float;
                                     widPx14 = areaVertUp.widPx;
                                     flag6 = value80 >= value85 - areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -2793,21 +2793,21 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy17: Int;
-                                    o1Cy17 = o1.cy;
+                                    o1Cy17 = o2.cy;
                                     var o1Cy18: Float;
-                                    o1Cy18 = o1.cy;
+                                    o1Cy18 = o2.cy;
                                     var o1Yr9: Float;
-                                    o1Yr9 = o1.yr;
+                                    o1Yr9 = o2.yr;
                                     var value89: Float;
-                                    value89 = (o1Cy18 + o1.yr) * 24.0;
+                                    value89 = (o1Cy18 + o2.yr) * 24.0;
                                     var o1Hei14: Float;
-                                    o1Hei14 = o1.hei;
+                                    o1Hei14 = o2.hei;
                                     var value90: Float;
-                                    value90 = value89 - o1.hei * 0.5;
+                                    value90 = value89 - o2.hei * 0.5;
                                     var o1Hei15: Float;
-                                    o1Hei15 = o1.hei;
+                                    o1Hei15 = o2.hei;
                                     var value91: Float;
-                                    value91 = value90 + o1.hei * 0.5;
+                                    value91 = value90 + o2.hei * 0.5;
                                     var widPx15: Float;
                                     widPx15 = areaVertUp.widPx;
                                     flag9 = value86 < value91 + areaVertUp.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -2834,17 +2834,17 @@ class Lancer extends en.Mob {
                                     value92 = value93 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
                                 var o1Cx19: Int;
-                                o1Cx19 = o1.cx;
+                                o1Cx19 = o2.cx;
                                 var o1Cx20: Float;
-                                o1Cx20 = o1.cx;
+                                o1Cx20 = o2.cx;
                                 var o1Xr10: Float;
-                                o1Xr10 = o1.xr;
+                                o1Xr10 = o2.xr;
                                 var value94: Float;
-                                value94 = (o1Cx20 + o1.xr) * 24.0;
+                                value94 = (o1Cx20 + o2.xr) * 24.0;
                                 var o1Radius13: Float;
-                                o1Radius13 = o1.radius;
+                                o1Radius13 = o2.radius;
                                 var value95: Float;
-                                value95 = value94 - o1.radius;
+                                value95 = value94 - o2.radius;
                                 var widPx16: Float;
                                 widPx16 = areaVertUp.widPx;
                                 var flag11: Bool;
@@ -2868,17 +2868,17 @@ class Lancer extends en.Mob {
                                         value96 = value97 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                     }
                                     var o1Cx21: Int;
-                                    o1Cx21 = o1.cx;
+                                    o1Cx21 = o2.cx;
                                     var o1Cx22: Float;
-                                    o1Cx22 = o1.cx;
+                                    o1Cx22 = o2.cx;
                                     var o1Xr11: Float;
-                                    o1Xr11 = o1.xr;
+                                    o1Xr11 = o2.xr;
                                     var value98: Float;
-                                    value98 = (o1Cx22 + o1.xr) * 24.0;
+                                    value98 = (o1Cx22 + o2.xr) * 24.0;
                                     var o1Radius14: Float;
-                                    o1Radius14 = o1.radius;
+                                    o1Radius14 = o2.radius;
                                     var value99: Float;
-                                    value99 = value98 + o1.radius;
+                                    value99 = value98 + o2.radius;
                                     var widPx17: Float;
                                     widPx17 = areaVertUp.widPx;
                                     flag11 = value96 < value99 + areaVertUp.widPx * 0.5;
@@ -2924,21 +2924,21 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy19: Int;
-                                    o1Cy19 = o1.cy;
+                                    o1Cy19 = o2.cy;
                                     var o1Cy20: Float;
-                                    o1Cy20 = o1.cy;
+                                    o1Cy20 = o2.cy;
                                     var o1Yr10: Float;
-                                    o1Yr10 = o1.yr;
+                                    o1Yr10 = o2.yr;
                                     var value103: Float;
-                                    value103 = (o1Cy20 + o1.yr) * 24.0;
+                                    value103 = (o1Cy20 + o2.yr) * 24.0;
                                     var o1Hei16: Float;
-                                    o1Hei16 = o1.hei;
+                                    o1Hei16 = o2.hei;
                                     var value104: Float;
-                                    value104 = value103 - o1.hei * 0.5;
+                                    value104 = value103 - o2.hei * 0.5;
                                     var o1Hei17: Float;
-                                    o1Hei17 = o1.hei;
+                                    o1Hei17 = o2.hei;
                                     var value105: Float;
-                                    value105 = value104 - o1.hei * 0.5;
+                                    value105 = value104 - o2.hei * 0.5;
                                     var heiPx6: Float;
                                     heiPx6 = areaVertUp.heiPx;
                                     flag12 = value100 >= value105 - areaVertUp.heiPx * 0.5;
@@ -2983,21 +2983,21 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy21: Int;
-                                    o1Cy21 = o1.cy;
+                                    o1Cy21 = o2.cy;
                                     var o1Cy22: Float;
-                                    o1Cy22 = o1.cy;
+                                    o1Cy22 = o2.cy;
                                     var o1Yr11: Float;
-                                    o1Yr11 = o1.yr;
+                                    o1Yr11 = o2.yr;
                                     var value109: Float;
-                                    value109 = (o1Cy22 + o1.yr) * 24.0;
+                                    value109 = (o1Cy22 + o2.yr) * 24.0;
                                     var o1Hei18: Float;
-                                    o1Hei18 = o1.hei;
+                                    o1Hei18 = o2.hei;
                                     var value110: Float;
-                                    value110 = value109 - o1.hei * 0.5;
+                                    value110 = value109 - o2.hei * 0.5;
                                     var o1Hei19: Float;
-                                    o1Hei19 = o1.hei;
+                                    o1Hei19 = o2.hei;
                                     var value111: Float;
-                                    value111 = value110 + o1.hei * 0.5;
+                                    value111 = value110 + o2.hei * 0.5;
                                     var heiPx7: Float;
                                     heiPx7 = areaVertUp.heiPx;
                                     flag9 = value106 < value111 + areaVertUp.heiPx * 0.5;
@@ -3062,40 +3062,40 @@ class Lancer extends en.Mob {
                                     }
                                 }
                                 var o1Cx23: Int;
-                                o1Cx23 = o1.cx;
+                                o1Cx23 = o2.cx;
                                 var o1Cx24: Float;
-                                o1Cx24 = o1.cx;
+                                o1Cx24 = o2.cx;
                                 var o1Xr12: Float;
-                                o1Xr12 = o1.xr;
+                                o1Xr12 = o2.xr;
                                 var value117: Float;
-                                value117 = (o1Cx24 + o1.xr) * 24.0;
+                                value117 = (o1Cx24 + o2.xr) * 24.0;
                                 var o1Cy23: Int;
-                                o1Cy23 = o1.cy;
+                                o1Cy23 = o2.cy;
                                 var o1Cy24: Float;
-                                o1Cy24 = o1.cy;
+                                o1Cy24 = o2.cy;
                                 var o1Yr12: Float;
-                                o1Yr12 = o1.yr;
+                                o1Yr12 = o2.yr;
                                 var value118: Float;
-                                value118 = (o1Cy24 + o1.yr) * 24.0;
+                                value118 = (o1Cy24 + o2.yr) * 24.0;
                                 var o1Hei20: Float;
-                                o1Hei20 = o1.hei;
+                                o1Hei20 = o2.hei;
                                 var value119: Float;
-                                value119 = value118 - o1.hei * 0.5;
+                                value119 = value118 - o2.hei * 0.5;
                                 var widPx18: Float;
                                 widPx18 = areaVertUp.widPx;
                                 var value120: Float;
                                 value120 = areaVertUp.widPx / 24.0 * 24.0 * 0.5;
                                 var o1Radius15: Float;
-                                o1Radius15 = o1.radius;
+                                o1Radius15 = o2.radius;
                                 var value121: Float;
-                                value121 = value120 + o1.radius;
+                                value121 = value120 + o2.radius;
                                 var widPx19: Float;
                                 widPx19 = areaVertUp.widPx;
                                 var value122: Float;
                                 value122 = areaVertUp.widPx / 24.0;
                                 var o1Radius16: Float;
-                                o1Radius16 = o1.radius;
-                                flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (value122 * 24.0 * 0.5 + o1.radius);
+                                o1Radius16 = o2.radius;
+                                flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (value122 * 24.0 * 0.5 + o2.radius);
                             } else {
                                 var value123: Float;
                                 if (areaVertUp.relativeTo == null) {
@@ -3116,21 +3116,21 @@ class Lancer extends en.Mob {
                                     value123 = value124 * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                 }
                                 var o1Cx25: Int;
-                                o1Cx25 = o1.cx;
+                                o1Cx25 = o2.cx;
                                 var o1Cx26: Float;
-                                o1Cx26 = o1.cx;
+                                o1Cx26 = o2.cx;
                                 var o1Xr13: Float;
-                                o1Xr13 = o1.xr;
+                                o1Xr13 = o2.xr;
                                 var value125: Float;
-                                value125 = (o1Cx26 + o1.xr) * 24.0;
+                                value125 = (o1Cx26 + o2.xr) * 24.0;
                                 var widPx20: Float;
                                 widPx20 = areaVertUp.widPx;
                                 var value126: Float;
                                 value126 = value123 - areaVertUp.widPx * 0.5;
                                 var o1Radius17: Float;
-                                o1Radius17 = o1.radius;
+                                o1Radius17 = o2.radius;
                                 var flag13: Bool;
-                                if (value125 >= value126 - o1.radius * 0.75) {
+                                if (value125 >= value126 - o2.radius * 0.75) {
                                     var value127: Float;
                                     if (areaVertUp.relativeTo == null) {
                                         value127 = areaVertUp.x;
@@ -3150,20 +3150,20 @@ class Lancer extends en.Mob {
                                         value127 = value128 * 24.0 + areaVertUp.x * areaVertUp.relativeTo.dir;
                                     }
                                     var o1Cx27: Int;
-                                    o1Cx27 = o1.cx;
+                                    o1Cx27 = o2.cx;
                                     var o1Cx28: Float;
-                                    o1Cx28 = o1.cx;
+                                    o1Cx28 = o2.cx;
                                     var o1Xr14: Float;
-                                    o1Xr14 = o1.xr;
+                                    o1Xr14 = o2.xr;
                                     var value129: Float;
-                                    value129 = o1Cx28 + o1.xr;
+                                    value129 = o1Cx28 + o2.xr;
                                     var widPx21: Float;
                                     widPx21 = areaVertUp.widPx;
                                     var value130: Float;
                                     value130 = value127 + areaVertUp.widPx * 0.5;
                                     var o1Radius18: Float;
-                                    o1Radius18 = o1.radius;
-                                    flag13 = value129 * 24.0 < value130 + o1.radius * 0.75;
+                                    o1Radius18 = o2.radius;
+                                    flag13 = value129 * 24.0 < value130 + o2.radius * 0.75;
                                 } else {
                                     flag13 = false;
                                 }
@@ -3206,24 +3206,24 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy25: Int;
-                                    o1Cy25 = o1.cy;
+                                    o1Cy25 = o2.cy;
                                     var o1Cy26: Float;
-                                    o1Cy26 = o1.cy;
+                                    o1Cy26 = o2.cy;
                                     var o1Yr13: Float;
-                                    o1Yr13 = o1.yr;
+                                    o1Yr13 = o2.yr;
                                     var value134: Float;
-                                    value134 = (o1Cy26 + o1.yr) * 24.0;
+                                    value134 = (o1Cy26 + o2.yr) * 24.0;
                                     var o1Hei21: Float;
-                                    o1Hei21 = o1.hei;
+                                    o1Hei21 = o2.hei;
                                     var value135: Float;
-                                    value135 = value134 - o1.hei * 0.5;
+                                    value135 = value134 - o2.hei * 0.5;
                                     var heiPx8: Float;
                                     heiPx8 = areaVertUp.heiPx;
                                     var value136: Float;
                                     value136 = value131 - areaVertUp.heiPx * 0.5;
                                     var o1Radius19: Float;
-                                    o1Radius19 = o1.radius;
-                                    flag14 = value135 >= value136 - o1.radius * 0.75;
+                                    o1Radius19 = o2.radius;
+                                    flag14 = value135 >= value136 - o2.radius * 0.75;
                                 } else {
                                     flag14 = false;
                                 }
@@ -3265,24 +3265,24 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy27: Int;
-                                    o1Cy27 = o1.cy;
+                                    o1Cy27 = o2.cy;
                                     var o1Cy28: Float;
-                                    o1Cy28 = o1.cy;
+                                    o1Cy28 = o2.cy;
                                     var o1Yr14: Float;
-                                    o1Yr14 = o1.yr;
+                                    o1Yr14 = o2.yr;
                                     var value140: Float;
-                                    value140 = (o1Cy28 + o1.yr) * 24.0;
+                                    value140 = (o1Cy28 + o2.yr) * 24.0;
                                     var o1Hei22: Float;
-                                    o1Hei22 = o1.hei;
+                                    o1Hei22 = o2.hei;
                                     var value141: Float;
-                                    value141 = value140 - o1.hei * 0.5;
+                                    value141 = value140 - o2.hei * 0.5;
                                     var heiPx9: Float;
                                     heiPx9 = areaVertUp.heiPx;
                                     var value142: Float;
                                     value142 = value137 + areaVertUp.heiPx * 0.5;
                                     var o1Radius20: Float;
-                                    o1Radius20 = o1.radius;
-                                    flag9 = value141 < value142 + o1.radius * 0.75;
+                                    o1Radius20 = o2.radius;
+                                    flag9 = value141 < value142 + o2.radius * 0.75;
                                 } else {
                                     flag9 = false;
                                 }
@@ -3294,7 +3294,7 @@ class Lancer extends en.Mob {
                 } else {
                     flag9 = false;
                 }
-                if (flag9 && o1.canBeHitBy(this) && o1.canBeDetected() && o1.get_pf() != null && o1.get_pf() != super.get_pf()) {
+                if (flag9 && o2.canBeHitBy(this) && o2.canBeDetected() && o2.get_pf() != null && o2.get_pf() != super.get_pf()) {
                     var oldSkill4: OldSkill;
                     oldSkill4 = super.getOldSkill("ccTop");
                     oldSkill4.prepare(null);
@@ -3308,8 +3308,8 @@ class Lancer extends en.Mob {
                 if (isReady4) {
                     var areaVertBot: tool.Area;
                     areaVertBot = this.areaVertBot;
-                    if (o1.life > 0 && !o1.destroyed) {
-                        if (o1.useRectHitbox) {
+                    if (o2.life > 0 && !o2.destroyed) {
+                        if (o2.useRectHitbox) {
                             if (areaVertBot.isCircle) {
                                 var value143: Float;
                                 if (areaVertBot.relativeTo == null) {
@@ -3330,17 +3330,17 @@ class Lancer extends en.Mob {
                                     value143 = value144 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                 }
                                 var o1Cx29: Int;
-                                o1Cx29 = o1.cx;
+                                o1Cx29 = o2.cx;
                                 var o1Cx30: Float;
-                                o1Cx30 = o1.cx;
+                                o1Cx30 = o2.cx;
                                 var o1Xr15: Float;
-                                o1Xr15 = o1.xr;
+                                o1Xr15 = o2.xr;
                                 var value145: Float;
-                                value145 = (o1Cx30 + o1.xr) * 24.0;
+                                value145 = (o1Cx30 + o2.xr) * 24.0;
                                 var o1Radius21: Float;
-                                o1Radius21 = o1.radius;
+                                o1Radius21 = o2.radius;
                                 var value146: Float;
-                                value146 = value145 - o1.radius;
+                                value146 = value145 - o2.radius;
                                 var widPx22: Float;
                                 widPx22 = areaVertBot.widPx;
                                 var flag16: Bool;
@@ -3364,17 +3364,17 @@ class Lancer extends en.Mob {
                                         value147 = value148 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                     }
                                     var o1Cx31: Int;
-                                    o1Cx31 = o1.cx;
+                                    o1Cx31 = o2.cx;
                                     var o1Cx32: Float;
-                                    o1Cx32 = o1.cx;
+                                    o1Cx32 = o2.cx;
                                     var o1Xr16: Float;
-                                    o1Xr16 = o1.xr;
+                                    o1Xr16 = o2.xr;
                                     var value149: Float;
-                                    value149 = (o1Cx32 + o1.xr) * 24.0;
+                                    value149 = (o1Cx32 + o2.xr) * 24.0;
                                     var o1Radius22: Float;
-                                    o1Radius22 = o1.radius;
+                                    o1Radius22 = o2.radius;
                                     var value150: Float;
-                                    value150 = value149 + o1.radius;
+                                    value150 = value149 + o2.radius;
                                     var widPx23: Float;
                                     widPx23 = areaVertBot.widPx;
                                     flag16 = value147 < value150 + areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -3420,21 +3420,21 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy29: Int;
-                                    o1Cy29 = o1.cy;
+                                    o1Cy29 = o2.cy;
                                     var o1Cy30: Float;
-                                    o1Cy30 = o1.cy;
+                                    o1Cy30 = o2.cy;
                                     var o1Yr15: Float;
-                                    o1Yr15 = o1.yr;
+                                    o1Yr15 = o2.yr;
                                     var value154: Float;
-                                    value154 = (o1Cy30 + o1.yr) * 24.0;
+                                    value154 = (o1Cy30 + o2.yr) * 24.0;
                                     var o1Hei23: Float;
-                                    o1Hei23 = o1.hei;
+                                    o1Hei23 = o2.hei;
                                     var value155: Float;
-                                    value155 = value154 - o1.hei * 0.5;
+                                    value155 = value154 - o2.hei * 0.5;
                                     var o1Hei24: Float;
-                                    o1Hei24 = o1.hei;
+                                    o1Hei24 = o2.hei;
                                     var value156: Float;
-                                    value156 = value155 - o1.hei * 0.5;
+                                    value156 = value155 - o2.hei * 0.5;
                                     var widPx24: Float;
                                     widPx24 = areaVertBot.widPx;
                                     flag17 = value151 >= value156 - areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -3479,21 +3479,21 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy31: Int;
-                                    o1Cy31 = o1.cy;
+                                    o1Cy31 = o2.cy;
                                     var o1Cy32: Float;
-                                    o1Cy32 = o1.cy;
+                                    o1Cy32 = o2.cy;
                                     var o1Yr16: Float;
-                                    o1Yr16 = o1.yr;
+                                    o1Yr16 = o2.yr;
                                     var value160: Float;
-                                    value160 = (o1Cy32 + o1.yr) * 24.0;
+                                    value160 = (o1Cy32 + o2.yr) * 24.0;
                                     var o1Hei25: Float;
-                                    o1Hei25 = o1.hei;
+                                    o1Hei25 = o2.hei;
                                     var value161: Float;
-                                    value161 = value160 - o1.hei * 0.5;
+                                    value161 = value160 - o2.hei * 0.5;
                                     var o1Hei26: Float;
-                                    o1Hei26 = o1.hei;
+                                    o1Hei26 = o2.hei;
                                     var value162: Float;
-                                    value162 = value161 + o1.hei * 0.5;
+                                    value162 = value161 + o2.hei * 0.5;
                                     var widPx25: Float;
                                     widPx25 = areaVertBot.widPx;
                                     flag15 = value157 < value162 + areaVertBot.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -3520,17 +3520,17 @@ class Lancer extends en.Mob {
                                     value163 = value164 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                 }
                                 var o1Cx33: Int;
-                                o1Cx33 = o1.cx;
+                                o1Cx33 = o2.cx;
                                 var o1Cx34: Float;
-                                o1Cx34 = o1.cx;
+                                o1Cx34 = o2.cx;
                                 var o1Xr17: Float;
-                                o1Xr17 = o1.xr;
+                                o1Xr17 = o2.xr;
                                 var value165: Float;
-                                value165 = (o1Cx34 + o1.xr) * 24.0;
+                                value165 = (o1Cx34 + o2.xr) * 24.0;
                                 var o1Radius23: Float;
-                                o1Radius23 = o1.radius;
+                                o1Radius23 = o2.radius;
                                 var value166: Float;
-                                value166 = value165 - o1.radius;
+                                value166 = value165 - o2.radius;
                                 var widPx26: Float;
                                 widPx26 = areaVertBot.widPx;
                                 var flag18: Bool;
@@ -3554,17 +3554,17 @@ class Lancer extends en.Mob {
                                         value167 = value168 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                     }
                                     var o1Cx35: Int;
-                                    o1Cx35 = o1.cx;
+                                    o1Cx35 = o2.cx;
                                     var o1Cx36: Float;
-                                    o1Cx36 = o1.cx;
+                                    o1Cx36 = o2.cx;
                                     var o1Xr18: Float;
-                                    o1Xr18 = o1.xr;
+                                    o1Xr18 = o2.xr;
                                     var value169: Float;
-                                    value169 = (o1Cx36 + o1.xr) * 24.0;
+                                    value169 = (o1Cx36 + o2.xr) * 24.0;
                                     var o1Radius24: Float;
-                                    o1Radius24 = o1.radius;
+                                    o1Radius24 = o2.radius;
                                     var value170: Float;
-                                    value170 = value169 + o1.radius;
+                                    value170 = value169 + o2.radius;
                                     var widPx27: Float;
                                     widPx27 = areaVertBot.widPx;
                                     flag18 = value167 < value170 + areaVertBot.widPx * 0.5;
@@ -3610,21 +3610,21 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy33: Int;
-                                    o1Cy33 = o1.cy;
+                                    o1Cy33 = o2.cy;
                                     var o1Cy34: Float;
-                                    o1Cy34 = o1.cy;
+                                    o1Cy34 = o2.cy;
                                     var o1Yr17: Float;
-                                    o1Yr17 = o1.yr;
+                                    o1Yr17 = o2.yr;
                                     var value174: Float;
-                                    value174 = (o1Cy34 + o1.yr) * 24.0;
+                                    value174 = (o1Cy34 + o2.yr) * 24.0;
                                     var o1Hei27: Float;
-                                    o1Hei27 = o1.hei;
+                                    o1Hei27 = o2.hei;
                                     var value175: Float;
-                                    value175 = value174 - o1.hei * 0.5;
+                                    value175 = value174 - o2.hei * 0.5;
                                     var o1Hei28: Float;
-                                    o1Hei28 = o1.hei;
+                                    o1Hei28 = o2.hei;
                                     var value176: Float;
-                                    value176 = value175 - o1.hei * 0.5;
+                                    value176 = value175 - o2.hei * 0.5;
                                     var heiPx10: Float;
                                     heiPx10 = areaVertBot.heiPx;
                                     flag19 = value171 >= value176 - areaVertBot.heiPx * 0.5;
@@ -3669,21 +3669,21 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy35: Int;
-                                    o1Cy35 = o1.cy;
+                                    o1Cy35 = o2.cy;
                                     var o1Cy36: Float;
-                                    o1Cy36 = o1.cy;
+                                    o1Cy36 = o2.cy;
                                     var o1Yr18: Float;
-                                    o1Yr18 = o1.yr;
+                                    o1Yr18 = o2.yr;
                                     var value180: Float;
-                                    value180 = (o1Cy36 + o1.yr) * 24.0;
+                                    value180 = (o1Cy36 + o2.yr) * 24.0;
                                     var o1Hei29: Float;
-                                    o1Hei29 = o1.hei;
+                                    o1Hei29 = o2.hei;
                                     var value181: Float;
-                                    value181 = value180 - o1.hei * 0.5;
+                                    value181 = value180 - o2.hei * 0.5;
                                     var o1Hei30: Float;
-                                    o1Hei30 = o1.hei;
+                                    o1Hei30 = o2.hei;
                                     var value182: Float;
-                                    value182 = value181 + o1.hei * 0.5;
+                                    value182 = value181 + o2.hei * 0.5;
                                     var heiPx11: Float;
                                     heiPx11 = areaVertBot.heiPx;
                                     flag15 = value177 < value182 + areaVertBot.heiPx * 0.5;
@@ -3748,40 +3748,40 @@ class Lancer extends en.Mob {
                                     }
                                 }
                                 var o1Cx37: Int;
-                                o1Cx37 = o1.cx;
+                                o1Cx37 = o2.cx;
                                 var o1Cx38: Float;
-                                o1Cx38 = o1.cx;
+                                o1Cx38 = o2.cx;
                                 var o1Xr19: Float;
-                                o1Xr19 = o1.xr;
+                                o1Xr19 = o2.xr;
                                 var value188: Float;
-                                value188 = (o1Cx38 + o1.xr) * 24.0;
+                                value188 = (o1Cx38 + o2.xr) * 24.0;
                                 var o1Cy37: Int;
-                                o1Cy37 = o1.cy;
+                                o1Cy37 = o2.cy;
                                 var o1Cy38: Float;
-                                o1Cy38 = o1.cy;
+                                o1Cy38 = o2.cy;
                                 var o1Yr19: Float;
-                                o1Yr19 = o1.yr;
+                                o1Yr19 = o2.yr;
                                 var value189: Float;
-                                value189 = (o1Cy38 + o1.yr) * 24.0;
+                                value189 = (o1Cy38 + o2.yr) * 24.0;
                                 var o1Hei31: Float;
-                                o1Hei31 = o1.hei;
+                                o1Hei31 = o2.hei;
                                 var value190: Float;
-                                value190 = value189 - o1.hei * 0.5;
+                                value190 = value189 - o2.hei * 0.5;
                                 var widPx28: Float;
                                 widPx28 = areaVertBot.widPx;
                                 var value191: Float;
                                 value191 = areaVertBot.widPx / 24.0 * 24.0 * 0.5;
                                 var o1Radius25: Float;
-                                o1Radius25 = o1.radius;
+                                o1Radius25 = o2.radius;
                                 var value192: Float;
-                                value192 = value191 + o1.radius;
+                                value192 = value191 + o2.radius;
                                 var widPx29: Float;
                                 widPx29 = areaVertBot.widPx;
                                 var value193: Float;
                                 value193 = areaVertBot.widPx / 24.0;
                                 var o1Radius26: Float;
-                                o1Radius26 = o1.radius;
-                                flag15 = (value183 - value188) * (value183 - value188) + (value185 - value190) * (value185 - value190) <= value192 * (value193 * 24.0 * 0.5 + o1.radius);
+                                o1Radius26 = o2.radius;
+                                flag15 = (value183 - value188) * (value183 - value188) + (value185 - value190) * (value185 - value190) <= value192 * (value193 * 24.0 * 0.5 + o2.radius);
                             } else {
                                 var value194: Float;
                                 if (areaVertBot.relativeTo == null) {
@@ -3802,21 +3802,21 @@ class Lancer extends en.Mob {
                                     value194 = value195 * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                 }
                                 var o1Cx39: Int;
-                                o1Cx39 = o1.cx;
+                                o1Cx39 = o2.cx;
                                 var o1Cx40: Float;
-                                o1Cx40 = o1.cx;
+                                o1Cx40 = o2.cx;
                                 var o1Xr20: Float;
-                                o1Xr20 = o1.xr;
+                                o1Xr20 = o2.xr;
                                 var value196: Float;
-                                value196 = (o1Cx40 + o1.xr) * 24.0;
+                                value196 = (o1Cx40 + o2.xr) * 24.0;
                                 var widPx30: Float;
                                 widPx30 = areaVertBot.widPx;
                                 var value197: Float;
                                 value197 = value194 - areaVertBot.widPx * 0.5;
                                 var o1Radius27: Float;
-                                o1Radius27 = o1.radius;
+                                o1Radius27 = o2.radius;
                                 var flag20: Bool;
-                                if (value196 >= value197 - o1.radius * 0.75) {
+                                if (value196 >= value197 - o2.radius * 0.75) {
                                     var value198: Float;
                                     if (areaVertBot.relativeTo == null) {
                                         value198 = areaVertBot.x;
@@ -3836,20 +3836,20 @@ class Lancer extends en.Mob {
                                         value198 = value199 * 24.0 + areaVertBot.x * areaVertBot.relativeTo.dir;
                                     }
                                     var o1Cx41: Int;
-                                    o1Cx41 = o1.cx;
+                                    o1Cx41 = o2.cx;
                                     var o1Cx42: Float;
-                                    o1Cx42 = o1.cx;
+                                    o1Cx42 = o2.cx;
                                     var o1Xr21: Float;
-                                    o1Xr21 = o1.xr;
+                                    o1Xr21 = o2.xr;
                                     var value200: Float;
-                                    value200 = o1Cx42 + o1.xr;
+                                    value200 = o1Cx42 + o2.xr;
                                     var widPx31: Float;
                                     widPx31 = areaVertBot.widPx;
                                     var value201: Float;
                                     value201 = value198 + areaVertBot.widPx * 0.5;
                                     var o1Radius28: Float;
-                                    o1Radius28 = o1.radius;
-                                    flag20 = value200 * 24.0 < value201 + o1.radius * 0.75;
+                                    o1Radius28 = o2.radius;
+                                    flag20 = value200 * 24.0 < value201 + o2.radius * 0.75;
                                 } else {
                                     flag20 = false;
                                 }
@@ -3892,24 +3892,24 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy39: Int;
-                                    o1Cy39 = o1.cy;
+                                    o1Cy39 = o2.cy;
                                     var o1Cy40: Float;
-                                    o1Cy40 = o1.cy;
+                                    o1Cy40 = o2.cy;
                                     var o1Yr20: Float;
-                                    o1Yr20 = o1.yr;
+                                    o1Yr20 = o2.yr;
                                     var value205: Float;
-                                    value205 = (o1Cy40 + o1.yr) * 24.0;
+                                    value205 = (o1Cy40 + o2.yr) * 24.0;
                                     var o1Hei32: Float;
-                                    o1Hei32 = o1.hei;
+                                    o1Hei32 = o2.hei;
                                     var value206: Float;
-                                    value206 = value205 - o1.hei * 0.5;
+                                    value206 = value205 - o2.hei * 0.5;
                                     var heiPx12: Float;
                                     heiPx12 = areaVertBot.heiPx;
                                     var value207: Float;
                                     value207 = value202 - areaVertBot.heiPx * 0.5;
                                     var o1Radius29: Float;
-                                    o1Radius29 = o1.radius;
-                                    flag21 = value206 >= value207 - o1.radius * 0.75;
+                                    o1Radius29 = o2.radius;
+                                    flag21 = value206 >= value207 - o2.radius * 0.75;
                                 } else {
                                     flag21 = false;
                                 }
@@ -3951,24 +3951,24 @@ class Lancer extends en.Mob {
                                         }
                                     }
                                     var o1Cy41: Int;
-                                    o1Cy41 = o1.cy;
+                                    o1Cy41 = o2.cy;
                                     var o1Cy42: Float;
-                                    o1Cy42 = o1.cy;
+                                    o1Cy42 = o2.cy;
                                     var o1Yr21: Float;
-                                    o1Yr21 = o1.yr;
+                                    o1Yr21 = o2.yr;
                                     var value211: Float;
-                                    value211 = (o1Cy42 + o1.yr) * 24.0;
+                                    value211 = (o1Cy42 + o2.yr) * 24.0;
                                     var o1Hei33: Float;
-                                    o1Hei33 = o1.hei;
+                                    o1Hei33 = o2.hei;
                                     var value212: Float;
-                                    value212 = value211 - o1.hei * 0.5;
+                                    value212 = value211 - o2.hei * 0.5;
                                     var heiPx13: Float;
                                     heiPx13 = areaVertBot.heiPx;
                                     var value213: Float;
                                     value213 = value208 + areaVertBot.heiPx * 0.5;
                                     var o1Radius30: Float;
-                                    o1Radius30 = o1.radius;
-                                    flag15 = value212 < value213 + o1.radius * 0.75;
+                                    o1Radius30 = o2.radius;
+                                    flag15 = value212 < value213 + o2.radius * 0.75;
                                 } else {
                                     flag15 = false;
                                 }
@@ -3980,7 +3980,7 @@ class Lancer extends en.Mob {
                 } else {
                     flag15 = false;
                 }
-                if (flag15 && o1.canBeHitBy(this) && o1.canBeDetected() && o1.get_pf() != null && o1.get_pf() != super.get_pf()) {
+                if (flag15 && o2.canBeHitBy(this) && o2.canBeDetected() && o2.get_pf() != null && o2.get_pf() != super.get_pf()) {
                     var oldSkill6: OldSkill;
                     oldSkill6 = super.getOldSkill("ccBot");
                     oldSkill6.prepare(null);

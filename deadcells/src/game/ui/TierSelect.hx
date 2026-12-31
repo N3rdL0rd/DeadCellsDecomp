@@ -2380,15 +2380,15 @@ class TierInfo {
         var scaledLife: Array<Int> = ([] : Array<Int>);
         var lifeDelta: Array<Int> = ([] : Array<Int>);
         var lifeDeltaPct: Array<Float> = ([] : Array<Float>);
-        var calculateScale: ((Int, Int, Int, Int) -> Void) = function(tier: Int, brutIncrease: Int, tactIncrease: Int, survIncrease: Int): Void {
-            var value2: Float = 100.0 * (Math.pow(scaleFactor, tier) - 1.0);
+        var calculateScale: ((Int, Int, Int, Int) -> Void) = function(curTier: Int, brutIncr: Int, tactIncr: Int, survIncr: Int): Void {
+            var value2: Float = 100.0 * (Math.pow(scaleFactor, curTier) - 1.0);
             var n: Int = Std.int(value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0));
             totalScale[0] = n;
             var heroInventory: tool.Inventory = this.hero.inventory;
-            var n2: Int = this.get_brutTier() + brutIncrease;
-            var n3: Int = this.get_tactTier() + tactIncrease;
+            var n2: Int = this.get_brutTier() + brutIncr;
+            var n3: Int = this.get_tactTier() + tactIncr;
             var survTier: Int = this.get_survTier();
-            var scaleHeroLifeToTier: Int = Const.scaleHeroLifeToTier(cast 100, heroInventory, n2, n3, survTier + survIncrease);
+            var scaleHeroLifeToTier: Int = Const.scaleHeroLifeToTier(cast 100, heroInventory, n2, n3, survTier + survIncr);
             scaledLife[0] = scaleHeroLifeToTier;
             lifeDelta[0] = scaledLife[0] - baseLife;
             var value3: Float = 100 * lifeDelta[0] / baseLife;
@@ -3080,7 +3080,7 @@ class TierSelect extends Process {
 
     public function addTier(wid: Int, hei: Int, ii: tool.InventItem, mainTier: String): Void {
         var tierInfo: Pkg_ui_TierSelect_TierInfo = new Pkg_ui_TierSelect_TierInfo(this.fTier, this.hero, wid, hei, ii, mainTier);
-        tierInfo.inter.onMove = (this_) -> {
+        tierInfo.inter.onMove = (e) -> {
         var curTierId2: Int = this.curTierId;
         if (curTierId2 != this.tiers.indexOf(tierInfo, null)) {
             var indexOf2: Int = this.tiers.indexOf(tierInfo, null);

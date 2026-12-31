@@ -234,30 +234,30 @@ class BossCell extends Pkg_libs_Process {
             }
         }
         s = 0.45;
-        var rtParticleValue20: Int = 2;
-        for (i in 0...rtParticleValue20) {
+        var n2: Int = 2;
+        for (i in 0...n2) {
             var assetsFxTile2: tool.FxTileCache = Assets.fxTile;
             var fxSpikedCircle: tool.FxTileCache.FxTile = assetsFxTile2._fxSpikedCircle[Std.random(assetsFxTile2._fxSpikedCircle.length)];
-            var rtParticleValue24: HParticle = this.fxPool.alloc(this.fxAddSb, fxSpikedCircle, 0.0, 0.0, (null : { var __alloc: Int; }), null);
-            rtParticleValue24.colorize(16693302);
-            rtParticleValue24.setFadeS(0.2 + Math.random() * 0.14999999999999997, 0.0, 0.06);
-            rtParticleValue24.scaleX = s * (1.0 + 0.1 * Math.cos(this.id + i * 0.9 + this.ftime * 0.1));
-            rtParticleValue24.scaleY = s * (1.0 + 0.1 * Math.sin(this.id + i * 0.9 + this.ftime * 0.1));
-            rtParticleValue24.rotation = this.id + this.ftime * 0.01 * (i % 2 == 0 ? 1 : -1);
-            rtParticleValue24.set_lifeS(0.1);
+            var p: HParticle = this.fxPool.alloc(this.fxAddSb, fxSpikedCircle, 0.0, 0.0, (null : { var __alloc: Int; }), null);
+            p.colorize(16693302);
+            p.setFadeS(0.2 + Math.random() * 0.14999999999999997, 0.0, 0.06);
+            p.scaleX = s * (1.0 + 0.1 * Math.cos(this.id + i * 0.9 + this.ftime * 0.1));
+            p.scaleY = s * (1.0 + 0.1 * Math.sin(this.id + i * 0.9 + this.ftime * 0.1));
+            p.rotation = this.id + this.ftime * 0.01 * (i % 2 == 0 ? 1 : -1);
+            p.set_lifeS(0.1);
         }
-        var s1: Int = 1;
-        var rtParticleValue33: Int = 2;
-        for (i in 0...rtParticleValue33) {
+        var s2: Int = 1;
+        var n3: Int = 2;
+        for (i in 0...n3) {
             var assetsFxTile3: tool.FxTileCache = Assets.fxTile;
             var fxNucleusSkin: tool.FxTileCache.FxTile = assetsFxTile3._fxNucleusSkin[Std.random(assetsFxTile3._fxNucleusSkin.length)];
-            var rtParticleValue37: HParticle = this.fxPool.alloc(this.fxAddSb, fxNucleusSkin, 0.0, 0.0, (null : { var __alloc: Int; }), null);
-            rtParticleValue37.colorize(16004143);
-            rtParticleValue37.setFadeS((this.inTube ? 0.5 : 1.0) * (0.25 + Math.random() * 0.09999999999999998), 0.0, 0.06);
-            rtParticleValue37.scaleX = s1 * (1.0 + 0.1 * Math.cos(this.ftime * 0.05 + i * 0.1));
-            rtParticleValue37.scaleY = s1 * (1.0 + 0.1 * Math.sin(this.ftime * 0.05 + i * 0.1));
-            rtParticleValue37.rotation = this.id + this.ftime * 0.01 + i * 0.15;
-            rtParticleValue37.set_lifeS(0.06);
+            var p: HParticle = this.fxPool.alloc(this.fxAddSb, fxNucleusSkin, 0.0, 0.0, (null : { var __alloc: Int; }), null);
+            p.colorize(16004143);
+            p.setFadeS((this.inTube ? 0.5 : 1.0) * (0.25 + Math.random() * 0.09999999999999998), 0.0, 0.06);
+            p.scaleX = s2 * (1.0 + 0.1 * Math.cos(this.ftime * 0.05 + i * 0.1));
+            p.scaleY = s2 * (1.0 + 0.1 * Math.sin(this.ftime * 0.05 + i * 0.1));
+            p.rotation = this.id + this.ftime * 0.01 + i * 0.15;
+            p.set_lifeS(0.06);
         }
     }
 
@@ -267,12 +267,12 @@ class BossCell extends Pkg_libs_Process {
         var count: Int = (this.inTube ? 1 : 5);
         for (j in 0...count) {
             for (i in 0...8) {
-                var a2: Float = this.id + a + i * 0.1 + j / count * 6.28;
-                var z: Float = 0.5 + 0.5 * Math.cos(a2 - 1.57);
+                var a: Float = this.id + a + i * 0.1 + j / count * 6.28;
+                var z: Float = 0.5 + 0.5 * Math.cos(a - 1.57);
                 var assetsFxTile: tool.FxTileCache = Assets.fxTile;
                 var tile: tool.FxTileCache.FxTile = assetsFxTile._fxDotWhite[Std.random(assetsFxTile._fxDotWhite.length)];
-                var x: Float = Math.cos(a2) * r;
-                var y: Float = Math.sin(a2 + j * 1.5 + this.ftime * 0.01) * r;
+                var x: Float = Math.cos(a) * r;
+                var y: Float = Math.sin(a + j * 1.5 + this.ftime * 0.01) * r;
                 var p: HParticle = this.fxPool.alloc(this.fxAddSb, tile, x, y, (null : { var __alloc: Int; }), (null : tool.FxTileCache.FxTile));
                 p.colorAnimS(16754176, 2442170, 0.1 + Math.random() * 0.1);
                 p.setFadeS(0.1 + 0.4 * z * (1.0 - i * 0.15), 0.0, 0.15);

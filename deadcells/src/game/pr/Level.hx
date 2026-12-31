@@ -337,16 +337,16 @@ import ui.hud.MiniMap;
         var splice: Array<{ var m: Marker; var r: Room; }> = trapSpots.splice(0, n);
         trapSpots = splice;
         for (s in trapSpots) {
-            var n4: Int = s.r.x + s.m.cx;
+            var cx: Int = s.r.x + s.m.cx;
             cy = s.r.y + s.m.cy;
             var infosProps: Rows.LevelRowProps;
             infosProps = map.infos.props;
             var levelSpecificTrap: Int = cast(infosProps.levelSpecificTrap, Int);
             switch (levelSpecificTrap) {
                 case 0:
-                    (new en.ltrap.PullBomb(this, n4, cy)).init();
+                    (new en.ltrap.PullBomb(this, cx, cy)).init();
                 case 1:
-                    (new en.ltrap.BulletBomb(this, n4, cy)).init();
+                    (new en.ltrap.BulletBomb(this, cx, cy)).init();
                 case 2:
                     this.attachTimedShooter(s.r, s.m);
             }
@@ -495,9 +495,9 @@ import ui.hud.MiniMap;
                 c.destroy();
             }
         }
-        for (c1 in (cast pr.Level.inlineL41(this.entitiesByClass, 9101) : Array<en.inter.CursedChest>)) {
-            if (!c1.hasContent()) {
-                c1.destroy();
+        for (c in (cast pr.Level.inlineL41(this.entitiesByClass, 9101) : Array<en.inter.CursedChest>)) {
+            if (!c.hasContent()) {
+                c.destroy();
             }
         }
         this.entitiesPostCreate();
@@ -1074,14 +1074,14 @@ import ui.hud.MiniMap;
         if (pr.Level.ENTITIES_CLIDS == null) {
             var m: Array<Dynamic> = (haxe.rtti.Meta.getType(pr.Level) : Dynamic).entitiesByClassUsed;
             var entitiesClids: Array<Int> = ([] : Array<Int>);
-            for (e1 in m) {
-                entitiesClids.push(cast(e1, Int));
+            for (e in m) {
+                entitiesClids.push(cast(e, Int));
             }
             pr.Level.ENTITIES_CLIDS = entitiesClids;
         }
         var clid: Int = 0;
-        for (clid_it in pr.Level.ENTITIES_CLIDS) {
-            clid = clid_it;
+        for (clid2 in pr.Level.ENTITIES_CLIDS) {
+            clid = clid2;
             this.entitiesByClass.set(clid, ([] : Array<Entity>));
         }
         for (e in this.entities) {
@@ -1290,12 +1290,12 @@ import ui.hud.MiniMap;
         }
         var rseed: Rand = new Rand(this.map.seed);
         for (r in this.map.rooms) {
-            for (m1 in (cast r.markers : Array<Marker>)) {
-                if (m1.kind != "Critters") {
+            for (m in (cast r.markers : Array<Marker>)) {
+                if (m.kind != "Critters") {
                     continue;
                 }
                 var m1CustomId: String;
-                m1CustomId = m1.customId;
+                m1CustomId = m.customId;
                 if (m1CustomId != null) {
                     var value: Float;
                     var n: Int;
@@ -1304,7 +1304,7 @@ import ui.hud.MiniMap;
                     var j: Int;
                     var value2: Float;
                     switch (m1CustomId) {
-                        case "bats": value = m1.width / 10.0;
+                        case "bats": value = m.width / 10.0;
                         if (value > 0.0) {
                             var n12: Int;
                             n12 = Std.int(value + 0.5);
@@ -1322,11 +1322,11 @@ import ui.hud.MiniMap;
                         while (i < n) {
                             i++;
                             var n14: Int;
-                            n14 = (m1.width : Int) - 2 - 1;
+                            n14 = (m.width : Int) - 2 - 1;
                             var seed: Float;
                             seed = (rseed.seed * 16807.0) % 2147483647.0;
                             rseed.seed = seed;
-                            cx = r.x + m1.cx + 2 + ((Std.int(seed) & 1073741823) : Int) % ((n14 - 2 + 1) : Int);
+                            cx = r.x + m.cx + 2 + ((Std.int(seed) & 1073741823) : Int) % ((n14 - 2 + 1) : Int);
                             j = 0;
                             var seed2: Float;
                             seed2 = (rseed.seed * 16807.0) % 2147483647.0;
@@ -1354,10 +1354,10 @@ import ui.hud.MiniMap;
                                 } else {
                                     n17 = 1;
                                 }
-                                new Bat(this, cx + n16 * n17, r.y + m1.cy + 1);
+                                new Bat(this, cx + n16 * n17, r.y + m.cy + 1);
                             }
                         }
-                        case "crow": value2 = m1.width / 10.0;
+                        case "crow": value2 = m.width / 10.0;
                         if (value2 > 0.0) {
                             var n18: Int;
                             n18 = Std.int(value2 + 0.5);
@@ -1375,11 +1375,11 @@ import ui.hud.MiniMap;
                         while (i < n) {
                             i++;
                             var n20: Int;
-                            n20 = (m1.width : Int) - 2 - 1;
+                            n20 = (m.width : Int) - 2 - 1;
                             var seed5: Float;
                             seed5 = (rseed.seed * 16807.0) % 2147483647.0;
                             rseed.seed = seed5;
-                            cx = r.x + m1.cx + 2 + ((Std.int(seed5) & 1073741823) : Int) % ((n20 - 2 + 1) : Int);
+                            cx = r.x + m.cx + 2 + ((Std.int(seed5) & 1073741823) : Int) % ((n20 - 2 + 1) : Int);
                             j = 0;
                             var seed6: Float;
                             seed6 = (rseed.seed * 16807.0) % 2147483647.0;
@@ -1407,7 +1407,7 @@ import ui.hud.MiniMap;
                                 } else {
                                     n23 = 1;
                                 }
-                                new Crow(this, cx + n22 * n23, r.y + m1.cy);
+                                new Crow(this, cx + n22 * n23, r.y + m.cy);
                             }
                         }
                         default: continue;
@@ -1781,8 +1781,8 @@ import ui.hud.MiniMap;
 
     public function preDeserialize(): Void {
         var entity: Entity = null;
-        for (entity_it in this.entities) {
-            entity = entity_it;
+        for (entity2 in this.entities) {
+            entity = entity2;
             entity.preDeserialize();
         }
         for (entity in this.qTreeEntities) {
@@ -1807,8 +1807,8 @@ import ui.hud.MiniMap;
         this.teamProp.onReload(this);
         this.viewport.onReload();
         var entity: Entity = null;
-        for (entity_it in this.entities) {
-            entity = entity_it;
+        for (entity2 in this.entities) {
+            entity = entity2;
             entity.onReload();
         }
         for (entity in this.qTreeEntities) {
@@ -1828,8 +1828,8 @@ import ui.hud.MiniMap;
 
     public function postDeserialize(): Void {
         var entity: Entity = null;
-        for (entity_it in this.entities) {
-            entity = entity_it;
+        for (entity2 in this.entities) {
+            entity = entity2;
             entity.postDeserialize();
         }
         for (entity in this.qTreeEntities) {
@@ -1863,8 +1863,8 @@ import ui.hud.MiniMap;
             this.loreManagers[0].dispose();
         }
         var entity: Entity = null;
-        for (entity_it in this.entities) {
-            entity = entity_it;
+        for (entity2 in this.entities) {
+            entity = entity2;
             entity.destroy();
         }
         for (entity in this.qTreeEntities) {
@@ -1875,16 +1875,16 @@ import ui.hud.MiniMap;
             e.dispose();
         }
         this.flashLights = null;
-        for (e1 in this.onionSkins) {
-            e1.dispose();
+        for (e in this.onionSkins) {
+            e.dispose();
         }
         this.onionSkins = null;
         for (l in this.entityLights) {
             l.dispose();
         }
         this.entityLights = null;
-        for (e2 in this.areaAffects) {
-            e2.dispose();
+        for (e in this.areaAffects) {
+            e.dispose();
         }
         this.areaAffects = null;
         this.fastAoeAccess = null;
@@ -2144,16 +2144,16 @@ import ui.hud.MiniMap;
             e.setAffectS(115, 99999.0, cast 0, null);
         }
         var l: LootType = null;
-        for (l_it in m.loots) {
-            l = l_it;
+        for (l2 in m.loots) {
+            l = l2;
             var v: Int;
             switch ((l : LootType)) {
-                case MoneyGold(enumParam136):
-                    v = enumParam136;
-                    e.addMoneyToLoot(enumParam136, true);
-                case MoneyGem(enumParam137):
-                    v = enumParam137;
-                    e.addMoneyToLoot(enumParam137, false);
+                case MoneyGold(v2):
+                    v = v2;
+                    e.addMoneyToLoot(v2, true);
+                case MoneyGem(v2):
+                    v = v2;
+                    e.addMoneyToLoot(v2, false);
                 case GenericCell, GenericCellBonus:
                     e.addToLoot(l);
                 case Blueprint(_):
@@ -2226,9 +2226,9 @@ import ui.hud.MiniMap;
         for (r in this.map.rooms) {
             for (kind in (cast r.loots : Array<RoomLoot>)) {
                 switch ((kind : RoomLoot)) {
-                    case GoldNugget(enumParam413, enumParam412, v):
-                        (new en.inter.GoldNugget(this, enumParam413, enumParam412, v)).init();
-                    case FreeItem(cx1,cy,i,onAltar):
+                    case GoldNugget(cx, cy, v):
+                        (new en.inter.GoldNugget(this, cx, cy, v)).init();
+                    case FreeItem(cx,cy,i,onAltar):
                         var str:String;                    var iKind: tool.InventItemKind = i.kind;
                         switch (iKind) {
                             case Weapon(var91):
@@ -2259,21 +2259,21 @@ import ui.hud.MiniMap;
                                 str = var103;
                         }
                         if (str == null) {
-                            if (r.rType == "MultiTreasure" || r.rType == "ScoringTreasure" || (this.game.isScoring() && r.rType == "Entrance") || onAltar) {                                 (new en.inter.ItemAltar(this, cx1, cy, i)).init(); } else {                                                 (new en.inter.ItemDrop(this, cx1, cy, i, true, r.rTemplate == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory")).init(); }
+                            if (r.rType == "MultiTreasure" || r.rType == "ScoringTreasure" || (this.game.isScoring() && r.rType == "Entrance") || onAltar) {                                 (new en.inter.ItemAltar(this, cx, cy, i)).init(); } else {                                                 (new en.inter.ItemDrop(this, cx, cy, i, true, r.rTemplate == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory")).init(); }
                         } else {
                             switch (str) {
                                 case "AllUp", "BossRushUp":
                                     if (r.rType == "MultiTreasure") {
-                                        (new en.inter.ItemAltar(this, cx1, cy, i)).init();
+                                        (new en.inter.ItemAltar(this, cx, cy, i)).init();
                                     } else {
-                                        (new en.inter.UpgradeShrine(this, cx1, cy, i)).init();
+                                        (new en.inter.UpgradeShrine(this, cx, cy, i)).init();
                                     }
                                 case "ComboMultDrop":
-                                    (new en.loot.ComboMultDrop(this, cx1, cy)).init();
+                                    (new en.loot.ComboMultDrop(this, cx, cy)).init();
                                 case "QuarterUp":
-                                    (new en.inter.RunicShrine(this, cx1, cy, i, (quarterUpsBC3-- > 0 ? 3 : 4))).init();
+                                    (new en.inter.RunicShrine(this, cx, cy, i, (quarterUpsBC3-- > 0 ? 3 : 4))).init();
                                 case "RichterDashKey", "RichterUppercutKey":
-                                    (new en.inter.VaniaAltar(this, cx1, cy, i)).init();
+                                    (new en.inter.VaniaAltar(this, cx, cy, i)).init();
                                 case "AnyUp", "BSUp", "BTUp", "BrutalityUp", "SurvivalUp", "TSUp", "TacticUp", "TwitchAnyUp", "TwitchBSUp", "TwitchBTUp", "TwitchTSUp":
                                     if (this.game.data._twitchMode && this.game.data.twitchCommunityScroll) {
                                         var enumParam:String;                                    var iKind2: tool.InventItemKind = i.kind;
@@ -2319,21 +2319,21 @@ import ui.hud.MiniMap;
                                         }
                                     }
                                     if (r.rType == "MultiTreasure") {
-                                        (new en.inter.ItemAltar(this, cx1, cy, i)).init();
+                                        (new en.inter.ItemAltar(this, cx, cy, i)).init();
                                     } else {
-                                        (new en.inter.UpgradeShrine(this, cx1, cy, i)).init();
+                                        (new en.inter.UpgradeShrine(this, cx, cy, i)).init();
                                     }
                                 default:
-                                    if (r.rType == "MultiTreasure" || r.rType == "ScoringTreasure" || (this.game.isScoring() && r.rType == "Entrance") || onAltar) {                                 (new en.inter.ItemAltar(this, cx1, cy, i)).init(); } else {                                                 (new en.inter.ItemDrop(this, cx1, cy, i, true, r.rTemplate == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory")).init(); }
+                                    if (r.rType == "MultiTreasure" || r.rType == "ScoringTreasure" || (this.game.isScoring() && r.rType == "Entrance") || onAltar) {                                 (new en.inter.ItemAltar(this, cx, cy, i)).init(); } else {                                                 (new en.inter.ItemDrop(this, cx, cy, i, true, r.rTemplate == "PrisonArmory" || r.rTemplate == "DebugArmory" || r.rTemplate == "TrainingArmory")).init(); }
                             }
                         }
-                    case FreeBlueprint(enumParam418, enumParam417, k, alt):
+                    case FreeBlueprint(cx, cy, k, alt):
                         if (!this.game.user.itemMeta.hasRevealedItem(k) && !this.game.hero.hasBlueprint(k)) {
-                            (new en.loot.Blueprint(this, enumParam418, enumParam417, k)).init();
+                            (new en.loot.Blueprint(this, cx, cy, k)).init();
                         } else {
                             if (r.rType != "FlaskRoom" && r.rType != "TubeEntrance") {
                                 if (alt != null) {
-                                    (new en.inter.ItemDrop(this, enumParam418, enumParam417, alt, true, false)).init();
+                                    (new en.inter.ItemDrop(this, cx, cy, alt, true, false)).init();
                                     var n2: Int = 0;
                                     var inlineL41: Array<en.inter.HiddenTrigger> = pr.Level.inlineL41(this.entitiesByClass, 60264);
                                     while (true) {
@@ -2342,22 +2342,22 @@ import ui.hud.MiniMap;
                                         }
                                         var ht: en.inter.HiddenTrigger = inlineL41[n2];
                                         n2++;
-                                        if (enumParam418 * 24 >= ht.r.x && enumParam418 * 24 <= ht.r.x + ht.r.w && enumParam417 * 24 >= ht.r.y && enumParam417 * 24 <= ht.r.y + ht.r.h) {
+                                        if (cx * 24 >= ht.r.x && cx * 24 <= ht.r.x + ht.r.w && cy * 24 >= ht.r.y && cy * 24 <= ht.r.y + ht.r.h) {
                                             ht.used = true;
                                         }
                                     }
                                 }
-                                if (this.map.getRoomAt(enumParam418,enumParam417).hasMarkerAt("FixedBlueprint",enumParam418,enumParam417)) {
+                                if (this.map.getRoomAt(cx,cy).hasMarkerAt("FixedBlueprint",cx,cy)) {
                                     var marker: Marker = null;
                                     var n3: Int = 0;
-                                    var markers: Array<Marker> = cast this.map.getRoomAt(enumParam418, enumParam417).markers;
+                                    var markers: Array<Marker> = cast this.map.getRoomAt(cx, cy).markers;
                                     while (true) {
                                         if (n3 >= markers.length) {
                                             break;
                                         }
                                         var m: Marker = markers[n3];
                                         n3++;
-                                        var mcx = m.cx+this.map.getRoomAt(enumParam418,enumParam417).x;var mcy = m.cy+this.map.getRoomAt(enumParam418,enumParam417).y;if (m.kind == "FixedBlueprint" && mcx == enumParam418 && mcy == enumParam417 && m.itemId == k) {
+                                        var mcx = m.cx+this.map.getRoomAt(cx,cy).x;var mcy = m.cy+this.map.getRoomAt(cx,cy).y;if (m.kind == "FixedBlueprint" && mcx == cx && mcy == cy && m.itemId == k) {
                                             marker = m;
                                             break;
                                         }
@@ -2430,10 +2430,10 @@ import ui.hud.MiniMap;
                                 }
                                 if (trapped) {
                                     e.isTrapped = true;
-                                    var i1: Int = 0;
+                                    var i: Int = 0;
                                     var n9: Int = Std.int(cast 5);
-                                    while (i1 < n9) {
-                                        i1++;
+                                    while (i < n9) {
+                                        i++;
                                         e.addMobContent("Zombie");
                                     }
                                     var i2 = 0;
@@ -2452,20 +2452,20 @@ import ui.hud.MiniMap;
                             if (n11 >= inlineL41_5.length) {
                                 break;
                             }
-                            var e1: en.inter.CursedChest = inlineL41_5[n11];
+                            var e: en.inter.CursedChest = inlineL41_5[n11];
                             n11++;
                             var n12: Int;
-                            if (e1._level == null) {
+                            if (e._level == null) {
                                 n12 = -1;
                             } else {
                                 var levelMap2: LevelMap;
-                                if (e1._level == null) {
+                                if (e._level == null) {
                                     levelMap2 = null;
                                 } else {
-                                    levelMap2 = e1._level.map;
+                                    levelMap2 = e._level.map;
                                 }
-                                var e1Cx: Int = e1.cx;
-                                var e1Cy: Int = e1.cy;
+                                var e1Cx: Int = e.cx;
+                                var e1Cy: Int = e.cy;
                                 var cellToRoom2: Int;
                                 if (e1Cx >= 0 && e1Cx < levelMap2.wid && e1Cy >= 0 && e1Cy < levelMap2.hei) {
                                     cellToRoom2 = levelMap2.cellToRoom[e1Cx + e1Cy * levelMap2.wid];
@@ -2474,7 +2474,7 @@ import ui.hud.MiniMap;
                                 }
                                 n12 = cellToRoom2;
                             }
-                            if (n12 == r.id && !e1.isFullOfContent()) {
+                            if (n12 == r.id && !e.isFullOfContent()) {
                                 var n13: Int = 0;
                                 while (true) {
                                     if (n13 >= items.length) {
@@ -2482,7 +2482,7 @@ import ui.hud.MiniMap;
                                     }
                                     var item: tool.InventItem = items[n13];
                                     n13++;
-                                    e1.addContent(item);
+                                    e.addContent(item);
                                 }
                                 break;
                             }
@@ -2493,20 +2493,20 @@ import ui.hud.MiniMap;
                             if (n14 >= inlineL41_6.length) {
                                 break;
                             }
-                            var e2: en.inter.TwitchChest = inlineL41_6[n14];
+                            var e: en.inter.TwitchChest = inlineL41_6[n14];
                             n14++;
                             var n15: Int;
-                            if (e2._level == null) {
+                            if (e._level == null) {
                                 n15 = -1;
                             } else {
                                 var levelMap3: LevelMap;
-                                if (e2._level == null) {
+                                if (e._level == null) {
                                     levelMap3 = null;
                                 } else {
-                                    levelMap3 = e2._level.map;
+                                    levelMap3 = e._level.map;
                                 }
-                                var e2Cx: Int = e2.cx;
-                                var e2Cy: Int = e2.cy;
+                                var e2Cx: Int = e.cx;
+                                var e2Cy: Int = e.cy;
                                 var cellToRoom3: Int;
                                 if (e2Cx >= 0 && e2Cx < levelMap3.wid && e2Cy >= 0 && e2Cy < levelMap3.hei) {
                                     cellToRoom3 = levelMap3.cellToRoom[e2Cx + e2Cy * levelMap3.wid];
@@ -2523,18 +2523,18 @@ import ui.hud.MiniMap;
                                     }
                                     var i = items[n16];
                                     n16++;
-                                    e2.addContent(i);
+                                    e.addContent(i);
                                 }
                                 break;
                             }
                         }
                     case LoreEventGlobalDrop(_):
                     case LoreEventExaminableDrop(_, _):
-                    case HiddenBlock(enumParam421, enumParam420, dir, enumParam419):
+                    case HiddenBlock(cx, cy, dir, i):
                         if (dir == 0) {
-                            (new en.inter.HiddenGroundBlock(this, enumParam421, enumParam420, enumParam419)).init();
+                            (new en.inter.HiddenGroundBlock(this, cx, cy, i)).init();
                         } else {
-                            (new en.inter.HiddenBlock(this, enumParam421, enumParam420, dir, enumParam419)).init();
+                            (new en.inter.HiddenBlock(this, cx, cy, dir, i)).init();
                         }
                     case Cells(n):
                         var n17: Int = 0;
@@ -2543,20 +2543,20 @@ import ui.hud.MiniMap;
                             if (n17 >= inlineL41_7.length) {
                                 break;
                             }
-                            var e3: en.inter.CellShrine = inlineL41_7[n17];
+                            var e: en.inter.CellShrine = inlineL41_7[n17];
                             n17++;
                             var n18: Int;
-                            if (e3._level == null) {
+                            if (e._level == null) {
                                 n18 = -1;
                             } else {
                                 var levelMap4: LevelMap;
-                                if (e3._level == null) {
+                                if (e._level == null) {
                                     levelMap4 = null;
                                 } else {
-                                    levelMap4 = e3._level.map;
+                                    levelMap4 = e._level.map;
                                 }
-                                var e3Cx: Int = e3.cx;
-                                var e3Cy: Int = e3.cy;
+                                var e3Cx: Int = e.cx;
+                                var e3Cy: Int = e.cy;
                                 var cellToRoom4: Int;
                                 if (e3Cx >= 0 && e3Cx < levelMap4.wid && e3Cy >= 0 && e3Cy < levelMap4.hei) {
                                     cellToRoom4 = levelMap4.cellToRoom[e3Cx + e3Cy * levelMap4.wid];
@@ -2566,13 +2566,13 @@ import ui.hud.MiniMap;
                                 n18 = cellToRoom4;
                             }
                             if (n18 == r.id) {
-                                e3.setContent(n);
+                                e.setContent(n);
                                 break;
                             }
                         }
-                    case LegendaryAltar(enumParam424, enumParam423, enumParam422):
-                        (new en.inter.LegendaryAltar(this, enumParam423, enumParam422, enumParam424)).init();
-                        this.map.addPlatformOccupation(enumParam423, enumParam422, 2);
+                    case LegendaryAltar(i, cx, cy):
+                        (new en.inter.LegendaryAltar(this, cx, cy, i)).init();
+                        this.map.addPlatformOccupation(cx, cy, 2);
                 }
             }
         }
@@ -2620,8 +2620,8 @@ import ui.hud.MiniMap;
                     var shopStall = new en.deco.ShopStall(this,r.x+m.cx+(m.width>>1),r.y+m.cy+(m.height-1),dir,type);
                     shopStall.init();
                     var nitems = Std.int(cast 3);
-                    var shopWidth = 3 * (nitems - 1) + 1 + 6;
-                    var offX: Int = m.width - shopWidth >> 1;
+                    var twid = 3 * (nitems - 1) + 1 + 6;
+                    var offX: Int = m.width - twid >> 1;
                     var cx = r.x + m.cx + offX + (dir == 1 ? 0 : 6);
                     var cy = this.map.getGroundY(cx, r.y + m.cy);
                     var baseX: Int = cx;
@@ -2674,8 +2674,8 @@ import ui.hud.MiniMap;
                         } else {
                             var n: Int = Std.int(cast 3);
                             while(n > 0 && mdat.items.length > 0) { var mi = mdat.items.shift();
-                                var cy1: Int = this.map.getGroundY(cx, r.y + m.cy);
-                                var shopBooth = new en.inter.ShopBooth(this,cx,cy1,mi.i,this.game.isBossRush()? Std.int(cast 1750):mi.p);
+                                var cy: Int = this.map.getGroundY(cx, r.y + m.cy);
+                                var shopBooth = new en.inter.ShopBooth(this,cx,cy,mi.i,this.game.isBossRush()? Std.int(cast 1750):mi.p);
                                 shopBooth.init();
                                 cx += Std.int(cast 3);
                                 n--;
@@ -2718,15 +2718,15 @@ import ui.hud.MiniMap;
                             diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
                             diag = tool.VoronoiExt.relax(voronoi, diag, bounds);
                             var signDeck = new RandDeck(rng.random);
-                            var groups1: haxe.ds.StringMap<LibGroup> = Assets.common.groups;
-                            var k = groups1.keys();
+                            var groups: haxe.ds.StringMap<LibGroup> = Assets.common.groups;
+                            var k = groups.keys();
                             while (k.hasNext()) {
-                                var k1: String = k.next();
-                                var frames = groups1.get(k1).frames;
-                                if (k1.indexOf("billboard", null) == 0) {
+                                var k: String = k.next();
+                                var frames = groups.get(k).frames;
+                                if (k.indexOf("billboard", null) == 0) {
                                     for (i in 0...frames.length) {
                                         if (frames[i] != null) {
-                                            signDeck.push(Assets.common.getTile(k1,i,0.5,0.5,null));
+                                            signDeck.push(Assets.common.getTile(k,i,0.5,0.5,null));
                                         }
                                     }
                                 }
@@ -3253,9 +3253,9 @@ import ui.hud.MiniMap;
         }
         var affected: Array<Dynamic> = affectedTypes;
         var ignored: Array<Dynamic> = ignoredTypes;
-        var animate: Bool = freezeAnim;
+        var affectAnim: Bool = freezeAnim;
         var entitys: Array<Entity> = ([] : Array<Entity>);
-        var entities: Array<Entity>;
+        var toFreezeEntities: Array<Entity>;
         var isAffected = function(entity: Entity, var1: Array<Dynamic>): Bool {
         for (item in var1) {
             if (Std.downcast(entity, item) != null) {
@@ -3280,34 +3280,34 @@ import ui.hud.MiniMap;
         }
     };
         if (affected != null) {
-            entities = ([] : Array<Entity>);
+            toFreezeEntities = ([] : Array<Entity>);
             for (entity2 in this.entities) {
                 if (isAffected(entity2, cast affected)) {
-                    entities.push(entity2);
+                    toFreezeEntities.push(entity2);
                 }
             }
-            entitys = entities;
+            entitys = toFreezeEntities;
         } else {
             if (ignored != null) {
-                entities = ([] : Array<Entity>);
+                toFreezeEntities = ([] : Array<Entity>);
                 for (entity3 in this.entities) {
                     if (!isAffected(entity3, cast ignored)) {
-                        entities.push(entity3);
+                        toFreezeEntities.push(entity3);
                     }
                 }
-                entitys = entities;
+                entitys = toFreezeEntities;
             } else {
-                entities = cast this.entities;
-                entitys = entities;
+                toFreezeEntities = cast this.entities;
+                entitys = toFreezeEntities;
             }
         }
-        applyFreeze(true, duration, animate, entities);
+        applyFreeze(true, duration, affectAnim, toFreezeEntities);
         if (duration > 0.0 && duration < 99999.0) {
             var cd2: Cooldown = this.cd;
             var n: Int = 612368384 | (this.freezeIdCooldown & 4194303);
             var value: Float = duration * this.cd.baseFps;
             var cb: (Void -> Void) = function(): Void {
-        applyFreeze(false, 0.0, animate, entities);
+        applyFreeze(false, 0.0, affectAnim, toFreezeEntities);
         };
             var frames: Float = Math.ffloor(value * 1000.0) / 1000.0;
             var getCdObject: CdInst = cd2._getCdObject(n);
@@ -3330,7 +3330,7 @@ import ui.hud.MiniMap;
                 }
                 if (cb != null) {
                     if (frames <= 0.0) {
-                        applyFreeze(false, 0.0, animate, entitys);
+                        applyFreeze(false, 0.0, affectAnim, entitys);
                     } else {
                         var getCdObject2: CdInst;
                         getCdObject2 = cd2._getCdObject(n);
@@ -3564,9 +3564,9 @@ import ui.hud.MiniMap;
         {    var n17: Int = 0;
             var qTreeEntities: Array<Entity> = cast this.qTreeEntities;
             while (n17 < qTreeEntities.length) {
-                var e11 = qTreeEntities[n17];
+                var e = qTreeEntities[n17];
                 n17++;
-                e11.updateCulling();
+                e.updateCulling();
             }}
         {    var n18: Int = 0;
             var listCurrentQuadElements2: Array<Entity> = cast this.listCurrentQuadElements;
@@ -3580,18 +3580,18 @@ import ui.hud.MiniMap;
         {    var n19: Int = 0;
             var entities2: Array<Entity> = cast this.entities;
             while (n19 < entities2.length) {
-                var e11 = entities2[n19];
+                var e = entities2[n19];
                 n19++;
-                if (!e11.destroyed) {
-                    e11.preUpdate();
+                if (!e.destroyed) {
+                    e.preUpdate();
                 }
             }}
         {    var n20: Int = 0;
             var loreManagers2: Array<LoreManager> = cast this.loreManagers;
             while (n20 < loreManagers2.length) {
-                var e2 = loreManagers2[n20];
+                var e = loreManagers2[n20];
                 n20++;
-                e2.preUpdate(this.tmod);
+                e.preUpdate(this.tmod);
             }}
         this.accu += this.tmod;
         while (this.accu >= 2.0) {
@@ -3599,10 +3599,10 @@ import ui.hud.MiniMap;
             {        var n21: Int = 0;
                 var entities3: Array<Entity> = cast this.entities;
                 while (n21 < entities3.length) {
-                    var e11 = entities3[n21];
+                    var e = entities3[n21];
                     n21++;
-                    if (!e11.destroyed && e11.canUpdate()) {
-                        e11.fixedUpdate();
+                    if (!e.destroyed && e.canUpdate()) {
+                        e.fixedUpdate();
                     }
                 }}
             {        var n22: Int = 0;
@@ -3618,10 +3618,10 @@ import ui.hud.MiniMap;
                 var inlineL41: Dynamic = pr.Level.inlineL41(this.entitiesByClass, 63654);
                 var inlineL41_2: Array<en.inter.Elevator> = inlineL41;
                 while (n23 < inlineL41_2.length) {
-                    var e1: en.inter.Elevator = inlineL41_2[n23];
+                    var e: en.inter.Elevator = inlineL41_2[n23];
                     n23++;
-                    if (!e1.destroyed && e1.canUpdate()) {
-                        e1.afterFixedUpdate();
+                    if (!e.destroyed && e.canUpdate()) {
+                        e.afterFixedUpdate();
                     }
                 }}
             {        var n24: Int = 0;
@@ -3638,16 +3638,16 @@ import ui.hud.MiniMap;
             {        var n25: Int = 0;
                 var splatters: Array<Splatter> = cast this.splatters;
                 while (n25 < splatters.length) {
-                    var e3: Splatter = splatters[n25];
+                    var e: Splatter = splatters[n25];
                     n25++;
-                    e3.fixedUpdate();
+                    e.fixedUpdate();
                 }}
             {        var n26: Int = 0;
                 var loreManagers3: Array<LoreManager> = cast this.loreManagers;
                 while (n26 < loreManagers3.length) {
-                    var e2 = loreManagers3[n26];
+                    var e = loreManagers3[n26];
                     n26++;
-                    e2.fixedUpdate();
+                    e.fixedUpdate();
                 }}
             this.accu -= 2.0;
         }
@@ -3655,18 +3655,18 @@ import ui.hud.MiniMap;
             var areaAffects: Array<tool.LevelAreaAffect> = cast this.areaAffects;
             var n29: Int;
             while (n28 < areaAffects.length) {
-                var e4: tool.LevelAreaAffect = areaAffects[n28];
+                var e: tool.LevelAreaAffect = areaAffects[n28];
                 n28++;
                 var tmod: Float = this.tmod;
-                if (e4.frames > 0.0) {
+                if (e.frames > 0.0) {
                     var n27: Int;
                     var n30: Int;
                     var n31: Int;
-                    switch (e4.a) {
+                    switch (e.a) {
                         case 88:
-                            var levelCd: Cooldown = e4.level.cd;
-                            var n32: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
-                            var value7: Float = 0.09 * e4.level.cd.baseFps;
+                            var levelCd: Cooldown = e.level.cd;
+                            var n32: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
+                            var value7: Float = 0.09 * e.level.cd.baseFps;
                             var exists2: Bool = levelCd.fastCheck.exists(n32);
                             var flag: Bool;
                             if (exists2) {
@@ -3676,26 +3676,26 @@ import ui.hud.MiniMap;
                                 flag = false;
                             }
                             if (!flag) {
-                                var levelMap2: LevelMap = e4.level.map;
-                                var bit=5; var index=e4.cx+e4.cy*levelMap2.wid; var flag2:Bool; if(index>=levelMap2.fastSpots.length){flag2=false;}else{ var spot=levelMap2.fastSpots[index]; if(spot!=null){if(((bit>31?spot.high:spot.low)&(1<<bit))==0) flag2=false;else flag2=true;
+                                var levelMap2: LevelMap = e.level.map;
+                                var bit=5; var index=e.cx+e.cy*levelMap2.wid; var flag2:Bool; if(index>=levelMap2.fastSpots.length){flag2=false;}else{ var spot=levelMap2.fastSpots[index]; if(spot!=null){if(((bit>31?spot.high:spot.low)&(1<<bit))==0) flag2=false;else flag2=true;
                                     } else {
                                         flag2 = false;
                                     }
                                 }
-                                var levelFx: Fx = e4.level.fx;
-                                levelFx.aoeFire((e4.cx+0.5)*24.0,((e4.cy+1)*24:Float)-(flag2?16.799999999999997:0.0),e4.prevAffect==94);
-                                var exists3:Bool = e4.level.cd.fastCheck.exists(759169024 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303));
+                                var levelFx: Fx = e.level.fx;
+                                levelFx.aoeFire((e.cx+0.5)*24.0,((e.cy+1)*24:Float)-(flag2?16.799999999999997:0.0),e.prevAffect==94);
+                                var exists3:Bool = e.level.cd.fastCheck.exists(759169024 | ((e.cx+e.cy*e.level.map.wid)&4194303));
                                 if (!exists3) {
-                                    var levelCd4: Cooldown = e4.level.cd;
-                                    {var key:Int=759169024 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);var cd3=e4.level.cd;levelCd4._setF(key,(0.2 + Math.random() * 0.2) * cd3.baseFps, true, null);}
-                                    var e4Level15: pr.Level = e4.level;
-                                    FlashLight.create(e4Level15, (e4.cx+0.5)*24.0, (e4.cy+0.5)*24.0 - Math.random()*20.0, e4.prevAffect==94?7809494:14823709, 70.0+Math.random()*30.0,1.5+Math.random()*0.5,0.6+Math.random()*0.4,null);
+                                    var levelCd4: Cooldown = e.level.cd;
+                                    {var key:Int=759169024 | ((e.cx+e.cy*e.level.map.wid)&4194303);var cd3=e.level.cd;levelCd4._setF(key,(0.2 + Math.random() * 0.2) * cd3.baseFps, true, null);}
+                                    var e4Level15: pr.Level = e.level;
+                                    FlashLight.create(e4Level15, (e.cx+0.5)*24.0, (e.cy+0.5)*24.0 - Math.random()*20.0, e.prevAffect==94?7809494:14823709, 70.0+Math.random()*30.0,1.5+Math.random()*0.5,0.6+Math.random()*0.4,null);
                                 }
                             }
                         case 90:
-                            var levelCd5: Cooldown = e4.level.cd;
-                            var n33: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
-                            var value8: Float = 0.09 * e4.level.cd.baseFps;
+                            var levelCd5: Cooldown = e.level.cd;
+                            var n33: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
+                            var value8: Float = 0.09 * e.level.cd.baseFps;
                             var exists4: Bool = levelCd5.fastCheck.exists(n33);
                             var flag3: Bool;
                             if (exists4) {
@@ -3705,15 +3705,15 @@ import ui.hud.MiniMap;
                                 flag3 = false;
                             }
                             if (!flag3) {
-                                var value9: Float = e4.frames / 60.0;
-                                var levelAreaAffect:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx-1; var ay=e4.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect2:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx+1; var ay=e4.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect3:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx; var ay=e4.cy-1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect4:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx; var ay=e4.cy+1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};
-                                var levelFx2: Fx = e4.level.fx;
-                                levelFx2.aoePoisonOptimized((e4.cx + 0.5) * 24.0, (e4.cy + 0.5) * 24.0, (value9 < 0.3 ? 0.3 : (value9 > 1.0 ? 1.0 : value9)), (levelAreaAffect != null && levelAreaAffect.a == 90 ? 1 : 0) + (levelAreaAffect2 != null && levelAreaAffect2.a == 90 ? 1 : 0) + (levelAreaAffect3 != null && levelAreaAffect3.a == 90 ? 1 : 0) + (levelAreaAffect4 != null && levelAreaAffect4.a == 90 ? 1 : 0));
+                                var value9: Float = e.frames / 60.0;
+                                var levelAreaAffect:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx-1; var ay=e.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect2:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx+1; var ay=e.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect3:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx; var ay=e.cy-1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect4:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx; var ay=e.cy+1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};
+                                var levelFx2: Fx = e.level.fx;
+                                levelFx2.aoePoisonOptimized((e.cx + 0.5) * 24.0, (e.cy + 0.5) * 24.0, (value9 < 0.3 ? 0.3 : (value9 > 1.0 ? 1.0 : value9)), (levelAreaAffect != null && levelAreaAffect.a == 90 ? 1 : 0) + (levelAreaAffect2 != null && levelAreaAffect2.a == 90 ? 1 : 0) + (levelAreaAffect3 != null && levelAreaAffect3.a == 90 ? 1 : 0) + (levelAreaAffect4 != null && levelAreaAffect4.a == 90 ? 1 : 0));
                             }
                         case 92:
-                            var levelCd7: Cooldown = e4.level.cd;
-                            var n34: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
-                            var value10: Float = 0.09 * e4.level.cd.baseFps;
+                            var levelCd7: Cooldown = e.level.cd;
+                            var n34: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
+                            var value10: Float = 0.09 * e.level.cd.baseFps;
                             var exists5: Bool = levelCd7.fastCheck.exists(n34);
                             var flag4: Bool;
                             if (exists5) {
@@ -3723,13 +3723,13 @@ import ui.hud.MiniMap;
                                 flag4 = false;
                             }
                             if (!flag4) {
-                                var levelFx3: Fx = e4.level.fx;
-                                levelFx3.aoeIce((e4.cx+0.5)*24.0,(e4.cy+0.5)*24.0);
+                                var levelFx3: Fx = e.level.fx;
+                                levelFx3.aoeIce((e.cx+0.5)*24.0,(e.cy+0.5)*24.0);
                             }
                         case 93:
-                            var levelCd9: Cooldown = e4.level.cd;
-                            var n35: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
-                            var value11: Float = 0.09 * e4.level.cd.baseFps;
+                            var levelCd9: Cooldown = e.level.cd;
+                            var n35: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
+                            var value11: Float = 0.09 * e.level.cd.baseFps;
                             var exists6: Bool = levelCd9.fastCheck.exists(n35);
                             var flag5: Bool;
                             if (exists6) {
@@ -3739,17 +3739,17 @@ import ui.hud.MiniMap;
                                 flag5 = false;
                             }
                             if (!flag5) {
-                                var levelFx4: Fx = e4.level.fx;
-                                levelFx4.aoeElectricity((e4.cx+0.5)*24.0,(e4.cy+0.5)*24.0);
-                                if(e4.prevAffect==137) {
-                                    var levelFx5: Fx = e4.level.fx;
-                                    levelFx5.aoeOil((e4.cx+0.5)*24.0,(e4.cy+1)*24,52977,24045);
+                                var levelFx4: Fx = e.level.fx;
+                                levelFx4.aoeElectricity((e.cx+0.5)*24.0,(e.cy+0.5)*24.0);
+                                if(e.prevAffect==137) {
+                                    var levelFx5: Fx = e.level.fx;
+                                    levelFx5.aoeOil((e.cx+0.5)*24.0,(e.cy+1)*24,52977,24045);
                                 }
                             }
                         case 94:
-                            var levelCd11: Cooldown = e4.level.cd;
-                            var n36: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
-                            var value12: Float = 0.09 * e4.level.cd.baseFps;
+                            var levelCd11: Cooldown = e.level.cd;
+                            var n36: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
+                            var value12: Float = 0.09 * e.level.cd.baseFps;
                             var exists7: Bool = levelCd11.fastCheck.exists(n36);
                             var flag6: Bool;
                             if (exists7) {
@@ -3759,14 +3759,14 @@ import ui.hud.MiniMap;
                                 flag6 = false;
                             }
                             if (!flag6) {
-                                var levelMap4:LevelMap=e4.level.map;var bit2=5;var index2=e4.cx+e4.cy*levelMap4.wid;var flag7:Bool;if(index2>=levelMap4.fastSpots.length){flag7=false;}else{var spot2=levelMap4.fastSpots[index2];if(spot2!=null){if(((bit2>31?spot2.high:spot2.low)&(1<<bit2))==0) flag7=false;else flag7=true;}else flag7=false;}
-                                var levelFx6: Fx = e4.level.fx;
-                                levelFx6.aoeOil((e4.cx+0.5)*24.0,((e4.cy+1)*24:Float)-(flag7?19.200000000000003:0.0));
+                                var levelMap4:LevelMap=e.level.map;var bit2=5;var index2=e.cx+e.cy*levelMap4.wid;var flag7:Bool;if(index2>=levelMap4.fastSpots.length){flag7=false;}else{var spot2=levelMap4.fastSpots[index2];if(spot2!=null){if(((bit2>31?spot2.high:spot2.low)&(1<<bit2))==0) flag7=false;else flag7=true;}else flag7=false;}
+                                var levelFx6: Fx = e.level.fx;
+                                levelFx6.aoeOil((e.cx+0.5)*24.0,((e.cy+1)*24:Float)-(flag7?19.200000000000003:0.0));
                             }
                         case 119:
-                            var levelCd13: Cooldown = e4.level.cd;
-                            var n37: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
-                            var value13: Float = 0.4 * e4.level.cd.baseFps;
+                            var levelCd13: Cooldown = e.level.cd;
+                            var n37: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
+                            var value13: Float = 0.4 * e.level.cd.baseFps;
                             var exists8: Bool = levelCd13.fastCheck.exists(n37);
                             var flag8: Bool;
                             if (exists8) {
@@ -3776,15 +3776,15 @@ import ui.hud.MiniMap;
                                 flag8 = false;
                             }
                             if (!flag8) {
-                                var value14: Float = e4.frames / 60.0;
-                                var levelAreaAffect5:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx-1; var ay=e4.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect6:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx+1; var ay=e4.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect7:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx; var ay=e4.cy-1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect8:tool.LevelAreaAffect={var levelA=e4.level;var ax=e4.cx; var ay=e4.cy+1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};
-                                var levelFx7: Fx = e4.level.fx;
-                                levelFx7.aoeBleedOptimized((e4.cx + 0.5) * 24.0, (e4.cy + 0.5) * 24.0, (value14 < 0.4 ? 0.4 : (value14 > 1.2 ? 1.2 : value14)), (levelAreaAffect5 != null && levelAreaAffect5.a == 90 ? 1 : 0) + (levelAreaAffect6 != null && levelAreaAffect6.a == 90 ? 1 : 0) + (levelAreaAffect7 != null && levelAreaAffect7.a == 90 ? 1 : 0) + (levelAreaAffect8 != null && levelAreaAffect8.a == 90 ? 1 : 0));
+                                var value14: Float = e.frames / 60.0;
+                                var levelAreaAffect5:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx-1; var ay=e.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect6:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx+1; var ay=e.cy;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect7:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx; var ay=e.cy-1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};var levelAreaAffect8:tool.LevelAreaAffect={var levelA=e.level;var ax=e.cx; var ay=e.cy+1;var mapA=levelA.map; ax>=0 && ax<mapA.wid && ay>=0 && ay<mapA.hei ? levelA.fastAoeAccess[ax+ay*levelA.map.wid] : null;};
+                                var levelFx7: Fx = e.level.fx;
+                                levelFx7.aoeBleedOptimized((e.cx + 0.5) * 24.0, (e.cy + 0.5) * 24.0, (value14 < 0.4 ? 0.4 : (value14 > 1.2 ? 1.2 : value14)), (levelAreaAffect5 != null && levelAreaAffect5.a == 90 ? 1 : 0) + (levelAreaAffect6 != null && levelAreaAffect6.a == 90 ? 1 : 0) + (levelAreaAffect7 != null && levelAreaAffect7.a == 90 ? 1 : 0) + (levelAreaAffect8 != null && levelAreaAffect8.a == 90 ? 1 : 0));
                             }
                         case 137:
-                            var levelCd15: Cooldown = e4.level.cd;
-                            var n38: Int = 754974720 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
-                            var value15: Float = 0.09 * e4.level.cd.baseFps;
+                            var levelCd15: Cooldown = e.level.cd;
+                            var n38: Int = 754974720 | ((e.cx+e.cy*e.level.map.wid)&4194303);
+                            var value15: Float = 0.09 * e.level.cd.baseFps;
                             var exists9: Bool = levelCd15.fastCheck.exists(n38);
                             var flag9: Bool;
                             if (exists9) {
@@ -3794,15 +3794,15 @@ import ui.hud.MiniMap;
                                 flag9 = false;
                             }
                             if (!flag9) {
-                                var levelFx8: Fx = e4.level.fx;
-                                levelFx8.aoeOil((e4.cx+0.5)*24.0,(e4.cy+1)*24,52977,24045);
+                                var levelFx8: Fx = e.level.fx;
+                                levelFx8.aoeOil((e.cx+0.5)*24.0,(e.cy+1)*24,52977,24045);
                             }
                     }
                     var flag10: Bool;
-                    if(e4.a==88){
-                        var levelCd17: Cooldown = e4.level.cd;
-                        var n39: Int = 0 | ((e4.cx+e4.cy*e4.level.map.wid)&4194303);
-                        var value16: Float = 0.15 * e4.level.cd.baseFps;
+                    if(e.a==88){
+                        var levelCd17: Cooldown = e.level.cd;
+                        var n39: Int = 0 | ((e.cx+e.cy*e.level.map.wid)&4194303);
+                        var value16: Float = 0.15 * e.level.cd.baseFps;
                         var exists10: Bool = levelCd17.fastCheck.exists(n39);
                         var flag11: Bool;
                         if (exists10) {
@@ -3816,23 +3816,23 @@ import ui.hud.MiniMap;
                         flag10 = false;
                     }
                     if (flag10) {
-                        e4.level.addTickAreaAffectS(e4.cx-1,e4.cy+-2,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx+1,e4.cy+-2,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx-1,e4.cy+-1,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx+1,e4.cy+-1,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx-1,e4.cy,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx+1,e4.cy,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx-1,e4.cy+1,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx+1,e4.cy+1,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx-1,e4.cy+2,e4.a,e4.aDurationS,e4.aValue); e4.level.addTickAreaAffectS(e4.cx+1,e4.cy+2,e4.a,e4.aDurationS,e4.aValue);
+                        e.level.addTickAreaAffectS(e.cx-1,e.cy+-2,e.a,e.aDurationS,e.aValue); e.level.addTickAreaAffectS(e.cx+1,e.cy+-2,e.a,e.aDurationS,e.aValue); e.level.addTickAreaAffectS(e.cx-1,e.cy+-1,e.a,e.aDurationS,e.aValue); e.level.addTickAreaAffectS(e.cx+1,e.cy+-1,e.a,e.aDurationS,e.aValue); e.level.addTickAreaAffectS(e.cx-1,e.cy,e.a,e.aDurationS,e.aValue); e.level.addTickAreaAffectS(e.cx+1,e.cy,e.a,e.aDurationS,e.aValue); e.level.addTickAreaAffectS(e.cx-1,e.cy+1,e.a,e.aDurationS,e.aValue); e.level.addTickAreaAffectS(e.cx+1,e.cy+1,e.a,e.aDurationS,e.aValue); e.level.addTickAreaAffectS(e.cx-1,e.cy+2,e.a,e.aDurationS,e.aValue); e.level.addTickAreaAffectS(e.cx+1,e.cy+2,e.a,e.aDurationS,e.aValue);
                     }
-                    e4.frames -= tmod;
-                    if (e4.frames <= 0.0 && e4.cx + e4.cy * e4.level.map.wid < e4.level.fastAoeAccess.length) {
-                        e4.level.fastAoeAccess[e4.cx+e4.cy*e4.level.map.wid]=null;
+                    e.frames -= tmod;
+                    if (e.frames <= 0.0 && e.cx + e.cy * e.level.map.wid < e.level.fastAoeAccess.length) {
+                        e.level.fastAoeAccess[e.cx+e.cy*e.level.map.wid]=null;
                     }
                 }
             }}
         {    var n40: Int = 0;
             var loreManagers4: Array<LoreManager> = cast this.loreManagers;
             while (n40 < loreManagers4.length) {
-                var e2 = loreManagers4[n40];
+                var e = loreManagers4[n40];
                 n40++;
-                var e2Viewport: Viewport = e2.get_viewport();
-                var left:Float = e2.r.x*24; var top:Float=e2.r.y*24;var pad:Int=100;  var visible:Bool;  if(e2Viewport.x+(e2Viewport.wid>>1)+pad<left || e2Viewport.x-(e2Viewport.wid>>1)-pad>left+e2.r.wid*24) visible=false;else if(e2Viewport.y+(e2Viewport.hei>>1)+pad<top || e2Viewport.y-(e2Viewport.hei>>1)-pad>top+e2.r.hei*24)visible=false;else visible=true;  e2.set_visible(visible);
-                if (e2.visible) {
-                    e2.postUpdate(this.tmod);
+                var e2Viewport: Viewport = e.get_viewport();
+                var left:Float = e.r.x*24; var top:Float=e.r.y*24;var pad:Int=100;  var visible:Bool;  if(e2Viewport.x+(e2Viewport.wid>>1)+pad<left || e2Viewport.x-(e2Viewport.wid>>1)-pad>left+e.r.wid*24) visible=false;else if(e2Viewport.y+(e2Viewport.hei>>1)+pad<top || e2Viewport.y-(e2Viewport.hei>>1)-pad>top+e.r.hei*24)visible=false;else visible=true;  e.set_visible(visible);
+                if (e.visible) {
+                    e.postUpdate(this.tmod);
                 }
             }}
         this.powersLocked = true;
@@ -3852,9 +3852,9 @@ import ui.hud.MiniMap;
         {    var n42: Int = 0;
             var flashLights: Array<FlashLight> = cast this.flashLights;
             while (n42 < flashLights.length) {
-                var e5: FlashLight = flashLights[n42];
+                var e: FlashLight = flashLights[n42];
                 n42++;
-                e5.update();
+                e.update();
             }}
         this.newViewportRect.xMin = 0;
         this.newViewportRect.yMin = 0;
@@ -3989,7 +3989,7 @@ import ui.hud.MiniMap;
                 }
             }
             if (this.viewportDebug) {
-                var inputSpeed:Int=1;var baseX:Float=0.0;var baseY:Float=0.0;            var controller3: tool.Controller.ControllerAccess = this.controller;
+                var boost:Int=1;var offsetX:Float=0.0;var offsetY:Float=0.0;            var controller3: tool.Controller.ControllerAccess = this.controller;
                 var n50: Int = (Main.ME.options.invertCameraMovements ? -1 : 1);
                 var cameraSticks: Array<Int> = controller3.getCameraSticks(null);
                 var offsetX1:Float;{var back:Int=30;var forward:Int=32;var deadZone:Null<Float>=controller3.rightDeadZone; if(controller3.isInputLocked()) {var f:Float=0.0;offsetX1=f;} else if(controller3.parent.isHeld(back)){var f:Float=-1.0*n50;offsetX1=f;}else if(controller3.parent.isHeld(forward)) {var f:Float=1.0*n50;offsetX1=f;}else if(controller3.parent.gc==null){var f:Float=0.0;offsetX1=f;}else {var total:Float=0.0;for(stick in cameraSticks)total+=controller3.parent.gc.stickValue(stick,deadZone);{var f:Float=total*n50;offsetX1=f;}}}
@@ -4017,8 +4017,8 @@ import ui.hud.MiniMap;
         scroller4.y = -(this.viewport.realY - this.viewport.hei * 0.5) * this.scroller.scaleY;
         this.needMapFow = true;
         var e: Entity = null;
-        for (e_it in this.entities) {
-            e = e_it;
+        for (e2 in this.entities) {
+            e = e2;
             if (!e.destroyed) {
                 if (e.canUpdate()) {
                     e.postUpdate();
@@ -4038,16 +4038,16 @@ import ui.hud.MiniMap;
                 }
             }
         }
-        for (e1 in this.critters) {
-            if (e1.active) {
-                e1.postUpdate();
+        for (e in this.critters) {
+            if (e.active) {
+                e.postUpdate();
             }
         }
         this.powersLocked = true;
         var p: Power;
         var p: Power;
-        for (p_it in this.powers) {
-            p = p_it;
+        for (p2 in this.powers) {
+            p = p2;
             if (!p.destroyed) {
                 p.postUpdate();
             }
@@ -4245,7 +4245,7 @@ import ui.hud.MiniMap;
             var lifeTier: Int;
             var yr: Null<Float>;
             var s: Skinner;
-            var e1: en.deco.SkulBonePile;
+            var e2: en.deco.SkulBonePile;
             var tab: en.inter.TrainingArmoryButton;
             var mCustomId2: String;
             var tier: String;
@@ -4394,9 +4394,9 @@ import ui.hud.MiniMap;
                     s.init();
                     s.setPosPixel((s.cx + s.xr) * 24.0 + 7.0, (s.cy + s.yr) * 24.0);
                 case "skulBonePile":
-                    e1 = new en.deco.SkulBonePile(this, cx, cy);
-                    e1.init();
-                    e1.setPosCase(cx, cy, m.xr, m.yr);
+                    e2 = new en.deco.SkulBonePile(this, cx, cy);
+                    e2.init();
+                    e2.setPosCase(cx, cy, m.xr, m.yr);
                 case "skulTomb":
                     if (!this.game.user.itemMeta.hasRevealedItem("Skul") && !this.game.hero.hasBlueprint("Skul")) {
                         (new en.inter.SkulTomb(this, cx, cy)).init();
@@ -5107,9 +5107,9 @@ import ui.hud.MiniMap;
                     spawner.setPosCase(cx, cy, m.xr, m.yr);
                     randomWeaponSpawnersCount++;
                 case "RandomBowSpawner":
-                    var spawner1: en.inter.RandomBowSpawner = new en.inter.RandomBowSpawner(this, cx, cy, (m.customId), this.map.seed, randomWeaponSpawnersCount);
-                    spawner1.init();
-                    spawner1.setPosCase(cx, cy, m.xr, m.yr);
+                    var spawner4: en.inter.RandomBowSpawner = new en.inter.RandomBowSpawner(this, cx, cy, (m.customId), this.map.seed, randomWeaponSpawnersCount);
+                    spawner4.init();
+                    spawner4.setPosCase(cx, cy, m.xr, m.yr);
                     randomWeaponSpawnersCount++;
                 case "RandomCCSpawner":
                     var spawner2: en.inter.RandomCCSpawner = new en.inter.RandomCCSpawner(this, cx, cy, (m.customId), this.map.seed, randomWeaponSpawnersCount);
@@ -5245,10 +5245,10 @@ import ui.hud.MiniMap;
                     (new en.mob.Scarecrow(this, cx, cy, this.map.mobDmgTier, this.map.mobLifeTier)).init();
                 case "TriggerTrap":
                     var dir = (m.customId == "right" ? 1 : -1);
-                    var triggerTrap: en.ltrap.TriggerTrap = new en.ltrap.TriggerTrap(this, cx, cy, r.flags.toInt() & 4 != 0, dir, (4));
-                    triggerTrap.init();
+                    var trap2: en.ltrap.TriggerTrap = new en.ltrap.TriggerTrap(this, cx, cy, r.flags.toInt() & 4 != 0, dir, (4));
+                    trap2.init();
                     this.map.addPlatformOccupation(cx, cy, 2);
-                    (new en.inter.TriggerTrapPressurePlate(this, cx, this.map.getGroundY(cx, cy + 1), triggerTrap)).init();
+                    (new en.inter.TriggerTrapPressurePlate(this, cx, this.map.getGroundY(cx, cy + 1), trap2)).init();
                 case "TriggeredDoor":
                     var shouldBeOpened = false;
                     var customId = m.customId;
@@ -5591,9 +5591,9 @@ import ui.hud.MiniMap;
                         (new en.inter.TrainingDoor(this, this.lastHeroCX, this.lastHeroCY)).init();
                     } else {
                         if (this.isSecret) {
-                            var p1 = new en.inter.Portal(this, this.lastHeroCX, this.lastHeroCY, this.from.map, true);
-                            p1.init();
-                            p1.visible = true;
+                            var p = new en.inter.Portal(this, this.lastHeroCX, this.lastHeroCY, this.from.map, true);
+                            p.init();
+                            p.visible = true;
                         } else {
                             var e:en.inter.Exit = null;
                             var wx=if(m.dir>0){
@@ -5750,9 +5750,9 @@ import ui.hud.MiniMap;
                 var m = r.getMarker("SpecialEquipment", null);
                 if (!this.game.isScoring()) {
                     if (this.isSecret) {
-                        var p1 = new en.inter.Portal(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, this.from.map, true);
-                        p1.init();
-                        p1.visible = true;
+                        var p = new en.inter.Portal(this, r.x + m.cx + (m.width >> 1), r.y + m.cy + m.height - 1, this.from.map, true);
+                        p.init();
+                        p.visible = true;
                     } else {
                         var e:en.inter.Exit = null;
                         var canFlip: Bool = true;
@@ -5871,8 +5871,8 @@ import ui.hud.MiniMap;
                     (new en.inter.DarknessRemover(this, r.x + m.cx + 13, r.y + m.cy, cast 20, flag11)).init();
                 }
             case "GenericZDoor": case "HealPotion":        case "Healing":
-                var p2 = r.getMarker("SpecialEquipment", null);
-                (new en.inter.Fountain(this, r.x + p2.cx + (p2.width >> 1), r.y + p2.cy + p2.height - 1, r.genData.broken != null && cast(r.genData.broken, Bool))).init();
+                var p = r.getMarker("SpecialEquipment", null);
+                (new en.inter.Fountain(this, r.x + p.cx + (p.width >> 1), r.y + p.cy + p.height - 1, r.genData.broken != null && cast(r.genData.broken, Bool))).init();
             case "ImmortalityShrine": case "BlueGate","BreakableGroundGate","LadderGate","TeleportGate","WallJumpGate":        case "Lore":
                 this.configureLoreRoomSpecialEquipment(r);
             case "MetaBreakableGroundKey","MetaLadderKey","MetaTeleportKey","MetaWallJumpKey":        case "MultiTreasure":
@@ -5898,18 +5898,18 @@ import ui.hud.MiniMap;
                     this.map.addPlatformOccupation(x, y, 3);
                 }
             case "TimedDoor": case "TimedTreasure": case "Trap_1","Trap_2","Trap_3","Trap_Chall":        case "Treasure":
-                var p2 = r.getMarker("SpecialEquipment", null);
-                var n: Int = r.x + p2.cx + (p2.width >> 1);
-                var n2: Int = r.y + p2.cy + p2.height - 1;
-                if (this.game.data._twitchMode && this.game.data.twitchChest && !p2.ignoreTwitch) {
-                    (new en.inter.TwitchChest(this, n, n2)).init();
+                var p = r.getMarker("SpecialEquipment", null);
+                var cx: Int = r.x + p.cx + (p.width >> 1);
+                var cy: Int = r.y + p.cy + p.height - 1;
+                if (this.game.data._twitchMode && this.game.data.twitchChest && !p.ignoreTwitch) {
+                    (new en.inter.TwitchChest(this, cx, cy)).init();
                 } else {
-                    (new en.inter.TreasureChest(this, n, n2, null)).init();
+                    (new en.inter.TreasureChest(this, cx, cy, null)).init();
                 }
-                this.map.addPlatformOccupation(n, n2, 3);
+                this.map.addPlatformOccupation(cx, cy, 3);
                 if (this.isSecret) {
-                    var dir = r.getEnter().cx > p2.cx+(p2.width>>1)?-1:1;
-                    var portal: en.inter.Portal = new en.inter.Portal(this, n + 10 * dir, n2, this.from.map, true);
+                    var dir = r.getEnter().cx > p.cx+(p.width>>1)?-1:1;
+                    var portal: en.inter.Portal = new en.inter.Portal(this, cx + 10 * dir, cy, this.from.map, true);
                     portal.init();
                     portal.visible = true;
                 }
@@ -6173,9 +6173,9 @@ import ui.hud.MiniMap;
             }
             pt = dh.getBest();
             if (pt != null) {
-                var e1: en.inter.DarknessRemover = new en.inter.DarknessRemover(this, pt.cx, pt.cy, null, false);
-                e1.init();
-                placeds.push(e1);
+                var e: en.inter.DarknessRemover = new en.inter.DarknessRemover(this, pt.cx, pt.cy, null, false);
+                e.init();
+                placeds.push(e);
                 this.map.addPlatformOccupation(pt.cx, pt.cy, null);
             }
         }

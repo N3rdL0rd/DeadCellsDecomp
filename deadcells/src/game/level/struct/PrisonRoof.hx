@@ -11,8 +11,8 @@ import libs.RandList;
 class PrisonRoof extends level.LevelStruct {
     public var exitInBranch: Bool;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
-        super(user, level_, rng);
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -148,14 +148,14 @@ class PrisonRoof extends level.LevelStruct {
 
     public override function buildTriggeredDoors(cRooms: Array<RoomNode>): Void {
         super.buildTriggeredDoors(cRooms);
-        var cRooms1: Array<RoomNode> = ([] : Array<RoomNode>);
+        var cRooms2: Array<RoomNode> = ([] : Array<RoomNode>);
         for (cRoom in cRooms) {
             if (cRoom.flags & 8 == 0 && cRoom.flags & 16 == 0) {
-                cRooms1.push(cRoom);
+                cRooms2.push(cRoom);
             }
         }
         var flag: Bool;
-        if (cRooms1.length > 0) {
+        if (cRooms2.length > 0) {
             var rng: Rand = this.rng;
             var seed: Float = (rng.seed * 16807.0) % 2147483647.0;
             rng.seed = seed;
@@ -164,7 +164,7 @@ class PrisonRoof extends level.LevelStruct {
             flag = false;
         }
         if (flag) {
-            (this.rng.arrayPick(cast cRooms1) : RoomNode).group = 4;
+            (this.rng.arrayPick(cast cRooms2) : RoomNode).group = 4;
         }
     }
 
@@ -202,8 +202,8 @@ class PrisonRoof extends level.LevelStruct {
     public override function finalize(): Void {
         var end: RoomNode = super.getId("end");
         var r: RoomNode = null;
-        for (r_it in this.all) {
-            r = r_it;
+        for (r2 in this.all) {
+            r = r2;
             if (r.isParentOf(end, null) && (r.rType == "Corridor" || r.rType == "Teleport")) {
                 r.group = 17;
                 r.addFlag(RoomFlag.Outside);
@@ -220,8 +220,8 @@ class PrisonRoof extends level.LevelStruct {
         }
         var targets: Array<RoomNode> = roomNodes;
         var r: RoomNode = null;
-        for (r_it in targets) {
-            r = r_it;
+        for (r2 in targets) {
+            r = r2;
             super.createNode("Corridor", null, 18, null).addBefore(r, null).addFlag(RoomFlag.Outside);
         }
         var roomNodes2: Array<RoomNode> = ([] : Array<RoomNode>);
@@ -232,8 +232,8 @@ class PrisonRoof extends level.LevelStruct {
         }
         targets = roomNodes2;
         var r: RoomNode = null;
-        for (r_it in targets) {
-            r = r_it;
+        for (r2 in targets) {
+            r = r2;
             var rng: Rand;
             rng = this.rng;
             var seed: Float;

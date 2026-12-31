@@ -69,10 +69,10 @@ class BatDasher extends en.mob.Bat {
         atk.playChargeSfx(null, null);
         return;
     };
-        atk.dynOnCharging = (this_) -> {
+        atk.dynOnCharging = (r) -> {
         var aTarget: Entity;
         var dir: Int;
-        this._level.fx.chargeCaster(this, this_, 16711680);
+        this._level.fx.chargeCaster(this, r, 16711680);
         if (this.shouldDecideAttackAngle(atk)) {
             this.decideChargeAng();
         } else {
@@ -106,31 +106,31 @@ class BatDasher extends en.mob.Bat {
         if (this.diffLayer >= 1) {
             atk.active = false;
         }
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("multiCharge1");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addFrontRect(inf1.radius, 1.0, cast 1, null, null);
-        atk1.canUseOn = function(e: Entity): Bool {
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("multiCharge1");
+        var atk2: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
+        atk2.addFrontRect(inf4.radius, 1.0, cast 1, null, null);
+        atk2.canUseOn = function(e: Entity): Bool {
         if ((!this.charging && !this.cd.fastCheck.exists(1711276032) ? !((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy)) : false) && !this.cd.fastCheck.exists(2128609280)) {
             return !this.cd.fastCheck.exists(2130706432);
         }
         return false;
     };
-        atk1.dynOnChargeStart = () -> {
+        atk2.dynOnChargeStart = () -> {
         this.cancelVelocities();
         this.move.stop();
-        atk1.playChargeSfx(null, null);
+        atk2.playChargeSfx(null, null);
         return;
     };
-        atk1.dynOnCharging = (atk) -> {
+        atk2.dynOnCharging = (atk) -> {
         this._level.fx.chargeCaster(this, atk, 16711680);
-        if (this.shouldDecideAttackAngle(atk1)) {
+        if (this.shouldDecideAttackAngle(atk2)) {
             this.decideChargeAng();
         }
         return;
     };
-        atk1.dynOnChargeComplete = () -> {
+        atk2.dynOnChargeComplete = () -> {
         this.charging = true;
-        this.remainingDist = 24.0 * cast(inf1.props.distance, Float);
+        this.remainingDist = 24.0 * cast(inf4.props.distance, Float);
         var cd2: tool.Cooldown = this.cd;
         var cd3: tool.Cooldown = this.cd;
         cd2._setF(136314880, (2.0 + Math.random()) * cd3.baseFps, false);
@@ -138,12 +138,12 @@ class BatDasher extends en.mob.Bat {
         this.side = (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
         this.move.stop();
         this.cancelVelocities();
-        atk1.playReleaseSfx(null, null);
+        atk2.playReleaseSfx(null, null);
         this.cd._setF(2128609280, 1.5 * this.cd.baseFps, false);
         return;
     };
         if (this.diffLayer == 0) {
-            atk1.active = false;
+            atk2.active = false;
         }
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("multiCharge2");
         var s: OldSkill = super.createOldSkill(inf2.id, null);
@@ -167,23 +167,23 @@ class BatDasher extends en.mob.Bat {
         return;
     };
         var inf3: Rows.MobSkillRow = super.getOldSkillInfos("multiCharge3");
-        var s1: OldSkill = super.createOldSkill(inf3.id, null);
-        s1.setTimers(inf3.charge, inf3.coolDown, null);
-        s1.useSoundsFromMob(inf3);
-        s1.dynOnChargeStart = () -> {
+        var s2: OldSkill = super.createOldSkill(inf3.id, null);
+        s2.setTimers(inf3.charge, inf3.coolDown, null);
+        s2.useSoundsFromMob(inf3);
+        s2.dynOnChargeStart = () -> {
         this.lookAt(this.aTarget);
         this.cancelVelocities();
         this.move.stop();
-        s1.playChargeSfx(null, null);
+        s2.playChargeSfx(null, null);
         this.decideChargeAng();
         return;
     };
-        s1.dynOnChargeComplete = () -> {
+        s2.dynOnChargeComplete = () -> {
         this.charging = true;
         this.remainingDist = 24.0 * cast(inf3.props.distance, Float);
         var aTarget: Entity = this.aTarget;
         this.side = (aTarget == null ? this.dir : ((this.cx + this.xr : Float) * 24.0 > (aTarget.cx + aTarget.xr) * 24.0 ? -1 : 1));
-        s1.playReleaseSfx(null, null);
+        s2.playReleaseSfx(null, null);
         return;
     };
     }
@@ -428,14 +428,14 @@ class BatDasher extends en.mob.Bat {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var flag: Bool;
-            if (e1 == null) {
+            if (e2 == null) {
                 flag = false;
             } else {
                 var value: Float;
-                if (e1 == null) {
+                if (e2 == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
@@ -443,17 +443,17 @@ class BatDasher extends en.mob.Bat {
                     var value3: Float;
                     value3 = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
                     var value4: Float;
-                    value4 = (e1.cx + e1.xr) * 24.0;
+                    value4 = (e2.cx + e2.xr) * 24.0;
                     var value5: Float;
-                    value5 = (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5;
+                    value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
                 }
-                flag = value <= (this.radius + e1.radius) * (this.radius + e1.radius);
+                flag = value <= (this.radius + e2.radius) * (this.radius + e2.radius);
             }
             var flag2: Bool;
             if (flag) {
                 var cd2: tool.Cooldown = this.cd;
-                var n: Int = 1721761792 | (e1.__uid & 2097151);
+                var n: Int = 1721761792 | (e2.__uid & 2097151);
                 var value6: Float = 0.35 * this.cd.baseFps;
                 var flag3: Bool;
                 if (cd2.fastCheck.exists(n)) {
@@ -466,7 +466,7 @@ class BatDasher extends en.mob.Bat {
             } else {
                 flag2 = false;
             }
-            if (flag2 && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("charge").power, null, e1).hitResult == HitResult.Block) {
+            if (flag2 && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("charge").power, null, e2).hitResult == HitResult.Block) {
                 this.stopCharge();
                 this.dx *= -0.5;
                 this.dy *= -0.5;

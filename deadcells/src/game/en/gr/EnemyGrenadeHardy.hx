@@ -119,7 +119,7 @@ class EnemyGrenadeHardy extends en.Grenade {
             }
             var enumParam2: String = "ParryBlade";
             if (enumParam == "ParryBlade") {
-                var tier2: Int = hero.getRelevantTierFor(item);
+                var tier: Int = hero.getRelevantTierFor(item);
                 tHardy2 = this.tHardy;
                 if (item._itemData == null) {
                     dataItem2 = Data.item;
@@ -154,7 +154,7 @@ class EnemyGrenadeHardy extends en.Grenade {
                     }
                     item._itemData = dataItem2.byId.get(enumParam2);
                 }
-                tHardy2.setAffectS(104, 0.66, Const.scaleHeroValueToTier(item._itemData.props.power2, tier2) * (1.0 + item.getDamageBonus()), null);
+                tHardy2.setAffectS(104, 0.66, Const.scaleHeroValueToTier(item._itemData.props.power2, tier) * (1.0 + item.getDamageBonus()), null);
                 tHardy3 = this.tHardy;
                 this.tHardy.bump((tHardy3 == null ? hero.dir : ((hero.cx + hero.xr) * 24.0 > (tHardy3.cx + tHardy3.xr) * 24.0 ? -1 : 1)) * 1.0, -0.2, null);
             } else {

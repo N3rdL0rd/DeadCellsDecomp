@@ -251,24 +251,24 @@ class IceArmor extends Power {
                 cd2._setF(973078528, 99999.0 * ice.cd.baseFps, false);
                 ice.onTrigger();
                 if (ice.hasReceivedAffix("OilDeploy")) {
-                    var get3: Rows.AffixRow;
-                    get3 = Data.affix.byId.get("OilDeploy");
-                    Bresenham.iterateDisc(ice.cx, ice.cy, Std.int(cast(get3.props.radius, Float)), (inf, var2) -> {
+                    var inf2: Rows.AffixRow;
+                    inf2 = Data.affix.byId.get("OilDeploy");
+                    Bresenham.iterateDisc(ice.cx, ice.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (sourceGrenade.sightCheckCase(inf, var2, (null : Null<Int>))) {
-            sourceGrenade._level.addAreaAffectS(inf, var2, cast(get3.props.aoeDuration, Float), 94, cast(get3.props.aoeDuration, Float), 0.0, null);
+            sourceGrenade._level.addAreaAffectS(inf, var2, cast(inf2.props.aoeDuration, Float), 94, cast(inf2.props.aoeDuration, Float), 0.0, null);
         }
         return;
     });
                 }
                 if (ice.hasReceivedAffix("PoisonDeploy")) {
-                    var get5: Rows.AffixRow;
-                    get5 = Data.affix.byId.get("PoisonDeploy");
-                    Bresenham.iterateDisc(ice.cx, ice.cy, Std.int(cast(get5.props.radius, Float)), (inf, var2) -> {
+                    var inf2: Rows.AffixRow;
+                    inf2 = Data.affix.byId.get("PoisonDeploy");
+                    Bresenham.iterateDisc(ice.cx, ice.cy, Std.int(cast(inf2.props.radius, Float)), (inf, var2) -> {
         if (sourceGrenade.sightCheckCase(inf, var2, (null : Null<Int>))) {
             var level2: pr.Level = sourceGrenade._level;
             var value2: Float = 0.7 + Math.random() * 0.5;
             var value3: Float = (sourceGrenade.brutalityTier + sourceGrenade.survivalTier + sourceGrenade.tacticTier) / 3.0;
-            level2.addAreaAffectS(inf, var2, value2 * cast(get5.props.aoeDuration, Float), 90, cast(get5.props.duration, Float), Const.scaleHeroValueToTier(get5.props.dps, Std.int(value3)) * sourceGrenade.dmgMul, null);
+            level2.addAreaAffectS(inf, var2, value2 * cast(inf2.props.aoeDuration, Float), 90, cast(inf2.props.duration, Float), Const.scaleHeroValueToTier(inf2.props.dps, Std.int(value3)) * sourceGrenade.dmgMul, null);
         }
         return;
     });

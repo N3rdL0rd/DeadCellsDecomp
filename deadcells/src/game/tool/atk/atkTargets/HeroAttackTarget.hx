@@ -633,12 +633,12 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
                 atkSource.setAffectS(90, cast(propsDuration, Float), Const.scaleHeroValueToTier(propsDps, (survivalTier4 < brutalityTier ? brutalityTier : survivalTier4)), null);
             }
             if (this.parent.inventory.hasEquipedAffix("PoisonSkinArea")) {
-                var inf1: Rows.AffixRow;
-                inf1 = Data.affix.byId.get("PoisonSkinArea");
-                Bresenham.iterateDisc(this.parent.cx, this.parent.cy, Std.int(cast(inf1.props.radius, Float)), (this_, x) -> {
+                var inf: Rows.AffixRow;
+                inf = Data.affix.byId.get("PoisonSkinArea");
+                Bresenham.iterateDisc(this.parent.cx, this.parent.cy, Std.int(cast(inf.props.radius, Float)), (x2, y) -> {
         var survivalTier3: Int;
         var n2: Int;
-        if (this.parent.sightCheckCase(this_, x, false, null) && Std.random(100) < 66) {
+        if (this.parent.sightCheckCase(x2, y, false, null) && Std.random(100) < 66) {
             var level2: pr.Level = this.parent._level;
             var value: Float = 0.7 + Math.random() * 0.5;
             var parent2: en.Hero = this.parent;
@@ -650,7 +650,7 @@ class HeroAttackTarget extends tool.atk.AttackTargetImpl<en.Hero> {
             } else {
                 survivalTier3 = tacticTier2;
             }
-            level2.addAreaAffectS(this_, x, value * cast(inf1.props.aoeDuration, Float), 90, cast(inf1.props.duration, Float), Const.scaleHeroValueToTier(inf1.props.dps, (survivalTier3 < brutalityTier2 ? brutalityTier2 : survivalTier3)), null);
+            level2.addAreaAffectS(x2, y, value * cast(inf.props.aoeDuration, Float), 90, cast(inf.props.duration, Float), Const.scaleHeroValueToTier(inf.props.dps, (survivalTier3 < brutalityTier2 ? brutalityTier2 : survivalTier3)), null);
         }
         return;
     });

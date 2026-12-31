@@ -77,8 +77,8 @@ class Homunculus extends tool.Cooldown.HeroMainSkill {
         super.onEnd();
         var e: en.Homunculus;
         var e: en.Homunculus;
-        for (e_it in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
-            e = e_it;
+        for (e2 in (cast pr.Level.inlineL41(this.hero._level.entitiesByClass, 17969) : Array<en.Homunculus>)) {
+            e = e2;
             e.kill();
         }
         this.hero.heroSignals.throwHomunculusSignal.dispatch();

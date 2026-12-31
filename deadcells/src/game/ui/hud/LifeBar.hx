@@ -690,16 +690,16 @@ class LifeBar extends h2d.Object {
         if (assetsUi.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
-        var hSpriteBatch: HSpriteBatch = new HSpriteBatch(assetsUi.pages[0], null);
-        hSpriteBatch.hasRotationScale = true;
+        var activeBatchStep: HSpriteBatch = new HSpriteBatch(assetsUi.pages[0], null);
+        activeBatchStep.hasRotationScale = true;
         if (0.0 < infectionValue || isAlwaysShown) {
             for (i in 0...tierCount) {
                 if (i == fullStep) {
                     var assetsUi2: SpriteLib = Assets.ui;
-                    if (hSpriteBatch.tile.isDisposed() && assetsUi2.pages.length == 1) {
-                        hSpriteBatch.tile.setTexture(assetsUi2.pages[0].innerTex);
+                    if (activeBatchStep.tile.isDisposed() && assetsUi2.pages.length == 1) {
+                        activeBatchStep.tile.setTexture(assetsUi2.pages[0].innerTex);
                     }
-                    var hSpriteBE: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsUi2, "walterWhite", 0);
+                    var hSpriteBE: HSpriteBE = new HSpriteBE(activeBatchStep, assetsUi2, "walterWhite", 0);
                     var pivot2: SpritePivot = hSpriteBE.pivot;
                     pivot2.centerFactorX = 0.0;
                     pivot2.centerFactorY = 0.0;
@@ -720,10 +720,10 @@ class LifeBar extends h2d.Object {
                     beBackground.b = Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0))) / 255.0;
                     }
                     var assetsUi3: SpriteLib = Assets.ui;
-                    if (hSpriteBatch.tile.isDisposed() && assetsUi3.pages.length == 1) {
-                        hSpriteBatch.tile.setTexture(assetsUi3.pages[0].innerTex);
+                    if (activeBatchStep.tile.isDisposed() && assetsUi3.pages.length == 1) {
+                        activeBatchStep.tile.setTexture(assetsUi3.pages[0].innerTex);
                     }
-                    var hSpriteBE2: HSpriteBE = new HSpriteBE(hSpriteBatch, assetsUi3, "walterWhite", 0);
+                    var hSpriteBE2: HSpriteBE = new HSpriteBE(activeBatchStep, assetsUi3, "walterWhite", 0);
                     var pivot3: SpritePivot = hSpriteBE2.pivot;
                     pivot3.centerFactorX = 0.0;
                     pivot3.centerFactorY = 0.0;
@@ -743,7 +743,7 @@ class LifeBar extends h2d.Object {
                     var value11: Float = value10 + ((((16744448 : UInt) & 255) : UInt) - value10) * rtChannelWeight74;
                     beActiveStep.b = Std.int((value11 > 0.0 ? value11 + 0.5 : (value11 < 0.0 ? value11 - 0.5 : 0.0))) / 255.0;
                     }
-                    this.fInfection.addChild(hSpriteBatch);
+                    this.fInfection.addChild(activeBatchStep);
                 } else {
                     var zzSmooth: Null<Bool> = null;
                     var fInfection: h2d.Object = this.fInfection;

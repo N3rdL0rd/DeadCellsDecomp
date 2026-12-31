@@ -1654,7 +1654,7 @@ class Visibility {
             e.proj.index = -1;
             var overlaps: Bool = false;
             var other: Edge;
-            var angle: Float;
+            var amin2: Float;
             while (next != null) {
                 if (next.x != e.x || next.y != e.y) {
                     break;
@@ -1664,13 +1664,13 @@ class Visibility {
                 } else {
                     other = next.wall.e1;
                 }
-                angle = Visibility.getAngleBetween(ldx, ldy, e.x - other.x, e.y - other.y);
-                if (angle < amin) {
-                    amin = angle;
+                amin2 = Visibility.getAngleBetween(ldx, ldy, e.x - other.x, e.y - other.y);
+                if (amin2 < amin) {
+                    amin = amin2;
                     e.nextWall = next.wall;
                 }
-                if (amax < angle) {
-                    amax = angle;
+                if (amax < amin2) {
+                    amax = amin2;
                     e.nextWall = next.wall;
                 }
                 var flag: Bool = e.begin || next.begin;
@@ -1688,12 +1688,12 @@ class Visibility {
                     } else {
                         other = e.wall.e1;
                     }
-                    angle = Visibility.getAngleBetween(ldx, ldy, e.x - other.x, e.y - other.y);
+                    amin2 = Visibility.getAngleBetween(ldx, ldy, e.x - other.x, e.y - other.y);
                     var min: Float;
-                    min = Math.min(amin, angle);
+                    min = Math.min(amin, amin2);
                     amin = min;
                     var max: Float;
-                    max = Math.max(amax, angle);
+                    max = Math.max(amax, amin2);
                     amax = max;
                     if (amin < Math.PI && Math.PI < amax) {
                         e.hasProj = false;

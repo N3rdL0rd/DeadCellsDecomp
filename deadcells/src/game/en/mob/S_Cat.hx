@@ -569,9 +569,9 @@ class S_Cat extends en.pet.PetMob {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity = e.next();
-                if (this.canHit(e1, this.randomClawSkillArea)) {
-                    tool.atk.AttackUtils.hit(attackData, e1);
+                var e: Entity = e.next();
+                if (this.canHit(e, this.randomClawSkillArea)) {
+                    tool.atk.AttackUtils.hit(attackData, e);
                 }
             }
             (cast (this.parent) : en.Hero).onInvisibilityBreakingAction();
@@ -639,9 +639,9 @@ class S_Cat extends en.pet.PetMob {
                 e = team2.opponentsIterator.reset(team2);
             }
             while (e.hasNext()) {
-                var e1: Entity = e.next();
-                if (this.canHit(e1, this.randomClawSkillArea)) {
-                    tool.atk.AttackUtils.hit(attackData, e1);
+                var e: Entity = e.next();
+                if (this.canHit(e, this.randomClawSkillArea)) {
+                    tool.atk.AttackUtils.hit(attackData, e);
                 }
             }
         };
@@ -722,9 +722,9 @@ class S_Cat extends en.pet.PetMob {
                 e = team3.opponentsIterator.reset(team3);
             }
             while (e.hasNext()) {
-                var e1: Entity = e.next();
-                if (this.canHit(e1, this.randomClawSkillBArea)) {
-                    attackData.setTag(2, Std.is(e1, en.Mob));
+                var e: Entity = e.next();
+                if (this.canHit(e, this.randomClawSkillBArea)) {
+                    attackData.setTag(2, Std.is(e, en.Mob));
                     var attackDataCritMul: Float = attackData.critMul;
                     var item3: tool.InventItem = this.item;
                     if (item3._itemData == null) {
@@ -760,7 +760,7 @@ class S_Cat extends en.pet.PetMob {
                         item3._itemData = dataItem.byId.get(enumParam);
                     }
                     attackData.critMul = attackDataCritMul * cast(item3._itemData.props.limit, Float);
-                    tool.atk.AttackUtils.hit(attackData, e1);
+                    tool.atk.AttackUtils.hit(attackData, e);
                 }
             }
             (cast (this.parent) : en.Hero).onInvisibilityBreakingAction();
@@ -944,17 +944,17 @@ class S_Cat extends en.pet.PetMob {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity;
-                e1 = e.next();
-                if (e1.affects[76].length > 0) {
+                var e2: Entity;
+                e2 = e.next();
+                if (e2.affects[76].length > 0) {
                     continue;
                 }
                 var flag: Bool;
-                if (e1._targetable) {
+                if (e2._targetable) {
                     var randomClawSkillAreaDetect2: tool.Area;
                     randomClawSkillAreaDetect2 = this.randomClawSkillAreaDetect;
-                    if (e1.life > 0 && !e1.destroyed) {
-                        if (e1.useRectHitbox) {
+                    if (e2.life > 0 && !e2.destroyed) {
+                        if (e2.useRectHitbox) {
                             if (randomClawSkillAreaDetect2.isCircle) {
                                 var value: Float;
                                 if (randomClawSkillAreaDetect2.relativeTo == null) {
@@ -975,17 +975,17 @@ class S_Cat extends en.pet.PetMob {
                                     value = value2 + randomClawSkillAreaDetect2.x * randomClawSkillAreaDetect2.relativeTo.dir;
                                 }
                                 var e1Cx: Int;
-                                e1Cx = e1.cx;
+                                e1Cx = e2.cx;
                                 var e1Cx2: Float;
-                                e1Cx2 = e1.cx;
+                                e1Cx2 = e2.cx;
                                 var e1Xr: Float;
-                                e1Xr = e1.xr;
+                                e1Xr = e2.xr;
                                 var value3: Float;
-                                value3 = (e1Cx2 + e1.xr) * 24.0;
+                                value3 = (e1Cx2 + e2.xr) * 24.0;
                                 var e1Radius: Float;
-                                e1Radius = e1.radius;
+                                e1Radius = e2.radius;
                                 var value4: Float;
-                                value4 = value3 - e1.radius;
+                                value4 = value3 - e2.radius;
                                 var widPx2: Float;
                                 widPx2 = randomClawSkillAreaDetect2.widPx;
                                 var flag2: Bool;
@@ -1009,17 +1009,17 @@ class S_Cat extends en.pet.PetMob {
                                         value5 = value6 + randomClawSkillAreaDetect2.x * randomClawSkillAreaDetect2.relativeTo.dir;
                                     }
                                     var e1Cx3: Int;
-                                    e1Cx3 = e1.cx;
+                                    e1Cx3 = e2.cx;
                                     var e1Cx4: Float;
-                                    e1Cx4 = e1.cx;
+                                    e1Cx4 = e2.cx;
                                     var e1Xr2: Float;
-                                    e1Xr2 = e1.xr;
+                                    e1Xr2 = e2.xr;
                                     var value7: Float;
-                                    value7 = (e1Cx4 + e1.xr) * 24.0;
+                                    value7 = (e1Cx4 + e2.xr) * 24.0;
                                     var e1Radius2: Float;
-                                    e1Radius2 = e1.radius;
+                                    e1Radius2 = e2.radius;
                                     var value8: Float;
-                                    value8 = value7 + e1.radius;
+                                    value8 = value7 + e2.radius;
                                     var widPx3: Float;
                                     widPx3 = randomClawSkillAreaDetect2.widPx;
                                     flag2 = value5 < value8 + randomClawSkillAreaDetect2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1065,21 +1065,21 @@ class S_Cat extends en.pet.PetMob {
                                         }
                                     }
                                     var e1Cy: Int;
-                                    e1Cy = e1.cy;
+                                    e1Cy = e2.cy;
                                     var e1Cy2: Float;
-                                    e1Cy2 = e1.cy;
+                                    e1Cy2 = e2.cy;
                                     var e1Yr: Float;
-                                    e1Yr = e1.yr;
+                                    e1Yr = e2.yr;
                                     var value12: Float;
-                                    value12 = (e1Cy2 + e1.yr) * 24.0;
+                                    value12 = (e1Cy2 + e2.yr) * 24.0;
                                     var e1Hei: Float;
-                                    e1Hei = e1.hei;
+                                    e1Hei = e2.hei;
                                     var value13: Float;
-                                    value13 = value12 - e1.hei * 0.5;
+                                    value13 = value12 - e2.hei * 0.5;
                                     var e1Hei2: Float;
-                                    e1Hei2 = e1.hei;
+                                    e1Hei2 = e2.hei;
                                     var value14: Float;
-                                    value14 = value13 - e1.hei * 0.5;
+                                    value14 = value13 - e2.hei * 0.5;
                                     var widPx4: Float;
                                     widPx4 = randomClawSkillAreaDetect2.widPx;
                                     flag3 = value9 >= value14 - randomClawSkillAreaDetect2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1124,21 +1124,21 @@ class S_Cat extends en.pet.PetMob {
                                         }
                                     }
                                     var e1Cy3: Int;
-                                    e1Cy3 = e1.cy;
+                                    e1Cy3 = e2.cy;
                                     var e1Cy4: Float;
-                                    e1Cy4 = e1.cy;
+                                    e1Cy4 = e2.cy;
                                     var e1Yr2: Float;
-                                    e1Yr2 = e1.yr;
+                                    e1Yr2 = e2.yr;
                                     var value18: Float;
-                                    value18 = (e1Cy4 + e1.yr) * 24.0;
+                                    value18 = (e1Cy4 + e2.yr) * 24.0;
                                     var e1Hei3: Float;
-                                    e1Hei3 = e1.hei;
+                                    e1Hei3 = e2.hei;
                                     var value19: Float;
-                                    value19 = value18 - e1.hei * 0.5;
+                                    value19 = value18 - e2.hei * 0.5;
                                     var e1Hei4: Float;
-                                    e1Hei4 = e1.hei;
+                                    e1Hei4 = e2.hei;
                                     var value20: Float;
-                                    value20 = value19 + e1.hei * 0.5;
+                                    value20 = value19 + e2.hei * 0.5;
                                     var widPx5: Float;
                                     widPx5 = randomClawSkillAreaDetect2.widPx;
                                     flag = value15 < value20 + randomClawSkillAreaDetect2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1165,17 +1165,17 @@ class S_Cat extends en.pet.PetMob {
                                     value21 = value22 + randomClawSkillAreaDetect2.x * randomClawSkillAreaDetect2.relativeTo.dir;
                                 }
                                 var e1Cx5: Int;
-                                e1Cx5 = e1.cx;
+                                e1Cx5 = e2.cx;
                                 var e1Cx6: Float;
-                                e1Cx6 = e1.cx;
+                                e1Cx6 = e2.cx;
                                 var e1Xr3: Float;
-                                e1Xr3 = e1.xr;
+                                e1Xr3 = e2.xr;
                                 var value23: Float;
-                                value23 = (e1Cx6 + e1.xr) * 24.0;
+                                value23 = (e1Cx6 + e2.xr) * 24.0;
                                 var e1Radius3: Float;
-                                e1Radius3 = e1.radius;
+                                e1Radius3 = e2.radius;
                                 var value24: Float;
-                                value24 = value23 - e1.radius;
+                                value24 = value23 - e2.radius;
                                 var widPx6: Float;
                                 widPx6 = randomClawSkillAreaDetect2.widPx;
                                 var flag4: Bool;
@@ -1199,17 +1199,17 @@ class S_Cat extends en.pet.PetMob {
                                         value25 = value26 + randomClawSkillAreaDetect2.x * randomClawSkillAreaDetect2.relativeTo.dir;
                                     }
                                     var e1Cx7: Int;
-                                    e1Cx7 = e1.cx;
+                                    e1Cx7 = e2.cx;
                                     var e1Cx8: Float;
-                                    e1Cx8 = e1.cx;
+                                    e1Cx8 = e2.cx;
                                     var e1Xr4: Float;
-                                    e1Xr4 = e1.xr;
+                                    e1Xr4 = e2.xr;
                                     var value27: Float;
-                                    value27 = (e1Cx8 + e1.xr) * 24.0;
+                                    value27 = (e1Cx8 + e2.xr) * 24.0;
                                     var e1Radius4: Float;
-                                    e1Radius4 = e1.radius;
+                                    e1Radius4 = e2.radius;
                                     var value28: Float;
-                                    value28 = value27 + e1.radius;
+                                    value28 = value27 + e2.radius;
                                     var widPx7: Float;
                                     widPx7 = randomClawSkillAreaDetect2.widPx;
                                     flag4 = value25 < value28 + randomClawSkillAreaDetect2.widPx * 0.5;
@@ -1255,21 +1255,21 @@ class S_Cat extends en.pet.PetMob {
                                         }
                                     }
                                     var e1Cy5: Int;
-                                    e1Cy5 = e1.cy;
+                                    e1Cy5 = e2.cy;
                                     var e1Cy6: Float;
-                                    e1Cy6 = e1.cy;
+                                    e1Cy6 = e2.cy;
                                     var e1Yr3: Float;
-                                    e1Yr3 = e1.yr;
+                                    e1Yr3 = e2.yr;
                                     var value32: Float;
-                                    value32 = (e1Cy6 + e1.yr) * 24.0;
+                                    value32 = (e1Cy6 + e2.yr) * 24.0;
                                     var e1Hei5: Float;
-                                    e1Hei5 = e1.hei;
+                                    e1Hei5 = e2.hei;
                                     var value33: Float;
-                                    value33 = value32 - e1.hei * 0.5;
+                                    value33 = value32 - e2.hei * 0.5;
                                     var e1Hei6: Float;
-                                    e1Hei6 = e1.hei;
+                                    e1Hei6 = e2.hei;
                                     var value34: Float;
-                                    value34 = value33 - e1.hei * 0.5;
+                                    value34 = value33 - e2.hei * 0.5;
                                     var heiPx2: Float;
                                     heiPx2 = randomClawSkillAreaDetect2.heiPx;
                                     flag5 = value29 >= value34 - randomClawSkillAreaDetect2.heiPx * 0.5;
@@ -1314,21 +1314,21 @@ class S_Cat extends en.pet.PetMob {
                                         }
                                     }
                                     var e1Cy7: Int;
-                                    e1Cy7 = e1.cy;
+                                    e1Cy7 = e2.cy;
                                     var e1Cy8: Float;
-                                    e1Cy8 = e1.cy;
+                                    e1Cy8 = e2.cy;
                                     var e1Yr4: Float;
-                                    e1Yr4 = e1.yr;
+                                    e1Yr4 = e2.yr;
                                     var value38: Float;
-                                    value38 = (e1Cy8 + e1.yr) * 24.0;
+                                    value38 = (e1Cy8 + e2.yr) * 24.0;
                                     var e1Hei7: Float;
-                                    e1Hei7 = e1.hei;
+                                    e1Hei7 = e2.hei;
                                     var value39: Float;
-                                    value39 = value38 - e1.hei * 0.5;
+                                    value39 = value38 - e2.hei * 0.5;
                                     var e1Hei8: Float;
-                                    e1Hei8 = e1.hei;
+                                    e1Hei8 = e2.hei;
                                     var value40: Float;
-                                    value40 = value39 + e1.hei * 0.5;
+                                    value40 = value39 + e2.hei * 0.5;
                                     var heiPx3: Float;
                                     heiPx3 = randomClawSkillAreaDetect2.heiPx;
                                     flag = value35 < value40 + randomClawSkillAreaDetect2.heiPx * 0.5;
@@ -1393,40 +1393,40 @@ class S_Cat extends en.pet.PetMob {
                                     }
                                 }
                                 var e1Cx9: Int;
-                                e1Cx9 = e1.cx;
+                                e1Cx9 = e2.cx;
                                 var e1Cx10: Float;
-                                e1Cx10 = e1.cx;
+                                e1Cx10 = e2.cx;
                                 var e1Xr5: Float;
-                                e1Xr5 = e1.xr;
+                                e1Xr5 = e2.xr;
                                 var value46: Float;
-                                value46 = (e1Cx10 + e1.xr) * 24.0;
+                                value46 = (e1Cx10 + e2.xr) * 24.0;
                                 var e1Cy9: Int;
-                                e1Cy9 = e1.cy;
+                                e1Cy9 = e2.cy;
                                 var e1Cy10: Float;
-                                e1Cy10 = e1.cy;
+                                e1Cy10 = e2.cy;
                                 var e1Yr5: Float;
-                                e1Yr5 = e1.yr;
+                                e1Yr5 = e2.yr;
                                 var value47: Float;
-                                value47 = (e1Cy10 + e1.yr) * 24.0;
+                                value47 = (e1Cy10 + e2.yr) * 24.0;
                                 var e1Hei9: Float;
-                                e1Hei9 = e1.hei;
+                                e1Hei9 = e2.hei;
                                 var value48: Float;
-                                value48 = value47 - e1.hei * 0.5;
+                                value48 = value47 - e2.hei * 0.5;
                                 var widPx8: Float;
                                 widPx8 = randomClawSkillAreaDetect2.widPx;
                                 var value49: Float;
                                 value49 = randomClawSkillAreaDetect2.widPx / 24.0 * 24.0 * 0.5;
                                 var e1Radius5: Float;
-                                e1Radius5 = e1.radius;
+                                e1Radius5 = e2.radius;
                                 var value50: Float;
-                                value50 = value49 + e1.radius;
+                                value50 = value49 + e2.radius;
                                 var widPx9: Float;
                                 widPx9 = randomClawSkillAreaDetect2.widPx;
                                 var value51: Float;
                                 value51 = randomClawSkillAreaDetect2.widPx / 24.0;
                                 var e1Radius6: Float;
-                                e1Radius6 = e1.radius;
-                                flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e1.radius);
+                                e1Radius6 = e2.radius;
+                                flag = (value41 - value46) * (value41 - value46) + (value43 - value48) * (value43 - value48) <= value50 * (value51 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value52: Float;
                                 if (randomClawSkillAreaDetect2.relativeTo == null) {
@@ -1447,21 +1447,21 @@ class S_Cat extends en.pet.PetMob {
                                     value52 = value53 * 24.0 + randomClawSkillAreaDetect2.x * randomClawSkillAreaDetect2.relativeTo.dir;
                                 }
                                 var e1Cx11: Int;
-                                e1Cx11 = e1.cx;
+                                e1Cx11 = e2.cx;
                                 var e1Cx12: Float;
-                                e1Cx12 = e1.cx;
+                                e1Cx12 = e2.cx;
                                 var e1Xr6: Float;
-                                e1Xr6 = e1.xr;
+                                e1Xr6 = e2.xr;
                                 var value54: Float;
-                                value54 = (e1Cx12 + e1.xr) * 24.0;
+                                value54 = (e1Cx12 + e2.xr) * 24.0;
                                 var widPx10: Float;
                                 widPx10 = randomClawSkillAreaDetect2.widPx;
                                 var value55: Float;
                                 value55 = value52 - randomClawSkillAreaDetect2.widPx * 0.5;
                                 var e1Radius7: Float;
-                                e1Radius7 = e1.radius;
+                                e1Radius7 = e2.radius;
                                 var flag7: Bool;
-                                if (value54 >= value55 - e1.radius * 0.75) {
+                                if (value54 >= value55 - e2.radius * 0.75) {
                                     var value56: Float;
                                     if (randomClawSkillAreaDetect2.relativeTo == null) {
                                         value56 = randomClawSkillAreaDetect2.x;
@@ -1481,20 +1481,20 @@ class S_Cat extends en.pet.PetMob {
                                         value56 = value57 * 24.0 + randomClawSkillAreaDetect2.x * randomClawSkillAreaDetect2.relativeTo.dir;
                                     }
                                     var e1Cx13: Int;
-                                    e1Cx13 = e1.cx;
+                                    e1Cx13 = e2.cx;
                                     var e1Cx14: Float;
-                                    e1Cx14 = e1.cx;
+                                    e1Cx14 = e2.cx;
                                     var e1Xr7: Float;
-                                    e1Xr7 = e1.xr;
+                                    e1Xr7 = e2.xr;
                                     var value58: Float;
-                                    value58 = e1Cx14 + e1.xr;
+                                    value58 = e1Cx14 + e2.xr;
                                     var widPx11: Float;
                                     widPx11 = randomClawSkillAreaDetect2.widPx;
                                     var value59: Float;
                                     value59 = value56 + randomClawSkillAreaDetect2.widPx * 0.5;
                                     var e1Radius8: Float;
-                                    e1Radius8 = e1.radius;
-                                    flag7 = value58 * 24.0 < value59 + e1.radius * 0.75;
+                                    e1Radius8 = e2.radius;
+                                    flag7 = value58 * 24.0 < value59 + e2.radius * 0.75;
                                 } else {
                                     flag7 = false;
                                 }
@@ -1537,24 +1537,24 @@ class S_Cat extends en.pet.PetMob {
                                         }
                                     }
                                     var e1Cy11: Int;
-                                    e1Cy11 = e1.cy;
+                                    e1Cy11 = e2.cy;
                                     var e1Cy12: Float;
-                                    e1Cy12 = e1.cy;
+                                    e1Cy12 = e2.cy;
                                     var e1Yr6: Float;
-                                    e1Yr6 = e1.yr;
+                                    e1Yr6 = e2.yr;
                                     var value63: Float;
-                                    value63 = (e1Cy12 + e1.yr) * 24.0;
+                                    value63 = (e1Cy12 + e2.yr) * 24.0;
                                     var e1Hei10: Float;
-                                    e1Hei10 = e1.hei;
+                                    e1Hei10 = e2.hei;
                                     var value64: Float;
-                                    value64 = value63 - e1.hei * 0.5;
+                                    value64 = value63 - e2.hei * 0.5;
                                     var heiPx4: Float;
                                     heiPx4 = randomClawSkillAreaDetect2.heiPx;
                                     var value65: Float;
                                     value65 = value60 - randomClawSkillAreaDetect2.heiPx * 0.5;
                                     var e1Radius9: Float;
-                                    e1Radius9 = e1.radius;
-                                    flag8 = value64 >= value65 - e1.radius * 0.75;
+                                    e1Radius9 = e2.radius;
+                                    flag8 = value64 >= value65 - e2.radius * 0.75;
                                 } else {
                                     flag8 = false;
                                 }
@@ -1596,24 +1596,24 @@ class S_Cat extends en.pet.PetMob {
                                         }
                                     }
                                     var e1Cy13: Int;
-                                    e1Cy13 = e1.cy;
+                                    e1Cy13 = e2.cy;
                                     var e1Cy14: Float;
-                                    e1Cy14 = e1.cy;
+                                    e1Cy14 = e2.cy;
                                     var e1Yr7: Float;
-                                    e1Yr7 = e1.yr;
+                                    e1Yr7 = e2.yr;
                                     var value69: Float;
-                                    value69 = (e1Cy14 + e1.yr) * 24.0;
+                                    value69 = (e1Cy14 + e2.yr) * 24.0;
                                     var e1Hei11: Float;
-                                    e1Hei11 = e1.hei;
+                                    e1Hei11 = e2.hei;
                                     var value70: Float;
-                                    value70 = value69 - e1.hei * 0.5;
+                                    value70 = value69 - e2.hei * 0.5;
                                     var heiPx5: Float;
                                     heiPx5 = randomClawSkillAreaDetect2.heiPx;
                                     var value71: Float;
                                     value71 = value66 + randomClawSkillAreaDetect2.heiPx * 0.5;
                                     var e1Radius10: Float;
-                                    e1Radius10 = e1.radius;
-                                    flag = value70 < value71 + e1.radius * 0.75;
+                                    e1Radius10 = e2.radius;
+                                    flag = value70 < value71 + e2.radius * 0.75;
                                 } else {
                                     flag = false;
                                 }
@@ -1627,25 +1627,25 @@ class S_Cat extends en.pet.PetMob {
                 }
                 if (flag && this.randomClawSkill.isReady()) {
                     var is2: Bool;
-                    is2 = Std.is(e1, en.Mob);
+                    is2 = Std.is(e2, en.Mob);
                     if (is2) {
-                        this.aTarget = e1;
+                        this.aTarget = e2;
                     }
                     var randomClawSkillAreaDetect3: tool.Area;
                     randomClawSkillAreaDetect3 = this.randomClawSkillAreaDetect;
                     var canHit2: Bool;
-                    canHit2 = this.canHit(e1, this.randomClawSkillAreaDetect);
+                    canHit2 = this.canHit(e2, this.randomClawSkillAreaDetect);
                     if (canHit2) {
                         this.randomClawSkill.prepare(null);
                     }
                     break;
                 }
                 var flag9: Bool;
-                if (e1._targetable) {
+                if (e2._targetable) {
                     var randomClawSkillBArea2: tool.Area;
                     randomClawSkillBArea2 = this.randomClawSkillBArea;
-                    if (e1.life > 0 && !e1.destroyed) {
-                        if (e1.useRectHitbox) {
+                    if (e2.life > 0 && !e2.destroyed) {
+                        if (e2.useRectHitbox) {
                             if (randomClawSkillBArea2.isCircle) {
                                 var value72: Float;
                                 if (randomClawSkillBArea2.relativeTo == null) {
@@ -1666,17 +1666,17 @@ class S_Cat extends en.pet.PetMob {
                                     value72 = value73 + randomClawSkillBArea2.x * randomClawSkillBArea2.relativeTo.dir;
                                 }
                                 var e1Cx15: Int;
-                                e1Cx15 = e1.cx;
+                                e1Cx15 = e2.cx;
                                 var e1Cx16: Float;
-                                e1Cx16 = e1.cx;
+                                e1Cx16 = e2.cx;
                                 var e1Xr8: Float;
-                                e1Xr8 = e1.xr;
+                                e1Xr8 = e2.xr;
                                 var value74: Float;
-                                value74 = (e1Cx16 + e1.xr) * 24.0;
+                                value74 = (e1Cx16 + e2.xr) * 24.0;
                                 var e1Radius11: Float;
-                                e1Radius11 = e1.radius;
+                                e1Radius11 = e2.radius;
                                 var value75: Float;
-                                value75 = value74 - e1.radius;
+                                value75 = value74 - e2.radius;
                                 var widPx12: Float;
                                 widPx12 = randomClawSkillBArea2.widPx;
                                 var flag10: Bool;
@@ -1700,17 +1700,17 @@ class S_Cat extends en.pet.PetMob {
                                         value76 = value77 + randomClawSkillBArea2.x * randomClawSkillBArea2.relativeTo.dir;
                                     }
                                     var e1Cx17: Int;
-                                    e1Cx17 = e1.cx;
+                                    e1Cx17 = e2.cx;
                                     var e1Cx18: Float;
-                                    e1Cx18 = e1.cx;
+                                    e1Cx18 = e2.cx;
                                     var e1Xr9: Float;
-                                    e1Xr9 = e1.xr;
+                                    e1Xr9 = e2.xr;
                                     var value78: Float;
-                                    value78 = (e1Cx18 + e1.xr) * 24.0;
+                                    value78 = (e1Cx18 + e2.xr) * 24.0;
                                     var e1Radius12: Float;
-                                    e1Radius12 = e1.radius;
+                                    e1Radius12 = e2.radius;
                                     var value79: Float;
-                                    value79 = value78 + e1.radius;
+                                    value79 = value78 + e2.radius;
                                     var widPx13: Float;
                                     widPx13 = randomClawSkillBArea2.widPx;
                                     flag10 = value76 < value79 + randomClawSkillBArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1756,21 +1756,21 @@ class S_Cat extends en.pet.PetMob {
                                         }
                                     }
                                     var e1Cy15: Int;
-                                    e1Cy15 = e1.cy;
+                                    e1Cy15 = e2.cy;
                                     var e1Cy16: Float;
-                                    e1Cy16 = e1.cy;
+                                    e1Cy16 = e2.cy;
                                     var e1Yr8: Float;
-                                    e1Yr8 = e1.yr;
+                                    e1Yr8 = e2.yr;
                                     var value83: Float;
-                                    value83 = (e1Cy16 + e1.yr) * 24.0;
+                                    value83 = (e1Cy16 + e2.yr) * 24.0;
                                     var e1Hei12: Float;
-                                    e1Hei12 = e1.hei;
+                                    e1Hei12 = e2.hei;
                                     var value84: Float;
-                                    value84 = value83 - e1.hei * 0.5;
+                                    value84 = value83 - e2.hei * 0.5;
                                     var e1Hei13: Float;
-                                    e1Hei13 = e1.hei;
+                                    e1Hei13 = e2.hei;
                                     var value85: Float;
-                                    value85 = value84 - e1.hei * 0.5;
+                                    value85 = value84 - e2.hei * 0.5;
                                     var widPx14: Float;
                                     widPx14 = randomClawSkillBArea2.widPx;
                                     flag6 = value80 >= value85 - randomClawSkillBArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1815,21 +1815,21 @@ class S_Cat extends en.pet.PetMob {
                                         }
                                     }
                                     var e1Cy17: Int;
-                                    e1Cy17 = e1.cy;
+                                    e1Cy17 = e2.cy;
                                     var e1Cy18: Float;
-                                    e1Cy18 = e1.cy;
+                                    e1Cy18 = e2.cy;
                                     var e1Yr9: Float;
-                                    e1Yr9 = e1.yr;
+                                    e1Yr9 = e2.yr;
                                     var value89: Float;
-                                    value89 = (e1Cy18 + e1.yr) * 24.0;
+                                    value89 = (e1Cy18 + e2.yr) * 24.0;
                                     var e1Hei14: Float;
-                                    e1Hei14 = e1.hei;
+                                    e1Hei14 = e2.hei;
                                     var value90: Float;
-                                    value90 = value89 - e1.hei * 0.5;
+                                    value90 = value89 - e2.hei * 0.5;
                                     var e1Hei15: Float;
-                                    e1Hei15 = e1.hei;
+                                    e1Hei15 = e2.hei;
                                     var value91: Float;
-                                    value91 = value90 + e1.hei * 0.5;
+                                    value91 = value90 + e2.hei * 0.5;
                                     var widPx15: Float;
                                     widPx15 = randomClawSkillBArea2.widPx;
                                     flag9 = value86 < value91 + randomClawSkillBArea2.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -1856,17 +1856,17 @@ class S_Cat extends en.pet.PetMob {
                                     value92 = value93 + randomClawSkillBArea2.x * randomClawSkillBArea2.relativeTo.dir;
                                 }
                                 var e1Cx19: Int;
-                                e1Cx19 = e1.cx;
+                                e1Cx19 = e2.cx;
                                 var e1Cx20: Float;
-                                e1Cx20 = e1.cx;
+                                e1Cx20 = e2.cx;
                                 var e1Xr10: Float;
-                                e1Xr10 = e1.xr;
+                                e1Xr10 = e2.xr;
                                 var value94: Float;
-                                value94 = (e1Cx20 + e1.xr) * 24.0;
+                                value94 = (e1Cx20 + e2.xr) * 24.0;
                                 var e1Radius13: Float;
-                                e1Radius13 = e1.radius;
+                                e1Radius13 = e2.radius;
                                 var value95: Float;
-                                value95 = value94 - e1.radius;
+                                value95 = value94 - e2.radius;
                                 var widPx16: Float;
                                 widPx16 = randomClawSkillBArea2.widPx;
                                 var flag11: Bool;
@@ -1890,17 +1890,17 @@ class S_Cat extends en.pet.PetMob {
                                         value96 = value97 + randomClawSkillBArea2.x * randomClawSkillBArea2.relativeTo.dir;
                                     }
                                     var e1Cx21: Int;
-                                    e1Cx21 = e1.cx;
+                                    e1Cx21 = e2.cx;
                                     var e1Cx22: Float;
-                                    e1Cx22 = e1.cx;
+                                    e1Cx22 = e2.cx;
                                     var e1Xr11: Float;
-                                    e1Xr11 = e1.xr;
+                                    e1Xr11 = e2.xr;
                                     var value98: Float;
-                                    value98 = (e1Cx22 + e1.xr) * 24.0;
+                                    value98 = (e1Cx22 + e2.xr) * 24.0;
                                     var e1Radius14: Float;
-                                    e1Radius14 = e1.radius;
+                                    e1Radius14 = e2.radius;
                                     var value99: Float;
-                                    value99 = value98 + e1.radius;
+                                    value99 = value98 + e2.radius;
                                     var widPx17: Float;
                                     widPx17 = randomClawSkillBArea2.widPx;
                                     flag11 = value96 < value99 + randomClawSkillBArea2.widPx * 0.5;
@@ -1946,21 +1946,21 @@ class S_Cat extends en.pet.PetMob {
                                         }
                                     }
                                     var e1Cy19: Int;
-                                    e1Cy19 = e1.cy;
+                                    e1Cy19 = e2.cy;
                                     var e1Cy20: Float;
-                                    e1Cy20 = e1.cy;
+                                    e1Cy20 = e2.cy;
                                     var e1Yr10: Float;
-                                    e1Yr10 = e1.yr;
+                                    e1Yr10 = e2.yr;
                                     var value103: Float;
-                                    value103 = (e1Cy20 + e1.yr) * 24.0;
+                                    value103 = (e1Cy20 + e2.yr) * 24.0;
                                     var e1Hei16: Float;
-                                    e1Hei16 = e1.hei;
+                                    e1Hei16 = e2.hei;
                                     var value104: Float;
-                                    value104 = value103 - e1.hei * 0.5;
+                                    value104 = value103 - e2.hei * 0.5;
                                     var e1Hei17: Float;
-                                    e1Hei17 = e1.hei;
+                                    e1Hei17 = e2.hei;
                                     var value105: Float;
-                                    value105 = value104 - e1.hei * 0.5;
+                                    value105 = value104 - e2.hei * 0.5;
                                     var heiPx6: Float;
                                     heiPx6 = randomClawSkillBArea2.heiPx;
                                     flag12 = value100 >= value105 - randomClawSkillBArea2.heiPx * 0.5;
@@ -2005,21 +2005,21 @@ class S_Cat extends en.pet.PetMob {
                                         }
                                     }
                                     var e1Cy21: Int;
-                                    e1Cy21 = e1.cy;
+                                    e1Cy21 = e2.cy;
                                     var e1Cy22: Float;
-                                    e1Cy22 = e1.cy;
+                                    e1Cy22 = e2.cy;
                                     var e1Yr11: Float;
-                                    e1Yr11 = e1.yr;
+                                    e1Yr11 = e2.yr;
                                     var value109: Float;
-                                    value109 = (e1Cy22 + e1.yr) * 24.0;
+                                    value109 = (e1Cy22 + e2.yr) * 24.0;
                                     var e1Hei18: Float;
-                                    e1Hei18 = e1.hei;
+                                    e1Hei18 = e2.hei;
                                     var value110: Float;
-                                    value110 = value109 - e1.hei * 0.5;
+                                    value110 = value109 - e2.hei * 0.5;
                                     var e1Hei19: Float;
-                                    e1Hei19 = e1.hei;
+                                    e1Hei19 = e2.hei;
                                     var value111: Float;
-                                    value111 = value110 + e1.hei * 0.5;
+                                    value111 = value110 + e2.hei * 0.5;
                                     var heiPx7: Float;
                                     heiPx7 = randomClawSkillBArea2.heiPx;
                                     flag9 = value106 < value111 + randomClawSkillBArea2.heiPx * 0.5;
@@ -2084,40 +2084,40 @@ class S_Cat extends en.pet.PetMob {
                                     }
                                 }
                                 var e1Cx23: Int;
-                                e1Cx23 = e1.cx;
+                                e1Cx23 = e2.cx;
                                 var e1Cx24: Float;
-                                e1Cx24 = e1.cx;
+                                e1Cx24 = e2.cx;
                                 var e1Xr12: Float;
-                                e1Xr12 = e1.xr;
+                                e1Xr12 = e2.xr;
                                 var value117: Float;
-                                value117 = (e1Cx24 + e1.xr) * 24.0;
+                                value117 = (e1Cx24 + e2.xr) * 24.0;
                                 var e1Cy23: Int;
-                                e1Cy23 = e1.cy;
+                                e1Cy23 = e2.cy;
                                 var e1Cy24: Float;
-                                e1Cy24 = e1.cy;
+                                e1Cy24 = e2.cy;
                                 var e1Yr12: Float;
-                                e1Yr12 = e1.yr;
+                                e1Yr12 = e2.yr;
                                 var value118: Float;
-                                value118 = (e1Cy24 + e1.yr) * 24.0;
+                                value118 = (e1Cy24 + e2.yr) * 24.0;
                                 var e1Hei20: Float;
-                                e1Hei20 = e1.hei;
+                                e1Hei20 = e2.hei;
                                 var value119: Float;
-                                value119 = value118 - e1.hei * 0.5;
+                                value119 = value118 - e2.hei * 0.5;
                                 var widPx18: Float;
                                 widPx18 = randomClawSkillBArea2.widPx;
                                 var value120: Float;
                                 value120 = randomClawSkillBArea2.widPx / 24.0 * 24.0 * 0.5;
                                 var e1Radius15: Float;
-                                e1Radius15 = e1.radius;
+                                e1Radius15 = e2.radius;
                                 var value121: Float;
-                                value121 = value120 + e1.radius;
+                                value121 = value120 + e2.radius;
                                 var widPx19: Float;
                                 widPx19 = randomClawSkillBArea2.widPx;
                                 var value122: Float;
                                 value122 = randomClawSkillBArea2.widPx / 24.0;
                                 var e1Radius16: Float;
-                                e1Radius16 = e1.radius;
-                                flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (value122 * 24.0 * 0.5 + e1.radius);
+                                e1Radius16 = e2.radius;
+                                flag9 = (value112 - value117) * (value112 - value117) + (value114 - value119) * (value114 - value119) <= value121 * (value122 * 24.0 * 0.5 + e2.radius);
                             } else {
                                 var value123: Float;
                                 if (randomClawSkillBArea2.relativeTo == null) {
@@ -2138,21 +2138,21 @@ class S_Cat extends en.pet.PetMob {
                                     value123 = value124 * 24.0 + randomClawSkillBArea2.x * randomClawSkillBArea2.relativeTo.dir;
                                 }
                                 var e1Cx25: Int;
-                                e1Cx25 = e1.cx;
+                                e1Cx25 = e2.cx;
                                 var e1Cx26: Float;
-                                e1Cx26 = e1.cx;
+                                e1Cx26 = e2.cx;
                                 var e1Xr13: Float;
-                                e1Xr13 = e1.xr;
+                                e1Xr13 = e2.xr;
                                 var value125: Float;
-                                value125 = (e1Cx26 + e1.xr) * 24.0;
+                                value125 = (e1Cx26 + e2.xr) * 24.0;
                                 var widPx20: Float;
                                 widPx20 = randomClawSkillBArea2.widPx;
                                 var value126: Float;
                                 value126 = value123 - randomClawSkillBArea2.widPx * 0.5;
                                 var e1Radius17: Float;
-                                e1Radius17 = e1.radius;
+                                e1Radius17 = e2.radius;
                                 var flag13: Bool;
-                                if (value125 >= value126 - e1.radius * 0.75) {
+                                if (value125 >= value126 - e2.radius * 0.75) {
                                     var value127: Float;
                                     if (randomClawSkillBArea2.relativeTo == null) {
                                         value127 = randomClawSkillBArea2.x;
@@ -2172,20 +2172,20 @@ class S_Cat extends en.pet.PetMob {
                                         value127 = value128 * 24.0 + randomClawSkillBArea2.x * randomClawSkillBArea2.relativeTo.dir;
                                     }
                                     var e1Cx27: Int;
-                                    e1Cx27 = e1.cx;
+                                    e1Cx27 = e2.cx;
                                     var e1Cx28: Float;
-                                    e1Cx28 = e1.cx;
+                                    e1Cx28 = e2.cx;
                                     var e1Xr14: Float;
-                                    e1Xr14 = e1.xr;
+                                    e1Xr14 = e2.xr;
                                     var value129: Float;
-                                    value129 = e1Cx28 + e1.xr;
+                                    value129 = e1Cx28 + e2.xr;
                                     var widPx21: Float;
                                     widPx21 = randomClawSkillBArea2.widPx;
                                     var value130: Float;
                                     value130 = value127 + randomClawSkillBArea2.widPx * 0.5;
                                     var e1Radius18: Float;
-                                    e1Radius18 = e1.radius;
-                                    flag13 = value129 * 24.0 < value130 + e1.radius * 0.75;
+                                    e1Radius18 = e2.radius;
+                                    flag13 = value129 * 24.0 < value130 + e2.radius * 0.75;
                                 } else {
                                     flag13 = false;
                                 }
@@ -2228,24 +2228,24 @@ class S_Cat extends en.pet.PetMob {
                                         }
                                     }
                                     var e1Cy25: Int;
-                                    e1Cy25 = e1.cy;
+                                    e1Cy25 = e2.cy;
                                     var e1Cy26: Float;
-                                    e1Cy26 = e1.cy;
+                                    e1Cy26 = e2.cy;
                                     var e1Yr13: Float;
-                                    e1Yr13 = e1.yr;
+                                    e1Yr13 = e2.yr;
                                     var value134: Float;
-                                    value134 = (e1Cy26 + e1.yr) * 24.0;
+                                    value134 = (e1Cy26 + e2.yr) * 24.0;
                                     var e1Hei21: Float;
-                                    e1Hei21 = e1.hei;
+                                    e1Hei21 = e2.hei;
                                     var value135: Float;
-                                    value135 = value134 - e1.hei * 0.5;
+                                    value135 = value134 - e2.hei * 0.5;
                                     var heiPx8: Float;
                                     heiPx8 = randomClawSkillBArea2.heiPx;
                                     var value136: Float;
                                     value136 = value131 - randomClawSkillBArea2.heiPx * 0.5;
                                     var e1Radius19: Float;
-                                    e1Radius19 = e1.radius;
-                                    flag14 = value135 >= value136 - e1.radius * 0.75;
+                                    e1Radius19 = e2.radius;
+                                    flag14 = value135 >= value136 - e2.radius * 0.75;
                                 } else {
                                     flag14 = false;
                                 }
@@ -2287,24 +2287,24 @@ class S_Cat extends en.pet.PetMob {
                                         }
                                     }
                                     var e1Cy27: Int;
-                                    e1Cy27 = e1.cy;
+                                    e1Cy27 = e2.cy;
                                     var e1Cy28: Float;
-                                    e1Cy28 = e1.cy;
+                                    e1Cy28 = e2.cy;
                                     var e1Yr14: Float;
-                                    e1Yr14 = e1.yr;
+                                    e1Yr14 = e2.yr;
                                     var value140: Float;
-                                    value140 = (e1Cy28 + e1.yr) * 24.0;
+                                    value140 = (e1Cy28 + e2.yr) * 24.0;
                                     var e1Hei22: Float;
-                                    e1Hei22 = e1.hei;
+                                    e1Hei22 = e2.hei;
                                     var value141: Float;
-                                    value141 = value140 - e1.hei * 0.5;
+                                    value141 = value140 - e2.hei * 0.5;
                                     var heiPx9: Float;
                                     heiPx9 = randomClawSkillBArea2.heiPx;
                                     var value142: Float;
                                     value142 = value137 + randomClawSkillBArea2.heiPx * 0.5;
                                     var e1Radius20: Float;
-                                    e1Radius20 = e1.radius;
-                                    flag9 = value141 < value142 + e1.radius * 0.75;
+                                    e1Radius20 = e2.radius;
+                                    flag9 = value141 < value142 + e2.radius * 0.75;
                                 } else {
                                     flag9 = false;
                                 }
@@ -2318,14 +2318,14 @@ class S_Cat extends en.pet.PetMob {
                 }
                 if (flag9 && this.cd.fastCheck.exists(1207959552)) {
                     var is3: Bool;
-                    is3 = Std.is(e1, en.Mob);
+                    is3 = Std.is(e2, en.Mob);
                     if (is3) {
-                        this.aTarget = e1;
+                        this.aTarget = e2;
                     }
                     var randomClawSkillBArea3: tool.Area;
                     randomClawSkillBArea3 = this.randomClawSkillBArea;
                     var canHit3: Bool;
-                    canHit3 = this.canHit(e1, this.randomClawSkillBArea);
+                    canHit3 = this.canHit(e2, this.randomClawSkillBArea);
                     if (!canHit3) {
                         break;
                     }
@@ -2610,18 +2610,18 @@ class S_Cat extends en.pet.PetMob {
             target = team.opponentsIterator.reset(team);
         }
         while (target.hasNext()) {
-            var target1: Entity = target.next();
-            if (target1._targetable) {
+            var target: Entity = target.next();
+            if (target._targetable) {
                 var furySkillArea: tool.Area = this.furySkillArea;
-                hits = furySkillArea.hits(target1);
+                hits = furySkillArea.hits(target);
                 flag = !hits;
             } else {
                 flag = true;
             }
-            if (!flag && !target1.cd.fastCheck.exists(1214251008)) {
-                var target1Cd: tool.Cooldown = target1.cd;
-                target1Cd._setF(1214251008, cast(this.furySkillInf.props.tick, Float) * target1.cd.baseFps, false);
-                attackData.setTag(2, Std.is(target1, en.Mob));
+            if (!flag && !target.cd.fastCheck.exists(1214251008)) {
+                var target1Cd: tool.Cooldown = target.cd;
+                target1Cd._setF(1214251008, cast(this.furySkillInf.props.tick, Float) * target.cd.baseFps, false);
+                attackData.setTag(2, Std.is(target, en.Mob));
                 var attackDataCritMul: Float = attackData.critMul;
                 var item3: tool.InventItem = this.item;
                 if (item3._itemData == null) {
@@ -2658,10 +2658,10 @@ class S_Cat extends en.pet.PetMob {
                     item3._itemData = dataItem.byId.get(substr);
                 }
                 attackData.critMul = attackDataCritMul * cast(item3._itemData.props.limit, Float);
-                tool.atk.AttackUtils.hit(attackData, target1);
+                tool.atk.AttackUtils.hit(attackData, target);
                 if (attackData.isSuccess()) {
-                    dir = (target1 == null ? this.dir : ((this.cx + this.xr) * 24.0 > (target1.cx + target1.xr) * 24.0 ? -1 : 1));
-                    target1.bump(dir * cast(this.furySkillInf.props.bump, Float), -0.1, null);
+                    dir = (target == null ? this.dir : ((this.cx + this.xr) * 24.0 > (target.cx + target.xr) * 24.0 ? -1 : 1));
+                    target.bump(dir * cast(this.furySkillInf.props.bump, Float), -0.1, null);
                 }
             }
         }

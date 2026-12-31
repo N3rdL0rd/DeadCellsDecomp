@@ -210,32 +210,32 @@ class Docks extends BiomeDisp {
         var x4: Null<Float> = null;
         var y6: Null<Float> = null;
         var tickS2: Null<Float> = null;
-        var e1: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterHalo", 60);
+        var e2: libs.heaps.HParticle.Emitter = new libs.heaps.HParticle.Emitter("waterHalo", 60);
         if (x4 != null) {
-            e1.x = cast(x4, Float);
+            e2.x = cast(x4, Float);
         }
         if (y6 != null) {
-            e1.y = cast(y6, Float);
+            e2.y = cast(y6, Float);
         }
         if (tickS2 != null) {
-            e1.tickS = cast(tickS2, Float);
+            e2.tickS = cast(tickS2, Float);
         }
-        e1.padding = 100;
-        levelFx2.emitters.push(e1);
-        e1.activeCond = () -> {
+        e2.padding = 100;
+        levelFx2.emitters.push(e2);
+        e2.activeCond = () -> {
         var viewport: Viewport = levelFx2.viewport;
-        var x2: Float = e1.x;
-        var y2: Float = e1.y;
-        var padding: Int = e1.padding;
+        var x2: Float = e2.x;
+        var y2: Float = e2.y;
+        var padding: Int = e2.padding;
         if (!(viewport.x + (viewport.wid >> 1) + padding < x2)) {
             var value: Float = viewport.x - (viewport.wid >> 1) - padding;
-            var wid2: Float = e1.wid;
+            var wid2: Float = e2.wid;
             if (!(x2 + wid2 < value)) {
                 if (!(viewport.y + (viewport.hei >> 1) + padding < y2)) {
                     var wid: Float;
                     wid = viewport.y - (viewport.hei >> 1) - padding;
                     var hei2: Float;
-                    hei2 = e1.hei;
+                    hei2 = e2.hei;
                     if (!(y2 + hei2 < wid)) {
                         return true;
                     }
@@ -248,28 +248,28 @@ class Docks extends BiomeDisp {
         var lmapBounds4: h2d.col.Bounds = this.lmap.bounds;
         var wid: Null<Float> = lmapBounds4.xMax - lmapBounds4.xMin;
         var hei4: Null<Float> = this.frontY - this.horizonY;
-        e1.x = 0.0;
-        e1.y = this.horizonY;
+        e2.x = 0.0;
+        e2.y = this.horizonY;
         if (wid != null) {
-            e1.wid = cast(wid, Float);
+            e2.wid = cast(wid, Float);
         }
         if (hei4 != null) {
-            e1.hei = cast(hei4, Float);
+            e2.hei = cast(hei4, Float);
         }
         if (hei4 == null && wid != null) {
-            e1.hei = cast(wid, Float);
+            e2.hei = cast(wid, Float);
         }
-        e1.tickS = 0.25;
-        e1.onUpdate = () -> {
+        e2.tickS = 0.25;
+        e2.onUpdate = () -> {
         var levelViewport: Viewport = _capturedThis.level.viewport;
         var value4: Float = levelViewport.realX - levelViewport.wid * 0.5 - 100.0;
         var levelViewport2: Viewport = _capturedThis.level.viewport;
         var levelFx: Float = levelViewport2.realX + levelViewport2.wid * 0.5 + 100.0;
         var x: Float = value4 + Math.random() * (levelFx - value4);
-        var y2: Float = e1.y;
-        var emitter: Float = e1.y + e1.hei;
+        var y2: Float = e2.y;
+        var emitter: Float = e2.y + e2.hei;
         var y: Float = y2 + Math.random() * (emitter - 1.0 - y2);
-        var z: Float = (y - e1.y) / e1.hei;
+        var z: Float = (y - e2.y) / e2.hei;
         _capturedThis.level.fx.waterHalo(_capturedThis.sbWaterFx, x, y, z, null);
     };
     }
@@ -279,8 +279,8 @@ class Docks extends BiomeDisp {
         var m: Marker = null;
         var mcx: Int;
         var mcy: Int;
-        for (m_it in r.getMarkersOfType("CustomDeco")) {
-            m = m_it;
+        for (m2 in r.getMarkersOfType("CustomDeco")) {
+            m = m2;
             mcx = r.x + m.cx;
             mcy = r.y + m.cy;
             var mCustomId: String;
@@ -536,12 +536,12 @@ class Docks extends BiomeDisp {
         if (atlas.pages.length > 1) {
             throw "Cannot access tile when there is multiple pages";
         }
-        var p1: ParallaxBatch = super.createParallaxBatch(atlas.pages[0], Const.DP_BACKGROUND);
-        super.applyLayerConf(p1, "BackgroundFar");
-        p1.blendMode = h2d.BlendMode.None;
-        (cast p1.addShader(new Reflected(this.level.scroller.reflectFarY)) : Reflected);
-        (cast p1.addShader(new LScatContrib(0.25)) : LScatContrib);
-        var l: ParallaxLayer = p1.createLayer(1, 0.05, 1.0);
+        var p2: ParallaxBatch = super.createParallaxBatch(atlas.pages[0], Const.DP_BACKGROUND);
+        super.applyLayerConf(p2, "BackgroundFar");
+        p2.blendMode = h2d.BlendMode.None;
+        (cast p2.addShader(new Reflected(this.level.scroller.reflectFarY)) : Reflected);
+        (cast p2.addShader(new LScatContrib(0.25)) : LScatContrib);
+        var l: ParallaxLayer = p2.createLayer(1, 0.05, 1.0);
         var tiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (i in 0...({
             var rtFrame: Int = 0;
@@ -556,11 +556,11 @@ class Docks extends BiomeDisp {
         this.addWater();
         var bg: Background = new Background(null);
         this.level.scroller.addChildAt(bg, Const.DP_BACKGROUND);
-        p1 = super.createParallaxBatch(t, Const.DP_BACKGROUND);
-        bg.addChild(p1);
-        (cast p1.addShader(new Reflected(this.level.scroller.reflectFarY)) : Reflected);
-        p1.blendMode = h2d.BlendMode.None;
-        super.applyLayerConf(p1, "BackgroundFar");
+        p2 = super.createParallaxBatch(t, Const.DP_BACKGROUND);
+        bg.addChild(p2);
+        (cast p2.addShader(new Reflected(this.level.scroller.reflectFarY)) : Reflected);
+        p2.blendMode = h2d.BlendMode.None;
+        super.applyLayerConf(p2, "BackgroundFar");
         var e: ParallaxElement;
         {
             var x: Array<Float> = [0.5, 0.35, 0.65];
@@ -568,7 +568,7 @@ class Docks extends BiomeDisp {
             var y: Array<Int> = [1, 2, 3];
             var n: Int = 3;
             for (f in 0...n) {
-                l = p1.createLayer(1, scrollX[f], 1.0);
+                l = p2.createLayer(1, scrollX[f], 1.0);
                 e = l.alloc(atlas.getTile("boat", f, 0.45, 1.0, null));
                 e.setPosition(vpX + vpW * x[f], this.horizonY + y[f]);
                 var boats = this.boats;
@@ -582,7 +582,7 @@ class Docks extends BiomeDisp {
                 boats.push({e: e, s: rtS, r: 0.004 + ((Std.int(rtB) & 1073741823) : Int) % 10007 / 10007.0 * 0.002});
             }
         }
-        l = p1.createLayer(1, 0.8, 1.0);
+        l = p2.createLayer(1, 0.8, 1.0);
         e = l.alloc(atlas.getTile("arc", 0, cast 0, 1.0, null));
         e.setPosition(vpX + 192, this.horizonY + 4.0);
         p = super.createParallax(Const.DP_BACKGROUND, 0.9, 1.0);
@@ -593,24 +593,24 @@ class Docks extends BiomeDisp {
         p.y = this.horizonY - 144.0;
         bg = new Background(null);
         this.level.scroller.addChildAt(bg, Const.DP_BACKGROUND);
-        p1 = super.createParallaxBatch(t, Const.DP_BACKGROUND);
-        bg.addChild(p1);
-        (cast p1.addShader(new Reflected(this.level.scroller.reflectFarY)) : Reflected);
-        p1.blendMode = h2d.BlendMode.None;
-        super.applyLayerConf(p1, "BackgroundFar");
-        l = p1.createLayer(1, 0.9, 1.0);
-        var y1: Float = this.horizonY + 10.0;
-        var x1: Int = 120;
+        p2 = super.createParallaxBatch(t, Const.DP_BACKGROUND);
+        bg.addChild(p2);
+        (cast p2.addShader(new Reflected(this.level.scroller.reflectFarY)) : Reflected);
+        p2.blendMode = h2d.BlendMode.None;
+        super.applyLayerConf(p2, "BackgroundFar");
+        l = p2.createLayer(1, 0.9, 1.0);
+        var y: Float = this.horizonY + 10.0;
+        var x: Int = 120;
         e = l.alloc(atlas.getTile("castleTile", 0, cast 0, 1.0, null));
-        e.setPosition(vpX - 24, y1);
-        e.scaleX = x1 / e.t.width;
+        e.setPosition(vpX - 24, y);
+        e.scaleX = x / e.t.width;
         e = l.alloc(atlas.getTile("castle", 0, cast 0, 1.0, null));
-        e.setPosition(vpX - 24 + x1, y1);
+        e.setPosition(vpX - 24 + x, y);
         e = l.alloc(atlas.getTile("castleTile", 0, cast 0, 1.0, null));
-        e.setPosition(vpX - 24, y1 - 288.0);
-        e.scaleX = x1 / e.t.width;
+        e.setPosition(vpX - 24, y - 288.0);
+        e.scaleX = x / e.t.width;
         e = l.alloc(atlas.getTile("castle", 0, cast 0, 1.0, null));
-        e.setPosition(vpX - 24 + x1, y1 - 288.0);
+        e.setPosition(vpX - 24 + x, y - 288.0);
     }
 
     public function addWaterShore(x: Float, y: Float, wid: Float, scrollX: Float): ParallaxEmitter {
@@ -720,15 +720,15 @@ class Docks extends BiomeDisp {
             var bmpTile2: h2d.Tile = bmp.tile;
             this.addWaterShore(value4, p.y, bmp.tile.width, p.scrollX);
         }
-        var y1: Float = this.horizonY + 72.0;
+        var y: Float = this.horizonY + 72.0;
         p = super.createParallax(Const.DP_FOREGROUND, 1.24, cast 1);
         p.x = b[1];
-        p.y = y1 + 3.0;
-        var bmp1: h2d.Bitmap = new h2d.Bitmap(this.level.slib.getTile("frontBoat", 0, 0.5, 1.0, null), p);
-        bmp1.blendMode = h2d.BlendMode.None;
-        super.applyLayerConf(bmp1, "MainFrontWalls");
-        var reflected2: Reflected = new Reflected(y1);
-        (cast bmp1.addShader(reflected2) : Reflected);
-        this.addWaterShore(p.x - bmp1.tile.width * 0.5, p.y, bmp1.tile.width, p.scrollX);
+        p.y = y + 3.0;
+        var bmp: h2d.Bitmap = new h2d.Bitmap(this.level.slib.getTile("frontBoat", 0, 0.5, 1.0, null), p);
+        bmp.blendMode = h2d.BlendMode.None;
+        super.applyLayerConf(bmp, "MainFrontWalls");
+        var reflected2: Reflected = new Reflected(y);
+        (cast bmp.addShader(reflected2) : Reflected);
+        this.addWaterShore(p.x - bmp.tile.width * 0.5, p.y, bmp.tile.width, p.scrollX);
     }
 }

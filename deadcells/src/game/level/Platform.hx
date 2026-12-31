@@ -32,15 +32,15 @@ class Platform {
         this.heights = heights;
         var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(this.left, this.left + this.wid - 1 + 1);
         while (x.hasNext()) {
-            var x1: Int = x.next();
-            var h: Int = this.walkY - this.lMap.getCeilY(x1, this.walkY, false, false) + 1;
+            var x: Int = x.next();
+            var h: Int = this.walkY - this.lMap.getCeilY(x, this.walkY, false, false) + 1;
             var minHeight: Int = this.minHeight;
             var minHeight3: Int = (h < minHeight ? h : minHeight);
             this.minHeight = minHeight3;
             var maxHeight: Int = this.maxHeight;
             var maxHeight3: Int = (maxHeight < h ? h : maxHeight);
             this.maxHeight = maxHeight3;
-            this.heights[x1 - left] = h;
+            this.heights[x - left] = h;
         }
     }
 
@@ -48,8 +48,8 @@ class Platform {
         var all: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(this.left, this.left + this.wid - 1 + 1);
         while (x.hasNext()) {
-            var x1: Int = x.next();
-            all.push(new tool.CPoint(x1, this.walkY));
+            var x: Int = x.next();
+            all.push(new tool.CPoint(x, this.walkY));
         }
         return all;
     }
@@ -58,12 +58,12 @@ class Platform {
         var all: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
         var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(this.left, this.left + this.wid - 1 + 1);
         while (x.hasNext()) {
-            var x1: Int;
-            x1 = x.next();
-            if (this.occupations != null && this.occupations.exists(x1 - this.left)) {
+            var x2: Int;
+            x2 = x.next();
+            if (this.occupations != null && this.occupations.exists(x2 - this.left)) {
                 continue;
             }
-            all.push(new tool.CPoint(x1, this.walkY));
+            all.push(new tool.CPoint(x2, this.walkY));
         }
         return all;
     }

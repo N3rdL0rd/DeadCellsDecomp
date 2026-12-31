@@ -634,7 +634,7 @@ class CursedChest extends en.Interactive {
         var cKind: tool.InventItemKind;
         var enumParam: String;
         var e: en.loot.GenericCell;
-        var e1: en.inter.ItemDrop;
+        var e2: en.inter.ItemDrop;
         var value: Float;
         var value2: Null<Float>;
         var n2: Int;
@@ -683,10 +683,10 @@ class CursedChest extends en.Interactive {
                         e.dx = Math.random() * 0.5 * (Std.random(2) * 2 - 1);
                         e.dy = -(0.3 + Math.random() * 0.3);
                     } else {
-                        e1 = new en.inter.ItemDrop(this._level, this.cx, this.cy - 1, c, this.popIdx == 0, false);
-                        e1.init();
-                        e1.setPosPixel((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0 - 30.0);
-                        e1.dy = -0.15;
+                        e2 = new en.inter.ItemDrop(this._level, this.cx, this.cy - 1, c, this.popIdx == 0, false);
+                        e2.init();
+                        e2.setPosPixel((this.cx + this.xr) * 24.0 - 10.0, (this.cy + this.yr) * 24.0 - 30.0);
+                        e2.dy = -0.15;
                         value = (this.popIdx == 0 ? 1.0 : 0.1);
                         if (this.popIdx == 0) {
                             value2 = cast 0;
@@ -695,9 +695,9 @@ class CursedChest extends en.Interactive {
                             value3 = this.popIdx * (0.02 + Math.random() * 0.030000000000000002);
                             value2 = n2 * (0.35 + value3);
                         }
-                        e1.floatForS(value, value2, -(0.07 + Math.random() * 0.04999999999999999));
-                        e1.hitDistort = 1.0;
-                        e1.onDropAsLoot();
+                        e2.floatForS(value, value2, -(0.07 + Math.random() * 0.04999999999999999));
+                        e2.hitDistort = 1.0;
+                        e2.onDropAsLoot();
                         this.popIdx++;
                     }
                 }

@@ -1179,18 +1179,18 @@ class SeismicStomp extends Power {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this.owner) && e1.cy >= scy - 1 && scy >= e1.cy) {
-                var value2: Float = (e1.cx + e1.xr) * 24.0 - scx * 24.0;
+            var e2: Entity;
+            e2 = e.next();
+            if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this.owner) && e2.cy >= scy - 1 && scy >= e2.cy) {
+                var value2: Float = (e2.cx + e2.xr) * 24.0 - scx * 24.0;
                 var flag: Bool;
                 if ((value2 < 0.0 ? -value2 : value2) <= 48.0) {
                     var e1Cd: tool.Cooldown;
-                    e1Cd = e1.cd;
+                    e1Cd = e2.cd;
                     var n: Int;
                     n = 1386217472 | (this.item.permanentId & 2097151);
                     var value3: Float;
-                    value3 = cast(inf.props.effectCD, Float) * e1.cd.baseFps;
+                    value3 = cast(inf.props.effectCD, Float) * e2.cd.baseFps;
                     var flag2: Bool;
                     if (e1Cd.fastCheck.exists(n)) {
                         flag2 = true;
@@ -1209,12 +1209,12 @@ class SeismicStomp extends Power {
                     a.addTag(7);
                     a.addTag(9);
                     a.addTag(14);
-                    tool.atk.AttackUtils.hit(a, e1);
+                    tool.atk.AttackUtils.hit(a, e2);
                     if (a.isSuccess()) {
                         var owner3: Entity;
                         owner3 = this.owner;
-                        var dir2: Int = (e1 == null ? owner3.dir : ((e1.cx + e1.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
-                        e1.bump(dir2 * cast(inf.props.bump, Float), 0.3, null);
+                        var dir2: Int = (e2 == null ? owner3.dir : ((e2.cx + e2.xr) * 24.0 < (owner3.cx + owner3.xr) * 24.0 ? -1 : 1));
+                        e2.bump(dir2 * cast(inf.props.bump, Float), 0.3, null);
                     }
                 }
             }

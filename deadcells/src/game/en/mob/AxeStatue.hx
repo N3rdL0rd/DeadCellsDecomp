@@ -263,50 +263,50 @@ class AxeStatue extends en.Mob {
         this._level.viewport.shakeS(0.0, 1.0, 0.5);
         return;
     };
-        stomp.dynOnTouchEntity = (this_) -> {
+        stomp.dynOnTouchEntity = (e) -> {
         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
         a.addTag(7);
-        tool.atk.AttackUtils.hit(a, this_);
+        tool.atk.AttackUtils.hit(a, e);
         if (a.isSuccess()) {
-            this_.bump((this_ == null ? this.dir : ((this.cx + this.xr) * 24.0 > (this_.cx + this_.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float), 0.1, null);
-            this_.setAffectS(8, cast(inf.props.duration, Float));
+            e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float), 0.1, null);
+            e.setAffectS(8, cast(inf.props.duration, Float));
         }
         return;
     };
         stomp.applyOnTouchOtherMobsMethod = true;
-        stomp.dynOnTouchOtherMobs = (this_) -> {
+        stomp.dynOnTouchOtherMobs = (e) -> {
         var n: Int;
         var value: Float;
-        var mob: en.mob.AxeStatue = Std.downcast(this_, en.mob.AxeStatue);
+        var mob: en.mob.AxeStatue = Std.downcast(e, en.mob.AxeStatue);
         if (mob == null) {
-            this_.bump((this_ == null ? this.dir : ((this.cx + this.xr) * 24.0 > (this_.cx + this_.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float), 0.1, null);
+            e.bump((e == null ? this.dir : ((this.cx + this.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(inf.props.bump, Float), 0.1, null);
             var propsDuration: Float = cast(inf.props.duration, Float);
-            this_.setAffectS(8, propsDuration);
+            e.setAffectS(8, propsDuration);
         }
         return;
     };
         var slashOffset: Int = 3;
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("slash");
-        var slash: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        slash.addFrontRect(inf1.radius, cast(inf1.props.height, Float), (slashOffset : Float), inf1.props.distance, false);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("slash");
+        var slash: tool.skill.OldMobSkill = super.createOldMobSkill(inf2);
+        slash.addFrontRect(inf2.radius, cast(inf2.props.height, Float), (slashOffset : Float), inf2.props.distance, false);
         slash.dynOnChargeStart = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null);
+        var play: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+            play.stack[play.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
         play.play("loadAtkB", 99999, true);
         slash.playChargeSfx(null, null);
-        this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 24 * 2.8, (this.cy + this.yr) * 24.0 - 72.0, inf1.charge, 10862801);
+        this._level.fx.chargeStarFree((this.cx + this.xr) * 24.0 - this.dir * 24 * 2.8, (this.cy + this.yr) * 24.0 - 72.0, inf2.charge, 10862801);
         return;
     };
         slash.dynOnAttackAnim = () -> {
-        var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
+        var play: AnimManager = this.spr.get_anim().play(inf2.execAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float);
         }
         play.playCustomSequence("atkBLoadIdle", 0, 31, true);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float) * 2.0;
+            play.stack[play.stack.length - 1].speed = cast(inf2.execAnimSpd, Float) * 2.0;
         }
         return;
     };
@@ -602,11 +602,11 @@ class AxeStatue extends en.Mob {
         if (!flag || inf.cd.fastCheck.exists(1923088384 | (this.__uid & 2097151))) {
             return;
         }
-        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf1.power, null);
+        var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, inf2.power, null);
         a.addTag(22);
         tool.atk.AttackUtils.hit(a, inf);
         if (a.isSuccess()) {
-            inf.bump((inf == null ? this.dir : ((this.cx + this.xr) * 24.0 > (inf.cx + inf.xr) * 24.0 ? -1 : 1)) * cast(inf1.props.bump, Float), 0.0, null);
+            inf.bump((inf == null ? this.dir : ((this.cx + this.xr) * 24.0 > (inf.cx + inf.xr) * 24.0 ? -1 : 1)) * cast(inf2.props.bump, Float), 0.0, null);
             var infCd: tool.Cooldown = inf.cd;
             var n57: Int = 1923088384 | (this.__uid & 2097151);
             infCd._setF(n57, 0.5 * inf.cd.baseFps, false);

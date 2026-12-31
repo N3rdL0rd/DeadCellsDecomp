@@ -716,9 +716,9 @@ class MobsGen {
                                 n2 = 1;
                         }
                     }
-                    var i1: Int = 0;
-                    while (i1 < cast(n2, Int)) {
-                        i1++;
+                    var i: Int = 0;
+                    while (i < cast(n2, Int)) {
+                        i++;
                         var m2: Pkg_level_MobsGen_MobGenInfos;
                         m2 = new Pkg_level_MobsGen_MobGenInfos(companion.type, 1.0);
                         pf.mobs.push(m2);
@@ -755,8 +755,8 @@ class MobsGen {
     public function placeMobsOnPlatforms(avMobs: Array<Pkg_level_MobsGen_MobGenInfos>): Void {
         var quantitySum: Float = 0.0;
         var m: Pkg_level_MobsGen_MobGenInfos = null;
-        for (m_it in avMobs) {
-            m = m_it;
+        for (m2 in avMobs) {
+            m = m2;
             if (!(m.singleRoomRatio >= 0.0)) {
                 quantitySum += m.quantityFactor;
             }
@@ -825,22 +825,22 @@ class MobsGen {
 				extraDmg = Std.int((value2 > 0.0 ? value2 + 0.5 : (value2 < 0.0 ? value2 - 0.5 : 0.0)));
 				var value3: Float = cast(extraLife, Int) * 0.5;
 				extraLife = Std.int((value3 > 0.0 ? value3 + 0.5 : (value3 < 0.0 ? value3 - 0.5 : 0.0)));
-				var switchRoom: Room = null;
+				var r2: Room = null;
 				for (r in (cast pf.room.map.rooms : Array<Room>)) {
 					if (r.rType == "AncientTempleSwitch") {
-						switchRoom = r;
+						r2 = r;
 						break;
 					}
 				}
-				if (this.inStone && switchRoom != null) {
+				if (this.inStone && r2 != null) {
 					var maxDist: Int = 0;
 					for (r in this.rooms) {
-						var calcDistanceCond: Int = r.calcDistanceCond((var1) -> var1 == switchRoom);
+						var calcDistanceCond: Int = r.calcDistanceCond((var1) -> var1 == r2);
 						maxDist = calcDistanceCond < maxDist ? maxDist : calcDistanceCond;
 					}
-					var value4: Float = cast(extraDmg, Int) + cast(extraDmg, Int) * (pf.room.calcDistanceCond((var1) -> var1 == switchRoom) / maxDist);
+					var value4: Float = cast(extraDmg, Int) + cast(extraDmg, Int) * (pf.room.calcDistanceCond((var1) -> var1 == r2) / maxDist);
 					dmgTier += Std.int((value4 > 0.0 ? value4 + 0.5 : (value4 < 0.0 ? value4 - 0.5 : 0.0)));
-					var value5: Float = cast(extraLife, Int) + cast(extraLife, Int) * (pf.room.calcDistanceCond((var1) -> var1 == switchRoom) / maxDist);
+					var value5: Float = cast(extraLife, Int) + cast(extraLife, Int) * (pf.room.calcDistanceCond((var1) -> var1 == r2) / maxDist);
 					lifeTier += Std.int((value5 > 0.0 ? value5 + 0.5 : (value5 < 0.0 ? value5 - 0.5 : 0.0)));
 				} else {
 					var value6: Float = cast(extraDmg, Int) * (pf.room.spawnDistance / levelMaxDist);
@@ -1048,8 +1048,8 @@ class MobsGen {
             var mobsPerRooms = new haxe.ds.IntMap();
             var m: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
             var m: { var inf: Rows.MobRow; var m: Mob; var pf: Pkg_level_MobsGen_MobPlatform; };
-            for (m_it in placedMobs) {
-                m = m_it;
+            for (m2 in placedMobs) {
+                m = m2;
                 var r: Room = m.pf.lMap.getRoomAt(m.m.cx, m.m.cy);
                 if (r != null) {
                     if (mobsPerRooms.get(r.id) == null) {
@@ -1121,8 +1121,8 @@ class MobsGen {
                                     avMobs = levelMobses;
                                     var mobMap: haxe.Constraints.IMap<Dynamic, Dynamic>;
                                     mobMap = new haxe.ds.StringMap<Dynamic>();
-                                    for (m1 in avMobs) {
-                                        mobMap.set(m1.mob, true);
+                                    for (m in avMobs) {
+                                        mobMap.set(m.mob, true);
                                     }
                                     var all: Array<Rows.MobRow>;
                                     all = ([] : Array<Rows.MobRow>);
@@ -1337,23 +1337,23 @@ class MobsGen {
         if (pf.wid < m.minPfSize) {
             return false;
         }
-        var n1: Int = pf.room.countParents("Combat");
-        if (n1 < lm.minCombatsBefore) {
+        var n2: Int = pf.room.countParents("Combat");
+        if (n2 < lm.minCombatsBefore) {
             return false;
         }
-        if (lm.maxCombatsBefore >= 0 && lm.maxCombatsBefore < n1) {
+        if (lm.maxCombatsBefore >= 0 && lm.maxCombatsBefore < n2) {
             return false;
         }
         var n: Float = this.countTotal(pf.room, null);
         if (n >= cast(this.roomMaxMobs.get(pf.room), Int)) {
             return false;
         }
-        var nKind: Int = this.countKind(lm.mobId, pf.room, null);
-        if (!(lm.singleRoomRatio >= 0.0) && m.maxPerRoom > 0 && nKind >= m.maxPerRoom) {
+        var n3: Int = this.countKind(lm.mobId, pf.room, null);
+        if (!(lm.singleRoomRatio >= 0.0) && m.maxPerRoom > 0 && n3 >= m.maxPerRoom) {
             return false;
         }
-        nKind = this.countKind(lm.mobId, null, pf);
-        if (!(lm.singleRoomRatio >= 0.0) && m.maxPerPlatform > 0 && nKind >= m.maxPerPlatform) {
+        n3 = this.countKind(lm.mobId, null, pf);
+        if (!(lm.singleRoomRatio >= 0.0) && m.maxPerPlatform > 0 && n3 >= m.maxPerPlatform) {
             return false;
         }
         if (cast(this.pfMaxMobs.get(pf.left + pf.collY * 10000), Float) < (cast Data.mob.byId.get(lm.mobId) : { var active: Bool; @:optional var blueprints: Array<{ var item: String; var minDifficulty: Int; var rarity: String; }>; var canBeElite: Bool; @:optional var colorSwaps: Array<DynElem>; @:optional var dlc: String; @:optional var flesh1: Null<Int>; @:optional var flesh2: Null<Int>; var genTags: Int; @:optional var glowInnerColor: Null<Int>; @:optional var glowOuterColor: Null<Int>; var group: Int; @:optional var icon: Rows.ItemRowIcon; @:optional var id: String; var index: Int; @:optional var life: Dynamic; var maxPerPlatform: Int; var maxPerRoom: Int; @:optional var metaItems: Array<DynElem>; var minPfHeight: Int; var minPfSize: Int; @:optional var mobTags: Array<{ var tag: String; }>; @:optional var name: String; @:optional var newSkill: Array<{ var area: Array<Rows.MobRowNewSkillArea>; var autoInit: Bool; var breachResistance: Float; var charge: Float; var chargeAnim: Rows.MobRowNewSkillChargeAnim; var commonEffects: Array<Rows.MobRowNewSkillCommonEffects>; var cooldown: Float; var execAnim: Rows.MobRowNewSkillChargeAnim; var fx: Array<{ var allocMode: String; var color: Rows.MobNewSkillFxRowColor; var id: String; var playParams: { @:optional var loopDur: Null<Float>; @:optional var loopWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; var speed: Null<Float>; }; var transform: { var offset: { var x: Float; var y: Float; }; var scale: { var x: Float; var y: Float; }; }; var trigger: String; var triggerParams: { var customId: String; var minMaxRatio: { var x: Float; var y: Float; }; var startFrame: Int; }; }>; var hitFrame: Int; var id: String; var lockAiAfter: Float; var power: Dynamic; var projectile: Array<Rows.MobRowNewSkillProjectile>; var props: Rows.MobRowNewSkillProps; var sfx: Array<{ var file: String; var sfxParams: { var fadeInOutDur: { var x: Float; var y: Float; }; @:optional var holdWhileTrigger: Null<Bool>; @:optional var loopWhileHeld: Null<Bool>; @:optional var pitch: Null<Float>; @:optional var spatialized: Null<Bool>; var volume: Null<Float>; }; var sfxProps: { var alt: String; }; var trigger: String; var triggerParams: { var customId: String; var delay: Float; var minMaxRatio: { var x: Float; var y: Float; }; }; }>; var triggerFlags: Int; }>; @:optional var particles: Array<DynElem>; var pfCost: Float; @:optional var props: { @:optional var actionCost: Null<Float>; @:optional var armor: Null<Float>; @:optional var bloodGauge: Null<Float>; @:optional var bounceFrequence: Null<Float>; @:optional var bounceMagnitude: Null<Float>; @:optional var bumpResistance: Null<Float>; var cannotBeBackstabbed: Null<Bool>; @:optional var cannotBeHooked: Null<Bool>; var cannotBeNecromanced: Null<Bool>; var cannotBeShield: Null<Bool>; var cannotChangeDir: Null<Bool>; var cellLoot: Null<Int>; var cellRatioCount: Null<Float>; var chainSegmentCount: Null<Int>; var climbEndDist: Null<Int>; var color: Null<Int>; var color2: Null<Int>; var combatMusic: String; var combatMusicIntro: String; var delay: Null<Float>; var directHitBumpForce: Null<Float>; var directHitStunChance: Null<Float>; var directHitStunDuration: Null<Float>; var disableEliteSidekicks: Null<Bool>; var dmgSoftCap: Dynamic; var doNotScaleLife: Null<Bool>; var dontSpatialiseSounds: Null<Bool>; var duration: Null<Float>; var evolveThreshold: Dynamic; var fallResistance: Null<Float>; var far: Null<Float>; var fixedCD: Null<Float>; var gemDropSize: Null<Int>; var hideInStatPanel: Null<Bool>; var highlightOnKill: Null<Bool>; var idleAnimSpeed: Null<Float>; var immortalityDuration: Null<Float>; var immortalityLifeMul: Null<Float>; var insensitiveSpike: Null<Bool>; var isTrashMob: Null<Bool>; var lockAiPhase: Null<Float>; var maxSpeed: Null<Float>; var minSpeed: Null<Float>; var moveCD: Null<Float>; var movePauseMul: Null<Float>; var moveSpeedMul: Null<Float>; var near: Null<Float>; var noCollideHero: Null<Bool>; var noContactAttack: Null<Bool>; var noHitDistort: Null<Bool>; var obstruateDoors: Null<Bool>; var pickUpScale: Null<Float>; var prct: Null<Float>; var range: Null<Float>; var reducedGravityFactor: Null<Float>; var runFactor: Null<Float>; var sfxMaxDistance: Null<Float>; var speed: Null<Float>; var stunDurationAfterFall: Null<Float>; var walkAnimSpeed: Null<Float>; var yStepOffset: Null<Float>; }; var score: Int; @:optional var skill: Array<Rows.MobRowSkill>; @:optional var volteDelay: Null<Float>; @:optional var weight: Null<Float>; }).pfCost) {
@@ -1394,9 +1394,9 @@ class MobsGen {
                 if (pft == pf) {
                     continue;
                 }
-                for (m1 in pft.mobs) {
+                for (m in pft.mobs) {
                     var tooClose: Bool;
-                    if (m1.mobId == id) {
+                    if (m.mobId == id) {
                         var dx: Float = Std.int(pft.left + pft.wid * 0.5);
                         var dy: Float = pft.walkY;
                         var dx2: Float = Std.int(pf.left + pf.wid * 0.5);
@@ -1438,9 +1438,9 @@ class MobsGen {
             return pf.mobs.length;
         }
         var n: Float = 0.0;
-        for (pf2 in this.platforms) {
-            if (room == null || pf2.room == room) {
-            for (m in (cast pf2.mobs : Array<Pkg_level_MobsGen_MobGenInfos>)) {
+        for (pf in this.platforms) {
+            if (room == null || pf.room == room) {
+            for (m in (cast pf.mobs : Array<Pkg_level_MobsGen_MobGenInfos>)) {
                 n += (cast Data.mob.byId.get(m.mobId) : Rows.MobRow).pfCost;
             }
             }
@@ -1457,11 +1457,11 @@ class MobsGen {
                 }
             }
         } else {
-            for (pf2 in this.platforms) {
-                if (pf2.room != room) {
+            for (pf in this.platforms) {
+                if (pf.room != room) {
                     continue;
                 }
-                for (m in (cast pf2.mobs : Array<Pkg_level_MobsGen_MobGenInfos>)) {
+                for (m in (cast pf.mobs : Array<Pkg_level_MobsGen_MobGenInfos>)) {
                     if (m.mobId == k) {
                         n++;
                     }

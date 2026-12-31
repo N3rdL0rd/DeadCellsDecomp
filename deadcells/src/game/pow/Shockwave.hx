@@ -360,21 +360,21 @@ class Shockwave extends Power {
         var ang: Float;
         var atk: tool.atk.AttackData;
         while (e.hasNext()) {
-            var e11: Entity = e.next();
+            var e: Entity = e.next();
             var isSuccess: Bool;
-            if (e11.life > 0 && !e11.destroyed && e11.canBeHitBy(this.owner)) {
+            if (e.life > 0 && !e.destroyed && e.canBeHitBy(this.owner)) {
                 var owner5: Entity = this.owner;
                 var value5: Float;
-                if (e11 == null) {
+                if (e == null) {
                     value5 = 99999.0;
                 } else {
                     var value6: Float;
-                    if (e11 == null) {
+                    if (e == null) {
                         value6 = 99999.0;
                     } else {
                         var half = 0.020833333333333332;
-                        var dx = owner5.cx + owner5.xr - (e11.cx + e11.xr);
-                        var dy = owner5.cy + owner5.yr - half * owner5.hei - (e11.cy + e11.yr - half * e11.hei);
+                        var dx = owner5.cx + owner5.xr - (e.cx + e.xr);
+                        var dy = owner5.cy + owner5.yr - half * owner5.hei - (e.cy + e.yr - half * e.hei);
                         value6 = dx * dx + dy * dy;
                     }
                     value5 = Math.sqrt(value6);
@@ -427,8 +427,8 @@ class Shockwave extends Power {
             var tr0_var361_2: Bool;
             if (isSuccess) {
                 var map4: LevelMap = this.owner._level.map;
-                var e11Cx3: Int = e11.cx;
-                var e11Cy3: Int = e11.cy;
+                var e11Cx3: Int = e.cx;
+                var e11Cy3: Int = e.cy;
                 if (e11Cx3 >= 0 && e11Cx3 < map4.wid && e11Cy3 >= 0 && e11Cy3 < map4.hei) {
                     isSuccess = map4.collisions[e11Cx3 + e11Cy3 * map4.wid] & 1 != 0;
                 } else {
@@ -459,25 +459,25 @@ class Shockwave extends Power {
                     var tr0_rtLimit0:Null<Int> = null;
                     var tr0_rtOwner0:Entity = owner11;
                     var tr0_var13: Bool;
-                    if (Std.is(e11, en.inter.Door) || Std.is(e11, en.active.EtheralDoorSocle)) {
+                    if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                         if (owner11._level == null) {
                             tr0_var9 = null;
                         } else {
                             tr0_var9 = owner11._level.map;
                         }
-                        var tr0_eCx: Int = e11.cx;
-                        var tr0_eCy: Int = e11.cy;
+                        var tr0_eCx: Int = e.cx;
+                        var tr0_eCy: Int = e.cy;
                         tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                     } else {
                         tr0_var13 = false;
                     }
                     if (tr0_var13) {
-                        tr0_var361_2 = owner11.sightCheckCase(e11.cx - 1, e11.cy, (null : Null<Int>)) || owner11.sightCheckCase(e11.cx + 1, e11.cy, (null : Null<Int>));
+                        tr0_var361_2 = owner11.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || owner11.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                     } else {
                         var tr0_var95: Int = Std.int((owner11.cx + owner11.xr) * 24.0 / 24.0);
                         var tr0_var106: Int = Std.int(((owner11.cy + owner11.yr) * 24.0 - owner11.hei * 0.5) / 24.0);
-                        var tr0_var115: Int = Std.int((e11.cx + e11.xr) * 24.0 / 24.0);
-                        var tr0_var126: Int = Std.int(((e11.cy + e11.yr) * 24.0 - e11.hei * 0.5) / 24.0);
+                        var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                        var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                         if (tr0_rtLimit0 != null) {
                             var tr0_var127: Int = tr0_var95;
                             var tr0_var29: Int = tr0_var106;
@@ -873,10 +873,10 @@ class Shockwave extends Power {
                 }
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner12, item7, itemData5.props.power);
                 a.addTag(14);
-                tool.atk.AttackUtils.hit(a, e11);
+                tool.atk.AttackUtils.hit(a, e);
                 isSuccess = a.isSuccess();
                 if (isSuccess) {
-                    e11.setAffectS(17, 5.0);
+                    e.setAffectS(17, 5.0);
                     var itemData6: Rows.ItemRow2;
                     if (this.item == null) {
                         itemData6 = null;
@@ -918,7 +918,7 @@ class Shockwave extends Power {
                         }
                         itemData6 = (cast item9._itemData);
                     }
-                    e11.setAffectS(8, cast(itemData6.props.duration, Float) * e11.getDiminishingFactor(22, 3, 10, null));
+                    e.setAffectS(8, cast(itemData6.props.duration, Float) * e.getDiminishingFactor(22, 3, 10, null));
                     var itemData7: Rows.ItemRow2;
                     if (this.item == null) {
                         itemData7 = null;
@@ -1013,10 +1013,10 @@ class Shockwave extends Power {
                                 propsPower = 0.0;
                         }
                     }
-                    e11.setAffectS(104, 0.66, Const.scaleHeroValueToTier(propsPower, this.tier) * (1.0 + this.item.getDamageBonus()), null);
+                    e.setAffectS(104, 0.66, Const.scaleHeroValueToTier(propsPower, this.tier) * (1.0 + this.item.getDamageBonus()), null);
                     if (a.hasAffix("SuperBump")) {
                         var owner13: Entity = this.owner;
-                        var dir = e11 == null ? owner13.dir : ((owner13.cx + owner13.xr) * 24.0 > (e11.cx + e11.xr) * 24.0 ? -1 : 1);
+                        var dir = e == null ? owner13.dir : ((owner13.cx + owner13.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
                         var itemData8: Rows.ItemRow2;
                         if (this.item == null) {
                             itemData8 = null;
@@ -1069,10 +1069,10 @@ class Shockwave extends Power {
                         var get3: Dynamic = dataAffix2.byId.get("SuperBump");
                         var get5: Rows.AffixRow;
                         get5 = get3;
-                        e11.bump(value8, value9 * cast(get5.props.radius, Float) * 1.1, null);
+                        e.bump(value8, value9 * cast(get5.props.radius, Float) * 1.1, null);
                     } else {
                         var owner14: Entity = this.owner;
-                        var dir2 = e11 == null ? owner14.dir : ((owner14.cx + owner14.xr) * 24.0 > (e11.cx + e11.xr) * 24.0 ? -1 : 1);
+                        var dir2 = e == null ? owner14.dir : ((owner14.cx + owner14.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1);
                         var itemData9: Rows.ItemRow2;
                         if (this.item == null) {
                             itemData9 = null;
@@ -1114,11 +1114,11 @@ class Shockwave extends Power {
                             }
                             itemData9 = (cast item13._itemData);
                         }
-                        e11.bump(dir2 * cast(itemData9.props.bump, Float), -(0.2 + Math.random() * 0.2), null);
+                        e.bump(dir2 * cast(itemData9.props.bump, Float), -(0.2 + Math.random() * 0.2), null);
                     }
                 } else {
                     var owner15: Entity = this.owner;
-                    e11.bump((e11 == null ? owner15.dir : ((owner15.cx + owner15.xr) * 24.0 > (e11.cx + e11.xr) * 24.0 ? -1 : 1)) * 0.1, 0.0, null);
+                    e.bump((e == null ? owner15.dir : ((owner15.cx + owner15.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * 0.1, 0.0, null);
                 }
             }
         }
@@ -1260,29 +1260,29 @@ class Shockwave extends Power {
                 }
             }
         }
-        for (e2 in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
-            if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this.owner) && this.owner.isOpponent(e2)) {
-                for (g in e2.counter(this.item, this.tier, false)) {
+        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 27931) : Array<en.Grenade>)) {
+            if (e.life > 0 && !e.destroyed && e.canBeHitBy(this.owner) && this.owner.isOpponent(e)) {
+                for (g in e.counter(this.item, this.tier, false)) {
                     var owner17: Entity = this.owner;
-                    g.dx = (e2 == null ? owner17.dir : ((owner17.cx + owner17.xr) * 24.0 > (e2.cx + e2.xr) * 24.0 ? -1 : 1)) * (0.4 + Math.random() * 0.19999999999999996);
+                    g.dx = (e == null ? owner17.dir : ((owner17.cx + owner17.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * (0.4 + Math.random() * 0.19999999999999996);
                 }
             }
         }
-        for (e1 in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
+        for (e in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 1428) : Array<en.Bullet>)) {
             var flag2: Bool;
-            if (e1.life > 0 && !e1.destroyed && this.owner.isOpponent(e1)) {
+            if (e.life > 0 && !e.destroyed && this.owner.isOpponent(e)) {
                 var owner18: Entity = this.owner;
                 var value12: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value12 = 99999.0;
                 } else {
                     var value13: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value13 = 99999.0;
                     } else {
                         var half = 0.020833333333333332;
-                        var dx = owner18.cx + owner18.xr - (e1.cx + e1.xr);
-                        var dy = owner18.cy + owner18.yr - half * owner18.hei - (e1.cy + e1.yr - half * e1.hei);
+                        var dx = owner18.cx + owner18.xr - (e.cx + e.xr);
+                        var dy = owner18.cy + owner18.yr - half * owner18.hei - (e.cy + e.yr - half * e.hei);
                         value13 = dx * dx + dy * dy;
                     }
                     value12 = Math.sqrt(value13);
@@ -1332,12 +1332,12 @@ class Shockwave extends Power {
             } else {
                 flag2 = false;
             }
-            if (flag2 && !e1.noCounterBullet) {
+            if (flag2 && !e.noCounterBullet) {
                 var owner19: Entity = this.owner;
-                if (e1 == null) {
+                if (e == null) {
                     ang = 0.0;
                 } else {
-                    ang = Math.atan2((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - ((owner19.cy + owner19.yr) * 24.0 - owner19.hei * 0.5), (e1.cx + e1.xr) * 24.0 - (owner19.cx + owner19.xr) * 24.0);
+                    ang = Math.atan2((e.cy + e.yr) * 24.0 - e.hei * 0.5 - ((owner19.cy + owner19.yr) * 24.0 - owner19.hei * 0.5), (e.cx + e.xr) * 24.0 - (owner19.cx + owner19.xr) * 24.0);
                 }
                 var owner20: Entity = this.owner;
                 var itemData13: Rows.ItemRow2;
@@ -1383,11 +1383,11 @@ class Shockwave extends Power {
                 }
                 var propsPower3: Dynamic = itemData13.props.power3;
                 atk = tool.atk.AttackUtils.createFromHero(owner20, propsPower3, this.tier);
-                var b: en.bu.CounteredBullet = new en.bu.CounteredBullet(this.owner, e1, atk, ang, 1.0, 4361932);
+                var b: en.bu.CounteredBullet = new en.bu.CounteredBullet(this.owner, e, atk, ang, 1.0, 4361932);
                 b.init();
                 var pierceCount: Int = b.pierceCount + 1;
                 b.pierceCount = pierceCount;
-                e1.destroy();
+                e.destroy();
             }
         }
         FlashLight.create(this.owner._level, this.owner.get_shootX(), this.owner.get_shootY(), 826611, 48.0, 0.8, null, null);

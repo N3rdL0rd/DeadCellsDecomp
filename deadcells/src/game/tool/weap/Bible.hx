@@ -95,12 +95,12 @@ class Bible extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1, super.get_cycle());
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2, super.get_cycle());
                 anyHit = true;
-                if (super.get_cycle() == 1 && (Std.is(e1, en.Mob) && !(cast e1 : en.Mob).isTrashMob() || Std.is(e1, en.inter.Door))) {
+                if (super.get_cycle() == 1 && (Std.is(e2, en.Mob) && !(cast e2 : en.Mob).isTrashMob() || Std.is(e2, en.inter.Door))) {
                     this.canThrow = true;
                 }
             }

@@ -284,7 +284,7 @@ class Comboter extends en.Mob {
             this.queueAttack(downcast, false, null);
             return;
         };
-        slash0.dynOnTouchEntity = (this_) -> {
+        slash0.dynOnTouchEntity = (e) -> {
             var flag: Bool;
             var levelMap: LevelMap;
             var tr0_var361_2: Bool;
@@ -400,25 +400,25 @@ class Comboter extends en.Mob {
             var tr0_rtLimit0:Null<Int> = null;
             var tr0_rtOwner0:Entity = this;
             var tr0_var13: Bool;
-            if (Std.is(this_, en.inter.Door) || Std.is(this_, en.active.EtheralDoorSocle)) {
+            if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                 if (this._level == null) {
                     tr0_var9 = null;
                 } else {
                     tr0_var9 = this._level.map;
                 }
-                var tr0_eCx: Int = this_.cx;
-                var tr0_eCy: Int = this_.cy;
+                var tr0_eCx: Int = e.cx;
+                var tr0_eCy: Int = e.cy;
                 tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
             } else {
                 tr0_var13 = false;
             }
             if (tr0_var13) {
-                tr0_var361_2 = this.sightCheckCase(this_.cx - 1, this_.cy, (null : Null<Int>)) || this.sightCheckCase(this_.cx + 1, this_.cy, (null : Null<Int>));
+                tr0_var361_2 = this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
             } else {
                 var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                 var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var tr0_var115: Int = Std.int((this_.cx + this_.xr) * 24.0 / 24.0);
-                var tr0_var126: Int = Std.int(((this_.cy + this_.yr) * 24.0 - this_.hei * 0.5) / 24.0);
+                var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                 if (tr0_rtLimit0 != null) {
                     var tr0_var127: Int = tr0_var95;
                     var tr0_var29: Int = tr0_var106;
@@ -761,23 +761,23 @@ class Comboter extends en.Mob {
                 }
             }
             if (tr0_var361_2) {
-                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
                 if (a.isSuccess()) {
-                    this_.setAffectS(8, cast(inf.props.duration, Float));
-                    if (this_ == null) {
+                    e.setAffectS(8, cast(inf.props.duration, Float));
+                    if (e == null) {
                         dir = this.dir;
                     } else {
                         var rpPosX = (this.cx + this.xr) * 24.0;
-                        dir = ((this_.cx + this_.xr) * 24.0 < rpPosX ? -1 : 1);
+                        dir = ((e.cx + e.xr) * 24.0 < rpPosX ? -1 : 1);
                     }
-                    this_.bump(dir * 0.1, 0.2, null);
+                    e.bump(dir * 0.1, 0.2, null);
                 }
             }
             return;
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("slash1");
-        var slash1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        slash1.addFrontCircle(inf1.radius, false, null);
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("slash1");
+        var slash1: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
+        slash1.addFrontCircle(inf4.radius, false, null);
         slash1.dynOnBeforePrepare = function() {
             if (!this.moveBlocked()) {
                 this.lookAt(this.aTarget);
@@ -1305,9 +1305,9 @@ class Comboter extends en.Mob {
                 }
             }
             if (tr0_var361_2) {
-                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf4.power, null, inf);
                 if (a.isSuccess()) {
-                    inf.setAffectS(8, cast(inf1.props.duration, Float));
+                    inf.setAffectS(8, cast(inf4.props.duration, Float));
                     if (inf == null) {
                         dir = this.dir;
                     } else {
@@ -1334,10 +1334,10 @@ class Comboter extends en.Mob {
             return;
         };
         slash2.dynOnAttackAnim = function(): Void { this.spr.get_anim().playCustomSequence("atk", 6, 12, null).stopOnLastFrame(); };
-        var shockWaveHit: ((Float, Float) -> Void) = (inf, x) -> {
+        var shockWaveHit: ((Float, Float) -> Void) = (inf, y) -> {
             var cdInst: tool.Cooldown.ToolCdInst;
             var propsDuration: Float;
-            this._level.fx.groundExplosion(inf, x, 13117457, cast 0);
+            this._level.fx.groundExplosion(inf, y, 13117457, cast 0);
             var e: tool.Team.TeamIterator;
             if (this._team == null) {
                 e = null;
@@ -1346,12 +1346,12 @@ class Comboter extends en.Mob {
                 e = team.opponentsIterator.reset(team);
             }
             while (e.hasNext()) {
-                var e1: Entity = e.next();
-                var value19: Float = (e1.cx + e1.xr) * 24.0 - inf;
-                if ((value19 < 0.0 ? -value19 : value19) <= 14.399999999999999 && x >= (e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - 24.0 && x - ((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5 - 24.0) <= 72.0 && !e1.cd.fastCheck.exists(-2084569088 | (this.__uid & 2097151))) {
-                    var e1Cd: tool.Cooldown = e1.cd;
+                var e: Entity = e.next();
+                var value19: Float = (e.cx + e.xr) * 24.0 - inf;
+                if ((value19 < 0.0 ? -value19 : value19) <= 14.399999999999999 && y >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 - 24.0 && y - ((e.cy + e.yr) * 24.0 - e.hei * 0.5 - 24.0) <= 72.0 && !e.cd.fastCheck.exists(-2084569088 | (this.__uid & 2097151))) {
+                    var e1Cd: tool.Cooldown = e.cd;
                     var n58: Int = -2084569088 | (this.__uid & 2097151);
-                    var frames: Float = Math.ffloor(0.5 * e1.cd.baseFps * 1000.0) / 1000.0;
+                    var frames: Float = Math.ffloor(0.5 * e.cd.baseFps * 1000.0) / 1000.0;
                     var get2: tool.Cooldown.ToolCdInst = e1Cd.fastCheck.get(n58);
                     if (get2 != null && frames < get2.frames && false) {} else {
                         if (frames <= 0.0 && get2 != null) {
@@ -1370,17 +1370,17 @@ class Comboter extends en.Mob {
                             }
                         }
                     }
-                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e1);
+                    var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf2.power, null, e);
                     if (a.isSuccess()) {
-                        e1.setAffectS(8, cast(inf2.props.duration, Float), true);
+                        e.setAffectS(8, cast(inf2.props.duration, Float), true);
                         var dir5: Int;
-                        if (e1 == null) {
+                        if (e == null) {
                             dir5 = this.dir;
                         } else {
                             var rpPosX = (this.cx + this.xr) * 24.0;
-                            dir5 = ((e1.cx + e1.xr) * 24.0 < rpPosX ? -1 : 1);
+                            dir5 = ((e.cx + e.xr) * 24.0 < rpPosX ? -1 : 1);
                         }
-                        e1.bump(dir5 * 0.2, 0.3, null);
+                        e.bump(dir5 * 0.2, 0.3, null);
                     }
                 }
             }
@@ -1441,8 +1441,8 @@ class Comboter extends en.Mob {
                     flag14 = false;
                 }
                 if(flag14) {
-                    var wave = shockWaveHit; var px = (this.cx + o*this.dir + 0.5)*24.0; var py = (this.cy+this.yr)*24.0;
-                    wave2 = () -> wave(px,py);
+                    var f = shockWaveHit; var x = (this.cx + o*this.dir + 0.5)*24.0; var y = (this.cy+this.yr)*24.0;
+                    wave2 = () -> f(x,y);
                     slash2.delayer.addS(null, wave2, 0.1 * o / (cast(inf2.props.distance, Float) + 1.0));} else break;
             }
             return;
@@ -1985,15 +1985,15 @@ class Comboter extends en.Mob {
             }
             return;
         };
-        atk.canUseOn = function(entity: Entity): Bool {
+        atk.canUseOn = function(e: Entity): Bool {
             var value4: Float;
-            if (entity.get_pf() != null) {
-                if (entity == null) {
+            if (e.get_pf() != null) {
+                if (e == null) {
                     value4 = 99999.0;
                 } else {
                     var scale = 0.020833333333333332;
-                    var value14: Float = this.cx + this.xr - (entity.cx + entity.xr);
-                    var team: Float = this.cy + this.yr - scale * this.hei - (entity.cy + entity.yr - scale * entity.hei);
+                    var value14: Float = this.cx + this.xr - (e.cx + e.xr);
+                    var team: Float = this.cy + this.yr - scale * this.hei - (e.cy + e.yr - scale * e.hei);
                     value4 = value14 * value14 + team * team;
                 }
                 return value4 <= cast(maxDist, Float) * cast(maxDist, Float);

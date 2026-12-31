@@ -65,11 +65,11 @@ class RoomNode {
         var rootCopy: RoomNode = root.copy(null, null, map);
         var k: { function hasNext(): Bool; function next(): RoomNode; } = map.keys();
         while (k.hasNext()) {
-            var k1: RoomNode;
-            k1 = k.next();
-            if (k1.subTeleportTo != null) {
-                var get2: RoomNode = map.get(k1.subTeleportTo);
-                (map.get(k1) : RoomNode).subTeleportTo = get2;
+            var k2: RoomNode;
+            k2 = k.next();
+            if (k2.subTeleportTo != null) {
+                var get2: RoomNode = map.get(k2.subTeleportTo);
+                (map.get(k2) : RoomNode).subTeleportTo = get2;
             }
         }
         return rootCopy;
@@ -180,8 +180,8 @@ class RoomNode {
 
     public function isChild(n: RoomNode): Bool {
         var c: RoomNode = null;
-        for (c_it in this.children) {
-            c = c_it;
+        for (c2 in this.children) {
+            c = c2;
             if (c == n) {
                 return true;
             }
@@ -236,8 +236,8 @@ class RoomNode {
         nr.childPriority = this.childPriority;
         nr.npcs = this.npcs.copy();
         var c: RoomNode = null;
-        for (c_it in this.children) {
-            c = c_it;
+        for (c2 in this.children) {
+            c = c2;
             c.copy(s, nr, map);
         }
         for (c in this.zChildren) {

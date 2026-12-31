@@ -196,15 +196,15 @@ class Enforcer extends en.Mob {
         fxs.set("shieldedSlash", "fxEnforcerAtkA/fxEnforcerAtkA");
         fxs.set("shieldlessSlash1", "fxEnforcerAtkC1/fxEnforcerAtkC1");
         fxs.set("shieldlessSlash2", "fxEnforcerAtkC2/fxEnforcerAtkC2");
-        var initAtk: ((String, Bool, Bool, String) -> ((Entity) -> Void)) = (this_, skillName, bump, needShield) -> {
-        var inf: Rows.MobSkillRow = this.getOldSkillInfos(this_);
+        var initAtk: ((String, Bool, Bool, String) -> ((Entity) -> Void)) = (skillName, bump2, needShield2, followUp) -> {
+        var inf: Rows.MobSkillRow = this.getOldSkillInfos(skillName);
         var atk: tool.skill.OldMobSkill = this.createOldMobSkill(inf);
         atk.addFrontRect(inf.radius, this.hei / 24.0 * 1.5, null, null, null);
-        atk.canUse = () -> this.shielded == bump;
+        atk.canUse = () -> this.shielded == needShield2;
         atk.dynOnChargeStart = () -> {
         var group: Int;
         var value: Float;
-        if (!bump && this.aTarget != null && !this.moveBlocked()) {
+        if (!needShield2 && this.aTarget != null && !this.moveBlocked()) {
             var aTarget: Entity = this.aTarget;
             if (aTarget == null) {
                 group = this.dir;
@@ -236,7 +236,7 @@ class Enforcer extends en.Mob {
         return;
         };
         atk.dynOnChargeComplete = () -> {
-        var p: HParticle = this._level.fx.playEnmAnimTop(fxs.get(this_), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.2, atk.getCastSpeed(), null);
+        var p: HParticle = this._level.fx.playEnmAnimTop(fxs.get(skillName), (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir, 1.2, atk.getCastSpeed(), null);
         if (!this.shielded) {
             var rtRgbMix: Float = 1.0;
             var value2: Float = (((16777215 : UInt) >>> 16) : UInt);
@@ -249,43 +249,43 @@ class Enforcer extends en.Mob {
             var tr0_var361_2: Float = value6 + ((((14756869 : UInt) & 255) : UInt) - value6) * rtRgbMix;
             p.b = Std.int((tr0_var361_2 > 0.0 ? tr0_var361_2 + 0.5 : (tr0_var361_2 < 0.0 ? tr0_var361_2 - 0.5 : 0.0))) / 255.0;
         }
-        if (needShield != null) {
-            var oldSkill: OldSkill = this.getOldSkill(needShield);
+        if (followUp != null) {
+            var oldSkill: OldSkill = this.getOldSkill(followUp);
             if (!Std.is(oldSkill, tool.skill.OldMobSkill)) {
-                throw "Not a OldMobSkill: " + needShield;
+                throw "Not a OldMobSkill: " + followUp;
             }
             var downcast: tool.skill.OldMobSkill = Std.downcast(oldSkill, tool.skill.OldMobSkill);
             this.queueAttack(downcast, false, null);
         }
         return;
         };
-        var dynOnTouchEntity: ((Entity) -> Void) = function(this_: Entity): Void {
+        var dynOnTouchEntity: ((Entity) -> Void) = function(skillName: Entity): Void {
                     var flag: Bool;
             var tr0_var361_2: Bool;
             var tr0_rtFlag0:Bool = false;
             var tr0_rtLimit0:Null<Int> = null;
             var tr0_rtOwner0:Entity = this;
             var tr0_var13: Bool;
-            if (Std.is(this_, en.inter.Door) || Std.is(this_, en.active.EtheralDoorSocle)) {
+            if (Std.is(skillName, en.inter.Door) || Std.is(skillName, en.active.EtheralDoorSocle)) {
                 var tr0_var9: level.LevelMap;
                 if (this._level == null) {
                     tr0_var9 = null;
                 } else {
                     tr0_var9 = this._level.map;
                 }
-                var tr0_eCx: Int = this_.cx;
-                var tr0_eCy: Int = this_.cy;
+                var tr0_eCx: Int = skillName.cx;
+                var tr0_eCy: Int = skillName.cy;
                 tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
             } else {
                 tr0_var13 = false;
             }
             if (tr0_var13) {
-                tr0_var361_2 = this.sightCheckCase(this_.cx - 1, this_.cy, (null : Null<Int>)) || this.sightCheckCase(this_.cx + 1, this_.cy, (null : Null<Int>));
+                tr0_var361_2 = this.sightCheckCase(skillName.cx - 1, skillName.cy, (null : Null<Int>)) || this.sightCheckCase(skillName.cx + 1, skillName.cy, (null : Null<Int>));
             } else {
                 var tr0_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                 var tr0_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                var tr0_var115: Int = Std.int((this_.cx + this_.xr) * 24.0 / 24.0);
-                var tr0_var126: Int = Std.int(((this_.cy + this_.yr) * 24.0 - this_.hei * 0.5) / 24.0);
+                var tr0_var115: Int = Std.int((skillName.cx + skillName.xr) * 24.0 / 24.0);
+                var tr0_var126: Int = Std.int(((skillName.cy + skillName.yr) * 24.0 - skillName.hei * 0.5) / 24.0);
                 if (tr0_rtLimit0 != null) {
                     var tr0_var127: Int = tr0_var95;
                     var tr0_var29: Int = tr0_var106;
@@ -644,9 +644,9 @@ class Enforcer extends en.Mob {
             if (!tr0_var361_2) {
                 return;
             }
-            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, this_);
-            if (a.isSuccess() && skillName) {
-                this_.bump(this.dir * cast(inf.props.bump, Float), 0.2, null);
+            var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, skillName);
+            if (a.isSuccess() && bump2) {
+                skillName.bump(this.dir * cast(inf.props.bump, Float), 0.2, null);
             }
         };
         atk.dynOnTouchEntity = dynOnTouchEntity;
@@ -831,33 +831,33 @@ class Enforcer extends en.Mob {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
+            var e: Entity = e.next();
             var tr1_var361_2: Bool;
-            if (atk.getTouchingAreaFor(e1) != null) {
+            if (atk.getTouchingAreaFor(e) != null) {
                 var tr1_rtFlag0:Bool = false;
                 var tr1_rtLimit0:Null<Int> = null;
                 var tr1_rtOwner0:Entity = this;
                 var tr1_var13: Bool;
-                if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     var tr1_var9: level.LevelMap;
                     if (this._level == null) {
                         tr1_var9 = null;
                     } else {
                         tr1_var9 = this._level.map;
                     }
-                    var tr1_eCx: Int = e1.cx;
-                    var tr1_eCy: Int = e1.cy;
+                    var tr1_eCx: Int = e.cx;
+                    var tr1_eCy: Int = e.cy;
                     tr1_var13 = tr1_var9.hasColl(tr1_eCx, tr1_eCy);
                 } else {
                     tr1_var13 = false;
                 }
                 if (tr1_var13) {
-                    tr1_var361_2 = this.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || this.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    tr1_var361_2 = this.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || this.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var tr1_var95: Int = Std.int((this.cx + this.xr) * 24.0 / 24.0);
                     var tr1_var106: Int = Std.int(((this.cy + this.yr) * 24.0 - this.hei * 0.5) / 24.0);
-                    var tr1_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                    var tr1_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                    var tr1_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var tr1_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (tr1_rtLimit0 != null) {
                         var tr1_var127: Int = tr1_var95;
                         var tr1_var29: Int = tr1_var106;
@@ -1217,15 +1217,15 @@ class Enforcer extends en.Mob {
                 tr1_var361_2 = false;
             }
             if (tr1_var361_2) {
-                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e1);
+                var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMobAndHit(this, inf.power, null, e);
                     if (a.isSuccess()) {
-                        e1.bump(this.dir * cast(inf.props.bump, Float), 0.0, null);
-                        e1.setAffectS(8, cast(inf.props.stunTime, Float));
+                        e.bump(this.dir * cast(inf.props.bump, Float), 0.0, null);
+                        e.setAffectS(8, cast(inf.props.stunTime, Float));
                     }
-                    if (Std.is(e1, en.Hero)) {
+                    if (Std.is(e, en.Hero)) {
                     res = a.hitResult;
                     if (res != HitResult.Miss) {
-                        x = e1.cx - this.dir * 2;
+                        x = e.cx - this.dir * 2;
                     }
                 }
             }

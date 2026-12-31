@@ -187,8 +187,8 @@ class CarmillaMask extends en.Interactive {
                 var spr2: h2d.Object;
                 spr2 = this.spr;
                 var smooth: Null<Bool> = null;
-                var b: HSprite = new HSprite(loreAtlas, "carmillaPixelAnim_noblood", 0, null);
-                blood = b;
+                var blood2: HSprite = new HSprite(loreAtlas, "carmillaPixelAnim_noblood", 0, null);
+                blood = blood2;
                 if (spr2 != null) {
                     spr2.addChild(blood);
                 }
@@ -205,8 +205,8 @@ class CarmillaMask extends en.Interactive {
                 var spr3: h2d.Object;
                 spr3 = this.spr;
                 var smooth2: Null<Bool> = null;
-                var b2: HSprite = new HSprite(loreAtlas, "carmillaPixelAnim", 0, null);
-                blood = b2;
+                var blood2: HSprite = new HSprite(loreAtlas, "carmillaPixelAnim", 0, null);
+                blood = blood2;
                 if (spr3 != null) {
                     spr3.addChild(blood);
                 }

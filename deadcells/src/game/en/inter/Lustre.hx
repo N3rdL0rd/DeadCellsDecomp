@@ -47,57 +47,57 @@ class Lustre extends en.Interactive {
         if (sb2.tile.isDisposed() && assetsFx.pages.length == 1) {
             sb2.tile.setTexture(assetsFx.pages[0].innerTex);
         }
-        var light_: HSpriteBE = new HSpriteBE(sb2, assetsFx, "fxTorchBlue", 0);
-        var light_Pivot: SpritePivot = light_.pivot;
+        var light: HSpriteBE = new HSpriteBE(sb2, assetsFx, "fxTorchBlue", 0);
+        var light_Pivot: SpritePivot = light.pivot;
         light_Pivot.centerFactorX = 0.0;
         light_Pivot.centerFactorY = 0.0;
         light_Pivot.usingFactor = true;
         light_Pivot.isUndefined = false;
-        light_.updateTile();
-        if (light_._animManager == null) {
-            light_._animManager = new AnimManager(light_);
-            if (light_.batch != null) {
-                light_.batch.hasUpdate = true;
+        light.updateTile();
+        if (light._animManager == null) {
+            light._animManager = new AnimManager(light);
+            if (light.batch != null) {
+                light.batch.hasUpdate = true;
             }
-            if (light_.onAnimManAlloc != null) {
-                light_.onAnimManAlloc(light_._animManager);
+            if (light.onAnimManAlloc != null) {
+                light.onAnimManAlloc(light._animManager);
             }
         }
-        light_._animManager.play("fxTorchBlue", 99999, null);
-        var light_Pivot2: SpritePivot = light_.pivot;
+        light._animManager.play("fxTorchBlue", 99999, null);
+        var light_Pivot2: SpritePivot = light.pivot;
         light_Pivot2.centerFactorX = 0.5;
         light_Pivot2.centerFactorY = 0.5;
         light_Pivot2.usingFactor = true;
         light_Pivot2.isUndefined = false;
-        light_.updateTile();
-        light_.x = px;
-        light_.y = py;
-        if (light_._animManager == null) {
-            light_._animManager = new AnimManager(light_);
-            if (light_.batch != null) {
-                light_.batch.hasUpdate = true;
+        light.updateTile();
+        light.x = px;
+        light.y = py;
+        if (light._animManager == null) {
+            light._animManager = new AnimManager(light);
+            if (light.batch != null) {
+                light.batch.hasUpdate = true;
             }
-            if (light_.onAnimManAlloc != null) {
-                light_.onAnimManAlloc(light_._animManager);
+            if (light.onAnimManAlloc != null) {
+                light.onAnimManAlloc(light._animManager);
             }
         }
-        var animManager: AnimManager = light_._animManager;
+        var animManager: AnimManager = light._animManager;
         var speed: Float = 0.2 + Math.random() * 0.49999999999999994;
         if (!animManager.destroyed && animManager.stack.length > 0) {
             animManager.stack[animManager.stack.length - 1].speed = speed;
         }
-        light_.a = 0.6;
-        if (light_._animManager == null) {
-            light_._animManager = new AnimManager(light_);
-            if (light_.batch != null) {
-                light_.batch.hasUpdate = true;
+        light.a = 0.6;
+        if (light._animManager == null) {
+            light._animManager = new AnimManager(light);
+            if (light.batch != null) {
+                light.batch.hasUpdate = true;
             }
-            if (light_.onAnimManAlloc != null) {
-                light_.onAnimManAlloc(light_._animManager);
+            if (light.onAnimManAlloc != null) {
+                light.onAnimManAlloc(light._animManager);
             }
         }
-        light_._animManager.unsync();
-        this.lights.push(light_);
+        light._animManager.unsync();
+        this.lights.push(light);
     }
 
     public override function onTouchGround(): Void {

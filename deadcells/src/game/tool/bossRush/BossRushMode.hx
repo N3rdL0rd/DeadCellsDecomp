@@ -148,9 +148,9 @@ class BossRushMode {
             for (door in (cast pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 59846) : Array<en.inter.zdoor.TeleportZDoor>)) {
                 door.visible = true;
             }
-            for (door1 in (cast pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 32011) : Array<en.inter.exit.TeleportExit>)) {
-                if (door1.destLevel != null) {
-                    door1.visible = true;
+            for (door in (cast pr.Level.inlineL41(this.game.curLevel.entitiesByClass, 32011) : Array<en.inter.exit.TeleportExit>)) {
+                if (door.destLevel != null) {
+                    door.visible = true;
                 }
             }
             if (this.isLastBossOfStage()) {

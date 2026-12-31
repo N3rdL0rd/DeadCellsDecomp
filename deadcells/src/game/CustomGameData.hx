@@ -350,17 +350,17 @@ class CustomGameData implements hxbit.Serializable {
         if (this.fixedSeed > 999999) {
             this.fixedSeed = -1;
         }
-        for (i1 in 0...this.prctForge.length) {
-            var prctForge: Float = this.prctForge[i1];
-            if (user.itemMeta.f_getMaxLootRatio(i1 + 1) < prctForge) {
-                this.prctForge[i1] = user.itemMeta.f_getMaxLootRatio(i1 + 1);
+        for (i in 0...this.prctForge.length) {
+            var prctForge: Float = this.prctForge[i];
+            if (user.itemMeta.f_getMaxLootRatio(i + 1) < prctForge) {
+                this.prctForge[i] = user.itemMeta.f_getMaxLootRatio(i + 1);
             }
-            var prctForge2: Float = this.prctForge[i1];
-            if (user.itemMeta.f_getIngameLootRatio(i1 + 1) < prctForge2) {
-                this.prctForge[i1] = user.itemMeta.f_getIngameLootRatio(i1 + 1);
+            var prctForge2: Float = this.prctForge[i];
+            if (user.itemMeta.f_getIngameLootRatio(i + 1) < prctForge2) {
+                this.prctForge[i] = user.itemMeta.f_getIngameLootRatio(i + 1);
             }
-            if (this.prctForge[i1] < 0.0) {
-                this.prctForge[i1] = -1.0;
+            if (this.prctForge[i] < 0.0) {
+                this.prctForge[i] = -1.0;
             }
         }
         if (user.br_numGot() < 1) {

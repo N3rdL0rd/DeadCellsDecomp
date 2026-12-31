@@ -9,10 +9,10 @@ class AncientTemple extends level.LevelStruct {
     public var branches: Array<String>;
     public var mainCombats: Array<RoomNode>;
 
-    public function new(user: User, level_: Rows.LevelRow2, rng: Rand) {
+    public function new(user: User, level: Rows.LevelRow2, rng: Rand) {
         this.mainCombats = ([] : Array<RoomNode>);
         this.branches = ([] : Array<String>);
-        super(user, level_, rng);
+        super(user, level, rng);
     }
 
     public override function buildMainRooms(): RoomNode {
@@ -21,8 +21,8 @@ class AncientTemple extends level.LevelStruct {
         createNode3.set_parent(createNode2);
         createNode3.addToList(null, cast this.branches);
         var n: RoomNode = null;
-        for (n_it in super.addRooms("Combat", null, 49, 1, "start", "end", null)) {
-            n = n_it;
+        for (n2 in super.addRooms("Combat", null, 49, 1, "start", "end", null)) {
+            n = n2;
             this.mainCombats.push(n);
         }
         for (n in super.addRooms("Combat", null, null, 2, "start", "end", null)) {
@@ -45,8 +45,8 @@ class AncientTemple extends level.LevelStruct {
         super.createNode("Shop", null, null, "shop2").addGenData({ forcedMerchantType: MerchantType.Actives }).branchOrAddBetween(this.rng, "start", "eClock", 2);
         super.createNode("Treasure", null, 49, null).branchOrAddBetween(this.rng, "start", "eCrypt", 2);
         var node: RoomNode = null;
-        for (node_it in super.createCursedChestNodes(1.0)) {
-            node = node_it;
+        for (node2 in super.createCursedChestNodes(1.0)) {
+            node = node2;
             node.branchOrAddBetween(this.rng, "start", "eClock", 2);
         }
         for (node in super.createCursedChestNodes(0.1)) {
@@ -92,8 +92,8 @@ class AncientTemple extends level.LevelStruct {
         super.createTeleportAfter(super.getId("start"), null);
         var roomNodes:Array<RoomNode> = [for (item in this.all) if (item.rType == "ATInterRoom") item];
         var r:RoomNode = null;
-        for (r_it in roomNodes) {
-            r = r_it;
+        for (r2 in roomNodes) {
+            r = r2;
             super.createTeleportAfter(r, null);
         }
         var targets:Array<RoomNode> = [for (item2 in this.all) if (!item2.isInZBranch() && item2.parent != null && item2.hasParentType("ATInterRoom")) item2];

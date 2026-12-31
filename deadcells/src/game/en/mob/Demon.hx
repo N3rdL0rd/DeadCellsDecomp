@@ -155,30 +155,30 @@ class Demon extends en.Mob {
         return;
     };
         var inf1: Rows.MobSkillRow = super.getOldSkillInfos("chain1");
-        var atk1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        atk1.addFrontRect(inf1.radius, 3.0, 0.75, null, null);
-        atk1.dynOnChargeStart = () -> {
+        var atk4: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
+        atk4.addFrontRect(inf1.radius, 3.0, 0.75, null, null);
+        atk4.dynOnChargeStart = () -> {
         var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
             loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
         }
-        atk1.playChargeSfx(null, null);
+        atk4.playChargeSfx(null, null);
         return;
     };
-        atk1.dynOnAttackAnim = () -> {
+        atk4.dynOnAttackAnim = () -> {
         var play: AnimManager = this.spr.get_anim().play(inf1.execAnim, null, null);
         if (!play.destroyed && play.stack.length > 0) {
             play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
         }
-        atk1.playReleaseSfx(null, null);
+        atk4.playReleaseSfx(null, null);
         return;
     };
-        atk1.dynOnChargeComplete = () -> {
-        this._level.fx.playEnmAnim("fxDemonAtkC/fxDemonAtkC", (((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)) + this.dir * 20), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), this.dir, (this.sprScaleX + this.sprScaleY) * 0.5, atk1.getCastSpeed(), null);
+        atk4.dynOnChargeComplete = () -> {
+        this._level.fx.playEnmAnim("fxDemonAtkC/fxDemonAtkC", (((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)) + this.dir * 20), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), this.dir, (this.sprScaleX + this.sprScaleY) * 0.5, atk4.getCastSpeed(), null);
         return;
     };
-        atk1.dynOnExecute = function(this_): Void { this.bump(this.dir * cast(inf1.props.bump, Float), 0.0, null); };
-        atk1.dynOnTouchEntity = (inf) -> {
+        atk4.dynOnExecute = function(this_): Void { this.bump(this.dir * cast(inf1.props.bump, Float), 0.0, null); };
+        atk4.dynOnTouchEntity = (inf) -> {
         tool.atk.AttackUtils.createFromMobAndHit(this, inf1.power, null, inf);
         if (this.queuedOldSkill == null) {
             var oldSkill: OldSkill = this.getOldSkill("chain2");
@@ -316,28 +316,28 @@ class Demon extends en.Mob {
         b.tail = en.BulletTail.Line(16711680, 1.0, null);
         b.sprScaleX = b.sprScaleY = 0.5;
         b.onBlock = (this_) -> this._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 26.400000000000002, 16777088, 16739328);
-        b.onBulletHit = function(entity: Entity, __lam1: tool.atk.AttackData): Void {
-            if (__lam1.isSuccess()) {
+        b.onBulletHit = function(e: Entity, a: tool.atk.AttackData): Void {
+            if (a.isSuccess()) {
                 this._level.fx.deflagration((b.cx + b.xr) * 24.0, (b.cy + b.yr) * 24.0 - b.hei * 0.5, 26.400000000000002, 16777088, 16739328);
             }
         };
         this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b.dy + b.bdy, b.dx + b.bdx), 16711680);
         atk = tool.atk.AttackUtils.createFromMob(this, inf3.power, null);
-        var b1: en.bu.FireBall = new en.bu.FireBall(this, atk, ang, cast(inf3.props.speed, Float) - 0.1);
-        b1.init();
-        b1.setPosPixel((b1.cx + b1.xr) * 24.0, (b1.cy + b1.yr) * 24.0 - b1.hei * 0.5 + 22.0);
-        this._level.fx.playAnimOld("shot", (b1.cx + b1.xr) * 24.0, (b1.cy + b1.yr) * 24.0 - b1.hei * 0.5, this.dir, null, null, null);
-        b1.maxDist = (cast 11) * 24.0;
-        b1.tail = en.BulletTail.Line(16711680, 1.0, null);
-        b1.sprScaleX = b1.sprScaleY = 0.5;
-        b1.onBlock = (this_) -> this._level.fx.deflagration((b1.cx + b1.xr) * 24.0, (b1.cy + b1.yr) * 24.0 - b1.hei * 0.5, 26.400000000000002, 16777088, 16739328);
-        b1.onBulletHit = (b, e) -> {
+        var b2: en.bu.FireBall = new en.bu.FireBall(this, atk, ang, cast(inf3.props.speed, Float) - 0.1);
+        b2.init();
+        b2.setPosPixel((b2.cx + b2.xr) * 24.0, (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5 + 22.0);
+        this._level.fx.playAnimOld("shot", (b2.cx + b2.xr) * 24.0, (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5, this.dir, null, null, null);
+        b2.maxDist = (cast 11) * 24.0;
+        b2.tail = en.BulletTail.Line(16711680, 1.0, null);
+        b2.sprScaleX = b2.sprScaleY = 0.5;
+        b2.onBlock = (this_) -> this._level.fx.deflagration((b2.cx + b2.xr) * 24.0, (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5, 26.400000000000002, 16777088, 16739328);
+        b2.onBulletHit = (b, e) -> {
         if (e.isSuccess()) {
-            this._level.fx.deflagration((b1.cx + b1.xr) * 24.0, (b1.cy + b1.yr) * 24.0 - b1.hei * 0.5, 26.400000000000002, 16777088, 16739328);
+            this._level.fx.deflagration((b2.cx + b2.xr) * 24.0, (b2.cy + b2.yr) * 24.0 - b2.hei * 0.5, 26.400000000000002, 16777088, 16739328);
         }
         return;
         };
-        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b1.dy + b1.bdy, b1.dx + b1.bdx), 16711680);
+        this._level.fx.shoot(this.get_shootX(), this.get_shootY(), Math.atan2(b2.dy + b2.bdy, b2.dx + b2.bdx), 16711680);
         return;
     };
         var inf4: Rows.MobSkillRow = super.getOldSkillInfos("fly");

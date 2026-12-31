@@ -30,7 +30,7 @@ class GreenhouseMapBuilder extends MapBuilder {
         var lnkDoorY: Int;
         var peerNodeId: Int;
         var enumIndex: Int;
-        var plain: ColType;
+        var cellValue2: ColType;
         var cellValue: ColType;
         var dataRoomMarker2: cdb.Types.IndexId<Dynamic, Dynamic>;
         var byId3: haxe.ds.StringMap<Dynamic>;
@@ -123,20 +123,20 @@ class GreenhouseMapBuilder extends MapBuilder {
             peerNodeId = peerNode.id;
             rd.links.push(new RoomLink(lnkDoorX, lnkDoorY, t, drooms[peerNode.id], dir));
         }
-        for (m1 in rn.template.mobs) {
-            rd.mobs.push(m1);
+        for (m in rn.template.mobs) {
+            rd.mobs.push(m);
         }
         var blocks: Array<RndBlock> = rn.template.getVariant(this.rnd);
         for (b in blocks) {
             enumIndex = Type.enumIndex(b.type);
             switch ((enumIndex : SwitchCases.ScarfBlendModeCase)) {
                 case 0:
-                    plain = ColType.Plain;
+                    cellValue2 = ColType.Plain;
                 case 1:
-                    plain = ColType.Empty;
+                    cellValue2 = ColType.Empty;
             }
             for (p in b.cells) {
-                dat.setCell(rn.x + p.cx, rn.y + p.cy, plain);
+                dat.setCell(rn.x + p.cx, rn.y + p.cy, cellValue2);
                 for (m in rd.markers.copy()) {
                     if (!(cast Data.roomMarker.byId.get(m.kind) : { @:optional var cdbChecks: Array<DynElem>; var color: Int; @:optional var defaultXr: Null<Float>; @:optional var defaultYr: Null<Float>; @:optional var icon2: Rows.ItemRowIcon; @:optional var id: String; var keep: Bool; @:optional var pfOccupationDist: Null<Int>; @:optional var tmxProps: Null<Int>; }).keep && p.cx == m.cx && p.cy == m.cy) {
                         rd.markers.remove(m);
@@ -160,21 +160,21 @@ class GreenhouseMapBuilder extends MapBuilder {
                 oxmax = ox + otherRoomNode.template.wid;
                 var oymax: Int;
                 oymax = oy + otherRoomNode.template.hei;
-                                var flag: Bool = switch (link.dir) {
+                                var correctNeighbor: Bool = switch (link.dir) {
                     case Up: room.x == ox && room.y + 1 == oymax;
                     case Down: room.x == ox && room.y + room.hei == oy + 1;
                     case Right: room.x + room.wid == ox + 1 && room.y == oy;
                     case Left: room.x + 1 == oxmax && room.y == oy;
                 };
-                if (flag) {
-                    var linkDirection: LinkDirection = switch (link.dir) {
+                if (correctNeighbor) {
+                    var oppositeDir: LinkDirection = switch (link.dir) {
                         case Up: LinkDirection.Down;
                         case Down: LinkDirection.Up;
                         case Right: LinkDirection.Left;
                         case Left: LinkDirection.Right;
                     };
                     for (otherLink in (cast otherRoomNode.template.links : Array<RoomTemplateLink>)) {
-                        if (otherLink.dir == linkDirection && (otherLink.doorX == link.doorX && otherLink.doorY == room.hei - 1 - link.doorY || otherLink.doorY == link.doorY && otherLink.doorX == room.wid - 1 - link.doorX)) {
+                        if (otherLink.dir == oppositeDir && (otherLink.doorX == link.doorX && otherLink.doorY == room.hei - 1 - link.doorY || otherLink.doorY == link.doorY && otherLink.doorX == room.wid - 1 - link.doorX)) {
                             return true;
                         }
                     }

@@ -286,8 +286,8 @@ class HauntedArmor extends en.Mob {
             this.spr.get_anim().play(ccInf.execAnim, null, null);
             ccAtk.playReleaseSfx(null, null);
         };
-        ccAtk.dynOnTouchEntity = function(this_): Void {
-            tool.atk.AttackUtils.createFromMobAndHit(this, ccInf.power, null, this_);
+        ccAtk.dynOnTouchEntity = function(e): Void {
+            tool.atk.AttackUtils.createFromMobAndHit(this, ccInf.power, null, e);
         };
         this.throwInf = super.getOldSkillInfos("throw");
         this.throwAtk = super.createOldMobSkill(this.throwInf);

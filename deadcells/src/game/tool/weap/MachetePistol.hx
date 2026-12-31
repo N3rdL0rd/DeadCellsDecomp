@@ -55,10 +55,10 @@ class MachetePistol extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
-                this.hitFromWeapon(e1);
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
+                this.hitFromWeapon(e2);
                 anyHit = true;
             }
         }
@@ -85,10 +85,10 @@ class MachetePistol extends tool.Cooldown.Weapon {
         atk.setTag(2, super.isLastCycle());
         atk.setTag(7, super.isLastCycle());
         if (Std.is(e, en.Mob) && super.isLastCycle()) {
-            (cast e : en.Mob).onBodyPartCreated = function(parts: Array<en.BodyPart>) {
-                for (part in parts) {
+            (cast e : en.Mob).onBodyPartCreated = function(bodyParts: Array<en.BodyPart>) {
+                for (parts in bodyParts) {
                     var owner = this.owner;
-                    part.dx = (e == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(this.itemInf.props.distance, Float) * (0.07 + Math.random() * 0.07999999999999999);
+                    parts.dx = (e == null ? owner.dir : ((owner.cx + owner.xr) * 24.0 > (e.cx + e.xr) * 24.0 ? -1 : 1)) * cast(this.itemInf.props.distance, Float) * (0.07 + Math.random() * 0.07999999999999999);
                 }
             };
         }

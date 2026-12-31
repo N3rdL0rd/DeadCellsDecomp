@@ -60,9 +60,9 @@ class Werewolf extends en.mob.Rampager {
         if (id == "chain 2") {
             atk.canUse = () -> true;
             var originalOnExecute: ((Float) -> Void) = atk.dynOnExecute;
-            atk.dynOnExecute = (this_) -> {
+            atk.dynOnExecute = (r) -> {
         this.atkCount = 2;
-        originalOnExecute(this_);
+        originalOnExecute(r);
         return;
     };
         } else {

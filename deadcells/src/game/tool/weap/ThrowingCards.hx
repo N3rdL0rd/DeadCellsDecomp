@@ -37,13 +37,13 @@ class ThrowingCards extends tool.Cooldown.Weapon {
         var rx: Int = 96;
         var ry: Int = 72;
         var cycle: Int = super.get_cycle();
-        var ang1: Float;
+        var ang2: Float;
         var b: en.bu.Card;
                 var ang: Float;
         switch (cycle) {
             case 0:
-                ang1 = super.getBowTargetAng(cast 11, 0.2, null);
-                b = this.createCardBullet(ang1);
+                ang2 = super.getBowTargetAng(cast 11, 0.2, null);
+                b = this.createCardBullet(ang2);
                 var glowColor3: Int = cast(super.get_curSkillInf().glowColor, Int);
                 var value: Null<Float> = cast 2;
                 if (value == null) {
@@ -52,19 +52,19 @@ class ThrowingCards extends tool.Cooldown.Weapon {
                 b.removeAllLights(true);
                 b.createLight(glowColor3, 1.2 * cast(value, Float), 5.0 * (0.9 + Math.random() * 0.20000000000000007), 0.35);
             case 1:
-                ang1 = super.getBowTargetAng(cast 11, 0.2, null);
-                var frontCard: en.bu.Card = this.createCardBullet(ang1);
-                var behindCard: en.bu.Card = this.createCardBullet(ang1 + Math.PI);
+                ang2 = super.getBowTargetAng(cast 11, 0.2, null);
+                var frontCard: en.bu.Card = this.createCardBullet(ang2);
+                var behindCard: en.bu.Card = this.createCardBullet(ang2 + Math.PI);
                 frontCard.shootFromWeapon(this, this.owner.dir * 15);
                 behindCard.shootFromWeapon(this, -this.owner.dir * 15);
             case 2:
-                var value2: Float = -cast(super.get_curSkillInf().props.range, Float) / 2.0;
+                var startingAng: Float = -cast(super.get_curSkillInf().props.range, Float) / 2.0;
                 if (this.owner.dir < 0) {
-                    value2 += Math.PI;
+                    startingAng += Math.PI;
                 }
                 var stepAng: Float = cast(super.get_curSkillInf().props.range, Float) / cast(super.get_curSkillInf().props.count, Int);
                 for (i in 0...super.get_curSkillInf().props.count) {
-                    ang = value2 + i * stepAng;
+                    ang = startingAng + i * stepAng;
                     b = this.createCardBullet(ang);
                     var curSkillInf: Rows.StrikeRow;
                     curSkillInf = super.get_curSkillInf();
@@ -128,7 +128,7 @@ class ThrowingCards extends tool.Cooldown.Weapon {
                         }
                         item._itemData = dataItem.byId.get(enumParam);
                     }
-                    var itemData = item._itemData;
+                    var inf = item._itemData;
                     var atk: tool.atk.AttackData;
                     atk = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                     var owner3: en.Hero;
@@ -143,10 +143,10 @@ class ThrowingCards extends tool.Cooldown.Weapon {
                     value5 = value4 - owner3.hei * 0.5 - ((ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5);
                     var cx3: Float;
                     cx3 = owner2.cx;
-                    var a2: Float = Math.atan2(value5, (cx3 + owner2.xr) * 24.0 - (ammo.cx + ammo.xr) * 24.0);
-                    b = new en.bu.Card(this.owner, atk, a2, 1.2 + Math.random() * 0.10000000000000009, true);
+                    var ang: Float = Math.atan2(value5, (cx3 + owner2.xr) * 24.0 - (ammo.cx + ammo.xr) * 24.0);
+                    b = new en.bu.Card(this.owner, atk, ang, 1.2 + Math.random() * 0.10000000000000009, true);
                     b.init();
-                    b.initOrigin((ammo.cx + ammo.xr) * 24.0 + 12.0 * Math.cos(a2), (ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5 + 12.0 * Math.sin(a2));
+                    b.initOrigin((ammo.cx + ammo.xr) * 24.0 + 12.0 * Math.cos(ang), (ammo.cy + ammo.yr) * 24.0 - ammo.hei * 0.5 + 12.0 * Math.sin(ang));
                     b.maxDist = (cast 11) * 1.25 * 24.0;
                     b.enableHeroFalling(null);
                     var curSkillInf3: Rows.StrikeRow;
@@ -169,7 +169,7 @@ class ThrowingCards extends tool.Cooldown.Weapon {
                     var line: en.BulletTail;
                     line = en.BulletTail.Line(glowColor8, 0.7, null);
                     b.tail = line;
-                    this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), a2, b.getTailColor());
+                    this.owner._level.fx.shoot(this.get_shootX(), this.get_shootY(), ang, b.getTailColor());
                     ammo.destroy();
                 }
                 var cardAmmoList3: Array<en.bu.CardAmmo> = cast this.cardAmmoList;

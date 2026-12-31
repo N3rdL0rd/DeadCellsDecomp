@@ -225,13 +225,13 @@ class Dash extends Power {
             o.yr = 1.0;
         }
         this.startCY = o.cy;
-        for (i1 in 1...Std.int(this.range + 1.0)) {
+        for (i in 1...Std.int(this.range + 1.0)) {
             var owner5: Entity;
             owner5 = this.owner;
             var levelMap: LevelMap = (owner5._level == null ? null : owner5._level.map);
             var spotK: Int = 3;
             var n: Int;
-            n = o.cx + this.dir * i1 + o.cy * levelMap.wid;
+            n = o.cx + this.dir * i + o.cy * levelMap.wid;
             var flag3: Bool;
             if (n >= levelMap.fastSpots.length) {
                 flag3 = false;
@@ -244,10 +244,10 @@ class Dash extends Power {
             if (!flag3) {
                 var owner2: Entity;
                 owner2 = this.owner;
-                if (!(((owner2._level == null ? null : owner2._level.map)).hasColl((o.cx + this.dir * i1), o.cy))) {
+                if (!(((owner2._level == null ? null : owner2._level.map)).hasColl((o.cx + this.dir * i), o.cy))) {
                     var owner3: Entity;
                     owner3 = this.owner;
-                    hasColl = ((owner3._level == null ? null : owner3._level.map)).hasColl((o.cx + this.dir * i1), (o.cy - 1));
+                    hasColl = ((owner3._level == null ? null : owner3._level.map)).hasColl((o.cx + this.dir * i), (o.cy - 1));
                 } else {
                     hasColl = true;
                 }
@@ -259,8 +259,8 @@ class Dash extends Power {
                 canGoThrough = false;
                 if (this.owner._level != null) {
                     for (entity in this.owner._level.listCurrentQuadElements) {
-                        if (entity.cx == o.cx + this.dir * i1 && entity.cy == o.cy) {
-                            var flag4: Bool;
+                        if (entity.cx == o.cx + this.dir * i && entity.cy == o.cy) {
+                            var canGoThrough2: Bool;
                             if (Std.is(entity, en.inter.BreakableTile)) {
                                 var n2: Null<Int>;
                                 n2 = 5;
@@ -268,17 +268,17 @@ class Dash extends Power {
                                 infosFlagsProps = this.owner._level.map.infos.flagsProps;
                                 var omitted24590: Null<Int> = null;
                                 if (omitted24590 != null) {
-                                    flag4 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
+                                    canGoThrough2 = infosFlagsProps.genFlags & 1 << cast(null, Int) != 0;
                                 } else {
                                     var omitted24858: Null<Int> = null;
-                                    flag4 = (omitted24858 != null ? infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0 : (n2 != null ? infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0 : (omitted != null ? infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0 : omitted == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0)));
+                                    canGoThrough2 = (omitted24858 != null ? infosFlagsProps.lootFlags & 1 << cast(null, Int) != 0 : (n2 != null ? infosFlagsProps.gameplayFlags & 1 << cast(n2, Int) != 0 : (omitted != null ? infosFlagsProps.metaFlags & 1 << cast(null, Int) != 0 : omitted == null || infosFlagsProps.visualFlags & 1 << cast(null, Int) != 0)));
                                 }
-                                canGoThrough = flag4;
+                                canGoThrough = canGoThrough2;
                             } else {
-                                flag4 = false;
+                                canGoThrough2 = false;
                                 canGoThrough = false;
                             }
-                            if (flag4) {
+                            if (canGoThrough2) {
                                 break;
                             }
                         }
@@ -288,7 +288,7 @@ class Dash extends Power {
                     continue;
                 }
                 var i1_2: Float;
-                i1_2 = i1;
+                i1_2 = i;
                 i1_2 -= 0.5;
                 this.range = i1_2;
                 break;
@@ -477,9 +477,9 @@ class Dash extends Power {
             }
             itemData7 = (cast item9._itemData);
         }
-        var ratioF: Float = cast(propsRange, Float) / cast(itemData7.props.speed, Float);
+        var frames_needed: Float = cast(propsRange, Float) / cast(itemData7.props.speed, Float);
         var owner7: en.Hero = (cast this.owner : en.Hero);
-        var value2: Float = ratioF / 60.0;
+        var value2: Float = frames_needed / 60.0;
         var itemData8: Rows.ItemRow2;
         if (this.item == null) {
             itemData8 = null;
@@ -717,11 +717,11 @@ class Dash extends Power {
         }
         var enumParam: String;
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
+            var e2: Entity;
+            e2 = e.next();
             var flag: Bool;
-            if (e1.life > 0 && !e1.destroyed) {
-                if (e1.useRectHitbox) {
+            if (e2.life > 0 && !e2.destroyed) {
+                if (e2.useRectHitbox) {
                     if (dashHitArea.isCircle) {
                         var value3: Float;
                         if (dashHitArea.relativeTo == null) {
@@ -742,17 +742,17 @@ class Dash extends Power {
                             value3 = value4 + dashHitArea.x * dashHitArea.relativeTo.dir;
                         }
                         var e1Cx: Int;
-                        e1Cx = e1.cx;
+                        e1Cx = e2.cx;
                         var e1Cx2: Float;
-                        e1Cx2 = e1.cx;
+                        e1Cx2 = e2.cx;
                         var e1Xr: Float;
-                        e1Xr = e1.xr;
+                        e1Xr = e2.xr;
                         var value5: Float;
-                        value5 = (e1Cx2 + e1.xr) * 24.0;
+                        value5 = (e1Cx2 + e2.xr) * 24.0;
                         var e1Radius: Float;
-                        e1Radius = e1.radius;
+                        e1Radius = e2.radius;
                         var value6: Float;
-                        value6 = value5 - e1.radius;
+                        value6 = value5 - e2.radius;
                         var dashHitAreaWidPx: Float;
                         dashHitAreaWidPx = dashHitArea.widPx;
                         var flag2: Bool;
@@ -776,17 +776,17 @@ class Dash extends Power {
                                 value7 = value8 + dashHitArea.x * dashHitArea.relativeTo.dir;
                             }
                             var e1Cx3: Int;
-                            e1Cx3 = e1.cx;
+                            e1Cx3 = e2.cx;
                             var e1Cx4: Float;
-                            e1Cx4 = e1.cx;
+                            e1Cx4 = e2.cx;
                             var e1Xr2: Float;
-                            e1Xr2 = e1.xr;
+                            e1Xr2 = e2.xr;
                             var value9: Float;
-                            value9 = (e1Cx4 + e1.xr) * 24.0;
+                            value9 = (e1Cx4 + e2.xr) * 24.0;
                             var e1Radius2: Float;
-                            e1Radius2 = e1.radius;
+                            e1Radius2 = e2.radius;
                             var value10: Float;
-                            value10 = value9 + e1.radius;
+                            value10 = value9 + e2.radius;
                             var dashHitAreaWidPx2: Float;
                             dashHitAreaWidPx2 = dashHitArea.widPx;
                             flag2 = value7 < value10 + dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -832,21 +832,21 @@ class Dash extends Power {
                                 }
                             }
                             var e1Cy: Int;
-                            e1Cy = e1.cy;
+                            e1Cy = e2.cy;
                             var e1Cy2: Float;
-                            e1Cy2 = e1.cy;
+                            e1Cy2 = e2.cy;
                             var e1Yr: Float;
-                            e1Yr = e1.yr;
+                            e1Yr = e2.yr;
                             var value14: Float;
-                            value14 = (e1Cy2 + e1.yr) * 24.0;
+                            value14 = (e1Cy2 + e2.yr) * 24.0;
                             var e1Hei: Float;
-                            e1Hei = e1.hei;
+                            e1Hei = e2.hei;
                             var value15: Float;
-                            value15 = value14 - e1.hei * 0.5;
+                            value15 = value14 - e2.hei * 0.5;
                             var e1Hei2: Float;
-                            e1Hei2 = e1.hei;
+                            e1Hei2 = e2.hei;
                             var value16: Float;
-                            value16 = value15 - e1.hei * 0.5;
+                            value16 = value15 - e2.hei * 0.5;
                             var dashHitAreaWidPx3: Float;
                             dashHitAreaWidPx3 = dashHitArea.widPx;
                             flag3 = value11 >= value16 - dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -891,21 +891,21 @@ class Dash extends Power {
                                 }
                             }
                             var e1Cy3: Int;
-                            e1Cy3 = e1.cy;
+                            e1Cy3 = e2.cy;
                             var e1Cy4: Float;
-                            e1Cy4 = e1.cy;
+                            e1Cy4 = e2.cy;
                             var e1Yr2: Float;
-                            e1Yr2 = e1.yr;
+                            e1Yr2 = e2.yr;
                             var value20: Float;
-                            value20 = (e1Cy4 + e1.yr) * 24.0;
+                            value20 = (e1Cy4 + e2.yr) * 24.0;
                             var e1Hei3: Float;
-                            e1Hei3 = e1.hei;
+                            e1Hei3 = e2.hei;
                             var value21: Float;
-                            value21 = value20 - e1.hei * 0.5;
+                            value21 = value20 - e2.hei * 0.5;
                             var e1Hei4: Float;
-                            e1Hei4 = e1.hei;
+                            e1Hei4 = e2.hei;
                             var value22: Float;
-                            value22 = value21 + e1.hei * 0.5;
+                            value22 = value21 + e2.hei * 0.5;
                             var dashHitAreaWidPx4: Float;
                             dashHitAreaWidPx4 = dashHitArea.widPx;
                             flag = value17 < value22 + dashHitArea.widPx / 24.0 * 24.0 * 0.5 * 0.75;
@@ -932,17 +932,17 @@ class Dash extends Power {
                             value23 = value24 + dashHitArea.x * dashHitArea.relativeTo.dir;
                         }
                         var e1Cx5: Int;
-                        e1Cx5 = e1.cx;
+                        e1Cx5 = e2.cx;
                         var e1Cx6: Float;
-                        e1Cx6 = e1.cx;
+                        e1Cx6 = e2.cx;
                         var e1Xr3: Float;
-                        e1Xr3 = e1.xr;
+                        e1Xr3 = e2.xr;
                         var value25: Float;
-                        value25 = (e1Cx6 + e1.xr) * 24.0;
+                        value25 = (e1Cx6 + e2.xr) * 24.0;
                         var e1Radius3: Float;
-                        e1Radius3 = e1.radius;
+                        e1Radius3 = e2.radius;
                         var value26: Float;
-                        value26 = value25 - e1.radius;
+                        value26 = value25 - e2.radius;
                         var dashHitAreaWidPx5: Float;
                         dashHitAreaWidPx5 = dashHitArea.widPx;
                         var flag4: Bool;
@@ -966,17 +966,17 @@ class Dash extends Power {
                                 value27 = value28 + dashHitArea.x * dashHitArea.relativeTo.dir;
                             }
                             var e1Cx7: Int;
-                            e1Cx7 = e1.cx;
+                            e1Cx7 = e2.cx;
                             var e1Cx8: Float;
-                            e1Cx8 = e1.cx;
+                            e1Cx8 = e2.cx;
                             var e1Xr4: Float;
-                            e1Xr4 = e1.xr;
+                            e1Xr4 = e2.xr;
                             var value29: Float;
-                            value29 = (e1Cx8 + e1.xr) * 24.0;
+                            value29 = (e1Cx8 + e2.xr) * 24.0;
                             var e1Radius4: Float;
-                            e1Radius4 = e1.radius;
+                            e1Radius4 = e2.radius;
                             var value30: Float;
-                            value30 = value29 + e1.radius;
+                            value30 = value29 + e2.radius;
                             var dashHitAreaWidPx6: Float;
                             dashHitAreaWidPx6 = dashHitArea.widPx;
                             flag4 = value27 < value30 + dashHitArea.widPx * 0.5;
@@ -1022,21 +1022,21 @@ class Dash extends Power {
                                 }
                             }
                             var e1Cy5: Int;
-                            e1Cy5 = e1.cy;
+                            e1Cy5 = e2.cy;
                             var e1Cy6: Float;
-                            e1Cy6 = e1.cy;
+                            e1Cy6 = e2.cy;
                             var e1Yr3: Float;
-                            e1Yr3 = e1.yr;
+                            e1Yr3 = e2.yr;
                             var value34: Float;
-                            value34 = (e1Cy6 + e1.yr) * 24.0;
+                            value34 = (e1Cy6 + e2.yr) * 24.0;
                             var e1Hei5: Float;
-                            e1Hei5 = e1.hei;
+                            e1Hei5 = e2.hei;
                             var value35: Float;
-                            value35 = value34 - e1.hei * 0.5;
+                            value35 = value34 - e2.hei * 0.5;
                             var e1Hei6: Float;
-                            e1Hei6 = e1.hei;
+                            e1Hei6 = e2.hei;
                             var value36: Float;
-                            value36 = value35 - e1.hei * 0.5;
+                            value36 = value35 - e2.hei * 0.5;
                             var dashHitAreaHeiPx: Float;
                             dashHitAreaHeiPx = dashHitArea.heiPx;
                             flag5 = value31 >= value36 - dashHitArea.heiPx * 0.5;
@@ -1081,21 +1081,21 @@ class Dash extends Power {
                                 }
                             }
                             var e1Cy7: Int;
-                            e1Cy7 = e1.cy;
+                            e1Cy7 = e2.cy;
                             var e1Cy8: Float;
-                            e1Cy8 = e1.cy;
+                            e1Cy8 = e2.cy;
                             var e1Yr4: Float;
-                            e1Yr4 = e1.yr;
+                            e1Yr4 = e2.yr;
                             var value40: Float;
-                            value40 = (e1Cy8 + e1.yr) * 24.0;
+                            value40 = (e1Cy8 + e2.yr) * 24.0;
                             var e1Hei7: Float;
-                            e1Hei7 = e1.hei;
+                            e1Hei7 = e2.hei;
                             var value41: Float;
-                            value41 = value40 - e1.hei * 0.5;
+                            value41 = value40 - e2.hei * 0.5;
                             var e1Hei8: Float;
-                            e1Hei8 = e1.hei;
+                            e1Hei8 = e2.hei;
                             var value42: Float;
-                            value42 = value41 + e1.hei * 0.5;
+                            value42 = value41 + e2.hei * 0.5;
                             var dashHitAreaHeiPx2: Float;
                             dashHitAreaHeiPx2 = dashHitArea.heiPx;
                             flag = value37 < value42 + dashHitArea.heiPx * 0.5;
@@ -1160,40 +1160,40 @@ class Dash extends Power {
                             }
                         }
                         var e1Cx9: Int;
-                        e1Cx9 = e1.cx;
+                        e1Cx9 = e2.cx;
                         var e1Cx10: Float;
-                        e1Cx10 = e1.cx;
+                        e1Cx10 = e2.cx;
                         var e1Xr5: Float;
-                        e1Xr5 = e1.xr;
+                        e1Xr5 = e2.xr;
                         var value48: Float;
-                        value48 = (e1Cx10 + e1.xr) * 24.0;
+                        value48 = (e1Cx10 + e2.xr) * 24.0;
                         var e1Cy9: Int;
-                        e1Cy9 = e1.cy;
+                        e1Cy9 = e2.cy;
                         var e1Cy10: Float;
-                        e1Cy10 = e1.cy;
+                        e1Cy10 = e2.cy;
                         var e1Yr5: Float;
-                        e1Yr5 = e1.yr;
+                        e1Yr5 = e2.yr;
                         var value49: Float;
-                        value49 = (e1Cy10 + e1.yr) * 24.0;
+                        value49 = (e1Cy10 + e2.yr) * 24.0;
                         var e1Hei9: Float;
-                        e1Hei9 = e1.hei;
+                        e1Hei9 = e2.hei;
                         var value50: Float;
-                        value50 = value49 - e1.hei * 0.5;
+                        value50 = value49 - e2.hei * 0.5;
                         var dashHitAreaWidPx7: Float;
                         dashHitAreaWidPx7 = dashHitArea.widPx;
                         var value51: Float;
                         value51 = dashHitArea.widPx / 24.0 * 24.0 * 0.5;
                         var e1Radius5: Float;
-                        e1Radius5 = e1.radius;
+                        e1Radius5 = e2.radius;
                         var value52: Float;
-                        value52 = value51 + e1.radius;
+                        value52 = value51 + e2.radius;
                         var dashHitAreaWidPx8: Float;
                         dashHitAreaWidPx8 = dashHitArea.widPx;
                         var value53: Float;
                         value53 = dashHitArea.widPx / 24.0;
                         var e1Radius6: Float;
-                        e1Radius6 = e1.radius;
-                        flag = (value43 - value48) * (value43 - value48) + (value45 - value50) * (value45 - value50) <= value52 * (value53 * 24.0 * 0.5 + e1.radius);
+                        e1Radius6 = e2.radius;
+                        flag = (value43 - value48) * (value43 - value48) + (value45 - value50) * (value45 - value50) <= value52 * (value53 * 24.0 * 0.5 + e2.radius);
                     } else {
                         var value54: Float;
                         if (dashHitArea.relativeTo == null) {
@@ -1214,21 +1214,21 @@ class Dash extends Power {
                             value54 = value55 * 24.0 + dashHitArea.x * dashHitArea.relativeTo.dir;
                         }
                         var e1Cx11: Int;
-                        e1Cx11 = e1.cx;
+                        e1Cx11 = e2.cx;
                         var e1Cx12: Float;
-                        e1Cx12 = e1.cx;
+                        e1Cx12 = e2.cx;
                         var e1Xr6: Float;
-                        e1Xr6 = e1.xr;
+                        e1Xr6 = e2.xr;
                         var value56: Float;
-                        value56 = (e1Cx12 + e1.xr) * 24.0;
+                        value56 = (e1Cx12 + e2.xr) * 24.0;
                         var dashHitAreaWidPx9: Float;
                         dashHitAreaWidPx9 = dashHitArea.widPx;
                         var value57: Float;
                         value57 = value54 - dashHitArea.widPx * 0.5;
                         var e1Radius7: Float;
-                        e1Radius7 = e1.radius;
+                        e1Radius7 = e2.radius;
                         var flag6: Bool;
-                        if (value56 >= value57 - e1.radius * 0.75) {
+                        if (value56 >= value57 - e2.radius * 0.75) {
                             var value58: Float;
                             if (dashHitArea.relativeTo == null) {
                                 value58 = dashHitArea.x;
@@ -1248,20 +1248,20 @@ class Dash extends Power {
                                 value58 = value59 * 24.0 + dashHitArea.x * dashHitArea.relativeTo.dir;
                             }
                             var e1Cx13: Int;
-                            e1Cx13 = e1.cx;
+                            e1Cx13 = e2.cx;
                             var e1Cx14: Float;
-                            e1Cx14 = e1.cx;
+                            e1Cx14 = e2.cx;
                             var e1Xr7: Float;
-                            e1Xr7 = e1.xr;
+                            e1Xr7 = e2.xr;
                             var value60: Float;
-                            value60 = e1Cx14 + e1.xr;
+                            value60 = e1Cx14 + e2.xr;
                             var dashHitAreaWidPx10: Float;
                             dashHitAreaWidPx10 = dashHitArea.widPx;
                             var value61: Float;
                             value61 = value58 + dashHitArea.widPx * 0.5;
                             var e1Radius8: Float;
-                            e1Radius8 = e1.radius;
-                            flag6 = value60 * 24.0 < value61 + e1.radius * 0.75;
+                            e1Radius8 = e2.radius;
+                            flag6 = value60 * 24.0 < value61 + e2.radius * 0.75;
                         } else {
                             flag6 = false;
                         }
@@ -1304,24 +1304,24 @@ class Dash extends Power {
                                 }
                             }
                             var e1Cy11: Int;
-                            e1Cy11 = e1.cy;
+                            e1Cy11 = e2.cy;
                             var e1Cy12: Float;
-                            e1Cy12 = e1.cy;
+                            e1Cy12 = e2.cy;
                             var e1Yr6: Float;
-                            e1Yr6 = e1.yr;
+                            e1Yr6 = e2.yr;
                             var value65: Float;
-                            value65 = (e1Cy12 + e1.yr) * 24.0;
+                            value65 = (e1Cy12 + e2.yr) * 24.0;
                             var e1Hei10: Float;
-                            e1Hei10 = e1.hei;
+                            e1Hei10 = e2.hei;
                             var value66: Float;
-                            value66 = value65 - e1.hei * 0.5;
+                            value66 = value65 - e2.hei * 0.5;
                             var dashHitAreaHeiPx3: Float;
                             dashHitAreaHeiPx3 = dashHitArea.heiPx;
                             var value67: Float;
                             value67 = value62 - dashHitArea.heiPx * 0.5;
                             var e1Radius9: Float;
-                            e1Radius9 = e1.radius;
-                            flag7 = value66 >= value67 - e1.radius * 0.75;
+                            e1Radius9 = e2.radius;
+                            flag7 = value66 >= value67 - e2.radius * 0.75;
                         } else {
                             flag7 = false;
                         }
@@ -1363,24 +1363,24 @@ class Dash extends Power {
                                 }
                             }
                             var e1Cy13: Int;
-                            e1Cy13 = e1.cy;
+                            e1Cy13 = e2.cy;
                             var e1Cy14: Float;
-                            e1Cy14 = e1.cy;
+                            e1Cy14 = e2.cy;
                             var e1Yr7: Float;
-                            e1Yr7 = e1.yr;
+                            e1Yr7 = e2.yr;
                             var value71: Float;
-                            value71 = (e1Cy14 + e1.yr) * 24.0;
+                            value71 = (e1Cy14 + e2.yr) * 24.0;
                             var e1Hei11: Float;
-                            e1Hei11 = e1.hei;
+                            e1Hei11 = e2.hei;
                             var value72: Float;
-                            value72 = value71 - e1.hei * 0.5;
+                            value72 = value71 - e2.hei * 0.5;
                             var dashHitAreaHeiPx4: Float;
                             dashHitAreaHeiPx4 = dashHitArea.heiPx;
                             var value73: Float;
                             value73 = value68 + dashHitArea.heiPx * 0.5;
                             var e1Radius10: Float;
-                            e1Radius10 = e1.radius;
-                            flag = value72 < value73 + e1.radius * 0.75;
+                            e1Radius10 = e2.radius;
+                            flag = value72 < value73 + e2.radius * 0.75;
                         } else {
                             flag = false;
                         }
@@ -1389,18 +1389,18 @@ class Dash extends Power {
             } else {
                 flag = false;
             }
-            if (flag && (!this.isBack && !e1.cd.fastCheck.exists(-1944059904 | (this.item.permanentId & 2097151)) || this.isBack && !e1.cd.fastCheck.exists(-1941962752 | (this.item.permanentId & 2097151)))) {
+            if (flag && (!this.isBack && !e2.cd.fastCheck.exists(-1944059904 | (this.item.permanentId & 2097151)) || this.isBack && !e2.cd.fastCheck.exists(-1941962752 | (this.item.permanentId & 2097151)))) {
                 if (this.isBack) {
                     var e1Cd2: tool.Cooldown;
-                    e1Cd2 = e1.cd;
+                    e1Cd2 = e2.cd;
                     var item3: tool.InventItem;
                     item3 = this.item;
                     var n2: Int;
                     n2 = -1941962752 | (this.item.permanentId & 2097151);
                     var e1Cd: tool.Cooldown;
-                    e1Cd = e1.cd;
+                    e1Cd = e2.cd;
                     var frames: Float;
-                    frames = Math.ffloor(e1.cd.baseFps * 1000.0) / 1000.0;
+                    frames = Math.ffloor(e2.cd.baseFps * 1000.0) / 1000.0;
                     var fastCheck2: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                     fastCheck2 = e1Cd2.fastCheck;
                     var get2: tool.Cooldown.ToolCdInst;
@@ -1430,15 +1430,15 @@ class Dash extends Power {
                     }
                 } else {
                     var e1Cd3: tool.Cooldown;
-                    e1Cd3 = e1.cd;
+                    e1Cd3 = e2.cd;
                     var item4: tool.InventItem;
                     item4 = this.item;
                     var n3: Int;
                     n3 = -1944059904 | (this.item.permanentId & 2097151);
                     var e1Cd4: tool.Cooldown;
-                    e1Cd4 = e1.cd;
+                    e1Cd4 = e2.cd;
                     var frames2: Float;
-                    frames2 = Math.ffloor(e1.cd.baseFps * 1000.0) / 1000.0;
+                    frames2 = Math.ffloor(e2.cd.baseFps * 1000.0) / 1000.0;
                     var fastCheck4: haxe.ds.IntMap<tool.Cooldown.ToolCdInst>;
                     fastCheck4 = e1Cd3.fastCheck;
                     var get3: tool.Cooldown.ToolCdInst;
@@ -1467,7 +1467,7 @@ class Dash extends Power {
                         }
                     }
                 }
-                e1.cancelVelocities();
+                e2.cancelVelocities();
                 var owner6: Entity = this.owner;
                 var item5: tool.InventItem = this.item;
                 var itemData: Rows.ItemRow2;
@@ -1519,7 +1519,7 @@ class Dash extends Power {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(owner6, item5, itemData.props.power);
                 atk.addTag(14);
                 atk.addTag(7);
-                tool.atk.AttackUtils.hit(atk, e1);
+                tool.atk.AttackUtils.hit(atk, e2);
             }
         }
         var flag8: Bool;

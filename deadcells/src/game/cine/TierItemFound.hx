@@ -431,8 +431,8 @@ class TierItemFound extends GameCinematic {
             this.cm.__add(function(): Void {
         }, 150, null);
             this.cm.__add(() -> {
-        var rpSignal = this.cm.signal;
-            var value = function(): Void { rpSignal("anim"); };
+        var f = this.cm.signal;
+            var value = function(): Void { f("anim"); };
         hero.spr.get_anim().play("carryItem", null, null).reverse().onEnd(value);
         return;
     }, 0, null);

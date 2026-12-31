@@ -48,19 +48,19 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            if (super.canHit(e1, null)) {
+            var e2: Entity;
+            e2 = e.next();
+            if (super.canHit(e2, null)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 atk.addTag(2);
-                tool.atk.AttackUtils.hit(atk, e1);
+                tool.atk.AttackUtils.hit(atk, e2);
                 if (atk.isSuccess()) {
                     var e1Cd: tool.Cooldown;
-                    e1Cd = e1.cd;
-                    e1Cd._setF(1528823808, 0.1 * e1.cd.baseFps, false);
+                    e1Cd = e2.cd;
+                    e1Cd._setF(1528823808, 0.1 * e2.cd.baseFps, false);
                     var value6: Float;
                     value6 = this.owner.dir * cast(super.get_curSkillInf().props.bump, Float);
-                    e1.bump(value6, -0.15, null);
+                    e2.bump(value6, -0.15, null);
                     anyHit = true;
                 }
             }
@@ -87,24 +87,24 @@ class ExplosiveCrossBowOffHand extends tool.Cooldown.Weapon {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity;
-            e1 = e.next();
-            var flag: Bool = e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this.owner) && Math.sqrt(((e1.cx + e1.xr) - (cx + 0.5)) * ((e1.cx + e1.xr) - (cx + 0.5)) + ((e1.cy + e1.yr - 0.020833333333333332 * e1.hei) - (cy + 0.5)) * ((e1.cy + e1.yr - 0.020833333333333332 * e1.hei) - (cy + 0.5))) <= cast(super.get_curSkillInf().props.range, Float);
-            if (flag && e1.sightCheckCase(cx, cy, false, null) && !e1.cd.fastCheck.exists(1528823808)) {
+            var e2: Entity;
+            e2 = e.next();
+            var flag: Bool = e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this.owner) && Math.sqrt(((e2.cx + e2.xr) - (cx + 0.5)) * ((e2.cx + e2.xr) - (cx + 0.5)) + ((e2.cy + e2.yr - 0.020833333333333332 * e2.hei) - (cy + 0.5)) * ((e2.cy + e2.yr - 0.020833333333333332 * e2.hei) - (cy + 0.5))) <= cast(super.get_curSkillInf().props.range, Float);
+            if (flag && e2.sightCheckCase(cx, cy, false, null) && !e2.cd.fastCheck.exists(1528823808)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroWeapon(this, null);
                 a.addTag(14);
-                tool.atk.AttackUtils.hit(a, e1);
-                if (Std.is(e1, en.Mob)) {
+                tool.atk.AttackUtils.hit(a, e2);
+                if (Std.is(e2, en.Mob)) {
                     var value: Float;
-                    value = (px < (e1.cx + e1.xr) * 24.0 ? 1 : -1) * (0.4 + Math.random() * 0.19999999999999996) * cast(super.get_curSkillInf().props.bump, Float);
+                    value = (px < (e2.cx + e2.xr) * 24.0 ? 1 : -1) * (0.4 + Math.random() * 0.19999999999999996) * cast(super.get_curSkillInf().props.bump, Float);
                     var value2: Float;
                     value2 = -(0.1 + Math.random() * 0.1) * cast(super.get_curSkillInf().props.bump, Float);
-                    e1.bump(value, value2, null);
+                    e2.bump(value, value2, null);
                 }
                 if (a.isSuccess()) {
                     var value3: Float;
-                    value3 = cast(super.get_curSkillInf().props.duration, Float) * e1.getDiminishingFactor(26, 1, 3, null);
-                    e1.setAffectS(8, value3);
+                    value3 = cast(super.get_curSkillInf().props.duration, Float) * e2.getDiminishingFactor(26, 1, 3, null);
+                    e2.setAffectS(8, value3);
                 }
             }
         }

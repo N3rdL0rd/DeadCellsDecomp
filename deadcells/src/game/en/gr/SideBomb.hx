@@ -93,8 +93,8 @@ class SideBomb extends en.gr.GrenadeSkill {
         FlashLight.create(this._level, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 13411091, 120.0, cast 2, 0.6, null);
         var existings: Int = 0;
         var e: en.mob.S_HeroWorm = null;
-        for (e_it in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43454) : Array<en.mob.S_HeroWorm>)) {
-            e = e_it;
+        for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 43454) : Array<en.mob.S_HeroWorm>)) {
+            e = e2;
             if (e.parent == this.parent && e.sourceItem == this.item && e.life > 0 && !e.destroyed) {
                 existings++;
             }

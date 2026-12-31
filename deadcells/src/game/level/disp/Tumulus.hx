@@ -273,8 +273,8 @@ class Tumulus extends BiomeDisp {
                 }
             } }
         {     var ncolSelector: Selector = new Selector(512, 2105864, Compare.Equal, 0, null);
-            var rects1: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
-            for(rect in rects1){
+            var rects2: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
+            for(rect in rects2){
                 this.createRainDropEmitter(rect, true);
             } }
         { var ncolSelector = new Selector(65536, 274792456, Compare.Equal, 0, null);
@@ -302,11 +302,11 @@ class Tumulus extends BiomeDisp {
                 this.createRainDropEmitter(new Rectangle(rect.x-1, rect.y+1, 1,1), false, 0.2);
             } }
         this.displayLittleTumulus();
-        {     var ncolSelector1: Selector = new Selector(512, 2099722, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
-            var rects1 = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
+        {     var ncolSelector: Selector = new Selector(512, 2099722, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+            var rects2 = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
             var horizontalOffset: Int = 0;
             var flipMode = TileFlipMode.None;
-            for(rect in rects1){var grassDistribution:Array<Int>; grassDistribution=this.cutValueInSmallParts(rect.wid,3); for(value in grassDistribution){
+            for(rect in rects2){var grassDistribution:Array<Int>; grassDistribution=this.cutValueInSmallParts(rect.wid,3); for(value in grassDistribution){
                     var rng4: Rand = this.rng;
                     var seed2: Float = rng4.seed;
                     var seed: Float = (seed2 * 16807.0) % 2147483647.0;
@@ -322,9 +322,9 @@ class Tumulus extends BiomeDisp {
                 }
                 horizontalOffset=0;
             } }
-        {     var ncolSelector11: Selector = new Selector(4194304, 272650250, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
-            var rects1 = this.lmap.parser.getCoveringRectangles(ncolSelector11, SplitMode.Horizontal);
-            var rects=rects1.filter(function(obj) return obj.wid>4);
+        {     var ncolSelector: Selector = new Selector(4194304, 272650250, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+            var rects2 = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
+            var rects=rects2.filter(function(obj) return obj.wid>4);
             for(rect in rects){
                 var lmap6=this.lmap;var x=rect.x; var y=rect.y-2;
                 var flag:Bool;
@@ -339,20 +339,20 @@ class Tumulus extends BiomeDisp {
                 this.displayPlatformBottom(rect);
             } }
         { var ncolSelector = new Selector(8, 26, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
-            var rects1 = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
-            var bigRects=rects1.filter(function(r) return r.wid>9 && r.hei>4);
-            var midRects=rects1.filter(function(r) return r.wid>4 && r.hei>4);
+            var rects2 = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.MinRects);
+            var bigRects=rects2.filter(function(r) return r.wid>9 && r.hei>4);
+            var midRects=rects2.filter(function(r) return r.wid>4 && r.hei>4);
             midRects=midRects.filter(function(r) return r.wid<10);
-            var smallRects=rects1.filter(function(r) return r.wid>2 && r.hei>4);
-            var narrow=smallRects.filter(function(r) return r.wid<5);
+            var smallRects=rects2.filter(function(r) return r.wid>2 && r.hei>4);
+            var smallRects2=smallRects.filter(function(r) return r.wid<5);
             this.disposeAlcove(bigRects, "alcove10", 10);
             this.disposeAlcove(midRects, "alcove5", 5);
-            this.disposeAlcove(narrow, "alcove3", 3); }
-        { for(r1001 in this.lmap.rooms){
-                var ms: Array<Marker> = r1001.getMarkersOfType("CustomDeco");
+            this.disposeAlcove(smallRects2, "alcove3", 3); }
+        { for(r in this.lmap.rooms){
+                var ms: Array<Marker> = r.getMarkersOfType("CustomDeco");
                 for (m in ms) {
                     if (m.customId == "column") {
-                        var cx:Int; cx=r1001.x+m.cx; var cy:Int; cy=r1001.y+m.cy;var numberOfMid=Std.int((m.height-4)/2.0);
+                        var cx:Int; cx=r.x+m.cx; var cy:Int; cy=r.y+m.cy;var numberOfMid=Std.int((m.height-4)/2.0);
                         var groupBackWallProps2: StaticGeometryGroup = this.groupBackWallProps;
                         super.addTile(groupBackWallProps2, "colonneTop", cx, cy, 0.0, 0.0, 0.0, 0.0, 262144, 0, null, TileFlipMode.None, null, null);
                         var numberOfMid2: Int = numberOfMid;
@@ -379,7 +379,7 @@ class Tumulus extends BiomeDisp {
         var value6: Float;
         var n5: Int;
         var n6: Int;
-        var value7: Int;
+        var frame: Int;
         var groupBackWalls: StaticGeometryGroup;
         var ref: hl.Ref<Int>;
         var bytes: hl.Bytes;
@@ -410,27 +410,27 @@ class Tumulus extends BiomeDisp {
         var value20: Float;
         { var r: Rectangle;
             if (this.lmap == null || this.lmap.rooms[0] == null || this.lmap.rooms[0].genData.specificBiome == null || this.lmap.rooms[0].genData.specificBiome != "TumulusInt") {
-                var ncolSelector1 = new Selector(8, 268697626, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
-                var rects = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
+                var ncolSelector = new Selector(8, 268697626, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+                var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
                 rects=rects.filter(function(obj) return obj.hei>3 && obj.wid>3);
                 var flipMode=TileFlipMode.None;
-                for(r in rects){var rng=this.rng;var s=(rng.seed*16807.0)%2147483647.0; rng.seed=s; var value7=(Std.int(s)&1073741823)%4;
+                for(r in rects){var rng=this.rng;var s=(rng.seed*16807.0)%2147483647.0; rng.seed=s; var frame=(Std.int(s)&1073741823)%4;
                     if(r.wid>5 && r.hei>5){
                         var groupBackWalls = this.groupBackWalls;
-                        var value8 = "ouverture" + value7;
+                        var value8 = "ouverture" + frame;
                         var addTile = super.addTile(groupBackWalls, value8, r.x, r.y, 0.0, 0.0, 0.0, 0.0, 786448, 262144, null, flipMode, null, null);
                         if (addTile != null) {
-                            var value13 = "tmOuvertureGlow" + value7;
+                            var value13 = "tmOuvertureGlow" + frame;
                             var beGlow=super.addFX(value13,r.x,r.y,0.0,0.0); beGlow.x=r.x*24; beGlow.y=r.y*24; beGlow.a=0.25;
-                            var value16 = "tmOuvertureRay" + value7;
+                            var value16 = "tmOuvertureRay" + frame;
                             var beRay=super.addFX(value16,r.x,r.x,0.0,0.0); beRay.x=r.x*24; beRay.y=r.y*24; beRay.a=0.15;
                             super.addDecoLight((r.x+5.5)*24.0,(r.y+5.5)*24.0,"TumulusCandle");
                         }
                     }
                 }
             } }
-        var ncolSelector1 = new Selector(4194304, 272650250, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
-        var rects = this.lmap.parser.getCoveringRectangles(ncolSelector1, SplitMode.Horizontal);
+        var ncolSelector = new Selector(4194304, 272650250, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
+        var rects = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Horizontal);
         for(rect in rects){
             for (i in 0...rect.wid) {
                 var rng5: Rand = this.rng;
@@ -962,14 +962,14 @@ class Tumulus extends BiomeDisp {
         var cy: Int;
         var ncolSelector: Selector = new Selector(8, 8, Compare.Equal, 0, (v) -> (v & 64 == 64) == (v & 128 == 128));
         var rects: Array<Rectangle> = this.lmap.parser.getCoveringRectangles(ncolSelector, SplitMode.Vertical);
-        var rects1: Array<Rectangle> = ([] : Array<Rectangle>);
+        var rects2: Array<Rectangle> = ([] : Array<Rectangle>);
         for (rect in rects) {
             if (rect.wid > 1) {
-                rects1.push(rect);
+                rects2.push(rect);
             }
         }
         var rectangles: Array<Rectangle> = ([] : Array<Rectangle>);
-        for (rect2 in rects1) {
+        for (rect2 in rects2) {
             roomAt = self.lmap.getRoomAt(rect2.x, rect2.y);
             if (roomAt != null && roomAt.rGroup == 94) {
                 rectangles.push(rect2);
@@ -1316,14 +1316,14 @@ class Tumulus extends BiomeDisp {
                 dirtExtRect.rectangle.x--;
             }
         }
-        for (rect1 in topExtCornerRect) {
-            rectCandidates.push(rect1);
+        for (rect in topExtCornerRect) {
+            rectCandidates.push(rect);
         }
-        for (rect1 in bottomIntCornerRect) {
-            rectCandidates.push(rect1);
+        for (rect in bottomIntCornerRect) {
+            rectCandidates.push(rect);
         }
-        for (rect1 in horizontalDirtExtRect) {
-            rectCandidates.push(rect1);
+        for (rect in horizontalDirtExtRect) {
+            rectCandidates.push(rect);
         }
         return rectCandidates;
     }

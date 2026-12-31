@@ -165,7 +165,7 @@ var iconHei: Float = (iconbgSize + n6) * icon.get_pixelScale();
         this.clYes = new ControlLabel([14], Lang.t.get("Valider",null), null, null, null, null);
         this.clYes.set_enableInteractive(true);
         this.clYes.interactive.set_cursor(hxd.Cursor.Button);
-        this.clYes.interactive.onClick = (this_) -> {
+        this.clYes.interactive.onClick = (e) -> {
         Audio.ME.playUIEvent((cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("sfx/ui/menu_select.wav", hxd.res.Sound); }) : hxd.res.Sound), null);
         onValidate();
         this.destroyed = true;

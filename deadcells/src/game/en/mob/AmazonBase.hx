@@ -201,15 +201,15 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     var chargingOldSkill: OldSkill;
                     chargingOldSkill = this.getChargingOldSkill();
                     var framesToSec: Float = (chargingOldSkill.chargeF > 0.0 ? chargingOldSkill.framesToSec(chargingOldSkill.chargeF) : 0.0);
-                    var remainingCharge1: Float;
-                    remainingCharge1 = framesToSec + this.getChargingOldSkill().lockControlsAfterUseS;
+                    var remainingCharge2: Float;
+                    remainingCharge2 = framesToSec + this.getChargingOldSkill().lockControlsAfterUseS;
                     var cd3: tool.Cooldown;
                     cd3 = this.cd;
                     var cd2: tool.Cooldown;
                     cd2 = this.cd;
-                    remainingCharge1 += this.getNextIsTpWaitTime();
-                    remainingCharge1 *= cd2.baseFps;
-                    cd3._setF(1046478848, remainingCharge1, false);
+                    remainingCharge2 += this.getNextIsTpWaitTime();
+                    remainingCharge2 *= cd2.baseFps;
+                    cd3._setF(1046478848, remainingCharge2, false);
                 }
             } else {
                 this.tpAwayFromHero(0.1, true, false);
@@ -279,10 +279,10 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
 
     public function pickASpotToTP(far: Bool = false, close: Bool = false): Void {
         var debug: Bool = false;
-        var startCx: Int = this.cx;
-        var endCx: Int = this.cx;
+        var lx: Int = this.cx;
+        var rx: Int = this.cx;
         var pts: Array<tool.CPoint> = ([] : Array<tool.CPoint>);
-        for (x in startCx - 2...(endCx + 2)) {
+        for (x in lx - 2...(rx + 2)) {
             var me: pr.Game = pr.Game.ME;
             var y: Int = me.hero.cy;
             while (y > 0) {
@@ -659,7 +659,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 if (!x.hasNext()) {
                     break;
                 }
-                var x2: Int = x.next();
+                var x: Int = x.next();
                 var levelMap2: LevelMap;
                 if (this._level == null) {
                     levelMap2 = null;
@@ -668,7 +668,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 }
                 var n2: Int = this.aTarget.get_pf().walkY + 1;
                 var flag: Bool;
-                if (levelMap2.hasColl(x2, n2)) {
+                if (levelMap2.hasColl(x, n2)) {
                     var levelMap3: LevelMap;
                     if (this._level == null) {
                         levelMap3 = null;
@@ -676,7 +676,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                         levelMap3 = this._level.map;
                     }
                     var walkY3: Int = this.aTarget.get_pf().walkY;
-                    flag = !(levelMap3.hasColl(x2, walkY3));
+                    flag = !(levelMap3.hasColl(x, walkY3));
                 } else {
                     flag = false;
                 }
@@ -688,7 +688,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     } else {
                         levelMap4 = this._level.map;
                     }
-                    var n3: Int = x2 + (this.aTarget.get_pf().walkY + 1) * levelMap4.wid;
+                    var n3: Int = x + (this.aTarget.get_pf().walkY + 1) * levelMap4.wid;
                     var flag3: Bool;
                     if (n3 >= levelMap4.fastSpots.length) {
                         flag3 = false;
@@ -702,7 +702,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     flag2 = false;
                 }
                 if (flag2) {
-                    pfCells.push(x2);
+                    pfCells.push(x);
                 }
             }
             var dh: tool.DecisionHelper<Int> = new tool.DecisionHelper<Int>((cast pfCells : Array<Int>));
@@ -761,8 +761,8 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     });
                 }
             }
-            var x1: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
-            if (x1 != null) {
+            var x2: Null<Int> = (cast dh : tool.DecisionHelper<Null<Int>>).getBest();
+            if (x2 != null) {
                 if (this.teleportTo == null) {
                     this.teleportTo = new tool.CPoint(0, 0);
                 }
@@ -771,7 +771,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
             }
             var teleportTo3: tool.CPoint = this.teleportTo;
             var walkY4: Int = this.aTarget.get_pf().walkY;
-            teleportTo3.cx = cast(x1, Int);
+            teleportTo3.cx = cast(x2, Int);
             teleportTo3.cy = walkY4;
             return true;
             }
@@ -1030,9 +1030,9 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                 return;
             }
             var hero: en.Hero = this._level.game.hero;
-            var lootGen: level.LootGen = new level.LootGen((this._level == null ? null : this._level.game.user), [this._level.map], this._level.map.seed, new tool.TierDistribution(), hero, false, true);
-            lootGen.rseed = new Rand(lootGen.baseSeed + 667);
-            lootGen.initPools();
+            var lootgen: level.LootGen = new level.LootGen((this._level == null ? null : this._level.game.user), [this._level.map], this._level.map.seed, new tool.TierDistribution(), hero, false, true);
+            lootgen.rseed = new Rand(lootgen.baseSeed + 667);
+            lootgen.initPools();
             var item: tool.InventItem = tool.InventItem.fromItem("GreedGem", null);
             var i: Int = 0;
             if (this._infos == null) {
@@ -1090,12 +1090,12 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                         super.addToLoot(LootType.InvItem(tool.InventItem.fromItem("QuarterUp", null)));
                     }
                 }
-                loots = [lootGen.pickAny(1, 0, 0), lootGen.pickAny(0, 1, 0)];
+                loots = [lootgen.pickAny(1, 0, 0), lootgen.pickAny(0, 1, 0)];
                 for (item in loots) {
                     if (item == null) {
                         continue;
                     }
-                    lootGen.finalizeItem(item, Std.int(cast 1), (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)), ["boss"]);
+                    lootgen.finalizeItem(item, Std.int(cast 1), (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)), ["boss"]);
                     var user7: User = (this._level == null ? null : this._level.game.user);
                     var n: Int;
                     n = user7.itemMeta.f_getMaxUpgradeLevel() + 1;
@@ -1108,7 +1108,7 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                             break;
                         }
                         if (item.canReceiveAffix("QualityUp") && !item.hasAffix("Cursed") && !item.hasTag("RustyItem") && !item.hasTag("DualWeaponOffhand")) {
-                            lootGen.upgradeAndRerollItem(item, up);
+                            lootgen.upgradeAndRerollItem(item, up);
                         }
                     }
                     super.addToLoot(LootType.InvItem(item));
@@ -1203,11 +1203,11 @@ class AmazonBase extends en.Mob implements en.interfaces.BossRushEntity {
                     }
                     if (hero.shouldGetFlawlessAchievement()) {
                         if (all[all.length - 1].item == "FlawlessServante") {
-                            var drop1: en.loot.Blueprint;
-                            drop1 = new en.loot.Blueprint(this._level, this.cx, this.cy, "FlawlessServante");
-                            drop1.init();
+                            var drop: en.loot.Blueprint;
+                            drop = new en.loot.Blueprint(this._level, this.cx, this.cy, "FlawlessServante");
+                            drop.init();
                             var roll2: Float = (null == null ? Math.random() : (null : () -> Dynamic)());
-                            drop1.dx = -0.25 + (0.25 - -0.25) * roll2;
+                            drop.dx = -0.25 + (0.25 - -0.25) * roll2;
                         }
                     }
                 }

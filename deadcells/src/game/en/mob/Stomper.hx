@@ -325,15 +325,15 @@ class Stomper extends en.Mob {
                 this.queueAttack(downcast, false, 1);
             }
         };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("jump");
-        this.jumpInf = inf1;
-        var s: OldSkill = super.createOldSkill(inf1.id, null);
-        s.setTimers(inf1.charge, inf1.coolDown, null);
-        s.useSoundsFromMob(inf1);
+        var inf2: Rows.MobSkillRow = super.getOldSkillInfos("jump");
+        this.jumpInf = inf2;
+        var s: OldSkill = super.createOldSkill(inf2.id, null);
+        s.setTimers(inf2.charge, inf2.coolDown, null);
+        s.useSoundsFromMob(inf2);
         s.dynOnChargeStart = () -> {
-        var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
+        var loop: AnimManager = this.spr.get_anim().play(inf2.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+            loop.stack[loop.stack.length - 1].speed = cast(inf2.chargeAnimSpd, Float);
         }
         s.playChargeSfx(null, null);
         return;
@@ -342,7 +342,7 @@ class Stomper extends en.Mob {
         s.dynOnExecute = (inf) -> {
         var value: Float;
         var d: Float;
-        var propsDistance: Float = cast(inf1.props.distance, Float);
+        var propsDistance: Float = cast(inf2.props.distance, Float);
         if (this.aTarget == null) {
             value = 999.0;
         } else {
@@ -354,7 +354,7 @@ class Stomper extends en.Mob {
         } else {
             d = value;
         }
-        this.get_mvWalk().hJump(this.dir * d, cast(inf1.props.height, Float), cast(inf1.props.speed, Float), false);
+        this.get_mvWalk().hJump(this.dir * d, cast(inf2.props.height, Float), cast(inf2.props.speed, Float), false);
         var cd2: tool.Cooldown = this.cd;
         cd2._setF(1226833920, 99999.0 * this.cd.baseFps, false);
         this.spr.get_anim().stopWithStateAnims();
@@ -981,22 +981,22 @@ class Stomper extends en.Mob {
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e1: Entity;
-                    e1 = e.next();
+                    var e2: Entity;
+                    e2 = e.next();
                     var flag2: Bool;
-                    if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
+                    if (e2.life > 0 && !e2.destroyed && e2.canBeHitBy(this)) {
                         var value: Float;
-                        value = (this.stomp.cx + 0.5) * 24.0 - (e1.cx + e1.xr) * 24.0;
+                        value = (this.stomp.cx + 0.5) * 24.0 - (e2.cx + e2.xr) * 24.0;
                         flag2 = (value < 0.0 ? -value : value) <= 36.0;
                     } else {
                         flag2 = false;
                     }
-                    if (flag2 && e1.cy == this.stomp.cy && !e1.cd.fastCheck.exists(-2057306112)) {
+                    if (flag2 && e2.cy == this.stomp.cy && !e2.cd.fastCheck.exists(-2057306112)) {
                         a = tool.atk.AttackUtils.createFromMob(this, inf.power, null);
                         a.addTag(7);
-                        tool.atk.AttackUtils.hit(a, e1);
-                        var e1Cd: tool.Cooldown = e1.cd;
-                        var effectCooldown: tool.Cooldown = e1.cd;
+                        tool.atk.AttackUtils.hit(a, e2);
+                        var e1Cd: tool.Cooldown = e2.cd;
+                        var effectCooldown: tool.Cooldown = e2.cd;
                         e1Cd._setF(-2057306112, cast(inf.props.effectCD, Float) * (1.0 / atk.getCastSpeed()) * effectCooldown.baseFps, false);
                     }
                 }

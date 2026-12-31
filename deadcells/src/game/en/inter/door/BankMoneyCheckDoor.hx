@@ -60,8 +60,8 @@ class BankMoneyCheckDoor extends en.inter.Door {
             var frameNull: Null<Int> = null;
             e.iconText(Assets.fx.getTile("iconGold", frameNull), Lang.t.get("U28_MONEY_CHECKDOOR_PAY ::moneyLeftToPay::",{ _moneyLeftToPay: this._level.game.data.debt }), 11607601, null);
         } else {
-            var e1: LightTip = super.createLightTip(null);
-            e1.addActivate(Lang.t.get("Ouvrir",null), null, null);
+            var e: LightTip = super.createLightTip(null);
+            e.addActivate(Lang.t.get("Ouvrir",null), null, null);
         }
     }
 

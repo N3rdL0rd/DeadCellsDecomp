@@ -27,8 +27,8 @@ class RichterDeath extends HeroDeathBase {
         this.wrapper.alpha = 0.0;
         this.titleMask.alpha = 0.0;
         super.sendDeathStats();
-        for (e1 in this.hero._level.entities) {
-            e1.hideUI();
+        for (e in this.hero._level.entities) {
+            e.hideUI();
         }
         Audio.ME.stopMusic(cast 4);
         var tpSwordFound: Bool = e.hasBlueprint("TPSword") && !Main.ME.user.itemMeta.hasRevealedItem("TPSword");

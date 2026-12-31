@@ -35,7 +35,7 @@ class PrisonCourtyard extends BiomeDisp {
     public override function render(): Void {
         this.horizonY = 0;
         var lmapWid: Int = this.lmap.wid;
-        for (cx in 0...lmapWid) {
+        for (cy2 in 0...lmapWid) {
             var lmapHei: Int;
             lmapHei = this.lmap.hei;
             for (cy in 1...lmapHei) {
@@ -44,13 +44,13 @@ class PrisonCourtyard extends BiomeDisp {
                 var wid: Int;
                 wid = lmap3.wid;
                 var c: Int;
-                c = lmap3.collisions[cx + cy * lmap3.wid];
+                c = lmap3.collisions[cy2 + cy * lmap3.wid];
                 var flag: Bool;
                 if (c & 2 == 0) {
                     var lmap2: LevelMap;
                     lmap2 = this.lmap;
                     var n: Int;
-                    n = cx + cy * lmap2.wid;
+                    n = cy2 + cy * lmap2.wid;
                     if (n >= lmap2.fastSpots.length) {
                         flag = false;
                     } else {
@@ -251,14 +251,14 @@ class PrisonCourtyard extends BiomeDisp {
     public function addParrallaxAlcove(z: DecoZone, withParallax: Bool): Void {
         var cx: Int = Std.int((z.xmax + z.xmin) * 0.5);
         var cy: Int = z.ymax - 1;
-        super.addTile(this.groupBackWallProps, "archeParallax", cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, (this_, xmin, xmax, ymin, ymax, pxmin, pxmax, pymin) -> {
+        super.addTile(this.groupBackWallProps, "archeParallax", cx, cy, 0.5, 1.0, 0.5, 1.0, 262160, null, (xmin2, xmax2, ymin2, ymax2, pxmin2, pxmax2, pymin2, pymax) -> {
         if (withParallax) {
             var toTile2: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/courtyard/archeSmallBg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-            this.addBgScroller(this_, xmin, xmax, ymin, toTile2, 0.75, 1.0, true, null, null);
+            this.addBgScroller(xmin2, xmax2, ymin2, ymax2, toTile2, 0.75, 1.0, true, null, null);
             var toTile3: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/courtyard/archeSmallFg_0.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-            this.addBgScroller(this_, xmin, xmax, ymin, toTile3, 0.85, 1.0, true, null, null);
+            this.addBgScroller(xmin2, xmax2, ymin2, ymax2, toTile3, 0.85, 1.0, true, null, null);
             var toTile4: h2d.Tile = (cast ({ var loader = hxd.Res.get_loader(); loader.loadCache("scroller/courtyard/fog.png", hxd.res.Image); }) : hxd.res.Image).toTile();
-            var fo: h2d.Bitmap = this.addBgScroller(this_, xmin, xmax, ymin, toTile4, 0.9, 1.0, true, null, null);
+            var fo: h2d.Bitmap = this.addBgScroller(xmin2, xmax2, ymin2, ymax2, toTile4, 0.9, 1.0, true, null, null);
             fo.blendMode = h2d.BlendMode.Add;
             fo.alpha = 0.25;
         }
@@ -334,15 +334,15 @@ class PrisonCourtyard extends BiomeDisp {
         var botTiles: Array<h2d.Tile> = tiles3;
         var rpThis = this;
         var levelSlib4: SpriteLib = this.level.slib;
-        var rptopTiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        var topTiles3: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (horizonY2 in (levelSlib4.groups.get("bg/bgNearDTile") : LibGroup).anim) {
-            rptopTiles.push(rpThis.level.slib.getTile("bg/bgNearDTile", horizonY2, 0.0, 1.0, null));
+            topTiles3.push(rpThis.level.slib.getTile("bg/bgNearDTile", horizonY2, 0.0, 1.0, null));
         }
-    var topTiles = rptopTiles;
-        p1.hfill(botTiles, this.horizonY, null, null, 1.0, this.rng.random, (p, rpTiles, rpTop) -> {
+    var ti = topTiles3;
+        p1.hfill(botTiles, this.horizonY, null, null, 1.0, this.rng.random, (p, ey, ti2) -> {
         var bounds: h2d.col.Bounds = p1.bounds;
         var value: Float = p1.vhei / (bounds.yMax - bounds.yMin);
-        p1.vfill([topTiles[rpTop]], p, rpTiles - botTiles[rpTop].height * ((1.0 - value) * p1.scrollY + value), this.lmap.bounds.yMin, null, this.rng.random, null);
+        p1.vfill([ti[ti2]], p, ey - botTiles[ti2].height * ((1.0 - value) * p1.scrollY + value), this.lmap.bounds.yMin, null, this.rng.random, null);
         return;
     });
         var p2: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.65, 1.0);
@@ -371,18 +371,18 @@ class PrisonCourtyard extends BiomeDisp {
         for (horizonY2 in (levelSlib6.groups.get("bg/bgNearC") : LibGroup).anim) {
             tiles4.push(rpThis.level.slib.getTile("bg/bgNearC", horizonY2, 0.0, 1.0, null));
         }
-        var botTiles1: Array<h2d.Tile> = tiles4;
+        var botTiles3: Array<h2d.Tile> = tiles4;
         var rpThis = this;
         var levelSlib7: SpriteLib = this.level.slib;
-        var rptopTiles1: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
+        var topTiles: Array<h2d.Tile> = ([] : Array<h2d.Tile>);
         for (horizonY2 in (levelSlib7.groups.get("bg/bgNearCTile") : LibGroup).anim) {
-            rptopTiles1.push(rpThis.level.slib.getTile("bg/bgNearCTile", horizonY2, 0.0, 1.0, null));
+            topTiles.push(rpThis.level.slib.getTile("bg/bgNearCTile", horizonY2, 0.0, 1.0, null));
         }
-    var topTiles1 = rptopTiles1;
-        p2.hfill(botTiles1, this.horizonY, null, null, 1.0, this.rng.random, (p, botTiles, topTiles) -> {
+    var topTiles4 = topTiles;
+        p2.hfill(botTiles3, this.horizonY, null, null, 1.0, this.rng.random, (p, botTiles, ti) -> {
         var bounds: h2d.col.Bounds = p2.bounds;
         var value: Float = p2.vhei / (bounds.yMax - bounds.yMin);
-        p2.vfill([topTiles1[topTiles]], p, botTiles - botTiles1[topTiles].height * ((1.0 - value) * p2.scrollY + value), this.lmap.bounds.yMin, null, this.rng.random, null);
+        p2.vfill([topTiles4[ti]], p, botTiles - botTiles3[ti].height * ((1.0 - value) * p2.scrollY + value), this.lmap.bounds.yMin, null, this.rng.random, null);
         return;
     });
         var p3: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.75, 1.0);
@@ -419,10 +419,10 @@ class PrisonCourtyard extends BiomeDisp {
             rptopTiles2.push(rpThis.level.slib.getTile("bg/bgNearBTile", horizonY2, 0.0, 1.0, null));
         }
     var topTiles2 = rptopTiles2;
-        p3.hfill(botTiles2, this.horizonY, null, null, 1.0, this.rng.random, (p, botTiles, topTiles) -> {
+        p3.hfill(botTiles2, this.horizonY, null, null, 1.0, this.rng.random, (p, botTiles, ti) -> {
         var bounds: h2d.col.Bounds = p3.bounds;
         var value: Float = p3.vhei / (bounds.yMax - bounds.yMin);
-        p3.vfill([topTiles2[topTiles]], p, botTiles - botTiles2[topTiles].height * ((1.0 - value) * p3.scrollY + value), this.lmap.bounds.yMin, null, this.rng.random, null);
+        p3.vfill([topTiles2[ti]], p, botTiles - botTiles2[ti].height * ((1.0 - value) * p3.scrollY + value), this.lmap.bounds.yMin, null, this.rng.random, null);
         return;
     });
         var p4: ParallaxGroup = super.createParallaxGroup(t, Const.DP_BACKGROUND, 0.85, 1.0);
@@ -488,26 +488,26 @@ class PrisonCourtyard extends BiomeDisp {
         t.flipY();
         t.dx = -Std.int(0.0 * t.width);
         t.dy = -Std.int(1.0 * t.height);
-        var e1: h2d.Bitmap = new h2d.Bitmap(t, p);
+        var e2: h2d.Bitmap = new h2d.Bitmap(t, p);
         var pVwid2: Float = p.vwid;
         var pBounds6: h2d.col.Bounds = p.bounds;
-        e1.scaleX = ((pBounds6.xMax - pBounds6.xMin - pVwid2) * p.scrollX + pVwid2) / e1.tile.width;
+        e2.scaleX = ((pBounds6.xMax - pBounds6.xMin - pVwid2) * p.scrollX + pVwid2) / e2.tile.width;
         var pVhei2: Float = p.vhei;
         var pBounds7: h2d.col.Bounds = p.bounds;
-        e1.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei2) * p.scrollY + pVhei2) / e1.tile.height;
-        e1.scaleY *= 0.5;
-        var e1Color: h3d.Vector = e1.color;
+        e2.scaleY = ((pBounds7.yMax - pBounds7.yMin - pVhei2) * p.scrollY + pVhei2) / e2.tile.height;
+        e2.scaleY *= 0.5;
+        var e1Color: h3d.Vector = e2.color;
         e1Color.x = 0.0;
         e1Color.y = 0.011764705882352941;
         e1Color.z = 0.43137254901960786;
         e1Color.w = 1.0;
-        e1.alpha = 0.6;
+        e2.alpha = 0.6;
         var p = super.createParallax(Const.DP_BACKGROUND, 0.0, 0.0);
         var rpKey263 = "bg/" + "sun";
         var t = atlas.getTile(rpKey263, 0);
-        var e11: h2d.Bitmap = new h2d.Bitmap(t, p);
-        e11.blendMode = h2d.BlendMode.Add;
-        e11.alpha = 0.5;
+        var e3: h2d.Bitmap = new h2d.Bitmap(t, p);
+        e3.blendMode = h2d.BlendMode.Add;
+        e3.alpha = 0.5;
     }
 
     public override function updateBiomeFx(): Void {

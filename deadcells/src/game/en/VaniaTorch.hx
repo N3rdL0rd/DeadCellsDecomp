@@ -47,32 +47,32 @@ class VaniaTorch extends Entity {
             var varA: Null<Float> = null;
             var varB: Null<Float> = null;
             var varC: Null<Float> = null;
-            var emitter: Emitter = new Emitter("torch", 60);
+            var e: Emitter = new Emitter("torch", 60);
             if (varA != null) {
-                emitter.x = cast(varA, Float);
+                e.x = cast(varA, Float);
             }
             if (varB != null) {
-                emitter.y = cast(varB, Float);
+                e.y = cast(varB, Float);
             }
             if (varC != null) {
-                emitter.tickS = cast(varC, Float);
+                e.tickS = cast(varC, Float);
             }
-            emitter.padding = 100;
-            fx.emitters.push(emitter);
-            emitter.activeCond = () -> {
+            e.padding = 100;
+            fx.emitters.push(e);
+            e.activeCond = () -> {
         var viewport: Viewport = fx.viewport;
-        var x2: Float = emitter.x;
-        var y2: Float = emitter.y;
-        var padding: Int = emitter.padding;
-        if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + emitter.wid) {
+        var x2: Float = e.x;
+        var y2: Float = e.y;
+        var padding: Int = e.padding;
+        if (viewport.x + (viewport.wid >> 1) + padding < x2 || viewport.x - (viewport.wid >> 1) - padding > x2 + e.wid) {
             return false;
         }
-        if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + emitter.hei) {
+        if (viewport.y + (viewport.hei >> 1) + padding < y2 || viewport.y - (viewport.hei >> 1) - padding > y2 + e.hei) {
             return false;
         }
         return true;
     };
-            this.fxEmitter = emitter;
+            this.fxEmitter = e;
             var fxEmitter: Emitter = this.fxEmitter;
             var x = (this.cx + this.xr) * 24.0;
             var varY = (this.cy + this.yr) * 24.0;
@@ -127,11 +127,11 @@ class VaniaTorch extends Entity {
             }
             this.fxEmitter.padding = 50;
             this.fxEmitter.tickS = 0.3;
-            var flame: (Float, Float, Int) -> Void = fx.torchFlame;
-            var ex: Float = this.fxEmitter.x;
-            var ey: Float = this.fxEmitter.y;
-            var ec: Int = bd.fxTorchEmitterColor;
-            var flame2: (Void -> Void) = () -> flame(ex, ey, ec);
+            var f: (Float, Float, Int) -> Void = fx.torchFlame;
+            var x2: Float = this.fxEmitter.x;
+            var y: Float = this.fxEmitter.y;
+            var c: Int = bd.fxTorchEmitterColor;
+            var flame2: (Void -> Void) = () -> f(x2, y, c);
             this.fxEmitter.onUpdate = flame2;
         }
         this.lightSpr = bd.addLightFX(bd.fxTorch);

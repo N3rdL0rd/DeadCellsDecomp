@@ -13,8 +13,8 @@ class BackBlink extends Power {
         var e: en.Mob;
         var enumParam: String;
         var distance: Float;
-        for (e_it in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-            e = e_it;
+        for (e2 in (cast pr.Level.inlineL41(this.owner._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+            e = e2;
             var owner3: Entity;
             owner3 = this.owner;
             var value: Float;
@@ -697,12 +697,12 @@ class BackBlink extends Power {
                 other = team.opponentsIterator.reset(team);
             }
             while (other.hasNext()) {
-                var other1: Entity;
-                other1 = other.next();
+                var other2: Entity;
+                other2 = other.next();
                 var flag2: Bool;
-                if (other1 != e) {
+                if (other2 != e) {
                     var value17: Float;
-                    if (other1 == null) {
+                    if (other2 == null) {
                         value17 = 99999.0;
                     } else {
                         var eCx3: Int;
@@ -714,13 +714,13 @@ class BackBlink extends Power {
                         var value18: Float;
                         value18 = eCx4 + e.xr;
                         var other1Cx: Int;
-                        other1Cx = other1.cx;
+                        other1Cx = other2.cx;
                         var other1Cx2: Float;
-                        other1Cx2 = other1.cx;
+                        other1Cx2 = other2.cx;
                         var other1Xr: Float;
-                        other1Xr = other1.xr;
+                        other1Xr = other2.xr;
                         var value19: Float;
-                        value19 = value18 - (other1Cx2 + other1.xr);
+                        value19 = value18 - (other1Cx2 + other2.xr);
                         var eCy3: Int;
                         eCy3 = e.cy;
                         var eCy4: Float;
@@ -734,17 +734,17 @@ class BackBlink extends Power {
                         var value21: Float;
                         value21 = value20 - 0.020833333333333332 * e.hei;
                         var other1Cy: Int;
-                        other1Cy = other1.cy;
+                        other1Cy = other2.cy;
                         var other1Cy2: Float;
-                        other1Cy2 = other1.cy;
+                        other1Cy2 = other2.cy;
                         var other1Yr: Float;
-                        other1Yr = other1.yr;
+                        other1Yr = other2.yr;
                         var value22: Float;
-                        value22 = other1Cy2 + other1.yr;
+                        value22 = other1Cy2 + other2.yr;
                         var other1Hei: Float;
-                        other1Hei = other1.hei;
+                        other1Hei = other2.hei;
                         var value23: Float;
-                        value23 = value22 - 0.020833333333333332 * other1.hei;
+                        value23 = value22 - 0.020833333333333332 * other2.hei;
                         value17 = value19 * value19 + (value21 - value23) * (value21 - value23);
                     }
                     flag2 = value17 <= 64.0;
@@ -752,7 +752,7 @@ class BackBlink extends Power {
                     flag2 = false;
                 }
                 if (flag2) {
-                    other1.setAffectS(25, 2.0);
+                    other2.setAffectS(25, 2.0);
                 }
             }
             var owner12: Entity = this.owner;

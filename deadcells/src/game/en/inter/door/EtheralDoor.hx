@@ -546,7 +546,7 @@ class EtheralDoor extends en.inter.Door {
     public override function applyCollisions(): Void {
         var levelMap: LevelMap;
         var c: Int;
-        var c1: Int;
+        var c2: Int;
         var levelMap2: LevelMap;
         var flag: Bool;
         var map3: LevelMap;
@@ -590,17 +590,17 @@ class EtheralDoor extends en.inter.Door {
                 levelMap = this._level.map;
             }
             c = levelMap.collisions[this.cx + (this.cy - d) * levelMap.wid];
-            c1 = c & -3;
-            c1 = (this._closed ? c1 | 1 : c1 & -2);
-            c1 = c1 & -5;
-            c1 = c1 | 32;
-            c = c1;
+            c2 = c & -3;
+            c2 = (this._closed ? c2 | 1 : c2 & -2);
+            c2 = c2 & -5;
+            c2 = c2 | 32;
+            c = c2;
             if (this._level == null) {
                 levelMap2 = null;
             } else {
                 levelMap2 = this._level.map;
             }
-            levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c1;
+            levelMap2.collisions[this.cx + (this.cy - d) * levelMap2.wid] = c2;
         }
         var map2: LevelMap = this._level.map;
         var cx2: Int = this.cx;
@@ -766,7 +766,7 @@ class EtheralDoor extends en.inter.Door {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        var itime: Float = Std.int(pr.Game.ME.ftime) / 60.0;
+        var itime2: Float = Std.int(pr.Game.ME.ftime) / 60.0;
         this.elapsedTime += pr.Game.ME.tmod / 60.0;
         var face: HSprite = this.face;
         var side: HSprite = this.side;
@@ -775,7 +775,7 @@ class EtheralDoor extends en.inter.Door {
         side.posChanged = true;
         face.posChanged = true;
         @:bypassAccessor face.y = @:bypassAccessor side.y = @:bypassAccessor gradient.y = this.spr.y - 5.0;
-        var ratioAlpha: Float = Math.sin(itime * Math.PI * 0.8);
+        var ratioAlpha: Float = Math.sin(itime2 * Math.PI * 0.8);
         var otherAlpha: Float = 0.8 + 0.19999999999999996 * ratioAlpha;
         var finalAlpha: Float = Math.min(this.opacity, otherAlpha);
         if (this.opacity < 1.0) {

@@ -1156,15 +1156,15 @@ class Chicken extends en.Pet {
             e = team.opponentsIterator.reset(team);
         }
         while (e.hasNext()) {
-            var e1: Entity = e.next();
-            if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this.parent) && Std.is(e1, en.Mob)) {
+            var e: Entity = e.next();
+            if (e.life > 0 && !e.destroyed && e.canBeHitBy(this.parent) && Std.is(e, en.Mob)) {
                 var parent3: Entity = this.parent;
                 var value: Float;
-                if (e1 == null) {
+                if (e == null) {
                     value = 99999.0;
                 } else {
                     var value2: Float;
-                    if (e1 == null) {
+                    if (e == null) {
                         value2 = 99999.0;
                     } else {
                         var cx3: Int;
@@ -1176,13 +1176,13 @@ class Chicken extends en.Pet {
                         var value3: Float;
                         value3 = cx2 + parent3.xr;
                         var e1Cx: Int;
-                        e1Cx = e1.cx;
+                        e1Cx = e.cx;
                         var e1Cx2: Float;
-                        e1Cx2 = e1.cx;
+                        e1Cx2 = e.cx;
                         var e1Xr: Float;
-                        e1Xr = e1.xr;
+                        e1Xr = e.xr;
                         var value4: Float;
-                        value4 = value3 - (e1Cx2 + e1.xr);
+                        value4 = value3 - (e1Cx2 + e.xr);
                         var cy2: Int;
                         cy2 = parent3.cy;
                         var cy3: Float;
@@ -1196,17 +1196,17 @@ class Chicken extends en.Pet {
                         var value6: Float;
                         value6 = value5 - 0.020833333333333332 * parent3.hei;
                         var e1Cy: Int;
-                        e1Cy = e1.cy;
+                        e1Cy = e.cy;
                         var e1Cy2: Float;
-                        e1Cy2 = e1.cy;
+                        e1Cy2 = e.cy;
                         var e1Yr: Float;
-                        e1Yr = e1.yr;
+                        e1Yr = e.yr;
                         var value7: Float;
-                        value7 = e1Cy2 + e1.yr;
+                        value7 = e1Cy2 + e.yr;
                         var e1Hei: Float;
-                        e1Hei = e1.hei;
+                        e1Hei = e.hei;
                         var value8: Float;
-                        value8 = value6 - (value7 - 0.020833333333333332 * e1.hei);
+                        value8 = value6 - (value7 - 0.020833333333333332 * e.hei);
                         value2 = value4 * value4 + value8 * value8;
                     }
                     value = Math.sqrt(value2);
@@ -1274,21 +1274,21 @@ class Chicken extends en.Pet {
                 var ray0RtLimit0:Null<Int> = null;
                 var ray0RtOwner0:Entity = parent4;
                 var ray0Var24: Bool;
-                if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                     var ray0Var22: LevelMap = (parent4._level == null ? null : parent4._level.map);
-                    var ray0HCx: Int = e1.cx;
-                    var ray0HCy: Int = e1.cy;
+                    var ray0HCx: Int = e.cx;
+                    var ray0HCy: Int = e.cy;
                     ray0Var24 = ray0Var22.hasColl(ray0HCx, ray0HCy);
                 } else {
                     ray0Var24 = false;
                 }
                 if (ray0Var24) {
-                    ray0Var397_2 = (cast parent4 : Entity).sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || (cast parent4 : Entity).sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                    ray0Var397_2 = (cast parent4 : Entity).sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || (cast parent4 : Entity).sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                 } else {
                     var ray0Var132: Int = Std.int((parent4.cx + parent4.xr) * 24.0 / 24.0);
                     var ray0Var140: Int = Std.int(((parent4.cy + parent4.yr) * 24.0 - parent4.hei * 0.5) / 24.0);
-                    var ray0Var149: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                    var ray0Var162: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                    var ray0Var149: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                    var ray0Var162: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                     if (ray0RtLimit0 != null) {
                         var ray0Var163: Int = ray0Var132;
                         var ray0Var34: Int = ray0Var140;
@@ -1609,7 +1609,7 @@ class Chicken extends en.Pet {
             if (flag2) {
                 continue;
             }
-            this.target = e1;
+            this.target = e;
         }
     }
 
@@ -1945,24 +1945,24 @@ class Chicken extends en.Pet {
                     e = team.opponentsIterator.reset(team);
                 }
                 while (e.hasNext()) {
-                    var e1: Entity = e.next();
+                    var e: Entity = e.next();
                     var flag37: Bool;
-                    if (e1.life > 0 && !e1.destroyed && e1.canBeHitBy(this)) {
+                    if (e.life > 0 && !e.destroyed && e.canBeHitBy(this)) {
                         var value10: Float;
-                        if (e1 == null) {
+                        if (e == null) {
                             value10 = 99999.0;
                         } else {
                             var value3: Float;
-                            if (e1 == null) {
+                            if (e == null) {
                                 value3 = 99999.0;
                             } else {
                                 var cx2: Int = this.cx;
                                 var cx3: Float = cx2;
                                 var xr2: Float = this.xr;
                                 var value4: Float = cx3 + xr2;
-                                var e1Cx: Int = e1.cx;
+                                var e1Cx: Int = e.cx;
                                 var e1Cx2: Float = e1Cx;
-                                var e1Xr: Float = e1.xr;
+                                var e1Xr: Float = e.xr;
                                 var value11: Float = value4 - (e1Cx2 + e1Xr);
                                 var cy2: Int = this.cy;
                                 var cy3: Float = cy2;
@@ -1970,11 +1970,11 @@ class Chicken extends en.Pet {
                                 var value5: Float = cy3 + yr2;
                                 var hei: Float = this.hei;
                                 var value6: Float = value5 - 0.020833333333333332 * hei;
-                                var e1Cy: Int = e1.cy;
+                                var e1Cy: Int = e.cy;
                                 var e1Cy2: Float = e1Cy;
-                                var e1Yr: Float = e1.yr;
+                                var e1Yr: Float = e.yr;
                                 var value7: Float = e1Cy2 + e1Yr;
-                                var e1Hei: Float = e1.hei;
+                                var e1Hei: Float = e.hei;
                                 var value12: Float = value7 - 0.020833333333333332 * e1Hei;
                                 value3 = value11 * value11 + (value6 - value12) * (value6 - value12);
                             }
@@ -2031,7 +2031,7 @@ class Chicken extends en.Pet {
                         props = itemData2.props;
                         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHeroItem(parent3, item5, itemData2.props.power);
                         a.addTag(7);
-                        tool.atk.AttackUtils.hit(a, e1);
+                        tool.atk.AttackUtils.hit(a, e);
                     }
                 }
                 this._level.viewport.shakeS(0.4, 0.4, 1.0);

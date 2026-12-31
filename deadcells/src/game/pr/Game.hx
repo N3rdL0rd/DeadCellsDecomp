@@ -229,20 +229,20 @@ class Game extends Process implements hxbit.Serializable {
         this.initMods();
         this.init();
         var s: pr.Level = null;
-        for (s_it in this.subLevels) {
-            s = s_it;
+        for (s2 in this.subLevels) {
+            s = s2;
             s.initReload();
         }
         var s: pr.Level = null;
-        for (s_it in this.subLevels) {
-            s = s_it;
+        for (s2 in this.subLevels) {
+            s = s2;
             s.preDeserialize();
         }
         this.data.onReload();
         tool.atk.AttackData.initPool(200);
         var s: pr.Level = null;
-        for (s_it in this.subLevels) {
-            s = s_it;
+        for (s2 in this.subLevels) {
+            s = s2;
             s.onReload();
         }
         if (this.hero._level == null) {
@@ -405,30 +405,30 @@ class Game extends Process implements hxbit.Serializable {
         this.darkness = darkness;
         var darknessLength: Int = this.darkness.length;
         for (i in 0...darknessLength) {
-            var e1: h2d.Bitmap;
-            e1 = new h2d.Bitmap(t, null);
-            this.root.addChildAt(e1, Const.ROOT_DP_MAX);
+            var e: h2d.Bitmap;
+            e = new h2d.Bitmap(t, null);
+            this.root.addChildAt(e, Const.ROOT_DP_MAX);
             switch (i) {
                 case 0:
                 case 1:
-                    e1.posChanged = true;
-                    @:bypassAccessor e1.scaleX *= -1.0;
-                    e1.posChanged = true;
-                    @:bypassAccessor e1.scaleY *= -1.0;
+                    e.posChanged = true;
+                    @:bypassAccessor e.scaleX *= -1.0;
+                    e.posChanged = true;
+                    @:bypassAccessor e.scaleY *= -1.0;
                 case 2:
-                    e1.posChanged = true;
-                    @:bypassAccessor e1.scaleX *= -1.0;
+                    e.posChanged = true;
+                    @:bypassAccessor e.scaleX *= -1.0;
                 case 3:
-                    e1.posChanged = true;
-                    @:bypassAccessor e1.scaleY *= -1.0;
+                    e.posChanged = true;
+                    @:bypassAccessor e.scaleY *= -1.0;
             }
             var rotation: Float;
             rotation = Math.random() * 6.28;
-            e1.posChanged = true;
-            @:bypassAccessor e1.rotation = rotation;
-            e1.alpha = 0.6;
-            e1.set_visible(false);
-            this.darkness[i] = e1;
+            e.posChanged = true;
+            @:bypassAccessor e.rotation = rotation;
+            e.alpha = 0.6;
+            e.set_visible(false);
+            this.darkness[i] = e;
         }
         this.infection = new pr.Infection(this);
         if (this.data._twitchMode) {
@@ -714,7 +714,7 @@ class Game extends Process implements hxbit.Serializable {
                 var a: tool.atk.AttackData;
                 switch (keyword) {
                     case "bombs":
-                        for (_ in 0...10) {
+                        for (i in 0...10) {
                             var r: Int;
                             r = 3;
                             var g: en.gr.TwitchEnemyGrenade;
@@ -763,18 +763,18 @@ class Game extends Process implements hxbit.Serializable {
                                     e = team.opponentsIterator.reset(team);
                                 }
                                 while (e.hasNext()) {
-                                    var e1: Entity = e.next();
-                                    if (e1.canBeHitBy(g)) {
-                                        if (e1 == null) {
+                                    var e: Entity = e.next();
+                                    if (e.canBeHitBy(g)) {
+                                        if (e == null) {
                                             value9 = 99999.0;
                                         } else {
                                             var gx=(g.cx+g.xr)*24.0;
                                             var gy=(g.cy+g.yr)*24.0-g.hei*0.5;
-                                            var ex=(e1.cx+e1.xr)*24.0;
-                                            var ey=(e1.cy+e1.yr)*24.0-e1.hei*0.5;
+                                            var ex=(e.cx+e.xr)*24.0;
+                                            var ey=(e.cy+e.yr)*24.0-e.hei*0.5;
                                             value9=Math.sqrt((gx-ex)*(gx-ex)+(gy-ey)*(gy-ey));
                                         }
-                                        flag2 = value9 <= e1.radius + r * 24;
+                                        flag2 = value9 <= e.radius + r * 24;
                                     } else {
                                         flag2 = false;
                                     }
@@ -802,25 +802,25 @@ class Game extends Process implements hxbit.Serializable {
                                         var tr0_rtLimit0:Null<Int> = null;
                                         var tr0_rtOwner0:Entity = g;
                                         var tr0_var13: Bool;
-                                        if (Std.is(e1, en.inter.Door) || Std.is(e1, en.active.EtheralDoorSocle)) {
+                                        if (Std.is(e, en.inter.Door) || Std.is(e, en.active.EtheralDoorSocle)) {
                                             if (g._level == null) {
                                                 tr0_var9 = null;
                                             } else {
                                                 tr0_var9 = g._level.map;
                                             }
-                                            var tr0_eCx: Int = e1.cx;
-                                            var tr0_eCy: Int = e1.cy;
+                                            var tr0_eCx: Int = e.cx;
+                                            var tr0_eCy: Int = e.cy;
                                             tr0_var13 = tr0_var9.hasColl(tr0_eCx, tr0_eCy);
                                         } else {
                                             tr0_var13 = false;
                                         }
                                         if (tr0_var13) {
-                                            tr0_var361_2 = g.sightCheckCase(e1.cx - 1, e1.cy, (null : Null<Int>)) || g.sightCheckCase(e1.cx + 1, e1.cy, (null : Null<Int>));
+                                            tr0_var361_2 = g.sightCheckCase(e.cx - 1, e.cy, (null : Null<Int>)) || g.sightCheckCase(e.cx + 1, e.cy, (null : Null<Int>));
                                         } else {
                                             var tr0_var95: Int = Std.int((g.cx + g.xr) * 24.0 / 24.0);
                                             var tr0_var106: Int = Std.int(((g.cy + g.yr) * 24.0 - g.hei * 0.5) / 24.0);
-                                            var tr0_var115: Int = Std.int((e1.cx + e1.xr) * 24.0 / 24.0);
-                                            var tr0_var126: Int = Std.int(((e1.cy + e1.yr) * 24.0 - e1.hei * 0.5) / 24.0);
+                                            var tr0_var115: Int = Std.int((e.cx + e.xr) * 24.0 / 24.0);
+                                            var tr0_var126: Int = Std.int(((e.cy + e.yr) * 24.0 - e.hei * 0.5) / 24.0);
                                             if (tr0_rtLimit0 != null) {
                                                 var tr0_var127: Int = tr0_var95;
                                                 var tr0_var29: Int = tr0_var106;
@@ -1167,9 +1167,9 @@ class Game extends Process implements hxbit.Serializable {
                                     }
                                     if (tr0_var361_2) {
                                         var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(boss, 8, null);
-                                        tool.atk.AttackUtils.hit(a, e1);
+                                        tool.atk.AttackUtils.hit(a, e);
                                         if (a.isSuccess()) {
-                                            e1.bump(0.0, -0.2, null);
+                                            e.bump(0.0, -0.2, null);
                                         }
                                     }
                                 }
@@ -1228,7 +1228,7 @@ class Game extends Process implements hxbit.Serializable {
                             };
                         }
                     case "flies":
-                        for(_ in 0...8){
+                        for(i in 0...8){
                             e = en.Mob.create("Fly", this.curLevel, boss.cx, boss.cy, this.curLevel.map.mobDmgTier);
                             e.bump((0.3 + Math.random() * 0.5) * (Std.random(2) * 2 - 1), -(0.3 + Math.random() * 0.2), null);
                             e.setAffectS(63, 3.0);
@@ -1258,7 +1258,7 @@ class Game extends Process implements hxbit.Serializable {
                             b.bulletDelayF = (value7 <= 0.0 ? 0.0 : 60.0 * value7);
                         }
                     case "zombies":
-                        for(_ in 0...8){
+                        for(i in 0...8){
                             e = en.Mob.create("Zombie", this.curLevel, boss.cx, boss.cy, this.curLevel.map.mobDmgTier);
                             e.bump((0.3 + Math.random() * 0.5) * (Std.random(2) * 2 - 1), -(0.3 + Math.random() * 0.2), null);
                             e.setAffectS(63, 3.0);
@@ -1452,10 +1452,10 @@ class Game extends Process implements hxbit.Serializable {
         return heroSkin.head;
     }
 
-    public function loadMainLevel(cine_: cine.LevelTransition, id: String, activate: Bool = false, forcedSeed: Null<Int>): Void {
+    public function loadMainLevel(cine: cine.LevelTransition, id: String, activate: Bool = false, forcedSeed: Null<Int>): Void {
         var self=this;
         var itemData: Rows.ItemRow2;
-        var refreshWeapon2: ((Int, tool.InventItem, tool.InventItem) -> Void);
+        var refreshWeapon: ((Int, tool.InventItem, tool.InventItem) -> Void);
         var itemData2: Rows.ItemRow2;
         var fn: ((Float) -> Void);
         tool.log.LogUtils.logInformation("Loading level " + id, cast { fileName: "src/pr/Game.hx", lineNumber: 805, className: "pr.Game", methodName: "loadMainLevel" });
@@ -1468,9 +1468,9 @@ class Game extends Process implements hxbit.Serializable {
             }
             if (this.data.cgData != null && this.data.cgData.randomSkin && (id == "PrisonStart" || this.data.cgData.randomSkinEveryLevel && levelInfos.group == 0)) {
                 var availableSkins: Array<String> = this.user.itemMeta.listSkinAvailable();
-                var availableSkins1:Array<String>=[];var skinIndex=0;var skinList=(cast availableSkins:Array<String>);while(skinIndex<skinList.length){var el=skinList[skinIndex];skinIndex++;if(self.data.cgData.skinsLocked.indexOf(el,null)==-1)availableSkins1.push(el);}
-                if(availableSkins1.length>0){
-                    var skinMax=availableSkins1.length-1;var newSkin=availableSkins1[Std.random(skinMax+1)];
+                var availableSkins2:Array<String>=[];var skinIndex=0;var skinList=(cast availableSkins:Array<String>);while(skinIndex<skinList.length){var el=skinList[skinIndex];skinIndex++;if(self.data.cgData.skinsLocked.indexOf(el,null)==-1)availableSkins2.push(el);}
+                if(availableSkins2.length>0){
+                    var skinMax=availableSkins2.length-1;var newSkin=availableSkins2[Std.random(skinMax+1)];
                     if (!this.hero.initDone) {
                         var user3: User = this.user;
                         var newSkin2: String = newSkin;
@@ -1581,10 +1581,10 @@ class Game extends Process implements hxbit.Serializable {
         var r: { function hasNext(): Bool; function next(): Dynamic; } = cache.iterator();
         while (r.hasNext()) {
             levelRow = r.next();
-            var r1: hxd.res.Resource = levelRow;
-            var res=Std.downcast(r1,hxd.res.Resource);
-            if(res==null)continue;
-            if(res.entry.get_path().substr(0,5)=="music" && Assets.PRELOAD_SUB_MUSICS.indexOf(res.entry.get_path(),null)<0)cache.remove(res.entry.get_path());
+            var r: hxd.res.Resource = levelRow;
+            var r2=Std.downcast(r,hxd.res.Resource);
+            if(r2==null)continue;
+            if(r2.entry.get_path().substr(0,5)=="music" && Assets.PRELOAD_SUB_MUSICS.indexOf(r2.entry.get_path(),null)<0)cache.remove(r2.entry.get_path());
         }
         this.user.story.onLoadMainLevel(this, id);
         tool.atk.AttackData.initPool(200);
@@ -1675,7 +1675,7 @@ class Game extends Process implements hxbit.Serializable {
                 stringMap.set(l.id, false);
             }
             this.bonusQuarterScrollLevels = cast stringMap;
-            for(_ in 0...scrollCount){
+            for(i in 0...scrollCount){
                 var validLevelsLength: Int = validLevels.length;
                 var random: Int = Std.random(validLevelsLength - 1 + 1);
                 var l = validLevels[random];
@@ -1715,9 +1715,9 @@ class Game extends Process implements hxbit.Serializable {
             this.data.gameFlags.set("shopMimicSpawned", 1);
         }
         var lgen: LevelGen = new LevelGen(Boot.tryRender);
-        var forcedSeed2: Int = this.data.gameSeed + this.getUniqId();
-        if(forcedSeed!=null)forcedSeed2=cast(forcedSeed,Int);
-        var maps: Array<LevelMap> = lgen.generate(this.user, forcedSeed2, lInfos);
+        var lvlSeed: Int = this.data.gameSeed + this.getUniqId();
+        if(forcedSeed!=null)lvlSeed=cast(forcedSeed,Int);
+        var maps: Array<LevelMap> = lgen.generate(this.user, lvlSeed, lInfos);
         var extras: Array<MobGenInfos> = ([] : Array<MobGenInfos>);
         var bonusTotalMobCount: Int = 0;
         var m: MobGenInfos;
@@ -1728,19 +1728,19 @@ class Game extends Process implements hxbit.Serializable {
             m.setPack(2, 3);
             extras.push(m);
         }
-        var m1: MobGenInfos;
+        var m2: MobGenInfos;
         if (this.hasGameplayMod(GameplayMod.InvisibleMobs)) {
-            m1 = new MobGenInfos("Fogger", cast 6);
-            extras.push(m1);
+            m2 = new MobGenInfos("Fogger", cast 6);
+            extras.push(m2);
         }
         if (this.hasGameplayMod(GameplayMod.SpikedMushrooms)) {
-            m1 = new MobGenInfos("Spiker", cast 3);
-            extras.push(m1);
+            m2 = new MobGenInfos("Spiker", cast 3);
+            extras.push(m2);
         }
         if (this.hasGameplayMod(GameplayMod.BulletHell)) {
-            m1 = new MobGenInfos("Mage360", cast 6);
-            m1.setPack(2, null);
-            extras.push(m1);
+            m2 = new MobGenInfos("Mage360", cast 6);
+            m2.setPack(2, null);
+            extras.push(m2);
         }
         if (isCursedLevel) {
             var mobs: Array<Rows.MobRow> = ([] : Array<Rows.MobRow>);
@@ -1756,7 +1756,7 @@ class Game extends Process implements hxbit.Serializable {
             var seed: Float = (rseed.seed * 16807.0) % 2147483647.0;
             rseed.seed = seed;
             count += ((Std.int(seed) & 1073741823) : Int) % ((maxVariation + 1) : Int);
-            for(_ in 0...count){
+            for(i in 0...count){
                 var chosenMob: Rows.MobRow=rseed.arrayPick(cast cursedMobs);
                 var addedToExistingExtra: Bool = false;
                 for (extra in extras) {
@@ -1779,7 +1779,7 @@ class Game extends Process implements hxbit.Serializable {
         Boot.tryRender();
         var isSecret: Bool = false;
         for (i in 0...maps.length) {
-            new pr.Level(this, maps[i], null, isSecret, i > 0, cine_);
+            new pr.Level(this, maps[i], null, isSecret, i > 0, cine);
             Boot.tryRender();
         }
         if (isCursedLevel) {
@@ -1787,8 +1787,8 @@ class Game extends Process implements hxbit.Serializable {
             for (map in maps) {
                 map.lootLevel += lootBonus;
             }
-            for (level_ in this.subLevels) {
-                level_.isCursed = true;
+            for (level in this.subLevels) {
+                level.isCursed = true;
             }
         }
         var user6: User = this.user;
@@ -1799,7 +1799,7 @@ class Game extends Process implements hxbit.Serializable {
             }
         }
         var value2=[for(el in (cast levels2:Array<pr.Level>))el.map];
-        var lootGen: level.LootGen = new level.LootGen(user6, value2, maps[0].seed, this.data.tierDistribution, this.hero, hasExplorationBonusIncentive);
+        var lg2: level.LootGen = new level.LootGen(user6, value2, maps[0].seed, this.data.tierDistribution, this.hero, hasExplorationBonusIncentive);
         Boot.tryRender();
         for (lvl in this.subLevels) {
             lvl.finalizeCreation();
@@ -2001,10 +2001,10 @@ class Game extends Process implements hxbit.Serializable {
         RoomTemplate.ALL = null;
         Data.room = null;
         if (this.hasGameplayMod(GameplayMod.BloodThirst)) {
-            for (e1 in (cast pr.Level.inlineL41(this.curLevel.entitiesByClass, 60929) : Array<en.Hero>)) {
-                var e1Cd2: tool.Cooldown = e1.cd;
+            for (e in (cast pr.Level.inlineL41(this.curLevel.entitiesByClass, 60929) : Array<en.Hero>)) {
+                var e1Cd2: tool.Cooldown = e.cd;
                 var e1Cd: tool.Cooldown = e1Cd2;
-                var frames: Float = ((Math.ffloor(10.0 * e1.cd.baseFps * 1000.0)) : Float) / 1000.0;
+                var frames: Float = ((Math.ffloor(10.0 * e.cd.baseFps * 1000.0)) : Float) / 1000.0;
                 var fastCheck2:tool.Cooldown.ToolCdInst=e1Cd2.fastCheck.get(673185792);if(!(fastCheck2!=null && frames<fastCheck2.frames)){
                     if (frames <= 0.0 && fastCheck2 != null) {
                         if (fastCheck2 != null) {
@@ -2028,17 +2028,17 @@ class Game extends Process implements hxbit.Serializable {
             var mainTier: String = this.hero.inventory.getMainTier(false);
             var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
             var newIiKind: tool.InventItemKind;
-            var refreshWeapon: ((Int, tool.InventItem) -> tool.InventItem) = function(lg: Int, mainTier_p: tool.InventItem): tool.InventItem {
+            var refreshWeapon: ((Int, tool.InventItem) -> tool.InventItem) = function(posId: Int, ii: tool.InventItem): tool.InventItem {
                 var dataItem: cdb.Types.IndexId<Dynamic, Dynamic>;
                 var newIiKind: tool.InventItemKind;
                 var enumParam:String;
                 var inlineL113: Rows.ItemRow2;
-                if (mainTier_p != null) {
-                    var newIi = lootGen.getNewRandItemInGroup(mainTier_p, mainTier);
+                if (ii != null) {
+                    var newIi = lg2.getNewRandItemInGroup(ii, mainTier);
                     if (newIi != null) {
-                        self.hero.dropAndUpdateItem(mainTier_p);
+                        self.hero.dropAndUpdateItem(ii);
                         self.hero.inventory.add(newIi);
-                        newIi.posID = lg;
+                        newIi.posID = posId;
                         if (newIi._itemData == null) {
                             dataItem = Data.item;
                             newIiKind = newIi.kind;
@@ -2074,7 +2074,7 @@ class Game extends Process implements hxbit.Serializable {
                         }
                         inlineL113 = (cast newIi._itemData);
                         if ((inlineL113.group == 4 || inlineL113.group == 5 || inlineL113.group == 6) && (newIi.hasTag("DualWeaponBase") || newIi.hasTag("DualWeaponOffhand"))) {
-                            var otherPosId: Int = (lg == 0 ? 1 : 0);
+                            var otherPosId: Int = (posId == 0 ? 1 : 0);
                             var otherIi: tool.InventItem = self.hero.inventory.getEquippedWeaponOn(otherPosId);
                             if (otherIi != null) {
                                 self.hero.dropAndUpdateItem(otherIi);
@@ -2085,8 +2085,8 @@ class Game extends Process implements hxbit.Serializable {
                     }
                     return newIi;}else return null;
             };
-            var enumParam2:String;        for (i1 in 0...this.hero.inventory.nbWeapons) {
-                var newIi=refreshWeapon(i1,this.hero.inventory.getEquippedWeaponOn(i1));
+            var enumParam2:String;        for (i in 0...this.hero.inventory.nbWeapons) {
+                var newIi=refreshWeapon(i,this.hero.inventory.getEquippedWeaponOn(i));
                 var flag:Bool;
                 if (newIi != null) {
                     if (newIi._itemData == null) {
@@ -2132,36 +2132,36 @@ class Game extends Process implements hxbit.Serializable {
                     break;
                 }
             }
-            for (i1 in 0...this.hero.inventory.nbActives) {
-                refreshWeapon(i1, this.hero.inventory.getActiveOn(i1));
+            for (i in 0...this.hero.inventory.nbActives) {
+                refreshWeapon(i, this.hero.inventory.getActiveOn(i));
             }
             this.hero.onEquipedItemsChange(true, true);
         }
         if (this.hero != null && this.hero.awake && this.curLevel != null && levelInfos.group == 1 && this.data.cgData != null && this.data.cgData.getPreset() == CGPreset.GlassNinja) {
-            var mainTier1: String = this.hero.inventory.getMainTier(false);
-            var refreshWeapon1: ((Int, tool.InventItem) -> Void) = (lg, mainTier) -> {
+            var mainTier2: String = this.hero.inventory.getMainTier(false);
+            var refreshWeapon: ((Int, tool.InventItem) -> Void) = (posId, mainTier) -> {
                 if (mainTier != null) {
-                    var newIi: tool.InventItem = lootGen.updateGlassNinjaItem(mainTier, mainTier1);
+                    var newIi: tool.InventItem = lg2.updateGlassNinjaItem(mainTier, mainTier2);
                     if (newIi != null) {
                         self.hero.dropAndUpdateItem(mainTier);
                         self.hero.inventory.add(newIi);
-                        newIi.posID = lg;
+                        newIi.posID = posId;
                     }
                 }
                 return;
             };
-            for (i2 in 0...this.hero.inventory.nbWeapons) {
-                refreshWeapon1(i2, this.hero.inventory.getEquippedWeaponOn(i2));
+            for (i in 0...this.hero.inventory.nbWeapons) {
+                refreshWeapon(i, this.hero.inventory.getEquippedWeaponOn(i));
             }
-            for (i2 in 0...this.hero.inventory.nbActives) {
-                refreshWeapon1(i2, this.hero.inventory.getActiveOn(i2));
+            for (i in 0...this.hero.inventory.nbActives) {
+                refreshWeapon(i, this.hero.inventory.getActiveOn(i));
             }
             this.hero.onEquipedItemsChange(true, true);
         }
         if (this.hero != null && !this.hero.awake) {
             var enumParam3:String;
             if (lInfos.id == "PrisonStart" && this.data.cgData != null && this.data.cgData.hasCustomStartEquipment()) {
-                refreshWeapon2 = function(posId: Int, ii: tool.InventItem, newIi: tool.InventItem) {
+                refreshWeapon = function(posId: Int, ii: tool.InventItem, newIi: tool.InventItem) {
                     if (newIi != null) {
                         if (ii != null) {
                             self.hero.inventory.remove(ii);
@@ -2172,8 +2172,8 @@ class Game extends Process implements hxbit.Serializable {
                 };
                 var dualWeaponChosen: Bool = false;
                 if (this.data.cgData.forcedLeftWeapon != null) {
-                    var leftItem: tool.InventItem = lootGen.customStartEquipment(this.data.cgData.forcedLeftWeapon.id, this.data.cgData.forcedLeftWeapon.forgeLevel, null);
-                    refreshWeapon2(0, this.hero.inventory.getEquippedWeaponOn(0), leftItem);
+                    var leftItem: tool.InventItem = lg2.customStartEquipment(this.data.cgData.forcedLeftWeapon.id, this.data.cgData.forcedLeftWeapon.forgeLevel, null);
+                    refreshWeapon(0, this.hero.inventory.getEquippedWeaponOn(0), leftItem);
                     if (leftItem._itemData == null) {
                         var dataItem2: cdb.Types.IndexId<Dynamic, Dynamic> = Data.item;
                         var leftItemKind: tool.InventItemKind = leftItem.kind;
@@ -2209,21 +2209,21 @@ class Game extends Process implements hxbit.Serializable {
                     }
                     itemData2 = (cast leftItem._itemData);
                     if ((itemData2.group == 4 || itemData2.group == 5 || itemData2.group == 6) && (leftItem.hasTag("DualWeaponBase") || leftItem.hasTag("DualWeaponOffhand")) && leftItem.get_pairedItem() != null) {
-                        refreshWeapon2(1, this.hero.inventory.getEquippedWeaponOn(1), leftItem.get_pairedItem());
+                        refreshWeapon(1, this.hero.inventory.getEquippedWeaponOn(1), leftItem.get_pairedItem());
                         dualWeaponChosen = true;
                     }
                 }
                 if (this.data.cgData.forcedRightWeapon != null && !dualWeaponChosen) {
-                    var rightItem: tool.InventItem = lootGen.customStartEquipment(this.data.cgData.forcedRightWeapon.id, this.data.cgData.forcedRightWeapon.forgeLevel, null);
-                    refreshWeapon2(1, this.hero.inventory.getEquippedWeaponOn(1), rightItem);
+                    var rightItem: tool.InventItem = lg2.customStartEquipment(this.data.cgData.forcedRightWeapon.id, this.data.cgData.forcedRightWeapon.forgeLevel, null);
+                    refreshWeapon(1, this.hero.inventory.getEquippedWeaponOn(1), rightItem);
                 }
                 if (this.data.cgData.forcedRightSkill != null) {
-                    var rightSkill: tool.InventItem = lootGen.customStartEquipment(this.data.cgData.forcedRightSkill.id, this.data.cgData.forcedRightSkill.forgeLevel, null);
-                    refreshWeapon2(0, this.hero.inventory.getActiveOn(0), rightSkill);
+                    var rightSkill: tool.InventItem = lg2.customStartEquipment(this.data.cgData.forcedRightSkill.id, this.data.cgData.forcedRightSkill.forgeLevel, null);
+                    refreshWeapon(0, this.hero.inventory.getActiveOn(0), rightSkill);
                 }
                 if (this.data.cgData.forcedLeftSkill != null) {
-                    var leftSkill: tool.InventItem = lootGen.customStartEquipment(this.data.cgData.forcedLeftSkill.id, this.data.cgData.forcedLeftSkill.forgeLevel, null);
-                    refreshWeapon2(1, this.hero.inventory.getActiveOn(1), leftSkill);
+                    var leftSkill: tool.InventItem = lg2.customStartEquipment(this.data.cgData.forcedLeftSkill.id, this.data.cgData.forcedLeftSkill.forgeLevel, null);
+                    refreshWeapon(1, this.hero.inventory.getActiveOn(1), leftSkill);
                 }
             }
         }
@@ -2569,15 +2569,15 @@ class Game extends Process implements hxbit.Serializable {
         for (pet in allPets) {
             levelPets.push(pet);
         }
-        for (pet1 in allMobPets) {
-            levelPets.push(pet1);
+        for (pet in allMobPets) {
+            levelPets.push(pet);
         }
-        for (pet2 in levelPets) {
-            if (Std.is(pet2, en.Pet)) {
-                item = (cast pet2 : en.Pet).item;
+        for (pet in levelPets) {
+            if (Std.is(pet, en.Pet)) {
+                item = (cast pet : en.Pet).item;
             } else {
-                if (Std.is(pet2, en.pet.PetMob)) {
-                    item = (cast pet2 : en.pet.PetMob).item;
+                if (Std.is(pet, en.pet.PetMob)) {
+                    item = (cast pet : en.pet.PetMob).item;
                 } else {
                     item = null;
                 }
@@ -2601,16 +2601,16 @@ class Game extends Process implements hxbit.Serializable {
                 continue;
             }
             var get2: tool.Cooldown.ToolCdInst;
-            get2 = pet2.cd.fastCheck.get(230686720);
+            get2 = pet.cd.fastCheck.get(230686720);
             var frames: Float = (get2 == null ? 0.0 : get2.frames);
-            buffed = frames / pet2.cd.baseFps;
+            buffed = frames / pet.cd.baseFps;
             oldCd = skill.framesToSec(skill.coolDownF);
             savedStates.push({ skill: skill, item: item, buffed: buffed, oldCd: oldCd });
-            if (Std.is(pet2, en.Pet)) {
-                (cast pet2 : en.Pet).depop();
+            if (Std.is(pet, en.Pet)) {
+                (cast pet : en.Pet).depop();
             }
-            if (Std.is(pet2, en.pet.PetMob)) {
-                (cast pet2 : en.pet.PetMob).depop();
+            if (Std.is(pet, en.pet.PetMob)) {
+                (cast pet : en.pet.PetMob).depop();
             }
         }
         return savedStates;
@@ -3348,8 +3348,8 @@ class Game extends Process implements hxbit.Serializable {
         if (this.twitch != null) {
             this.twitch.sync();
             var e: tool.Cooldown.TwitchVote;
-            for (e_it in this.twitchVotes) {
-                e = e_it;
+            for (e2 in this.twitchVotes) {
+                e = e2;
                 if (!e.isSuspended()) {
                     e.preUpdate(this.tmod);
                 }
@@ -3649,32 +3649,32 @@ class Game extends Process implements hxbit.Serializable {
             var hero2: en.Hero = this.hero;
             var value2: Float = hero2.darknessCounter / hero2.get_darknessCounterMax();
             var r: Float = (value2 < 0.0 ? 0.0 : (value2 > 1.0 ? 1.0 : value2));
-            for (e1 in this.darkness) {
-                e1.set_visible(true);
+            for (e in this.darkness) {
+                e.set_visible(true);
                 var customStageWidth2: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
-                e1.x = customStageWidth2 * 0.5;
+                e.x = customStageWidth2 * 0.5;
                 var customStageHeight2: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
-                e1.y = customStageHeight2 * 0.5;
+                e.y = customStageHeight2 * 0.5;
                 var customStageWidth3: Int = (Process.CUSTOM_STAGE_WIDTH > 0 ? Process.CUSTOM_STAGE_WIDTH : hxd.Window.getInstance().get_width());
                 var customStageWidth4: Float;
                 customStageWidth4 = customStageWidth3;
                 var customStageHeight3: Int = (Process.CUSTOM_STAGE_HEIGHT > 0 ? Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height());
                 var customStageHeight4: Float;
                 customStageHeight4 = customStageHeight3;
-                var value3: Float = 1.3 * (customStageHeight4 < customStageWidth4 ? customStageWidth4 : customStageHeight4) / e1.tile.width + (1.0 - r) * 0.5;
-                var scaleX2: Float = value3 * (1.03 + 0.03 * Math.cos(this.ftime * 0.021));
-                e1.scaleX = scaleX2;
-                var scaleY2: Float = value3 * (1.03 + 0.03 * Math.cos(this.ftime * 0.03));
-                e1.scaleY = scaleY2;
-                e1.rotation = e1.rotation + (i + 1) * 0.0002 * (i % 2 == 0 ? -1 : 1);
+                var s: Float = 1.3 * (customStageHeight4 < customStageWidth4 ? customStageWidth4 : customStageHeight4) / e.tile.width + (1.0 - r) * 0.5;
+                var scaleX2: Float = s * (1.03 + 0.03 * Math.cos(this.ftime * 0.021));
+                e.scaleX = scaleX2;
+                var scaleY2: Float = s * (1.03 + 0.03 * Math.cos(this.ftime * 0.03));
+                e.scaleY = scaleY2;
+                e.rotation = e.rotation + (i + 1) * 0.0002 * (i % 2 == 0 ? -1 : 1);
                 var value4: Float;
                 value4 = (r - 0.5) * 2.0;
-                e1.alpha = (value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4));
+                e.alpha = (value4 < 0.0 ? 0.0 : (value4 > 1.0 ? 1.0 : value4));
                 i++;
             }
         } else {
-            for (e1 in this.darkness) {
-                e1.set_visible(false);
+            for (e in this.darkness) {
+                e.set_visible(false);
             }
         }
         if (this.hero != null && this.hero.spr != null) {
@@ -3698,9 +3698,9 @@ class Game extends Process implements hxbit.Serializable {
             listenerPosition.z = 16.0;
             listenerPosition.w = 1.0;
         }
-        for (e2 in this.twitchVotes) {
-            if (!e2.isSuspended()) {
-                e2.postUpdate();
+        for (e in this.twitchVotes) {
+            if (!e.isSuspended()) {
+                e.postUpdate();
             }
         }
         var i = 0;

@@ -291,14 +291,14 @@ class KunaiMaster extends en.Mob {
         a.playReleaseSfx(null, null);
         return;
     };
-        a.dynOnCharging = function(value6: Float): Void {
-            this._level.fx.chargeCircleToDot(this.get_shootX() - this.dir * 24, this.get_shootY(), 24.0, value6, 16632320, 16580608);
+        a.dynOnCharging = function(r: Float): Void {
+            this._level.fx.chargeCircleToDot(this.get_shootX() - this.dir * 24, this.get_shootY(), 24.0, r, 16632320, 16580608);
             if (aiming[0]) {
                 var rtAim: Float = (this.getClampedShootAng(this.aTarget, (this.dir == 1 ? 0.0 : 3.14), cast(inf.props.ang, Float)) : Float);
                 ang[0] = rtAim;
             }
         };
-        a.dynOnExecute = function(value6: Float): Void {
+        a.dynOnExecute = function(r: Float): Void {
             lastShootAng[0] = ang[0];
             this.shoot(inf, ang[0]);
             var this2: en.mob.KunaiMaster = this;
@@ -313,40 +313,40 @@ class KunaiMaster extends en.Mob {
             }
         };
         a.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
-        var inf1: Rows.MobSkillRow = super.getOldSkillInfos("chain");
-        var a1: tool.skill.OldMobSkill = super.createOldMobSkill(inf1);
-        a1.dynOnChargeStart = () -> {
+        var inf4: Rows.MobSkillRow = super.getOldSkillInfos("chain");
+        var a2: tool.skill.OldMobSkill = super.createOldMobSkill(inf4);
+        a2.dynOnChargeStart = () -> {
         if (this.count <= 0) {
-            a1.interrupt();
+            a2.interrupt();
         }
         aiming[0] = true;
-        var loop: AnimManager = this.spr.get_anim().play(inf1.chargeAnim, null, null).loop(null);
+        var loop: AnimManager = this.spr.get_anim().play(inf4.chargeAnim, null, null).loop(null);
         if (!loop.destroyed && loop.stack.length > 0) {
-            loop.stack[loop.stack.length - 1].speed = cast(inf1.chargeAnimSpd, Float);
+            loop.stack[loop.stack.length - 1].speed = cast(inf4.chargeAnimSpd, Float);
         }
-        this._level.fx.chargeStar(this, inf1.charge, 16580608, null);
-        a1.playChargeSfx(null, null);
+        this._level.fx.chargeStar(this, inf4.charge, 16580608, null);
+        a2.playChargeSfx(null, null);
         return;
     };
-        a1.dynOnAttackAnim = () -> {
+        a2.dynOnAttackAnim = () -> {
         aiming[0] = false;
         var play: AnimManager = this.spr.get_anim().play(this.getAnimIdFromShootAng(ang[0]), null, null);
         if (!play.destroyed && play.stack.length > 0) {
-            play.stack[play.stack.length - 1].speed = cast(inf1.execAnimSpd, Float);
+            play.stack[play.stack.length - 1].speed = cast(inf4.execAnimSpd, Float);
         }
-        a1.playReleaseSfx(null, null);
+        a2.playReleaseSfx(null, null);
         return;
     };
-        a1.dynOnCharging = function(value6: Float): Void {
-            this._level.fx.chargeCircleToDot(this.get_shootX(), this.get_shootY(), 24.0, value6, 16632320, 16580608);
+        a2.dynOnCharging = function(r: Float): Void {
+            this._level.fx.chargeCircleToDot(this.get_shootX(), this.get_shootY(), 24.0, r, 16632320, 16580608);
             if (aiming[0]) {
-                var rtAim: Float = (this.getClampedShootAng(this.aTarget, lastShootAng[0], cast(inf1.props.ang, Float)) : Float);
+                var rtAim: Float = (this.getClampedShootAng(this.aTarget, lastShootAng[0], cast(inf4.props.ang, Float)) : Float);
                 ang[0] = rtAim;
             }
         };
-        a1.dynOnExecute = function(value6: Float): Void {
+        a2.dynOnExecute = function(r: Float): Void {
             lastShootAng[0] = ang[0];
-            this.shoot(inf1, ang[0]);
+            this.shoot(inf4, ang[0]);
             var this2: en.mob.KunaiMaster = this;
             var count: Int = this2.count - 1;
             this2.count = count;
@@ -358,7 +358,7 @@ class KunaiMaster extends en.Mob {
                 this.queueAttack(Std.downcast(oldSkill, tool.skill.OldMobSkill), false, null);
             }
         };
-        a1.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
+        a2.dynOnInterrupt = function(_arg): Void { this.cancelChain(); };
         var inf2: Rows.MobSkillRow = super.getOldSkillInfos("swap");
         this.swapSkill = new OldSkill(inf2.id, this, function(_arg: Float) {
         this._level.fx.dash(this, cast(this.swapSkill.data, Int), 7628951);
@@ -940,10 +940,10 @@ class KunaiMaster extends en.Mob {
         var bSpr: HSprite = b.spr;
         bSpr.set(null, "kunai");
         b.sprScaleX = b.sprScaleY = 2.0;
-        atk.onHit = function(entity: Entity, __lam1: Entity): Void {
+        atk.onHit = function(from: Entity, e: Entity): Void {
             if (atk.isSuccess()) {
                 var f: Float = (this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0;
-                __lam1.setAffectS(90, cast(inf.props.duration, Float), Const.scaleMobValueToTier(inf.props.dps, Std.int(f)), null);
+                e.setAffectS(90, cast(inf.props.duration, Float), Const.scaleMobValueToTier(inf.props.dps, Std.int(f)), null);
             }
         };
     }

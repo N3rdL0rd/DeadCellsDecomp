@@ -26,9 +26,9 @@ class OnionSkin extends h2d.Bitmap {
         this.additionnalShaders = ([] : Array<hxsl.Shader>);
     }
 
-    public static function alloc(level_: pr.Level, n: Int): Void {
-        if (level_.onionSkins != null) {
-            for (e in level_.onionSkins) {
+    public static function alloc(level: pr.Level, n: Int): Void {
+        if (level.onionSkins != null) {
+            for (e in level.onionSkins) {
                 e.dispose();
             }
         }
@@ -36,15 +36,15 @@ class OnionSkin extends h2d.Bitmap {
         if (n > 0) {
             onionSkins[n - 1] = cast null;
         }
-        level_.onionSkins = onionSkins;
+        level.onionSkins = onionSkins;
         for (i in 0...n) {
-            level_.onionSkins[i] = new tool.OnionSkin(level_);
+            level.onionSkins[i] = new tool.OnionSkin(level);
         }
     }
 
-    public static function getOne(level_: pr.Level): tool.OnionSkin {
+    public static function getOne(level: pr.Level): tool.OnionSkin {
         var oldest: tool.OnionSkin = null;
-        for (e in level_.onionSkins) {
+        for (e in level.onionSkins) {
             if (!e.visible) {
                 return e;
             }

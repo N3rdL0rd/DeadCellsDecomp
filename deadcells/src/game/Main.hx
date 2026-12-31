@@ -140,8 +140,8 @@ class Main extends Process {
     }
 
     public function loadDailySeed(onLoad: (Void -> Void), onFail: (Void -> Void)): Void {
-        tool.ServerApi.getDailySeed(function(result: tool.Result) {
-            switch (result) {
+        tool.ServerApi.getDailySeed(function(r: tool.Result) {
+            switch (r) {
                 case Error(s):
                     this.dailyParam = null;
                     if (onFail != null) {
@@ -313,23 +313,23 @@ class Main extends Process {
             case LoadSave:
                 this.user = tool.Save.tryLoad();
                 forceNewGame = false;
-            case NewGame(enumParam39, isStreamMode):
-                isCustomMode = enumParam39;
+            case NewGame(isCustomMode2, isStreamMode):
+                isCustomMode = isCustomMode2;
                 this.user = tool.Save.tryLoad();
                 isCustom = isCustomMode;
                 isStream = isStreamMode;
             case NewScoringGame:
                 this.user = tool.Save.tryLoad();
-            case NewTrainingGame(enumParam40):
-                isCustomMode = enumParam40;
+            case NewTrainingGame(isCustomMode2):
+                isCustomMode = isCustomMode2;
                 this.user = tool.Save.tryLoad();
                 isCustom = isCustomMode;
-            case NewBossRushGame(enumParam41, _, _, _):
-                isCustomMode = enumParam41;
+            case NewBossRushGame(isCustomMode2, _, _, _):
+                isCustomMode = isCustomMode2;
                 this.user = tool.Save.tryLoad();
                 isCustom = isCustomMode;
-            case Debug(resetUser, enumParam42, twitch):
-                isCustomMode = enumParam42;
+            case Debug(resetUser, isCustomMode2, twitch):
+                isCustomMode = isCustomMode2;
                 useDebug = true;
                 if (!resetUser) {
                     this.user = tool.Save.tryLoad();
@@ -442,12 +442,12 @@ class Main extends Process {
                     this.curProcess = next();
                     if (this.curProcess != null) {
                         this.hideLoading();
-                        var delay2: Float = cast 1;
+                        var delay: Float = cast 1;
                         var _tween2: Tween = this.tw.create_(function(): Dynamic {
                             return this.mask.alpha;
                         }, function(_setV2: Dynamic): Void {
                             this.mask.alpha = cast(_setV2, Float);
-                        }, null, 0.0, TType.TEaseOut, delay2 * 1000.0);
+                        }, null, 0.0, TType.TEaseOut, delay * 1000.0);
                         _tween2.end(function() {
                             this.mask.set_visible(false);
                         });

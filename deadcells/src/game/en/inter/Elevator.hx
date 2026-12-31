@@ -172,8 +172,8 @@ class Elevator extends en.Interactive {
                 ceilMid = levelMap6.getCeilY(this.xLeft + (this.cWid >> 1) - 1, this.yTop, null, null);
             }
         }
-        var n: Int = this.yBottom - ceilMid + 2;
-        this.cbmpBack = new h2d.Mask(this.cWid * 24, (n - 1) * 24, null);
+        var hChainMid: Int = this.yBottom - ceilMid + 2;
+        this.cbmpBack = new h2d.Mask(this.cWid * 24, (hChainMid - 1) * 24, null);
         var cbmpBack2: h2d.Mask = this.cbmpBack;
         cbmpBack2.x = this.xLeft * 24;
         cbmpBack2.y = ceilY * 24;
@@ -199,7 +199,7 @@ class Elevator extends en.Interactive {
         var value5: Float = cast(value, Float) * (cast 0) / 255.0;
         var values: Array<Float> = [cast(value2, Float) + value3, value4, value5, 0.0, value3, cast(value2, Float) + value4, value5, 0.0, value3, value4, cast(value2, Float) + value5, 0.0, 0.0, 0.0, 0.0, 1.0];
         this.bgChains.set_colorMatrix(h3d.Matrix.L(values));
-        for (y in 0...n) {
+        for (y in 0...hChainMid) {
             var assetsGameElements2: SpriteLib;
             assetsGameElements2 = Assets.gameElements;
             var bgChains: HSpriteBatch;
@@ -338,23 +338,23 @@ class Elevator extends en.Interactive {
             if (mainChainsRight.tile.isDisposed() && assetsGameElements4.pages.length == 1) {
                 mainChainsRight.tile.setTexture(assetsGameElements4.pages[0].innerTex);
             }
-            var hSpriteBE: HSpriteBE;
-            hSpriteBE = new HSpriteBE(mainChainsRight, assetsGameElements4, "largeChain", n6);
+            var e: HSpriteBE;
+            e = new HSpriteBE(mainChainsRight, assetsGameElements4, "largeChain", n6);
             var pivot2: SpritePivot;
-            pivot2 = hSpriteBE.pivot;
+            pivot2 = e.pivot;
             pivot2.centerFactorX = 0.0;
             pivot2.centerFactorY = 0.0;
             pivot2.usingFactor = true;
             pivot2.isUndefined = false;
-            hSpriteBE.updateTile();
+            e.updateTile();
             var pivot3: SpritePivot;
-            pivot3 = hSpriteBE.pivot;
+            pivot3 = e.pivot;
             pivot3.centerFactorX = 0.5;
             pivot3.centerFactorY = 0.0;
             pivot3.usingFactor = true;
             pivot3.isUndefined = false;
-            hSpriteBE.updateTile();
-            hSpriteBE.y = y * 24;
+            e.updateTile();
+            e.y = y * 24;
         }
         this.offSetLeft = hChain - hChainLeft;
         this.offSetRight = hChain - hChainRight;
@@ -692,7 +692,7 @@ class Elevator extends en.Interactive {
 			i++;
 			e = eNext2;
 		}
-		var i1:Int = 0;
+		var i2:Int = 0;
 		var shakeSpd:Int = ((this.cy + this.yr) * 24.0 != this.ty ? 3 : 1);
 		e = this.bgChains.first;
 		while (e != null) {
@@ -701,10 +701,10 @@ class Elevator extends en.Interactive {
 			var value8:Float = this.bgShakeAmp * 3.0;
 			var me3:pr.Game = pr.Game.ME;
 			var ftime4:Float = me3.ftime;
-			var value9:Float = Math.cos(me3.ftime * 0.2 * shakeSpd + i1 * 0.8);
+			var value9:Float = Math.cos(me3.ftime * 0.2 * shakeSpd + i2 * 0.8);
 			var value10:Float = value7 + value8 * value9;
 			e.x = Std.int((value10 > 0.0 ? value10 + 0.5 : (value10 < 0.0 ? value10 - 0.5 : 0.0)));
-			i1++;
+			i2++;
 			e = eNext3;
 		}
 		this.bgShakeAmp *= Math.pow(0.97, super.get_tmod());
@@ -759,12 +759,12 @@ class Elevator extends en.Interactive {
             this.snappeds[j] = null;
         }
         if ((this.cy + this.yr) * 24.0 != this.ty) {
-            var accel: Float = this.acceleration * this.speed;
+            var s: Float = this.acceleration * this.speed;
             var d: Int = (this.ty > (this.cy + this.yr) * 24.0 ? 1 : -1);
             if (this.moveDir == 1 && (this.cy + this.yr) * 24.0 > this.ty - 10.0 || this.moveDir == -1 && (this.cy + this.yr) * 24.0 < this.ty + 10.0) {
                 this.onArrival(d);
             } else {
-                this.dy += d * accel;
+                this.dy += d * s;
                 this.frict = 0.98;
             }
             if (this.dy > 0.0 && (this.cy + this.yr) * 24.0 >= (this.yBottom + 1) * 24) {
@@ -780,24 +780,24 @@ class Elevator extends en.Interactive {
         }
         super.fixedUpdate();
         var c: Int;
-        var c1: Int;
+        var c2: Int;
         if (this.lastCy != this.cy) {
             for (d in 0...this.cWid) {
                 cx = this.cx - Std.int(this.cWid * 0.5) + d;
                 var levelMap: LevelMap = (this._level == null ? null : this._level.map);
                 c = levelMap.collisions[cx + (this.lastCy + 1) * levelMap.wid];
                 if (c & 32 != 0 && c & 1 != 0 && c & 256 != 0) {
-                    c1 = c & -9;
+                    c2 = c & -9;
                     var solid: Bool = false;
-                    c1 = (solid ? c1 | 2 : c1 & -3);
-                    c1 = (solid ? c1 | 1 : c1 & -2);
-                    c1 = (solid ? c1 | 256 : c1 & -257);
+                    c2 = (solid ? c2 | 2 : c2 & -3);
+                    c2 = (solid ? c2 | 1 : c2 & -2);
+                    c2 = (solid ? c2 | 256 : c2 & -257);
                     if (solid) {
-                        c1 = c1 | 32;
-                        c = c1;
+                        c2 = c2 | 32;
+                        c = c2;
                     } else {
-                        c1 = c1 & -33;
-                        c = c1;
+                        c2 = c2 & -33;
+                        c = c2;
                     }
                 }
                 var levelMap2: LevelMap = (this._level == null ? null : this._level.map);
@@ -805,28 +805,28 @@ class Elevator extends en.Interactive {
                 (((this._level == null ? null : this._level.map)).groundYr)[(cx + this.lastCy * ((this._level == null ? null : this._level.map)).wid)] = 1.0;
             }
             this.lastCy = this.cy;
-            for (e1001 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
-                if (e1001.dy + e1001.bdy != 0.0 && this.dy < 0.0 && e1001.cx >= this.xLeft && e1001.cx <= this.xRight && e1001.cy == this.lastCy + 1 && (e1001.ignoreGround == null || e1001.cy >= e1001.ignoreGround.untilY)) {
-                    e1001.yr = this.yr;
-                    e1001.cy = this.cy;
+            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 60929) : Array<en.Hero>)) {
+                if (e.dy + e.bdy != 0.0 && this.dy < 0.0 && e.cx >= this.xLeft && e.cx <= this.xRight && e.cy == this.lastCy + 1 && (e.ignoreGround == null || e.cy >= e.ignoreGround.untilY)) {
+                    e.yr = this.yr;
+                    e.cy = this.cy;
                 }
             }
-            for (e1 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
-                if (Std.is(e1, en.mob.S_LilStaphy)) {
+            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 32068) : Array<en.Mob>)) {
+                if (Std.is(e, en.mob.S_LilStaphy)) {
                     continue;
                 }
-                if (!(0.0 < this.dy) || e1.cx < this.xLeft || this.xRight < e1.cx || e1.cy != this.lastCy + 1) {
+                if (!(0.0 < this.dy) || e.cx < this.xLeft || this.xRight < e.cx || e.cy != this.lastCy + 1) {
                     continue;
                 }
-                e1.cy = this.cy;
-                e1.yr = this.yr;
+                e.cy = this.cy;
+                e.yr = this.yr;
             }
-            for (e2 in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
-                if (Std.is(e2, en.mob.S_LilStaphy) && e2.cx >= this.xLeft && this.xRight >= e2.cx && e2.cy == this.lastCy + 1) {
+            for (e in (cast pr.Level.inlineL41(this._level.entitiesByClass, 35936) : Array<en.pet.PetMob>)) {
+                if (Std.is(e, en.mob.S_LilStaphy) && e.cx >= this.xLeft && this.xRight >= e.cx && e.cy == this.lastCy + 1) {
                     var e2Cd: tool.Cooldown;
-                    e2Cd = e2.cd;
+                    e2Cd = e.cd;
                     var frames: Float;
-                    frames = Math.ffloor(0.4 * e2.cd.baseFps * 1000.0) / 1000.0;
+                    frames = Math.ffloor(0.4 * e.cd.baseFps * 1000.0) / 1000.0;
                     var get2: tool.Cooldown.ToolCdInst;
                     get2 = e2Cd.fastCheck.get(939524096);
                     if (get2 != null && frames < get2.frames && false) {
@@ -856,16 +856,16 @@ class Elevator extends en.Interactive {
             var levelMap3: LevelMap = (this._level == null ? null : this._level.map);
             c = levelMap3.collisions[cx + (this.cy + 1) * levelMap3.wid];
             if (c & 1 == 0 || c & 8 != 0) {
-                c1 = c | 2;
-                c1 = (true ? c1 | 1 : c1 & -2);
-                c1 = (true ? c1 | 256 : c1 & -257);
-                c1 = (true ? c1 | 32 : c1 & -33);
+                c2 = c | 2;
+                c2 = (true ? c2 | 1 : c2 & -2);
+                c2 = (true ? c2 | 256 : c2 & -257);
+                c2 = (true ? c2 | 32 : c2 & -33);
                 if (this.canJumpThrough) {
-                    c1 = c1 | 8;
-                    c = c1;
+                    c2 = c2 | 8;
+                    c = c2;
                 } else {
-                    c1 = c1 & -9;
-                    c = c1;
+                    c2 = c2 & -9;
+                    c = c2;
                 }
             }
             var levelMap4: LevelMap = (this._level == null ? null : this._level.map);
