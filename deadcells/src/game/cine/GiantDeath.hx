@@ -25,16 +25,11 @@ class GiantDeath extends GameCinematic {
         var heroTarget: Float = (this.boss.combatZoneCXMin + 4.25) * 24.0;
         var groundY: Float = (this.boss.leftHand.giant.combatZoneCYMax - 1 + 1) * 24;
         if (!pr.Game.ME.isTraining() && !pr.Game.ME.isBossRush()) {
-            this.cm.__beginNewQueue();
-            this.cm.__add(function(): Void {
-        HUD.ME.hideBossBar();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_die, null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
-    }, 0, null);
+            this.cm.create({
+                HUD.ME.hideBossBar();
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_die, null, null, null);
+                Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
+            });
             this.cm.__add(function(): Void {
         var value: Null<Float> = 0.5;
         var value2: Null<Float> = 0.2;
@@ -372,16 +367,11 @@ class GiantDeath extends GameCinematic {
         this.destroyed = true;
     }, 0, null);
         } else {
-            this.cm.__beginNewQueue();
-            this.cm.__add(function(): Void {
-        HUD.ME.hideBossBar();
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_die, null, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
-    }, 0, null);
+            this.cm.create({
+                HUD.ME.hideBossBar();
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_die, null, null, null);
+                Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
+            });
             this.cm.__add(function(): Void {
         var value: Null<Float> = 0.5;
         var value2: Null<Float> = 0.2;

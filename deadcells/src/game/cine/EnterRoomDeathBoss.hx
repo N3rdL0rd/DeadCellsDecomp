@@ -117,36 +117,25 @@ class EnterRoomDeathBoss extends GameCinematic {
                 roomAt3 = levelMap3.getRoomAt(hero.cx, hero.cy);
             }
             var moveDestY: Int = roomAt3.y + m.cy;
-            this.cm.__beginNewQueue();
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_death_intro, cast 1, null, null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        boss.lookAt(hero);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        HUD.ME.hide(null);
-    }, 0, null);
-            this.cm.__add(function(): Void {
-        }, 500, null);
-            this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.viewport.goTo(moveDestX * 24, moveDestY * 24, null);
-    }, 0, null);
-            if (bossDoors.length > 0) {
-                for (e in bossDoors) {
-                    this.cm.__add(function(): Void {
-        e.closeAndLock(function() {
-        if (e.isMain) {
-            pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
-            hero.lookAt(e);
-            pr.Game.ME.curLevel.fx.attackAnnounce(hero);
-        }
-    });
-        }, 0, null);
+            this.cm.create({
+                pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_death_intro, cast 1, null, null);
+                boss.lookAt(hero);
+                HUD.ME.hide(null);
+                500;
+                pr.Game.ME.curLevel.viewport.goTo(moveDestX * 24, moveDestY * 24, null);
+                if (bossDoors.length > 0) {
+                    for (e in bossDoors) {
+                        e.closeAndLock(function() {
+                            if (e.isMain) {
+                                pr.Game.ME.curLevel.viewport.shakeS(1.0, 0.0, 0.5);
+                                hero.lookAt(e);
+                                pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+                            }
+                        });
+                    }
                 }
-            }
-            this.cm.__add(function(): Void {
-        }, 1500, null);
+                1500;
+            });
             this.cm.__add(() -> {
         var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
         shadowSprBack.x = curLevelViewport.realX + curLevelViewport.wid * 0.5 + 360.0;

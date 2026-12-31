@@ -11,21 +11,13 @@ class GotoClockTower extends GameCinematic {
         super();
         this.hero = hero;
         var portal: Array<en.inter.Portal> = ([] : Array<en.inter.Portal>);
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        hero.cancelVelocities();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.clock_bell2, cast 1, cast 1, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(() -> pr.Game.ME.curLevel.fx.attackAnnounce(hero), 300, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        this.cm.__addParallel(function(): Void { hero.spr.get_anim().play("what", null, null); }, 600, null);
-        }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1000, null);
+        this.cm.create({
+            hero.cancelVelocities();
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.inter.clock_bell2, cast 1, cast 1, null);
+            300 >> pr.Game.ME.curLevel.fx.attackAnnounce(hero);
+            600 >> hero.spr.get_anim().play("what", null, null);
+            1000;
+        });
         this.cm.__add(function(): Void {
         var portal_: en.inter.Portal = new en.inter.Portal(hero._level, hero.cx, hero.cy, null, false);
         portal_.init();

@@ -112,16 +112,11 @@ class GiantDeath4 extends GameCinematic {
         bossGlobalFxColor.z = (n & 255) / 255.0;
         bossGlobalFxColor.w = (n >>> 24) / 255.0;
         this.bossHeadFx.alpha = this.bossJawsFx.alpha = this.bossGlobalFx.alpha = 0.0;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        HUD.ME.hideBossBar();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_die, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
-    }, 0, null);
+        this.cm.create({
+            HUD.ME.hideBossBar();
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_giant_die, null, null, null);
+            Audio.ME.overrideMusic(tool.MusicManager.get("giant_rtc", null), null, null);
+        });
         this.cm.__add(function(): Void {
         var value4: Null<Float> = 0.5;
         var value2: Null<Float> = 0.2;

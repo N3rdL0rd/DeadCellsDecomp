@@ -15,39 +15,19 @@ class EnterDeathArena extends GameCinematic {
         var diveAttackData: Rows.HeroSkillsRow = this.getDiveAttackData();
         var diveSkill: tool.mainSkills.ForcedDiveAttack = new tool.mainSkills.ForcedDiveAttack(pr.Game.ME.hero, pr.Game.ME, diveAttackData, false);
         var sfxChainLoop: Bool = true;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_DeathChain_Release, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.env.purpleDLC_DeathChain_LoopChain, deathChain, null, null, null);
-    }, 0, null);
-        this.cm.__add(function() {
-        var deathChainSpr: HSprite = deathChain.spr;
-        deathChainSpr.rotation = -Math.PI / 2.0;
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        deathChain.setPosPixel((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + 12.0);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        deathChain.chain.tense();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        deathChain.chain.straighten();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        hero.spr.get_anim().play("Choke", null, null).loop(null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 200, null);
-        this.cm.__add(function(): Void {
-        diveSkill.prepare();
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        }, 1100, null);
-        this.cm.__add(function(): Void {
-        deathChain.active = false;
-    }, 0, null);
+        this.cm.create({
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.env.purpleDLC_DeathChain_Release, null, null, null);
+            pr.Game.ME.curLevel.lAudio.playEventOn(hxd.Res.sfx.env.purpleDLC_DeathChain_LoopChain, deathChain, null, null, null);
+            deathChain.spr.rotation = -Math.PI / 2.0;
+            deathChain.setPosPixel((hero.cx + hero.xr) * 24.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 + 12.0);
+            deathChain.chain.tense();
+            deathChain.chain.straighten();
+            hero.spr.get_anim().play("Choke", null, null).loop(null);
+            200;
+            diveSkill.prepare();
+            1100;
+            deathChain.active = false;
+        });
         this.cm.__add(function() {
         var deathChainChainGrabSprite: HSprite = deathChain.chainGrabSprite;
         if (deathChainChainGrabSprite != null && deathChainChainGrabSprite.parent != null) {

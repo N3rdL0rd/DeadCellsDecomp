@@ -450,13 +450,10 @@ class FakeKillDooku extends GameCinematic {
                 _tween = tw2.create_(function(): Dynamic { return spawnCine.mask.alpha; },function(_setV: Dynamic): Void { spawnCine.mask.alpha = cast(_setV, Float); },cast 0,1.0, null,cast 0);
                 spawnCine.spawn(hero, this);
             } else {
-                this.cm.__beginNewQueue();
-                this.cm.__add(function(): Void {
-        Audio.ME.playJingle(hxd.Res.sfx.cine.Dracula_phase_transition, 1.0, 1.0, 1.0);
-    }, 0, null);
-                this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_quake, cast 1, null, null);
-    }, 0, null);
+                this.cm.create({
+                    Audio.ME.playJingle(hxd.Res.sfx.cine.Dracula_phase_transition, 1.0, 1.0, 1.0);
+                    pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_dracula_quake, cast 1, null, null);
+                });
                 var flag: Bool;
                 if (manager != null && manager.roomMiddle != null) {
                     var cd2: Cooldown;

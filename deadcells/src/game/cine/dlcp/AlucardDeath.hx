@@ -16,13 +16,10 @@ class AlucardDeath extends GameCinematic {
         this.hero = h;
         var basePosX: Float = npc.spr.x;
         var basePosY: Float = npc.spr.y;
-        this.cm.__beginNewQueue();
-        this.cm.__add(function(): Void {
-        pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_death_arena_alucard, null, null, null);
-    }, 0, null);
-        this.cm.__add(function(): Void {
-        this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
-    }, 0, null);
+        this.cm.create({
+            pr.Game.ME.curLevel.lAudio.playEvent(hxd.Res.sfx.cine.rtc_death_arena_alucard, null, null, null);
+            this.hero.heroHead.cineHeadMode = tool.HeadMode.Normal;
+        });
         this.cm.__add(() -> {
         var hero: en.Hero = this.hero;
         var this2: AlucardDeath = this;
