@@ -27,7 +27,7 @@ class MoreMobs extends pr.InfectionRule {
 
     public override function onActivate(): Void {
         var cd: Cooldown = this.cd;
-        cd.setF("spawnMob", this.generateCDforMoreMobsRule() * cd.baseFps, true, null);
+        cd.setS("spawnMob", this.generateCDforMoreMobsRule(), true, null);
 }
 
     public override function onDeactivate(): Void {
@@ -56,7 +56,7 @@ class MoreMobs extends pr.InfectionRule {
                 this.spawnMobAtPos(mobSpawningPoint);
                 var cd2: Cooldown;
                 cd2 = this.cd;
-                cd2.setF("spawnMob", this.generateCDforMoreMobsRule() * cd2.baseFps, true, null);
+                cd2.setS("spawnMob", this.generateCDforMoreMobsRule(), true, null);
             }
         }
     }

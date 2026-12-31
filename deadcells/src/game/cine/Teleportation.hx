@@ -47,7 +47,7 @@ class Teleportation extends GameCinematic {
             tw2.create_(function(): Dynamic { return curLevelViewport.zoom; }, function(chromaticAberration: Dynamic): Void { curLevelViewport.set_zoom(cast(chromaticAberration, Float)); }, null, 1.7, null, 400.0).update(curLevelViewport.updateSizes);
             pr.Game.ME.curLevel.fx.teleportLightBeam((from.cx + from.xr) * 24.0, 200, 0.4);
             pr.Game.ME.curLevel.fx.customMask(16776658, 1.0, 0.2, 0.2, 0.2, false);
-            this.cd.setF("move", 0.2 * this.cd.baseFps, true, this.move);
+            this.cd.setS("move", 0.2, true, this.move);
         });
     }
 

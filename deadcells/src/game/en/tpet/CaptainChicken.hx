@@ -373,7 +373,7 @@ class CaptainChicken extends en.TwitchPet {
                 if (flag2) {
                     this.stopFlight();
                 } else {
-                    if (!this.cd.hasSetF("trackParent", 0.3 * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetS("trackParent", 0.3, false)) {
                         this.dx *= 0.3;
                         this.dy *= 0.3;
                         if (this.ty > (this.cy+this.yr)*24.) {
@@ -432,7 +432,7 @@ class CaptainChicken extends en.TwitchPet {
             }
             this.delayedDir(dir);
             var flag4: Bool;
-            if (this._level.game.hasGameplayMod(GameplayMod.ChickenLightning) && !this.cd.hasSetF("atkCheck", 0.2 * this.cd.baseFps, false) && !this.cd.has("atkLock") && this._level.game.hero != null) {
+            if (this._level.game.hasGameplayMod(GameplayMod.ChickenLightning) && !this.cd.hasSetS("atkCheck", 0.2, false) && !this.cd.has("atkLock") && this._level.game.hero != null) {
                 var gameHero3: en.Hero = this._level.game.hero;
                 flag4 = gameHero3.life > 0 && !gameHero3.destroyed;
             } else {

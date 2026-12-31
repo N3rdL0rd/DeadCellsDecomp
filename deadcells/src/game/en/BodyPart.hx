@@ -659,7 +659,7 @@ class BodyPart extends Entity {
     }
 
     public override function onTouchGround(): Void {
-        if (!this.cd.hasSetF("firstBounce", 99999.0 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("firstBounce", 99999.0, false)) {
             var be2: HSpriteBE = this.be;
             var rotation: Float = be2.rotation;
             var beRotation: Float = this.be.rotation;
@@ -841,7 +841,7 @@ class BodyPart extends Entity {
         if (flag) {
             this.dx *= 0.7;
         } else {
-            if (this.cd.has("tail") && !this.cd.hasSetF("fxTail", 0.1 * this.cd.baseFps, false) && this.haveBlood) {
+            if (this.cd.has("tail") && !this.cd.hasSetS("fxTail", 0.1, false) && this.haveBlood) {
                 this._level.fx.tailBloodBodyPart(this);
             }
         }

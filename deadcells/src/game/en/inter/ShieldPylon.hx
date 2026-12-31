@@ -87,7 +87,7 @@ class ShieldPylon extends en.Interactive {
             var y2: Float = spr5.y + (2.0 + Math.random()) * (Std.random(2) * 2 - 1) * this.cd._getRatio(this.cd.key("recentPylonHit"));
             spr5.y = y2;
         }
-        if (!this.cd.hasSetF("shieldFx", 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("shieldFx", 0.03, false)) {
             this._level.fx.groundLightBeam((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.cd.has("recentPylonHit") ? 16711680 : this.color));
             this._level.fx.subTeleporter((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), (this.cd.has("recentPylonHit") ? 16711680 : this.color));
         }

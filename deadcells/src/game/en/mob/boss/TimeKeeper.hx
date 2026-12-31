@@ -2612,7 +2612,7 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
                             if (this.bossRushModifiers.enabled && this.bossRushModifiers.heal > 0.0 && tct != null) {
                                 tct.speedMult = -20.0;
                                 this._level.fx.timeDistorsionStart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 192.0, 3591558);
-                                this.cd.setF("fx", 5.0 * this.cd.baseFps, false);
+                                this.cd.setS("fx", 5.0, false);
                             }
                             2000;
                             this.closeSay();
@@ -3423,16 +3423,16 @@ class TimeKeeper extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.isDashing && this.dx != 0.0) {
             this._level.fx.tailLine(this, 15637265, 1.0, 4.0, 0.5);
         }
-        if (this.isDashing && this.dx != 0.0 && !this.cd.hasSetF("fxberserkDashSpark", 0.01 * this.cd.baseFps, false)) {
+        if (this.isDashing && this.dx != 0.0 && !this.cd.hasSetS("fxberserkDashSpark", 0.01, false)) {
             this._level.fx.timeKeeperDashSpark(this);
             var prevSprX: Float = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0);
             this.prevSprX = prevSprX;
         }
-        if (this.cd.has("beatenLightning") && !this.cd.hasSetF("tickLightning", 0.2 * this.cd.baseFps, false)) {
+        if (this.cd.has("beatenLightning") && !this.cd.hasSetS("tickLightning", 0.2, false)) {
             var destY: Int = this._level.map.getCeilY(this.cx, this.cy, null, null) * 24;
             this._level.fx.lightningBolt((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 82.0, (this.cx + this.xr) * 24.0, destY, 5.0 + Math.random() * 5.0, 14477078, 15209749, null, true, null);
         }
-        if (this.cd.has("healing") && !this.cd.hasSetF("healingFx", 0.5 * this.cd.baseFps, false)) {
+        if (this.cd.has("healing") && !this.cd.hasSetS("healingFx", 0.5, false)) {
             this._level.fx.healing(this, 16777215);
             this._level.fx.healing(this, 16777215);
             this._level.fx.healing(this, 16777215);

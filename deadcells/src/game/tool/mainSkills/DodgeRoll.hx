@@ -343,7 +343,7 @@ class DodgeRoll extends tool.mainSkills.Dodge {
                 }
             }
             if (cast(value2, Float) > 0.0) {
-                hero12.cd.setF("tailDelay", cast(value2, Float) * hero12.cd.baseFps, false);
+                hero12.cd.setS("tailDelay", cast(value2, Float), false);
             } else {
                 var cd5: tool.Cooldown = hero12.cd;
                 cd5.unset("tailDelay");

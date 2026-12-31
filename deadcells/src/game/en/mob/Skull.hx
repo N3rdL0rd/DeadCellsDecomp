@@ -113,7 +113,7 @@ class Skull extends en.Mob {
         if (!flag && !ui.Console.ME.flags.exists("test")) {
             this._level.fx.skullTail(this, (this.sprScaleX + this.sprScaleY) * 0.5);
         }
-        if (!this.cd.hasSetF("fxLightning", 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("fxLightning", 0.03, false)) {
             var c1: Int = (this.cd.has("recentHit") ? 782331 : 16757504);
             var c2: Int = (this.cd.has("recentHit") ? 1597137 : 14956121);
             if (this.groundY >= 0.0) {

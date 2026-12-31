@@ -313,7 +313,7 @@ class ScreamerSword extends Entity {
             } else {
                 flag = false;
             }
-            if (flag && !e.cd.hasSetF("screamerSwordTick", 0.5 * e.cd.baseFps, false)) {
+            if (flag && !e.cd.hasSetS("screamerSwordTick", 0.5, false)) {
                 var scr: en.mob.Screamer = this.scr;
                 var ad: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this.scr, this.inf.power, Std.int((scr.brutalityTier + scr.survivalTier + scr.tacticTier) / 3.0));
                 ad.addTag(7);

@@ -119,7 +119,7 @@ class SmallSoul extends Entity {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.visible && this.spr != null && this.spr.visible && !this.cd.hasSetF("fxTorchSoulTick", 0.15 * this.cd.baseFps, false)) {
+        if (this.visible && this.spr != null && this.spr.visible && !this.cd.hasSetS("fxTorchSoulTick", 0.15, false)) {
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
             var sqrt: ((Float) -> Float) = Math.sqrt;
             var sin: ((Float) -> Float) = Math.sin;

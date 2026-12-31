@@ -515,22 +515,22 @@ class Collector extends en.mob.Boss {
             value = cast -1;
         }
         if (cast(value, Float) >= 0.0) {
-            this.cd.setF("globalCD", (cast(value, Float)) * this.cd.baseFps, false);
+            this.cd.setS("globalCD", (cast(value, Float)), false);
         } else {
             if (this.phase == 4) {
                 this.cd.setF("globalCD", this.cd.baseFps, false);
             } else {
                 if (this.numAtkBeforePause > 0) {
-                    this.cd.setF("globalCD", (1.5) * this.cd.baseFps, false);
+                    this.cd.setS("globalCD", (1.5), false);
                 } else {
                     if (this.phase == 1) {
-                        this.cd.setF("globalCD", ((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0))) * this.cd.baseFps, false);
+                        this.cd.setS("globalCD", ((this.stepPhase1 == 1 ? 4.0 : (this.stepPhase1 == 2 ? 3.0 : 2.0))), false);
                     } else {
                         if (this.phase == 2) {
-                            this.cd.setF("globalCD", ((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0))) * this.cd.baseFps, false);
+                            this.cd.setS("globalCD", ((this.stepPhase2 == 1 ? 4.0 : (this.stepPhase2 == 2 ? 3.0 : 2.0))), false);
                         } else {
                             if (this.phase == 3) {
-                                this.cd.setF("globalCD", ((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0))) * this.cd.baseFps, false);
+                                this.cd.setS("globalCD", ((this.stepPhase3 == 1 ? 4.0 : (this.stepPhase3 == 2 ? 3.0 : 2.0))), false);
                             }
                         }
                     }
@@ -571,7 +571,7 @@ class Collector extends en.mob.Boss {
             case 2:
                 this.stepPhase2++;
                 (cast this._level.entitiesByClass.get(8781) : Array<en.FocusEntity>)[0].isActive = true;
-                this.cd.setF("spawnMob", (2.0) * this.cd.baseFps, false);
+                this.cd.setS("spawnMob", (2.0), false);
                 this.cd.setF("disableCameraTracking", this.cd.baseFps, false);
                 super.lockAiS(99999.0);
                 super.cleanDOT();
@@ -2447,7 +2447,7 @@ class Collector extends en.mob.Boss {
             } else {
                 flag = false;
             }
-            if (flag && !o.cd.hasSetF("collectorSmallDashHit", 0.5 * o.cd.baseFps, false)) {
+            if (flag && !o.cd.hasSetS("collectorSmallDashHit", 0.5, false)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromCollector(this, super.getOldSkillInfos("smallDash").power, null);
                 tool.atk.AttackUtils.hit(atk, o);
                 if (atk.hitResult != HitResult.Miss) {
@@ -3004,7 +3004,7 @@ class Collector extends en.mob.Boss {
     public function prepareDrink(): Void {
         var value: Float;
         var value2: Float;
-        this.cd.setF("drink", 99999.0 * this.cd.baseFps, false);
+        this.cd.setS("drink", 99999.0, false);
         var play: AnimManager = this.spr.get_anim().play("idleDrink", null, null);
         play.play("drink", 1, true);
         play.loop(null);
@@ -3645,7 +3645,7 @@ class Collector extends en.mob.Boss {
         var rtPaired167Obj = this._level.lAudio;
         rtPaired167Obj.playEvent(hxd.Res.sfx.enm.enm_collector_die, null, null, null);
         this._level.game.hud.hideBossBar();
-        this.cd.setF("tired", 99999.0 * this.cd.baseFps, false);
+        this.cd.setS("tired", 99999.0, false);
         super.lockAiS(99999.0);
         super.interruptSkills();
         if (this.cd.has("spinning")) {
@@ -4694,7 +4694,7 @@ class Collector extends en.mob.Boss {
             this._level.fx.beamMeUpCollector(this);
             this._level.fx.beamMeUpCollector(this._level.game.hero);
         }
-        if (this.cd.has("smallDash") && !this.cd.hasSetF("otDashing", 0.05 * this.cd.baseFps, false)) {
+        if (this.cd.has("smallDash") && !this.cd.hasSetS("otDashing", 0.05, false)) {
             tool.OnionSkin.fromEntity(this, null, 39423);
         }
         for (e in this.orgues) {
@@ -4739,7 +4739,7 @@ class Collector extends en.mob.Boss {
             fxLaserBeam2.y = ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0));
             var fxLaserBeam3: HSprite = this.fxLaserBeam;
             fxLaserBeam3.alpha = fxLaserBeam3.alpha + (((this.spr.groupName == "laserLoad" ? 1 : 0)) - this.fxLaserBeam.alpha) / 10.0;
-            if (this.cd.has("laserBeam") && !this.cd.hasSetF("tickLaser", 0.03 * this.cd.baseFps, false)) {
+            if (this.cd.has("laserBeam") && !this.cd.hasSetS("tickLaser", 0.03, false)) {
                 var laserBeamArea2: tool.Area;
                 laserBeamArea2 = this.laserBeamArea;
                 var value: Float;
@@ -4803,7 +4803,7 @@ class Collector extends en.mob.Boss {
             this._level.fx.fireWallPrepare((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.radius * 2.0);
         }
         if (this.cd.has("spinning") || 0.0 < this.spinSkill.chargeF) {
-            if (this.cd.has("spinning") && !this.cd.hasSetF("spinFx", 0.01 * this.cd.baseFps, false)) {
+            if (this.cd.has("spinning") && !this.cd.hasSetS("spinFx", 0.01, false)) {
                 this._level.fx.spinner(this, super.getOldSkillInfos("spin").radius * 24.0);
             }
         }

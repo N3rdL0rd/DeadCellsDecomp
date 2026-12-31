@@ -246,7 +246,7 @@ class TimedDoor extends en.inter.Door {
             this.pText.set_textColor(9226015);
         } else {
             if (this._level.game.data.gameTimeS >= this.limitS) {
-                if (!this.cd.hasSetF("close", 99999.0 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetS("close", 99999.0, false)) {
                     var tw2: Tweenie;
                     tw2 = this.tw;
 
@@ -255,7 +255,7 @@ class TimedDoor extends en.inter.Door {
                     this._level.fx.timedDoorCondemned(this);
                     this.updateDoorLights();
                 }
-                if (!this.cd.hasSetF("lockedFx", 0.03 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetS("lockedFx", 0.03, false)) {
                     this._level.fx.timedDoorCondemnedState(this);
                 }
                 this.pText.set_text(Lang.t.untranslated(""));

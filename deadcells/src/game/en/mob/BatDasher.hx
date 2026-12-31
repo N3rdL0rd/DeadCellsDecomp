@@ -22,7 +22,7 @@ class BatDasher extends en.mob.Bat {
     public function new(lvl: pr.Level, x: Int, y: Int, dmgTier: Int, lifeTier: Int) {
         super(lvl, x, y, this.getKind(), dmgTier, lifeTier);
         var cd2: tool.Cooldown = this.cd;
-        cd2.setF("switchDecide", (2.0 + Math.random()) * cd2.baseFps, false);
+        cd2.setS("switchDecide", (2.0 + Math.random()), false);
     }
 
     @:generated public static var __eclids: Array<Int> = [34212, 7586, 32068, 38538];

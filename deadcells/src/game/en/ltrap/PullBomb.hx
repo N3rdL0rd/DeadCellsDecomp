@@ -107,7 +107,7 @@ class PullBomb extends en.LevelTrap {
         }
         var a: Float = Math.atan2((this.cy + this.yr) * 24.0 - this.hei * 0.5 - ((e.cy + e.yr) * 24.0 - e.hei * 0.5), (this.cx + this.xr) * 24.0 - (e.cx + e.xr) * 24.0);
         var py: Float = Math.sin(a) * pow * dr;
-        if (!e.cd.hasSetF("pullBombInitialGrab", 3.0 * e.cd.baseFps, false)) {
+        if (!e.cd.hasSetS("pullBombInitialGrab", 3.0, false)) {
             var f: Float = 0.2;
             e.dx *= f;
             e.dy *= f;
@@ -143,7 +143,7 @@ class PullBomb extends en.LevelTrap {
         }
         e.bump(value, (flag ? ((py < 0.0 ? -py : py) <= 0.05 ? 0.0 : py) : py), null);
         e.setAffectS(68, 0.1);
-        if (!e.cd.hasSetF("PullBombBlink", 0.06 * e.cd.baseFps, false)) {
+        if (!e.cd.hasSetS("PullBombBlink", 0.06, false)) {
             var n: Int = (this.getDistIntensity(e) >= 0.5 ? 16754176 : 3057105);
             e.colorBlink(n, dr, 0.15);
         }

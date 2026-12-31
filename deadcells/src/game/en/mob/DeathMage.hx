@@ -618,16 +618,16 @@ class DeathMage extends en.Mob {
                 this.spr.get_anim().stopWithStateAnims();
             }
         }
-        if (!this.cd.hasSetF("orbFx", 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("orbFx", 0.1, false)) {
             this._level.fx.shooterOrb(this.get_shootX(), this.get_shootY(), 7819992);
         }
         if (this.cd.has("blinking")) {
             this.spr.alpha = 0.5;
-            if (!this.cd.hasSetF("blinkOnion", 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("blinkOnion", 0.03, false)) {
                 tool.OnionSkin.fromEntity(this, null, 817080);
             }
         } else {
-            if (super.isWalking() && !this.cd.hasSetF("mainOnion", 0.06 * this.cd.baseFps, false)) {
+            if (super.isWalking() && !this.cd.hasSetS("mainOnion", 0.06, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16348672);
             }
         }

@@ -663,7 +663,7 @@ class SewerCreature extends en.inter.Npc {
             flag2 = false;
         }
         var owner = this.cd;
-        if (flag2 && !owner.hasSetF("idleAnim", (10.0 + Math.random() * 10.0) * owner.baseFps, false)) {
+        if (flag2 && !owner.hasSetS("idleAnim", (10.0 + Math.random() * 10.0), false)) {
             var loop: AnimManager = this.spr.get_anim().play("gollumGrab", null, null).loop(null);
             if (!loop.destroyed && loop.stack.length > 0) {
                 loop.stack[loop.stack.length - 1].speed = 0.5;

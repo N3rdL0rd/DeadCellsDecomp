@@ -1686,7 +1686,7 @@ class ShopMimic extends en.Mob {
             this.bAtkShield.dynOnCharging = function(_arg: Float) {
                 var cdInst: tool.Cooldown.ToolCdInst;
                 var cdInst: tool.Cooldown.ToolCdInst;
-                if (!this.cd.hasSetF("parryFx", 0.03 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetS("parryFx", 0.03, false)) {
                     this._level.fx.frontShield(this, cast(this.bAtkShieldInf.props.width, Float) * 24.0, 11184895);
                 }
             };

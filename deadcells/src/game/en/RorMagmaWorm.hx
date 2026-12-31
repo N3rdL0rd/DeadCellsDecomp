@@ -178,7 +178,7 @@ class RorMagmaWorm extends Entity {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (!this.cd.hasSetF("fireFx", 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("fireFx", 0.1, false)) {
             var bodyHeight:Int = 0;
             var iPoint:h2d.col.IPoint;
             for (bodySpr in this.bodySprites) {

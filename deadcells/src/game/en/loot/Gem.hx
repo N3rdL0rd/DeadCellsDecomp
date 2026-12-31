@@ -40,9 +40,9 @@ class Gem extends en.Loot {
         this.detectsWater = false;
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
         var cd1: tool.Cooldown = this.cd;
-        cd1.setF("pickLock", Math.random() * 0.25 * cd1.baseFps, false);
+        cd1.setS("pickLock", Math.random() * 0.25, false);
         var cd2: tool.Cooldown = this.cd;
-        cd2.setF("moneyShine", (1.0 + Math.random()) * cd2.baseFps, false);
+        cd2.setS("moneyShine", (1.0 + Math.random()), false);
         this.radius = 4.0;
         this.hei = 4.0;
         this.canBePickedByEntity = true;
@@ -63,7 +63,7 @@ class Gem extends en.Loot {
         super.postUpdate();
         if (!this.cd.has("moneyShine") && !this._level.game.hasCinematic()) {
             var cd2: tool.Cooldown = this.cd;
-            cd2.setF("moneyShine", (0.7 + Math.random() * 0.5) * cd2.baseFps, false);
+            cd2.setS("moneyShine", (0.7 + Math.random() * 0.5), false);
             this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }
     }

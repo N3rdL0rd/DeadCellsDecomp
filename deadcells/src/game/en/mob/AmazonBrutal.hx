@@ -1090,7 +1090,7 @@ class AmazonBrutal extends en.mob.AmazonBase {
                         }
                     }
                 } else {
-                    if (this.aTarget != null && super.canTeleportNow() && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf() && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport") && !this.cd.hasSetF("teleportCheck", 0.3 * this.cd.baseFps, false) && !super.moveBlocked()) {
+                    if (this.aTarget != null && super.canTeleportNow() && this.aTarget.get_pf() != null && super.get_pf() != this.aTarget.get_pf() && super.getOldSkill("teleport").isReady() && !this.cd.has("blockTeleport") && !this.cd.hasSetS("teleportCheck", 0.3, false) && !super.moveBlocked()) {
                         this.forceTeleport();
                     }
                 }

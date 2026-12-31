@@ -1087,7 +1087,7 @@ class Golem extends en.Mob {
         fxPunch2.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         var fxPunch3: HSprite = this.fxPunch;
         fxPunch3.scaleX = this.spr.scaleX;
-        if (this.cd.has("dashing") && !this.cd.hasSetF("otDashing", 0.05 * this.cd.baseFps, false)) {
+        if (this.cd.has("dashing") && !this.cd.hasSetS("otDashing", 0.05, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737792);
         }
         for (e in this.orgues) {

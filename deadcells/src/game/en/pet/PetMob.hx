@@ -204,7 +204,7 @@ class PetMob extends en.Mob {
                 this._infos = Data.mob.byId.get(this.type);
             }
             var flesh: Int = cast(this._infos.flesh1, Int);
-            this.cd.setF("tail", 99999.0 * this.cd.baseFps, true);
+            this.cd.setS("tail", 99999.0, true);
             var arg0Cd2: tool.Cooldown = this.cd;
             arg0Cd2.unset("tailDelay");
             var self = this;
@@ -840,7 +840,7 @@ class PetMob extends en.Mob {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
-            if (!this.cd.hasSetF("blockedFx", 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("blockedFx", 0.2, false)) {
                 var aSource: Entity;
                 aSource = a.source;
                 var fx2: Fx;

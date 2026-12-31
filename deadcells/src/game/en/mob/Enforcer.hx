@@ -1272,7 +1272,7 @@ class Enforcer extends en.Mob {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
-            if (!this.cd.hasSetF("blockedFx", 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("blockedFx", 0.2, false)) {
                 this._level.fx.hitLines((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, this.dir, 16777215, null);
             }
             if (this.shielded && this.affects[28].length <= 0 && (this.shieldHealth -= a.finalMissedDmg) <= 0.0) {
@@ -1423,7 +1423,7 @@ class Enforcer extends en.Mob {
             flag = false;
         }
         var flag2: Bool;
-        if ((flag && !super.isUnconscious() && !super.moveBlocked() && (this.isHeroDirectAttacking() || this.isArrowIncoming() || this.isBarrelIncoming())) && !this.cd.hasSetF("blockedRecently", 2.0 * this.cd.baseFps, false)) {
+        if ((flag && !super.isUnconscious() && !super.moveBlocked() && (this.isHeroDirectAttacking() || this.isArrowIncoming() || this.isBarrelIncoming())) && !this.cd.hasSetS("blockedRecently", 2.0, false)) {
             var cd3: tool.Cooldown = this.cd;
             var value: Float = 0.6 * this.cd.baseFps;
             var flag3: Bool;

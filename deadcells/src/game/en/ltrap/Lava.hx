@@ -327,7 +327,7 @@ class Lava extends en.LevelTrap {
         surface4.rawTile.dx = iPoint3.x;
         surface4.rawTile.dy = iPoint3.y;
         surface3.scaleX = n3 / surface4.rawTile.width;
-        if (!this.cd.hasSetF("lavaFx", 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("lavaFx", 0.1, false)) {
             this._level.fx.lava(((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)), (this.cwid * 24), (this.chei * 24), cast(((((this._level == null ? null : this._level.map)) != null ? (((this._level == null ? null : this._level.map)).biome != null ? (((this._level == null ? null : this._level.map)).biome.lavaBg == null ? 16567075 : ((this._level == null ? null : this._level.map)).biome.lavaSurface) : 16567075) : 16567075)), Int), cast(((((this._level == null ? null : this._level.map)) != null ? (((this._level == null ? null : this._level.map)).biome != null ? (((this._level == null ? null : this._level.map)).biome.lavaBg == null ? 9115141 : ((this._level == null ? null : this._level.map)).biome.lavaBg) : 9115141) : 9115141)), Int));
         }
     }

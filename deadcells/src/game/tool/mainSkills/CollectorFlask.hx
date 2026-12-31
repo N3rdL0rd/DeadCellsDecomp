@@ -47,7 +47,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
         heroCd.unset("chickenHealReq");
         this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.use_potion, null, null, null);
         if (this.hero._level.game.user.br_hasInfection() && this.hero._level.game.data.heroInfection > 0.0 && (this.hero._level.game.data.cgData == null || !this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
-            if (!this.cd.hasSetF("reduceInfection", 1.5 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("reduceInfection", 1.5, false)) {
                 this.hero.removeInfection(cast(this.skillInfos.props.count, Int), null, null);
             }
         }
@@ -79,7 +79,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
             playCustomSequence.stack[playCustomSequence.stack.length - 1].speed = 2.0;
         }
         playCustomSequence.playCustomSequence("drink", 14, 0, true);
-        if (!this.cd.hasSetF("healTip", 3.0 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("healTip", 3.0, false)) {
             this.hero.popText(Lang.t.get("Maintenir pour se soigner",null), 16757504);
         }
     }
@@ -89,7 +89,7 @@ class CollectorFlask extends tool.mainSkills.Heal {
             return false;
         }
         if (super.get_healings() <= 0) {
-            if (!this.cd.hasSetF("flaskError", 0.65 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("flaskError", 0.65, false)) {
                 this.hero._level.fx.flaskDepleted(this.hero, 16711680);
             }
             return false;

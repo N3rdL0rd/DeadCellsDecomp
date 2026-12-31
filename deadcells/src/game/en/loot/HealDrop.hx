@@ -38,7 +38,7 @@ class HealDrop extends en.Loot {
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("pickLock", 0.6 * this.cd.baseFps, false);
         var cd3: tool.Cooldown = this.cd;
-        cd3.setF("moneyShine", (1.0 + Math.random()) * cd3.baseFps, false);
+        cd3.setS("moneyShine", (1.0 + Math.random()), false);
         this.radius = 4.0;
         this.hei = 4.0;
         this.dy = -(0.9 + Math.random() * 0.09999999999999998);
@@ -88,7 +88,7 @@ class HealDrop extends en.Loot {
         sprPivot.isUndefined = false;
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("landedOnce", 99999.0 * this.cd.baseFps, false);
-        if (!this.cd.hasSetF("leechBounce", 99999.0 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("leechBounce", 99999.0, false)) {
             this.dy = -(0.15 + Math.random() * 0.05000000000000002);
         }
     }

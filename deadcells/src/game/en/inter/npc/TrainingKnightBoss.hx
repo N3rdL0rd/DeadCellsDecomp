@@ -125,7 +125,7 @@ class TrainingKnightBoss extends en.inter.npc.TrainingKnight {
                         }
                 }
         }
-        this.cd.setF("greet", 99999.0 * this.cd.baseFps, false);
+        this.cd.setS("greet", 99999.0, false);
     }
 
     public override function getEntityCLIDS(): Array<Int> {

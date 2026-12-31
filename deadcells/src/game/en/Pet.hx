@@ -422,7 +422,7 @@ class Pet extends Entity {
             this.onTargetLost();
         }
         if (!this.aiLocked()) {
-            if (this.target == null && !this.cd.hasSetF("targetChk", 0.1 * this.cd.baseFps, false)) {
+            if (this.target == null && !this.cd.hasSetS("targetChk", 0.1, false)) {
                 this.initTarget();
             }
         }

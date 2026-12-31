@@ -787,7 +787,7 @@ class Archer extends en.Mob {
                         value7 = value6 - left;
                         value5 = (value7 < 0.0 ? -value7 : value7);
                     }
-                    if (value5 >= 2.0 && !this.cd.hasSetF("flee", 0.6 * this.cd.baseFps, false)) {
+                    if (value5 >= 2.0 && !this.cd.hasSetS("flee", 0.6, false)) {
                         var aTarget2: Entity;
                         aTarget2 = this.aTarget;
                         var dodge: OldSkill;
@@ -846,7 +846,7 @@ class Archer extends en.Mob {
                         } else {
                             flag3 = false;
                         }
-                        if (flag3 && !this.cd.hasSetF("swap", 3.5 * this.cd.baseFps, false) && !super.moveBlocked()) {
+                        if (flag3 && !this.cd.hasSetS("swap", 3.5, false) && !super.moveBlocked()) {
                             var aTarget7: Entity;
                             aTarget7 = this.aTarget;
                             var swap: OldSkill;

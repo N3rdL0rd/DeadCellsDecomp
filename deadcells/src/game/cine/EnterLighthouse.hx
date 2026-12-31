@@ -160,7 +160,7 @@ class EnterLighthouse extends GameCinematic {
         }, 0, null);
         this.cm.__add(function() {
         var cdInst: CdInst;
-        this.cd.setF("fire", 5.0 * this.cd.baseFps, true, null);
+        this.cd.setS("fire", 5.0, true, null);
     }, 0, null);
         this.cm.__add(function() {
         var _tween: Tween = this.tw.create_(function(): Dynamic { return this.manager.fireAmbientChannel.volume; }, function(_setV: Dynamic): Void { this.manager.fireAmbientChannel.set_volume(cast(_setV, Float)); }, null, 1.0, null, cast 1000);

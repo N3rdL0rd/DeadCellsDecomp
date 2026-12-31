@@ -1086,7 +1086,7 @@ class BossRushNPC extends en.inter.Npc {
         } else {
             flag17 = false;
         }
-        if (flag17 && !this._level.game.hasCinematic() && !this.cd.hasSetF("cineStarted", 99999.0 * this.cd.baseFps, false)) {
+        if (flag17 && !this._level.game.hasCinematic() && !this.cd.hasSetS("cineStarted", 99999.0, false)) {
             this.checkForCine(h);
         }
     }

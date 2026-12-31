@@ -60,7 +60,7 @@ class HealCaptainChicken extends tool.mainSkills.Heal {
         this.hero.cd.unset("chickenHealReq");
         this.hero._level.lAudio.playEvent(hxd.Res.sfx.hero.use_potion, null, null, null);
         if (this.hero._level.game.user.br_hasInfection() && this.hero._level.game.data.heroInfection > 0.0 && (this.hero._level.game.data.cgData == null || !this.hero._level.game.data.cgData.potionHealInfectionDisabled)) {
-            if (!this.cd.hasSetF("reduceInfection", 1.5 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("reduceInfection", 1.5, false)) {
                 this.hero.removeInfection(cast(this.skillInfos.props.count, Int), null, null);
             }
         }

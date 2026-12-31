@@ -679,7 +679,7 @@ class UpgradeShrine extends en.Interactive {
             e.x = (this.cx + this.xr) * 24.0;
             e.y = (this.cy + this.yr) * 24.0 - 23.0;
         }
-        if (this.item != null && !this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
+        if (this.item != null && !this.cd.hasSetS("fx", 0.06, false)) {
             this._level.fx.upgradeShrine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 40.8, this.getColor());
         }
     }

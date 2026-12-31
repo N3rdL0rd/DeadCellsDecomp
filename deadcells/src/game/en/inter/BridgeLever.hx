@@ -176,7 +176,7 @@ class BridgeLever extends en.Interactive {
         gc.cm.__add(function() {
         var viewport: Viewport = this._level.viewport;
         viewport.customSlowSpeed = -1.0;
-        viewport.cd.setF("slow", 4.0 * viewport.cd.baseFps, true, null);
+        viewport.cd.setS("slow", 4.0, true, null);
     }, 0, null);
         gc.cm.__add(() -> {
         var bridge: en.inter.PurpleBridge = this.bridge;

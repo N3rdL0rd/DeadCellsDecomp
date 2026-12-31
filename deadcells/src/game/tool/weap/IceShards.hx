@@ -512,7 +512,7 @@ class IceShards extends tool.Cooldown.Weapon {
                 a.setTag(2, e.affects[94].length > 0 || e.cd.has("inWater"));
                 tool.atk.AttackUtils.hit(a, e);
                 if (a.isSuccess()) {
-                    e.cd.setF("iceGrenLock", 0.2 * e.cd.baseFps, false);
+                    e.cd.setS("iceGrenLock", 0.2, false);
                     var this4: tool.weap.IceShards = this;
                     var item4: tool.InventItem = this4.item;
                     if (item4._itemData == null) {

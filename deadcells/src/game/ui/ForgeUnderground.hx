@@ -887,7 +887,7 @@ class ForgeUnderground extends Process {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_error2, cast 1);
             if (!this.cd.has("nopeEffect")) {
                 this.cBaseX = this.choices[this.currentIdx].f.x;
-                this.cd.setF("nopeEffect", 0.4 * this.cd.baseFps, true, function(): Float {
+                this.cd.setS("nopeEffect", 0.4, true, function(): Float {
         var f2: FlowBox = this.choices[this.currentIdx].f;
         var arg0CBaseX: Float = this.cBaseX;
         f2.x = arg0CBaseX;
@@ -1170,7 +1170,7 @@ class ForgeUnderground extends Process {
                     var cdRecv1 = this.cd;
                     var cdFps1 = this.cd;
                     cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-                    this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                    this.cd.setS("fast", 0.3, true, null);
                 }
                 var isPressedDir2: Bool;
                 if (!this.currentIsFirst()) {
@@ -1222,7 +1222,7 @@ class ForgeUnderground extends Process {
                     var cdRecv2 = this.cd;
                     var cdFps2 = this.cd;
                     cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-                    this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                    this.cd.setS("fast", 0.3, true, null);
                 }
                 var controller9: tool.Controller.ControllerAccess;
                 controller9 = this.controller;

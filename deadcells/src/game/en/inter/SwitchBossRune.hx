@@ -976,7 +976,7 @@ class SwitchBossRune extends en.Interactive {
             cRoot2.scaleY = scaleX;
             i++;
         }
-        if (!this.cd.hasSetF("tubeFx", 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("tubeFx", 0.03, false)) {
             var fx2: Fx = this._level.fx;
             var value4: Float = this.cx + this.xr;
             var value5: Float = this.cy + this.yr;

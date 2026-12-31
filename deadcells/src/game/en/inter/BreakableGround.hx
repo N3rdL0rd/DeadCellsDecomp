@@ -483,7 +483,7 @@ class BreakableGround extends en.Interactive {
             runeColor.z = (n2 & 255) / 255.0;
             runeColor.w = (n2 >>> 24) / 255.0;
         }
-        if (!this.cd.has("refusal") && !this.cd.hasSetF("runeUpdate", 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.has("refusal") && !this.cd.hasSetS("runeUpdate", 0.1, false)) {
             var max: Int = 9;
             this.int = 0.0;
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
@@ -572,7 +572,7 @@ class BreakableGround extends en.Interactive {
                 }
                 value18 = Math.sqrt(value19);
             }
-            if (value18 <= 4.0 && !this.cd.hasSetF("shineTip", 2.0 * this.cd.baseFps, false)) {
+            if (value18 <= 4.0 && !this.cd.hasSetS("shineTip", 2.0, false)) {
                 this._level.fx.secretHint(this.rune.x, this.rune.y, 16754176, 1.0);
             }
         }

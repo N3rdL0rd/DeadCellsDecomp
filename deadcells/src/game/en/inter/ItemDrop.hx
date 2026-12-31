@@ -1849,10 +1849,10 @@ class ItemDrop extends en.Interactive {
         } else {
             flag3 = false;
         }
-        if (flag3 && !this.cd.hasSetF("auraFx", 0.09 * this.cd.baseFps, false)) {
+        if (flag3 && !this.cd.hasSetS("auraFx", 0.09, false)) {
             this._level.fx.itemTierAura(this.icon.x, this.icon.y - this.hei * 0.5 + 3.0, this.item);
         }
-        if (this.item.getUpgradeLevel() > 0 && !this.cd.hasSetF("upgradeFx", 0.03 * this.cd.baseFps, false)) {
+        if (this.item.getUpgradeLevel() > 0 && !this.cd.hasSetS("upgradeFx", 0.03, false)) {
             this._level.fx.itemUpgradeAura(this, this.icon.x, this.icon.y, this.item, this.midFx);
         }
     }
@@ -2264,7 +2264,7 @@ class ItemDrop extends en.Interactive {
         }
         var flag4: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
         var flag5: Bool;
-        if (flag4 && !this.cd.hasSetF("deinterlace", 0.35 * this.cd.baseFps, false)) {
+        if (flag4 && !this.cd.hasSetS("deinterlace", 0.35, false)) {
             var item4: tool.InventItem = this.item;
             flag5 = item4.getItemData().group != 11;
         } else {
@@ -2286,8 +2286,8 @@ class ItemDrop extends en.Interactive {
                     var dir: Int = this.dir;
                     super.bump(dir * this.deinterlaceBumpStrength * (0.9 + Math.random() * 0.20000000000000007), -0.15, null);
                     this.landed = false;
-                    e.cd.setF("deinterlace", 0.4 * e.cd.baseFps, false);
-                    this.cd.setF("deinterlace", 0.1 * this.cd.baseFps, false);
+                    e.cd.setS("deinterlace", 0.4, false);
+                    this.cd.setS("deinterlace", 0.1, false);
                 }
             }
         }
@@ -2359,7 +2359,7 @@ class ItemDrop extends en.Interactive {
             hasColl = false;
         }
         var pt: h2d.col.IPoint;
-        if (hasColl && !this.cd.hasSetF("stuck", 99999.0 * this.cd.baseFps, false)) {
+        if (hasColl && !this.cd.hasSetS("stuck", 99999.0, false)) {
             var inBlock: Bool = false;
             for (e in (cast this._level.entitiesByClass.get(9440) : Array<en.inter.HiddenBlock>)) {
                 if (e.cx == this.cx && e.cy == this.cy) {

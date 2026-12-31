@@ -409,7 +409,7 @@ class BouncingStoneBullet extends en.Bullet {
     }
 
     public function delayedTouchCeil(): Void {
-        if (this.cd.hasSetF("tCeil", 0.1 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetS("tCeil", 0.1, false)) {
             return;
         }
         this.cy += 1;

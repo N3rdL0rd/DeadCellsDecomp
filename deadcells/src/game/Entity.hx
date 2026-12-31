@@ -1133,7 +1133,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             flag3 = false;
         }
         if (flag3 || this.distToGroundCase() <= 2.0) {
-            this.cd.setF("pfReset", 0.5 * this.cd.baseFps, false);
+            this.cd.setS("pfReset", 0.5, false);
             var levelMap10: LevelMap = (this._level == null ? null : this._level.map);
             var cx4: Int = this.cx;
             var groundY: Int = levelMap10.getGroundY(cx4, this.cy);
@@ -2514,7 +2514,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
             this.setAffectS(90, sec, val, ignoreResist);
             return;
         }
-        var flag: Bool = x == 93 && !this.cd.hasSetF("elecStun", 7.0 * this.cd.baseFps, false);
+        var flag: Bool = x == 93 && !this.cd.hasSetS("elecStun", 7.0, false);
         if (flag) {
             this.setAffectS(8, 2.0 + Math.random() * 2.0);
         }
@@ -2525,7 +2525,7 @@ class Entity implements hxbit.Serializable implements tool.EntityHelper {
         }
         if (x == 28) {
             if (sec > 1.5) {
-                this.cd.setF("longGlobalShield", sec * this.cd.baseFps, false);
+                this.cd.setS("longGlobalShield", sec, false);
             } else {
                 this.cd.unset("longGlobalShield");
             }

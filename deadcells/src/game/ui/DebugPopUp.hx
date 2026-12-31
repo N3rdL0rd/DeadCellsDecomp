@@ -160,7 +160,7 @@ class DebugPopUp extends Window {
         fc33.scaleY *= -1.0;
         this.uSpacing = 1;
         super.onResize();
-        this.cd.setF("keyLock", 0.15 * this.cd.baseFps, true, null);
+        this.cd.setS("keyLock", 0.15, true, null);
         if (pr.Game.ME != null) {
             pr.Game.ME.hud.hide(null);
         }
@@ -359,7 +359,7 @@ class DebugPopUp extends Window {
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
                 cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                this.cd.setS("fast", 0.3, true, null);
             }
             var controller3: tool.Controller.ControllerAccess = this.controller;
             var isDownDir2: Bool = controller3.isDownDir(12);
@@ -368,7 +368,7 @@ class DebugPopUp extends Window {
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
                 cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                this.cd.setS("fast", 0.3, true, null);
             }
             var controller4: tool.Controller.ControllerAccess = this.controller;
             var isDownDir3: Bool = controller4.isDownDir(12);
@@ -431,7 +431,7 @@ class DebugPopUp extends Window {
                 var cdRecv3 = this.cd;
                 var cdFps3 = this.cd;
                 cdRecv3.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps3.baseFps, true, null);
-                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                this.cd.setS("fast", 0.3, true, null);
             }
             var controller12: tool.Controller.ControllerAccess = this.controller;
             var isPressedDir2: Bool = controller12.isPressedDir(11);
@@ -440,7 +440,7 @@ class DebugPopUp extends Window {
                 var cdRecv4 = this.cd;
                 var cdFps4 = this.cd;
                 cdRecv4.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps4.baseFps, true, null);
-                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                this.cd.setS("fast", 0.3, true, null);
             }
             var controller13: tool.Controller.ControllerAccess = this.controller;
             var isPressed7: Bool = controller13.isPressed(14);

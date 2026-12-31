@@ -220,7 +220,7 @@ class TeleportZDoor extends en.inter.ZDoor {
         this.root.set_visible(this.visible);
         if (this.visible) {
             this.floatingY = Math.cos(Std.int(pr.Game.ME.ftime) / 30.0) * 5.0;
-            if (!this.cd.hasSetF("portalFx", 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("portalFx", 0.03, false)) {
                 this._level.fx.portalPart((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.floatingY, (this.isExit ? 16301458 : 8450041));
             }
         }

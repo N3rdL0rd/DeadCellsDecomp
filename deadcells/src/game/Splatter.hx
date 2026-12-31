@@ -533,7 +533,7 @@ class Splatter {
         this.dsX = 0.9985 + Math.random() * 0.0014999999999999458;
         this.dsY = 0.9985 + Math.random() * 0.0014999999999999458;
         var cd2: Cooldown = this.cd;
-        cd2.setF("alive", (2.0 + Math.random() * 2.0) * cd2.baseFps, true, null);
+        cd2.setS("alive", (2.0 + Math.random() * 2.0), true, null);
     }
 
     public function dispose(): Void {

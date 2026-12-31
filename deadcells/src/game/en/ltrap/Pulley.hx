@@ -1296,7 +1296,7 @@ class Pulley extends en.LevelTrap {
         }
         if (this.end) {
             this.ball.detached = true;
-            if (this.cd.has("playUpFx") && this.aAcceleration > 0.1 && !this.cd.hasSetF("fx", 0.03 * this.cd.baseFps, false)) {
+            if (this.cd.has("playUpFx") && this.aAcceleration > 0.1 && !this.cd.hasSetS("fx", 0.03, false)) {
                 this._level.fx.pulley(pr.Game.ME.hero, this);
             }
         } else {

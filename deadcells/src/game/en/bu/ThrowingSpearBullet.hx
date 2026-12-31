@@ -48,7 +48,7 @@ class ThrowingSpearBullet extends en.Bullet {
         var duration: Float = (this.cd.has("instantReturn") ? 0.5 : cast((cast Data.item.byId.get("ThrowingSpear") : Rows.ItemRow2).props.duration, Float));
         a.lockFor(duration);
         a.allowManualRecovery = true;
-        a.cd.setF("manualFx", 0.2 * a.cd.baseFps, false);
+        a.cd.setS("manualFx", 0.2, false);
         a.doCustomFx = function() {
         var fx2: Fx = a._level.fx;
         var value5: Float = (a.spr != null ? a.spr.x : (a.cx + a.xr) * 24.0);

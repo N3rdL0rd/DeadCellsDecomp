@@ -105,8 +105,8 @@ class DookuInteractionSpawnGhostEnemies extends en.dookuInteractions.DookuIntera
                 for (i in 0...cast((cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).props.count, Int)) {
                     var newMob: en.Mob = en.Mob.create(mob.type, mob._level, mob.cx, mob.cy, 0, 0);
                     newMob.initLife(1.0, 1);
-                    newMob.cd.setF("dealNoDamage", 99999.0 * newMob.cd.baseFps, false);
-                    newMob.cd.setF("isClone", 99999.0 * newMob.cd.baseFps, false);
+                    newMob.cd.setS("dealNoDamage", 99999.0, false);
+                    newMob.cd.setS("isClone", 99999.0, false);
                     newMob.set_sprAlpha(0.0);
                     var _tween: Tween = newMob.tw.create_(function(): Dynamic {
                         return newMob.sprAlpha;

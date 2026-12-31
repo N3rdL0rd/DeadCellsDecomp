@@ -168,7 +168,7 @@ class Shocker extends en.Mob {
         }
         if (this.cd.has("shocking")) {
             var inf: Rows.MobSkillRow = super.getOldSkillInfos("shock");
-            if (!this.cd.hasSetF("shockDmg", 0.25 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("shockDmg", 0.25, false)) {
                 if (ui.Console.ME.flags.exists("area")) {
                     this._level.fx.debugArea(this.hitArea, null);
                 }
@@ -442,7 +442,7 @@ class Shocker extends en.Mob {
                     }
                 }
             }
-            if (!this.cd.hasSetF("fxShock", 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("fxShock", 0.2, false)) {
                 this._level.fx.shocker((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, cast(inf.props.distance, Float) * 24.0, 15536702, 6770608);
             }
             if (!this.cd.has("ark")) {

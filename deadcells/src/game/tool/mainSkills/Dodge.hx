@@ -758,7 +758,7 @@ class Dodge extends tool.Cooldown.HeroMainSkill {
         this.hero.colorBlink(16724787, 0.9, 0.3);
         var cd2: tool.Cooldown = this.cd;
         cd2.setF("perfectDodge", 0.3 * this.cd.baseFps, false);
-        var hasSetF: Bool = this.cd.hasSetF("playPerfectDodgeFX", 0.5 * this.cd.baseFps, false);
+        var hasSetF: Bool = this.cd.hasSetS("playPerfectDodgeFX", 0.5, false);
         var playFX: Bool = !hasSetF;
         if (playFX) {
             this.hero._level.lAudio.playEvent(hxd.Res.sfx.gpfeedback.perk_perfectdodge, null, null, null);

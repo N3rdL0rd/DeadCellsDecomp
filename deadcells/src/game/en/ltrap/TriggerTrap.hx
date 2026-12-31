@@ -285,7 +285,7 @@ class TriggerTrap extends en.LevelTrap {
                 value3 = (e2.cx + e2.xr) * 24.0;
                 var value4: Float;
                 value4 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
-                if (Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2)) <= this.bRadius + e2.radius && !e2.cd.hasSetF("ballHit", (cast 1) * e2.cd.baseFps, false)) {
+                if (Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2)) <= this.bRadius + e2.radius && !e2.cd.hasSetS("ballHit", (cast 1), false)) {
                     var value5: Float;
                     var a: tool.atk.AttackData;
                     var dir: Int;
@@ -400,7 +400,7 @@ class TriggerTrap extends en.LevelTrap {
             var twAlpha: Tween = _tween;
             _tween.onEnd = () -> this.destroy();
             this.hit = true;
-            if (!this.cd.hasSetF("broken", 99999.0 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("broken", 99999.0, false)) {
                 var ball: HSprite;
                 ball = this.ball;
                                 ball.set(null, "rondinBroken");

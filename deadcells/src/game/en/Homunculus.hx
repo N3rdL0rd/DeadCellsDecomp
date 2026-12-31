@@ -2832,7 +2832,7 @@ class Homunculus extends Entity {
             this.releaseItem(true);
             super.kill();
         }
-        if (this.attachedToHero && this.item == null && this.victim == null && !this.cd.has("comingBack") && !this.cd.hasSetF("itemChk", 0.1 * this.cd.baseFps, false)) {
+        if (this.attachedToHero && this.item == null && this.victim == null && !this.cd.has("comingBack") && !this.cd.hasSetS("itemChk", 0.1, false)) {
             for (e in (cast this._level.entitiesByClass.get(21201) : Array<en.inter.ItemDrop>)) {
                 if (this.tryToGrabItem(e)) {
                     break;
@@ -2866,7 +2866,7 @@ class Homunculus extends Entity {
             this.comeBack();
         }
         var value19: Int;
-        if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd.hasSetF("victimChk", 0.03 * this.cd.baseFps, false) && !this.cd.has("comingBack")) {
+        if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd.hasSetS("victimChk", 0.03, false) && !this.cd.has("comingBack")) {
             var dh: tool.DecisionHelper<en.Mob> = new tool.DecisionHelper((cast this._level.entitiesByClass.get(32068) : Array<en.Mob>));
             for (i in 0...dh.elementsCount) {
                 var flag27: Bool;
@@ -3451,7 +3451,7 @@ class Homunculus extends Entity {
             arg0Cd4.setF("victimChk", 99999.0 * this.cd.baseFps, false);
             return true;
         };
-        if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd.hasSetF("miscEntChk", 0.03 * this.cd.baseFps, false) && !this.cd.has("comingBack")) {
+        if (this.attachedToHero && this.victim == null && this.grabbed == null && !this.cd.hasSetS("miscEntChk", 0.03, false) && !this.cd.has("comingBack")) {
             for (e in (cast this._level.entitiesByClass.get(41031) : Array<en.active.Turret>)) {
                 if(!e.canBeGrabbedByHomunculus()||super.isOpponent(e))continue;if(tryGrabStuff(e)){
                     break;
@@ -3513,7 +3513,7 @@ class Homunculus extends Entity {
                 var stunDuration=0.15;            if (stunDuration > 0. && (cast 0) != 0.0) {
                     this.victim.setAffectS(15, 0.15);
                 }
-                if (!this.cd.hasSetF("atk", 0.2 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetS("atk", 0.2, false)) {
                     var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this, (cast 60) * 0.2, null);
                     a.addTag(7);
                     tool.atk.AttackUtils.hit(a, this.victim);

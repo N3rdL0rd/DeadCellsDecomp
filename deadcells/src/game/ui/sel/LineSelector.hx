@@ -322,11 +322,11 @@ class LineSelector extends Process {
         if (isPressedDir) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
             this.updatePos(this.curId + 1);
-            this.cd.setF("lockControl", 0.2 * this.cd.baseFps, true, null);
+            this.cd.setS("lockControl", 0.2, true, null);
             var cdRecv1 = this.cd;
             var cdFps1 = this.cd;
             cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-            this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+            this.cd.setS("fast", 0.3, true, null);
         }
         var isPressedDir2: Bool;
         if (this.curId > 0) {
@@ -340,11 +340,11 @@ class LineSelector extends Process {
         if (isPressedDir2) {
             Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_click1, 0.5);
             this.updatePos(this.curId - 1);
-            this.cd.setF("lockControl", 0.2 * this.cd.baseFps, true, null);
+            this.cd.setS("lockControl", 0.2, true, null);
             var cdRecv2 = this.cd;
             var cdFps2 = this.cd;
             cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-            this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+            this.cd.setS("fast", 0.3, true, null);
         }
         var controller8: tool.Controller.ControllerAccess = this.controller;
         var isDownDir3: Bool = controller8.isDownDir(11);

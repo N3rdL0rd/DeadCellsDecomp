@@ -258,7 +258,7 @@ class RotatingBall extends en.LevelTrap {
             var value3: Float = (e.cx + e.xr) * 24.0;
             var value4: Float = (e.cy + e.yr) * 24.0 - e.hei * 0.5;
             var value5: Float = Math.sqrt((value3 - value) * (value3 - value) + (value4 - value2) * (value4 - value2));
-            if (this.bRadius + e.radius >= value5 && !e.cd.hasSetF("ballHit", (cast 1) * e.cd.baseFps, false)) {
+            if (this.bRadius + e.radius >= value5 && !e.cd.hasSetS("ballHit", (cast 1), false)) {
                 var values: Array<Float> = [15.0];
                 var rand: libs.Rand = null;
                 var value6: Float;
@@ -306,7 +306,7 @@ class RotatingBall extends en.LevelTrap {
                     if (Std.is(e, en.Hero)) {
                         Boot.ME.slowMo(0.4, 0.3, null, null);
                         this.cd.setF("bloodTail", this.cd.baseFps, false);
-                        if (!this.cd.hasSetF("blood", 99999.0 * this.cd.baseFps, false) && Main.ME != null && Main.ME.options.noBlood == false) {
+                        if (!this.cd.hasSetS("blood", 99999.0, false) && Main.ME != null && Main.ME.options.noBlood == false) {
                             this.setBloodSprite();
                         }
                     }

@@ -144,12 +144,12 @@ class KingsHandBomb extends en.Interactive {
         } else {
             flag = false;
         }
-        if (flag && !this.cd.hasSetF("rotate", 0.03 * this.cd.baseFps, false)) {
+        if (flag && !this.cd.hasSetS("rotate", 0.03, false)) {
             var spr2: HSprite = this.spr;
             var moved: Float = Math.cos(this.__uid * 1.5 + pr.Game.ME.ftime * 0.07) * 0.1;
             spr2.rotation = moved;
         }
-        if (this.cd.has("announce") && !this.cd.hasSetF("waitFx", 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("announce") && !this.cd.hasSetS("waitFx", 0.03, false)) {
             var cy2: Int = this.cy;
             this._level.fx.khBombFallAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (((this._level == null ? null : this._level.map)).getGroundY(this.cx, cy2) - cy2) * 24, 16764687, 1.0 - this.cd._getRatio(this.cd.key("wait")));
         }
@@ -159,10 +159,10 @@ class KingsHandBomb extends en.Interactive {
             var y3: Float = spr3.y;
             var bob: Float = Math.sin(pr.Game.ME.ftime * 0.25) * 6.0;
             spr3.y = y3 - (bob < 0.0 ? -bob : bob);
-            if (!this.cd.hasSetF("warn", 0.5 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("warn", 0.5, false)) {
                 this._level.fx.grenadeWarning((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, 1.0, 16711680);
             }
-            var hasSetF: Bool = this.cd.hasSetF("warnCircle", 0.03 * this.cd.baseFps, false);
+            var hasSetF: Bool = this.cd.hasSetS("warnCircle", 0.03, false);
             if (!hasSetF && this._level.fx != null && this.inf != null) {
                 this._level.fx.khBombRadiusAnnounce((this.cx + this.xr) * 24.0, ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (this.inf.radius * 24.0), (1.0 - ({ var inst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive")); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps / 3.0), (({ var inst: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("alive")); (inst == null ? 0.0 : inst.frames); }) / this.cd.baseFps > 1.0 ? 16767232 : 16711680));
             }

@@ -1132,7 +1132,7 @@ class TeslaCoil extends en.active.Turret {
                     fx2.lightningBolt(headX, headY, value3 + randomX, value4 - randomY, 0.2, cast(propsColor2, Int), cast(itemData4.props.color, Int), null, false, false);
                 }
             }
-            if (!this.cd.hasSetF("teslaCoilCircleBoltFX", 0.4 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("teslaCoilCircleBoltFX", 0.4, false)) {
                 var fx3: Fx = this._level.fx;
                 var n3: Int = this.rangeCase * 24;
                 if (this.item == null) {

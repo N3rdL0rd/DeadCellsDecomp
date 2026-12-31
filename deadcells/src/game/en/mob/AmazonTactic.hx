@@ -1570,7 +1570,7 @@ class AmazonTactic extends en.mob.AmazonBase {
             this.dy = 0.0;
             this.cd.unset("stompAttack");
             this.cd.unset("bumpDown");
-            this.cd.setF("avoidLookTowardHero", 0.5 * this.cd.baseFps, false);
+            this.cd.setS("avoidLookTowardHero", 0.5, false);
             var dist: Int = Std.int(cast(super.getOldSkillInfos("topDownShoot").props.distance, Float));
             for (d in 1...dist + 1) {
                 cx = this.cx + d * this.dir;
@@ -2213,7 +2213,7 @@ class AmazonTactic extends en.mob.AmazonBase {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.has("stompAttack") && !this.cd.hasSetF("onion", 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("stompAttack") && !this.cd.hasSetS("onion", 0.03, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737860, 0.4, 0.5);
         }
         if (this.cd.has("bumpDown")) {

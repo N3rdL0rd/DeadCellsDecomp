@@ -52,7 +52,7 @@ class BossCellFound extends GameCinematic {
         c.c.hasShineFx = false;
     }, 0, null);
         this.cm.__add(function(): Void {
-        c.cd.setF("shake", 99999.0 * c.cd.baseFps, false);
+        c.cd.setS("shake", 99999.0, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 0, "");
@@ -106,7 +106,7 @@ class BossCellFound extends GameCinematic {
         hero.spr.get_anim().play("secretPortal", null, null);
     }, 0, null);
         this.cm.__add(function(): Void {
-        c.cd.setF("shake", 99999.0 * c.cd.baseFps, false);
+        c.cd.setS("shake", 99999.0, false);
     }, 0, null);
         this.cm.__add(function(): Void {
         }, 750, null);

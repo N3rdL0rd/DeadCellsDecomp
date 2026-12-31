@@ -1262,7 +1262,7 @@ class MamaTick extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         this.socketEye.target = (((!super.isReady() && !this.cd.has("craycrayEyes")) ? pr.Game.ME.hero : this.aTarget));
         this.socketEye.postUpdate((this.cx + this.xr) * 24.0 + this.sprOffsetX + baseX * this.dir, (this.cy + this.yr) * 24.0 + this.sprOffsetY + baseY);
-        if (super.hasOldSkill("change position") && super.getOldSkill("change position").coolDownF > 0.0 && !this.cd.has("hitSocket") && !this.cd.has("dontBlink") && !this.cd.hasSetF("blinkSocket", 0.1 * this.cd.baseFps, false)) {
+        if (super.hasOldSkill("change position") && super.getOldSkill("change position").coolDownF > 0.0 && !this.cd.has("hitSocket") && !this.cd.has("dontBlink") && !this.cd.hasSetS("blinkSocket", 0.1, false)) {
             var socketEye: en.mob.boss.mamaTick.TickEye = this.socketEye;
             socketEye.sprBack.visible = socketEye.sprIris.visible = false;
             this.eyeSocketSpr.set_visible(false);

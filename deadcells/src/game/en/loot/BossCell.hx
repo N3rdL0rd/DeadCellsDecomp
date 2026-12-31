@@ -475,7 +475,7 @@ class BossCell extends en.Loot {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.has("startAutopick") && !pr.Game.ME.hasCinematic() && !this.cd.hasSetF("autopickStarted", 99999.0 * this.cd.baseFps, false)) {
+        if (this.cd.has("startAutopick") && !pr.Game.ME.hasCinematic() && !this.cd.hasSetS("autopickStarted", 99999.0, false)) {
             var gc: GameCinematic = new GameCinematic();
             var hero: en.Hero = pr.Game.ME.hero;
             var gcCd: Cooldown = gc.cd;
@@ -548,7 +548,7 @@ class BossCell extends en.Loot {
             flag = false;
         }
         if (flag) {
-            this.cd.setF("unstuck", 3.0 * this.cd.baseFps, false);
+            this.cd.setS("unstuck", 3.0, false);
             var dh: tool.DecisionHelper<h2d.col.IPoint> = new tool.DecisionHelper<h2d.col.IPoint>((cast Bresenham.getDisc(this.cx, this.cy, 8) : Array<h2d.col.IPoint>));
             dh.keepOnly(function(element1) {
                 var hasColl: Bool;

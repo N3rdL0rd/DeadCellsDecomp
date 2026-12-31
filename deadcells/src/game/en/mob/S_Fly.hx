@@ -101,7 +101,7 @@ class S_Fly extends en.Mob {
 
     public function onFlee(r: Float): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2.setF("fleeing", (1.2 + Math.random() * 1.0000000000000002) * cd2.baseFps, false);
+        cd2.setS("fleeing", (1.2 + Math.random() * 1.0000000000000002), false);
         super.cancelVelocities();
         var aTarget: Entity = this.aTarget;
         var a: Float = 3.14 + (aTarget == null ? 0.0 : Math.atan2((aTarget.cy + aTarget.yr) * 24.0 - aTarget.hei * 0.5 - ((this.cy + this.yr) * 24.0 - this.hei * 0.5), (aTarget.cx + aTarget.xr) * 24.0 - (this.cx + this.xr) * 24.0)) + Math.random() * 0.4 * (Std.random(2) * 2 - 1);
@@ -553,7 +553,7 @@ class S_Fly extends en.Mob {
         if (this.cd.has("tail")) {
             this._level.fx.tailLine(this, 5075891, 1.0, 2.0, null);
         }
-        if (this.aTarget != null && !super.hasSkillCharging() && !this.cd.hasSetF("fxTailLine", 0.05 * this.cd.baseFps, false)) {
+        if (this.aTarget != null && !super.hasSkillCharging() && !this.cd.hasSetS("fxTailLine", 0.05, false)) {
             if (this.cd.has("fleeing")) {
                 this._level.fx.tailLine(this, 5075891, 0.5, 1.0, null);
             } else {

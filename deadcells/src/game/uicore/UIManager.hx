@@ -101,7 +101,7 @@ class UIManager extends Process {
                 var cdOwner: libs.Cooldown = this.cd;
                 var cdFps: libs.Cooldown = this.cd;
                 cdOwner.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps.baseFps, true, null);
-                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                this.cd.setS("fast", 0.3, true, null);
             }
         }
         var act: Int = 14;

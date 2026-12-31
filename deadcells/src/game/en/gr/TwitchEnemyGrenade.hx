@@ -69,7 +69,7 @@ class TwitchEnemyGrenade extends en.Grenade {
         glow.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var alpha: Float = 0.7 + Math.random() * 0.30000000000000004;
         this.glow.alpha = alpha;
-        if (super.isAboutToExplode() && !this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
+        if (super.isAboutToExplode() && !this.cd.hasSetS("fx", 0.06, false)) {
             this._level.fx.enemyGrenade(this, false);
         }
     }

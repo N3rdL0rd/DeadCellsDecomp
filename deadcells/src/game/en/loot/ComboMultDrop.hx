@@ -103,7 +103,7 @@ class ComboMultDrop extends en.Loot {
         } else {
             onSlope = false;
         }
-        if (onSlope && !this.cd.hasSetF("shine", 0.1 * this.cd.baseFps, false) && this.visible) {
+        if (onSlope && !this.cd.hasSetS("shine", 0.1, false) && this.visible) {
             var fx: Fx = this._level.fx;
             fx.blueprintShine(this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0, (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0) - 10.0, this.col);
         }

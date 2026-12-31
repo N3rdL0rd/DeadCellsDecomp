@@ -851,7 +851,7 @@ class Mushroom extends en.Interactive {
         }
         if (!flag) {
             this._level.fx.tailLine(this, 16773012, 0.8, 1.0, cast 1);
-            if (!this.cd.hasSetF("onion", 0.1 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("onion", 0.1, false)) {
                 tool.OnionSkin.fromEntity(this, null, 16773012, 0.3, 0.2);
             }
         }

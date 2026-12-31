@@ -1173,7 +1173,7 @@ class Merchant extends en.Interactive {
         } else {
             flag18 = false;
         }
-        if (flag18 && !this.cd.hasSetF("greet", 99999.0 * this.cd.baseFps, false)) {
+        if (flag18 && !this.cd.hasSetS("greet", 99999.0, false)) {
             this.talk();
         }
     }

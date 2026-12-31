@@ -303,7 +303,7 @@ class BossRushDoor extends en.Interactive {
             var value3: Float = (this.cy + this.yr) * 24.0 - this.hei * 0.5 - 120.0;
             viewport2.tw.create_(function(): Dynamic { return viewport2.realX; }, function(value: Dynamic): Void { viewport2.realX = cast(value, Float); }, null, value2, null, 500.0);
             viewport2.tw.create_(function(): Dynamic { return viewport2.realY; }, function(value: Dynamic): Void { viewport2.realY = cast(value, Float); }, null, value3, null, 500.0);
-            viewport2.cd.setF("linearMovement", 0.5 * viewport2.cd.baseFps, true, null);
+            viewport2.cd.setS("linearMovement", 0.5, true, null);
             viewport2.goTo(value2, value3, true);
             this.delayer.addS(null, () -> (new BossSelector(this)).setOnCloseCallback(this.onBossSelectorUIClose), 0.25);
             this.isCustomBossRushUIOpen = true;
@@ -358,7 +358,7 @@ class BossRushDoor extends en.Interactive {
         } else {
             flag = false;
         }
-        if (flag && !this.cd.hasSetF("closeOnce", 99999.0 * this.cd.baseFps, false) && this.fxLockFactor != 1.0) {
+        if (flag && !this.cd.hasSetS("closeOnce", 99999.0, false) && this.fxLockFactor != 1.0) {
             this.close();
         }
     }

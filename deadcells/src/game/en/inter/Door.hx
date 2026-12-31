@@ -656,7 +656,7 @@ class Door extends en.Interactive {
         } else {
             this.tw.create_(function(): Dynamic { return this.fxOpenFactor; }, function(_setV: Dynamic): Void { this.fxOpenFactor = cast(_setV, Float); }, cast 0, this.openFactor, TType.TEaseOut, (durationMs != null ? (cast(durationMs, Int) : Float) : null));
         }
-        this.cd.setF("keepOpen", 2.0 * this.cd.baseFps, false);
+        this.cd.setS("keepOpen", 2.0, false);
         this._level.lAudio.playEventAt(this.openSfx, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
     }
 

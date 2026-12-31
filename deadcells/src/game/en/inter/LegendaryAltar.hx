@@ -816,14 +816,14 @@ class LegendaryAltar extends en.Interactive {
             this.icon.alpha = (this.locked ? 0.5 : 1.0);
         }
         if (this.item != null && !this.locked) {
-            if (!this.cd.hasSetF("auraFx", 0.09 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("auraFx", 0.09, false)) {
                 this._level.fx.itemTierAura(this.icon.x, this.icon.y, this.item);
             }
-            if (!this.cd.hasSetF("fxAura", 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("fxAura", 0.03, false)) {
                 this._level.fx.itemUpgradeAura(this, this.icon.x, this.icon.y + 24.0, this.item);
             }
         }
-        if (this.locked && !this.cd.hasSetF("bubbleFx", 0.06 * this.cd.baseFps, false)) {
+        if (this.locked && !this.cd.hasSetS("bubbleFx", 0.06, false)) {
             this._level.fx.legendaryAltarBubble(super.get_headX(), super.get_headY() - 8.0, 16641932, 24.0);
         }
     }
@@ -838,7 +838,7 @@ class LegendaryAltar extends en.Interactive {
             canRecycle = user.itemMeta.canRecycle();
         }
         this.needsLongPress = canRecycle;
-        var flag: Bool = this.item != null && !this.cd.hasSetF("lockCheck", 0.12 * this.cd.baseFps, false);
+        var flag: Bool = this.item != null && !this.cd.hasSetS("lockCheck", 0.12, false);
         if (flag) {
             this.locked = false;
             var d2: Float = cast 14;

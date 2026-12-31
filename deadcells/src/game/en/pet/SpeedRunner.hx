@@ -67,7 +67,7 @@ class SpeedRunner extends en.Pet {
         spr4.y = y;
         var c: Int = (this.cd != null && this.cd.has("buffed") ? 16728064 : this.color);
         this._level.fx.tailLine(this, c, 0.2, 1.0, 1.0, cast 0, this.hei * 0.5);
-        if (this.isBuffingHero() && !this.cd.hasSetF("linkFx", 0.03 * this.cd.baseFps, false)) {
+        if (this.isBuffingHero() && !this.cd.hasSetS("linkFx", 0.03, false)) {
             this._level.fx.powerLink((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (cast this.parent : en.Hero).get_headX(), (cast this.parent : en.Hero).get_headY(), 0.0, 6895050, 0.35);
         }
     }
@@ -220,7 +220,7 @@ class SpeedRunner extends en.Pet {
         var itemData17: Rows.ItemRow2;
         super.fixedUpdate();
         if (!super.aiLocked()) {
-            if (!this.cd.hasSetF("trackParent", 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("trackParent", 0.2, false)) {
                 parent2 = this.parent;
                 value = (parent2.cx + parent2.xr) * 24.0 - this.parent.dir * 25;
                 parent3 = this.parent;

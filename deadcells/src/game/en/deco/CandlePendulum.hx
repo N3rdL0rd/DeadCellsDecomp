@@ -123,7 +123,7 @@ class CandlePendulum extends en.deco.Pendulum {
         if (fromHero && !this.cd.has("tingleSound")) {
             var lAudio: LevelAudio = this._level.lAudio;
             lAudio.playEventAt(en.deco.CandlePendulum.tingleSounds[Std.random(en.deco.CandlePendulum.tingleSounds.length)], (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), null, null, null);
-            this.cd.setF("tingleSound", 0.2 * this.cd.baseFps, false);
+            this.cd.setS("tingleSound", 0.2, false);
         }
     }
 

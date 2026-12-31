@@ -2491,7 +2491,7 @@ class AggressiveZombie extends en.Mob {
         }
         this.cd.unset("jumping");
         var cd3: tool.Cooldown = this.cd;
-        cd3.setF("land", (super.getOldSkillInfos("jump").lockAiAfter - 0.15) * cd3.baseFps, false);
+        cd3.setS("land", (super.getOldSkillInfos("jump").lockAiAfter - 0.15), false);
         super.lockAiS(super.getOldSkillInfos("jump").lockAiAfter);
         this._level.viewport.shakeS(0.0, 0.4, 0.6);
         if (super.distToGroundCase() <= 1.5) {

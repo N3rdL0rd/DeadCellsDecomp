@@ -1432,7 +1432,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.set(null, "bodyNaked");
         } else {
             this._level.viewport.shakeS(Math.abs(Math.cos(Math.atan2(this.dy + this.bdy, this.dx + this.bdx))), Math.abs(Math.sin(Math.atan2(this.dy + this.bdy, this.dx + this.bdx))), 1.0);
-            this.cd.setF("spikesIn", 0.1 * this.cd.baseFps, false);
+            this.cd.setS("spikesIn", 0.1, false);
         }
         this.dx = this.dy = 0.0;
         this.speedDash = null;
@@ -1937,7 +1937,7 @@ class Beholder extends en.mob.Boss implements en.interfaces.BossRushEntity {
                     value5 = (e2.cy + e2.yr) * 24.0 - e2.hei * 0.5;
                     value = (value2 - value4) * (value2 - value4) + (value3 - value5) * (value3 - value5);
                 }
-                if ((e2.radius + this.radius * 0.75) * (e2.radius + this.radius * 0.75) >= value && !e2.cd.hasSetF("beholderDashHit", 0.25 * e2.cd.baseFps, false) && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("dash").power, null, e2).isSuccess()) {
+                if ((e2.radius + this.radius * 0.75) * (e2.radius + this.radius * 0.75) >= value && !e2.cd.hasSetS("beholderDashHit", 0.25, false) && tool.atk.AttackUtils.createFromMobAndHit(this, super.getOldSkillInfos("dash").power, null, e2).isSuccess()) {
                     e2.bumpAwayFrom(this, null, null);
                     if (Std.is(e2, en.Hero)) {
                         Boot.ME.slowMo(0.35, 0.3, true, null);

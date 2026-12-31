@@ -44,7 +44,7 @@ class GoldenBatKamikaze extends en.mob.BatKamikazeTemplate {
         return;
     };
         atk.dynOnCharging = function(r: Float) {
-        if (!this.cd.hasSetF("batBlink", 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("batBlink", 0.1, false)) {
             this.colorBlink(16769588, cast 1, 0.1);
         }
     };

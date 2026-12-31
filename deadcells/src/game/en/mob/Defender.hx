@@ -297,7 +297,7 @@ class Defender extends en.Mob {
         }
         var flag3: Bool;
         flag3 = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var slopeX: Int = this.cx; var slopeY: Int = this.cy; slopeX >= 0 && slopeX < slopeMap.wid && slopeY >= 0 && slopeY < slopeMap.hei && slopeMap.collisions[slopeX + slopeY * slopeMap.wid] & 512 != 0; }));
-        if (flag3 && super.get_pf() != null && this.protege != null && !this.cd.hasSetF("repos", 0.2 * this.cd.baseFps, false)) {
+        if (flag3 && super.get_pf() != null && this.protege != null && !this.cd.hasSetS("repos", 0.2, false)) {
             var pf: Platform = super.get_pf();
             var list: Array<Int> = ([] : Array<Int>);
             var intIterator: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
@@ -2129,7 +2129,7 @@ class Defender extends en.Mob {
                 }
             }
         }
-        if (!this.cd.hasSetF("shieldTick", 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("shieldTick", 0.1, false)) {
             this.shieldingSomeone = false;
             var flag45: Bool;
             if (this.protege != null) {

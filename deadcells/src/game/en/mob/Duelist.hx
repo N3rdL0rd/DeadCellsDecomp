@@ -373,7 +373,7 @@ class Duelist extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.has("dashing") && !this.cd.hasSetF("dashFx", 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("dashing") && !this.cd.hasSetS("dashFx", 0.03, false)) {
             tool.OnionSkin.fromEntity(this, null, 2654423, 0.2);
         }
         var spr: HSprite = this.spr;

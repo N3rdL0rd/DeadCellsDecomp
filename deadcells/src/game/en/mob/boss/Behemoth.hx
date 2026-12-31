@@ -1203,7 +1203,7 @@ class Behemoth extends en.mob.Boss implements en.interfaces.BossRushEntity {
                         flag2 = false;
                     }
                     if (flag2) {
-                        if (!this.cd.hasSetF("dotBlazeArmor", 0.1 * this.cd.baseFps, false)) {
+                        if (!this.cd.hasSetS("dotBlazeArmor", 0.1, false)) {
                             var a: tool.atk.AttackData;
                             a = tool.atk.AttackUtils.createFromMob(this, 2, null);
                             a.addTag(7);

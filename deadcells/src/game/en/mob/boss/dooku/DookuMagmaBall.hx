@@ -55,7 +55,7 @@ class DookuMagmaBall extends Entity {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.hasSetF("fxTick", 0.3 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetS("fxTick", 0.3, false)) {
             this._level.fx.dookuGiantMagmaBall((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0);
         }
         this.a.setAbsolutePos((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 72.0);
@@ -298,7 +298,7 @@ class DookuMagmaBall extends Entity {
             } else {
                 flag = false;
             }
-            if (flag && !e2.cd.hasSetF("magmaTouchDamage", 0.8 * e2.cd.baseFps, false) && super.isOpponent(e2)) {
+            if (flag && !e2.cd.hasSetS("magmaTouchDamage", 0.8, false) && super.isOpponent(e2)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this.dooku, this.damage, null);
                 atk.addTag(9);
                 atk.addTag(7);

@@ -3126,7 +3126,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public override function fixedUpdate(): Void {
         if (this.inCombat()) {
-            if (this.life / this.maxLife <= 0.9 && !this.cd.hasSetF("sidePf", 99999.0 * this.cd.baseFps, false)) {
+            if (this.life / this.maxLife <= 0.9 && !this.cd.hasSetS("sidePf", 99999.0, false)) {
                 this.setSideFloorState(false);
             }
             if (this.action != en.mob.boss.KHAction.KH_OutOfCombat && this.action != en.mob.boss.KHAction.KH_NextPhase && !super.aiLocked() && !super.hasSkillCharging() && !super.isUnconscious()) {
@@ -3181,7 +3181,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 flag2 = false;
             }
-            if (flag2 && !this.cd.hasSetF("zoneRecal", 0.3 * this.cd.baseFps, false)) {
+            if (flag2 && !this.cd.hasSetS("zoneRecal", 0.3, false)) {
                 this.setAction(en.mob.boss.KHAction.KH_Wait);
                 this.move.stop();
                 var playZone3: Platform = this.playZone;
@@ -3392,7 +3392,7 @@ class KingsHand extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 if (flag10) {
                     this._level.lAudio.playEventOn(hxd.Res.sfx.inter.forge_piston_hit, this, null, null, null);
                     if (--this.shieldChargeCpt > 0) {
-                        this.cd.setF("chargePause", 0.3 * this.cd.baseFps, false);
+                        this.cd.setS("chargePause", 0.3, false);
                         this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_hand_cccharge2, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                         var dir: Int = ((this : en.mob.boss.KingsHand).dir * -1 >= 0 ? 1 : -1);
                         if ((this : en.mob.boss.KingsHand).onDirChange != null && (this : en.mob.boss.KingsHand).dir != dir) {

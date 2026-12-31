@@ -21251,7 +21251,7 @@ class Fx extends Process {
         }
         if (!owner.cd.has("fxBookRune")) {
             var owner1856 = owner.cd;
-            owner1856.setF("fxBookRune", (0.1 + Math.random() * 0.1) * owner1856.baseFps, false);
+            owner1856.setS("fxBookRune", (0.1 + Math.random() * 0.1), false);
             n = 2;
             i = 0;
             while (i < n) {

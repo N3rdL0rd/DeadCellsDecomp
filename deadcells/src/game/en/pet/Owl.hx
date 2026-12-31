@@ -1320,10 +1320,10 @@ class Owl extends en.Pet {
             spr4.y = rpY2;
         }
         if (this.cd != null && this.cd.has("buffed")) {
-            if (!this.cd.hasSetF("mainFx", 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("mainFx", 0.03, false)) {
                 this._level.fx.buffedOwl(this, 44799);
             }
-            if (!this.cd.hasSetF("onion", 0.06 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("onion", 0.06, false)) {
                 tool.OnionSkin.fromEntity(this, null, 44799, 0.4);
             }
             var ty = this.dx + this.bdx;
@@ -2354,7 +2354,7 @@ class Owl extends en.Pet {
         if (flag39) {
             this.target = null;
         }
-        if (this.target != null && this.target.cd.has("owlTarget") && !this.target.cd.has("owlTargetId" + this.__uid) && !this.cd.hasSetF("avoidSameTarget", 0.3 * this.cd.baseFps, false)) {
+        if (this.target != null && this.target.cd.has("owlTarget") && !this.target.cd.has("owlTargetId" + this.__uid) && !this.cd.hasSetS("avoidSameTarget", 0.3, false)) {
             this.initTarget();
         }
         if (!super.aiLocked()) {

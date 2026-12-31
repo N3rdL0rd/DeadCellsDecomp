@@ -305,7 +305,7 @@ class ReplaceItem extends Process {
     }
 
     public function onValidate(): Void {
-        this.cd.setF("lock", 0.3 * this.cd.baseFps, true, null);
+        this.cd.setS("lock", 0.3, true, null);
         this.select(this.curDesc, true);
         this.item.posID = this.curDesc.ii.posID;
         var i: tool.InventItem = pr.Game.ME.hero.dropAndUpdateItem(this.curDesc.ii);
@@ -314,7 +314,7 @@ class ReplaceItem extends Process {
         pr.Game.ME.hero.onEquipedItemsChange(true);
         SynergyUIHandler.resetIncludedAndExcluded();
         this.closing = true;
-        this.cd.setF("lock", 0.3 * this.cd.baseFps, true, null);
+        this.cd.setS("lock", 0.3, true, null);
         this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
         this.tw.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
         var arg0Fb: FlowBox = this.fb;

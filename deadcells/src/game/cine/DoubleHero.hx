@@ -118,7 +118,7 @@ class DoubleHero extends GameCinematic {
             customSlowSpeed = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.cd.setS("slow", 99999.0, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo((throne.cx + throne.xr) * 24.0 - 48.0, (throne.cy + throne.yr) * 24.0 - throne.hei * 0.5 - 24.0, null);
@@ -173,7 +173,7 @@ class DoubleHero extends GameCinematic {
             customSlowSpeed = cast -1;
         }
         curLevelViewport.customSlowSpeed = cast(customSlowSpeed, Float);
-        curLevelViewport.cd.setF("slow", 2.0 * curLevelViewport.cd.baseFps, true, null);
+        curLevelViewport.cd.setS("slow", 2.0, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         pr.Game.ME.curLevel.viewport.goTo(pr.Game.ME.curLevel.viewport.x - 72.0, pr.Game.ME.curLevel.viewport.y, null);
@@ -424,7 +424,7 @@ class DoubleHero extends GameCinematic {
     }, 0, null);
         this.cm.__add(function() {
         var cdInst2: CdInst;
-        this.cd.setF("charge", 3.8 * this.cd.baseFps, true, null);
+        this.cd.setS("charge", 3.8, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         Audio.ME.playMusic(tool.MusicManager.get("ending_king_throne_glitch", null), null);
@@ -473,7 +473,7 @@ class DoubleHero extends GameCinematic {
         this.cm.__add(function(): Void {
         }, 1000, null);
         this.cm.__add(function(): Void {
-        this.cd.setF("dash", 99999.0 * this.cd.baseFps, true, null);
+        this.cd.setS("dash", 99999.0, true, null);
     }, 0, null);
         this.cm.__add(function(): Void {
         this.hero.spr.get_anim().play("dash", null, null).loop(null);

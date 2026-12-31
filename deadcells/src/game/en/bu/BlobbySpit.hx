@@ -179,7 +179,7 @@ class BlobbySpit extends en.Bullet {
             sub.rotation = rotation;
         }
         var cd: tool.Cooldown = this.cd;
-        if (!cd.hasSetF("trail", (0.03 + Math.random() * 0.03) * cd.baseFps, false)) {
+        if (!cd.hasSetS("trail", (0.03 + Math.random() * 0.03), false)) {
             this._level.fx.slimeTrail((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, -this.dir, this.trailColor1, this.trailColor2);
         }
     }

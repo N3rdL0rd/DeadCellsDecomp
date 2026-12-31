@@ -1143,10 +1143,10 @@ class TwitchVote implements hxbit.Serializable {
                 this.blinkFx.alpha = 0.0;
             }
         }
-        if (!this.cd.has("voteRunning") && !this.cd.hasSetF("expireOnce", 99999.0 * this.cd.baseFps, false)) {
+        if (!this.cd.has("voteRunning") && !this.cd.hasSetS("expireOnce", 99999.0, false)) {
             this.expire();
         }
-        if (!this.cd.has("forcedInit") && !this.cd.hasSetF("initDone", 99999.0 * this.cd.baseFps, false)) {
+        if (!this.cd.has("forcedInit") && !this.cd.hasSetS("initDone", 99999.0, false)) {
             this.onDelayedVoteInit();
         }
     }

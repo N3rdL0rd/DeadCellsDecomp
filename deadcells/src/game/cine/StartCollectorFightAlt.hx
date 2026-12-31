@@ -208,7 +208,7 @@ class StartCollectorFightAlt extends GameCinematic {
     }, 0, null);
                 this.cm.__add(function(): Void {
         var langT: CdInst;
-        this.cd.setF("collectorElectric", 99999.0 * this.cd.baseFps, true, null);
+        this.cd.setS("collectorElectric", 99999.0, true, null);
     }, 0, null);
                 this.cm.__add(function(): Void {
         }, 1000, null);
@@ -434,7 +434,7 @@ class StartCollectorFightAlt extends GameCinematic {
             } else {
                 this.cm.create({
                     pr.Game.ME.curLevel.viewport.goTo((hero.cx + hero.xr) * 24.0 + 120.0, (hero.cy + hero.yr) * 24.0 - hero.hei * 0.5 - 50.0, null);
-                    this.cd.setF("collectorElectric", 5.0 * this.cd.baseFps, true, null);
+                    this.cd.setS("collectorElectric", 5.0, true, null);
                     1000;
                     Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
                 });

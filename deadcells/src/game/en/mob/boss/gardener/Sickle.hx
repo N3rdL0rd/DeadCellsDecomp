@@ -757,7 +757,7 @@ class Sickle extends en.Bullet {
             flag = false;
         }
         if (!flag) {
-            if (this.cd.hasSetF("onion", 0.2 * this.cd.baseFps, false)) {
+            if (this.cd.hasSetS("onion", 0.2, false)) {
                 var onion: tool.OnionSkin;
                 onion = tool.OnionSkin.fromEntity(this, null, 8545535, 0.2, 0.3, false);
                 var from2: en.mob.boss.GardenerBoss;

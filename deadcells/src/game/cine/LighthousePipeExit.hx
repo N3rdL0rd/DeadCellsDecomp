@@ -58,7 +58,7 @@ class LighthousePipeExit extends GameCinematic {
         this.cm.__add(function(): Void {
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
             curLevelViewport.customSlowSpeed = -1.0;
-            curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
+            curLevelViewport.cd.setS("slow", 99999.0, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
         }, 800, null);
@@ -154,7 +154,7 @@ class LighthousePipeExit extends GameCinematic {
         this.cm.__add(function(): Void {
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
             curLevelViewport.customSlowSpeed = -1.0;
-            curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
+            curLevelViewport.cd.setS("slow", 99999.0, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
             pr.Game.ME.curLevel.viewport.bumpAng(0.7, 0.7);
@@ -194,7 +194,7 @@ class LighthousePipeExit extends GameCinematic {
         this.cm.__add(function(): Void {
             var curLevelViewport: Viewport = pr.Game.ME.curLevel.viewport;
             curLevelViewport.customSlowSpeed = -1.0;
-            curLevelViewport.cd.setF("slow", 99999.0 * curLevelViewport.cd.baseFps, true, null);
+            curLevelViewport.cd.setS("slow", 99999.0, true, null);
         }, 0, null);
         this.cm.__add(function(): Void {
             pr.Game.ME.curLevel.viewport.bumpAng(-1.57, cast 1);

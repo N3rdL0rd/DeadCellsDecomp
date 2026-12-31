@@ -42,7 +42,7 @@ class EnterTimeKeeperRoomFirst extends GameCinematic {
                     });
                 }
             }
-            this.cd.setF("coming", 0.4 * this.cd.baseFps, true, null);
+            this.cd.setS("coming", 0.4, true, null);
             500;
             pr.Game.ME.curLevel.viewport.stopTracking();
             pr.Game.ME.curLevel.viewport.goTo(1560.0, this.hero.getCenterY(), null);

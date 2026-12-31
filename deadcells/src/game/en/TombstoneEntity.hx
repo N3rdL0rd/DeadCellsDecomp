@@ -50,7 +50,7 @@ class TombstoneEntity extends Entity {
             this.etheral = true;
             super.disableAllPhysics();
             var cd2: tool.Cooldown = this.cd;
-            cd2.setF("hover", cast(this.get_itemInf().props.duration, Float) * cd2.baseFps, false);
+            cd2.setS("hover", cast(this.get_itemInf().props.duration, Float), false);
             super.setAffectS(5, cast(this.get_itemInf().props.duration, Float) + cast(this.get_itemInf().props.duration2, Float));
         } else {
             super.setAffectS(5, 0.5);
@@ -305,7 +305,7 @@ class TombstoneEntity extends Entity {
             if (k == "hover") {
                 tool.OnionSkin.fromEntity(this, null, 4456635, 0.5, 0.2);
                 var cd2 = this.cd;
-                cd2.setF("glasDamage", cast(this.get_itemInf().props.duration2, Float) * cd2.baseFps, false);
+                cd2.setS("glasDamage", cast(this.get_itemInf().props.duration2, Float), false);
                 var cd3 = this.cd;
                 cd3.setF("kill", cd3.baseFps, false);
                 this.hasGravity = true;

@@ -632,7 +632,7 @@ class Fly extends en.Mob {
         }
         if (flag && !this.cd.has("friendlyFlee")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2.setF("friendlyFlee", (1.0 + Math.random() * 0.5) * cd2.baseFps, false);
+            cd2.setS("friendlyFlee", (1.0 + Math.random() * 0.5), false);
             if (Std.random(100) < 40) {
                 this.tryToFlee();
             }
@@ -662,7 +662,7 @@ class Fly extends en.Mob {
                     if (!this.cd.has("sideSwitch")) {
                         var cd3: tool.Cooldown;
                         cd3 = this.cd;
-                        cd3.setF("sideSwitch", (2.0 + Math.random()) * cd3.baseFps, false);
+                        cd3.setS("sideSwitch", (2.0 + Math.random()), false);
                         this.side = Std.random(2) * 2 - 1;
                     }
                     super.get_mvFly().speed = super.getMoveSpeedMul();
@@ -683,7 +683,7 @@ class Fly extends en.Mob {
             if (!this.cd.has("wander")) {
                 var cd5: tool.Cooldown;
                 cd5 = this.cd;
-                cd5.setF("wander", (1.5 + Math.random() * 1.5) * cd5.baseFps, false);
+                cd5.setS("wander", (1.5 + Math.random() * 1.5), false);
                 a = Math.random() * 6.28;
                 d = 2.0 + Math.random() * 18.0;
                 var wander: tool.FPoint;

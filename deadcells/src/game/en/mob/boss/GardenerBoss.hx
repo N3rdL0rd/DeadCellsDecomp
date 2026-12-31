@@ -1449,9 +1449,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 atk = tool.atk.AttackUtils.createFromMob(this, infPower2, null);
                 sickle = this.doThrowSickle(atk, Math.PI * 5.0 / 4.0, cast(e.props.speed, Float));
-                sickle.cd.setF("disabled", 0.1 * sickle.cd.baseFps, false);
+                sickle.cd.setS("disabled", 0.1, false);
                 sickle = this.doThrowSickle(atk, Math.PI * 7.0 / 4.0, cast(e.props.speed, Float));
-                sickle.cd.setF("disabled", 0.1 * sickle.cd.baseFps, false);
+                sickle.cd.setS("disabled", 0.1, false);
             }
         }
         return;
@@ -1675,9 +1675,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 atk = tool.atk.AttackUtils.createFromMob(this, infPower2, null);
                 sickle = this.doThrowSickle(atk, Math.PI * 5.0 / 4.0, cast(e.props.speed, Float));
-                sickle.cd.setF("disabled", 0.1 * sickle.cd.baseFps, false);
+                sickle.cd.setS("disabled", 0.1, false);
                 sickle = this.doThrowSickle(atk, Math.PI * 7.0 / 4.0, cast(e.props.speed, Float));
-                sickle.cd.setF("disabled", 0.1 * sickle.cd.baseFps, false);
+                sickle.cd.setS("disabled", 0.1, false);
             }
         }
         return;
@@ -2654,7 +2654,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
     public function initMushroom(posX: Int): Void {
         var isLastSeed: Bool = (cast this._level.entitiesByClass.get(14796) : Array<en.mob.boss.gardener.GardenerSeed>).length == 1;
         var hasSpiker: Bool = (cast this._level.entitiesByClass.get(43653) : Array<en.mob.Spiker>).length > 0;
-        if (this.bossRushModifiers.enabled && this.bossRushModifiers.spawnSpiker && isLastSeed && !hasSpiker && !this.cd.hasSetF("spawnSpiker", 15.0 * this.cd.baseFps, false)) {
+        if (this.bossRushModifiers.enabled && this.bossRushModifiers.spawnSpiker && isLastSeed && !hasSpiker && !this.cd.hasSetS("spawnSpiker", 15.0, false)) {
             var level2: pr.Level = this._level;
             var levelMap: LevelMap;
             if (this._level == null) {
@@ -4013,7 +4013,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         }
         if (!this.isBuried && this.cd.has("burrying") && !this.cd.has("shovelDelay")) {
             this.spr.get_anim().resumeCurrentAnim();
-            if (!this.cd.hasSetF("dig", 0.75 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("dig", 0.75, false)) {
                 this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
                 this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_burry, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
             }
@@ -4023,7 +4023,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var mushe: en.mob.boss.gardener.Mushroom = this.mushes[0];
                 var distXFirstMush: Float = ((mushe.cx + mushe.xr) * 24.0 - (this.cx + this.xr) * 24.0) / 100.0;
                 this.dx = distXFirstMush;
-                if (!this.cd.hasSetF("burriedRun", 0.25 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetS("burriedRun", 0.25, false)) {
                     this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_shovelDig, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);
                 }
             }
@@ -4117,7 +4117,7 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
         var cd2: tool.Cooldown = this.cd;
         cd2.unset("shovelAppear");
         var cd3: tool.Cooldown = this.cd;
-        cd3.setF("shovelAtk", super.getOldSkillInfos("shovel").coolDown / this.currentSpeed * cd3.baseFps, false);
+        cd3.setS("shovelAtk", super.getOldSkillInfos("shovel").coolDown / this.currentSpeed, false);
         this.action = en.mob.boss.BossAction.ShovelAtk;
     }
 
@@ -4128,9 +4128,9 @@ class GardenerBoss extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.spr.get_anim().play("shovelDisappear", null, null);
             this.spr.get_anim().stack[0].speed = this.currentSpeed;
             var cd2: tool.Cooldown = this.cd;
-            cd2.setF("shovelDisappear", super.getOldSkillInfos("shovelDisappear").coolDown / this.currentSpeed * cd2.baseFps, false);
+            cd2.setS("shovelDisappear", super.getOldSkillInfos("shovelDisappear").coolDown / this.currentSpeed, false);
             var cd3: tool.Cooldown = this.cd;
-            cd3.setF("shovelMiddleDisappear", super.getOldSkillInfos("shovelDisappear").coolDown / 2.0 / this.currentSpeed * cd3.baseFps, false);
+            cd3.setS("shovelMiddleDisappear", super.getOldSkillInfos("shovelDisappear").coolDown / 2.0 / this.currentSpeed, false);
             this.spr.get_anim().onEnd(this.shovelDisappear_end);
             this._level.fx.stoneExplosion((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 1.0, 5388842, false, null);
             this._level.lAudio.playEventAt(hxd.Res.sfx.enm.enm_gardener_hide, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, null, null, null);

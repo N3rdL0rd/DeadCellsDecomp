@@ -178,7 +178,7 @@ class HomonFountain extends en.Interactive {
             value3 = (this.cy + this.yr) * 24.0;
         }
         @:bypassAccessor flowers.y = value3 + 18.0;
-        if (!this.cd.hasSetF("dripLeft", 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("dripLeft", 0.06, false)) {
             this._level.fx.throneFountainDrips((this.cx + this.xr) * 24.0 - 55.199999999999996, (this.cy + this.yr) * 24.0 - 60.0, 1 + Std.random(3), 7979208);
         }
         var rtClock = this.cd;
@@ -186,7 +186,7 @@ class HomonFountain extends en.Interactive {
         if (!rtClock.hasSetF("dripRight", (0.7 + Math.random() * 1.8) * rtRate.baseFps, false)) {
             this._level.fx.throneFountainDrips((this.cx + this.xr) * 24.0 + 54.0, (this.cy + this.yr) * 24.0 - 60.0, 1, 7979208);
         }
-        if (!this.cd.hasSetF("glow", 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("glow", 0.03, false)) {
             this._level.fx.throneFountainGlow((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 24.0, 5957607);
         }
     }

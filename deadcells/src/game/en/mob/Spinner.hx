@@ -279,7 +279,7 @@ class Spinner extends en.Mob {
             var scaleX: Float = Math.sin(this.spin * 0.6) * this.sprScaleX;
             spr.scaleX = scaleX;
             this.spin += super.get_tmod();
-            if (!this.cd.hasSetF("spinFx", 0.06 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("spinFx", 0.06, false)) {
                 this._level.fx.spinner(this, super.getOldSkillInfos("spin").radius * 24.0);
             }
         } else {

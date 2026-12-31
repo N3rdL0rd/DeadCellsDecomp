@@ -1526,8 +1526,8 @@ class FlyingSword extends en.Pet {
                     }
                     @:bypassAccessor this.dir = dir2;
                     this.move.stop();
-                    this.cd.setF("despawnCD", 1.5 * this.cd.baseFps, false);
-                    this.cd.setF("aiLocked", 1.5 * this.cd.baseFps, false);
+                    this.cd.setS("despawnCD", 1.5, false);
+                    this.cd.setS("aiLocked", 1.5, false);
                 }
             case "petDie":
                 if (this.currentPetToKill.destroyed) {

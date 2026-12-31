@@ -366,7 +366,7 @@ class GreenhouseFountainBig extends en.Deco {
             ftime = me.ftime;
             w.water.tile.setPosition(0, Std.int(me.ftime * -w.speed));
         }
-        if (!this.cd.hasSetF("wfx", 0.15 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("wfx", 0.15, false)) {
             for (l in this.lines) {
                 this._level.fx.waterFoutainSurface(baseX + l[0], baseX + l[1] - 20.0, baseY + l[2], true);
             }

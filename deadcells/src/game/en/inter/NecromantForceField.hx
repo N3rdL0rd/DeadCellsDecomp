@@ -372,7 +372,7 @@ class NecromantForceField extends en.Interactive {
             this.open();
             this.destroy();
         }
-        if (this.closed && !this.cd.hasSetF("colFx", 0.04 * this.cd.baseFps, false)) {
+        if (this.closed && !this.cd.hasSetS("colFx", 0.04, false)) {
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
             var sqrt: ((Float) -> Float) = Math.sqrt;
             var sin: ((Float) -> Float) = Math.sin;

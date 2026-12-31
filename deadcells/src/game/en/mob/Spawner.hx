@@ -403,7 +403,7 @@ class Spawner extends en.Mob {
         var sprScaleX: Float = this.spr.scaleX;
         spr.scaleX = (sprScaleX < 0.0 ? -sprScaleX : sprScaleX);
         var flag: Bool;
-        if (!this.cd.hasSetF("check", 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("check", 0.1, false)) {
             var life: Int = this.life;
             if (this._infos == null) {
                 this._infos = Data.mob.byId.get(this.type);
@@ -496,7 +496,7 @@ class Spawner extends en.Mob {
                         if (flag3) {
                             closest = e;
                         }
-                        this.cd.setF("sawHero", 5.0 * this.cd.baseFps, false);
+                        this.cd.setS("sawHero", 5.0, false);
                         (cast this.dh : tool.DecisionHelper<tool.CPoint>).remove(function(element) {
                             var value17: Float = element.cx - e.cx;
                             return (value17 < 0.0 ? -value17 : value17) <= 2.0;
@@ -517,7 +517,7 @@ class Spawner extends en.Mob {
                     if (!this.cd.has("pop")) {
                         var pt: tool.CPoint = (cast this.dh : tool.DecisionHelper<tool.CPoint>).getBest();
                         if (pt != null) {
-                            this.cd.setF("recent" + pt.cx, 5.0 * this.cd.baseFps, false);
+                            this.cd.setS("recent" + pt.cx, 5.0, false);
                             var cdB = this.cd;
                             var cdBFps = this.cd;
                             cdB.setF("pop", (0.4 + Math.random() * 0.4) * cdBFps.baseFps, false);

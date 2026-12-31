@@ -623,19 +623,19 @@ class AxeStatue extends en.Mob {
             var snd: hxd.res.Sound;
             switch (enumIndex) {
                 case 2, 11:
-                    if (!this.cd.hasSetF("bleedSfx", dotCd * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetS("bleedSfx", dotCd, false)) {
                         snd = hxd.Res.sfx.weapon.hit_blood;
                     } else {
                         snd = null;
                     }
                 case 3:
-                    if (!this.cd.hasSetF("poisonSfx", dotCd * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetS("poisonSfx", dotCd, false)) {
                         snd = hxd.Res.sfx.weapon.hit_poison;
                     } else {
                         snd = null;
                     }
                 case 5:
-                    if (!this.cd.hasSetF("fireSfx", dotCd * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetS("fireSfx", dotCd, false)) {
                         snd = hxd.Res.sfx.weapon.hit_fire;
                     } else {
                         snd = null;

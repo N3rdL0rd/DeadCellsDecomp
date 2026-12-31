@@ -632,7 +632,7 @@ class TreasureChest extends en.Interactive {
                 this._level.fx.bigChestShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 80.4, 62.400000000000006);
             }
         }
-        if (this.cd.has("openShining") && !this.cd.hasSetF("openShineFx", 0.06 * this.cd.baseFps, false)) {
+        if (this.cd.has("openShining") && !this.cd.hasSetS("openShineFx", 0.06, false)) {
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 35.0, 64.80000000000001, (this.isTrapped ? 16767232 : 391826));
             this._level.fx.chestOpenShine((this.cx + this.xr) * 24.0 - 14.0, (this.cy + this.yr) * 24.0 - 34.0, 72.0, (this.isTrapped ? 13970248 : 8936388));
         }

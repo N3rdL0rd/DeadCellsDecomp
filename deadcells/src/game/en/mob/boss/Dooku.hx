@@ -511,7 +511,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
         if (this.cd.has("taunt")) {
             return;
         }
-        if (!this.cd.hasSetF("combatTaunt", 18.0 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("combatTaunt", 18.0, false)) {
             var taunt: String;
             if (!this._level.game.hero.hasSkin(null, "RichterROB") && !this._level.game.hero.hasSkin(null, "Simon") && !this._level.game.hero.hasSkin(null, "Trevor")) {
                 if (this._level.game.hero.hasSkin("beheadedDooku", null)) {
@@ -556,7 +556,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 var rtMotionLast723 = this.hitVampireKillerAsBourvilTaunts.length - 1;
                 taunt = this.hitVampireKillerAsBourvilTaunts[Std.random(rtMotionLast723 + 1)];
             }
-            if (!this.cd.hasSetF("VKTaunt", 31.0 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("VKTaunt", 31.0, false)) {
                 this.sayTaunt(taunt, 5, 10);
             }
         } else {
@@ -574,7 +574,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             if (flag) {
                 var rtMotionLast3825 = this.hitByCatTaunts.length - 1;
                 taunt = this.hitByCatTaunts[Std.random(rtMotionLast3825 + 1)];
-                if (!this.cd.hasSetF("catTaunt", 31.0 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetS("catTaunt", 31.0, false)) {
                     this.sayTaunt(taunt, 5, 10);
                 }
             }
@@ -596,7 +596,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
 
     public function sayTaunt(str: String, minWaitTime: Int = 8, maxWaitTime: Int = 16): Void {
         var cd2: tool.Cooldown = this.cd;
-        cd2.setF("taunt", (minWaitTime + Std.random(maxWaitTime - minWaitTime + 1)) * cd2.baseFps, false);
+        cd2.setS("taunt", (minWaitTime + Std.random(maxWaitTime - minWaitTime + 1)), false);
         super.closeSay();
         super.say(str, 0, 0, 0);
     }
@@ -1951,7 +1951,7 @@ class Dooku extends en.mob.Boss implements en.interfaces.BossRushEntity {
             throw "Not a OldMobSkill: " + "shadowStep";
         }
         var chargeF: Float = Std.downcast(oldSkill, tool.skill.OldMobSkill).chargeF;
-        if (chargeF > 0.0 && !this.cd.hasSetF("onionSkin", 0.08 * this.cd.baseFps, false)) {
+        if (chargeF > 0.0 && !this.cd.hasSetS("onionSkin", 0.08, false)) {
             tool.OnionSkin.fromEntity(this, null, this.getShadowStepColor(), 0.8, false);
         }
     }

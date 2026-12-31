@@ -248,10 +248,10 @@ class Loot extends Entity {
             spr3.y = y;
         }
         if (this.magnetedTo == null && this.lifeTimer >= 0.0) {
-            if (this.lifeTimer <= 180.0 && !this.cd.hasSetF("cblink", 0.1 * this.cd.baseFps, false)) {
+            if (this.lifeTimer <= 180.0 && !this.cd.hasSetS("cblink", 0.1, false)) {
                 this.spr.alpha = (this.spr.alpha == 1.0 ? 0.35 : 1.0);
             } else {
-                if (this.lifeTimer <= 360.0 && !this.cd.hasSetF("cblink", 0.2 * this.cd.baseFps, false)) {
+                if (this.lifeTimer <= 360.0 && !this.cd.hasSetS("cblink", 0.2, false)) {
                     this.spr.alpha = (this.spr.alpha == 1.0 ? 0.35 : 1.0);
                 }
             }

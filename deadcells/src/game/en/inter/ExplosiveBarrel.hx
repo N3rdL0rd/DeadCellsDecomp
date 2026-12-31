@@ -257,7 +257,7 @@ class ExplosiveBarrel extends en.Interactive {
         var t: Float = this.elapsedTime / this.duration;
         if (this.activated) {
             var d: Float = 0.5 * (1.0 - t);
-            if (!this.cd.hasSetF("activeBlink", d * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("activeBlink", d, false)) {
                 super.colorBlink(16711680, 0.5, 0.15);
             }
         }

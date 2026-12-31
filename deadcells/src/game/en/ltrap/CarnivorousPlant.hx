@@ -1067,7 +1067,7 @@ class CarnivorousPlant extends en.LevelTrap {
         } else {
             flag = false;
         }
-        if (flag && !this.cd.has("delayClosing") && !this.cd.hasSetF("close", 0.5 * this.cd.baseFps, false)) {
+        if (flag && !this.cd.has("delayClosing") && !this.cd.hasSetS("close", 0.5, false)) {
             var tw2: Tweenie = this.tw;
             var _tween: Tween = tw2.create_(function(): Dynamic { return this.plantStretch; }, function(_setV: Dynamic): Void { this.plantStretch = cast(_setV, Float); }, null, 0.75, TType.TEaseOut, 500.0);
             this.announced = false;

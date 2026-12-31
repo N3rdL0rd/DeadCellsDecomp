@@ -889,7 +889,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             this.weakenedTime += super.get_tmod() / 60.0;
         }
         if (this.cd.has("screaming")) {
-            if (!this.cd.hasSetF("screamShake", 0.05 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("screamShake", 0.05, false)) {
                 this.jawsOffsetX = (2.0 + Math.random() * 2.0) * (Std.random(2) * 2 - 1);
             }
             var rate: Float = this.cd._getRatio(this.cd.key("screaming"));
@@ -899,7 +899,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 if (rate < 0.75) {
                     this.jawsOffsetY = openHei;
-                    var hasSetF: Bool = this.cd.hasSetF("screemWave", 0.1 * this.cd.baseFps, false);
+                    var hasSetF: Bool = this.cd.hasSetS("screemWave", 0.1, false);
                     if (!hasSetF && this.screamFx) {
                         this._level.fx.giantScream((this.cx + this.xr) * 24.0 + this.curHeadOffsetX, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + this.curHeadOffsetY + 72.0);
                     }
@@ -918,7 +918,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
                 this.jawsOffsetX = 0.0;
                 this.jawsOffsetY = openRate * 8.0 + 2.0 * Math.sin(sayTime * 8.0 * Math.PI) * openRate;
-                this.cd.setF("spoke", 0.2 * this.cd.baseFps, false);
+                this.cd.setS("spoke", 0.2, false);
             } else {
                 if (this.cd.has("spoke")) {
                     this.jawsOffsetX = 0.0;
@@ -1118,7 +1118,7 @@ class Giant extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 r = (value < 0.0 ? 0.0 : (value > 1.0 ? 1.0 : value));
             }
             var toY: Int = this.combatZoneCYMax * 24;
-            if (!this.cd.hasSetF("laserWarn", 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("laserWarn", 0.03, false)) {
                 this._level.fx.chargeGiantEye(r, this.leftEyePoint.x, this.leftEyePoint.y, 15229200);
                 this._level.fx.chargeGiantEye(r, this.rightEyePoint.x, this.rightEyePoint.y, 15229200);
                 this._level.fx.warnGiantLaserBeam(r, this.leftEyePoint.x, this.leftEyePoint.y, this.leftEyeTargetX, toY, 15229200);

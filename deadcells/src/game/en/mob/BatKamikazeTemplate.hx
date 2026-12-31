@@ -804,7 +804,7 @@ class BatKamikazeTemplate extends en.mob.Bat {
         this.offAng += 0.25 * this.offAngDir;
         if (!this.cd.has("offDir")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2.setF("offDir", (1.0 + Math.random() * 0.5) * cd2.baseFps, false);
+            cd2.setS("offDir", (1.0 + Math.random() * 0.5), false);
             this.offAngDir = Std.random(2) * 2 - 1;
         }
         if (this.aTarget != null && this.awake) {

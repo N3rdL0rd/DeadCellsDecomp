@@ -251,7 +251,7 @@ class LavaGiant extends en.LevelTrap {
         surface4.rawTile.dx = iPoint.x;
         surface4.rawTile.dy = iPoint.y;
         surface3.scaleX = n2 / surface4.rawTile.width;
-        if (!this.cd.hasSetF("lavaFx", 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("lavaFx", 0.06, false)) {
             var fx2: Fx = this._level.fx;
             fx2.lavaGiant((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0), (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0), this.cwid * 24, this.chei * 24);
         }
@@ -291,7 +291,7 @@ class LavaGiant extends en.LevelTrap {
                     var overflowHei: Float;
                     overflowHei = this.overflowTarget * this.overflowCoeff;
                     if (e.cx >= this.cx && e.cx < this.cx + this.cwid && (e.cy + e.yr) * 24.0 >= (this.cy - overflowHei) * 24.0 && (e.cy + e.yr) * 24.0 < (this.cy + this.chei + overflowHei) * 24.0) {
-                        if (!e.cd.hasSetF("giantLava", 0.8 * e.cd.baseFps, false)) {
+                        if (!e.cd.hasSetS("giantLava", 0.8, false)) {
                             var a: tool.atk.AttackData;
                             a = tool.atk.AttackUtils.createFromMob(this, 8, null);
                             a.dmgType = DamageType.Fire;

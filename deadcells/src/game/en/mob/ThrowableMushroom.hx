@@ -746,7 +746,7 @@ class ThrowableMushroom extends en.Mob {
     public override function applyAttackResult(a: tool.atk.AttackData): Void {
         super.applyAttackResult(a);
         if (a.hitResult == HitResult.Block) {
-            if (!this.cd.hasSetF("blockedFx", 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("blockedFx", 0.2, false)) {
                 var aSource: Entity;
                 aSource = a.source;
                 var fx2: Fx;

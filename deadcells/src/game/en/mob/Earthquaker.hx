@@ -173,9 +173,9 @@ class Earthquaker extends en.Mob {
                 nativeArray[0] = cast { inner: 16777215, outer: (5359871 : Null<Int>) };
                 var colorsData = hl.types.ArrayObj.alloc(nativeArray);
                 ((cast this.spr.getShader(GlowKey) : GlowKey)).setGlowDatas((cast colorsData));
-                this.cd.setF("spikeBlink", 0.06 * this.cd.baseFps, false);
+                this.cd.setS("spikeBlink", 0.06, false);
             }
-            if (!this.cd.hasSetF("blockedBlink", 0.1 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("blockedBlink", 0.1, false)) {
                 super.colorBlink(16777215, 0.45, 0.1);
             }
             if (a.source != null && Std.is(a.source, en.Hero)) {

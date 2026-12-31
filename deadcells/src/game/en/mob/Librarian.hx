@@ -1239,7 +1239,7 @@ class Librarian extends en.Mob {
             var n: Int = (this.spr.groupName == "laserLoad" ? 1 : 0);
             var fxLaserBeamAlpha: Float = this.fxLaserBeam.alpha;
             fxLaserBeam3.alpha = alpha2 + (n - fxLaserBeamAlpha) / 10.0;
-            if (this.cd.has("laserBeam") && !this.cd.hasSetF("tickLaser", 0.03 * this.cd.baseFps, false)) {
+            if (this.cd.has("laserBeam") && !this.cd.hasSetS("tickLaser", 0.03, false)) {
                 var laserBeamArea2: tool.Area;
                 laserBeamArea2 = this.laserBeamArea;
                 var value: Float;

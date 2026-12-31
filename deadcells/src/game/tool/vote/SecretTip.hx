@@ -73,7 +73,7 @@ class SecretTip extends tool.Cooldown.TwitchVote {
                 }
             }
         }
-        if (!this.cd.hasSetF("arrayGC", tool.vote.SecretTip.GC_S * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("arrayGC", tool.vote.SecretTip.GC_S, false)) {
             var i: Int = 0;
             while (i < this.userVotesTimer.length) {
                 var t2: Float;

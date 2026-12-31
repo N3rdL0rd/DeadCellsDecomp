@@ -426,7 +426,7 @@ class CrossEntity extends Entity {
         var maxAmmo2: Int;
         var maxAmmo3: Int;
         var flag2: Bool;
-        if (this.item != null && !this.cd.hasSetF("retrieved", 99999.0 * this.cd.baseFps, false) && this.parent != null) {
+        if (this.item != null && !this.cd.hasSetS("retrieved", 99999.0, false) && this.parent != null) {
             var parent: Entity = this.parent;
             flag2 = parent.life > 0 && !parent.destroyed;
         } else {

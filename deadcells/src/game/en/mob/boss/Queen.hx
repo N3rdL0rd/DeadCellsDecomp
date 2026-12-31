@@ -5876,7 +5876,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
             } else {
                 flag = false;
             }
-            if (flag && !o.cd.hasSetF("queenDashAttackHit", 0.5 * o.cd.baseFps, false)) {
+            if (flag && !o.cd.hasSetS("queenDashAttackHit", 0.5, false)) {
                 var atk: tool.atk.AttackData = tool.atk.AttackUtils.createFromMob(this, super.getOldSkillInfos("lungeAttack").power, null);
                 tool.atk.AttackUtils.hit(atk, o);
                 if (atk.hitResult != HitResult.Miss) {
@@ -6660,7 +6660,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 }
             } else {
                 this.isInPlaceForCutScreen = true;
-                this.cd.setF("jumpOnionSkin", 99999.0 * this.cd.baseFps, false);
+                this.cd.setS("jumpOnionSkin", 99999.0, false);
                 var rtDirection = 1;
                 if (this.onDirChange != null && this.dir != rtDirection) {
                     this.onDirChange(rtDirection);
@@ -8964,7 +8964,7 @@ class Queen extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.grabbedHero.yr = (newPosY - this.grabbedHero.cy * 24) / 24.0;
             }
         }
-        if (this.cd.has("handSmokeFx") && !this.cd.hasSetF("handSmokeFxTick", 0.04 * this.cd.baseFps, false)) {
+        if (this.cd.has("handSmokeFx") && !this.cd.hasSetS("handSmokeFxTick", 0.04, false)) {
             var wrap: ((Float, Float, Float) -> Float) = MLib.fwrap;
             var sqrt: ((Float) -> Float) = Math.sqrt;
             var sin: ((Float) -> Float) = Math.sin;

@@ -908,7 +908,7 @@ class Demon extends en.Mob {
             var dh: tool.DecisionHelper<h2d.col.IPoint>;
             var t: h2d.col.IPoint;
             if (flag) {
-                if (!this.cd.hasSetF("landTracking", 5.0 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetS("landTracking", 5.0, false)) {
                     ui.Console.ME.flags.exists("demon");
                     var all = Bresenham.getDisc(this.cx, this.cy, 12);
                     var dh = new tool.DecisionHelper((cast all : Array<h2d.col.IPoint>));
@@ -987,7 +987,7 @@ class Demon extends en.Mob {
             } else {
                 var flag6: Bool;
                 if (this.remainingShots > 0) {
-                    flag6 = !this.cd.hasSetF("shootTracking", 0.3 * this.cd.baseFps, false);
+                    flag6 = !this.cd.hasSetS("shootTracking", 0.3, false);
                 } else {
                     flag6 = false;
                 }
@@ -1008,7 +1008,7 @@ class Demon extends en.Mob {
                 }
                 var flag8: Bool;
                 if (flag7) {
-                    flag8 = !this.cd.hasSetF("targetTracking", 1.5 * this.cd.baseFps, false);
+                    flag8 = !this.cd.hasSetS("targetTracking", 1.5, false);
                 } else {
                     flag8 = false;
                 }
@@ -1357,7 +1357,7 @@ class Demon extends en.Mob {
                 this.dx *= 0.8;
                 this.dy *= 0.8;
             }
-            if (!this.cd.hasSetF("dirUpdate", 0.2 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("dirUpdate", 0.2, false)) {
                 var dir: Int;
                 if (this.aTarget == null) {
                     dir = ((this.cx + this.xr) * 24.0 < (this.flyTo.cx + 0.5) * 24.0 ? 1 : -1);

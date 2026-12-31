@@ -101,7 +101,7 @@ class PrisonFountain extends en.Deco {
             eBmp3.rotation = -1.57 + value2;
             i++;
         }
-        if (!this.cd.hasSetF("wfx", 0.15 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("wfx", 0.15, false)) {
             this._level.fx.waterSmallHit((this.cx + this.xr) * 24.0 - this.dir * 2, this.waterSurfaceY);
             this._level.fx.waterSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 24.0, -this.dir, 12300243);
         }
@@ -133,7 +133,7 @@ class PrisonFountain extends en.Deco {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.hasSetF("shower", 0.1 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetS("shower", 0.1, false)) {
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
                 var flag: Bool;
                 if ((e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei * 0.5 + 20.0) {

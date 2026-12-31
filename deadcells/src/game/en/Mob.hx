@@ -4547,7 +4547,7 @@ class Mob extends Entity {
                 this.lockAiS(0.25);
             }
             var flag: Bool;
-            if (this.elite && !this.cd.hasSetF("eliteAnnounce", 99999.0 * this.cd.baseFps, false)) {
+            if (this.elite && !this.cd.hasSetS("eliteAnnounce", 99999.0, false)) {
                 var gameCd: Cooldown;
                 gameCd = this._level.game.cd;
                 var value: Float;
@@ -6711,19 +6711,19 @@ class Mob extends Entity {
             var snd: hxd.res.Sound;
             switch (enumIndex) {
                 case 2, 11:
-                    if (!this.cd.hasSetF("bleedSfx", dotCd * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetS("bleedSfx", dotCd, false)) {
                         snd = hxd.Res.sfx.weapon.hit_blood;
                     } else {
                         snd = null;
                     }
                 case 3:
-                    if (!this.cd.hasSetF("poisonSfx", dotCd * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetS("poisonSfx", dotCd, false)) {
                         snd = hxd.Res.sfx.weapon.hit_poison;
                     } else {
                         snd = null;
                     }
                 case 5:
-                    if (!this.cd.hasSetF("fireSfx", dotCd * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetS("fireSfx", dotCd, false)) {
                         snd = hxd.Res.sfx.weapon.hit_fire;
                     } else {
                         snd = null;
@@ -7142,7 +7142,7 @@ class Mob extends Entity {
             }
         }
         var atk: tool.atk.AttackData;
-        if (this.cd.has("handHooked") && Math.abs(this.bdx) > 0.1 && !e.cd.hasSetF("handHooked", 0.5 * e.cd.baseFps, false)) {
+        if (this.cd.has("handHooked") && Math.abs(this.bdx) > 0.1 && !e.cd.hasSetS("handHooked", 0.5, false)) {
             if (this.bdx * (e == null ? this.dir : ((e.cx + e.xr) * 24.0 < (this.cx + this.xr) * 24.0 ? -1 : 1)) > 0.0 && Std.is(e, en.Mob)) {
                 atk = tool.atk.AttackUtils.createFromHero(null, super.getHighestAffectValue(104), null);
                 atk.addTag(2);
@@ -8815,13 +8815,13 @@ class Mob extends Entity {
             a = tool.atk.AttackUtils.createFromHero(null, dmg, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
             tool.atk.AttackUtils.hit(a, this);
             this.fallSplashDamage(a.finalDmg * this.fallSplashDamageFactor, 24.0 * this.fallSplashDamageRange);
-            this.cd.setF("land", 1.5 * this.cd.baseFps, false);
+            this.cd.setS("land", 1.5, false);
             var get3: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
             this.lockAiS(((get3 == null ? 0.0 : get3.frames)) / this.cd.baseFps + 0.5);
         } else {
             if (floors >= 0.75) {
                 super.removeAllAffects(65);
-                this.cd.setF("land", 0.3 * this.cd.baseFps, false);
+                this.cd.setS("land", 0.3, false);
                 var get5: tool.Cooldown.ToolCdInst;
                 get5 = this.cd.fastCheck.get(this.cd.key("land"));
                 this.lockAiS(((get5 == null ? 0.0 : get5.frames)) / this.cd.baseFps + 0.5);
@@ -8832,7 +8832,7 @@ class Mob extends Entity {
             } else {
                 if (this.affects[65].length > 0 || this.affects[46].length > 0) {
                     super.removeAllAffects(65);
-                    this.cd.setF("land", 0.3 * this.cd.baseFps, false);
+                    this.cd.setS("land", 0.3, false);
                     var fastCheck: tool.Cooldown.ToolCdInst = this.cd.fastCheck.get(this.cd.key("land"));
                     this.lockAiS(((fastCheck == null ? 0.0 : fastCheck.frames)) / this.cd.baseFps + 0.5);
                     a = tool.atk.AttackUtils.createFromHero(null, this.fallMobForceDamage * totalMult, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0));
@@ -9029,7 +9029,7 @@ class Mob extends Entity {
             cd2.unset("moveUpdate");
         } else {
             var cd3: tool.Cooldown = this.cd;
-            cd3.setF("moveUpdate", Math.random() * 0.3 * cd3.baseFps, false);
+            cd3.setS("moveUpdate", Math.random() * 0.3, false);
         }
     }
 
@@ -9352,7 +9352,7 @@ class Mob extends Entity {
                     this.move.stop();
                     this.bump(-0.4, -0.2, null);
                     this.lockAiS(0.7);
-                    if (!this.cd.hasSetF("leavePf", 3.0 * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetS("leavePf", 3.0, false)) {
                         super.popError(Lang.t.get("Yolo!",null), 11187413);
                     }
                 }
@@ -9428,7 +9428,7 @@ class Mob extends Entity {
                     this.move.stop();
                     this.bump(0.4, -0.2, null);
                     this.lockAiS(0.7);
-                    if (!this.cd.hasSetF("leavePf", 3.0 * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetS("leavePf", 3.0, false)) {
                         super.popError(Lang.t.get("Yolo!",null), 11187413);
                     }
                 }
@@ -9504,7 +9504,7 @@ class Mob extends Entity {
         } else {
             flag2 = false;
         }
-        if (flag2 && this.aggrTeleport.isReady() && !this.cd.hasSetF("aggrTeleportCheck", 0.45 * this.cd.baseFps, false) && !this.cd.has("aggrTeleportLock")) {
+        if (flag2 && this.aggrTeleport.isReady() && !this.cd.hasSetS("aggrTeleportCheck", 0.45, false) && !this.cd.has("aggrTeleportLock")) {
             var aTarget4: Entity = this.aTarget;
             var roomAt: Room;
             if (aTarget4._level == null) {
@@ -9700,7 +9700,7 @@ class Mob extends Entity {
         } else {
             flag = false;
         }
-        if (flag && this.eTeleport.isReady() && !this.cd.hasSetF("eliteTeleportCheck", 0.3 * this.cd.baseFps, false) && !this.cd.has("eTeleportLock")) {
+        if (flag && this.eTeleport.isReady() && !this.cd.hasSetS("eliteTeleportCheck", 0.3, false) && !this.cd.has("eTeleportLock")) {
             var pfCells: Array<Int> = ([] : Array<Int>);
             var pf: Platform = this.aTarget.get_pf();
             var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
@@ -9799,7 +9799,7 @@ class Mob extends Entity {
         } else {
             flag2 = false;
         }
-        if (flag2 && this.aggrTeleport.isReady() && !this.cd.hasSetF("aggrTeleportCheck", 0.45 * this.cd.baseFps, false) && !this.cd.has("aggrTeleportLock")) {
+        if (flag2 && this.aggrTeleport.isReady() && !this.cd.hasSetS("aggrTeleportCheck", 0.45, false) && !this.cd.has("aggrTeleportLock")) {
             var pfCells: Array<Int> = ([] : Array<Int>);
             var pf: Platform = this.aTarget.get_pf();
             var x: { function hasNext(): Bool; function next(): Int; } = new IntIterator(pf.left, pf.left + pf.wid - 1 + 1);
@@ -10844,7 +10844,7 @@ class Mob extends Entity {
         }
         if (this._level.game.hasCinematic()) {
             this.setAffectS(9, 1.0);
-            if (this.elite && !this.cd.hasSetF("cineEliteAtkInterrupt", 0.2 * this.cd.baseFps, false)) {
+            if (this.elite && !this.cd.hasSetS("cineEliteAtkInterrupt", 0.2, false)) {
                 this.interruptRunningEliteSkills();
             }
         }

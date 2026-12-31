@@ -282,7 +282,7 @@ class Scarecrow extends en.Mob {
         } else {
             this.avg = (this.avg + dps) * 0.5;
         }
-        this.cd.setF("dmg", 2.1 * this.cd.baseFps, false);
+        this.cd.setS("dmg", 2.1, false);
         if ((a.carrier != null ? a.carrier : a.source) != null && !a.hasTag(29)) {
             var aRawFinalDmg: Float = a.rawFinalDmg;
             var value3: Float = Std.int((aRawFinalDmg > 0.0 ? aRawFinalDmg + 0.5 : (aRawFinalDmg < 0.0 ? aRawFinalDmg - 0.5 : 0.0))) / 150.0;

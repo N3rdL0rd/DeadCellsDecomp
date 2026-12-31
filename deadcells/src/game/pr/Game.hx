@@ -3277,7 +3277,7 @@ class Game extends Process implements hxbit.Serializable {
         }
         if (this.recentSlowMos > 0 && !this.cd.has("recentSlowMo")) {
             this.recentSlowMos--;
-            this.cd.setF("recentSlowMo", 0.7 * this.cd.baseFps, true, null);
+            this.cd.setS("recentSlowMo", 0.7, true, null);
         }
         var controller2: tool.Controller.ControllerAccess = this.controller;
         if (!(!controller2.isInputLocked() && controller2.parent.keyIsDown(17)) && ({ var access: tool.Controller.ControllerAccess = this.controller; !access.isInputLocked() && access.parent.keyIsPressed(112); })) {

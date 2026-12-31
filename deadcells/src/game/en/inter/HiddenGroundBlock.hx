@@ -375,7 +375,7 @@ class HiddenGroundBlock extends en.Interactive {
         back2.y = (this.cy + this.yr) * 24.0 - this.hei * 0.5;
         var back3: HSprite = this.back;
         back3.scaleX = this.spr.scaleX;
-        if (this.item != null && !this.cd.hasSetF("runeUpdate", 0.1 * this.cd.baseFps, false)) {
+        if (this.item != null && !this.cd.hasSetS("runeUpdate", 0.1, false)) {
             var int: Float = 0.0;
             var max: Int = 9;
             var e: tool.Team.TeamIterator;
@@ -476,7 +476,7 @@ class HiddenGroundBlock extends en.Interactive {
                     }
                     value18 = Math.sqrt(value19);
                 }
-                if (value18 <= 6.0 && !this.cd.hasSetF("shineTip", 2.0 * this.cd.baseFps, false)) {
+                if (value18 <= 6.0 && !this.cd.hasSetS("shineTip", 2.0, false)) {
                     this._level.fx.secretHint(this.rune.x, this.rune.y, 33023, 1.0);
                 }
             }

@@ -571,7 +571,7 @@ class SewerTtcl extends en.Mob {
                 line.visible = lifeBar.visible;
             }
         }
-        if (this.isInGround && !this.cd.hasSetF("dirtSpout", 0.05 * this.cd.baseFps, false)) {
+        if (this.isInGround && !this.cd.hasSetS("dirtSpout", 0.05, false)) {
             this._level.fx.dirtSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.dx != 0.0 ? 20.0 : 10.0));
         }
         if (this.fxSweep != null) {

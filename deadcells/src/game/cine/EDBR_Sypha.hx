@@ -47,7 +47,7 @@ class EDBR_Sypha extends EnterDookuBRCineBase {
         }, 1000, null);
             this.cm.__add(function(): Void {
         var viewport: Viewport = pr.Game.ME.curLevel.viewport;
-        viewport.cd.setF("turbo", 3.0 * viewport.cd.baseFps, true, null);
+        viewport.cd.setS("turbo", 3.0, true, null);
         }, 0, null);
             this.cm.__add(function(): Void {
         h.spr.get_anim().play("idleToLookInZ", null, null).onEnd(() -> this.cm.signal("start")).play("lookInZ", 99999, true);

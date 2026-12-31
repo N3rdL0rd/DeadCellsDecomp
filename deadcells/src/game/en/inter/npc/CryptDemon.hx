@@ -726,7 +726,7 @@ class CryptDemon extends en.inter.Npc {
         } else {
             flag16 = false;
         }
-        if (flag16 && !this._level.game.hasCinematic() && !this.cd.hasSetF("autoChat", 99999.0 * this.cd.baseFps, false)) {
+        if (flag16 && !this._level.game.hasCinematic() && !this.cd.hasSetS("autoChat", 99999.0, false)) {
             this.onActivate(h, false);
         }
         if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {

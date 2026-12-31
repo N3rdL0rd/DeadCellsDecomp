@@ -60,7 +60,7 @@ class GoldOre extends en.Loot {
         super.postUpdate();
         if (!this.cd.has("moneyShine")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2.setF("moneyShine", (0.2 + Math.random() * 0.2) * cd2.baseFps, false);
+            cd2.setS("moneyShine", (0.2 + Math.random() * 0.2), false);
             this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }
     }

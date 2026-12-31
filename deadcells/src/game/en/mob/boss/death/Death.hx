@@ -1303,7 +1303,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         this.resetMove();
         if (this.phases[this.bossLevel] == 0) {
             var cd0: tool.Cooldown = this.cd;
-            cd0.setF("waitMove", (1.0 + Math.random() * 2.0) * cd0.baseFps, false);
+            cd0.setS("waitMove", (1.0 + Math.random() * 2.0), false);
             return;
         }
         if (this.cd.has("scytheCombo")) {
@@ -1315,7 +1315,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
             }
             if (this.scytheThrow.isReady() && Math.random() < 0.5) {
                 this.lockAiS(0.1);
-                this.cd.setF("waitMove", 0.15 * this.cd.baseFps, false);
+                this.cd.setS("waitMove", 0.15, false);
             } else {
                 this.currentAction = en.mob.boss.death.DeathAction.None;
                 this.spr.get_anim().play("hacheMenu_deleteSythe", null, null);
@@ -1323,12 +1323,12 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
                 this.resetMove();
                 this.lockAiAdaptedS(0.8 + Math.random() * 0.5);
                 this.resetAffectResist();
-                this.cd.setF("waitMove", 0.1 * this.cd.baseFps, false);
+                this.cd.setS("waitMove", 0.1, false);
             }
             return;
         }
         this.lockAiAdaptedS(0.4);
-        this.cd.setF("waitMove", 0.5 * this.cd.baseFps, false);
+        this.cd.setS("waitMove", 0.5, false);
     };
     }
 
@@ -1766,8 +1766,8 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
     }
     this._level.viewport.track(this, null);
     this.lockAiS(99999.0);
-    this.cd.setF("waitMove", 99999.0 * this.cd.baseFps, false);
-    this.cd.setF("dying", 99999.0 * this.cd.baseFps, false);
+    this.cd.setS("waitMove", 99999.0, false);
+    this.cd.setS("dying", 99999.0, false);
     this.resetMove();
     var bossSpot: Marker = this.bossRoom.getMarker("BossSpot", null, false);
     var moveDestX: Int = this.bossRoom.x + bossSpot.cx;
@@ -1820,7 +1820,7 @@ class Death extends en.mob.Boss implements en.interfaces.BossRushEntity {
         @:bypassAccessor this.dir = dir;
     }, 0, null);
     gc.cm.__add(function() {
-        this.cd.setF("dyingMove", 99999.0 * this.cd.baseFps, false);
+        this.cd.setS("dyingMove", 99999.0, false);
     }, 0, null);
     gc.cm.__add(function() {
         this.get_mvFly().onTargetReached = function() {

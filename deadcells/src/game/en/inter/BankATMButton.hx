@@ -109,7 +109,7 @@ class BankATMButton extends en.Interactive {
     }
 
     public function giveMoney(): Void {
-        if (this.cd.hasSetF("wait", 0.3 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetS("wait", 0.3, false)) {
         } else {
             var random: Int = Std.random(4);
             switch (random) {

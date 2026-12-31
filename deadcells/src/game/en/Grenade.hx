@@ -1011,7 +1011,7 @@ if (t <= 0.0) {
         this.onFixedUpdate();
         var flag2: Bool;
         if (this.isAboutToExplode()) {
-            flag2 = !this.cd.hasSetF("warn", 0.1 * this.cd.baseFps, false);
+            flag2 = !this.cd.hasSetS("warn", 0.1, false);
         } else {
             flag2 = false;
         }
@@ -1020,7 +1020,7 @@ if (t <= 0.0) {
         }
         var flag3: Bool;
         if (this.isAboutToExplode()) {
-            flag3 = !this.cd.hasSetF("aboutOnce", 99999.0 * this.cd.baseFps, false);
+            flag3 = !this.cd.hasSetS("aboutOnce", 99999.0, false);
         } else {
             flag3 = false;
         }
@@ -1028,7 +1028,7 @@ if (t <= 0.0) {
             this.onAboutToExplode();
         }
         if (this.canTrigger() && !this.cd.has("gTimer") && this.canTrigger() && !this.destroyed && !this.cd.has("triggerOnce")) {
-            this.cd.setF("triggerOnce", 99999.0 * this.cd.baseFps, false);
+            this.cd.setS("triggerOnce", 99999.0, false);
             this.onTrigger();
             var self = this;
             if (super.hasReceivedAffix("OilDeploy")) {

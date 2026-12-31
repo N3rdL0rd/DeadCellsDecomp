@@ -1403,7 +1403,7 @@ class TitleScreen extends Pkg_ui_Process {
             var owner = this.cd;
             var cdFps = this.cd;
             owner.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps.baseFps, true, null);
-            this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+            this.cd.setS("fast", 0.3, true, null);
         }
         var isPressedDir2: Bool;
         if (!this.newsSelected) {
@@ -1425,7 +1425,7 @@ class TitleScreen extends Pkg_ui_Process {
             var cdA = this.cd;
             var cdB = this.cd;
             cdA.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdB.baseFps, true, null);
-            this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+            this.cd.setS("fast", 0.3, true, null);
         }
         var controller9: tool.Controller.ControllerAccess = this.controller;
         var isPressedDir3: Bool = controller9.isPressedDir(11);

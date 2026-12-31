@@ -710,7 +710,7 @@ class Elevator extends en.Interactive {
 		this.bgShakeAmp *= Math.pow(0.97, super.get_tmod());
 		this.mainShakeAmp *= Math.pow(0.96, super.get_tmod());
 	}
-	if ((this.cy + this.yr) * 24.0 != this.ty && !this.cd.hasSetF("fx", 0.03 * this.cd.baseFps, false)) {
+	if ((this.cy + this.yr) * 24.0 != this.ty && !this.cd.hasSetS("fx", 0.03, false)) {
 		this._level.fx.elevator(this);
 	}
 }
@@ -748,7 +748,7 @@ class Elevator extends en.Interactive {
                     if (Std.is(e, en.Hero)) {
                         var viewport: Viewport;
                         viewport = this._level.viewport;
-                        viewport.cd.setF("turbo", 0.06 * viewport.cd.baseFps, true, null);
+                        viewport.cd.setS("turbo", 0.06, true, null);
                     }
                     this.snappeds[i] = e;
                     i++;

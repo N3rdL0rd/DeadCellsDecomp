@@ -315,7 +315,7 @@ class NecromancySpot extends Entity implements en.interfaces.INecromancable {
     public override function postUpdate(): Void {
         super.postUpdate();
         if (this.cd.has("resurrectDelay")) {
-            if (!this.cd.hasSetF("beforeSoulLoadFx", 0.1 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("beforeSoulLoadFx", 0.1, false)) {
                 var wrap: ((Float, Float, Float) -> Float);
                 wrap = MLib.fwrap;
                 var sqrt: ((Float) -> Float);

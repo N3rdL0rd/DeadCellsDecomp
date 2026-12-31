@@ -578,7 +578,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
                     return;
                 };
                 if (this.sacrifice) {
-                    this.cd.setF("sacrifice", 99999.0 * this.cd.baseFps, false);
+                    this.cd.setS("sacrifice", 99999.0, false);
                 }
             } else {
                 this.teleJump.interrupt();
@@ -1618,7 +1618,7 @@ class S_ProtectorMushroom extends en.pet.PetMob {
     public override function postUpdate(): Void {
         var anim: AnimManager = this.spr.get_anim();
         var group: String = (!anim.destroyed && anim.stack.length > 0 ? anim.stack[0].group : null);
-        if (group == "charge" && !this.cd.hasSetF("chargeFx", 0.1 * this.cd.baseFps, false)) {
+        if (group == "charge" && !this.cd.hasSetS("chargeFx", 0.1, false)) {
             this._level.fx.driftDirtAndSmoke((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, -this.dir);
         }
         super.postUpdate();

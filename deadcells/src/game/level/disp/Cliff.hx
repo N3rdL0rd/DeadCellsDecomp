@@ -1994,7 +1994,7 @@ class Cliff extends DynamicBiomeDisp {
     }
 
     public function thunder(index: Int, lowPitch: Bool): Void {
-    this.cd.setF("thunder" + index, (index + 1) * 0.33 * this.cd.baseFps, true, () -> {
+    this.cd.setS("thunder" + index, (index + 1) * 0.33, true, () -> {
         var ratio: Float = this.getCurrentNearBorderRatio();
         var volume: Float = ratio * (1.0 - index * 0.1);
         if (volume > 0.0) {

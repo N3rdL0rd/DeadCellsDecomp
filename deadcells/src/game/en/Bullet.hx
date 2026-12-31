@@ -1001,7 +1001,7 @@ if (t <= 0.0) {
     }
 
     public function onPierce(): Void {
-        if (this.switchToMagicOnPierce && !this.cd.hasSetF("magicSwitch", 99999.0 * this.cd.baseFps, false)) {
+        if (this.switchToMagicOnPierce && !this.cd.hasSetS("magicSwitch", 99999.0, false)) {
             var flag: Bool;
             if (this.spr != null) {
                 var sprLib: SpriteLib;

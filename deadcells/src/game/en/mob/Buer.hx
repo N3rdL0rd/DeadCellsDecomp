@@ -438,7 +438,7 @@ class Buer extends en.Mob {
         }
         if (flag4) {
             if (sRush) {
-                if (!this.cd.hasSetF("triedTelejump", 0.5 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetS("triedTelejump", 0.5, false)) {
                     this.teleJump.prepare(null);
                 }
             } else {

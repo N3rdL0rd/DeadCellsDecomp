@@ -151,7 +151,7 @@ class GroundPart extends Entity {
             var rotation: Float = Math.random() * 0.2 * (Std.random(2) * 2 - 1);
             spr.rotation = rotation;
             this.dy = -this.dy * (0.3 + Math.random() * 0.10000000000000003);
-            if (!this.cd.hasSetF("bounceOnce", 99999.0 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("bounceOnce", 99999.0, false)) {
                 this.dx += (0.03 + Math.random() * 0.22) * (Std.random(2) * 2 - 1);
             } else {
                 this.dx += (0.02 + Math.random() * 0.039999999999999994) * (Std.random(2) * 2 - 1);
@@ -237,7 +237,7 @@ class GroundPart extends Entity {
         } else {
             flag = false;
         }
-        if (flag && !this.cd.has("alive") && !this.cd.hasSetF("decay", 0.3 * this.cd.baseFps, false)) {
+        if (flag && !this.cd.has("alive") && !this.cd.hasSetS("decay", 0.3, false)) {
             var rtMotionSelf = this;
             rtMotionSelf.sprScaleX = rtMotionSelf.sprScaleY = (rtMotionSelf.sprScaleX + rtMotionSelf.sprScaleY) * 0.5 * 0.97;
             if ((this.sprScaleX + this.sprScaleY) * 0.5 <= 0.1) {

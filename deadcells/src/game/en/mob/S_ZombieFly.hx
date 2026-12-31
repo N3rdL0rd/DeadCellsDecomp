@@ -178,7 +178,7 @@ class S_ZombieFly extends en.Mob {
                     if (!this.cd.has("sideSwitch")) {
                         var cd2: tool.Cooldown;
                         cd2 = this.cd;
-                        cd2.setF("sideSwitch", (2.0 + Math.random()) * cd2.baseFps, false);
+                        cd2.setS("sideSwitch", (2.0 + Math.random()), false);
                         this.side = Std.random(2) * 2 - 1;
                     }
                     super.get_mvFly().speed = super.getMoveSpeedMul();
@@ -214,7 +214,7 @@ class S_ZombieFly extends en.Mob {
                 if (!this.cd.has("wander")) {
                     var cd4: tool.Cooldown;
                     cd4 = this.cd;
-                    cd4.setF("wander", (1.5 + Math.random() * 1.5) * cd4.baseFps, false);
+                    cd4.setS("wander", (1.5 + Math.random() * 1.5), false);
                     var a: Float = Math.random() * 6.28;
                     var d: Float = 2.0 + Math.random() * 18.0;
                     var wander: tool.FPoint;

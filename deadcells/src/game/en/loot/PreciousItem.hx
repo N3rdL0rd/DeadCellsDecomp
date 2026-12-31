@@ -36,7 +36,7 @@ class PreciousItem extends en.Loot {
         this._level.fx.lootSpawn(this, 0.5, 1, cast(this.tailColor, Int));
         super.lockFor(0.6 + Math.random() * 0.20000000000000007);
         var cd: tool.Cooldown = this.cd;
-        cd.setF("moneyShine", (0.2 + Math.random() * 0.2) * cd.baseFps, false);
+        cd.setS("moneyShine", (0.2 + Math.random() * 0.2), false);
     }
 
     public override function initGfx(): Void {
@@ -61,7 +61,7 @@ class PreciousItem extends en.Loot {
         icon.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
         if (!this.cd.has("moneyShine")) {
             var cd2: tool.Cooldown = this.cd;
-            cd2.setF("moneyShine", (0.2 + Math.random() * 0.2) * cd2.baseFps, false);
+            cd2.setS("moneyShine", (0.2 + Math.random() * 0.2), false);
             this._level.fx.moneyShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5);
         }
     }

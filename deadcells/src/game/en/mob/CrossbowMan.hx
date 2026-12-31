@@ -1681,7 +1681,7 @@ class CrossbowMan extends en.Mob {
                             value11 = value10 - left;
                             value9 = (value11 < 0.0 ? -value11 : value11);
                         }
-                        if (value9 >= 2.0 && !this.cd.hasSetF("flee", 0.6 * this.cd.baseFps, false)) {
+                        if (value9 >= 2.0 && !this.cd.hasSetS("flee", 0.6, false)) {
                             var aTarget2: Entity;
                             aTarget2 = this.aTarget;
                             var dodge: OldSkill;
@@ -1740,7 +1740,7 @@ class CrossbowMan extends en.Mob {
                             } else {
                                 flag4 = false;
                             }
-                            if (flag4 && !this.cd.hasSetF("swap", 3.5 * this.cd.baseFps, false) && !super.moveBlocked()) {
+                            if (flag4 && !this.cd.hasSetS("swap", 3.5, false) && !super.moveBlocked()) {
                                 var aTarget9: Entity;
                                 aTarget9 = this.aTarget;
                                 var swap: OldSkill;

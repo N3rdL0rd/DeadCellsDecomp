@@ -1146,11 +1146,11 @@ class AmazonSurvival extends en.mob.AmazonBase {
                 case 0:
                     this.spr.get_anim().play("atkBPull", null, null).stopOnLastFrame();
                     this.bump(this.dir * cast(super.getOldSkillInfos("wreckingBallThrow").props.speed, Float) * 5.0, 0.0, null);
-                    this.cd.setF("pullbackEnd", 0.4 * this.cd.baseFps, false);
+                    this.cd.setS("pullbackEnd", 0.4, false);
                 case 1:
                     this.spr.get_anim().play("atkCPull", null, null).stopOnLastFrame();
                     this.bump(0.0, cast(super.getOldSkillInfos("wreckingBallThrow").props.speed, Float) * 2.5 * -1.0, null);
-                    this.cd.setF("pullbackEnd", 0.4 * this.cd.baseFps, false);
+                    this.cd.setS("pullbackEnd", 0.4, false);
                 case 2:
                     this.spr.get_anim().play("atkDPull", null, null).stopOnLastFrame();
             }

@@ -1406,16 +1406,16 @@ class Bomber extends en.Mob {
             spr3.y = bobbed;
             this.flightTime += super.get_tmod();
         }
-        if (this.cd.has("diving") && !this.cd.hasSetF("diveFx", 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("diving") && !this.cd.hasSetS("diveFx", 0.03, false)) {
             tool.OnionSkin.fromEntity(this, null, 16711680, false);
         }
         if (this.isFlying && !super.hasSkillCharging()) {
             this._level.fx.tailLine(this, 7812095, 0.6, 1.0, cast 1, cast 0, cast -8);
-            if (!this.cd.hasSetF("jetpackFx", 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("jetpackFx", 0.03, false)) {
                 this._level.fx.bomberJetpack(this, (((this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0)) - this.dir * 13), ((this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0)) - this.hei * 0.5 - 10.0, 1.57 + this.dir * 0.3 + this.dx * 1.1, 14522675, 7812095);
             }
             var flag: Bool;
-            if (!this.cd.hasSetF("jetpackSmoke", 0.03 * this.cd.baseFps, false)) {
+            if (!this.cd.hasSetS("jetpackSmoke", 0.03, false)) {
                 var value: Float;
                 value = this.dx + this.bdx;
                 if (!((value < 0.0 ? -value : value) >= 0.04)) {

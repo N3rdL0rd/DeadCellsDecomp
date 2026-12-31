@@ -176,7 +176,7 @@ class Orb extends en.Bullet {
         } else {
             this.dx = this.dir * this.speed;
         }
-        if (!this.cd.hasSetF("tick", this.tickrate * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("tick", this.tickrate, false)) {
             var parent2: Entity = this.parent;
             var e: tool.Team.TeamIterator;
             if (parent2._team == null) {
@@ -360,7 +360,7 @@ class Orb extends en.Bullet {
                         this.curDmg += a.finalDmg;
                         cd3 = this.cd;
                         cd3.setF("pause", this.tickrate * 0.75 * this.cd.baseFps, false);
-                        if (!e2.cd.hasSetF("orbStun", 15.0 * e2.cd.baseFps, false)) {
+                        if (!e2.cd.hasSetS("orbStun", 15.0, false)) {
                             e2.setAffectS(8, 0.5);
                         }
                     }

@@ -1983,7 +1983,7 @@ class Options extends OptionsBase {
 
     public function refreshStreamStatus(): Void {
         this.autoRefreshStreamStatus = true;
-        this.cd.setF("streamRefresh", 5.0 * this.cd.baseFps, false, function() {
+        this.cd.setS("streamRefresh", 5.0, false, function() {
             if (this.curSection != OptionsSection.S_Stream) {
                 return;
             }

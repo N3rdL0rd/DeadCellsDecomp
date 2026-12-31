@@ -1322,7 +1322,7 @@ class CollectorPanel extends Process {
                     var cooldownOwner2 = this.cd;
                     var cooldownRate2 = this.cd;
                     cooldownOwner2.setF("moveLock", (this.cd.has("moveFast") ? 0.06 : 0.2) * cooldownRate2.baseFps, true, null);
-                    this.cd.setF("moveFast", 0.3 * this.cd.baseFps, true, null);
+                    this.cd.setS("moveFast", 0.3, true, null);
                 }
                 var metaList5: MetaList;
                 metaList5 = this.metaList;
@@ -1390,7 +1390,7 @@ class CollectorPanel extends Process {
                     var cooldownOwner = this.cd;
                     var cooldownRate = this.cd;
                     cooldownOwner.setF("moveLock", (this.cd.has("moveFast") ? 0.06 : 0.2) * cooldownRate.baseFps, true, null);
-                    this.cd.setF("moveFast", 0.3 * this.cd.baseFps, true, null);
+                    this.cd.setS("moveFast", 0.3, true, null);
                 } else {
                     var isDownDir3: Bool = this.controller.isDownDir(10);
                     var flag3: Bool;

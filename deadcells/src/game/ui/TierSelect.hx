@@ -3315,7 +3315,7 @@ class TierSelect extends Process {
                 var cdOwner1: libs.Cooldown = this.cd;
                 var cdFps1: libs.Cooldown = this.cd;
                 cdOwner1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                this.cd.setS("fast", 0.3, true, null);
             }
             var flag2: Bool;
             if (this.curTierId > 0) {
@@ -3359,7 +3359,7 @@ class TierSelect extends Process {
                 var cdOwner2: libs.Cooldown = this.cd;
                 var cdFps2: libs.Cooldown = this.cd;
                 cdOwner2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                this.cd.setS("fast", 0.3, true, null);
             }
             this.checkForFastCancel();
             var controller4: tool.Controller.ControllerAccess = this.controller;

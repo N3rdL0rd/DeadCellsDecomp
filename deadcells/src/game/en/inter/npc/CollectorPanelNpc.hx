@@ -86,7 +86,7 @@ class CollectorPanelNpc extends en.inter.Npc {
             }
             value = Math.sqrt(value2);
         }
-        if (value <= 15.0 && !this.cd.hasSetF("doorCheck", 2.0 * this.cd.baseFps, false)) {
+        if (value <= 15.0 && !this.cd.hasSetS("doorCheck", 2.0, false)) {
             if (this._level.game.hero.cells > 0 && this._level.game.user.itemMeta.hasItemToUnlock() || this._level.game.hero.blueprints.length != 0) {
                 this.setDoor(false);
             } else {

@@ -67,7 +67,7 @@ class Stalactite extends en.Bullet {
         super.postUpdate();
         var spr: HSprite = this.spr;
         spr.rotation = 0.0;
-        if (!this.cd.hasSetF("otStalactite", 0.03 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("otStalactite", 0.03, false)) {
             tool.OnionSkin.fromEntity(this, null, 16737860, 0.3, 0.3);
         }
         var q: Float = ((this.cy + this.yr) * 24.0 - this.hei * 0.5 - this.oy) * 2.0 / (this.groundY - this.oy);

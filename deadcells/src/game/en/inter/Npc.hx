@@ -565,7 +565,7 @@ class Npc extends en.Interactive {
         } else {
             flag2 = false;
         }
-        if (flag2 && this.canGreet(this._level.game.hero) && !this.cd.hasSetF("greet", 99999.0 * this.cd.baseFps, false)) {
+        if (flag2 && this.canGreet(this._level.game.hero) && !this.cd.hasSetS("greet", 99999.0, false)) {
             this.onGreet(this._level.game.hero);
         }
     }
@@ -1000,7 +1000,7 @@ class Npc extends en.Interactive {
         } else {
             flag2 = false;
         }
-        if (flag2 && this.canGreet(this._level.game.hero) && !this.cd.hasSetF("greet", 99999.0 * this.cd.baseFps, false)) {
+        if (flag2 && this.canGreet(this._level.game.hero) && !this.cd.hasSetS("greet", 99999.0, false)) {
             this.onGreet(this._level.game.hero);
         }
         this.checkCanGreet();

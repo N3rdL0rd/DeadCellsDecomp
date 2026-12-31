@@ -249,7 +249,7 @@ class StompSkeleton extends en.Mob {
                         var py: Float = (this.cy + this.yr) * 24.0;
                         if (Math.sqrt((px - targetX) * (px - targetX) + (py - chargeY) * (py - chargeY)) < 2.0) {
                             this.stopMove();
-                            this.cd.setF("stomping", 99999.0 * this.cd.baseFps, false);
+                            this.cd.setS("stomping", 99999.0, false);
                             super.setAffectS(63, 99999.0);
                         }
                     }

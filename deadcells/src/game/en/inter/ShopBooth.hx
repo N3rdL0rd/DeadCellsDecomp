@@ -449,10 +449,10 @@ class ShopBooth extends en.Interactive {
             this.oldMoney = this._level.game.data.money;
             this.pText.set_textColor((this._level.game.data.money >= this.price ? cast Text.COLORS.get("GO") : cast Text.COLORS.get("LO")));
         }
-        if (!this.cd.hasSetF("shine", 0.1 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("shine", 0.1, false)) {
             this._level.fx.itemTierAura(this.spr.x, this.spr.y - this.hei * 0.5, this.item);
         }
-        if (this.item.getUpgradeLevel() > 0 && !this.cd.hasSetF("upgradeFx", 0.03 * this.cd.baseFps, false)) {
+        if (this.item.getUpgradeLevel() > 0 && !this.cd.hasSetS("upgradeFx", 0.03, false)) {
             this._level.fx.itemUpgradeAura(this, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 8.0, this.item);
         }
     }

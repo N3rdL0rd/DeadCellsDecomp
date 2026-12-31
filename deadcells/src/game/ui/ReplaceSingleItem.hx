@@ -192,7 +192,7 @@ class ReplaceSingleItem extends Process {
     }
 
     public function onValidate(): Void {
-        this.cd.setF("lock", 0.3 * this.cd.baseFps, true, null);
+        this.cd.setS("lock", 0.3, true, null);
         if (this.oldItem != null) {
             this.item.posID = this.oldItem.posID;
         } else {
@@ -208,7 +208,7 @@ class ReplaceSingleItem extends Process {
         }
         this.endCb(true);
         pr.Game.ME.hero.onEquipedItemsChange();
-        this.cd.setF("lock", 0.3 * this.cd.baseFps, true, null);
+        this.cd.setS("lock", 0.3, true, null);
         SynergyUIHandler.resetIncludedAndExcluded();
         this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(cd2: Dynamic): Void { this.fControlLabel.alpha = cast(cd2, Float); }, null, 0.0, null, 100.0);
         this.tw.create_(function(): Dynamic { return this.fb.y; }, function(cd2: Dynamic) {
@@ -492,7 +492,7 @@ class ReplaceSingleItem extends Process {
                 var isPressed2: Bool = controller4.isPressed(16);
                 if (isPressed2) {
                     Audio.ME.playUIEvent(hxd.Res.sfx.ui.menu_back, null);
-                    this.cd.setF("lock", 0.3 * this.cd.baseFps, true, null);
+                    this.cd.setS("lock", 0.3, true, null);
                     SynergyUIHandler.resetIncludedAndExcluded();
 
                     this.tw.create_(function(): Dynamic { return this.fControlLabel.alpha; }, function(alpha: Dynamic): Void { this.fControlLabel.alpha = cast(alpha, Float); }, null, 0.0, null, 100.0);

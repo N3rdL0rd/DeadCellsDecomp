@@ -1448,7 +1448,7 @@ class TimedItem extends en.Interactive {
             }
         } else {
             if (this._level.game.data.gameTimeS >= this.limitS) {
-                if (!this.cd.hasSetF("lost", 99999.0 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetS("lost", 99999.0, false)) {
                     this._level.fx.timedItemMissed(this.icon.x, this.icon.y, 12657182);
                     this.item = null;
                     var icon4: Icon;

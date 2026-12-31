@@ -222,7 +222,7 @@ class TriggeredDoor extends en.inter.Door {
             this._level.lAudio.playEventAt(hxd.Res.sfx.inter.door_iron1, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, null, null, null);
             var value: Float = by.cx + by.xr - (this.cx + this.xr);
             var value2: Float = by.cy + by.yr - 0.020833333333333332 * by.hei - (this.cy + this.yr - 0.020833333333333332 * this.hei);
-            if (Math.sqrt(value * value + value2 * value2) >= 6.0 && !this.cd.hasSetF("notif", 99999.0 * this.cd.baseFps, false)) {
+            if (Math.sqrt(value * value + value2 * value2) >= 6.0 && !this.cd.hasSetS("notif", 99999.0, false)) {
                 var e: Pointer;
                 e = new Pointer(this, Lang.t.get("Porte ouverte",null), 12.0, 7308211);
                 e.killOnReach = true;

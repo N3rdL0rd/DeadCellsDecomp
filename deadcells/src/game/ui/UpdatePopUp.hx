@@ -842,7 +842,7 @@ class UpdatePopUp extends Process {
         for (spr in this.rightMidSprites) {
             _tween = this.tw.create_(function(): Dynamic { return spr.y; },function(_setV: Dynamic): Void { var f: HSprite = spr; f.y = cast(_setV, Float); },null,spr.y + (Pkg_libs_Process.CUSTOM_STAGE_HEIGHT > 0 ? Pkg_libs_Process.CUSTOM_STAGE_HEIGHT : hxd.Window.getInstance().get_height()), null,200.0);
         }
-        this.cd.setF("destroy", 0.2 * this.cd.baseFps, true, this.destroy);
+        this.cd.setS("destroy", 0.2, true, this.destroy);
     }
 
     public override function onDispose(): Void {

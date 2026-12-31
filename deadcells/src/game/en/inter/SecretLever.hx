@@ -216,7 +216,7 @@ class SecretLever extends en.Interactive {
         var value3: Float = value2 + Math.cos(pr.Game.ME.ftime * 1.5) * 2.0 * this.runeShake;
         rune3.x = x;
         rune3.y = value3 + 12.0;
-        if (!this.isUsed && !this.cd.hasSetF("runeUpdate", 0.1 * this.cd.baseFps, false)) {
+        if (!this.isUsed && !this.cd.hasSetS("runeUpdate", 0.1, false)) {
             var max: Int = 9;
             this.int = 0.0;
             for (e in (cast this._level.entitiesByClass.get(60929) : Array<en.Hero>)) {
@@ -292,7 +292,7 @@ class SecretLever extends en.Interactive {
                 this.outlineShader.color.w = this.int;
             }
         }
-        if (!this.isUsed && !this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
+        if (!this.isUsed && !this.cd.hasSetS("fx", 0.06, false)) {
             this._level.fx.secretGlow((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 33023, this.int);
         }
         if (!this.isUsed && this._level.game.hero.inventory.hasEquipedAffix("SecretHint")) {
@@ -313,7 +313,7 @@ class SecretLever extends en.Interactive {
                 }
                 value20 = Math.sqrt(value21);
             }
-            if (value20 <= 4.0 && !this.cd.hasSetF("shineTip", 2.0 * this.cd.baseFps, false)) {
+            if (value20 <= 4.0 && !this.cd.hasSetS("shineTip", 2.0, false)) {
                 this._level.fx.secretHint(this.rune.x, this.rune.y, 33023, 1.0);
             }
         }

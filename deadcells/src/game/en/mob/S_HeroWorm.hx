@@ -159,7 +159,7 @@ class S_HeroWorm extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.cd.has("turbo") && !this.cd.hasSetF("groundFx", 0.06 * this.cd.baseFps, false)) {
+        if (this.cd.has("turbo") && !this.cd.hasSetS("groundFx", 0.06, false)) {
             var fx2: Fx = this._level.fx;
             var value: Float = this.cx + this.xr;
             var value2: Float = this.cy + this.yr;

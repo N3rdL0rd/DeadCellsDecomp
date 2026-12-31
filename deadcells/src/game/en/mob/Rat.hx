@@ -366,7 +366,7 @@ class Rat extends en.Mob {
     public override function behaviour_platformPatrol(): Void {
         super.behaviour_platformPatrol();
         var cd = this.cd;
-        if (!cd.hasSetF("ratWalk", (1.5 + Math.random()) * cd.baseFps, false)) {
+        if (!cd.hasSetS("ratWalk", (1.5 + Math.random()), false)) {
             super.lockAiS(0.8 + Math.random() * 0.3999999999999999);
             this.move.stop();
         }

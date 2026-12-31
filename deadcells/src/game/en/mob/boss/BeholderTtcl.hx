@@ -294,7 +294,7 @@ class BeholderTtcl extends en.Mob {
         super.initLife(Const.scaleMobLifeToTier(life3, Std.int((this.brutalityTier + this.survivalTier + this.tacticTier) / 3.0) + (this.bLevel - 1)), null);
         this.life = Const.getIdealMobTier(Std.int(this.maxLife * oldRatio));
         super.cleanDOT();
-        this.cd.setF("levelUp", tLock * this.cd.baseFps, false);
+        this.cd.setS("levelUp", tLock, false);
         this.move.stop();
         if (this.isSweepingAttk) {
             if (this.isSweepingAttk) {
@@ -1106,7 +1106,7 @@ class BeholderTtcl extends en.Mob {
 
     public override function postUpdate(): Void {
         super.postUpdate();
-        if (this.bldr != null && this.bldr.life > 0 && this.cd.has("levelUp") && !this.cd.hasSetF("tickLightning", 0.2 * this.cd.baseFps, false)) {
+        if (this.bldr != null && this.bldr.life > 0 && this.cd.has("levelUp") && !this.cd.hasSetS("tickLightning", 0.2, false)) {
             var bldr3: en.mob.boss.Beholder = this.bldr;
             var bldr2: en.mob.boss.Beholder = this.bldr;
             this._level.fx.lightningBolt((bldr3.cx + bldr3.xr) * 24.0, (bldr2.cy + bldr2.yr) * 24.0 - bldr2.hei * 0.5, (this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, 0.0, 2739096, 12536545, null, true, null);
@@ -1119,7 +1119,7 @@ class BeholderTtcl extends en.Mob {
                 line.visible = lifeBar.visible;
             }
         }
-        if (this._isInGround && !this.cd.hasSetF("tickDirtSpout", 0.0025 * this.cd.baseFps, false)) {
+        if (this._isInGround && !this.cd.hasSetS("tickDirtSpout", 0.0025, false)) {
             this._level.fx.dirtSpout((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, (this.dx != 0.0 ? 20.0 : 10.0));
         }
         var fxSweep2: HSprite = this.fxSweep;

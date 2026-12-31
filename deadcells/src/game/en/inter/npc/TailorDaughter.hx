@@ -203,7 +203,7 @@ class TailorDaughter extends en.inter.Npc {
     }
 
     public function openHeadSelectUI(): Void {
-        if (!this.cd.hasSetF("lockUI", 1.5 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("lockUI", 1.5, false)) {
             var viewport2: Viewport = this._level.viewport;
             var tw2: Tweenie = viewport2.tw;
             tw2.create_(function(): Dynamic { return viewport2.zoom; }, function(cd2: Dynamic): Void { viewport2.set_zoom(cast(cd2, Float)); }, null, 1.25, null, 250.0).update(viewport2.updateSizes);

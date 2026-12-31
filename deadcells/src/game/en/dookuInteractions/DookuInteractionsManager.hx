@@ -30,7 +30,7 @@ class DookuInteractionsManager extends Entity {
         this.initInteractionList();
         var cd2: tool.Cooldown = this.cd;
         var byId: haxe.ds.StringMap<Dynamic> = Data.dookuInteraction.byId;
-        cd2.setF("interactionCooldown", (cast byId.get(this.type) : Rows.DookuInteractionRow).globalCd * cd2.baseFps, false);
+        cd2.setS("interactionCooldown", (cast byId.get(this.type) : Rows.DookuInteractionRow).globalCd, false);
         this.colLayer = 0;
     }
 
@@ -148,7 +148,7 @@ class DookuInteractionsManager extends Entity {
     public function triggerInteraction(toTrigger: en.dookuInteractions.DookuInteraction): Void {
         toTrigger.triggerStartup();
         var cd2: tool.Cooldown = this.cd;
-        cd2.setF("interactionCooldown", (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).globalCd * cd2.baseFps, false);
+        cd2.setS("interactionCooldown", (cast Data.dookuInteraction.byId.get(this.type) : Rows.DookuInteractionRow).globalCd, false);
         var pos: h2d.col.IPoint = toTrigger.getDookuPos();
         super.setPosCase(pos.x, pos.y, null, null);
         var dir: Int = (toTrigger.getDookuDir() >= 0 ? 1 : -1);

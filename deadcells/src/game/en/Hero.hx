@@ -4894,7 +4894,7 @@ class Hero extends Entity {
     public override function onDamage(a: tool.atk.AttackData): Void {
         super.onDamage(a);
         this.heroSignals.damagedSignal.dispatch(a);
-        this.cd.setF("heroTakeDamage", 0.65 * this.cd.baseFps, false);
+        this.cd.setS("heroTakeDamage", 0.65, false);
         if (!a.hasTag(16)) {
             this.resetKillCount();
         }
@@ -4904,8 +4904,8 @@ class Hero extends Entity {
             this._level.game.hud.comboCount.reset();
         }
         if (a.dmgType == DamageType.Physical) {
-            this.cd.setF("wallGrabLock" + this.dir, 1.1 * this.cd.baseFps, false);
-            this.cd.setF("wallGrabLock" + -this.dir, 1.1 * this.cd.baseFps, false);
+            this.cd.setS("wallGrabLock" + this.dir, 1.1, false);
+            this.cd.setS("wallGrabLock" + -this.dir, 1.1, false);
             if (this.collisionMode == CollisionMode.WallGrab) {
                 this.stopClimbing();
             }
@@ -4975,7 +4975,7 @@ class Hero extends Entity {
         if (this._level.game.hasGameplayMod(GameplayMod.FullPoison) && a.dmgType == DamageType.Physical) {
             this.setAffectS(90, cast 2, Const.scaleMobValueToTier(((cast 3) : Float), this._level.map.mobDmgTier), null);
         }
-        this.cd.setF("tail", 0.3 * this.cd.baseFps, true);
+        this.cd.setS("tail", 0.3, true);
         this.cd.unset("tailDelay");
         this.tailUpdate = function() {
         if (this.cd.has("tail") && !this.cd.has("tailDelay")) {
@@ -5013,7 +5013,7 @@ class Hero extends Entity {
                         this.setAffectS(8, 0.5 * f);
                     }
                 }
-                this.cd.setF("lastHitStun", 2.0 * this.cd.baseFps, false);
+                this.cd.setS("lastHitStun", 2.0, false);
             }
             if ((a.carrier != null ? a.carrier : a.source) != null && this.collisionMode != CollisionMode.Ladder && this.collisionMode != CollisionMode.WallGrab && !a.hasTag(4)) {
                 var f: Float = (a.isSuccess() ? 1.0 : 0.3);
@@ -5113,7 +5113,7 @@ class Hero extends Entity {
     public function checkCursedWeaponHit(a: tool.atk.AttackData): Void {
         if (a.isSuccess() && a.dmgType != DamageType.DarkMatter && !a.hasTag(11)) {
             if (this.affects[32].length > 0 || this.hasWeaponEquipped("EvilSword") || this.hasWeaponEquippedInBackpack("EvilSword")) {
-                if (this._level.game.data.cgData != null && this._level.game.data.cgData.curseHitOnePercent && this.oldLife >= this.maxLife * 0.25 && !this.cd.hasSetF("suddenDeath", (cast 45) * this.cd.baseFps, false)) {
+                if (this._level.game.data.cgData != null && this._level.game.data.cgData.curseHitOnePercent && this.oldLife >= this.maxLife * 0.25 && !this.cd.hasSetS("suddenDeath", (cast 45), false)) {
                     this.life = 1;
                     this.oneHitProtectionTrigger();
                     return;
@@ -5706,7 +5706,7 @@ class Hero extends Entity {
                 super.removeAllAffects(89);
                 super.removeAllAffects(88);
                 super.removeAllAffects(91);
-            this.cd.setF("infectIncLimit", 0.3 * this.cd.baseFps, false);
+            this.cd.setS("infectIncLimit", 0.3, false);
                 this.setInfection(0.0, true);
                 this.setAffectS(8, 1.0);
                 var e: tool.Team.TeamIterator;
@@ -6701,7 +6701,7 @@ class Hero extends Entity {
         super.applyAttackResult(a);
         var preventDeathThreshold: Float = this.maxLife * 0.25;
         if (this.life > 0 && !this.cd.has("suddenDeath") && this.life < preventDeathThreshold && prevLife >= preventDeathThreshold) {
-            this.cd.setF("suddenDeathComboProtection", 0.6 * this.cd.baseFps, false);
+            this.cd.setS("suddenDeathComboProtection", 0.6, false);
         }
         this.heroSignals.attackReceivedSignal.dispatch(a);
         if (a.hitResult == HitResult.Block) {
@@ -7296,7 +7296,7 @@ class Hero extends Entity {
         if (this.life <= 0 || this.cd.has("isFakingDeath")) {
             this._level.fx.outOfScreenDeath(this, 16711680);
         } else {
-            this.cd.setF("fatalFallRepop", 0.5 * this.cd.baseFps, false);
+            this.cd.setS("fatalFallRepop", 0.5, false);
         }
         this._level.lAudio.playEvent(hxd.Res.load(this.get_infos().sounds.fall).toSound(), null, null, null);
     }
@@ -7792,7 +7792,7 @@ class Hero extends Entity {
                     flag2 = true;
                 }
                 if (flag2 && (e.cy + e.yr) * 24.0 - e.hei * 0.5 >= (this.cy + this.yr) * 24.0 - this.hei && (this.cy + this.yr) * 24.0 >= (e.cy + e.yr) * 24.0 - e.hei * 0.5 && (this.dir == -1 && (e.cx + e.xr) * 24.0 >= (this.cx + this.xr) * 24.0 - 30.0 && (this.cx + this.xr) * 24.0 + 10.0 >= (e.cx + e.xr) * 24.0 || this.dir == 1 && (e.cx + e.xr) * 24.0 >= (this.cx + this.xr) * 24.0 - 10.0 && (this.cx + this.xr) * 24.0 + 30.0 >= (e.cx + e.xr) * 24.0)) {
-                    if (!this.cd.hasSetF("gRepel", 0.2 * this.cd.baseFps, false)) {
+                    if (!this.cd.hasSetS("gRepel", 0.2, false)) {
                         if (Std.is(e.parent, en.Mob)) {
                             this.weaponsManager.tryToCounterGrenade(e);
                         } else {
@@ -11901,7 +11901,7 @@ class Hero extends Entity {
                             this.setAffectS(5, 0.08);
                             super.disableRepellingForS(0.8, null);
                         } else {
-                            if (!this.cd.hasSetF("hopUp", 0.3 * this.cd.baseFps, false)) {
+                            if (!this.cd.hasSetS("hopUp", 0.3, false)) {
                                 this.dx = this.dir * 0.2;
                                 this.dy = -0.4;
                                 this._level.fx.grabJump((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0, this.dir);
@@ -12377,7 +12377,7 @@ class Hero extends Entity {
                 }
             }
             new pow.Heal(this, n3, dur, tick);
-            this.cd.setF("aspectToxinLoverHeal", dur * this.cd.baseFps, false);
+            this.cd.setS("aspectToxinLoverHeal", dur, false);
         }
     }
 
@@ -13921,7 +13921,7 @@ class Hero extends Entity {
                 this.spr.get_anim().stopWithStateAnims();
             }
         }
-        if (this.cd.has("hDrip") && !this.cd.hasSetF("hDripTick", 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("hDrip") && !this.cd.hasSetS("hDripTick", 0.03, false)) {
             var fx2: Fx = this._level.fx;
             var homonculusMainColor: Int = this.homonculusMainColor;
             var cr=homonculusMainColor>>16&255;var cg=homonculusMainColor>>8&255;var cb=homonculusMainColor&255;var value2=cr/255.;var value3=cg/255.;var value4=cb/255.;
@@ -13998,7 +13998,7 @@ class Hero extends Entity {
             this.tailUpdate();
         }
         this.heroHead.postUpdate();
-        if (this.affects[44].length > 0 && !this.cd.hasSetF("fx", 0.06 * this.cd.baseFps, false)) {
+        if (this.affects[44].length > 0 && !this.cd.hasSetS("fx", 0.06, false)) {
             this._level.fx.superPower(this, 6607075, 3);
         }
         this.updateLifeBar();
@@ -14339,7 +14339,7 @@ class Hero extends Entity {
             } else {
                 flag5 = true;
             }
-            if (flag5 && !this.cd.hasSetF("subscriberOnion", 0.06 * this.cd.baseFps, false)) {
+            if (flag5 && !this.cd.hasSetS("subscriberOnion", 0.06, false)) {
                 var value20: Null<Float> = cast 1;
                 var value21: Null<Float> = cast 1;
                 if (value21 == null) {

@@ -882,7 +882,7 @@ class CeilTurret extends en.active.Turret {
                 this.snap();
             }
             if (this.target != null) {
-                if (!this.cd.hasSetF("announce", 99999.0 * this.cd.baseFps, false)) {
+                if (!this.cd.hasSetS("announce", 99999.0, false)) {
                     this._level.fx.trapShine((this.target.cx + 0.5) * 24.0, (this.target.cy + 0.5) * 24.0, 8635452);
                 }
                 var a: Float;

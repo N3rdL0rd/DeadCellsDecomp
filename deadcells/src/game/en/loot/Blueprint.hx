@@ -543,7 +543,7 @@ class Blueprint extends en.Loot {
             h.popError(Lang.t.get("Schéma déjà obtenu (::name::)",{ _name: Lang.t.get((cast Data.item.byId.get(this.itemId) : Rows.ItemRow2).name, null) }), null);
         }
         if (this._level.game.isScoring() && (this._level == null ? null : (this._level == null ? null : this._level.map).getRoomAt(this.cx, this.cy)).rType == "Boss") {
-            this._level.game.cd.setF("showEndScoreMode", 3.0 * this._level.game.cd.baseFps, true, null);
+            this._level.game.cd.setS("showEndScoreMode", 3.0, true, null);
         }
         super.destroy();
     }
@@ -562,7 +562,7 @@ class Blueprint extends en.Loot {
         } else {
             flag = false;
         }
-        if (flag && !this.cd.hasSetF("shine", 0.06 * this.cd.baseFps, false)) {
+        if (flag && !this.cd.hasSetS("shine", 0.06, false)) {
             this._level.fx.blueprintShine((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - this.hei * 0.5, (this.rarity != null && (cast Data.blueprintDrop.byId.get(this.rarity) : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance <= (cast Data.blueprintDrop.byId.get("Rare") : { var chance: Float; var color: Int; var icon: Rows.ItemRowIcon; var id: String; }).chance) ? 15967534 : 2462669);
         }
     }
@@ -595,7 +595,7 @@ class Blueprint extends en.Loot {
             }
         }
         var flag: Bool = this._level != null && (this._level == null ? null : this._level.map) != null && ((this._level == null ? null : this._level.map).hasColl(this.cx, this.cy + 1) && this.yr >= (this._level == null ? null : this._level.map).getGroundYr(this.cx, this.cy, this.xr, this.yr) && this.dy == 0.0 || !this.ignoreSlopes && Math.abs(this.dy) < 0.1 && ({ var slopeMap: LevelMap = (this._level == null ? null : this._level.map); var sx: Int = this.cx; var sy: Int = this.cy; sx >= 0 && sx < slopeMap.wid && sy >= 0 && sy < slopeMap.hei && slopeMap.collisions[sx + sy * slopeMap.wid] & 512 != 0; }));
-        if (flag && !this.cd.hasSetF("deinterlace", 0.35 * this.cd.baseFps, false)) {
+        if (flag && !this.cd.hasSetS("deinterlace", 0.35, false)) {
             for (e in (cast this._level.entitiesByClass.get(47977) : Array<en.Interactive>)) {
                 var flag2: Bool;
                 if (this.cx == e.cx && this.cy == e.cy) {
@@ -609,8 +609,8 @@ class Blueprint extends en.Loot {
                         continue;
                     }
                     super.bump(this.dir * 0.25 * (0.9 + Math.random() * 0.20000000000000007), -0.15, null);
-                    e.cd.setF("deinterlace", 0.4 * e.cd.baseFps, false);
-                    this.cd.setF("deinterlace", 0.1 * this.cd.baseFps, false);
+                    e.cd.setS("deinterlace", 0.4, false);
+                    this.cd.setS("deinterlace", 0.1, false);
                 }
             }
         }

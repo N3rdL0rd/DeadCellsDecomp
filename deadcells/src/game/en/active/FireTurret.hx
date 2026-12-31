@@ -541,7 +541,7 @@ class FireTurret extends en.active.Turret {
                                 spr4.set(null, "turretFlame");
             }
         }
-        if (this.cd.has("firing") && !this.cd.hasSetF("firingFx", 0.03 * this.cd.baseFps, false)) {
+        if (this.cd.has("firing") && !this.cd.hasSetS("firingFx", 0.03, false)) {
             var fx2: Fx = this._level.fx;
             var shootX: Float = this.get_shootX();
             var shootY2: Float = this.get_shootY();
@@ -609,7 +609,7 @@ class FireTurret extends en.active.Turret {
 
     public override function fixedUpdate(): Void {
         super.fixedUpdate();
-        if (this.cd.has("firing") && !this.cd.hasSetF("tick", 0.3 * this.cd.baseFps, false)) {
+        if (this.cd.has("firing") && !this.cd.hasSetS("tick", 0.3, false)) {
             if (this.affects[37].length <= 0) {
                 for (d in 2...Std.int(this.rangeCase + 1)) {
                     var level2: pr.Level = this._level;

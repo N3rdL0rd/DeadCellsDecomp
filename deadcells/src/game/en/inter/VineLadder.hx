@@ -774,7 +774,7 @@ class VineLadder extends en.Interactive {
             var p: HSprite = this.parts[Std.random(this.parts.length)];
             this._level.fx.vineLadderPart(p.x, p.y, 3234098);
         }
-        if (!this.cd.hasSetF("smoke", 0.07 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("smoke", 0.07, false)) {
             this._level.fx.smellSmoke(this, this.color, null);
         }
     }

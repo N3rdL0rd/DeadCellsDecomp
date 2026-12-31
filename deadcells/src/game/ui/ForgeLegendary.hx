@@ -545,7 +545,7 @@ class ForgeLegendary extends Process {
                 if (!cb2) {
                     if (!this.cd.has("nopeEffect")) {
                         this.cpBaseX = this.choices[this.currentIdx].f.x;
-                        this.cd.setF("nopeEffect", 0.4 * this.cd.baseFps, true, function(): Float {
+                        this.cd.setS("nopeEffect", 0.4, true, function(): Float {
                             var f2: FlowBox = this.choices[this.currentIdx].f;
                             var x: Float = this.cpBaseX;
                             f2.x = x;
@@ -709,7 +709,7 @@ class ForgeLegendary extends Process {
                 var cdRecv1 = this.cd;
                 var cdFps1 = this.cd;
                 cdRecv1.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps1.baseFps, true, null);
-                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                this.cd.setS("fast", 0.3, true, null);
             }
             var isPressedDir2: Bool;
             if (this.currentIdx > 0) {
@@ -744,7 +744,7 @@ class ForgeLegendary extends Process {
                 var cdRecv2 = this.cd;
                 var cdFps2 = this.cd;
                 cdRecv2.setF("moveLock", (this.cd.has("fast") ? 0.06 : 0.2) * cdFps2.baseFps, true, null);
-                this.cd.setF("fast", 0.3 * this.cd.baseFps, true, null);
+                this.cd.setS("fast", 0.3, true, null);
             }
             var controller9: tool.Controller.ControllerAccess = this.controller;
             var isDownDir3: Bool = controller9.isDownDir(12);

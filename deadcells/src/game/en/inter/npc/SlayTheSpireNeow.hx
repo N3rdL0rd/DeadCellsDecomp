@@ -262,7 +262,7 @@ class SlayTheSpireNeow extends en.inter.Npc {
         if (this.speechSfx == null) {
             return;
         }
-        if (this.cd.hasSetF("speech", 0.2 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetS("speech", 0.2, false)) {
             return;
         }
         Audio.ME.playSpeechEvent(this.speechSfx.pop(), 1.4, null);

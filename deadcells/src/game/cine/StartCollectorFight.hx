@@ -48,7 +48,7 @@ class StartCollectorFight extends GameCinematic {
             nameBossTxt.set_visible(!ui.Console.ME.flags.exists(ui.Console.HIDE_UI));
             if (!pr.Game.ME.isTraining()) {
                 this.cm.create({
-                    this.cd.setF("collectorElectric", 5.0 * this.cd.baseFps, true, null);
+                    this.cd.setS("collectorElectric", 5.0, true, null);
                     1000;
                     this.boss.spr.get_anim().play("laugh", null, null);
                     this.boss.say(Lang.t.get("Cette sensation... Incroyable.",null), null, null, null);
@@ -282,7 +282,7 @@ class StartCollectorFight extends GameCinematic {
     }, 0, null);
             } else {
                 this.cm.create({
-                    this.cd.setF("collectorElectric", 5.0 * this.cd.baseFps, true, null);
+                    this.cd.setS("collectorElectric", 5.0, true, null);
                     1000;
                     Audio.ME.overrideMusic(tool.MusicManager.get("boss_collector1_loop", null), tool.MusicManager.get("boss_collector1_intro", null), null);
                 });

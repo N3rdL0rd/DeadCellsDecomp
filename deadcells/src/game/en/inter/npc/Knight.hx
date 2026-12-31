@@ -436,7 +436,7 @@ class Knight extends en.inter.Npc {
     }
 
     public function dropLoot(): Void {
-        if (this.cd.hasSetF("dropLoot", 99999.0 * this.cd.baseFps, false)) {
+        if (this.cd.hasSetS("dropLoot", 99999.0, false)) {
             return;
         }
         var user: User = (this._level == null ? null : this._level.game.user);
@@ -868,7 +868,7 @@ class Knight extends en.inter.Npc {
         } else {
             flag4 = false;
         }
-        if (flag4 && !this._level.game.hasCinematic() && !this.cd.hasSetF("autoChat", 99999.0 * this.cd.baseFps, false)) {
+        if (flag4 && !this._level.game.hasCinematic() && !this.cd.hasSetS("autoChat", 99999.0, false)) {
             this.onActivate(h, false);
         }
         if (!this.gotKilled() && !this._level.game.hasCinematic() && !this.cd.has("talking")) {

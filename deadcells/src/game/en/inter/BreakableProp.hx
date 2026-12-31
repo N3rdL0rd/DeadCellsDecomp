@@ -143,7 +143,7 @@ class BreakableProp extends en.Interactive {
         this.dx = 0.0;
         super.fixedUpdate();
         var cd2: tool.Cooldown = this.cd;
-        if (!cd2.hasSetF("aoeCheck", (0.4 + Math.random() * 0.6) * cd2.baseFps, false)) {
+        if (!cd2.hasSetS("aoeCheck", (0.4 + Math.random() * 0.6), false)) {
             var level2: pr.Level = this._level;
             var cx2: Int = this.cx;
             var cy2: Int = this.cy;

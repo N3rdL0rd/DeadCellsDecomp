@@ -293,7 +293,7 @@ class BehemothHammer extends tool.Cooldown.Weapon {
             e2 = e.next();
             var value10: Float = (e2.cx + e2.xr) * 24.0 - x2;
             var value11: Float = (e2.cy + e2.yr) * 24.0 - y;
-            if (value10 * value10 + value11 * value11 <= 2304.0 && y >= (e2.cy + e2.yr) * 24.0 && !e2.cd.hasSetF("beheHammerNova", 0.5 * e2.cd.baseFps, false)) {
+            if (value10 * value10 + value11 * value11 <= 2304.0 && y >= (e2.cy + e2.yr) * 24.0 && !e2.cd.hasSetS("beheHammerNova", 0.5, false)) {
                 var a: tool.atk.AttackData = tool.atk.AttackUtils.createFromHero(this.owner, this.itemInf.props.power, this.owner.getRelevantTierFor(this.item));
                 a.addTag(1);
                 a.addTag(14);

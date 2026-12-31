@@ -196,7 +196,7 @@ class MobBecomesElite extends pr.InfectionRule {
             this.currentMobTransformed.destroy();
         }
         var cd2: Cooldown = this.cd;
-        cd2.setF("spawnElite", this.generateCDforMobBecomesEliteRule() * cd2.baseFps, true, null);
+        cd2.setS("spawnElite", this.generateCDforMobBecomesEliteRule(), true, null);
         this.currentMobTransformed = null;
     }
 

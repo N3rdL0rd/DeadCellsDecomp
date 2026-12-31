@@ -523,7 +523,7 @@ class CollectorBomb extends en.Grenade {
         glow.x = this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0;
         glow.y = this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0;
         this.glow.alpha = 0.7 + Math.random() * 0.30000000000000004;
-        if (!this.cd.hasSetF("fxTick", 0.2 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("fxTick", 0.2, false)) {
             if (this.target == null) {
                 this._level.fx.showGrenadeTarget(this, (this.cx + this.xr) * 24.0, (this._level == null ? null : this._level.map).getGroundY(this.cx, this.cy) * 24 + 24, this.explosionRadius);
             } else {

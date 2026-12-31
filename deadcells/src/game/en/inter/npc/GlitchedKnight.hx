@@ -561,7 +561,7 @@ class GlitchedKnight extends en.inter.Npc {
         } else {
             flag17 = false;
         }
-        if (flag17 && !this._level.game.hasCinematic() && !this.cd.hasSetF("autoChat", 99999.0 * this.cd.baseFps, false)) {
+        if (flag17 && !this._level.game.hasCinematic() && !this.cd.hasSetS("autoChat", 99999.0, false)) {
             this.onActivate(h, false);
         }
         if (!this._level.game.hasCinematic() && !this.cd.has("talking")) {

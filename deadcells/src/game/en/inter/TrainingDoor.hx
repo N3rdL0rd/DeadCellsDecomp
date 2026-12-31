@@ -229,7 +229,7 @@ class TrainingDoor extends en.Interactive {
         var hsDoor: HSprite = this.hsDoor;
         hsDoor.x = (this.spr != null ? this.spr.x : (this.cx + this.xr) * 24.0) + 27.0;
         hsDoor.y = (this.spr != null ? this.spr.y : (this.cy + this.yr) * 24.0);
-        if (!this.cd.hasSetF("shineFx", 0.06 * this.cd.baseFps, false)) {
+        if (!this.cd.hasSetS("shineFx", 0.06, false)) {
             this._level.fx.challengeDoorBrasero((this.cx + this.xr) * 24.0, (this.cy + this.yr) * 24.0 - 84.0, 6650264);
         }
     }
