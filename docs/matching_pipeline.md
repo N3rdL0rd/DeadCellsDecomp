@@ -12,6 +12,18 @@ Register allocation, instruction order, constant materialisation, dead code, and
 
 ## Tools
 
+### `tools/check.py`
+
+Run this after any change that should not alter behaviour, such as a rename or a refactor. It builds the game and lists the functions that stopped being equivalent or byte-identical since the saved baseline.
+
+```bash
+uv run tools/check.py --save      # record the current tree as the baseline
+uv run tools/check.py             # build and compare with it
+uv run tools/check.py --windows   # also check the Windows flavour
+```
+
+Linux is scored against `hlboot.dat`. Without `hlboot-windows.dat`, the Windows image is compared with the baseline's image, so any change in its opcodes is reported. It needs [`hlbc-score`](gettingstarted.md#reports).
+
 ### `tools/diff_opcodes.py`
 
 Compares all functions or only game functions and prints a summary.

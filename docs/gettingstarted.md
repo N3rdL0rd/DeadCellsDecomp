@@ -64,7 +64,7 @@ cargo install --locked --git https://github.com/N3rdL0rd/hlbc --rev "$HLBC_REV" 
 
 ## Working on a function
 
-Choose a function in the diff report: a partial or missing one, or one that is proven equivalent but not yet byte-matching. Edit its source under `deadcells/src/game`, rebuild, and score it again with `--function Class.method`. A match requires identical opcodes or a finding of behavioural equivalence; byte-matching requires identical opcodes. See [how matching works](matching_pipeline.md) and [common bytecode differences](systemic_issues.md).
+Choose a function in the diff report: a partial or missing one, or one that is proven equivalent but not yet byte-matching. Edit its source under `deadcells/src/game`, rebuild, and score it again with `--function Class.method`. A match requires identical opcodes or a finding of behavioural equivalence; byte-matching requires identical opcodes. See [how matching works](matching_pipeline.md) and [common bytecode differences](systemic_issues.md). Before committing, run [`tools/check.py`](matching_pipeline.md#toolscheckpy) to confirm nothing else changed.
 
 When the whole file is complete, add the [completion marker](notes.md#completion-marker) to its first line.
 

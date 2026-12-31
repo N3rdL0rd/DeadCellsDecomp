@@ -25,7 +25,7 @@ Many equivalent functions are not yet byte-matching, and making them so is ongoi
 
 ## Building and matching
 
-Follow [Getting Started](docs/gettingstarted.md) to install Haxe 4.0.5 and the libraries. From the repository root, choose the build that matches your game:
+Follow [Getting Started](docs/gettingstarted.md) to install Haxe 4.0.5 and the libraries. It also covers running the game, debugging it in VS Code, and [build switches](docs/gettingstarted.md#build-switches) such as `-D deadcells_no_steam`. From the repository root, choose the build that matches your game:
 
 ```bash
 (cd deadcells && haxe build.opengl.hxml)   # deadcells/bin/hlboot.dat

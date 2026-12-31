@@ -52,7 +52,12 @@ The game's copy of `spine-hx` differs from the 3.6.1 release in its JSON reader 
 
 `tiled` and the spine Heaps binding (`spine/SpineSprite`, `SpineAnimation`, `HeapsTextureLoader`, `HeapsSkeletonFileHandle`) have no matching public library, so their source is in `deadcells/src/game`.
 
-The game code is kept in its pre-macro form: `@:s` fields for hxbit, HXSL blocks for shaders. `deadcells/src/support/GameSetup.hx` keeps every game class under dead code elimination and grants the access to private library members that inlined library code needs.
+The game code is kept in its pre-macro form: `@:s` fields for hxbit, HXSL blocks for shaders, `cm.create({ ... })` for cinematics and `hxd.Res` accessors for resources. `deadcells/src/support/GameSetup.hx` keeps every game class under dead code elimination and grants the access to private library members that inlined library code needs.
+
+## Source conventions
+
+- Where the original inlined a small function, call it: `item.getItemData()` and `item.getKindId()` rather than the expanded lookup.
+- Local variable names come from the original bytecode's debug information where it has them. The others are descriptive names chosen for this project.
 
 ### Motion Twin's `libs` package
 
